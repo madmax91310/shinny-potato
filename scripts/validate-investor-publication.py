@@ -51,7 +51,8 @@ INDEPENDENT = {
 # 22 Nov: only the qualified ETF producer adds four yield field operations.
 # The complete 28-manager 13F plan is identical before and after 9d49926b.
 ACQUISITION_SHA256 = {
-    'scripts/update-investor-13f.py': '5cbf7bc8c3098b352fbed48595548ed4720a6989d95bdb18f5cd19e72eb337ce',
+    'scripts/sec_transport.py': '77803e392206180239b803ba7f38ae65f3daef6f780f543d3f7a6099022db1fb',
+    'scripts/update-investor-13f.py': '41ba6eed882d6d7cdbb13788e2a079359835a0355b1af98c847dad9a4dce6a34',
     'scripts/producer_report_contract.py': '54ee3ffe6e80be3d6ba2529172928063c3c1706f85c9973fe485db266778b463',
     'scripts/producer_report_plans.py': '58c24a8aa425f6985f7359f10f7d2e04d07468b681699541cbf5ddb6451e67d7',
 }

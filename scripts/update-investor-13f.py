@@ -15,6 +15,7 @@ import time
 import urllib.request
 import urllib.error
 import urllib.parse
+import sec_transport
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANAGERS = {
@@ -167,16 +168,14 @@ def get_json(url, raw_text=False):
         except (OSError, ValueError):
             pass
     host = urllib.parse.urlparse(url).hostname
-    sec = host in ('www.sec.gov', 'data.sec.gov')
-    user_agent = os.environ.get('INVESTOR_SEC_USER_AGENT', 'Epargnant Libre github.com/madmax91310/shinny-potato/issues') if sec else 'EpargnantLibre/1.0'
+    sec = sec_transport.is_sec(url)
+    user_agent = sec_transport.user_agent() if sec else 'EpargnantLibre/1.0'
     request = urllib.request.Request(url, headers={'Accept': '*/*' if raw_text else 'application/json', 'User-Agent': user_agent})
     if cached and cached.get('etag'):
         request.add_header('If-None-Match', cached['etag'])
     for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
         # Apply FolioFact's 20 requests/minute pacing to retries as well.
-        if sec:
-            time.sleep(max(0, .25 - (time.monotonic() - _last_request_at)))
-            _last_request_at = time.monotonic()
+        sec_transport.before_request(url)
         if host == 'foliofact.com':
             time.sleep(max(0, 3.1 - (time.monotonic() - _last_request_at)))
             _last_request_at = time.monotonic()
@@ -190,6 +189,8 @@ def get_json(url, raw_text=False):
                     os.replace(temp, cache)
                 return result
         except urllib.error.HTTPError as error:
+            if sec and error.code == 403:
+                sec_transport.refused(url)
             if error.code == 304 and cached:
                 error.close()
                 return cached['body'] if raw_text else json.loads(cached['body'])
@@ -521,6 +522,10 @@ def make_sec_portfolio(slug, source_slug, display, entity, previous):
     try:
         period, _, accession, filed_at, folder = sec_latest_holdings(cik, submissions_url)
     except urllib.error.URLError as sec_error:
+        # The provider eventually reaches the same SEC archive. Respect an
+        # explicit SEC refusal and retain the last qualified filing.
+        if isinstance(sec_error, urllib.error.HTTPError) and sec_error.code == 403:
+            raise ValueError(f'SEC submissions {submissions_url}: {sec_error}') from sec_error
         # Secondary discovery still requires the same original SEC verification.
         try:
             result = make_portfolio(slug, source_slug, display, entity)

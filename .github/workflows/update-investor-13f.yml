@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'scripts/update-investor-13f.py'
+      - 'scripts/sec_transport.py'
       - 'scripts/test_investor_refresh.py'
       - 'scripts/test_investor_media.py'
       - 'scripts/refresh-investor-media.py'
