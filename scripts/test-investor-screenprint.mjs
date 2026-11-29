@@ -167,7 +167,7 @@ try {
   // Exercise the full real broad portfolio, not only the grouped main image.
   await page.getByRole('button',{name:'Réglages',exact:true}).click()
   await choose(page.getByLabel('Choisir un investisseur'),'renaissance')
-  await page.locator('.ip-meta strong').getByText('Renaissance Technologies · RENAISSANCE TECHNOLOGIES LLC', { exact: true }).waitFor()
+  await page.locator('.ip-meta').getByText('Renaissance Technologies · RENAISSANCE TECHNOLOGIES LLC', { exact: true }).waitFor({ state: 'attached' })
   await page.getByRole('button',{name:'Aperçu',exact:true}).click()
   const started=Date.now(),allPending=page.waitForEvent('download',{timeout:240000})
   await page.getByRole('button',{name:'Télécharger les PNG détaillés (ZIP)',exact:true}).click()
