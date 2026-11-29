@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { choose } from './card-selection.mjs'
 
 const base = process.env.INVESTOR_VISUAL_URL || 'http://127.0.0.1:4310/shinny-potato/'
@@ -22,7 +23,7 @@ try {
   await page.getByText(/Voir la version courte/).click()
   await page.getByRole('button', { name: 'Copier la version courte' }).click()
   const copied = await page.evaluate(() => navigator.clipboard.readText())
-  assert(copied.includes('Micron') && copied !== initial && copied.length <= 280)
+  assert(copied.includes('Micron') && copied !== initial && parseTweet(copied).weightedLength <= 280)
   assert.equal(await draft.inputValue(), initial)
   await page.getByLabel('Limite de caractères de ton compte X').fill('4000')
   await page.getByText('Le texte développé dépasse cette limite.', { exact: false }).waitFor({ state: 'hidden' })

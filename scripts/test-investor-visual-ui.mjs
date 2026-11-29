@@ -33,13 +33,17 @@ try {
    if(!baseline) await page.waitForFunction(text=>document.querySelector('#ip-draft')?.value===text,buildTweet(portfolio))
    const report={slug,width,investor:portfolio.identity.displayName,entity:portfolio.identity.entityName,period:portfolio.snapshot.periodEnd,
     review:reviews.find(row=>row.data.identity.slug===slug),source:portfolio.sourceUrl}
+   if(width<700)await page.getByRole('button',{name:'Aperçu',exact:true}).click()
    if (!baseline && !portfolio.problem) {
     const copy = editorialCopy(portfolio)
     assert.equal(copy.status, 'reviewed', slug)
     report.shortLength = parseTweet(copy.short).weightedLength
     assert(report.shortLength <= 280, `${slug}: version courte de ${report.shortLength} caractères pondérés`)
+    const short = page.locator('details').filter({ hasText: 'Voir la version courte' })
+    await short.locator('summary').click()
+    assert.equal(await short.locator('.ip-short-copy').innerText(), copy.short, `${slug}: version courte affichée`)
+    await short.locator('summary').click()
    }
-   if(width<700)await page.getByRole('button',{name:'Aperçu',exact:true}).click()
    const downloadButton=page.getByRole('button',{name:'⬇️ Télécharger le PNG',exact:true})
    if(portfolio.problem) {
     assert(await downloadButton.isDisabled());

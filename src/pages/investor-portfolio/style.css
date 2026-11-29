@@ -15,6 +15,7 @@
 .ip-editor textarea { display: block; resize: vertical; margin-bottom: 17px; }
 .ip-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .ip-note, .ip-credit { font-size: .88rem; color: #626a7a; margin-top: 18px; line-height: 1.5; }
+.ip-short-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ip-credit a { color: #6552c4; }
 .ip-error { color: #a52d46; }
 @media (max-width: 760px) { .ip-scope { padding: 0; } .ip-panel { padding: 17px; } .ip-grid { grid-template-columns: 1fr; } }

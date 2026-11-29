@@ -214,7 +214,7 @@ export default function InvestorPortfolio() {
               <p aria-live="polite">{count.toLocaleString('fr-FR')} / {limit.toLocaleString('fr-FR')}{count > limit && ' · Le texte développé dépasse cette limite.'}</p>
               {count > limit && review.status === 'reviewed' && !needsReview && <details>
                 <summary>Voir la version courte ({tweetLength(review.short)} caractères)</summary>
-                <p>{review.short}</p>
+                <p className="ip-short-copy">{review.short}</p>
                 {saved && <p>Cette version courte correspond au texte relu d’origine.</p>}
                 {tweetLength(review.short) > limit && <p>La version courte dépasse aussi la limite saisie.</p>}
                 <Button type="button" variant="secondary" onClick={() => copy(review.short, true)}>Copier la version courte</Button>
