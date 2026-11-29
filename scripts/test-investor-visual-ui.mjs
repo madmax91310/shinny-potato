@@ -123,7 +123,7 @@ try {
     }
     results.push({...report,status:'ready',total:portfolio.total,previewEqualsDownload:true})
    }
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), `${slug}: débordement à ${width} px`)
   }
  }
  assert.deepEqual(errors,[])
