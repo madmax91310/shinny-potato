@@ -35,16 +35,38 @@ function totalInWords(total) {
   return `${amount} ${scale === 1e9 ? 'milliard' : 'million'}${total / scale >= 2 ? 's' : ''} de dollars`
 }
 
-// An earlier angle survives a new quarter only as a comparison to review.
-// Match its securities by CUSIP and class, even if their ranks have changed.
-function updatedComparisons(portfolio, copy, review) {
-  const key = (cusip, shareClass) => JSON.stringify([cusip, shareClass])
-  const current = new Map(portfolio.holdings.map(row => [key(row.cusip, row.shareClass), row]))
-  return copy.picks.filter(group => group.length > 1).flatMap(group => {
-    const rows = group.map(rank => current.get(key(...review.rows[rank - 1])))
-    if (rows.some(row => !row)) return []
-    return [{ rows, weight: rows.reduce((sum, row) => sum + row.value, 0) / portfolio.total }]
-  }).slice(0, 3)
+const securityKey = (cusip, shareClass) => JSON.stringify([cusip, shareClass])
+
+function resolveGroups(portfolio, copy, review) {
+  const holdings = [...portfolio.holdings].sort((a, b) => b.value - a.value)
+  const ranked = new Map(holdings.map((row, index) => [securityKey(row.cusip, row.shareClass), { row, rank: index + 1 }]))
+  return copy.picks.map(group => {
+    const positions = group.map(rank => ranked.get(securityKey(...review.rows[rank - 1])))
+    if (positions.some(position => !position)) return null
+    const rows = positions.map(({ row }) => row)
+    return {
+      rows, ranks: positions.map(({ rank }) => rank),
+      weight: rows.reduce((sum, row) => sum + row.value, 0) / portfolio.total,
+    }
+  })
+}
+
+function matchesVariant(variant, groups, facts) {
+  return (variant.count === undefined || variant.count === facts.count)
+    && (variant.ranks || []).every(([group, ...ranks]) =>
+      ranks.length === groups[group - 1].ranks.length && ranks.every((rank, index) => rank === groups[group - 1].ranks[index]))
+    && (variant.greater || []).every(([left, right]) => groups[left - 1].weight > groups[right - 1].weight)
+    && (variant.ranges || []).every(([group, min, max]) => groups[group - 1].weight > min && groups[group - 1].weight <= max)
+}
+
+function renderCopy(copy, facts, weights) {
+  const render = template => template.replace(/\{(total|quarter|(?:amount)?\d+)\}/g, (_, token) => {
+    if (token === 'total') return totalInWords(facts.total)
+    if (token === 'quarter') return quarterLabel(facts.period)
+    if (token.startsWith('amount')) return totalInWords(weights[Number(token.slice(6)) - 1] * facts.total)
+    return weightLabel(weights[Number(token) - 1])
+  })
+  return { text: render(copy.text), short: render(copy.short), weights }
 }
 
 export function editorialCopy(portfolio) {
@@ -55,19 +77,25 @@ export function editorialCopy(portfolio) {
   if (!facts) return { status: 'blocked', text: '', short: '', review }
   if (!review || !copy) return { status: 'review', text: '', short: '', facts }
 
-  const current = facts.period === review.period && facts.filing === review.filing
-    && facts.total === review.total && facts.count === review.count
+  const sameFiling = facts.period === review.period && facts.filing === review.filing
+  const current = sameFiling && facts.total === review.total && facts.count === review.count
     && portfolioOwner(portfolio) === portfolio.identity.displayName
     && review.rows.every((row, index) => row.every((value, field) => facts.rows[index]?.[field] === value))
-  const weights = copy.picks.map(group => group.reduce((sum, rank) => sum + review.rows[rank - 1][2], 0) / review.total)
-  const quarter = quarterLabel(review.period)
-  const context = `Pour le ${quarter}, le 13F fait état de ${totalInWords(review.total)} de positions hors options`
-  const render = template => template.replace(/\{(context|quarter|(?:shock|amount)?\d+)\}/g, (_, token) => {
-    if (token === 'context') return context
-    if (token === 'quarter') return quarter
-    if (token.startsWith('amount')) return totalInWords(weights[Number(token.slice(6)) - 1] * review.total)
-    return token.startsWith('shock') ? weightLabel(weights[Number(token.slice(5)) - 1] * .3) : weightLabel(weights[Number(token) - 1])
-  })
-  return { status: current ? 'reviewed' : 'review', text: render(copy.text), short: render(copy.short), review, facts, weights,
-    comparisons: current ? [] : updatedComparisons(portfolio, copy, review) }
+  const reviewedWeights = copy.picks.map(group => group.reduce((sum, rank) => sum + review.rows[rank - 1][2], 0) / review.total)
+  if (current) return { status: 'reviewed', ...renderCopy(copy, review, reviewedWeights), review, facts, comparisons: [] }
+
+  const groups = resolveGroups(portfolio, copy, review)
+  const { snapshot, identity } = portfolio
+  const compatible = facts.period >= review.period && (sameFiling || facts.filing !== review.filing)
+    && snapshot.primaryVerified === true && snapshot.valueUnit === 1 && snapshot.currency === 'USD'
+    && !snapshot.reconciliationWarning && identity.declaringCik === review.cik && identity.entityName === review.entity
+    && groups.every(Boolean)
+  const variant = compatible && copy.variants?.find(candidate => matchesVariant(candidate, groups, facts))
+  if (variant) return {
+    status: 'reviewed', ...renderCopy({ ...copy, ...variant }, facts, groups.map(group => group.weight)), review, facts, comparisons: [],
+  }
+  return {
+    status: 'review', ...renderCopy(copy, review, reviewedWeights), review, facts,
+    comparisons: groups.filter(group => group?.rows.length > 1).slice(0, 3),
+  }
 }

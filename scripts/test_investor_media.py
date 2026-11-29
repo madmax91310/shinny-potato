@@ -98,7 +98,7 @@ class MediaTests(unittest.TestCase):
         import json
         spec=importlib.util.spec_from_file_location('cutouts',Path(__file__).with_name('refresh-investor-media.py'))
         cutouts=importlib.util.module_from_spec(spec);spec.loader.exec_module(cutouts)
-        for error,expected in [(OSError('offline'),'ready'),(ValueError('Identity changed'),'initials')]:
+        for error,expected in [(OSError('offline'),'ready'),(ValueError('Identity changed'),'fallback')]:
             with self.subTest(error=error), tempfile.TemporaryDirectory() as temp:
                 root=Path(temp);out=root/'public/data/investors/media';out.mkdir(parents=True)
                 source=self.fixture()[0];source.update(file='old.jpg',license='Source officielle')

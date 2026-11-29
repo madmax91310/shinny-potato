@@ -48,7 +48,7 @@ def main():
             if 'layout' in row:
                 assert [(r['label'], r['value'], r['weight']) for r in row['layout']['entries']] == [
                     (r['label'], r['value'], r['weight']) for r in details['positions']], row['slug']
-                assert bool(details['portrait']) != row.get('monogram', False), row['slug']
+                assert details['visual']['center'] == ('portrait' if details['portrait'] else 'filing-symbol'), row['slug']
             by_label = {entry['label']: entry for entry in row.get('layout', {}).get('entries', [])}
             for logo in details['visual']['logos']:
                 if by_label:

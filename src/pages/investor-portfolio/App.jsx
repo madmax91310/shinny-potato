@@ -43,6 +43,7 @@ export default function InvestorPortfolio() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState('')
   const [exporting, setExporting] = useState(false)
   useEffect(() => {
     const controller = new AbortController()
@@ -51,7 +52,7 @@ export default function InvestorPortfolio() {
     setIntro(investorModel(slug) ? investorIntroduction(slug) : readPreference(introKey(slug), investorIntroduction(slug), stringValue))
     setModelDraft(previous?.kind === 'model' ? buildTweet(previous) : '')
     setDrafts(values => Object.hasOwn(values, slug) ? values : { ...values, [slug]: readPreference(draftKey(slug), null, validDraft) })
-    setLoading(true); setError(''); setCopied(false)
+    setLoading(true); setError(''); setCopied(false); setCopyError('')
     loadPortfolio(slug, controller.signal).then((next) => {
       if (controller.signal.aborted) return
       if (next.problem && retained.current.get(slug) && !retained.current.get(slug).problem) throw new Error(`Dernière version valide conservée : ${next.problem}`)
@@ -104,12 +105,14 @@ export default function InvestorPortfolio() {
     setStorageFailed(!writePreference(draftKey(slug), record, validDraft))
   }
 
-  async function copy(text) {
+  async function copy(text, short = false) {
+    setCopyError('')
+    setCopied(false)
     try {
       await copyPublicationText(text)
-      setCopied(text === draft)
-      if (text !== draft) notifyPublication('Version courte copiée.')
-    } catch { setCopied(false); setError('Copie impossible : sélectionne le texte ci-dessous.') }
+      if (short) notifyPublication('Version courte copiée.')
+      else setCopied(true)
+    } catch { setCopyError('Copie impossible. Sélectionne le texte à copier.') }
   }
 
   function save(content, type, suffix) {
@@ -214,7 +217,7 @@ export default function InvestorPortfolio() {
                 <p>{review.short}</p>
                 {saved && <p>Cette version courte correspond au texte relu d’origine.</p>}
                 {tweetLength(review.short) > limit && <p>La version courte dépasse aussi la limite saisie.</p>}
-                <Button type="button" variant="secondary" onClick={() => copy(review.short)}>Copier la version courte</Button>
+                <Button type="button" variant="secondary" onClick={() => copy(review.short, true)}>Copier la version courte</Button>
               </details>}
             </div>}
           </div>
@@ -223,6 +226,7 @@ export default function InvestorPortfolio() {
           <Button type="button" onClick={() => copy(draft)} disabled={!canCopy}>{copied ? '✅ Copié' : '📋 Copier le tweet'}</Button>
           <Button type="button" variant="secondary" onClick={download} disabled={exporting || !ready}>{exporting ? 'Création du PNG…' : '⬇️ Télécharger le PNG'}</Button>
         </WorkspaceActions>
+        {copyError && <p role="alert" className="ip-error">{copyError}</p>}
         {!model && <>
         <WorkspaceActions>
           <Button type="button" variant="secondary" onClick={() => downloadData('json')}>Télécharger le détail JSON et les crédits</Button>

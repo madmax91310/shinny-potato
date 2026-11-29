@@ -1,4 +1,4 @@
-"""Refresh selected 13F managers from FolioFact's public holdings API."""
+"""Refresh selected 13F managers from their original SEC filings."""
 import datetime as dt
 import argparse
 from email.utils import parsedate_to_datetime
@@ -50,6 +50,21 @@ MANAGERS = {
     'renaissance': ('renaissance-technologies', 'Renaissance Technologies', 'Renaissance Technologies LLC'),
 }
 PERSON_ALIASES = {'gayner': ('Thomas Gayner', 'https://ir.mklgroup.com/investor-relations/governance/board-of-directors/'), 'hohn': ('Chris Hohn', 'https://ciff.org/finance-and-governance/')}
+SEC_CIKS = {
+    'morfit': 1418814, 'dorsey': 1671657, 'vinall': 1766596, 'marks': 949509,
+    'watsa': 915191, 'gavin-baker': 1777813, 'einhorn': 1489933, 'halvorsen': 1103804,
+    'gerstner': 1541617, 'gayner': 1096343, 'tepper': 1656456, 'ackman': 2026053,
+    'berkshire': 1067983, 'cathie-wood': 1697748, 'thiel': 1562087, 'druckenmiller': 1536411,
+    'loeb': 1040273, 'aschenbrenner': 2045724, 'li-lu': 1709323, 'gates-trust': 1166559,
+    'klarman': 1061768, 'terry-smith': 1569205, 'pabrai': 1549575, 'hohn': 1647251,
+    'baker-bros': 1263508, 'icahn': 921669, 'laffont': 1135730, 'renaissance': 1037389,
+}
+# The original documents and third-party totals disagree by a factor of 1,000.
+# Keep these accessions unqualified until a corrected filing provides evidence.
+UNRESOLVED_UNITS = {
+    '0001536411-26-000011': 'Duquesne: table SEC 4 470 867 USD, couverture 4 470 866 USD, fournisseur 4 470 867 000 USD',
+    '0001061768-26-000015': 'Baupost: table et couverture SEC 5 045 853 USD, fournisseur 5 045 853 000 USD',
+}
 _last_request_at = 0
 MAX_RATE_LIMIT_RETRIES = 3
 MAX_RETRY_AFTER_SECONDS = 300
@@ -151,15 +166,18 @@ def get_json(url, raw_text=False):
             cached = json.loads(cache.read_text())
         except (OSError, ValueError):
             pass
-    request = urllib.request.Request(url, headers={'Accept': 'text/html' if raw_text else 'application/json', 'User-Agent': 'EpargnantLibre/1.0'})
+    host = urllib.parse.urlparse(url).hostname
+    sec = host in ('www.sec.gov', 'data.sec.gov')
+    user_agent = os.environ.get('INVESTOR_SEC_USER_AGENT', 'Epargnant Libre github.com/madmax91310/shinny-potato/issues') if sec else 'EpargnantLibre/1.0'
+    request = urllib.request.Request(url, headers={'Accept': '*/*' if raw_text else 'application/json', 'User-Agent': user_agent})
     if cached and cached.get('etag'):
         request.add_header('If-None-Match', cached['etag'])
     for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
         # Apply FolioFact's 20 requests/minute pacing to retries as well.
-        if urllib.parse.urlparse(url).hostname == 'www.sec.gov':
-            time.sleep(max(0, .15 - (time.monotonic() - _last_request_at)))
+        if sec:
+            time.sleep(max(0, .25 - (time.monotonic() - _last_request_at)))
             _last_request_at = time.monotonic()
-        if urllib.parse.urlparse(url).hostname == 'foliofact.com':
+        if host == 'foliofact.com':
             time.sleep(max(0, 3.1 - (time.monotonic() - _last_request_at)))
             _last_request_at = time.monotonic()
         try:
@@ -471,6 +489,88 @@ def enrich_sec_positions(portfolio):
     data['sourceUrl'] = original
 
 
+def sec_latest_holdings(cik, submissions_url):
+    recent = get_json(submissions_url)['filings']['recent']
+    candidates = []
+    for form, period, accession, filed_at, accepted in zip(
+            *(recent[key] for key in ('form', 'reportDate', 'accessionNumber',
+                                      'filingDate', 'acceptanceDateTime')), strict=True):
+        if form not in ('13F-HR', '13F-HR/A'):
+            continue
+        candidates.append((period, accepted, accession, filed_at))
+    if not candidates:
+        raise ValueError('No original SEC holdings report in recent submissions')
+    period, accepted, accession, filed_at = max(candidates)
+    filing_period(period)
+    if not re.fullmatch(r'\d{10}-\d{2}-\d{6}', accession) or not period <= filed_at <= current_date().isoformat():
+        raise ValueError('SEC accession or publication date invalid')
+    folder = f'https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace("-", "")}/'
+    return period, accepted, accession, filed_at, folder
+
+
+def security_values(snapshot):
+    return {
+        (row['cusip'], row['shareClass'], row.get('putCall')): row['value']
+        for row in snapshot['holdings']
+    }
+
+
+def make_sec_portfolio(slug, source_slug, display, entity, previous):
+    cik = SEC_CIKS[slug]
+    submissions_url = f'https://data.sec.gov/submissions/CIK{cik:010}.json'
+    try:
+        period, _, accession, filed_at, folder = sec_latest_holdings(cik, submissions_url)
+    except urllib.error.URLError as sec_error:
+        # Secondary discovery still requires the same original SEC verification.
+        try:
+            result = make_portfolio(slug, source_slug, display, entity)
+            enrich_filing_metadata(result)
+            enrich_sec_positions(result)
+            if int(result['data']['identity']['declaringCik']) != cik:
+                raise ValueError('FolioFact fallback resolved a different SEC declarant')
+            if any(item.replace('-', '') in result['data']['snapshot']['filingUrl'] for item in UNRESOLVED_UNITS):
+                raise ValueError('Unresolved SEC reporting unit in FolioFact fallback')
+            return result
+        except Exception as provider_error:
+            stage = provider_error.url if isinstance(provider_error, urllib.error.HTTPError) else 'FolioFact fallback'
+            raise ValueError(f'SEC submissions {submissions_url}: {sec_error}; {stage}: {provider_error}') from provider_error
+    stored = previous['data'] if previous else {}
+    prior = stored.get('snapshot', {})
+    same_filing = (prior.get('filingUrl') or '').startswith(folder)
+    if same_filing:
+        folder_or_index = prior['filingUrl']
+    else:
+        folder_or_index = folder
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    identity = {**stored.get('identity', {}), 'slug': slug, 'displayName': display,
+                'entityName': entity, 'archetype': 'hedge_fund'}
+    if not same_filing:
+        # The last identity review applies only to its own period. The SEC
+        # table still supports subsequent declarations in the entity's name.
+        identity.update(personVerified=False, personPeriod=None, personSource=None)
+    candidate = {'as_of': now, 'data': {'identity': identity, 'sourceUrl': submissions_url,
+                 'snapshot': {'periodEnd': period, 'filedAt': filed_at, 'filingUrl': folder_or_index,
+                              'publicationSource': submissions_url, 'holdings': []}}}
+    try:
+        enrich_sec_positions(candidate)
+    except urllib.error.URLError as error:
+        raise ValueError(f'SEC cover/table {error.url if isinstance(error, urllib.error.HTTPError) else folder}: {error}') from error
+    snapshot = candidate['data']['snapshot']
+    if accession in UNRESOLVED_UNITS:
+        raise ValueError(f'{UNRESOLVED_UNITS[accession]} ; aucun facteur appliqué. Dépôt : {folder}')
+    if same_filing and prior.get('primaryVerified') is True:
+        if (prior['filedAt'] != filed_at
+                or prior['reportedCoverTotal'] != snapshot['reportedCoverTotal']
+                or prior['originalRowCount'] != snapshot['originalRowCount']
+                or security_values(prior) != security_values(snapshot)):
+            raise ValueError('The same SEC accession disagrees with the qualified snapshot; review required')
+        # Same evidence: preserve credited metadata, technical annotations and
+        # the original collection timestamp. Only the poll timestamp advances.
+        return {'as_of': now, 'data': {key: value for key, value in stored.items() if key != 'filingHistory'}}
+    snapshot['periodLabel'] = f'Q{(int(period[5:7]) + 2) // 3} {period[:4]}'
+    return candidate
+
+
 def prepare_update(destination, portfolio):
     """Never replace a newer filing with an older provider response."""
     if destination.exists():
@@ -492,7 +592,7 @@ def prepare_update(destination, portfolio):
     return json.dumps(portfolio, ensure_ascii=False, indent=2) + '\n'
 
 
-def refresh(directory, fetch_portfolio=make_portfolio, report_path=None):
+def refresh(directory, fetch_portfolio=None, report_path=None):
     # Each manager is validated independently: a validated filing is saved even if
     # another provider fails, and a failed manager keeps its last validated filing.
     # Failures still end the run in error so they stay visible in monitoring.
@@ -505,12 +605,12 @@ def refresh(directory, fetch_portfolio=make_portfolio, report_path=None):
     for slug, (source_slug, display, entity) in MANAGERS.items():
         destination = directory / f'{slug}.json'
         try:
-            portfolio = fetch_portfolio(slug, source_slug, display, entity)
+            if fetch_portfolio is None:
+                previous = json.loads(destination.read_text()) if destination.exists() else None
+                portfolio = make_sec_portfolio(slug, source_slug, display, entity, previous)
+            else:
+                portfolio = fetch_portfolio(slug, source_slug, display, entity)
             validate_portfolio(portfolio, slug)
-            if fetch_portfolio is make_portfolio:
-                enrich_filing_metadata(portfolio)
-                enrich_sec_positions(portfolio)
-                validate_portfolio(portfolio, slug)
             content = prepare_update(destination, portfolio)
         except Exception as error:
             failures.append(f'{slug}: {error}')

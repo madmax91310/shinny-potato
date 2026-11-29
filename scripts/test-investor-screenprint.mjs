@@ -42,7 +42,7 @@ try {
       for (const row of plan.entries) {
         if (!boxes.some(box => box.text === row.percent)) throw Error('Image and publication plan mismatch')
       }
-      const expected = new Set([portfolio.identity.displayName, ...plan.entries.map(row => row.percent), ...plan.entries.flatMap(row => row.box.lines), 'Épargnant Libre'])
+      const expected = new Set([portfolio.identity.displayName, ...plan.entries.map(row => row.percent), ...plan.entries.flatMap(row => row.box.lines), 'Épargnant libre'])
       for (const box of boxes) {
         if (!expected.has(box.text) && !/^Portefeuille · T[1-4] \d{4}$|^Valeur déclarée hors options · /.test(box.text)
           && !/^[\p{Lu}\p{N}]{1,3}$/u.test(box.text)) throw Error(`Unexpected editorial text: ${box.text}`)
@@ -142,7 +142,7 @@ try {
   await page.getByRole('button',{name:'⬇️ Télécharger le PNG',exact:true}).click()
   await page.getByRole('alert').filter({hasText:'Erreur de génération simulée'}).waitFor()
   const [retried]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Réessayer le PNG',exact:true}).click()]);await retried.saveAs(`${out}/retry.png`)
-  // Portrait/logos unavailable => initials, no unusable or invented portrait.
+  // Portrait/logos unavailable => neutral graphic, no unusable or invented portrait.
   await page.route('**/data/investors/media/*.png',route=>route.abort())
   await page.route(/asset-art\/(?:official|index)-logos\/.*\.(?:svg|png|webp|jpg)(?:\?|$)/,route=>route.abort())
   await page.reload();await page.getByRole('button',{name:'Aperçu',exact:true}).click()

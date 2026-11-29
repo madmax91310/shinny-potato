@@ -129,8 +129,18 @@ export async function renderPortfolioImage(portfolio) {
     const pixels = m.getImageData(0, 0, canvas.width, canvas.height).data
     for (let i = 0; i < occupied.length; i++) if (pixels[i * 4 + 3] > 12) occupied[i] = 1
   } else {
-    const initials = owner.match(/[\p{L}\p{N}]+/gu)?.slice(0, 3).map(word => word[0]).join('').toLocaleUpperCase('fr-FR')
-    if (initials) label(initials, cx, cy + 35, 103, '#23543a', 'center', 850)
+    ctx.save()
+    ctx.strokeStyle = '#5e806e'
+    ctx.lineWidth = 3
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    ctx.roundRect(cx - 29, cy - 35, 58, 70, 7)
+    for (const dy of [-14, 0, 14]) {
+      ctx.moveTo(cx - 14, cy + dy)
+      ctx.lineTo(cx + 14, cy + dy)
+    }
+    ctx.stroke()
+    ctx.restore()
   }
   // Reserve validated leader routes before placing any external logo.
   for(const e of plan.entries)for(let i=1;i<(e.leader?.length || 0);i++){
@@ -212,12 +222,12 @@ export async function renderPortfolioImage(portfolio) {
     label(entry.percent, x, box.y + 32 + box.lines.length * 39, percentSize, ink, 'center', 900)
   }
   label(`Valeur déclarée hors options · ${cash(plan.total, plan.currency)}`, 48, 1288, 36, ink, 'left')
-  label('Épargnant Libre', 1032, 1322, 25, '#343434', 'right', 700)
+  label('Épargnant libre', cx, 1322, 25, '#343434', 'center', 700)
   const shown = plan.entries.filter(entry => !entry.other)
   const shownWeight = shown.reduce((sum, entry) => sum + entry.value, 0) / plan.total
   const photo=portrait.image?Object.fromEntries(['person','title','source','url','author','license','licenseUrl','adaptation','sourceDigest','illustration'].map(key=>[key,portrait[key]])):null
   if(photo&&!photo.licenseUrl){const match=photo.license.match(/^CC BY(-SA)? ([0-9.]+)/);if(match)photo.licenseUrl=`https://creativecommons.org/licenses/by${match[1]?'-sa':''}/${match[2]}/`}
-  return pngCredits(canvas.toDataURL('image/png'),{owner,periodEnd:portfolio.snapshot.periodEnd,filing:portfolio.snapshot.filingUrl,sourceWarning:portfolio.snapshot.reconciliationWarning,scope:'Positions déclarées hors options ; poids sur le portefeuille admissible complet.',portrait:photo,entityLogo:entity.credit,visual:{displayed:{count:shown.length,weight:shownWeight},logos:logoReport},positions:plan.entries.map(({label,value,weight,count})=>({label,value,weight,count})),total:plan.total,currency:plan.currency})
+  return pngCredits(canvas.toDataURL('image/png'),{owner,periodEnd:portfolio.snapshot.periodEnd,filing:portfolio.snapshot.filingUrl,sourceWarning:portfolio.snapshot.reconciliationWarning,scope:'Positions déclarées hors options ; poids sur le portefeuille admissible complet.',portrait:photo,entityLogo:entity.credit,visual:{center:photo?'portrait':'filing-symbol',displayed:{count:shown.length,weight:shownWeight},logos:logoReport},positions:plan.entries.map(({label,value,weight,count})=>({label,value,weight,count})),total:plan.total,currency:plan.currency})
 }
 
 

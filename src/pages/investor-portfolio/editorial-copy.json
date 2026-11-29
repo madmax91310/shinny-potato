@@ -5,19 +5,14 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
-        4
-      ],
-      [
         1,
         2,
         3,
         4
+      ],
+      [
+        5,
+        6
       ],
       [
         5
@@ -26,19 +21,13 @@
         6
       ]
     ],
-    "text": "Chez ValueAct, les quatre premières lignes se tiennent dans moins de trois points. Ensemble, elles pèsent {5} du portefeuille déclaré de Mason Morfit 👀\n\n{context}. Visa arrive en tête à {1}, suivie d’Amazon ({2}), de Salesforce ({3}) et de Meta ({4}). Chacune répond à un usage différent, du paiement à la publicité en ligne, en passant par le commerce et les logiciels de vente.\n\nDerrière elles, on trouve aussi BlackRock ({6}) et Rocket Companies ({7}), deux entreprises qui touchent à l’argent par des métiers différents. L’une gère des placements, l’autre est notamment connue pour le crédit immobilier. Sur ce relevé, le principal effet de concentration vient du groupe de tête, où plusieurs lignes ont des poids voisins.\n\nSi vous deviez examiner un seul risque commun à ces quatre grandes lignes, lequel regarderiez-vous en premier ? 👇",
-    "short": "Chez ValueAct, Visa, Amazon, Salesforce et Meta pèsent ensemble {5} du 13F hors options de {quarter}. Visa mène à {1}. Quelle dépendance commune regarderiez-vous en premier ?"
+    "text": "On voit quatre gros noms chez ValueAct. Celui qui m’a fait regarder deux fois, c’est Rocket Companies 🏠\n\nLa tête du relevé est assez serrée. Visa pèse {1} et, avec Amazon, Salesforce et Meta, on arrive à {2}. Les quatre lignes ne font pas le même métier, même quand elles occupent presque la même place.\n\nJe me suis arrêté sur les deux suivantes. BlackRock ({4}) gère des placements. Rocket ({5}) est notamment connu pour ses crédits immobiliers américains. À elles deux, ces lignes pèsent {3} sur les {total} déclarés hors options au {quarter}. Une baisse des taux peut changer la donne pour les deux, par des chemins différents.\n\nPas un conseil financier.\n\nSi les taux baissent, laquelle de ces deux entreprises suivriez-vous d’abord ?",
+    "short": "Visa, Amazon, Salesforce et Meta pèsent {2} à elles quatre chez ValueAct ({quarter}, hors options). Derrière, BlackRock et Rocket totalisent {3}. Une société de gestion et un prêteur immobilier : lequel est le plus sensible aux taux ?\n\nPas un conseil financier."
   },
   "dorsey": {
     "picks": [
       [
         1
-      ],
-      [
-        2
-      ],
-      [
-        3
       ],
       [
         5
@@ -52,16 +41,39 @@
         3
       ]
     ],
-    "text": "La plus grosse ligne du relevé de Pat Dorsey vend des logiciels aux laboratoires pharmaceutiques. Veeva pèse {1}, devant AppLovin et Meta.\n\n{context}. Veeva aide les laboratoires à gérer des activités comme les essais cliniques. Royalty Pharma, à {4}, s’expose aussi à la pharma, en acquérant des droits sur les ventes de médicaments. Ensemble, ces deux lignes représentent {5}, avec deux manières très différentes de gagner de l’argent.\n\nEn face, AppLovin ({2}) et Meta ({3}) génèrent notamment des revenus publicitaires. Deux entreprises visibles sur nos écrans, et deux autres dont l’activité se joue souvent loin du grand public. Le rapprochement raconte davantage que le classement seul.\n\nEntre les logiciels des labos et la publicité en ligne, de quel côté iriez-vous chercher le premier indice de fragilité ?",
-    "short": "Veeva mène le 13F de Dorsey Asset Management à {1}. Avec Royalty Pharma, ces deux façons de s’exposer à la pharma pèsent {5} hors options en {quarter}. Quel modèle comprenez-vous le mieux ?"
+    "text": "💊 On peut investir dans la pharma sans chercher à deviner quel labo sortira le prochain médicament vedette.\n\nChez Dorsey Asset Management, Veeva ({1}) vend des logiciels dont les laboratoires se servent notamment pour suivre leurs essais. Royalty Pharma ({2}) achète des droits sur une partie des ventes de médicaments. L’une facture des outils, l’autre touche des redevances.\n\nCes deux lignes pèsent {3} du relevé de {total} hors options au {quarter}. AppLovin et Meta, qui gagnent notamment de l’argent avec la publicité, pèsent {4} ensemble. Deux paires qu’on ne remarquerait pas forcément en lisant la liste dans l’ordre.\n\nPas un conseil financier.\n\nVous trouveriez plus facile d’évaluer les logiciels des labos ou les droits sur leurs médicaments ?",
+    "short": "💊 Chez Dorsey Asset Management ({quarter}), Veeva et Royalty Pharma pèsent {3} hors options, contre {4} pour AppLovin et Meta. Logiciels de labos, redevances, pub : lequel de ces métiers connaissez-vous le mieux ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ]
+        ],
+        "greater": [
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "greater": [
+          [
+            4,
+            3
+          ]
+        ],
+        "text": "📱 AppLovin et Meta font pencher le relevé de Dorsey Asset Management du côté de la pub. À elles deux, elles pèsent {4} sur {total} hors options au {quarter}.\n\nDerrière ce chiffre, j’irais aussi voir ce que facturent Veeva et Royalty Pharma. Veeva vend des logiciels aux laboratoires, notamment pour suivre les essais cliniques. Royalty Pharma achète des droits sur des ventes de médicaments. Ensemble, les deux lignes pèsent {3}.\n\nPas un conseil financier.\n\nEntre le prix d’une pub et les ventes d’un médicament, lequel de ces chiffres sauriez-vous le mieux suivre ?",
+        "short": "📱 AppLovin et Meta pèsent {4} chez Dorsey ({quarter}, hors options), devant Veeva et Royalty Pharma ({3}). Le prix des pubs ou les ventes des médicaments : lequel surveilleriez-vous ?\n\nPas un conseil financier."
+      }
+    ]
   },
   "vinall": {
     "picks": [
       [
         1
-      ],
-      [
-        2
       ],
       [
         3
@@ -71,11 +83,24 @@
         3
       ],
       [
+        2
+      ],
+      [
         4
       ]
     ],
-    "text": "Ce qui m’a surpris dans le relevé de Robert Vinall, c’est la place de deux entreprises liées à l’économie de la voiture d’occasion. Carvana et Credit Acceptance représentent ensemble {4} de la valeur déclarée hors options.\n\n{context}. Carvana ({1}) vend des voitures d’occasion en ligne. Credit Acceptance ({3}) intervient dans le financement automobile. Les deux peuvent être sensibles à la santé du marché de l’occasion, même si un vendeur et un prêteur font face à des risques différents.\n\nMeta compte aussi pour {2}, et Interactive Brokers pour {5}. Il suffit donc de rapprocher quelques lignes pour faire apparaître une exposition que le nom de la première, pris tout seul, ne dit pas.\n\nQuand deux métiers différents dépendent en partie du même marché, est-ce que vous les comptez ensemble en regardant votre propre portefeuille ?",
-    "short": "Carvana et Credit Acceptance pèsent {4} du 13F hors options de RV Capital en {quarter}. L’une vend des voitures d’occasion, l’autre finance des achats automobiles. Deux métiers, un risque commun ?"
+    "text": "🚗 Un concessionnaire vend la voiture. Quelqu’un doit aussi financer l’achat.\n\nChez RV Capital, on retrouve ces deux métiers à travers Carvana ({1}) et Credit Acceptance ({2}). Carvana revend des véhicules d’occasion. Credit Acceptance finance notamment des acheteurs qui trouvent plus difficilement un prêt auto ailleurs.\n\nAdditionnées, ces deux lignes pèsent {3}, devant Meta à {4}. Dans les {total} déclarés hors options au {quarter}, il y a aussi Interactive Brokers ({5}). C’est un autre métier de la finance, avec des clients qui empruntent ou passent des ordres pour investir, dans un tout autre contexte.\n\nPas un conseil financier.\n\nDans l’auto d’occasion, vous surveilleriez d’abord les prix à la revente ou les impayés sur les crédits ?",
+    "short": "🚗 Deux métiers autour de l’auto d’occasion pèsent {3} chez RV Capital au {quarter}, hors options : le vendeur Carvana et le prêteur Credit Acceptance. Vous regarderiez d’abord les prix des voitures ou les impayés ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "greater": [
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    ]
   },
   "marks": {
     "picks": [
@@ -91,13 +116,10 @@
       ],
       [
         3
-      ],
-      [
-        4
       ]
     ],
-    "text": "Le premier nom du relevé d’Oaktree m’a fait lever un sourcil : TORM, une compagnie maritime qui transporte des produits pétroliers, pèse {1}.\n\n{context}. Dans le relevé associé à Howard Marks, TORM devance Expand Energy ({2}), un producteur de gaz naturel. Ces deux lignes représentent {3} à elles seules, avec des revenus sensibles à des facteurs différents. Le prix du gaz compte pour le producteur, tandis que les tarifs de transport comptent pour l’armateur.\n\nPlus loin, on trouve Garrett Motion ({4}), qui fabrique notamment des turbocompresseurs, et le producteur d’or AngloGold Ashanti ({5}). Le relevé donne donc un bon aperçu de plusieurs métiers liés à des biens physiques, des navires aux pièces automobiles.\n\nDans ce duo de tête, qu’est-ce qui vous semblerait le plus difficile à suivre au fil des trimestres, les prix du gaz ou les tarifs du fret ?",
-    "short": "TORM et Expand Energy pèsent {3} du 13F hors options d’Oaktree en {quarter}. Une compagnie maritime et un producteur de gaz. Lequel de ces deux métiers vous semble le plus facile à suivre ?"
+    "text": "🚢 Quand le gaz monte, ça ne dit pas combien rapporte un trajet en pétrolier.\n\nC’est le détail que j’ai remarqué dans le relevé hors options d’Oaktree au {quarter}. TORM pèse {1} et transporte surtout des produits pétroliers raffinés. Expand Energy, à {2}, est un producteur de gaz naturel. À deux, elles représentent {3} sur {total}, mais les tarifs des navires et le prix du gaz peuvent s’écarter.\n\nOn trouve aussi Garrett Motion à {4}. L’entreprise vend notamment des turbocompresseurs aux constructeurs automobiles. Trois lignes qui touchent à l’énergie ou au transport, avec des revenus qui répondent à des marchés différents.\n\nPas un conseil financier.\n\nPortrait détouré · kellywritershouse · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File:Howard_Marks_2.17.12_(cropped).jpg\n\nEntre une flotte de navires et des puits de gaz, quel modèle sauriez-vous le mieux suivre ?",
+    "short": "🚢 TORM transporte des produits pétroliers, Expand Energy produit du gaz. Les deux font {3} chez Oaktree ({quarter}, hors options). Vous suivriez le fret ou le gaz ?\n\nPas un conseil financier.\nPortrait détouré · kellywritershouse · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File:Howard_Marks_2.17.12_(cropped).jpg"
   },
   "watsa": {
     "picks": [
@@ -112,15 +134,23 @@
         2
       ],
       [
-        3
-      ],
-      [
         5,
         7
       ]
     ],
-    "text": "Pour mesurer la place de l’or dans le relevé de Fairfax, je commencerais par deux noms : Equinox Gold et Eldorado Gold. Ces deux producteurs représentent {3} de la valeur déclarée hors options.\n\n{context}. Equinox pèse {1}, Eldorado {2}. Une mine dépend du prix auquel elle vend son or, mais aussi de ce qu’elle dépense pour l’extraire. Même si les entreprises exploitent des sites différents, une variation du métal peut se répercuter sur les deux lignes.\n\nKraft Heinz pèse {4}. Les deux classes d’actions Under Armour totalisent {5} de leur côté. Le relevé associé à Prem Watsa couvre donc d’autres activités, mais les deux producteurs d’or ont ensemble un poids que peu de lignes peuvent compenser.\n\nSi le cours de l’or se retournait, regarderiez-vous d’abord le poids des deux minières ou les coûts d’extraction propres à chacune ?",
-    "short": "Equinox Gold et Eldorado Gold représentent {3} du 13F hors options de Fairfax en {quarter}. Pour comprendre ce poids, regarderiez-vous d’abord le cours de l’or ou les coûts des mines ?"
+    "text": "🪙 Deux minières aurifères pèsent {3} dans le relevé de Fairfax.\n\nEquinox Gold ({1}) et Eldorado Gold ({2}) ont chacune leurs mines, leurs coûts et leurs projets. Quand l’once d’or monte, il faut encore savoir ce qu’il en coûte pour la sortir de terre. C’est ce qui change quand on passe du métal aux actions des producteurs.\n\nSur les {total} déclarés hors options au {quarter}, il y a aussi un autre regroupement moins visible : les deux classes d’Under Armour pèsent {4} ensemble. Une même entreprise sur deux lignes, à côté de deux entreprises différentes qui vendent le même métal.\n\nPas un conseil financier.\n\nPortrait détouré · C. R. Selvakumar · CC BY 3.0\nhttps://commons.wikimedia.org/wiki/File:Prem_Watsa.jpg\n\nPour vous exposer à l’or, vous passeriez par des producteurs ou directement par le métal ?",
+    "short": "🪙 Equinox et Eldorado pèsent {3} chez Fairfax ({quarter}, hors options). Leurs coûts miniers comptent aussi. Vous préféreriez détenir l’or ?\n\nPas un conseil financier.\nPortrait détouré · C. R. Selvakumar · CC BY 3.0\nhttps://commons.wikimedia.org/wiki/File:Prem_Watsa.jpg",
+    "variants": [
+      {
+        "ranges": [
+          [
+            3,
+            0.35,
+            0.55
+          ]
+        ]
+      }
+    ]
   },
   "gavin-baker": {
     "picks": [
@@ -131,19 +161,41 @@
         2
       ],
       [
-        3
-      ],
-      [
-        4
-      ],
-      [
         2,
         3,
-        4
+        4,
+        5
       ]
     ],
-    "text": "Dans le relevé de Gavin Baker, SpaceX pèse {1}. C’est presque deux fois le poids réuni des trois lignes suivantes 👀\n\n{context}. Derrière SpaceX, Atreides déclare Astera Labs à {2}, Meta à {3} et Cerebras à {4}. Ensemble, ces trois positions représentent {5}. Astera travaille sur les connexions entre composants de centres de données, tandis que Cerebras conçoit des puces de calcul. Chez SpaceX, on retrouve les lancements et l’accès à Internet par satellite.\n\nC’est l’écart de taille qui retient mon attention. Même avec plusieurs entreprises de technologie en haut du relevé, une variation chez SpaceX a beaucoup plus d’effet sur la valeur déclarée qu’un mouvement de même ampleur chez l’une des trois suivantes.\n\nEst-ce que la variété des activités de SpaceX changerait votre façon de voir le poids de cette seule ligne ?",
-    "short": "SpaceX pèse {1} du 13F hors options d’Atreides en {quarter}. Astera Labs, Meta et Cerebras totalisent {5}. À partir de quel poids commenceriez-vous à suivre une ligne de près ?"
+    "text": "🚀 Combien de lignes faut-il additionner pour rattraper SpaceX chez Atreides ? Les quatre suivantes n’y suffisent pas.\n\nAu {quarter}, SpaceX représente {1} des {total} déclarés hors options. Astera Labs ({2}) vient ensuite. Le nom est moins familier : l’entreprise conçoit des composants qui aident les puces à communiquer dans les centres de données. Astera, Meta, Cerebras et Ciena réunies pèsent {3}.\n\nDans un relevé comme celui-là, je commencerais par distinguer ce que rapporte déjà chaque activité de ce que le cours suppose pour la suite. Une petite différence dans les hypothèses prend vite de la place quand une ligne pèse aussi lourd.\n\nPas un conseil financier.\n\nPour juger SpaceX, vous chercheriez d’abord à comprendre Starlink ou l’économie des lancements ?",
+    "short": "🚀 SpaceX pèse {1} chez Atreides au {quarter}, devant les quatre lignes suivantes réunies ({3}). Tout est calculé sur le relevé hors options. Quelle information vous manquerait pour évaluer une ligne aussi lourde ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "greater": [
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    ]
   },
   "einhorn": {
     "picks": [
@@ -151,21 +203,34 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
         2,
         3
       ],
       [
-        5
+        2
+      ],
+      [
+        3
       ]
     ],
-    "text": "La ligne qui ressort chez DME Capital est un constructeur de maisons. Green Brick Partners, à {1}, pèse à elle seule plus que les deux positions suivantes réunies.\n\n{context}. Dans ce relevé associé à David Einhorn, Fluor ({2}) intervient sur des projets d’ingénierie et de construction, et Core Natural Resources ({3}) produit du charbon. Ensemble, ces deux lignes pèsent {4}. On trouve aussi l’assureur Brighthouse Financial à {5}.\n\nLe logement donne un point de départ pour comprendre le relevé. Si les conditions de financement des acheteurs changent, ce qui arrive à Green Brick compte davantage pour l’ensemble qu’un mouvement comparable sur une plus petite ligne. Pour autant, les autres grandes positions n’ont pas toutes les mêmes clients ni les mêmes coûts.\n\nAvec une entreprise de construction résidentielle aussi haut dans la liste, vous suivriez quoi de plus près : les taux des prêts ou le rythme des ventes ?",
-    "short": "Green Brick Partners, constructeur de maisons, pèse {1} du 13F hors options de DME Capital en {quarter}, contre {4} pour Fluor et Core Natural Resources réunies. Quel indicateur logement suivriez-vous ?"
+    "text": "🏠 Le plus gros nom sur ce relevé vend des maisons. Il s’appelle Green Brick Partners.\n\nSa ligne pèse {1} chez DME Capital au {quarter}, sur {total} de positions hors options. Fluor ({3}) travaille sur de grands projets d’ingénierie. Core Natural Resources ({4}) produit du charbon. Même ensemble, ces deux titres pèsent {2}, en dessous de Green Brick.\n\nCe que je regarderais chez le constructeur, c’est le prix de la mensualité pour l’acheteur. Si les crédits restent chers, il faut parfois baisser les prix ou offrir des conditions de financement pour continuer à vendre. Tout ne se joue pas dans le nombre de maisons en chantier.\n\nPas un conseil financier.\n\nSi vous suiviez Green Brick, vous regarderiez ses marges ou ses ventes en premier ?",
+    "short": "🏠 Green Brick, qui construit des maisons, pèse {1} des positions hors options de DME Capital au {quarter}. Fluor et Core Natural Resources pèsent {2} ensemble. Qu’est-ce qui vous ferait changer d’avis sur un constructeur ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ]
+        ],
+        "greater": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
   },
   "halvorsen": {
     "picks": [
@@ -173,22 +238,17 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
         1,
         2,
         3
       ],
       [
-        4
+        4,
+        5
       ]
     ],
-    "text": "Dans le relevé de Viking Global, la plus grosse ligne reste sous 6 %. Même en réunissant les trois premières, on arrive à {4} de la valeur déclarée, avec trois métiers très différents.\n\n{context}. TSMC fabrique des puces pour d’autres entreprises et représente {1}. Visa, à {2}, fournit un réseau de paiement. Air Products, à {3}, fournit des gaz industriels. JPMorgan vient ensuite à {5}.\n\nUne forte baisse chez TSMC resterait visible, mais son effet direct serait limité par le poids de la ligne. Quand on regarde les premières positions, la question intéressante est celle des risques que plusieurs entreprises pourraient partager, même en travaillant dans des secteurs différents.\n\nVous commenceriez par comparer ces entreprises une par une, ou par chercher ce qui pourrait les faire bouger ensemble ?",
-    "short": "TSMC, Visa et Air Products pèsent ensemble {4} du 13F hors options de Viking Global en {quarter}. La première ligne est à {1}. Quel risque pourrait faire bouger ces trois métiers ensemble ?"
+    "text": "Il faut additionner TSMC, Visa et Air Products pour arriver à {2} chez Viking. Trois métiers, trois lignes de tête, et une part du relevé qui reste assez modeste.\n\nLa première, TSMC, pèse {1} au {quarter}. Les gaz industriels d’Air Products se retrouvent dans les chaînes de fabrication de clients très différents. Visa, elle, dépend des paiements. Plus bas, JPMorgan et Fortive pèsent {3} à elles deux.\n\nSur {total} de positions déclarées hors options, les trois premières lignes me disent où commencer à lire. Pour voir où un même risque se répète, je regarderais aussi ce que font les entreprises plus bas dans la liste.\n\nPas un conseil financier.\n\nVous commenceriez par les plus gros titres ou vous regrouperiez d’emblée les lignes par métier ? 👇",
+    "short": "Chez Viking, TSMC, Visa et Air Products totalisent {2} du relevé hors options au {quarter}. La première ligne pèse {1}. Avec des poids aussi serrés, vous liriez le portefeuille titre par titre ou par secteur ?\n\nPas un conseil financier."
   },
   "gerstner": {
     "picks": [
@@ -196,21 +256,22 @@
         1
       ],
       [
-        2
+        3
+      ],
+      [
+        6
       ],
       [
         1,
+        3,
+        6
+      ],
+      [
         2
-      ],
-      [
-        4
-      ],
-      [
-        5
       ]
     ],
-    "text": "On s’attend à voir Nvidia en haut du relevé d’Altimeter. Ce qui m’a arrêté, c’est le poids de Cerebras juste derrière : {2}, contre {1} pour Nvidia.\n\n{context}. Les deux concepteurs de puces représentent ensemble {3}. TSMC ({4}), qui fabrique des puces pour d’autres entreprises, et CoreWeave ({5}), qui loue de la puissance de calcul, illustrent deux autres maillons de cette chaîne dans le relevé associé à Brad Gerstner.\n\nCela fait plusieurs noms, mais une partie de leur activité dépend de la demande pour du calcul. Les comparer permet de se demander où une variation de cette demande se ferait sentir en premier.\n\nLe T2 est le dernier relevé validé. Les deux totaux du dépôt suivant divergent.\n\nEntre la conception des puces, leur fabrication et la location des machines, quel maillon prendriez-vous le temps de mieux comprendre ?",
-    "short": "T2 2026, dernier relevé validé d’Altimeter : Nvidia et Cerebras pèsent {3} du 13F hors options. Quel maillon du calcul vous intrigue le plus, la conception, la fabrication ou la location ?"
+    "text": "💻 Nvidia, Cerebras et TSMC ont toutes les trois un pied dans les puces. Elles n’y gagnent pas leur argent de la même manière.\n\nAu {quarter}, ces trois lignes pèsent {4} des {total} déclarés hors options par Altimeter. Nvidia ({1}) conçoit notamment les GPU des centres de données. Cerebras ({2}) fabrique des systèmes autour d’une puce de la taille d’une galette de silicium. Et TSMC ({3}) fabrique des puces pour ses clients.\n\nMeta pèse {5} à côté. Là, on passe du côté d’une entreprise qui achète du calcul pour ses propres services. C’est ce qui m’intéresse ici : un même thème peut se retrouver chez le fabricant, chez le fournisseur et chez le client.\n\nLes poids viennent des lignes SEC. Leur somme, options incluses, est inférieure de 344 388 $ à la page de garde.\n\nPas un conseil financier.\n\nDans cette chaîne, quel métier vous paraît le plus difficile à remplacer ? 👇",
+    "short": "💻 Nvidia, Cerebras et TSMC pèsent {4} des positions hors options d’Altimeter au {quarter}. Trois noms, trois rôles dans le calcul. Lequel iriez-vous étudier en premier ?\n\nPas un conseil financier."
   },
   "gayner": {
     "picks": [
@@ -226,30 +287,31 @@
       [
         2,
         3
-      ],
-      [
-        4
-      ],
-      [
-        5
       ]
     ],
-    "text": "Le haut du relevé de Markel change de visage dès qu’on rassemble deux lignes. Une classe Alphabet arrive en tête à {1}, mais les deux classes Berkshire Hathaway réunies atteignent {4}.\n\n{context}. Dans ce relevé associé à Tom Gayner, Berkshire figure avec une classe A à {2} et une classe B à {3}. Le visuel conserve les deux titres, exactement comme la déclaration, alors que les additionner dans le texte aide à mesurer le poids du même émetteur.\n\nDeere ({5}) et Amazon ({6}) donnent un peu de contexte : même mises ensemble, ces deux lignes représentent moins que les deux classes de Berkshire. C’est le genre d’écart que l’ordre des lignes permet facilement de manquer.\n\nDans vos propres relevés, commencez-vous par regarder le poids de chaque titre ou par rapprocher ceux qui appartiennent à la même entreprise ?",
-    "short": "Les deux classes de Berkshire Hathaway pèsent {4} du 13F hors options de Markel en {quarter}. La première ligne, une classe Alphabet, pèse {1}. Vous regarderiez d’abord les titres ou les émetteurs ?"
+    "text": "À première vue, Alphabet est en tête chez Markel. Additionne deux lignes et le classement par entreprise change.\n\nLes actions A de Berkshire pèsent {2}, et les B {3}. Les deux classes ont des caractéristiques différentes, dont les droits de vote, mais restent des actions du même groupe. Ensemble, elles atteignent {4}, devant Alphabet ({1}).\n\nC’est sur {total} de positions déclarées hors options au {quarter}. Les deux classes ont leur place dans le détail, surtout si on veut savoir quel titre est détenu. Pour mesurer le poids économique de Berkshire, je trouve plus parlant de refaire l’addition à côté.\n\nPas un conseil financier.\n\nQuand vous regardez un relevé, vous faites ce regroupement dès le début ? 👇",
+    "short": "Deux classes, une entreprise. Les actions A et B de Berkshire pèsent {4} ensemble chez Markel, devant Alphabet ({1}). Relevé {quarter}, hors options. Vous lisez d’abord les lignes ou les groupes ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ]
+        ],
+        "greater": [
+          [
+            4,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "tepper": {
     "picks": [
       [
         1
-      ],
-      [
-        2
-      ],
-      [
-        3
-      ],
-      [
-        6
       ],
       [
         1,
@@ -260,8 +322,8 @@
         7
       ]
     ],
-    "text": "Micron arrive devant Amazon dans le relevé d’Appaloosa. Ajoutez TSMC et Nvidia à Micron, et ces trois noms représentent {5} de la valeur déclarée hors options.\n\n{context}. Dans le relevé associé à David Tepper, Micron ({1}) produit des mémoires, TSMC ({3}) fabrique des puces pour ses clients et Nvidia ({4}) en conçoit. Amazon, à {2}, reste une grosse ligne à part entière.\n\nOn trouve aussi un ETF d’actions sud-coréennes à {6}. Il donne accès à plusieurs entreprises à travers une seule ligne. Pour savoir si certaines s’ajoutent à l’exposition aux puces, il faudrait regarder le contenu du fonds à la même date.\n\nQuand un ETF se glisse parmi les grandes lignes, vous regardez d’abord son poids ou les entreprises auxquelles il vous expose ?",
-    "short": "Micron, TSMC et Nvidia pèsent {5} du 13F hors options d’Appaloosa en {quarter}. Un ETF d’actions sud-coréennes figure aussi à {6}. Iriez-vous vérifier quelles entreprises il contient ?"
+    "text": "💾 Je me suis arrêté sur la ligne Corée dans le relevé d’Appaloosa. Un ETF glissé parmi des actions de fabricants de puces, ça vaut le coup d’ouvrir la fiche.\n\nMicron est la première ligne à {1}. Avec TSMC et Nvidia, les trois positions représentent {2} hors options au {quarter}. Le relevé fait {total} au total. L’ETF iShares MSCI South Korea, à {3}, ajoute un panier d’actions coréennes dont l’exposition précise dépend de sa composition à la date étudiée.\n\nJe garderais donc deux chiffres : le poids de ces trois titres en direct, puis celui des entreprises de semi-conducteurs qu’on retrouve éventuellement à l’intérieur du panier. Ça évite d’attribuer au secteur tout le poids de l’ETF.\n\nPas un conseil financier.\n\nPortrait détouré · Appaloosa Management · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File%3ADavid_Tepper_01.jpg\n\nQuand vous avez un ETF régional et des actions en direct, vous faites le calcul jusqu’aux entreprises ?",
+    "short": "💾 Micron, TSMC et Nvidia font {2} chez Appaloosa ({quarter}, hors options). À côté, l’ETF Corée pèse {3}. Vous ouvririez sa fiche pour vérifier les doublons ?\n\nPas un conseil financier.\nPortrait détouré · Appaloosa Management · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File%3ADavid_Tepper_01.jpg"
   },
   "ackman": {
     "picks": [
@@ -281,8 +343,8 @@
         8
       ]
     ],
-    "text": "👀 Il y a un chiffre qui saute aux yeux dans le relevé associé à Bill Ackman : une ligne pèse {1}, davantage qu’Uber, Amazon, Microsoft et Meta réunis ({2}).\n\n{context}. La première ligne correspond à des actions ordinaires de Pershing Square Inc détenues par Pershing Square Partner Group. C’est la société cotée du groupe. La déclaration valorise ces actions autour de {amount1}, une somme distincte des actifs gérés par Pershing Square.\n\nHoward Hughes ({3}) apporte une exposition à l’immobilier et Restaurant Brands ({4}) à la restauration rapide. Même avec ces activités différentes, la taille de la première ligne joue beaucoup : une variation de 30 % sur cette seule position représenterait, toutes choses égales par ailleurs, environ {shock1} de la valeur du relevé hors options.\n\nPerso, avec une ligne qui pèse autant, je me demanderais comment je réagirais si elle perdait 30 %. Et vous, vous dormiriez bien ? 👇",
-    "short": "Dans le 13F de Pershing Square Inc publié au titre de {quarter}, les actions ordinaires de Pershing Square Inc pèsent {1} hors options. Uber, Amazon, Microsoft et Meta réunis pèsent {2}. Vous dormiriez bien avec ce poids ?"
+    "text": "👀 Il y a un chiffre qui saute aux yeux dans le relevé de Pershing Square Inc. signé par Bill Ackman : une seule ligne pèse {1}.\n\nAu 3ᵉ trimestre 2026, les positions déclarées représentaient {total} hors options, dont {amount1} en actions ordinaires de Pershing Square Inc. 🤑\n\nCes actions sont détenues directement par Pershing Square Partner Group, LLC. Pershing Square Inc. est la société cotée qui englobe Pershing Square Capital Management, la société qui gère les fonds. Le relevé rassemble les positions déclarées par Pershing Square Inc. pour son groupe et les gérants inclus.\n\nPour te donner une idée, Uber, Amazon, Microsoft et Meta pèsent {2} à elles quatre. Même en les additionnant, on reste en dessous de la première ligne 😅\n\nCe que je trouve intéressant, c’est qu’à côté de ces grands noms, on retrouve aussi de l’immobilier avec Howard Hughes ({3}) et de la restauration rapide avec Restaurant Brands ({4}). Il y a plusieurs secteurs, mais quand une seule action pèse un tiers du relevé, la moindre grosse baisse sur cette ligne se ressent sur l’ensemble.\n\nPerso, même avec une grosse conviction, je me demande comment je réagirais si une action qui pèse aussi lourd dans mon portefeuille perdait 30 %.\n\nPas un conseil financier.\n\nPortrait détouré · Senate Democrats · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File%3ABill_Ackman_%2826410186110%29_%28cropped%29.jpg\n\nEt vous, avec un portefeuille comme celui-là, vous dormiriez bien ? 👇",
+    "short": "👀 Chez Pershing Square Inc. ({quarter}, hors options), {1} est en actions ordinaires détenues par Pershing Square Partner Group. À l’aise avec ce poids ?\n\nPas un conseil financier.\nPortrait détouré · Senate Democrats · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File%3ABill_Ackman_%2826410186110%29_%28cropped%29.jpg"
   },
   "berkshire": {
     "picks": [
@@ -303,25 +365,49 @@
       [
         4,
         10
-      ],
-      [
-        5
       ]
     ],
-    "text": "Trois noms familiers dépassent la moitié de la valeur du relevé de Berkshire Hathaway : Apple, American Express et Coca-Cola. À eux trois, ils pèsent {4}.\n\n{context}. Apple représente {1}, American Express {2} et Coca-Cola {3}. Deux classes Alphabet totalisent {5}, tandis que Bank of America pèse {6}. L’écart entre Apple et chacune de ces lignes est particulièrement visible quand on les compare en pourcentage.\n\nLe relevé permet de voir ce qui pèserait sur la valeur des titres déclarés si une des grandes lignes chutait. Pour se faire une idée de Berkshire dans son ensemble, il faudrait aussi regarder ses entreprises détenues directement et ses autres actifs.\n\nEntre ces trois marques, laquelle vous semble la plus difficile à évaluer sur plusieurs années ?",
-    "short": "Apple, American Express et Coca-Cola pèsent {4} du 13F hors options de Berkshire Hathaway en {quarter}. Apple seule représente {1}. Laquelle vous paraît la plus difficile à évaluer sur plusieurs années ?"
+    "text": "🍎 Apple, American Express et Coca-Cola dépassent la moitié du relevé de Berkshire à elles trois.\n\nApple arrive à {1}, American Express à {2} et Coca-Cola à {3}. Ça fait {4} des {total} déclarés hors options au {quarter}. Un fabricant de produits grand public, un réseau de paiement et un groupe de boissons peuvent peser très lourd sans dépendre exactement des mêmes achats.\n\nPlus bas, un autre calcul vaut le coup. Alphabet apparaît sur deux lignes, classe A et classe C. Ensemble, elles pèsent {5}. À l’échelle du groupe, la position est donc plus grosse que Coca-Cola, même si aucune des deux lignes ne la dépasse seule.\n\nPas un conseil financier.\n\nChez Berkshire, quel groupe iriez-vous lire au-delà des trois noms qui prennent le plus de place ?",
+    "short": "🍎 Apple, American Express et Coca-Cola pèsent {4} du relevé hors options de Berkshire au {quarter}. Et les deux classes d’Alphabet, prises ensemble, pèsent {5}. Lequel de ces chiffres vous surprend le plus ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            4,
+            10
+          ]
+        ],
+        "greater": [
+          [
+            5,
+            3
+          ]
+        ],
+        "ranges": [
+          [
+            4,
+            0.5,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "cathie-wood": {
     "picks": [
-      [
-        1
-      ],
-      [
-        2
-      ],
-      [
-        3
-      ],
       [
         1,
         2
@@ -331,10 +417,26 @@
         4,
         6,
         8
+      ],
+      [
+        1
+      ],
+      [
+        2
       ]
     ],
-    "text": "Tesla et SpaceX attirent l’œil dans le relevé d’ARK. Quatre lignes liées à la génomique ou à l’analyse de données médicales pèsent pourtant davantage qu’elles deux réunies.\n\n{context}. Tesla représente {1} et SpaceX {2}, soit {4} ensemble. En face, Tempus AI, Twist Bioscience, 10x Genomics et CRISPR Therapeutics totalisent {5}. Tempus AI ({3}) utilise notamment des données cliniques et moléculaires. Twist fabrique de l’ADN synthétique, tandis que CRISPR Therapeutics travaille sur l’édition génétique.\n\nLe rapprochement change ce qu’on voit au premier coup d’œil. Ces entreprises ont des activités et des risques différents, mais les mettre côte à côte montre la place que peuvent prendre les sciences du vivant sans qu’un seul de leurs noms arrive en tête.\n\nQuel domaine prendriez-vous le temps de mieux comprendre ici, le spatial ou les technologies liées au vivant ?",
-    "short": "Tesla et SpaceX pèsent {4} du 13F hors options d’ARK en {quarter}. Tempus AI, Twist, 10x Genomics et CRISPR Therapeutics totalisent {5}. Quelle activité vous donne le plus envie de creuser ?"
+    "text": "🧬 Tesla et SpaceX accrochent l’œil chez ARK. Mais quatre titres liés à la santé et aux sciences de la vie pèsent davantage à eux seuls.\n\nTesla ({3}) et SpaceX ({4}) totalisent {1} au {quarter}. En face, Tempus AI, Twist Bioscience, 10x Genomics et CRISPR Therapeutics pèsent {2} sur les {total} déclarés hors options.\n\nLes quatre ne font pas la même chose. Tempus travaille sur les données de santé. Twist fabrique notamment de l’ADN synthétique, 10x vend des outils d’analyse des cellules et CRISPR Therapeutics développe des traitements. Je trouve ce regroupement plus parlant que de les mettre toutes sous la même étiquette « tech ».\n\nPas un conseil financier.\n\nPortrait détouré · Caroline Wood · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:Cathie_Wood_ARK_Invest_Photo.jpg\n\nLaquelle de ces activités vous donnerait envie de creuser, les outils de recherche ou les traitements eux-mêmes ?",
+    "short": "🧬 Tempus, Twist, 10x et CRISPR Therapeutics pèsent {2} chez ARK ({quarter}, hors options). Plus que Tesla et SpaceX ({1}). Quel métier vous intrigue ?\n\nPas un conseil financier.\nPortrait détouré · Caroline Wood · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:Cathie_Wood_ARK_Invest_Photo.jpg",
+    "variants": [
+      {
+        "greater": [
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "thiel": {
     "picks": [
@@ -342,46 +444,59 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
+        3,
         4
       ],
       [
-        2,
-        3
+        2
+      ],
+      [
+        5
       ]
     ],
-    "text": "Amazon et un producteur de pétrole et de gaz se retrouvent presque au même poids dans le relevé de Thiel Macro. Amazon représente {2}, et Vista Energy {3}.\n\n{context}. La ligne la plus importante est un ETF de semi-conducteurs, à {1}. Les deux lignes suivantes, Amazon et Vista Energy, représentent {5} ensemble. Vistra, qui produit et vend de l’électricité, pèse {4}. Les deux noms se ressemblent, avec des activités distinctes.\n\nLe relevé associe donc un panier d’entreprises des puces à plusieurs titres individuels. Une forte variation du cours de Vista Energy se sentirait directement, alors que le mouvement d’une seule entreprise détenue via l’ETF dépendrait aussi de son poids dans le fonds.\n\nPour un relevé aussi concentré, à quel moment iriez-vous regarder sous le capot de l’ETF ?",
-    "short": "Thiel Macro déclare un ETF de semi-conducteurs à {1} en {quarter}. Amazon et Vista Energy pèsent ensemble {5} hors options. Que regarderiez-vous en premier derrière cet ETF ?"
+    "text": "Cinq lignes chez Thiel Macro, dont une qui contient à elle seule tout un panier de titres.\n\nL’ETF iShares sur les semi-conducteurs pèse {1} au {quarter}. En additionnant Vista Energy et Vistra, on arrive à {2}. Les noms se ressemblent. Le premier produit du pétrole et du gaz, notamment en Argentine. Le second produit et vend de l’électricité aux États-Unis.\n\nLe relevé hors options représente {total}. Amazon y pèse {3} et Microsoft {4}. C’est le genre de relevé où j’irais ouvrir la fiche de l’ETF avant de me faire une idée du nombre d’entreprises auxquelles on est exposé.\n\nPas un conseil financier.\n\nPortrait détouré · Dan Taylor · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File%3APeter_Thiel_%282014%29.jpg\n\nVous commenceriez par regarder ce que contient l’ETF ou par comprendre ces deux entreprises d’énergie ?",
+    "short": "Cinq lignes chez Thiel Macro ({quarter}, hors options). L’ETF de puces pèse {1}, les deux énergéticiens {2}. Vous ouvririez quelle fiche en premier ?\n\nPas un conseil financier.\nPortrait détouré · Dan Taylor · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File%3APeter_Thiel_%282014%29.jpg"
   },
   "loeb": {
     "picks": [
       [
-        1
-      ],
-      [
         2
       ],
       [
-        3
+        1
       ],
       [
-        1,
-        3
+        3,
+        6
       ],
       [
-        4
-      ],
-      [
+        4,
         7
+      ],
+      [
+        3
       ]
     ],
-    "text": "Entre Meta et Nvidia, le relevé de Third Point place un assureur qu’on voit moins souvent dans les discussions sur les portefeuilles : Unum Group.\n\n{context}. Meta est à {1}, Unum à {2} et Nvidia à {3}. Unum fournit notamment des assurances incapacité et invalidité via les employeurs. Pour te donner une idée, Meta et Nvidia pèsent ensemble {4}, et Unum représente à lui seul plus de la moitié de ce poids.\n\nPlus bas, CRH ({5}) fournit des matériaux de construction, et Flex ({6}) fabrique des produits pour le compte d’autres entreprises. L’assureur au deuxième rang change la manière de lire un haut de portefeuille où les deux noms les plus connus sont des groupes technologiques.\n\nQuand une entreprise moins commentée approche le poids de la première ligne, est-ce que ça vous donne envie de commencer vos recherches par elle ?",
-    "short": "Unum Group, assureur, pèse {2} du 13F hors options de Third Point en {quarter}, entre Meta ({1}) et Nvidia ({3}). Quel chiffre regarderiez-vous d’abord pour comprendre Unum ?"
+    "text": "Un assureur se glisse entre Meta et Nvidia chez Third Point 👀\n\nMeta pèse {2}. Juste derrière, Unum atteint {1}. L’entreprise vend notamment des assurances invalidité par l’intermédiaire des employeurs. Le nombre et le coût des demandes d’indemnisation comptent dans ce métier. Ce sont d’autres chiffres que ceux qu’on surveille chez Meta.\n\nNvidia et Microsoft pèsent {3} ensemble au {quarter}. Sur les {total} déclarés hors options, il y a aussi CRH et Flex, {4} à elles deux. L’un vend des matériaux de construction, l’autre fabrique des produits pour le compte de ses clients.\n\nPas un conseil financier.\n\nSi vous deviez creuser Unum, vous commenceriez par les primes encaissées ou par les demandes d’indemnisation ?",
+    "short": "Meta pèse {2} chez Third Point au {quarter}, mais son premier poursuivant est Unum, un assureur spécialisé dans les avantages sociaux ({1}). Positions hors options. Qu’est-ce que vous iriez vérifier chez l’assureur ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    ]
   },
   "aschenbrenner": {
     "picks": [
@@ -389,20 +504,36 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
         2,
         3,
         4,
         5
+      ],
+      [
+        3,
+        4
       ]
     ],
-    "text": "Imaginez ouvrir un relevé et découvrir qu’un seul titre représente {1} des positions déclarées hors options. Chez Situational Awareness, ce titre est SharonAI.\n\n{context}. SharonAI propose de la capacité de calcul. CleanSpark ({2}) et IREN ({3}) font partie des quatre lignes restantes, qui totalisent {4}. La différence est telle qu’une baisse de 30 % de SharonAI, si les autres positions restaient stables, enlèverait environ {shock1} à la valeur hors options du relevé.\n\nCe poids a beaucoup d’importance pour comprendre le chiffre total. Pour mesurer l’exposition économique du fonds dans son ensemble, il faudrait aussi connaître ce qui se trouve hors du périmètre déclaré ici.\n\nVous commenceriez par étudier SharonAI en détail ou par chercher à comprendre ce que ce relevé laisse hors champ ?",
-    "short": "SharonAI représente {1} du 13F hors options de Situational Awareness en {quarter}. Les quatre autres lignes pèsent {4} ensemble. Quel renseignement vous manquerait avant d’interpréter cette concentration ?"
+    "text": "👀 Plus de quatre dollars sur cinq sont sur SharonAI dans le relevé de Situational Awareness.\n\nSharonAI fournit de la capacité de calcul pour l’intelligence artificielle. À elle seule, cette action pèse {1}, sur {total} de positions hors options au {quarter}. Les quatre autres titres se partagent {2}.\n\nParmi eux, IREN et Bitdeer pèsent ensemble {3}. Tous deux ont des activités liées au calcul et à son infrastructure, même si leurs activités et leurs clients ne se confondent pas. Le nombre de lignes suffit à lire le relevé en quelques secondes. Pour comprendre ce qu’on risque, je voudrais aussi savoir qui paie réellement pour cette capacité.\n\nPas un conseil financier.\n\nAvant de mettre autant de poids sur SharonAI, quelle question poseriez-vous sur ses clients ?",
+    "short": "👀 SharonAI pèse {1} du relevé hors options de Situational Awareness au {quarter}. Les quatre autres lignes se partagent {2}. Avant d’accepter un tel poids, quelle question poseriez-vous sur les clients ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 5,
+        "ranges": [
+          [
+            1,
+            0.8,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "li-lu": {
     "picks": [
@@ -418,18 +549,34 @@
       [
         2,
         3
-      ],
-      [
-        1,
-        2,
-        3
-      ],
-      [
-        4
       ]
     ],
-    "text": "PDD Holdings apparaît en tête du relevé de Himalaya Capital. Mais si on rapproche les deux classes Alphabet juste derrière, le groupe de Google représente {4} de la valeur hors options.\n\n{context}. PDD, le groupe de commerce en ligne derrière Pinduoduo et Temu, pèse {1}. Les deux lignes Alphabet pèsent {2} et {3}. Elles restent distinctes dans le relevé et sur le visuel. Ensemble avec PDD, elles représentent {5}.\n\nBerkshire Hathaway arrive ensuite à {6}. Le premier rang par titre et le premier poids par entreprise racontent ici deux histoires différentes, alors qu’il suffit d’additionner deux lignes pour passer de l’une à l’autre.\n\nQuand deux classes d’actions d’un même groupe figurent dans votre portefeuille, est-ce que vous leur fixez une limite commune ?",
-    "short": "PDD figure en tête du 13F de Himalaya en {quarter} à {1}. Les deux classes Alphabet totalisent {4} hors options. Vous mesurez votre exposition par titre ou par entreprise ?"
+    "text": "Quel est le premier groupe chez Himalaya ? Si tu regardes seulement la plus grosse ligne, tu répondras PDD, la maison mère de Temu et de Pinduoduo.\n\nPDD pèse {1} au {quarter}. Juste derrière se trouvent deux titres Alphabet : {2} en classe A et {3} en classe C. Les droits de vote diffèrent. Les deux titres restent exposés à la même entreprise, et ensemble ils pèsent {4} sur les {total} déclarés hors options.\n\nC’est le genre de relevé où le classement change selon la question qu’on pose. Pour savoir quelle ligne est la plus grosse, je lis la colonne telle quelle. Pour savoir quel groupe pèse le plus, je regroupe d’abord ses classes.\n\nPas un conseil financier.\n\nPortrait détouré · Joi (Joichi Ito) · CC BY 3.0\nhttps://commons.wikimedia.org/wiki/File:LiLuJI1.jpg\n\nDans vos propres suivis, vous mettez les différentes classes dans une même case ? 👇",
+    "short": "Chez Himalaya ({quarter}, hors options), PDD mène à {1}. Les deux classes d’Alphabet atteignent {4} ensemble. Regroupez-vous les classes ?\n\nPas un conseil financier.\nPortrait détouré · Joi (Joichi Ito) · CC BY 3.0\nhttps://commons.wikimedia.org/wiki/File:LiLuJI1.jpg",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "greater": [
+          [
+            4,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "gates-trust": {
     "picks": [
@@ -440,23 +587,16 @@
         2
       ],
       [
-        3
-      ],
-      [
-        4
-      ],
-      [
         1,
-        2,
+        2
+      ],
+      [
         3,
         4
-      ],
-      [
-        5
       ]
     ],
-    "text": "Un chemin de fer arrive presque à égalité avec Berkshire Hathaway dans le relevé du Gates Foundation Trust. Canadian National pèse {2}, tout près des {1} de Berkshire.\n\n{context}. Caterpillar ({3}) et Waste Management ({4}) complètent le groupe de tête. Ensemble, les quatre noms représentent {5}. Deere, qui fabrique notamment du matériel agricole, ajoute encore {6}.\n\nCe qui me frappe dans cette liste, c’est la place de métiers qu’on rencontre dans la vie quotidienne ou dans la chaîne qui apporte les produits jusqu’à nous : le fret, les engins et la collecte des déchets. Un ralentissement de la construction, par exemple, ne toucherait pas forcément ces entreprises de la même manière.\n\nDe ces métiers très concrets, du rail à la collecte de déchets, lequel vous semble le plus difficile à remplacer ?",
-    "short": "Canadian National ({2}) talonne Berkshire ({1}) dans le 13F hors options du Gates Foundation Trust en {quarter}. Quel indicateur suivriez-vous pour comprendre le poids de ce chemin de fer ?"
+    "text": "🚆 On voit le Canadian National tout près de Berkshire dans le relevé du Gates Foundation Trust. Il y a un deuxième chemin vers le fret ferroviaire : Berkshire possède BNSF.\n\nCanadian National pèse {2} en direct et Berkshire {1}. Ensemble, les deux lignes font {3} sur {total} de positions déclarées hors options au {quarter}. Chez Berkshire, le rail côtoie notamment l’assurance et l’énergie. On ne peut donc pas attribuer tout ce poids au fret.\n\nCaterpillar et Waste Management représentent aussi {4} à elles deux. Entre les chantiers, les marchandises et les déchets, il y a beaucoup d’activité qui se passe loin des écrans.\n\nPas un conseil financier.\n\nPortrait détouré · Lukasz Kobus / Commission européenne · CC BY 4.0\nhttps://commons.wikimedia.org/wiki/File%3ABill_Gates_-_2023_-_P062021-967902_%28cropped%29.jpg\n\nSi vous vouliez suivre le rail, vous préféreriez regarder un exploitant en direct ou un groupe qui possède aussi d’autres métiers ?",
+    "short": "🚆 Berkshire et le Canadian National pèsent {3} chez Gates Foundation Trust ({quarter}, hors options). BNSF ou CN, quel réseau suivriez-vous ?\n\nPas un conseil financier.\nPortrait détouré · Lukasz Kobus / Commission européenne · CC BY 4.0\nhttps://commons.wikimedia.org/wiki/File%3ABill_Gates_-_2023_-_P062021-967902_%28cropped%29.jpg"
   },
   "terry-smith": {
     "picks": [
@@ -464,50 +604,44 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
         2,
         3
       ],
       [
-        4
-      ],
-      [
+        4,
         5
       ]
     ],
-    "text": "Chez Fundsmith, la première ligne fabrique des instruments de laboratoire. Waters pèse {1}, mais Visa et Mastercard réunies atteignent {4} du relevé.\n\n{context}. Visa représente {2} et Mastercard {3}. Les deux fournissent des réseaux de paiement. À côté de Waters, on trouve Veeva ({5}), qui fournit des logiciels aux laboratoires, et Stryker ({6}), qui vend du matériel médical. Les chiffres sont ceux de la déclaration SEC, dont le total diffère de celui du fournisseur.\n\nCe relevé se lit bien par paires. Quand on sépare les lignes, aucune des deux cartes de paiement n’arrive devant Waters. Quand on les rapproche, on voit davantage la place d’un métier commun. Il reste à se demander quels risques seraient effectivement partagés par les deux réseaux.\n\nVous rapprocheriez Visa et Mastercard dans vos calculs, ou regarderiez-vous surtout ce qui distingue leurs réseaux ?",
-    "short": "Waters mène le 13F de Fundsmith en {quarter} à {1}. Les deux réseaux Visa et Mastercard atteignent {4} hors options. SEC. Les compteriez-vous ensemble pour mesurer vos risques ?"
+    "text": "💳 Visa et Mastercard sont juste derrière Waters dans le relevé de Fundsmith. Une fois réunies, elles passent devant.\n\nLes deux réseaux pèsent {2}, contre {1} pour Waters, qui fournit des instruments d’analyse aux laboratoires. Veeva et Stryker, à {3} ensemble, touchent aussi à la santé, via les logiciels et le matériel médical. Il y a donc plusieurs façons de rapprocher ces lignes qui se suivent.\n\nLe dépôt de Fundsmith donne {total} hors options au {quarter}. Je reprends le total du dépôt SEC : le fournisseur affiche un autre montant pour le relevé.\n\nPas un conseil financier.\n\nQuand vous détenez deux réseaux comme Visa et Mastercard, vous les suivez comme deux lignes distinctes ou comme une même exposition aux paiements ?",
+    "short": "💳 Visa et Mastercard pèsent {2} hors options chez Fundsmith au {quarter}, devant Waters ({1}). Deux marques qui partagent le métier de réseau de paiement. Vous les suivez ensemble quand vous regardez vos expositions ?\n\nPas un conseil financier."
   },
   "pabrai": {
     "picks": [
       [
-        1
+        1,
+        3
       ],
       [
         2
-      ],
-      [
-        3
       ],
       [
         4
-      ],
-      [
-        1,
-        2
-      ],
-      [
-        1,
-        3
       ]
     ],
-    "text": "Quatre lignes suffisent à lire tout le relevé de Dalal Street hors options. Deux d’entre elles, Warrior Met Coal et Transocean, en concentrent {5}.\n\n{context}. Warrior Met Coal ({1}) produit du charbon utilisé en sidérurgie et Alpha Metallurgical Resources ({3}) travaille aussi dans ce domaine. Ensemble, ces deux producteurs pèsent {6}. Transocean ({2}) intervient dans le forage en mer. Kaspi, qui combine notamment paiements et commerce en ligne, représente {4}.\n\nC’est un cas où compter les lignes donne peu d’informations sur la répartition : on voit quatre noms, mais les deux plus gros déterminent une grande partie de la sensibilité du relevé. Et deux entreprises partagent un débouché dans l’acier.\n\nArriveriez-vous à suivre un relevé de quatre positions si une seule évolution du marché du charbon en touchait potentiellement deux ?",
-    "short": "Warrior Met Coal et Transocean pèsent {5} du 13F hors options de Dalal Street en {quarter}. Deux des quatre lignes sont liées au charbon sidérurgique. Vous regarderiez d’abord le poids ou le métier ?"
+    "text": "Quatre lignes chez Dalal Street. Il suffit d’en rapprocher deux pour voir que plus de la moitié du relevé touche au charbon utilisé dans la sidérurgie.\n\nWarrior Met Coal et Alpha Metallurgical Resources pèsent ensemble {1}. Transocean ({2}) loue et exploite des appareils de forage en mer. Les trois entreprises sont liées aux matières premières, mais chez le foreur, le prix des contrats et l’utilisation des appareils comptent autant que la matière extraite.\n\nSur les {total} hors options au {quarter}, la quatrième ligne est Kaspi.kz ({3}). Là, on change de décor : paiements, commerce en ligne et services financiers au Kazakhstan.\n\nPas un conseil financier.\n\nEntre des mines, une flotte de forage et une plateforme de paiement, lequel de ces métiers vous donnerait le plus de mal à évaluer ?",
+    "short": "Warrior Met Coal et Alpha pèsent {1} chez Dalal Street, Transocean {2}. Derrière les quatre lignes du {quarter} hors options, trois touchent à l’extraction. Vous iriez ouvrir les comptes du foreur ou ceux des producteurs ?\n\nPas un conseil financier.",
+    "variants": [
+      {
+        "count": 4,
+        "ranges": [
+          [
+            1,
+            0.5,
+            1
+          ]
+        ]
+      }
+    ]
   },
   "hohn": {
     "picks": [
@@ -518,11 +652,40 @@
         2
       ],
       [
-        3
-      ],
-      [
+        3,
         4
       ],
+      [
+        1,
+        2
+      ]
+    ],
+    "text": "✈️ Un fabricant de moteurs et un réseau de paiement pèsent à eux deux plus de la moitié du relevé de TCI.\n\nGE Aerospace est à {1}, Visa à {2}. Ensemble, elles font {4} sur {total} hors options au {quarter}. La première peut facturer de l’entretien pendant la vie d’un moteur. La seconde touche une rémunération quand les flux passent par son réseau.\n\nDerrière, Moody’s et S&P Global représentent {3}. Elles sont notamment connues pour leurs notes de crédit, qui servent à évaluer la capacité d’un emprunteur à rembourser. Là encore, pour comprendre la ligne, je regarderais à quel moment le client revient et ce qu’il paie.\n\nPas un conseil financier.\n\nPortrait détouré · FCDO · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File:Chris_Hohn_GFSS_2023.jpg\n\nEntre entretenir un moteur et faire passer un paiement, quel métier vous paraît le plus facile à suivre sur dix ans ?",
+    "short": "GE Aerospace et Visa font {4} chez TCI ({quarter}, hors options). Moody’s et S&P Global ajoutent {3}. Quel métier creuseriez-vous ?\n\nPas un conseil financier.\nPortrait détouré · FCDO · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File:Chris_Hohn_GFSS_2023.jpg",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "ranges": [
+          [
+            4,
+            0.5,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "baker-bros": {
+    "picks": [
       [
         1,
         2
@@ -530,31 +693,6 @@
       [
         3,
         4
-      ],
-      [
-        5
-      ]
-    ],
-    "text": "Un fabricant de moteurs d’avion et un réseau de paiement représentent ensemble {5} du relevé de TCI. GE Aerospace pèse {1} et Visa {2}.\n\n{context}. Juste derrière, Moody’s ({3}) et S&P Global ({4}) portent ensemble {6}. Les deux publient notamment des notes sur la capacité d’entreprises et d’autres emprunteurs à rembourser leur dette. Le chemin de fer Canadian Pacific Kansas City représente {7}.\n\nOn peut lire ces positions comme un ensemble de grands métiers, avec une concentration à deux niveaux. Les deux premières lignes ont un poids élevé avec des activités très différentes, et les deux suivantes ont une activité en commun qui mérite d’être examinée ensemble.\n\nQuelle paire étudieriez-vous d’abord, celle qui pèse le plus ou celle dont les métiers se ressemblent le plus ?",
-    "short": "GE Aerospace et Visa pèsent {5} du 13F TCI hors options en {quarter}. Moody’s et S&P Global totalisent {6}. Quelle paire regarderiez-vous d’abord pour comprendre la concentration ?"
-  },
-  "baker-bros": {
-    "picks": [
-      [
-        1
-      ],
-      [
-        2
-      ],
-      [
-        3
-      ],
-      [
-        4
-      ],
-      [
-        1,
-        2
       ],
       [
         1,
@@ -563,8 +701,8 @@
         4
       ]
     ],
-    "text": "Il y a plusieurs façons de s’exposer aux médicaments contre le cancer. Dans le relevé de Baker Bros. Advisors, deux des trois premières positions, BeOne Medicines et Revolution Medicines, travaillent dans ce domaine.\n\n{context}. Incyte, qui développe notamment des traitements anticancéreux, arrive en tête à {1}. BeOne pèse {2}, Revolution Medicines {3}. Juste après, Kodiak Sciences ({4}) travaille sur des traitements de maladies de la rétine. Ces quatre titres totalisent {6}.\n\nUn résultat d’essai clinique peut compter beaucoup pour une ligne. Regarder la part de chaque société aide à mesurer ce qui se passerait si un seul programme connaissait un revers. Il faudrait ensuite examiner quels traitements et quelles aires médicales se recoupent.\n\nSi vous aviez ce relevé sous les yeux, commenceriez-vous par regarder les maladies ciblées ou l’état d’avancement des traitements ?",
-    "short": "Incyte, BeOne, Revolution Medicines et Kodiak Sciences pèsent {6} du 13F hors options de Baker Bros. en {quarter}. Pour les comparer, vous regarderiez d’abord les maladies ciblées ou les essais ?"
+    "text": "🧪 Même quand quatre lignes sont des biotechs, elles ne racontent pas toutes la même histoire.\n\nIncyte et BeOne Medicines pèsent {1} ensemble chez Baker Bros. Advisors. Les deux vendent notamment des traitements en oncologie. Revolution Medicines travaille elle aussi sur des traitements contre le cancer, tandis que Kodiak Sciences développe des traitements pour la rétine. Ces deux lignes ajoutent {2}.\n\nLes quatre pèsent {3} sur les {total} déclarés hors options au {quarter}. Pour lire ces lignes, j’aimerais savoir quelle part dépend déjà de produits vendus et quelle part repose encore sur les résultats des essais. Le mot « biotech » couvre ces deux situations.\n\nPas un conseil financier.\n\nVous commenceriez votre lecture avec une société qui vend déjà ses médicaments ou avec un dossier qui dépend encore de ses essais ?",
+    "short": "🧪 Incyte, BeOne, Revolution Medicines et Kodiak pèsent {3} chez Baker Bros. Advisors ({quarter}, hors options). Même en biotech, oncologie et rétine n’ont pas les mêmes moteurs. Quel dossier iriez-vous lire ?\n\nPas un conseil financier."
   },
   "icahn": {
     "picks": [
@@ -575,36 +713,18 @@
         2
       ],
       [
-        3
-      ],
-      [
         1,
         2
       ],
       [
-        4
+        3
       ]
     ],
-    "text": "Deux lignes concentrent {4} du relevé de Carl Icahn : des parts d’Icahn Enterprises et des actions CVR Energy.\n\n{context}. Les parts d’Icahn Enterprises représentent {1}. CVR Energy, qui exploite notamment des raffineries, pèse {2}. CVR Partners, producteur d’engrais, apparaît séparément à {3}, et Centuri, qui intervient sur des infrastructures de réseaux, à {5}.\n\nLe cumul des deux premières lignes mesure leur place dans la table SEC. Pour savoir ce qu’elles ont en commun économiquement, il faudrait également regarder les participations détenues par les sociétés elles-mêmes. Deux lignes portant des noms différents peuvent partager des risques.\n\nAvec un relevé de ce type, iriez-vous lire d’abord le détail de la première société ou les liens entre les deux premières lignes ?",
-    "short": "Icahn Enterprises et CVR Energy représentent {4} du 13F hors options de Carl Icahn en {quarter}. Pour mesurer les risques partagés, qu’iriez-vous vérifier dans les participations de ces sociétés ?"
+    "text": "Deux grosses parts peuvent être liées autrement que par leurs secteurs. Le relevé de Carl C. Icahn en donne un exemple.\n\nIcahn Enterprises pèse {1} et CVR Energy {2}. Ces deux lignes représentent {3} des {total} déclarés hors options au {quarter}. CVR Energy est aussi une participation d’Icahn Enterprises. Le détail contient enfin CVR Partners ({4}), qui produit des engrais azotés et a des liens capitalistiques avec CVR Energy.\n\nLes poids restent ceux des titres déclarés. Pour mesurer l’exposition économique au raffinage ou aux engrais, il faudrait ouvrir les comptes des groupes et regarder qui détient quoi. Je n’essaierais pas de tirer ce chiffre du donut seul.\n\nPas un conseil financier.\n\nVous commenceriez avec les comptes de la société de tête ou ceux de chaque filiale ?",
+    "short": "Deux titres pèsent {3} du relevé déclaré par Carl C. Icahn au {quarter}, hors options : Icahn Enterprises et CVR Energy. Il existe aussi un lien capitalistique entre eux. Où commenceriez-vous pour lire cette exposition ?\n\nPas un conseil financier."
   },
   "laffont": {
     "picks": [
-      [
-        1
-      ],
-      [
-        2
-      ],
-      [
-        5
-      ],
-      [
-        8
-      ],
-      [
-        10
-      ],
       [
         1,
         2,
@@ -613,14 +733,17 @@
         10
       ],
       [
-        3
+        1
       ],
       [
-        4
+        5
+      ],
+      [
+        10
       ]
     ],
-    "text": "Si on lit le relevé de Coatue par métier, cinq des dix premières lignes font ressortir la place des semi-conducteurs. TSMC, Micron, Lam Research, Broadcom et Applied Materials pèsent ensemble {6}.\n\n{context}. TSMC fabrique des puces et pèse {1}. Micron est spécialisée dans les mémoires ({2}), tandis que Lam Research ({3}) et Applied Materials ({5}) fournissent des équipements pour la fabrication. Broadcom représente {4}. Microsoft ({7}) et Meta ({8}) ont aussi une place importante dans le relevé associé à Philippe Laffont.\n\nCes métiers n’ont pas tous les mêmes clients. Une variation des investissements dans les usines de puces peut cependant se répercuter sur plusieurs lignes, et leur poids cumulé donne une idée de l’enjeu.\n\nVous regarderiez en priorité les fabricants de puces, leurs fournisseurs de machines ou les clients qui utilisent les puces ?",
-    "short": "TSMC, Micron, Lam Research, Broadcom et Applied Materials pèsent {6} du 13F hors options de Coatue en {quarter}. Quel maillon des semi-conducteurs étudieriez-vous d’abord ?"
+    "text": "Il y a des entreprises qui vendent les puces, et d’autres qui vendent les machines pour les fabriquer. On trouve les deux chez Coatue.\n\nTSMC ({2}) fabrique pour ses clients. Micron vend de la mémoire. Lam Research ({3}) et Applied Materials ({4}) vendent des équipements utilisés dans les usines. Ajoute Broadcom et ces cinq lignes arrivent à {1} sur les {total} déclarés hors options au {quarter}.\n\nPour moi, c’est là que la liste devient intéressante. Une commande de puces et un investissement pour augmenter la capacité de l’usine ne se passent ni au même endroit ni au même moment. Une même industrie peut donner des chiffres assez différents à suivre.\n\nPas un conseil financier.\n\nSi vous deviez en choisir un, vous regarderiez le vendeur de puces ou le fournisseur de machines ?",
+    "short": "TSMC, Micron, Lam Research, Broadcom et Applied Materials pèsent {1} chez Coatue au {quarter}, hors options. Il y a des fabricants de puces et des vendeurs de machines. Vous préféreriez vendre les puces ou les outils ?\n\nPas un conseil financier."
   },
   "renaissance": {
     "picks": [
@@ -628,12 +751,6 @@
         1
       ],
       [
-        2
-      ],
-      [
-        3
-      ],
-      [
         1,
         2,
         3
@@ -644,7 +761,30 @@
         4
       ]
     ],
-    "text": "Plus de trois mille lignes hors options et une première position à {1} : le relevé de Renaissance Technologies oblige à changer d’échelle.\n\n{context}. Micron arrive devant AMD ({2}) et United Therapeutics ({3}), une société pharmaceutique. Même mises ensemble, les trois premières lignes ne représentent que {4}. Si on rapproche Micron, AMD et Intel, on arrive à {5} du relevé.\n\nUn visuel qui regroupe les titres montre surtout la place des lignes restantes. Pour comprendre la composition, je regarderais aussi quels titres se ressemblent parmi ces petites lignes. Leur nombre, tout seul, ne dit pas comment elles évolueraient en même temps.\n\nPar où commenceriez-vous avec autant de lignes, les plus lourdes ou les expositions qu’on retrouve plusieurs fois ?",
-    "short": "Micron, AMD et United Therapeutics pèsent {4} du 13F hors options de Renaissance Technologies en {quarter}. Plus de trois mille lignes figurent au relevé. Comment commenceriez-vous à les lire ?"
+    "text": "💾 La plus grosse ligne du relevé de Renaissance pèse à peine {1}. C’est Micron.\n\nIl y a {total} de positions déclarées hors options au {quarter}. Les trois premières lignes n’en représentent que {2}. Et si on prend Micron, AMD et Intel, qui touchent toutes trois aux semi-conducteurs, ces lignes pèsent {3} ensemble. Le nom de la première ligne ne résume donc pas à lui seul la place des puces.\n\nJe regarderais d’abord quelles activités reviennent en additionnant des lignes plus petites. C’est aussi ce qui donne du sens à la grosse part « Autres » du visuel : il reste beaucoup de titres hors du cercle des plus gros, et cette part n’est pas une seule position.\n\nPas un conseil financier.\n\nPortrait détouré · Gleuschk · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File:Jim_Simons_at_MSRI.jpg\n\nFace à un relevé aussi fourni, vous classeriez d’abord les titres par métier ou vous iriez lire les premières lignes une par une ?",
+    "short": "💾 Micron mène chez Renaissance à {1} ({quarter}, hors options). Avec AMD et Intel, les trois pèsent {3}. Vous liriez les lignes par taille ou par métier ?\n\nPas un conseil financier.\nPortrait détouré · Gleuschk · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File:Jim_Simons_at_MSRI.jpg",
+    "variants": [
+      {
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2,
+            3
+          ]
+        ],
+        "ranges": [
+          [
+            1,
+            0,
+            0.025
+          ]
+        ]
+      }
+    ]
   }
 }

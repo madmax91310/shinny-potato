@@ -1,5 +1,5 @@
 """Prepare reusable, licensed cutouts from the existing verified portrait registry.
-No search-image discovery or invented faces. Missing permission/identity/model => initials.
+No search-image discovery or invented faces. Missing permission/identity/model => understated graphic.
 A source digest changes only when the original local photo or provenance changes.
 """
 import hashlib
@@ -48,6 +48,7 @@ def refresh():
         historical = slug in ENTITIES and illustration.get('person') == source.get('person') and illustration.get('nature') == 'historical-association' and bool(illustration.get('associationSource'))
         if historical:
             metadata.update(person=illustration['person'], illustration=illustration)
+        # Preserve the digest of previously reviewed cutouts.
         metadata['status'] = 'initials'
         metadata['reason'] = 'Portrait non validé : '+metadata['resolutionError'] if metadata.get('resolutionError') else 'Réutilisation non documentée pour ce portrait.'
         if slug in ENTITIES and not historical:
@@ -115,6 +116,8 @@ def refresh():
                     metadata = {**retained, 'reason': f'Dernier détourage valide conservé : {error}'}
                 else:
                     metadata['reason'] = f'Détourage indisponible : {error}'
+        if metadata['status'] == 'initials':
+            metadata['status'] = 'fallback'
         result[slug] = metadata
         print(slug, metadata['status'], metadata.get('reason') or '')
     content = json.dumps(result, ensure_ascii=False, indent=2) + '\n'

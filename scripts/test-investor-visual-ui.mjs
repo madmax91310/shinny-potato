@@ -8,6 +8,8 @@ import { choose } from './card-selection.mjs'
 import { observeInvestorCanvas } from './investor-canvas-audit.mjs'
 import { cash, publicationPlan, portfolioOwner } from '../src/pages/investor-portfolio/publication.js'
 import { INVESTORS,normalizePortfolio,buildTweet } from '../src/pages/investor-portfolio/data.js'
+import { editorialCopy } from '../src/pages/investor-portfolio/editorial.js'
+import parseTweet from 'twitter-text/dist/parseTweet.js'
 const base=process.env.INVESTOR_VISUAL_URL || 'http://127.0.0.1:4310/shinny-potato/'
 const out=process.env.INVESTOR_VISUAL_OUT || 'test-artifacts/investor-visual-ui'
 const remote=base.startsWith('https:')
@@ -31,6 +33,12 @@ try {
    if(!baseline) await page.waitForFunction(text=>document.querySelector('#ip-draft')?.value===text,buildTweet(portfolio))
    const report={slug,width,investor:portfolio.identity.displayName,entity:portfolio.identity.entityName,period:portfolio.snapshot.periodEnd,
     review:reviews.find(row=>row.data.identity.slug===slug),source:portfolio.sourceUrl}
+   if (!baseline && !portfolio.problem) {
+    const copy = editorialCopy(portfolio)
+    assert.equal(copy.status, 'reviewed', slug)
+    report.shortLength = parseTweet(copy.short).weightedLength
+    assert(report.shortLength <= 280, `${slug}: version courte de ${report.shortLength} caractères pondérés`)
+   }
    if(width<700)await page.getByRole('button',{name:'Aperçu',exact:true}).click()
    const downloadButton=page.getByRole('button',{name:'⬇️ Télécharger le PNG',exact:true})
    if(portfolio.problem) {
@@ -75,13 +83,11 @@ try {
       const boxes=await page.evaluate(()=>window.investorCanvasLettering)
       const plan=publicationPlan(portfolio)
       const owner=portfolioOwner(portfolio)
-      const initials=owner.match(/[\p{L}\p{N}]+/gu)?.slice(0,3).map(word=>word[0]).join('').toLocaleUpperCase('fr-FR')
       const quarter=Math.ceil(Number(portfolio.snapshot.periodEnd.slice(5,7))/3)
       const expected=[owner,`Portefeuille · T${quarter} ${portfolio.snapshot.periodEnd.slice(0,4)}`,
         ...plan.entries.flatMap(row=>[...row.box.lines,row.percent]),
-        `Valeur déclarée hors options · ${cash(plan.total,plan.currency)}`,'Épargnant Libre']
+        `Valeur déclarée hors options · ${cash(plan.total,plan.currency)}`,'Épargnant libre']
       const actual=boxes.map(box=>box.text)
-      if(actual[2]===initials) {actual.splice(2,1); report.monogram=true}
       assert.deepEqual(actual,expected,`${slug}: texte du PNG`)
       for (const row of plan.entries) {
         assert(!/https?:|portrait détouré|CUSIP|\b\d+\/\d+\b/i.test(row.label) && (!row.cusip || !row.label.includes(row.cusip)),
