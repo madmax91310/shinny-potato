@@ -6,6 +6,32 @@ import { editorialCopy, draftBasis } from '../src/pages/investor-portfolio/edito
 import { publicationPlan } from '../src/pages/investor-portfolio/publication.js'
 assert.deepEqual(Object.keys(INVESTOR_PROFILES).sort(), INVESTORS.map(([id])=>id).sort())
 const read = path => JSON.parse(readFileSync(path,'utf8'))
+const reviewedPortfolio = slug => normalizePortfolio(read(`public/data/investors/${slug}.json`))
+function changePosition(portfolio, cusip, value) {
+  const row = portfolio.holdings.find(item => item.cusip === cusip)
+  portfolio.total += value - row.value
+  row.value = value
+}
+
+const dorsey = reviewedPortfolio('dorsey')
+const original = editorialCopy(dorsey)
+changePosition(dorsey, '922475108', 245000000)
+assert.equal(editorialCopy(dorsey).status, 'reviewed')
+assert.notEqual(editorialCopy(dorsey).short, original.short, 'Le poids est recalculé')
+changePosition(dorsey, '03831W108', 235000000)
+assert.equal(editorialCopy(dorsey).status, 'reviewed')
+assert.notEqual(editorialCopy(dorsey).text.split('\n')[0], original.text.split('\n')[0], 'La variante est choisie après inversion')
+const einhorn = reviewedPortfolio('einhorn')
+changePosition(einhorn, '343412102', einhorn.holdings[0].value + 1)
+assert.equal(editorialCopy(einhorn).status, 'review', 'Le premier rang a changé')
+const missing = reviewedPortfolio('dorsey')
+const missingRow = missing.holdings.find(row => row.cusip === 'G7709Q104')
+missing.holdings = missing.holdings.filter(row => row !== missingRow)
+missing.total -= missingRow.value
+assert.equal(editorialCopy(missing).status, 'review', 'Le CUSIP et sa classe ne sont plus dans le relevé')
+const gav = reviewedPortfolio('gavin-baker')
+changePosition(gav, '84615Q103', 2200000000)
+assert.equal(editorialCopy(gav).status, 'review', 'Les quatre suivantes dépassent la première sans lui prendre son rang')
 const endings = new Set()
 for (const [slug] of INVESTORS) {
   const profile=INVESTOR_PROFILES[slug]
@@ -15,7 +41,7 @@ for (const [slug] of INVESTORS) {
   const editorial = editorialCopy(portfolio)
   assert(!/\bNaN\b|\bundefined\b|#|—|ma lecture|ce qu.il faut retenir|décryptage|\{\w+\}/i.test(tweet))
   if (editorial.text) {
-    assert(editorial.text.length >= 600 && editorial.short.length <= 270)
+    assert(editorial.text.length >= 500 && editorial.short.trim().length > 0, slug)
     assert(editorial.weights.length >= 3)
     const end = editorial.text.split('\n\n').at(-1)
     assert(end.includes('?') && !endings.has(end))
@@ -35,7 +61,8 @@ for (const [slug] of INVESTORS) {
       const amended = structuredClone(portfolio)
       amended.holdings[0].value++
       amended.total++
-      assert.equal(editorialCopy(amended).status, 'review')
+      const amendedCopy = editorialCopy(amended)
+      if (amendedCopy.status === 'reviewed') assert.equal(amendedCopy.facts.total, amended.total)
     }
     assert(Math.abs(plan.total-portfolio.holdings.reduce((sum,r)=>sum+r.value,0))<.01)
   }

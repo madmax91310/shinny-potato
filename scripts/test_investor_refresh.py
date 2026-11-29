@@ -546,7 +546,7 @@ class PublicationTests(unittest.TestCase):
         self.git('config', 'user.name', 'Isolated regression')
         (self.root / 'scripts').mkdir()
         for name in ['update-investor-13f.py', 'producer_report_contract.py',
-                     'producer_report_plans.py', 'observation_rebase_guard.py',
+                     'producer_report_plans.py', 'observation_rebase_guard.py', 'sec_transport.py',
                      'validate-investor-publication.py', 'commit-validated-data.sh',
                      'data_publication.py', 'stage_validated_projections.py']:
             shutil.copyfile(self.source / name, self.root / 'scripts' / name)

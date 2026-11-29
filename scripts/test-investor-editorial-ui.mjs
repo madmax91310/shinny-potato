@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { choose } from './card-selection.mjs'
 
 const base = process.env.INVESTOR_VISUAL_URL || 'http://127.0.0.1:4310/shinny-potato/'
@@ -22,7 +23,7 @@ try {
   await page.getByText(/Voir la version courte/).click()
   await page.getByRole('button', { name: 'Copier la version courte' }).click()
   const copied = await page.evaluate(() => navigator.clipboard.readText())
-  assert(copied.includes('Micron') && copied !== initial && copied.length <= 280)
+  assert(copied.includes('Micron') && copied !== initial && parseTweet(copied).weightedLength <= 280)
   assert.equal(await draft.inputValue(), initial)
   await page.getByLabel('Limite de caractères de ton compte X').fill('4000')
   await page.getByText('Le texte développé dépasse cette limite.', { exact: false }).waitFor({ state: 'hidden' })
@@ -63,6 +64,27 @@ try {
   await page.getByText(/Dernière tentative de collecte/).waitFor()
   assert.equal(await copy.isEnabled(), true)
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.getByRole('button', { name: 'Réglages', exact: true }).click()
+  await choose(page.getByLabel('Choisir un investisseur'), 'ackman')
+  await opening()
+  await page.waitForFunction(() => document.querySelector('#ip-draft')?.value.includes('Ackman'))
+  const longText = await draft.inputValue()
+  await copy.click()
+  await page.getByRole('button', { name: '✅ Copié', exact: true }).waitFor()
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), longText)
+  const shortSection = page.locator('details').filter({ hasText: 'Voir la version courte' })
+  await shortSection.locator('summary').click()
+  const shortText = await shortSection.locator('p').first().innerText()
+  await shortSection.getByRole('button', { name: 'Copier la version courte' }).click()
+  await page.waitForFunction(text => navigator.clipboard.readText().then(value => value === text), shortText)
+  await page.evaluate(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', { value: () => Promise.reject(new DOMException('Denied', 'NotAllowedError')) })
+    document.execCommand = () => false
+  })
+  await copy.click()
+  await page.getByRole('alert').filter({ hasText: 'Copie impossible' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: '✅ Copié', exact: true }).count(), 0)
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), shortText)
   console.log('Édition 13F sur mobile : versions X distinctes, copie, profils, persistance et révision après changement de relevé.')
 } finally {
   await browser.close()

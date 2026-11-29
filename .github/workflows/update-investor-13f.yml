@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'scripts/update-investor-13f.py'
+      - 'scripts/sec_transport.py'
       - 'scripts/test_investor_refresh.py'
       - 'scripts/test_investor_media.py'
       - 'scripts/refresh-investor-media.py'
@@ -107,7 +108,7 @@ jobs:
         with:
           path: ~/.u2net
           key: investor-cutout-u2netp-v1
-      - name: Prepare licensed portrait cutouts (fallback initials on failure)
+      - name: Prepare licensed portrait cutouts (fallback graphic on failure)
         continue-on-error: true
         run: |
           python -m pip install -c scripts/python-constraints.txt 'rembg[cpu]==2.0.69' pillow
