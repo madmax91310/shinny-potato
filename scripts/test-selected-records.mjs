@@ -69,7 +69,12 @@ try{
   assert(exposure.exposureRecords.isReady(id))
   await exposure.exposureRecords.load(id)
  }
- assert.equal(requests.length,beforeNonEquity,'gold and Bitcoin require no equity exposure fetch')
+ for(const id of ['crypto-btc','crypto-eth','crypto-tao','crypto-xrp']){
+  assert.equal(references[id].isin,undefined)
+  assert(exposure.exposureRecords.isReady(id))
+  assert.deepEqual(await exposure.exposureRecords.load(id),references[id])
+ }
+ assert.equal(requests.length,beforeNonEquity,'metals, crypto ETPs and direct crypto require no equity exposure fetch')
  const ids=Object.keys(references)
  fail=true
  await assert.rejects(exposure.exposureRecords.load(ids[0]))

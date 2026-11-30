@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { SAVINGS, newManualLine, validManualIdentity } from '../src/pages/dca-profiles/placements.js'
 import { ASSETS, PROFILES } from '../src/pages/dca-profiles/data.js'
 import { references, validateProfile, prepareProfile, MAX_EXPOSURE_POSITIONS } from '../src/pages/dca-profiles/engine.js'
-import { searchAssets, writeSaved, readSaved, migrateProfile } from '../src/pages/dca-profiles/management.js'
+import { assetKind, searchAssets, writeSaved, readSaved, migrateProfile } from '../src/pages/dca-profiles/management.js'
 import { importPortfolio, exportPortfolio } from '../src/pages/dca-profiles/portable-portfolios.js'
 import { publishedExposure, exposureView, exposureDisplay } from '../src/pages/dca-profiles/exposure.js'
 import { portfolioAnalytics, flowAllocation } from '../src/pages/dca-profiles/analytics.js'
@@ -29,6 +29,44 @@ for(const id of Object.keys(SAVINGS)){
  const e=publishedExposure([{asset:id,label:SAVINGS[id].name,weight:100,isin:''}],refs,'countries',now)
  assert.equal(e.neutralWeight,100);assert.equal(exposureView(e).eligible,0)
 }
+const directCryptos = [
+ ['crypto-btc', 'Bitcoin', 'BTC'],
+ ['crypto-eth', 'Ethereum', 'ETH'],
+ ['crypto-tao', 'Bittensor', 'TAO'],
+ ['crypto-xrp', 'XRP', 'XRP'],
+]
+const cryptoLines = directCryptos.map(([asset, name, ticker]) => {
+ const label = name === ticker ? name : `${name} (${ticker})`
+ assert.equal(ASSETS[asset][1], label)
+ assert.equal(references[asset].isin, undefined)
+ assert.equal(assetKind(asset), 'crypto')
+ assert(searchAssets(name).includes(asset))
+ assert(searchAssets(ticker).includes(asset))
+ return {asset,label,isin:'',weight:25,amount:50}
+})
+const cryptoProfile = {...profile,lines:cryptoLines}
+assert.deepEqual(validateProfile(cryptoProfile), [])
+assert(validateProfile({...cryptoProfile,lines:[{...cryptoLines[0],isin:references.btc.isin},...cryptoLines.slice(1)]}).length)
+const cryptoRecord = {id:'crypto',title:'Crypto',profile:cryptoProfile,field:'all',draft:''}
+assert.deepEqual(importPortfolio(exportPortfolio(cryptoRecord)).profile.lines, cryptoLines)
+const cryptoStorage = new Map()
+const cryptoStore = {getItem:key=>cryptoStorage.get(key)??null,setItem:(key,value)=>cryptoStorage.set(key,value)}
+writeSaved(cryptoStore, [cryptoRecord])
+assert.deepEqual(readSaved(cryptoStore)[0].profile.lines, cryptoLines)
+assert.equal(references.btc.isin, 'GB00BLD4ZL17')
+assert.equal(references.eth.isin, 'GB00BLD4ZM24')
+assert.deepEqual(validateProfile({...cryptoProfile,lines:[
+ {...cryptoLines[0],weight:50}, {asset:'btc',isin:references.btc.isin,label:references.btc.name,weight:50,amount:50},
+]}), [])
+const cryptoAnalytics = portfolioAnalytics(cryptoLines, refs, {}, now)
+assert.deepEqual(cryptoAnalytics.unavailable, [])
+for (const field of ['countries','sectors']) {
+ const exposure = cryptoAnalytics.exposures[field]
+ assert.equal(exposure.neutralWeight, 100)
+ assert.equal(exposureDisplay(exposure).missing, 0)
+ assert.deepEqual(exposure.neutralRows.map(row=>row.name), directCryptos.map(([,label])=>label))
+}
+assert.deepEqual(allocationRows(cryptoLines).map(row=>row.name), cryptoLines.map(line=>line.label))
 assert(searchAssets('developpement durable').includes('ldds'))
 assert(searchAssets('liquidites').includes('liquidites'))
 for(const field of ['countries','sectors']){
