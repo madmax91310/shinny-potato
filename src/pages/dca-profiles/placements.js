@@ -19,7 +19,7 @@ export const DIRECT_CRYPTOS = {
  'crypto-xrp': {name:'XRP', ticker:'XRP', emoji:'✕', aliases:['Ripple']},
 }
 export const DIRECT_CRYPTO_REFERENCES = Object.fromEntries(Object.entries(DIRECT_CRYPTOS).map(([id,r])=>[id,{
- name:r.name, tickers:[r.ticker], aliases:r.aliases, kind:'crypto', category:'Crypto en direct', outsideClassification:r.name,
+ name:r.name, tickers:[r.ticker], aliases:r.aliases ?? [], kind:'crypto', category:'Crypto en direct', outsideClassification:r.name,
 }]))
 
 // Reuse the selector's existing families; savings require only these precise additions.
