@@ -11,6 +11,17 @@ export const SAVINGS = {
 export const SAVINGS_REFERENCES = Object.fromEntries(Object.entries(SAVINGS).map(([id,r])=>[id,{
  ...r, kind:'savings', outsideClassification:r.name,
 }]))
+// Separate identities preserve existing portfolios that use the BTC and ETH ETPs.
+export const DIRECT_CRYPTOS = {
+ 'crypto-btc': {name:'Bitcoin', ticker:'BTC', emoji:'₿'},
+ 'crypto-eth': {name:'Ethereum', ticker:'ETH', emoji:'🔷', aliases:['Ether']},
+ 'crypto-tao': {name:'Bittensor', ticker:'TAO', emoji:'τ'},
+ 'crypto-xrp': {name:'XRP', ticker:'XRP', emoji:'✕', aliases:['Ripple']},
+}
+export const DIRECT_CRYPTO_REFERENCES = Object.fromEntries(Object.entries(DIRECT_CRYPTOS).map(([id,r])=>[id,{
+ name:r.name, tickers:[r.ticker], aliases:r.aliases, kind:'crypto', category:'Crypto en direct', outsideClassification:r.name,
+}]))
+
 // Reuse the selector's existing families; savings require only these precise additions.
 export const MANUAL_CATEGORIES = ['Monde','États-Unis','Europe','Émergents','Asie hors Japon','Japon',
  'Actions','Obligations et monétaire','Multi-actifs','Crypto','Matières premières','Immobilier',

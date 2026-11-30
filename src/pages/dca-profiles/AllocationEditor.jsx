@@ -44,6 +44,7 @@ export default function AllocationEditor({lines, onChange, dca = false, ordered 
     id:key, label:catalog[key]?.name || ASSETS[key][1], isin:references[key]?.isin,
     search:[...(references[key]?.aliases || []), ...(references[key]?.tickers || [])].join(' '),
     group:references[key]?.category || (references[key]?.kind === 'equity' ? 'Actions' : exposureGroup({name:catalog[key]?.name || ASSETS[key][1]})),
+    detail:references[key]?.kind === 'crypto' ? references[key].category : undefined,
     badges:references[key]?.pea === true ? ['PEA'] : [],
   }))
   function edit(asset, patch) { if(patch.asset && patch.asset!==asset) setEditing(null); onChange(lines.map(line => line.asset === asset ? {...line, ...patch} : line)) }

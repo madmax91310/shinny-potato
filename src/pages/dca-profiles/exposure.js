@@ -18,7 +18,7 @@ export function dcaExposure(lines,references,field,now=new Date(),{synthesis=fal
  const groups=new Map(),neutralRows=[],excluded=[]
  const today=Date.parse(new Date(now).toISOString().slice(0,10)+'T00:00:00Z')
  for(let l of lines.filter(l=>l.weight>0)){
-  const outside=neutral[l.asset]||((isManualLine(l)||references[l.asset]?.kind==='savings'||l.isin===references[l.asset]?.isin)&&outsideClassification(l,references))
+  const outside=neutral[l.asset]||((isManualLine(l)||references[l.asset]?.kind==='savings'||(l.isin||'')===(references[l.asset]?.isin||''))&&outsideClassification(l,references))
   if(outside){neutralRows.push({name:outside,weight:l.weight});continue}
   const r=isManualLine(l)?undefined:references[l.asset],o=r?.[field]
   if(r?.equitySleeve&&l.isin===r.isin){
