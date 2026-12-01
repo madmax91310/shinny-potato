@@ -10,16 +10,25 @@ import {choose} from './card-selection.mjs'
 import {ASSETS} from '../src/data/market-history.js'
 import {getHistoricalPrice,ymForYearsBack} from '../src/pages/tweet-midi/data/marketHistory.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
+import {anniversaryReferenceDate} from '../src/lib/anniversary-reference.js'
 import {fmtEUR} from '../src/lib/format-currency.js'
 const base=process.env.AUDIT_BASE??'http://127.0.0.1:4173/shinny-potato',out=process.env.AUDIT_OUT??'test-artifacts/investment-unit-consumers'
 mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true}),results=[]
 try{
  const context=await b.newContext({permissions:['clipboard-read','clipboard-write'],acceptDownloads:true}),p=await context.newPage(),errors=[]
+ const now=new Date()
+ await p.clock.setFixedTime(now)
  p.on('pageerror',e=>errors.push(e.message))
  await p.addInitScript(()=>{window.__painted=[];window.__labelOverflow=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){window.__painted.push(String(t));if(this.canvas.classList.contains('ic-video-canvas')&&/Banks|Timber/.test(String(t))&&a[0]+this.measureText(String(t)).width>this.canvas.width-20)window.__labelOverflow.push({text:t,x:a[0],width:this.measureText(String(t)).width,font:this.font});return f.call(this,t,...a)}})
  for(const width of [1440,390])for(const id of ['etfLU1829219390','etf_timber_ishares'])for(const route of ['performance-depuis','il-y-a-x-ans']){
  await p.setViewportSize({width,height:1000});await p.goto(`${base}/${route}?asset=${id}`,{waitUntil:'networkidle'});if(route==='il-y-a-x-ans'&&id==='etfLU1829219390'){const reason=await p.getByRole('alert').innerText();assert(reason.includes('division des parts par 80')&&reason.includes('27/10/2026'));assert.equal(await p.locator('pre, .publication-image-stage').count(),0);assert((await p.getByRole('link',{name:'Voir le rendement qualifié',exact:true}).getAttribute('href')).includes(id));results.push({key:`anniversary-split-refused-${width}`,reason});await p.screenshot({path:`${out}/anniversary-split-refused-${width}.png`,fullPage:true});continue}const picker=p.locator('#subject-select');await choose(picker,id);await choose(p.locator('#secondary-select'),route==='performance-depuis'?'2020':'1');await p.getByRole('button',{name:'🔄 Générer',exact:true}).click();const preview=p.getByRole('button',{name:'Aperçu',exact:true});if(await preview.isVisible())await preview.click();await p.getByRole('tab',{name:'Texte',exact:true}).click();await p.locator('pre').waitFor();const text=await p.locator('pre').innerText();assert(text.includes(ASSETS[id].label));assert(!/NaN|undefined/.test(text))
- if(route==='il-y-a-x-ans'){const latest=resolveAnniversaryLevel(id,'');const date=ymForYearsBack(1,new Date(latest.asOf+'T12:00:00Z'));assert(text.includes(fmtEUR(getHistoricalPrice(id,date),ASSETS[id].currency)))}
+ if(route==='il-y-a-x-ans'){
+  const asset=ASSETS[id],observation=resolveAnniversaryLevel(id,'',now)
+  const reference=anniversaryReferenceDate([{asset,observation}],now)
+  const date=ymForYearsBack(1,reference)
+  const expected=fmtEUR(getHistoricalPrice(id,date),asset.currency)
+  assert(text.includes(expected),`${id} should show ${expected} for ${date}`)
+ }
  const key=`${route}-${id}-${width}`,pending=p.waitForEvent('download');await p.getByRole('button',{name:/Télécharger.*image|Télécharger.*PNG/i}).click();const dl=await pending;await dl.saveAs(`${out}/${key}.png`);const hash=createHash('sha256').update(readFileSync(`${out}/${key}.png`)).digest('hex');await p.getByRole('tab',{name:'Image',exact:true}).click();await p.locator('.publication-image-stage img').waitFor({state:'visible',timeout:60000});const src=await p.locator('.publication-image-stage img').getAttribute('src');assert.equal(hash,createHash('sha256').update(Buffer.from(src.split(',')[1],'base64')).digest('hex'));await p.screenshot({path:`${out}/${key}-page.png`,fullPage:true});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));results.push({key,text,pngSha256:hash,painted:await p.evaluate(()=>window.__painted)});writeFileSync(`${out}/results.json`,JSON.stringify({results,errors},null,2));console.log(key,'PNG verified')
  }
  for(const width of [1440,390]){
