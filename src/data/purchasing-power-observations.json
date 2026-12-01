@@ -1,6 +1,6 @@
 {
   "prices": {
-    "asOf": "2026-10",
+    "asOf": "2026-11",
     "baseYear": 2025,
     "annualLevels": {
       "general": {
@@ -59,11 +59,11 @@
       }
     },
     "latestLevels": {
-      "general": 103.46,
-      "alimentation": 101.42,
-      "energie": 122.43
+      "general": 102.78,
+      "alimentation": 101.49,
+      "energie": 119.12
     },
-    "provisional": false,
+    "provisional": true,
     "sources": {
       "general": {
         "seriesId": "011814630",
@@ -274,7 +274,8 @@
           "2026-07": 102.68,
           "2026-08": 103.35,
           "2026-09": 103.07,
-          "2026-10": 103.46
+          "2026-10": 103.46,
+          "2026-11": 102.78
         },
         "quality": {
           "2010-01": "DEF",
@@ -478,20 +479,12 @@
           "2026-07": "DEF",
           "2026-08": "DEF",
           "2026-09": "DEF",
-          "2026-10": "DEF"
+          "2026-10": "DEF",
+          "2026-11": "P"
         },
-        "pendingObservations": [
-          {
-            "month": "2026-11",
-            "value": 102.78,
-            "quality": "P",
-            "observationStatus": "P",
-            "reason": "official-provisional-incomplete-calendar-month",
-            "includedInActiveHistory": false
-          }
-        ],
-        "sha256": "df24003ff7b056a2fca500dce14537bdb0dab0d2be055b85597d6914dafbfc5f",
-        "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+        "pendingObservations": [],
+        "sha256": "98c80e5143c9824cd68cfb85dc3b4d13dcdcd834e6bbe60774cb032b4860c1a7",
+        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
       },
       "alimentation": {
         "seriesId": "011813717",
@@ -702,7 +695,8 @@
           "2026-07": 101.29,
           "2026-08": 101.69,
           "2026-09": 101.83,
-          "2026-10": 101.42
+          "2026-10": 101.42,
+          "2026-11": 101.49
         },
         "quality": {
           "2010-01": "DEF",
@@ -906,20 +900,12 @@
           "2026-07": "DEF",
           "2026-08": "DEF",
           "2026-09": "DEF",
-          "2026-10": "DEF"
+          "2026-10": "DEF",
+          "2026-11": "P"
         },
-        "pendingObservations": [
-          {
-            "month": "2026-11",
-            "value": 101.49,
-            "quality": "P",
-            "observationStatus": "P",
-            "reason": "official-provisional-incomplete-calendar-month",
-            "includedInActiveHistory": false
-          }
-        ],
-        "sha256": "fefa86b011421e581e8c8248ade441a400b9f0315aae24cc0c687cca4b76513b",
-        "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+        "pendingObservations": [],
+        "sha256": "0840970b4b03d2efb2eb8f277c14607d5f4b2d98ec7554d26602d9c90258bf7e",
+        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
       },
       "energie": {
         "seriesId": "011813864",
@@ -1130,7 +1116,8 @@
           "2026-07": 111.75,
           "2026-08": 115.6,
           "2026-09": 120.13,
-          "2026-10": 122.43
+          "2026-10": 122.43,
+          "2026-11": 119.12
         },
         "quality": {
           "2010-01": "DEF",
@@ -1334,23 +1321,15 @@
           "2026-07": "DEF",
           "2026-08": "DEF",
           "2026-09": "DEF",
-          "2026-10": "DEF"
+          "2026-10": "DEF",
+          "2026-11": "P"
         },
-        "pendingObservations": [
-          {
-            "month": "2026-11",
-            "value": 119.12,
-            "quality": "P",
-            "observationStatus": "P",
-            "reason": "official-provisional-incomplete-calendar-month",
-            "includedInActiveHistory": false
-          }
-        ],
-        "sha256": "d863cbd4403816f66bad26364ded3f393acad6ac19b3102dce75993189720661",
-        "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+        "pendingObservations": [],
+        "sha256": "98c749442495253fd82e110292c8b5198b93b44ef7b20955d4a35d9f7f673613",
+        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
       }
     },
-    "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
   },
   "irl": {
     "asOf": "2026-Q3",
@@ -1569,10 +1548,10 @@
         "2026-Q3": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "d205b1531ab6b167e517a1f60249d494bd4ecd1191eedc06b0e71c79bcb28bbb",
-      "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+      "sha256": "7637351369e078399d9e2b1c3fb2eba06176208cb9447ca38818288a5862d8ad",
+      "checkedAt": "2026-12-01T12:04:00.882601+00:00"
     },
-    "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
   },
   "smic": {
     "asOf": "2026-11",
@@ -2199,10 +2178,10 @@
         "2026-11": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "700d925693a659480916b04648b638cffb148a704edb08eb420b1597b35dd21c",
-      "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+      "sha256": "3b3c904a1565af9dcc41eeb5de0c16b177143771be1ad3feb9b7f31dfc47f2e7",
+      "checkedAt": "2026-12-01T12:04:00.882601+00:00"
     },
-    "checkedAt": "2026-11-29T16:58:05.338445+00:00"
+    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
   },
   "schemaVersion": 1
 }
