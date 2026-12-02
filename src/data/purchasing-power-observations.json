@@ -483,8 +483,8 @@
           "2026-11": "P"
         },
         "pendingObservations": [],
-        "sha256": "98c80e5143c9824cd68cfb85dc3b4d13dcdcd834e6bbe60774cb032b4860c1a7",
-        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+        "sha256": "273a755d95918eac051714fc95bfc5ffd2b247083637cee557a4898ac84b87bc",
+        "checkedAt": "2026-12-02T00:27:45.095758+00:00"
       },
       "alimentation": {
         "seriesId": "011813717",
@@ -904,8 +904,8 @@
           "2026-11": "P"
         },
         "pendingObservations": [],
-        "sha256": "0840970b4b03d2efb2eb8f277c14607d5f4b2d98ec7554d26602d9c90258bf7e",
-        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+        "sha256": "bf259bf848c033673db3f8fc4018ddeef6303cf69b83ff856bf2709b7978803f",
+        "checkedAt": "2026-12-02T00:27:45.095758+00:00"
       },
       "energie": {
         "seriesId": "011813864",
@@ -1325,11 +1325,11 @@
           "2026-11": "P"
         },
         "pendingObservations": [],
-        "sha256": "98c749442495253fd82e110292c8b5198b93b44ef7b20955d4a35d9f7f673613",
-        "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+        "sha256": "6476add450515d7045600486b1511763eee7148591bbb98ba3c1f200ebdde205",
+        "checkedAt": "2026-12-02T00:27:45.095758+00:00"
       }
     },
-    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+    "checkedAt": "2026-12-02T00:27:45.095758+00:00"
   },
   "irl": {
     "asOf": "2026-Q3",
@@ -1548,13 +1548,13 @@
         "2026-Q3": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "7637351369e078399d9e2b1c3fb2eba06176208cb9447ca38818288a5862d8ad",
-      "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+      "sha256": "028ceac153e2c9901f1175f8737c100282742bb8dc23fc75373dc407a07d3966",
+      "checkedAt": "2026-12-02T00:27:45.095758+00:00"
     },
-    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+    "checkedAt": "2026-12-02T00:27:45.095758+00:00"
   },
   "smic": {
-    "asOf": "2026-11",
+    "asOf": "2026-12",
     "values": {
       "2010-01": 1343.77,
       "2010-02": 1343.77,
@@ -1758,12 +1758,13 @@
       "2026-08": 1867.02,
       "2026-09": 1867.02,
       "2026-10": 1867.02,
-      "2026-11": 1867.02
+      "2026-11": 1867.02,
+      "2026-12": 1897.35
     },
     "source": {
       "seriesId": "000879877",
       "sourceUrl": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/000879877?startPeriod=2010",
-      "sourceUpdatedAt": "2026-11-02",
+      "sourceUpdatedAt": "2026-12-01",
       "title": "Montant mensuel brut du Smic (Salaire minimum interprofessionnel de croissance) pour 35 heures de travail par semaine (151,67 heures par mois)",
       "scope": "FE",
       "frequency": "M",
@@ -1970,7 +1971,8 @@
         "2026-08": 1867.02,
         "2026-09": 1867.02,
         "2026-10": 1867.02,
-        "2026-11": 1867.02
+        "2026-11": 1867.02,
+        "2026-12": 1897.35
       },
       "quality": {
         "2010-01": "DEF",
@@ -2175,13 +2177,14 @@
         "2026-08": "DEF",
         "2026-09": "DEF",
         "2026-10": "DEF",
-        "2026-11": "DEF"
+        "2026-11": "DEF",
+        "2026-12": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "3b3c904a1565af9dcc41eeb5de0c16b177143771be1ad3feb9b7f31dfc47f2e7",
-      "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+      "sha256": "9e29dddf2a1c91dd9a7e8177d72ee593d929bf609af52c381bade8e6a845bd06",
+      "checkedAt": "2026-12-02T00:27:45.095758+00:00"
     },
-    "checkedAt": "2026-12-01T12:04:00.882601+00:00"
+    "checkedAt": "2026-12-02T00:27:45.095758+00:00"
   },
   "schemaVersion": 1
 }
