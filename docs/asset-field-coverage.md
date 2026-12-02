@@ -1,18 +1,18 @@
-# Couverture et fraîcheur des actifs — 2026-11-29
+# Couverture et fraîcheur des actifs — 2026-12-02
 
 Les états décrivent les observations enregistrées, pas une garantie réseau. Contrôle en retard : plus de 7 jours pour les champs ETF (365 pour le domicile et la réplication, modifiés seulement par prospectus), 40 pour les historiques mensuels. Seuils : src/data/freshness-policy.json. Publication ancienne : seuil distinct, adapté au champ. Les caractéristiques manuelles ne sont pas comptées comme automatiques. Les principales positions ne constituent pas un portefeuille complet.
 
 | Champ ETF/ETP | Présent | Contrôle récent | Contrôle en retard | Publication ancienne |
 |---|---:|---:|---:|---:|
-| Positions intégrales | 205/286 | 195 | 10 | 0 |
-| Frais | 282/286 | 281 | 1 | 0 |
-| Encours | 282/286 | 282 | 0 | 0 |
+| Positions intégrales | 205/286 | 194 | 11 | 0 |
+| Frais | 282/286 | 280 | 2 | 0 |
+| Encours | 282/286 | 281 | 1 | 0 |
 | Performances annuelles | 261/286 | 261 | 0 | 0 |
 | Historique mensuel | 282/286 | 282 | 0 | 0 |
-| Pays | 256/286 | 255 | 1 | 0 |
-| Secteurs | 257/286 | 256 | 1 | 0 |
-| Principales positions | 257/286 | 253 | 4 | 0 |
-| Distribution | 282/286 | 282 | 0 | 0 |
+| Pays | 256/286 | 254 | 2 | 0 |
+| Secteurs | 257/286 | 255 | 2 | 0 |
+| Principales positions | 257/286 | 252 | 5 | 0 |
+| Distribution | 282/286 | 281 | 1 | 0 |
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
 | Cotations | 282/286 | 281 | 1 | 0 |

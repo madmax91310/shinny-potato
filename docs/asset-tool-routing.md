@@ -1,6 +1,6 @@
 # Raccordements par actif et par outil
 
-Généré le 2026-11-29 par `node scripts/audit-asset-tool-routing.mjs --write`. Le JSON associé contient les sources automatiques, dates, devises et motifs détaillés.
+Généré le 2026-12-02 par `node scripts/audit-asset-tool-routing.mjs --write`. Le JSON associé contient les sources automatiques, dates, devises et motifs détaillés.
 
 « Sans objet » ne signifie pas donnée manquante. « Complète » décrit la table collectée, pas la possibilité de calculer un recouvrement intégral : identification, fraîcheur et compatibilité restent contrôlées par le moteur. Un candidat historique possède une cotation documentée, mais sa série doit encore passer la collecte et les contrôles. Les actifs utilisés sont conservés.
 
@@ -155,7 +155,7 @@ Actifs présentés sans historique automatique (Sans cotation : 1 · Historique 
 | CoinShares Ethereum Staking ETP | GB00BLD4ZM24 | Oui | Oui | manual | Sans objet / Sans objet | — | Oui / — / Oui | — |
 | GSK | GB00BN7SWP63 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Shell | GB00BP6MXD84 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
-| Unilever | GB00BVZK7T90 | — | — | manual | Oui / Oui | — | Oui / Oui / — | — |
+| Unilever | GB00BVZK7T90 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | AIA Group | HK0000069689 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | HKEX | HK0388045442 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | iShares MSCI Europe Small Cap UCITS ETF | IE0000N55FP4 | Oui | Oui | automatic | Oui / Oui | Complète | — / — / — | — |
@@ -397,11 +397,11 @@ Actifs présentés sans historique automatique (Sans cotation : 1 · Historique 
 | WisdomTree Coffee | JE00BN7KB557 | Oui | Oui | manual | Sans objet / Sans objet | — | Oui / Oui / Oui | — |
 | WisdomTree Wheat | JE00BN7KB664 | Oui | Oui | manual | Sans objet / Sans objet | — | Oui / Oui / Oui | — |
 | Advantest | JP3122400009 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
-| Itochu | JP3143600009 | — | — | manual | Oui / Oui | — | Oui / Oui / — | — |
+| Itochu | JP3143600009 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Keyence | JP3236200006 | — | — | manual | Oui / Oui | — | Oui / Oui / — | — |
 | Shin-Etsu Chemical | JP3371200001 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Sony | JP3435000009 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
-| SoftBank Group | JP3436100006 | — | — | manual | Oui / Oui | — | Oui / Oui / — | — |
+| SoftBank Group | JP3436100006 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Takeda | JP3463000004 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Daiichi Sankyo | JP3475350009 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | KDDI | JP3496400007 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
@@ -461,7 +461,7 @@ Actifs présentés sans historique automatique (Sans cotation : 1 · Historique 
 | Xtrackers Scalable MSCI AC World UCITS ETF 1C | LU2903252349 | Oui | Oui | missing | Oui / Oui | Partielle | Oui / — / Oui | Historique court — 0 année(s) complète(s) ; 6 requises en génération automatique |
 | Amundi Core EUR High Yield Bond UCITS ETF | LU2970735911 | Oui | Oui | automatic | Sans objet / Sans objet | Partielle | — / — / Oui | — |
 | Amundi STOXX Europe Defense UCITS ETF | LU3038520774 | Oui | Oui | missing | Oui / Oui | Complète | — / — / Oui | Historique court — 0 année(s) complète(s) ; 6 requises en génération automatique |
-| Amundi European Strategic Autonomy UCITS ETF Acc | LU3180074463 | Oui | Oui | missing | Oui / Oui | Complète | — / — / — | Historique court — 0 année(s) complète(s) ; 6 requises en génération automatique |
+| Amundi European Strategic Autonomy UCITS ETF Acc | LU3180074463 | Oui | Oui | missing | Oui / Oui | Complète | — / — / Oui | Historique court — 0 année(s) complète(s) ; 6 requises en génération automatique |
 | Heineken | NL0000009165 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Philips | NL0000009538 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | STMicroelectronics | NL0000226223 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
@@ -662,7 +662,7 @@ Actifs présentés sans historique automatique (Sans cotation : 1 · Historique 
 | Salesforce | US79466L3024 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Henry Schein | US8064071025 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Charles Schwab | US8085131055 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
-| ServiceNow | US81762P1021 | — | — | manual | Oui / Oui | — | Oui / Oui / — | — |
+| ServiceNow | US81762P1021 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Sherwin-Williams | US8243481061 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | Skyworks | US83088M1027 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
 | A. O. Smith | US8318652091 | — | — | manual | Oui / Oui | — | Oui / Oui / Oui | — |
