@@ -11,7 +11,7 @@ Les états décrivent les observations enregistrées, pas une garantie réseau. 
 | Historique mensuel | 282/286 | 282 | 0 | 0 |
 | Pays | 256/286 | 254 | 2 | 0 |
 | Secteurs | 257/286 | 255 | 2 | 0 |
-| Principales positions | 257/286 | 252 | 5 | 0 |
+| Principales positions | 257/286 | 251 | 6 | 0 |
 | Distribution | 282/286 | 281 | 1 | 0 |
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
