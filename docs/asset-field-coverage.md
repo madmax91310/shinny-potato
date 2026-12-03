@@ -12,11 +12,11 @@ Les états décrivent les observations enregistrées, pas une garantie réseau. 
 | Pays | 256/286 | 254 | 2 | 0 |
 | Secteurs | 257/286 | 255 | 2 | 0 |
 | Principales positions | 257/286 | 247 | 10 | 0 |
-| Distribution | 282/286 | 260 | 22 | 0 |
+| Distribution | 282/286 | 281 | 1 | 0 |
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
 | Cotations | 282/286 | 281 | 1 | 0 |
-| Éligibilité PEA | 259/286 | 254 | 5 | 0 |
-| Couverture de change | 282/286 | 149 | 133 | 0 |
+| Éligibilité PEA | 259/286 | 259 | 0 | 0 |
+| Couverture de change | 282/286 | 282 | 0 | 0 |
 
 Le rapport JSON détaillé est publié à `data/asset-field-coverage.json` et accessible depuis Données à revoir. Il contient chaque actif, champ, source, date de contrôle, date de publication et motif de lacune.
