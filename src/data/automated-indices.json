@@ -19420,7 +19420,7 @@
   },
   "bitcoin": {
     "returns": {
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "PRICE",
       "values": [
@@ -19452,19 +19452,19 @@
       "periodStart": "2020-01-01",
       "periodEnd": "2025-12-31",
       "source": {
-        "url": "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1793491200&interval=1mo",
+        "url": "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1mo",
         "sourceUrls": [
-          "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1793491200&interval=1mo",
-          "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1793491200&interval=1d"
+          "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1mo",
+          "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1d"
         ],
-        "checkedAt": "2026-11-01",
-        "sha256": "9610a37c9a34a7ada9acd0be38fd415ac4f23ace22b90651697c9bf4269f6301",
+        "checkedAt": "2026-12-03",
+        "sha256": "ad94d10745e3fa61541afd518fb98d7184be109f1a58dae71bfaaec78c6d0fa3",
         "label": "Clôtures décembre/décembre · série mensuelle exacte validée"
       },
       "performance": {
         "kind": "actif",
         "detail": "Bitcoin · USD · cours spot",
-        "date": "2026-10-31"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -19562,6 +19562,54 @@
           "kind": "actif",
           "detail": "Bitcoin · USD · cours spot",
           "date": "2026-10-31"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "PRICE",
+        "values": [
+          [
+            2025,
+            -6.34
+          ],
+          [
+            2024,
+            121.05
+          ],
+          [
+            2023,
+            155.42
+          ],
+          [
+            2022,
+            -64.27
+          ],
+          [
+            2021,
+            59.67
+          ],
+          [
+            2020,
+            303.16
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1mo",
+          "sourceUrls": [
+            "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1mo",
+            "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1d"
+          ],
+          "checkedAt": "2026-12-03",
+          "sha256": "ad94d10745e3fa61541afd518fb98d7184be109f1a58dae71bfaaec78c6d0fa3",
+          "label": "Clôtures décembre/décembre · série mensuelle exacte validée"
+        },
+        "performance": {
+          "kind": "actif",
+          "detail": "Bitcoin · USD · cours spot",
+          "date": "2026-11-30"
         }
       }
     }
