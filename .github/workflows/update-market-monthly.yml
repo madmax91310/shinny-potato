@@ -254,7 +254,7 @@ jobs:
   refresh:
     concurrency:
       # Keep the shared writer lock until the candidate is validated and recorded.
-      group: active-market-data-${{ github.ref == 'refs/heads/master' && 'production' || format('{0}-{1}', github.workflow, github.ref) }}
+      group: active-market-data-${{ github.event_name == 'pull_request' && format('{0}-{1}', github.workflow, github.ref) || 'production' }}
       cancel-in-progress: false
       queue: max
     permissions:
