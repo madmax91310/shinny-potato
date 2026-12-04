@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-26T18:07:46.355Z",
-  "total": 704,
-  "outside": 60,
+  "checkedAt": "2026-12-04T06:15:23.440Z",
+  "total": 708,
+  "outside": 64,
   "complete": 639,
   "gaps": [
     {
@@ -1499,6 +1499,98 @@
       "isin": null,
       "name": "Liquidités",
       "kind": "savings",
+      "provider": null,
+      "countries": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      },
+      "sectors": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      }
+    },
+    {
+      "asset": "crypto-btc",
+      "isin": null,
+      "name": "Bitcoin",
+      "kind": "crypto",
+      "provider": null,
+      "countries": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      },
+      "sectors": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      }
+    },
+    {
+      "asset": "crypto-eth",
+      "isin": null,
+      "name": "Ethereum",
+      "kind": "crypto",
+      "provider": null,
+      "countries": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      },
+      "sectors": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      }
+    },
+    {
+      "asset": "crypto-tao",
+      "isin": null,
+      "name": "Bittensor",
+      "kind": "crypto",
+      "provider": null,
+      "countries": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      },
+      "sectors": {
+        "coverage": 0,
+        "eligible": 0,
+        "outside": true,
+        "missing": 0,
+        "reasons": [],
+        "asOf": null
+      }
+    },
+    {
+      "asset": "crypto-xrp",
+      "isin": null,
+      "name": "XRP",
+      "kind": "crypto",
       "provider": null,
       "countries": {
         "coverage": 0,

@@ -1,8 +1,8 @@
 # Couverture des expositions
 
-Contrôle automatique : 2026-11-26T18:07:46.355Z.
+Contrôle automatique : 2026-12-04T06:15:23.440Z.
 
-704 actifs distincts ; 639 avec au moins 99,5 % de pays et secteurs ; 60 hors classification ; 5 à compléter. Les alias d’un même ISIN sont comptés une fois.
+708 actifs distincts ; 639 avec au moins 99,5 % de pays et secteurs ; 64 hors classification ; 5 à compléter. Les alias d’un même ISIN sont comptés une fois.
 
 Les actifs hors classification ne sont pas des lacunes. Une date expirée, une table partielle ou une source absente reste un manque ; aucun proxy n’est ajouté. Les collectes émetteurs et fournisseurs de données sont réutilisées à chaque actualisation.
 
