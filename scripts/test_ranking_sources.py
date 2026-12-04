@@ -1,6 +1,10 @@
 import copy
 import datetime as dt
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 from collect_ranking_sources import parse_fx, parse_cross_fx, apply_cross_rates, validate_record
 from data_automation import UTC
 
@@ -15,6 +19,55 @@ def fred(rows, header='observation_date,DEXTAUS'):
 
 
 class RankingSourcesTest(unittest.TestCase):
+    def test_divergence_preserves_record_and_proof_while_another_series_advances(self):
+        from collect_ranking_sources import main
+        from test_monthly_automation import CONFIG, NOW, chart
+
+        rejected = {**CONFIG, 'id': 'rejected', 'periodStart': '2025-12'}
+        accepted = {**rejected, 'id': 'accepted'}
+        prior = {**rejected, 'periodEnd': '2025-12', 'points': [['2025-12', 8]]}
+        proof = {'responseSha256': 'retained-proof', 'rows': [{'date': '2025-12-31', 'value': 8}]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / 'src/data/ranking-histories.json'
+            proof_path = root / 'scripts/source-snapshots/ranking-histories.json'
+            path.parent.mkdir(parents=True)
+            proof_path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'rejected': prior}))
+            proof_path.write_text(json.dumps({'rejected': proof}))
+            (root / 'scripts/ranking-sources.json').write_text(json.dumps({'series': [rejected, accepted]}))
+
+            def collect(source, _):
+                from refresh_monthly_history import collect_one
+                return collect_one(source, NOW)
+
+            def response(source, url, _):
+                interval = '1mo' if 'interval=1mo' in url else '1d'
+                body = chart(interval)
+                result = body['chart']['result'][0]
+                day = 1 if interval == '1mo' else 31
+                result['timestamp'].insert(0, int(dt.datetime(2025, 12, day, 16, tzinfo=UTC).timestamp()))
+                quotes = result['indicators']['quote'][0]['close']
+                quotes.insert(0, 9)
+                result['indicators']['adjclose'][0]['adjclose'].insert(0, 8)
+                if interval == '1mo' and source['id'] == 'rejected':
+                    quotes[-1] = 11
+                return body, url
+
+            with patch('collect_ranking_sources.ROOT', root), patch('collect_ranking_sources.collect_source', side_effect=collect), patch('refresh_monthly_history._monthly_yahoo_response', side_effect=response), patch('sys.argv', ['collector', '--apply', '--only', 'rejected', 'accepted']):
+                with self.assertRaises(SystemExit) as failure:
+                    main()
+            self.assertEqual(failure.exception.code, 1)
+            records = json.loads(path.read_text())
+            proofs = json.loads(proof_path.read_text())
+            self.assertEqual(records['rejected'], prior)
+            self.assertEqual(proofs['rejected'], proof)
+            self.assertEqual(records['accepted']['points'][-1], ['2026-01', 10])
+            self.assertEqual(proofs['accepted']['rows'][-1]['date'], '2026-01-30')
+            report = json.loads((proof_path.parent / 'ranking-collection-status.json').read_text())
+            rejected_status = next(row for row in report['series'] if row['id'] == 'rejected')
+            self.assertIn('Monthly close differs from final daily session: 2026-01', rejected_status['reason'])
+
     def test_january_requires_exact_december_session_and_preserves_previous_fx(self):
         from collect_annual_fx import month_end_reference_date
         from collect_ranking_sources import refresh_fx

@@ -21,11 +21,34 @@ import {qualifyHistoryWindow} from '../src/data/history-window-quality.js'
 import {historyInCurrency} from '../src/data/history-currency.js'
 const before=JSON.parse(gunzipSync(readFileSync('scripts/fixtures/investment-units-20261106/before.json.gz')))
 const records=JSON.parse(readFileSync('src/data/automated-etf-monthly.json')),proofs=JSON.parse(readFileSync('scripts/source-snapshots/monthly-automated.json'))
+
+function deriveWithUnitQualification(state, record) {
+ const end=record.points.at(-1)[0]
+ const start=`${state.startYear}-${String(state.startMonth).padStart(2,'0')}`
+ const unitProof=record.splitAdjustmentEvidence
+ const unverified=unitProof?.unverifiedMonths.find(month=>month>=start&&month<=end)
+ if(!unverified)return derive(state)
+
+ const reason=record.historyExclusionReasons[unverified]
+ assert.match(reason,/BNKE\.PA.*unités historiques non corroborées par Amundi/)
+ assert.throws(()=>derive(state),{message:reason})
+ assert.throws(()=>computeComparativeSeries(state.assetId,start,end,1000,state.mode),{message:reason})
+ return null
+}
+
 for(const id of Object.keys(before)){
  assert(ASSET_ORDER.includes(id));const a=ASSETS[id],record=records[id];validateHistoryUnitEvidence(record,proofs[id])
  for(const [year,month]of [[2020,1],[2026,1],[2026,2],[2026,3]])for(const mode of ['lump','dca']){
  const s={assetId:id,startYear:year,startMonth:month,amountRaw:'1000',mode,currency:'native',overridePriceRaw:''}
- const d=derive(s),comp=computeComparativeSeries(id,d.startYm,d.endYm,1000,mode)
+ const d=deriveWithUnitQualification(s,record)
+ if(!d){
+  const start=`${year}-${String(month).padStart(2,'0')}`
+  const qualified=computeComparativeSeries(id,start,'2026-10',1000,mode)
+  assert(Number.isFinite(qualified.finalValue))
+  assert.equal(qualified.totalInvested,mode==='lump'?1000:qualified.months.length*1000)
+  continue
+ }
+ const comp=computeComparativeSeries(id,d.startYm,d.endYm,1000,mode)
  assert.equal(comp.finalValue,d.result.finalValue);assert(buildTweetText(s,d).includes('Capital final'))
  assert(Number.isFinite(d.result.finalValue));assert.equal(d.result.totalInvested,mode==='lump'?1000:d.result.months.length*1000)
  }
@@ -128,7 +151,8 @@ console.log('Declared corporate actions: pre-event actual quote usage refused, r
 for(const mode of ['lump','dca']){
  assert.throws(()=>derive({assetId:bank.id,startYear:2015,startMonth:1,amountRaw:'1000',mode}),/lancement officiel de LU1829219390 le 2018-11-08.*continuité du prédécesseur non qualifiée/)
  assert.throws(()=>derive({assetId:bank.id,startYear:2015,startMonth:1,amountRaw:'1000',currency:'native',overridePriceRaw:'10',mode}),/continuité du prédécesseur non qualifiée/)
- assert(Number.isFinite(derive({assetId:bank.id,startYear:2019,startMonth:1,amountRaw:'1000',mode}).result.finalValue))
+ const recent=deriveWithUnitQualification({assetId:bank.id,startYear:2019,startMonth:1,amountRaw:'1000',mode},records[bank.id])
+ assert(Number.isFinite((recent?.result ?? computeComparativeSeries(bank.id,'2019-01','2026-10',1000,mode)).finalValue))
 }
 assert.throws(()=>getHistoricalPrice(bank.id,'2018-10'),/continuité du prédécesseur non qualifiée/)
 assert.equal(qualifyHistoryWindow(ASSETS[bank.id],'2018-11','2026-10').qualified,true)
