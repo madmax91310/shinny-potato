@@ -3463,7 +3463,7 @@
   },
   "world-ex-usa": {
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "GROSS",
       "values": [
@@ -3496,82 +3496,82 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "5d53b27a884608f6180af13b6c7bc9dd1ac3b7d70ddeaa381d7797f9b1dbd4bb",
+        "checkedAt": "2026-12-04",
+        "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363",
         "label": "Rendements calendaires officiels automatisés · MSCI World ex USA"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World ex USA, rendement brut en dollars, dividendes réinvestis",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "facts": {
       "index": "MSCI World ex USA",
-      "asOf": "2026-10-30",
-      "constituents": 734,
+      "asOf": "2026-11-30",
+      "constituents": 736,
       "countries": [
         [
           "🇯🇵 Japon",
-          20.99
+          20.89
         ],
         [
           "🇬🇧 Royaume-Uni",
-          12.91
+          12.96
         ],
         [
           "🇨🇦 Canada",
-          12.65
+          12.6
         ],
         [
           "🇨🇭 Suisse",
-          8.6
+          8.71
         ],
         [
           "🇫🇷 France",
-          8.15
+          8.42
         ],
         [
           "🌍 Autres",
-          36.7
+          36.42
         ]
       ],
       "sectors": [
         [
           "🏦 Finance",
-          27.3
+          27.45
         ],
         [
           "🏭 Industrie",
-          17.2
-        ],
-        [
-          "💻 Technologie",
-          10.12
+          17.24
         ],
         [
           "🏥 Santé",
-          9.84
+          10.14
+        ],
+        [
+          "💻 Technologie",
+          9.12
         ],
         [
           "🛍️ Consommation cyclique",
-          7.51
+          7.91
         ],
         [
           "🪨 Matériaux",
-          6.81
+          6.91
         ],
         [
           "🛒 Consommation de base",
-          6.6
+          6.82
         ],
         [
           "⚡ Énergie",
-          6.14
+          5.64
         ],
         [
           "💡 Services publics",
-          3.71
+          3.97
         ],
         [
           "📡 Communication",
@@ -3579,56 +3579,56 @@
         ],
         [
           "🏠 Immobilier",
-          1.31
+          1.36
         ]
       ],
       "holdings": [
         [
           "ASML HLDG",
-          2.51
+          2.19
         ],
         [
           "ROCHE HOLDING PART",
-          1.41
-        ],
-        [
-          "SHELL",
-          1.28
-        ],
-        [
-          "NOVARTIS",
-          1.22
+          1.43
         ],
         [
           "HSBC HOLDINGS (GB)",
           1.2
         ],
         [
+          "SHELL",
+          1.18
+        ],
+        [
+          "NOVARTIS",
+          1.16
+        ],
+        [
           "ASTRAZENECA",
           1.16
         ],
         [
-          "ROYAL BANK OF CANADA",
-          1.16
-        ],
-        [
           "NESTLE",
-          1.09
+          1.13
         ],
         [
-          "SAP",
-          0.98
+          "ROYAL BANK OF CANADA",
+          1.11
         ],
         [
           "MITSUBISHI UFJ FIN GRP",
-          0.96
+          0.92
+        ],
+        [
+          "SAP",
+          0.9
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World ex USA",
-        "sha256": "5d53b27a884608f6180af13b6c7bc9dd1ac3b7d70ddeaa381d7797f9b1dbd4bb"
+        "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -3884,6 +3884,132 @@
           "sha256": "5d53b27a884608f6180af13b6c7bc9dd1ac3b7d70ddeaa381d7797f9b1dbd4bb"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World ex USA",
+        "asOf": "2026-11-30",
+        "constituents": 736,
+        "countries": [
+          [
+            "🇯🇵 Japon",
+            20.89
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            12.96
+          ],
+          [
+            "🇨🇦 Canada",
+            12.6
+          ],
+          [
+            "🇨🇭 Suisse",
+            8.71
+          ],
+          [
+            "🇫🇷 France",
+            8.42
+          ],
+          [
+            "🌍 Autres",
+            36.42
+          ]
+        ],
+        "sectors": [
+          [
+            "🏦 Finance",
+            27.45
+          ],
+          [
+            "🏭 Industrie",
+            17.24
+          ],
+          [
+            "🏥 Santé",
+            10.14
+          ],
+          [
+            "💻 Technologie",
+            9.12
+          ],
+          [
+            "🛍️ Consommation cyclique",
+            7.91
+          ],
+          [
+            "🪨 Matériaux",
+            6.91
+          ],
+          [
+            "🛒 Consommation de base",
+            6.82
+          ],
+          [
+            "⚡ Énergie",
+            5.64
+          ],
+          [
+            "💡 Services publics",
+            3.97
+          ],
+          [
+            "📡 Communication",
+            3.44
+          ],
+          [
+            "🏠 Immobilier",
+            1.36
+          ]
+        ],
+        "holdings": [
+          [
+            "ASML HLDG",
+            2.19
+          ],
+          [
+            "ROCHE HOLDING PART",
+            1.43
+          ],
+          [
+            "HSBC HOLDINGS (GB)",
+            1.2
+          ],
+          [
+            "SHELL",
+            1.18
+          ],
+          [
+            "NOVARTIS",
+            1.16
+          ],
+          [
+            "ASTRAZENECA",
+            1.16
+          ],
+          [
+            "NESTLE",
+            1.13
+          ],
+          [
+            "ROYAL BANK OF CANADA",
+            1.11
+          ],
+          [
+            "MITSUBISHI UFJ FIN GRP",
+            0.92
+          ],
+          [
+            "SAP",
+            0.9
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World ex USA",
+          "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returnsHistory": {
@@ -3973,6 +4099,50 @@
           "kind": "indice",
           "detail": "MSCI World ex USA, rendement brut en dollars, dividendes réinvestis",
           "date": "2026-10-30"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "GROSS",
+        "values": [
+          [
+            2025,
+            32.55
+          ],
+          [
+            2024,
+            5.26
+          ],
+          [
+            2023,
+            18.6
+          ],
+          [
+            2022,
+            -13.82
+          ],
+          [
+            2021,
+            13.17
+          ],
+          [
+            2020,
+            8.09
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363",
+          "label": "Rendements calendaires officiels automatisés · MSCI World ex USA"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World ex USA, rendement brut en dollars, dividendes réinvestis",
+          "date": "2026-11-30"
         }
       }
     }
@@ -7015,7 +7185,7 @@
   },
   "msci-world-enhanced-value": {
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -7048,139 +7218,139 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "c69dc98a2b86f5413bcdf4956d4c01298e29b45e456b2876f26c61120942bdfa",
+        "checkedAt": "2026-12-04",
+        "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44",
         "label": "Rendements calendaires officiels automatisés · MSCI World Enhanced Value"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Enhanced Value · USD · dividendes nets réinvestis",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "facts": {
       "index": "MSCI World Enhanced Value",
-      "asOf": "2026-10-30",
-      "constituents": 391,
+      "asOf": "2026-11-30",
+      "constituents": 392,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          47.76
+          46.22
         ],
         [
           "🇯🇵 Japon",
-          20.43
+          21.03
         ],
         [
           "🇬🇧 Royaume-Uni",
-          8.42
+          8.48
         ],
         [
           "🇫🇷 France",
-          6.11
+          6.48
         ],
         [
           "🇩🇪 Allemagne",
-          4.41
+          4.57
         ],
         [
           "🌍 Autres",
-          12.87
+          13.23
         ]
       ],
       "sectors": [
         [
           "💻 Technologie",
-          31.48
+          28.42
         ],
         [
           "🏦 Finance",
-          15.5
+          16.04
         ],
         [
           "🏭 Industrie",
-          10.64
+          11.04
         ],
         [
           "🏥 Santé",
-          9.42
+          9.97
         ],
         [
           "🛍️ Consommation cyclique",
-          8.64
+          9.13
         ],
         [
           "📡 Communication",
-          7.84
+          8.62
         ],
         [
           "🛒 Consommation de base",
-          5.03
+          5.29
         ],
         [
           "⚡ Énergie",
-          4.49
+          4.16
         ],
         [
           "🪨 Matériaux",
-          3.06
+          3.13
         ],
         [
           "💡 Services publics",
-          2.32
+          2.48
         ],
         [
           "🏠 Immobilier",
-          1.58
+          1.71
         ]
       ],
       "holdings": [
         [
           "MICRON TECHNOLOGY",
-          13.62
+          11.21
         ],
         [
           "CISCO SYSTEMS",
-          2.95
+          2.92
         ],
         [
           "VERIZON COMMUNICATIONS",
-          2.07
+          2.31
         ],
         [
           "TOYOTA MOTOR CORP",
-          1.78
+          2.06
         ],
         [
           "AT&T",
-          1.48
-        ],
-        [
-          "HEWLETT PACKARD ENT CO",
-          1.43
-        ],
-        [
-          "QUALCOMM",
-          1.41
-        ],
-        [
-          "SHELL",
-          1.38
+          1.69
         ],
         [
           "COMCAST CORP A (NEW)",
-          1.34
+          1.55
+        ],
+        [
+          "QUALCOMM",
+          1.54
+        ],
+        [
+          "SHELL",
+          1.3
         ],
         [
           "PFIZER",
-          1.28
+          1.26
+        ],
+        [
+          "HEWLETT PACKARD ENT CO",
+          1.22
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Enhanced Value",
-        "sha256": "c69dc98a2b86f5413bcdf4956d4c01298e29b45e456b2876f26c61120942bdfa"
+        "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -7436,6 +7606,132 @@
           "sha256": "c69dc98a2b86f5413bcdf4956d4c01298e29b45e456b2876f26c61120942bdfa"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Enhanced Value",
+        "asOf": "2026-11-30",
+        "constituents": 392,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            46.22
+          ],
+          [
+            "🇯🇵 Japon",
+            21.03
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            8.48
+          ],
+          [
+            "🇫🇷 France",
+            6.48
+          ],
+          [
+            "🇩🇪 Allemagne",
+            4.57
+          ],
+          [
+            "🌍 Autres",
+            13.23
+          ]
+        ],
+        "sectors": [
+          [
+            "💻 Technologie",
+            28.42
+          ],
+          [
+            "🏦 Finance",
+            16.04
+          ],
+          [
+            "🏭 Industrie",
+            11.04
+          ],
+          [
+            "🏥 Santé",
+            9.97
+          ],
+          [
+            "🛍️ Consommation cyclique",
+            9.13
+          ],
+          [
+            "📡 Communication",
+            8.62
+          ],
+          [
+            "🛒 Consommation de base",
+            5.29
+          ],
+          [
+            "⚡ Énergie",
+            4.16
+          ],
+          [
+            "🪨 Matériaux",
+            3.13
+          ],
+          [
+            "💡 Services publics",
+            2.48
+          ],
+          [
+            "🏠 Immobilier",
+            1.71
+          ]
+        ],
+        "holdings": [
+          [
+            "MICRON TECHNOLOGY",
+            11.21
+          ],
+          [
+            "CISCO SYSTEMS",
+            2.92
+          ],
+          [
+            "VERIZON COMMUNICATIONS",
+            2.31
+          ],
+          [
+            "TOYOTA MOTOR CORP",
+            2.06
+          ],
+          [
+            "AT&T",
+            1.69
+          ],
+          [
+            "COMCAST CORP A (NEW)",
+            1.55
+          ],
+          [
+            "QUALCOMM",
+            1.54
+          ],
+          [
+            "SHELL",
+            1.3
+          ],
+          [
+            "PFIZER",
+            1.26
+          ],
+          [
+            "HEWLETT PACKARD ENT CO",
+            1.22
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Enhanced Value",
+          "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returnsHistory": {
@@ -7526,12 +7822,56 @@
           "detail": "MSCI World Enhanced Value · USD · dividendes nets réinvestis",
           "date": "2026-10-30"
         }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            39.39
+          ],
+          [
+            2024,
+            5.09
+          ],
+          [
+            2023,
+            19.31
+          ],
+          [
+            2022,
+            -9.89
+          ],
+          [
+            2021,
+            20.04
+          ],
+          [
+            2020,
+            -3.97
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Enhanced Value"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Enhanced Value · USD · dividendes nets réinvestis",
+          "date": "2026-11-30"
+        }
       }
     }
   },
   "msci-world-sector-neutral-quality": {
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -7564,139 +7904,139 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "5d05f19fd5924b20cd3a9f281b187ab0108eae91edddf4a8f4b9b95882a0ec66",
+        "checkedAt": "2026-12-04",
+        "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8",
         "label": "Rendements calendaires officiels automatisés · MSCI World Sector Neutral Quality"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Sector Neutral Quality · USD · dividendes nets réinvestis",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "facts": {
       "index": "MSCI World Sector Neutral Quality",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "constituents": 289,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          73.2
+          73.78
         ],
         [
           "🇬🇧 Royaume-Uni",
-          4.46
+          4.59
         ],
         [
           "🇨🇭 Suisse",
-          3.61
+          3.59
         ],
         [
           "🇯🇵 Japon",
-          3.18
+          2.97
         ],
         [
           "Netherlands",
-          3.0
+          2.62
         ],
         [
           "🌍 Autres",
-          12.55
+          12.44
         ]
       ],
       "sectors": [
         [
           "💻 Technologie",
-          29.6
+          27.54
         ],
         [
           "🏦 Finance",
-          16.68
+          17.55
         ],
         [
           "🏭 Industrie",
-          10.72
+          10.85
         ],
         [
           "🏥 Santé",
-          9.99
+          10.09
         ],
         [
           "🛍️ Consommation cyclique",
-          9.0
+          9.24
         ],
         [
           "📡 Communication",
-          7.32
+          7.9
         ],
         [
           "🛒 Consommation de base",
-          5.16
+          5.5
         ],
         [
           "⚡ Énergie",
-          4.21
+          3.77
         ],
         [
           "🪨 Matériaux",
-          3.13
+          3.22
         ],
         [
           "💡 Services publics",
-          2.62
+          2.71
         ],
         [
           "🏠 Immobilier",
-          1.57
+          1.64
         ]
       ],
       "holdings": [
         [
-          "MICROSOFT CORP",
-          6.5
-        ],
-        [
           "APPLE",
-          5.99
+          6.32
         ],
         [
-          "NVIDIA",
-          4.82
+          "MICROSOFT CORP",
+          6.23
         ],
         [
           "VISA A",
-          3.93
+          4.18
         ],
         [
           "META PLATFORMS A",
-          3.56
+          3.76
+        ],
+        [
+          "NVIDIA",
+          3.69
         ],
         [
           "LILLY (ELI) & COMPANY",
-          3.06
+          3.09
         ],
         [
           "ASML HLDG",
-          2.8
+          2.43
         ],
         [
           "MASTERCARD A",
-          2.26
+          2.42
         ],
         [
           "TJX COMPANIES",
-          2.0
+          2.03
         ],
         [
-          "LAM RESEARCH CORP",
-          1.54
+          "ALPHABET A",
+          1.52
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Sector Neutral Quality",
-        "sha256": "5d05f19fd5924b20cd3a9f281b187ab0108eae91edddf4a8f4b9b95882a0ec66"
+        "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -7952,6 +8292,132 @@
           "sha256": "5d05f19fd5924b20cd3a9f281b187ab0108eae91edddf4a8f4b9b95882a0ec66"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Sector Neutral Quality",
+        "asOf": "2026-11-30",
+        "constituents": 289,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            73.78
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            4.59
+          ],
+          [
+            "🇨🇭 Suisse",
+            3.59
+          ],
+          [
+            "🇯🇵 Japon",
+            2.97
+          ],
+          [
+            "Netherlands",
+            2.62
+          ],
+          [
+            "🌍 Autres",
+            12.44
+          ]
+        ],
+        "sectors": [
+          [
+            "💻 Technologie",
+            27.54
+          ],
+          [
+            "🏦 Finance",
+            17.55
+          ],
+          [
+            "🏭 Industrie",
+            10.85
+          ],
+          [
+            "🏥 Santé",
+            10.09
+          ],
+          [
+            "🛍️ Consommation cyclique",
+            9.24
+          ],
+          [
+            "📡 Communication",
+            7.9
+          ],
+          [
+            "🛒 Consommation de base",
+            5.5
+          ],
+          [
+            "⚡ Énergie",
+            3.77
+          ],
+          [
+            "🪨 Matériaux",
+            3.22
+          ],
+          [
+            "💡 Services publics",
+            2.71
+          ],
+          [
+            "🏠 Immobilier",
+            1.64
+          ]
+        ],
+        "holdings": [
+          [
+            "APPLE",
+            6.32
+          ],
+          [
+            "MICROSOFT CORP",
+            6.23
+          ],
+          [
+            "VISA A",
+            4.18
+          ],
+          [
+            "META PLATFORMS A",
+            3.76
+          ],
+          [
+            "NVIDIA",
+            3.69
+          ],
+          [
+            "LILLY (ELI) & COMPANY",
+            3.09
+          ],
+          [
+            "ASML HLDG",
+            2.43
+          ],
+          [
+            "MASTERCARD A",
+            2.42
+          ],
+          [
+            "TJX COMPANIES",
+            2.03
+          ],
+          [
+            "ALPHABET A",
+            1.52
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Sector Neutral Quality",
+          "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returnsHistory": {
@@ -8041,6 +8507,50 @@
           "kind": "indice",
           "detail": "MSCI World Sector Neutral Quality · USD · dividendes nets réinvestis",
           "date": "2026-10-30"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            15.49
+          ],
+          [
+            2024,
+            16.81
+          ],
+          [
+            2023,
+            25.83
+          ],
+          [
+            2022,
+            -19.16
+          ],
+          [
+            2021,
+            23.42
+          ],
+          [
+            2020,
+            14.98
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Sector Neutral Quality"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Sector Neutral Quality · USD · dividendes nets réinvestis",
+          "date": "2026-11-30"
         }
       }
     }
@@ -9992,84 +10502,84 @@
   "msci-world-minimum-volatility-usd": {
     "facts": {
       "index": "MSCI World Minimum Volatility (USD)",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "constituents": 295,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          67.59
+          67.96
         ],
         [
           "🇯🇵 Japon",
-          11.09
+          11.17
         ],
         [
           "🇨🇦 Canada",
-          3.35
+          3.29
         ],
         [
           "🇨🇭 Suisse",
-          2.98
+          2.87
         ],
         [
           "🇫🇷 France",
-          2.39
+          2.43
         ],
         [
           "🌍 Autres",
-          12.6
+          12.28
         ]
       ],
       "sectors": [
         [
           "💻 Technologie",
-          24.35
+          23.27
         ],
         [
           "🏥 Santé",
-          14.77
+          15.03
         ],
         [
           "🏦 Finance",
-          14.15
+          14.45
         ],
         [
           "🛒 Consommation de base",
-          10.25
+          10.43
         ],
         [
           "📡 Communication",
-          9.13
+          9.38
         ],
         [
           "🏭 Industrie",
-          7.77
+          7.95
         ],
         [
           "💡 Services publics",
-          7.41
+          7.56
         ],
         [
           "🛍️ Consommation cyclique",
-          5.43
+          5.7
         ],
         [
           "⚡ Énergie",
-          5.18
+          4.59
         ],
         [
           "🏠 Immobilier",
-          1.16
+          1.22
         ],
         [
           "🪨 Matériaux",
-          0.41
+          0.42
         ]
       ],
       "holdings": [
         [
-          "EXXONMOBIL HOLDINGS",
-          1.62
+          "MOTOROLA SOLUTIONS",
+          1.51
         ],
         [
           "JOHNSON & JOHNSON",
@@ -10077,42 +10587,42 @@
         ],
         [
           "DUKE ENERGY CORP",
-          1.39
+          1.44
         ],
         [
-          "MICROSOFT CORP",
-          1.38
+          "EXXONMOBIL HOLDINGS",
+          1.41
         ],
         [
-          "MOTOROLA SOLUTIONS",
+          "BERKSHIRE HATHAWAY B",
           1.35
         ],
         [
           "SOUTHERN COMPANY (THE)",
-          1.31
+          1.33
         ],
         [
-          "BERKSHIRE HATHAWAY B",
-          1.27
-        ],
-        [
-          "CISCO SYSTEMS",
-          1.26
-        ],
-        [
-          "NOVARTIS",
-          1.21
+          "MICROSOFT CORP",
+          1.3
         ],
         [
           "TAKEDA PHARMACEUTICAL",
-          1.17
+          1.25
+        ],
+        [
+          "CISCO SYSTEMS",
+          1.19
+        ],
+        [
+          "MCKESSON CORP",
+          1.16
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Minimum Volatility (USD)",
-        "sha256": "1061814f820ff2ef0dcc060e67d762ccffbf07b5bac6d98bad13be4620cf6976"
+        "sha256": "075be42afc5b26c77308f6f57a50ef65898af9c23c632424f2ab8480e978a386"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -10368,10 +10878,136 @@
           "sha256": "1061814f820ff2ef0dcc060e67d762ccffbf07b5bac6d98bad13be4620cf6976"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Minimum Volatility (USD)",
+        "asOf": "2026-11-30",
+        "constituents": 295,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            67.96
+          ],
+          [
+            "🇯🇵 Japon",
+            11.17
+          ],
+          [
+            "🇨🇦 Canada",
+            3.29
+          ],
+          [
+            "🇨🇭 Suisse",
+            2.87
+          ],
+          [
+            "🇫🇷 France",
+            2.43
+          ],
+          [
+            "🌍 Autres",
+            12.28
+          ]
+        ],
+        "sectors": [
+          [
+            "💻 Technologie",
+            23.27
+          ],
+          [
+            "🏥 Santé",
+            15.03
+          ],
+          [
+            "🏦 Finance",
+            14.45
+          ],
+          [
+            "🛒 Consommation de base",
+            10.43
+          ],
+          [
+            "📡 Communication",
+            9.38
+          ],
+          [
+            "🏭 Industrie",
+            7.95
+          ],
+          [
+            "💡 Services publics",
+            7.56
+          ],
+          [
+            "🛍️ Consommation cyclique",
+            5.7
+          ],
+          [
+            "⚡ Énergie",
+            4.59
+          ],
+          [
+            "🏠 Immobilier",
+            1.22
+          ],
+          [
+            "🪨 Matériaux",
+            0.42
+          ]
+        ],
+        "holdings": [
+          [
+            "MOTOROLA SOLUTIONS",
+            1.51
+          ],
+          [
+            "JOHNSON & JOHNSON",
+            1.47
+          ],
+          [
+            "DUKE ENERGY CORP",
+            1.44
+          ],
+          [
+            "EXXONMOBIL HOLDINGS",
+            1.41
+          ],
+          [
+            "BERKSHIRE HATHAWAY B",
+            1.35
+          ],
+          [
+            "SOUTHERN COMPANY (THE)",
+            1.33
+          ],
+          [
+            "MICROSOFT CORP",
+            1.3
+          ],
+          [
+            "TAKEDA PHARMACEUTICAL",
+            1.25
+          ],
+          [
+            "CISCO SYSTEMS",
+            1.19
+          ],
+          [
+            "MCKESSON CORP",
+            1.16
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Minimum Volatility (USD)",
+          "sha256": "075be42afc5b26c77308f6f57a50ef65898af9c23c632424f2ab8480e978a386"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -10404,14 +11040,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "9d81cd0fab6aee5345317c2d28908b4ae5f78834a0ad44df8af26e89fbe2b9a8",
+        "checkedAt": "2026-12-04",
+        "sha256": "c8576c6106ba56892b11f2261e0bdf88b9df69f57dc5152f3b87a63949508700",
         "label": "Rendements calendaires officiels automatisés · MSCI World Minimum Volatility (USD)"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Minimum Volatility (USD) · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -10501,6 +11137,50 @@
           "kind": "indice",
           "detail": "MSCI World Minimum Volatility (USD) · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            10.54
+          ],
+          [
+            2024,
+            10.87
+          ],
+          [
+            2023,
+            7.42
+          ],
+          [
+            2022,
+            -9.79
+          ],
+          [
+            2021,
+            14.26
+          ],
+          [
+            2020,
+            2.61
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "c8576c6106ba56892b11f2261e0bdf88b9df69f57dc5152f3b87a63949508700",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Minimum Volatility (USD)"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Minimum Volatility (USD) · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
         }
       }
     }
@@ -32873,7 +33553,7 @@
       ],
       "source": {
         "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU2991918421/FRA/FRA/INSTITUTIONNEL/ETF",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sha256": "d7767737635eb583bb7a755c59ed2ec61bad5ccdad27f68105d07dce70d8fe25",
         "label": "Composition de l’indice publiée par Amundi"
       },
@@ -33233,7 +33913,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.invesco.com/content/dam/invesco/us/en/product-documents/etf/fact-sheet/rsp-invesco-s-p-500-equal-weight-etf-fact-sheet.pdf.coredownload.inline.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sha256": "65a76c60bbedad724b838b6fd42ea6d421b7c2f15d066416fba4e8cd88bb943c",
         "label": "Rendements calendaires officiels automatisés · S&P 500 Equal Weight"
       },
@@ -34129,24 +34809,24 @@
   "msci-world-materials": {
     "facts": {
       "index": "MSCI World Materials",
-      "asOf": "2026-10-30",
-      "constituents": 88,
+      "asOf": "2026-11-30",
+      "constituents": 89,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          41.2
+          41.34
         ],
         [
           "🇨🇦 Canada",
-          14.7
+          15.08
         ],
         [
           "🇦🇺 Australie",
-          11.62
+          11.28
         ],
         [
           "🇬🇧 Royaume-Uni",
-          8.33
+          7.69
         ],
         [
           "🇯🇵 Japon",
@@ -34154,7 +34834,7 @@
         ],
         [
           "🌍 Autres",
-          17.56
+          18.03
         ]
       ],
       "sectors": [
@@ -34166,50 +34846,50 @@
       "holdings": [
         [
           "LINDE (NEW)",
-          8.41
+          8.84
         ],
         [
           "BHP GROUP (AU)",
-          7.28
+          6.74
         ],
         [
           "AIR LIQUIDE",
-          4.44
+          4.69
         ],
         [
           "NEWMONT CORP",
-          3.99
-        ],
-        [
-          "FREEPORT MCMORAN B",
-          3.18
-        ],
-        [
-          "RIO TINTO PLC (GB)",
-          3.08
+          4.03
         ],
         [
           "AGNICO EAGLE MINES",
-          2.97
-        ],
-        [
-          "ECOLAB",
-          2.71
+          3.12
         ],
         [
           "SHERWIN-WILLIAMS CO",
-          2.68
+          2.96
+        ],
+        [
+          "RIO TINTO PLC (GB)",
+          2.95
+        ],
+        [
+          "ECOLAB",
+          2.83
+        ],
+        [
+          "FREEPORT MCMORAN B",
+          2.63
         ],
         [
           "AIR PRODUCTS & CHEMICALS",
-          2.43
+          2.49
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Materials",
-        "sha256": "f2adb68c547a57f6d3ad78ee686e31f5b5ae20b86e25a98371734cebe0630eee"
+        "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -34385,10 +35065,96 @@
           "sha256": "f2adb68c547a57f6d3ad78ee686e31f5b5ae20b86e25a98371734cebe0630eee"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Materials",
+        "asOf": "2026-11-30",
+        "constituents": 89,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            41.34
+          ],
+          [
+            "🇨🇦 Canada",
+            15.08
+          ],
+          [
+            "🇦🇺 Australie",
+            11.28
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            7.69
+          ],
+          [
+            "🇯🇵 Japon",
+            6.58
+          ],
+          [
+            "🌍 Autres",
+            18.03
+          ]
+        ],
+        "sectors": [
+          [
+            "🪨 Matériaux",
+            100.0
+          ]
+        ],
+        "holdings": [
+          [
+            "LINDE (NEW)",
+            8.84
+          ],
+          [
+            "BHP GROUP (AU)",
+            6.74
+          ],
+          [
+            "AIR LIQUIDE",
+            4.69
+          ],
+          [
+            "NEWMONT CORP",
+            4.03
+          ],
+          [
+            "AGNICO EAGLE MINES",
+            3.12
+          ],
+          [
+            "SHERWIN-WILLIAMS CO",
+            2.96
+          ],
+          [
+            "RIO TINTO PLC (GB)",
+            2.95
+          ],
+          [
+            "ECOLAB",
+            2.83
+          ],
+          [
+            "FREEPORT MCMORAN B",
+            2.63
+          ],
+          [
+            "AIR PRODUCTS & CHEMICALS",
+            2.49
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Materials",
+          "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -34421,14 +35187,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "f2adb68c547a57f6d3ad78ee686e31f5b5ae20b86e25a98371734cebe0630eee",
+        "checkedAt": "2026-12-04",
+        "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522",
         "label": "Rendements calendaires officiels automatisés · MSCI World Materials"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Materials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -34519,38 +35285,82 @@
           "detail": "MSCI World Materials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
         }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            25.79
+          ],
+          [
+            2024,
+            -5.5
+          ],
+          [
+            2023,
+            14.77
+          ],
+          [
+            2022,
+            -10.75
+          ],
+          [
+            2021,
+            16.32
+          ],
+          [
+            2020,
+            19.94
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Materials"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Materials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
+        }
       }
     }
   },
   "msci-world-utilities": {
     "facts": {
       "index": "MSCI World Utilities",
-      "asOf": "2026-10-30",
-      "constituents": 74,
+      "asOf": "2026-11-30",
+      "constituents": 75,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          59.55
+          58.77
         ],
         [
           "Spain",
-          8.69
+          8.8
         ],
         [
           "🇬🇧 Royaume-Uni",
-          7.28
+          6.99
         ],
         [
           "Italy",
-          5.1
+          5.04
         ],
         [
-          "🇩🇪 Allemagne",
-          3.96
+          "🇨🇦 Canada",
+          4.79
         ],
         [
           "🌍 Autres",
-          15.42
+          15.62
         ]
       ],
       "sectors": [
@@ -34562,50 +35372,50 @@
       "holdings": [
         [
           "NEXTERA ENERGY",
-          7.79
+          7.82
         ],
         [
           "IBERDROLA",
-          6.85
+          7.0
         ],
         [
           "SOUTHERN COMPANY (THE)",
-          4.71
+          4.69
         ],
         [
           "DUKE ENERGY CORP",
-          4.43
+          4.5
         ],
         [
           "NATIONAL GRID",
-          3.73
-        ],
-        [
-          "CONSTELLATION ENERGY",
-          3.66
+          3.58
         ],
         [
           "ENEL",
           3.54
         ],
         [
+          "CONSTELLATION ENERGY",
+          3.3
+        ],
+        [
           "AMERICAN ELECTRIC POWER",
-          3.16
+          3.05
         ],
         [
           "DOMINION ENERGY",
-          2.61
+          2.64
         ],
         [
           "SEMPRA ENERGY",
-          2.51
+          2.27
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Utilities",
-        "sha256": "3c87f3fdc09feab28bf4cdfe36a9db3df66a6f35f3ad1237e3c43f4bf95e72b0"
+        "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -34781,10 +35591,96 @@
           "sha256": "3c87f3fdc09feab28bf4cdfe36a9db3df66a6f35f3ad1237e3c43f4bf95e72b0"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Utilities",
+        "asOf": "2026-11-30",
+        "constituents": 75,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            58.77
+          ],
+          [
+            "Spain",
+            8.8
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            6.99
+          ],
+          [
+            "Italy",
+            5.04
+          ],
+          [
+            "🇨🇦 Canada",
+            4.79
+          ],
+          [
+            "🌍 Autres",
+            15.62
+          ]
+        ],
+        "sectors": [
+          [
+            "💡 Services publics",
+            100.0
+          ]
+        ],
+        "holdings": [
+          [
+            "NEXTERA ENERGY",
+            7.82
+          ],
+          [
+            "IBERDROLA",
+            7.0
+          ],
+          [
+            "SOUTHERN COMPANY (THE)",
+            4.69
+          ],
+          [
+            "DUKE ENERGY CORP",
+            4.5
+          ],
+          [
+            "NATIONAL GRID",
+            3.58
+          ],
+          [
+            "ENEL",
+            3.54
+          ],
+          [
+            "CONSTELLATION ENERGY",
+            3.3
+          ],
+          [
+            "AMERICAN ELECTRIC POWER",
+            3.05
+          ],
+          [
+            "DOMINION ENERGY",
+            2.64
+          ],
+          [
+            "SEMPRA ENERGY",
+            2.27
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Utilities",
+          "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -34817,14 +35713,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "3c87f3fdc09feab28bf4cdfe36a9db3df66a6f35f3ad1237e3c43f4bf95e72b0",
+        "checkedAt": "2026-12-04",
+        "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36",
         "label": "Rendements calendaires officiels automatisés · MSCI World Utilities"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Utilities · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -34914,6 +35810,50 @@
           "kind": "indice",
           "detail": "MSCI World Utilities · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            24.75
+          ],
+          [
+            2024,
+            12.96
+          ],
+          [
+            2023,
+            0.28
+          ],
+          [
+            2022,
+            -4.66
+          ],
+          [
+            2021,
+            9.84
+          ],
+          [
+            2020,
+            4.76
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Utilities"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Utilities · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
         }
       }
     }
@@ -35425,16 +36365,16 @@
   "msci-world-health-care": {
     "facts": {
       "index": "MSCI World Health Care",
-      "asOf": "2026-10-30",
-      "constituents": 111,
+      "asOf": "2026-11-30",
+      "constituents": 110,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          73.7
+          73.59
         ],
         [
           "🇨🇭 Suisse",
-          9.44
+          9.17
         ],
         [
           "🇬🇧 Royaume-Uni",
@@ -35442,15 +36382,15 @@
         ],
         [
           "🇯🇵 Japon",
-          3.29
+          3.45
         ],
         [
           "🇫🇷 France",
-          2.09
+          2.24
         ],
         [
           "🌍 Autres",
-          6.75
+          6.82
         ]
       ],
       "sectors": [
@@ -35462,50 +36402,50 @@
       "holdings": [
         [
           "LILLY (ELI) & COMPANY",
-          12.43
+          12.33
         ],
         [
           "JOHNSON & JOHNSON",
-          7.2
+          7.21
         ],
         [
           "ABBVIE",
-          5.71
-        ],
-        [
-          "UNITEDHEALTH GROUP",
-          4.05
+          5.68
         ],
         [
           "MERCK & CO",
-          4.04
+          3.88
         ],
         [
           "ROCHE HOLDING PART",
-          3.77
+          3.72
+        ],
+        [
+          "UNITEDHEALTH GROUP",
+          3.56
         ],
         [
           "NOVARTIS",
-          3.26
+          3.02
         ],
         [
           "ASTRAZENECA",
-          3.1
+          3.02
         ],
         [
           "THERMO FISHER SCIENTIFIC",
-          2.84
+          2.83
         ],
         [
           "AMGEN",
-          2.75
+          2.78
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Health Care",
-        "sha256": "f7a6bbe6e1ff517f5fe13b3498e88c4e95724c2e54647fd98ebc42e9c8c9911e"
+        "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -35681,10 +36621,96 @@
           "sha256": "f7a6bbe6e1ff517f5fe13b3498e88c4e95724c2e54647fd98ebc42e9c8c9911e"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Health Care",
+        "asOf": "2026-11-30",
+        "constituents": 110,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            73.59
+          ],
+          [
+            "🇨🇭 Suisse",
+            9.17
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            4.73
+          ],
+          [
+            "🇯🇵 Japon",
+            3.45
+          ],
+          [
+            "🇫🇷 France",
+            2.24
+          ],
+          [
+            "🌍 Autres",
+            6.82
+          ]
+        ],
+        "sectors": [
+          [
+            "🏥 Santé",
+            100.0
+          ]
+        ],
+        "holdings": [
+          [
+            "LILLY (ELI) & COMPANY",
+            12.33
+          ],
+          [
+            "JOHNSON & JOHNSON",
+            7.21
+          ],
+          [
+            "ABBVIE",
+            5.68
+          ],
+          [
+            "MERCK & CO",
+            3.88
+          ],
+          [
+            "ROCHE HOLDING PART",
+            3.72
+          ],
+          [
+            "UNITEDHEALTH GROUP",
+            3.56
+          ],
+          [
+            "NOVARTIS",
+            3.02
+          ],
+          [
+            "ASTRAZENECA",
+            3.02
+          ],
+          [
+            "THERMO FISHER SCIENTIFIC",
+            2.83
+          ],
+          [
+            "AMGEN",
+            2.78
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Health Care",
+          "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -35717,14 +36743,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "f7a6bbe6e1ff517f5fe13b3498e88c4e95724c2e54647fd98ebc42e9c8c9911e",
+        "checkedAt": "2026-12-04",
+        "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7",
         "label": "Rendements calendaires officiels automatisés · MSCI World Health Care"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Health Care · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -35815,38 +36841,82 @@
           "detail": "MSCI World Health Care · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
         }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            14.83
+          ],
+          [
+            2024,
+            1.13
+          ],
+          [
+            2023,
+            3.76
+          ],
+          [
+            2022,
+            -5.41
+          ],
+          [
+            2021,
+            19.8
+          ],
+          [
+            2020,
+            13.52
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Health Care"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Health Care · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
+        }
       }
     }
   },
   "msci-world-financials": {
     "facts": {
       "index": "MSCI World Financials",
-      "asOf": "2026-10-30",
-      "constituents": 229,
+      "asOf": "2026-11-30",
+      "constituents": 230,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          53.96
+          54.78
         ],
         [
           "🇨🇦 Canada",
-          8.62
+          8.25
         ],
         [
           "🇯🇵 Japon",
-          6.75
+          6.64
         ],
         [
           "🇬🇧 Royaume-Uni",
-          5.26
+          5.24
         ],
         [
           "🇦🇺 Australie",
-          4.24
+          3.97
         ],
         [
           "🌍 Autres",
-          21.17
+          21.12
         ]
       ],
       "sectors": [
@@ -35858,50 +36928,50 @@
       "holdings": [
         [
           "JPMORGAN CHASE & CO",
-          6.19
+          5.99
         ],
         [
           "BERKSHIRE HATHAWAY B",
-          5.29
+          5.66
         ],
         [
           "VISA A",
-          4.74
+          4.98
         ],
         [
           "MASTERCARD A",
-          3.58
+          3.77
         ],
         [
           "BANK OF AMERICA CORP",
-          2.24
+          2.21
         ],
         [
           "HSBC HOLDINGS (GB)",
-          2.03
+          1.97
         ],
         [
           "ROYAL BANK OF CANADA",
-          1.95
-        ],
-        [
-          "GOLDMAN SACHS GROUP",
-          1.82
+          1.83
         ],
         [
           "WELLS FARGO & CO",
-          1.75
+          1.72
+        ],
+        [
+          "GOLDMAN SACHS GROUP",
+          1.71
         ],
         [
           "MITSUBISHI UFJ FIN GRP",
-          1.62
+          1.52
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Financials",
-        "sha256": "5998de605c3823fa88aa22b1355e4fb6b854c692fce86280a9f6a5a4e02f6b4c"
+        "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -36077,10 +37147,96 @@
           "sha256": "5998de605c3823fa88aa22b1355e4fb6b854c692fce86280a9f6a5a4e02f6b4c"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Financials",
+        "asOf": "2026-11-30",
+        "constituents": 230,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            54.78
+          ],
+          [
+            "🇨🇦 Canada",
+            8.25
+          ],
+          [
+            "🇯🇵 Japon",
+            6.64
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            5.24
+          ],
+          [
+            "🇦🇺 Australie",
+            3.97
+          ],
+          [
+            "🌍 Autres",
+            21.12
+          ]
+        ],
+        "sectors": [
+          [
+            "🏦 Finance",
+            100.0
+          ]
+        ],
+        "holdings": [
+          [
+            "JPMORGAN CHASE & CO",
+            5.99
+          ],
+          [
+            "BERKSHIRE HATHAWAY B",
+            5.66
+          ],
+          [
+            "VISA A",
+            4.98
+          ],
+          [
+            "MASTERCARD A",
+            3.77
+          ],
+          [
+            "BANK OF AMERICA CORP",
+            2.21
+          ],
+          [
+            "HSBC HOLDINGS (GB)",
+            1.97
+          ],
+          [
+            "ROYAL BANK OF CANADA",
+            1.83
+          ],
+          [
+            "WELLS FARGO & CO",
+            1.72
+          ],
+          [
+            "GOLDMAN SACHS GROUP",
+            1.71
+          ],
+          [
+            "MITSUBISHI UFJ FIN GRP",
+            1.52
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Financials",
+          "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -36113,14 +37269,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "5998de605c3823fa88aa22b1355e4fb6b854c692fce86280a9f6a5a4e02f6b4c",
+        "checkedAt": "2026-12-04",
+        "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf",
         "label": "Rendements calendaires officiels automatisés · MSCI World Financials"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Financials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -36211,30 +37367,74 @@
           "detail": "MSCI World Financials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
         }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            28.74
+          ],
+          [
+            2024,
+            26.67
+          ],
+          [
+            2023,
+            16.16
+          ],
+          [
+            2022,
+            -10.19
+          ],
+          [
+            2021,
+            27.87
+          ],
+          [
+            2020,
+            -2.84
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Financials"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Financials · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
+        }
       }
     }
   },
   "msci-world-energy": {
     "facts": {
       "index": "MSCI World Energy",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "constituents": 50,
       "countries": [
         [
           "🇺🇸 États-Unis",
-          63.59
+          63.48
         ],
         [
           "🇨🇦 Canada",
-          13.6
+          13.78
         ],
         [
           "🇬🇧 Royaume-Uni",
-          10.83
+          10.82
         ],
         [
           "🇫🇷 France",
-          4.5
+          4.59
         ],
         [
           "🇦🇺 Australie",
@@ -36242,7 +37442,7 @@
         ],
         [
           "🌍 Autres",
-          5.89
+          5.73
         ]
       ],
       "sectors": [
@@ -36254,50 +37454,50 @@
       "holdings": [
         [
           "EXXONMOBIL HOLDINGS",
-          18.87
+          18.4
         ],
         [
           "CHEVRON CORP",
-          10.55
+          10.74
         ],
         [
           "SHELL",
-          7.62
+          7.66
         ],
         [
           "CONOCOPHILLIPS",
-          4.56
+          4.64
         ],
         [
           "TOTALENERGIES",
-          4.5
+          4.59
         ],
         [
           "BP",
-          3.21
-        ],
-        [
-          "MARATHON PETROLEUM",
           3.16
         ],
         [
-          "VALERO ENERGY CORP",
-          2.89
+          "MARATHON PETROLEUM",
+          2.98
         ],
         [
-          "CANADIAN NAT RESOURCES",
-          2.84
+          "ENBRIDGE",
+          2.86
+        ],
+        [
+          "VALERO ENERGY CORP",
+          2.77
         ],
         [
           "PHILLIPS 66",
-          2.76
+          2.71
         ]
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "label": "Composition officielle automatisée · MSCI World Energy",
-        "sha256": "8af3fa6a5c5a1634aac2911a14c90a00d1433470d9ff15e8cb856f58f241e5f6"
+        "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03"
       },
       "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
     },
@@ -36473,10 +37673,96 @@
           "sha256": "8af3fa6a5c5a1634aac2911a14c90a00d1433470d9ff15e8cb856f58f241e5f6"
         },
         "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
+      },
+      "2026-11-30": {
+        "index": "MSCI World Energy",
+        "asOf": "2026-11-30",
+        "constituents": 50,
+        "countries": [
+          [
+            "🇺🇸 États-Unis",
+            63.48
+          ],
+          [
+            "🇨🇦 Canada",
+            13.78
+          ],
+          [
+            "🇬🇧 Royaume-Uni",
+            10.82
+          ],
+          [
+            "🇫🇷 France",
+            4.59
+          ],
+          [
+            "🇦🇺 Australie",
+            1.6
+          ],
+          [
+            "🌍 Autres",
+            5.73
+          ]
+        ],
+        "sectors": [
+          [
+            "⚡ Énergie",
+            100.0
+          ]
+        ],
+        "holdings": [
+          [
+            "EXXONMOBIL HOLDINGS",
+            18.4
+          ],
+          [
+            "CHEVRON CORP",
+            10.74
+          ],
+          [
+            "SHELL",
+            7.66
+          ],
+          [
+            "CONOCOPHILLIPS",
+            4.64
+          ],
+          [
+            "TOTALENERGIES",
+            4.59
+          ],
+          [
+            "BP",
+            3.16
+          ],
+          [
+            "MARATHON PETROLEUM",
+            2.98
+          ],
+          [
+            "ENBRIDGE",
+            2.86
+          ],
+          [
+            "VALERO ENERGY CORP",
+            2.77
+          ],
+          [
+            "PHILLIPS 66",
+            2.71
+          ]
+        ],
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "label": "Composition officielle automatisée · MSCI World Energy",
+          "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03"
+        },
+        "provenance": "Publication officielle extraite automatiquement ; compositions d’indice distinctes des portefeuilles ETF."
       }
     },
     "returns": {
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "NET",
       "values": [
@@ -36509,14 +37795,14 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
-        "checkedAt": "2026-12-03",
-        "sha256": "8af3fa6a5c5a1634aac2911a14c90a00d1433470d9ff15e8cb856f58f241e5f6",
+        "checkedAt": "2026-12-04",
+        "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03",
         "label": "Rendements calendaires officiels automatisés · MSCI World Energy"
       },
       "performance": {
         "kind": "indice",
         "detail": "MSCI World Energy · rendement net USD, dividendes nets réinvestis, hors frais ETF",
-        "date": "2026-10-30"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -36606,6 +37892,50 @@
           "kind": "indice",
           "detail": "MSCI World Energy · rendement net USD, dividendes nets réinvestis, hors frais ETF",
           "date": "2026-10-30"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            13.32
+          ],
+          [
+            2024,
+            2.7
+          ],
+          [
+            2023,
+            2.54
+          ],
+          [
+            2022,
+            46.01
+          ],
+          [
+            2021,
+            40.09
+          ],
+          [
+            2020,
+            -31.46
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
+          "checkedAt": "2026-12-04",
+          "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03",
+          "label": "Rendements calendaires officiels automatisés · MSCI World Energy"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "MSCI World Energy · rendement net USD, dividendes nets réinvestis, hors frais ETF",
+          "date": "2026-11-30"
         }
       }
     }
