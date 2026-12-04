@@ -4,14 +4,14 @@ Les états décrivent les observations enregistrées, pas une garantie réseau. 
 
 | Champ ETF/ETP | Présent | Contrôle récent | Contrôle en retard | Publication ancienne |
 |---|---:|---:|---:|---:|
-| Positions intégrales | 205/286 | 5 | 200 | 0 |
-| Frais | 282/286 | 226 | 56 | 0 |
-| Encours | 282/286 | 238 | 44 | 0 |
-| Performances annuelles | 261/286 | 206 | 55 | 0 |
+| Positions intégrales | 205/286 | 192 | 13 | 0 |
+| Frais | 282/286 | 276 | 6 | 0 |
+| Encours | 282/286 | 276 | 6 | 0 |
+| Performances annuelles | 261/286 | 256 | 5 | 0 |
 | Historique mensuel | 282/286 | 282 | 0 | 0 |
-| Pays | 256/286 | 200 | 56 | 0 |
-| Secteurs | 257/286 | 201 | 56 | 0 |
-| Principales positions | 257/286 | 194 | 63 | 0 |
+| Pays | 256/286 | 253 | 3 | 0 |
+| Secteurs | 257/286 | 254 | 3 | 0 |
+| Principales positions | 257/286 | 246 | 11 | 0 |
 | Distribution | 282/286 | 281 | 1 | 0 |
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
