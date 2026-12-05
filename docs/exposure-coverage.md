@@ -1,6 +1,6 @@
 # Couverture des expositions
 
-Contrôle automatique : 2026-12-04T16:35:46.560Z.
+Contrôle automatique : 2026-12-05T16:54:24.448Z.
 
 708 actifs distincts ; 638 avec au moins 99,5 % de pays et secteurs ; 64 hors classification ; 6 à compléter. Les alias d’un même ISIN sont comptés une fois.
 
@@ -13,4 +13,4 @@ Les actifs hors classification ne sont pas des lacunes. Une date expirée, une t
 | Vanguard LifeStrategy 60% Equity UCITS ETF (EUR) Accumulating | IE00BMVB5P51 | 0.00 % | 0.00 % | Ventilation absente |
 | Vanguard LifeStrategy 80% Equity UCITS ETF (EUR) Accumulating | IE00BMVB5R75 | 0.00 % | 0.00 % | Ventilation absente |
 | Xtrackers S&P 500 Equal Weight UCITS ETF 1C | IE00BLNMYC90 | 0.00 % | 0.00 % | Poids signés incompatibles avec un donut |
-| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.17 % | 100.00 % | Table partielle |
+| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.30 % | 100.00 % | Table partielle |
