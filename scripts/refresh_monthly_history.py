@@ -445,6 +445,14 @@ def refresh(config, current, baseline, now=None, collect=collect_one):
     def one(source):
         try:
             result=collect(source,now)
+            unit_proof = result.get('splitAdjustmentEvidence', {})
+            unverified = sorted(set(unit_proof.get('unverifiedMonths', []))
+                                - set(unit_proof.get('identityUnqualifiedMonths', [])))
+            if unverified:
+                # The registry and its proof advance together. An issuer lag must
+                # not replace the retained observation or mark this source current.
+                reject(f"{source['symbol']} : unités historiques non corroborées par Amundi pour "
+                       + ', '.join(unverified))
             scope=result.get('calendarProof')or{}
             if scope.get('controlledFields') or source.get('navProvider')=='landg' or source.get('navHistoryKind')=='official-income-reinvested-chart':
                 required=['controlledInstrument','controlledFields','requestedStart','controlledCalendarYears']

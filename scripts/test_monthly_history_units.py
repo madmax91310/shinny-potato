@@ -93,6 +93,35 @@ class HistoryUnits(unittest.TestCase):
         self.assertIn('2026-09',r['historyExclusionReasons'])
         self.assertEqual(dict(r['points'])['2026-10'],4.3505)
 
+    def test_missing_bnke_month_keeps_prior_record_and_other_series_advance(self):
+        nav = copy.deepcopy(self.nav)
+        bank = self.bank_result()
+        missing_session = bank['proofRows'][-1]['date']
+        for history in nav['products'][0]['historics']:
+            history['historicalData'] = [
+                row for row in history['historicalData']
+                if dt.datetime.fromtimestamp(row['date'] / 1000, dt.timezone.utc).date().isoformat() != missing_session
+            ]
+        wood = collect_yahoo(self.wood, NOW, lambda url: self.responses[url])
+        baseline = {source['id']: {'currency': source['currency'], 'points': [
+            {'date': month, 'price': value} for month, value in result['points'][:-1]
+        ]} for source, result in [(self.bank, bank), (self.wood, wood)]}
+        prior = {
+            **self.bank, 'points': bank['points'][:-1], 'periodEnd': bank['points'][-2][0],
+            'checkedAt': '2026-10-28', 'responseSha256': 'retained-proof',
+        }
+
+        def collect(source, now):
+            result = collect_yahoo(source, now, lambda url: self.responses[url])
+            return {**source, **result, 'periodEnd': result['points'][-1][0], 'checkedAt': now.date().isoformat()}
+
+        with patch('qualified_history_units.download', return_value=self.notice), patch('collect_amundi_etf.fetch_api', return_value=nav):
+            merged, report = refresh({'series': [self.bank, self.wood]}, {self.bank['id']: prior}, baseline, NOW, collect)
+        self.assertEqual([row['status'] for row in report['series']], ['failed', 'validated'])
+        self.assertIn(f'non corroborées par Amundi pour {missing_session[:7]}', report['series'][0]['reason'])
+        self.assertEqual(merged[self.bank['id']], prior)
+        self.assertEqual(merged[self.wood['id']]['points'], wood['points'])
+
     def test_real_isolated_month_uses_exchange_price_and_no_guessed_dividend(self):
         r=collect_yahoo(self.wood,NOW,lambda u:self.responses[u])
         self.assertEqual(dict(r['points'])['2026-02'],26.274302)

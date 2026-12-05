@@ -1,4 +1,5 @@
 import FX from '../src/data/monthly-fx.json' with { type: 'json' }
+import LONG from '../src/data/ranking-histories.json' with { type: 'json' }
 import { convertAsset, buildPortfolio } from '../src/pages/performance-rankings/series.js'
 import { ALL_CATEGORIES, ANNUAL_ASSETS, ANNUAL_CATEGORIES } from '../src/pages/performance-rankings/data.js'
 import assert from 'node:assert/strict'
@@ -83,6 +84,17 @@ assert.equal(commonCoverage(next).end, '2027-01')
 assert.equal(rollingRegularity(next, 60).count, 26)
 assert.equal(buildRanking(next, { mode: 'period', start: '2026-12', end: '2027-01' }).columns[0].rows[0].rank, 1)
 console.log(`${CATEGORIES.length} categories: all complete calendar years, custom returns, annualization, shared boundaries, currency/basis validation, ties, rolling counts and automatic month propagation passed.`)
+
+// Exercise the exact records staged by the monthly collector through the live ranking catalog.
+for (const record of Object.values(LONG).filter(record => record.parser === 'yahoo')) {
+  const asset = RANKING_ASSETS[record.targetId ?? record.id]
+  const [[start, startPrice], [end, endPrice]] = record.points.slice(-2)
+  const selection = [asset, { ...asset, id: `${asset.id}-control` }]
+  const result = buildRanking(selection, { mode: 'period', start, end })
+  assert.equal(commonCoverage(selection).end, end, record.id)
+  assert.equal(result.columns[0].rows.find(row => row.id === asset.id).value, (endPrice / startPrice - 1) * 100, record.id)
+  if (!end.endsWith('-12')) assert(!commonCoverage(selection).years.includes(Number(end.slice(0, 4))), record.id)
+}
 
 // Currency changes alter returns using the same month-end reference convention.
 const toyFX = { sourceUrl: 'https://www.ecb.europa.eu/', months: {
