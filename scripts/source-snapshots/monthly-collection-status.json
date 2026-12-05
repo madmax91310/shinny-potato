@@ -30,7 +30,7 @@
     },
     "nasdaq100": {
       "status": "failed",
-      "checkedAt": "2026-12-05T15:33:28.778303+00:00",
+      "checkedAt": "2026-12-05T16:03:47.976161+00:00",
       "reason": "The read operation timed out"
     },
     "soxx": {
@@ -2268,7 +2268,7 @@
     },
     "etfDE000A27Z304": {
       "status": "failed",
-      "checkedAt": "2026-12-05T15:33:28.778303+00:00",
+      "checkedAt": "2026-12-05T16:03:47.976161+00:00",
       "reason": "Incomplete/stale Yahoo history"
     },
     "etfGB00BLD4ZL17": {
@@ -4205,7 +4205,7 @@
     },
     "etfIE0009HF1MK9": {
       "status": "failed",
-      "checkedAt": "2026-12-05T15:33:28.778303+00:00",
+      "checkedAt": "2026-12-05T16:03:47.976161+00:00",
       "reason": "Monthly close differs from final daily session: 2026-11, session 2026-11-10, daily 13.472000122070312, check 13.472000122070312"
     },
     "etfIE000W8WMSL2": {
@@ -4699,9 +4699,11 @@
       "responseSha256": "4fe79c7567bb2113313bac79334a82bcb1c4f2d8027e2c47e764cfc1f46f0ff4"
     },
     "etc_brent_crude_oilNav": {
-      "status": "failed",
-      "checkedAt": "2026-12-05T15:33:28.778303+00:00",
-      "reason": "Ordinary public browser performance failed: file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29\n if(landing?.status()!==200||landing.url()!==source.sourceUrl)throw Error(`Official product page unavailable: ${landing?.status()}`)\n                                                                    ^\n\nError: Official product page unavailable: 403\n    at collectPublicPerformance (file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29:69)\n    at async file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:95:39\n\nNode.js v20.20.2\n"
+      "status": "validated",
+      "checkedAt": "2026-12-05T16:03:47.976161+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2019-12",
+      "responseSha256": "a49e621182acb6621d96a5c1e5fad8cce7ca77006e342cdc58d679716317591b"
     },
     "etc_wti_crude_oilNav": {
       "status": "validated",
@@ -5013,7 +5015,7 @@
     },
     "etfIE00B4K6B022Nav": {
       "status": "failed",
-      "checkedAt": "2026-12-05T15:33:28.778303+00:00",
+      "checkedAt": "2026-12-05T16:03:47.976161+00:00",
       "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  47 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n"
     },
     "etfDE000A27Z304Paris": {
