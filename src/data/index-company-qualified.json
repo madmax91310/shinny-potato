@@ -95,8 +95,8 @@
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
       "refresh": {
-        "checkedAt": "2026-12-06T19:09:02.900992+00:00",
-        "lastSuccessAt": "2026-12-06T19:09:02.900992+00:00",
+        "checkedAt": "2026-12-06T21:03:15.803276+00:00",
+        "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -732,8 +732,8 @@
       "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
       "refresh": {
-        "checkedAt": "2026-12-06T19:09:02.900992+00:00",
-        "lastSuccessAt": "2026-12-06T19:09:02.900992+00:00",
+        "checkedAt": "2026-12-06T21:03:15.803276+00:00",
+        "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -1333,8 +1333,8 @@
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
       "refresh": {
-        "checkedAt": "2026-12-06T19:09:02.900992+00:00",
-        "lastSuccessAt": "2026-12-06T19:09:02.900992+00:00",
+        "checkedAt": "2026-12-06T21:03:15.803276+00:00",
+        "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -1940,7 +1940,7 @@
       "identifiedWeight": 99.88216999999995,
       "sourceRowCount": 168,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI India UCITS ETF USD (Acc)",
       "sourceIsin": "IE00BZCQB185",
@@ -1953,8 +1953,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI India Index (Net). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -2056,7 +2056,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -6379,7 +6379,7 @@
       "identifiedWeight": 99.50737999999998,
       "sourceRowCount": 270,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Global Infrastructure UCITS ETF USD (Dist)",
       "sourceIsin": "IE00B1FZS467",
@@ -6392,8 +6392,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE Global Core Infrastructure Index (USD). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -6603,7 +6603,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -12936,7 +12936,7 @@
       "identifiedWeight": 99.56803999999993,
       "sourceRowCount": 350,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Momentum Factor UCITS ETF (Acc)",
       "sourceIsin": "IE00BP3QZ825",
@@ -12949,8 +12949,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Momentum. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -13140,7 +13140,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -19192,7 +19192,7 @@
       "identifiedWeight": 99.46485000000004,
       "sourceRowCount": 295,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251382&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Minimum Volatility UCITS ETF",
       "sourceIsin": "IE00B8FHGS14",
@@ -19205,8 +19205,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Minimum Volatility. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -19392,7 +19392,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251382&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -25424,7 +25424,7 @@
       "identifiedWeight": 99.73678999999998,
       "sourceRowCount": 299,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
       "sourceIsin": "IE00BP3QZ601",
@@ -25437,8 +25437,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Sector Neutral Quality. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -25620,7 +25620,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -31781,7 +31781,7 @@
       "identifiedWeight": 99.56949000000003,
       "sourceRowCount": 399,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Value Factor UCITS ETF",
       "sourceIsin": "IE00BP3QZB59",
@@ -31794,8 +31794,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Enhanced Value. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -31981,7 +31981,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -37935,7 +37935,7 @@
       "identifiedWeight": 99.99762100000008,
       "sourceRowCount": 5017,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx",
       "sourceLabel": "State Street SPDR MSCI All Country World Investable Market UCITS ETF (Acc)",
       "sourceIsin": "IE00B3YLTY66",
@@ -37948,10 +37948,10 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI ACWI IMI Index (Net Total Return). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays et secteurs publiés par State Street à la date du fichier de positions.",
       "allocationSourceUrl": "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy",
-      "allocationSha256": "e953e424d9df09d71b24421efc97c64a31b69d970ce2cc9968a0cf507bf814cf",
+      "allocationSha256": "667d05dde31abb764289cca2b2246ce14fc11c42eea3f953bcb134f6e9633529",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -38229,7 +38229,7 @@
         ],
         "source": {
           "url": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -44928,7 +44928,7 @@
       "identifiedWeight": 99.85989210999998,
       "sourceRowCount": 503,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
       "sourceLabel": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
       "sourceIsin": "IE00BLNMYC90",
@@ -44943,8 +44943,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
       "allocationSha256": "53f23d700f0e53316611301b8497c89c674929a84c18f31427d94b2e304952d8",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -45070,7 +45070,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -50617,7 +50617,7 @@
       "otherWeight": 96.1853,
       "identifiedWeight": 99.99990000000001,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX402/holdings/index?idType=isin&loadType=initial",
       "sha256": "8586d0f766080c0eb8fa9c2a69590f38c0c95033d1ebadec4caf7ef2b034aa21",
       "sourceBasis": "qualified-native-index",
@@ -50642,7 +50642,7 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-russell-2000-ucits-etf-acc.html",
-        "publisherPageSha256": "bdf88d8ceb658f385dfaae9de99283833f6c4bdf392ba66297b6e0a0d564fb4f",
+        "publisherPageSha256": "2936056cf6a289946830314bdd0eb8c550e7f4551e63398306a333bb474f2b20",
         "tableTextSha256": "da7014a9ef486556e5b186b8bc0bdebff6d0647361092682370ad937d08edab7",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true,
@@ -50659,7 +50659,7 @@
               "version": "v1.2, September2026"
             }
           ],
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00",
           "rule": "Equity-member weights use the same closing float-adjusted market values across the standard Russell2000 price/gross/net return series. Withholding tax changes the dividend return calculation, not these market values. Only equity weights are referenced; RU20INTR returns never replace RU20N30U returns. Hedged, capped, style and leveraged variants are excluded.",
           "originalWeightsUnchanged": true,
           "targetReturnSeriesUnchanged": true
@@ -50667,10 +50667,10 @@
         "targetBenchmark": "Russell2000 Net30% Total Return USD (RU20N30U)"
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX402/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
+      "identityCheckedAt": "2026-12-06T19:57:49.836259+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -54275,7 +54275,7 @@
       "otherWeight": 62.759699999999995,
       "identifiedWeight": 100.0013,
       "asOf": "2026-10-20",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B3DWVS88/holdings/index?idType=isin&loadType=initial",
       "sha256": "3ac9d95add862b9b5a4f9c9e74ac626af5dc880f52dcf09cb663c900c902d792",
       "sourceBasis": "qualified-native-index",
@@ -54300,16 +54300,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-msci-emerging-markets-ucits-etf-acc.html",
-        "publisherPageSha256": "220c3dd98fe6ce21fc887a43dd9ee74f7de485600d35e2e55522e30e844d0586",
+        "publisherPageSha256": "25025a89b600ae24a0ee86320702f7f76c96c54652b0ec1a10bb2caa8152757f",
         "tableTextSha256": "4ed24cdc5df6edf06b1edf4f87c35a0ed3e532c680ef6d5f10a08e186aeb8ec1",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B3DWVS88/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
+      "identityCheckedAt": "2026-12-06T19:57:49.836259+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-10-20"
       },
@@ -58445,7 +58445,7 @@
       "identifiedWeight": 99.99984399999978,
       "sourceRowCount": 2186,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyy-gy.xlsx",
       "sourceLabel": "SPDR MSCI ACWI UCITS ETF",
       "sourceIsin": "IE00B44Z5B48",
@@ -58458,10 +58458,10 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI All Country World (ACWI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays et secteurs publiés par State Street à la date du fichier de positions.",
       "allocationSourceUrl": "https://www.ssga.com/ie/en_gb/intermediary/etfs/state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy",
-      "allocationSha256": "252a79ed3f11c3005359d2ab685bbed060973bb2c4adb935a2f49f44a84d2ede",
+      "allocationSha256": "fc0cff6bc5d91933bf97dc9cecddcd38cce1735e719698e8d17d4b1b1b385631",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -58747,7 +58747,7 @@
         ],
         "source": {
           "url": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyy-gy.xlsx",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -65519,7 +65519,7 @@
       "identifiedWeight": 98.76131000000034,
       "sourceRowCount": 3556,
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating",
       "sourceIsin": "IE00BK5BQT80",
@@ -65532,8 +65532,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE All-World. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -65835,7 +65835,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -66755,7 +66755,7 @@
       "identifiedWeight": 99.8658393600001,
       "sourceRowCount": 721,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
       "sourceLabel": "Xtrackers MSCI World ex USA UCITS ETF 1C",
       "sourceIsin": "IE0006WW1TQ4",
@@ -66770,8 +66770,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
       "allocationSha256": "81a9e9c833aa630f7da044baf051a59f0d5f184c4c5fcc0cd44305b14656d5ed",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -67005,7 +67005,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -74941,10 +74941,11 @@
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX394/holdings/index?idType=isin&loadType=initial",
       "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
         "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
-        "status": "validated",
-        "asOf": "2026-10-20"
+        "status": "failed",
+        "asOf": "2026-10-20",
+        "error": "Public issuer economic-index capture: Economic exposure response unavailable: []\n"
       },
       "capabilities": {
         "companyComposition": true,
@@ -79822,7 +79823,7 @@
       "identifiedWeight": 99.36788000000003,
       "sourceRowCount": 50,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core EURO STOXX 50 UCITS ETF",
       "sourceIsin": "IE00B53L3W79",
@@ -79835,8 +79836,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement EURO STOXX® 50. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -79958,7 +79959,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -84908,7 +84909,7 @@
       "otherWeight": 77.79849999999999,
       "identifiedWeight": 100.00000000000003,
       "asOf": "2026-10-20",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWY32/holdings/index?idType=isin&loadType=initial",
       "sha256": "447bbff927ddd4b9c34c91bcdad74dc50cba3275cfd64964192ec3dcbb5e3079",
       "sourceBasis": "qualified-native-index",
@@ -84933,16 +84934,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-msci-europe-ucits-etf-acc.html",
-        "publisherPageSha256": "350a9bb3fb9017565502326ebc4c3ef87b696ec75051408ff7118d5ad1829939",
+        "publisherPageSha256": "c00f468217fe01ea9aa168169b389763629184c88364fac84179fed96eb3c481",
         "tableTextSha256": "07a55e1dca0542803886720758dbc73953b41a52b32ed58e80b11d9be551eba8",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWY32/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
+      "identityCheckedAt": "2026-12-06T19:57:49.836259+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-10-20"
       },
@@ -89455,7 +89456,7 @@
       "identifiedWeight": 99.83265000000013,
       "sourceRowCount": 503,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253743&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core S&P 500 UCITS ETF",
       "sourceIsin": "IE00B5BMR087",
@@ -89468,8 +89469,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement S&P 500®. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -89571,7 +89572,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253743&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -94368,7 +94369,7 @@
       "otherWeight": 52.087,
       "identifiedWeight": 100.00020000000002,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00BNRQM384/holdings/index?idType=isin&loadType=initial",
       "sha256": "b0163a7eb96469f21afbe5ccb950cb01646dcccefa6878e2e1aa30db1e735672",
       "sourceBasis": "qualified-native-index",
@@ -94393,16 +94394,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-nasdaq-100-swap-ucits-etf-acc.html",
-        "publisherPageSha256": "bd92136a0e91b82f8cb01c150910a6aa403d987b20727c220bd31320f363bf08",
+        "publisherPageSha256": "3d14c1aa7c086e11e66baebce2904131a78f7f5c7bb671ee02bfcad99d2868e6",
         "tableTextSha256": "3ee2e46b379fab32cb1c9c82c191ec425da33a30d01ac0fbba12b5b6cffcd1a5",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00BNRQM384/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
+      "identityCheckedAt": "2026-12-06T19:57:49.836259+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -98215,7 +98216,7 @@
       "identifiedWeight": 99.8264309,
       "sourceRowCount": 111,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
       "sourceLabel": "Xtrackers MSCI World Health Care UCITS ETF",
       "sourceIsin": "IE00BM67HK77",
@@ -98230,8 +98231,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
       "allocationSha256": "69a16b08fda433ad05d9389d00aa3e92d02296817944883975055ff057989644",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -98365,7 +98366,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -104245,7 +104246,7 @@
       "identifiedWeight": 99.82662073000003,
       "sourceRowCount": 87,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
       "sourceLabel": "Xtrackers MSCI World Materials UCITS ETF",
       "sourceIsin": "IE00BM67HS53",
@@ -104260,8 +104261,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
       "allocationSha256": "2c38c92c4f97ce9d22f9030850321ee0978dfe55874377ad89907681c31fe725",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -104411,7 +104412,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -110518,7 +110519,7 @@
       "identifiedWeight": 99.8726004,
       "sourceRowCount": 74,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
       "sourceLabel": "Xtrackers MSCI World Utilities UCITS ETF",
       "sourceIsin": "IE00BM67HQ30",
@@ -110533,8 +110534,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
       "allocationSha256": "cb529bf3d66993dff1ec9ce928066ecb2e8ba08b77d2a3c110ab7ec5272ba2b1",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -110668,7 +110669,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -116331,7 +116332,7 @@
       "identifiedWeight": 99.85574717999998,
       "sourceRowCount": 244,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
       "sourceLabel": "Xtrackers MSCI World Industrials UCITS ETF 1C",
       "sourceIsin": "IE00BM67HV82",
@@ -116346,8 +116347,8 @@
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
       "allocationSha256": "565edac2d0b90210db1177d58dc7e1e0f27a292d5e3163fb21c6134d51a565e4",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -116501,7 +116502,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -122590,7 +122591,7 @@
       "identifiedWeight": 98.68819000000033,
       "sourceRowCount": 2425,
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE All-World High Dividend Yield UCITS ETF",
       "sourceIsin": "IE00B8GKDB10",
@@ -122603,8 +122604,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE All-World High Dividend Yield. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -122906,7 +122907,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -123828,7 +123829,7 @@
       "identifiedWeight": 98.31179999999982,
       "sourceRowCount": 2299,
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE Emerging Markets UCITS ETF (Acc)",
       "sourceIsin": "IE00BK5BR733",
@@ -123841,8 +123842,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE Emerging. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -124048,7 +124049,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -124778,7 +124779,7 @@
       "identifiedWeight": 98.91867999999997,
       "sourceRowCount": 934,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core MSCI Japan IMI UCITS ETF (Acc)",
       "sourceIsin": "IE00B4L5YX21",
@@ -124791,8 +124792,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Japan IMI. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -124894,7 +124895,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -129229,7 +129230,7 @@
       "identifiedWeight": 99.65428999999992,
       "sourceRowCount": 187,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=313867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Quality Dividend Advanced UCITS ETF",
       "sourceIsin": "IE00BKPSFC54",
@@ -129242,8 +129243,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World High Dividend Yield Advanced Select. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -129429,7 +129430,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=313867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -139685,7 +139686,7 @@
       "otherWeight": 80.2956,
       "identifiedWeight": 99.99919999999995,
       "asOf": "2026-11-24",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWW18/holdings/index?idType=isin&loadType=initial",
       "sha256": "1d0953327af8a096b4f8633314ffab32522ee9269230923bb47debad91fe537e",
       "sourceBasis": "qualified-native-index",
@@ -139710,16 +139711,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-stoxx-europe-600-ucits-etf-acc.html",
-        "publisherPageSha256": "f2443a1ccf06db0f2b0a31e11f7deb6b4259cfed9cb8ccccc708afd327806ca6",
+        "publisherPageSha256": "9acc8bf1d298f731afd0f1e85317dfd5a4600119fab942e2cd09915d14945c10",
         "tableTextSha256": "a07b24761fbb1138307f8914ef14a0c47052df97db19b1d7fad626000942f900",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWW18/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-06T16:52:20.663623+00:00",
+      "identityCheckedAt": "2026-12-06T19:57:49.836259+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-11-24"
       },
@@ -143056,7 +143057,7 @@
       "identifiedWeight": 99.62261000000001,
       "sourceRowCount": 375,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Islamic UCITS ETF",
       "sourceIsin": "IE00B27YCN58",
@@ -143069,8 +143070,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Developed World Islamic Index (NET) (USD). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -143256,7 +143257,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -149145,7 +149146,7 @@
       "otherWeight": 22.14,
       "identifiedWeight": 99.83999999999999,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T19:09:02.900992+00:00",
+      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
       "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.03",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
@@ -149159,8 +149160,8 @@
       "classificationAsOf": "2026-12-03",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "refresh": {
-        "checkedAt": "2026-12-06T19:09:02.900992+00:00",
-        "lastSuccessAt": "2026-12-06T19:09:02.900992+00:00",
+        "checkedAt": "2026-12-06T21:03:15.803276+00:00",
+        "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -149258,7 +149259,7 @@
         ],
         "source": {
           "url": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.03",
-          "checkedAt": "2026-12-06T19:09:02.900992+00:00",
+          "checkedAt": "2026-12-06T21:03:15.803276+00:00",
           "sha256": "ba3906ca06f544dc4667e9876ee28f398beb34c3a7935cfa4200ff281a4080c0"
         },
         "constituents": null,
@@ -155265,7 +155266,7 @@
       "identifiedWeight": 99.6361099999999,
       "sourceRowCount": 319,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251801&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Developed Markets Property Yield UCITS ETF USD (Dist)",
       "sourceIsin": "IE00B1FZS350",
@@ -155278,8 +155279,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE EPRA/NAREIT Developed Dividend+. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -155437,7 +155438,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251801&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -160606,7 +160607,7 @@
       "identifiedWeight": 99.7157100000001,
       "sourceRowCount": 533,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=315592&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI EM ex-China UCITS ETF (Acc)",
       "sourceIsin": "IE00BMG6Z448",
@@ -160619,8 +160620,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets ex China Index (Net). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -160810,7 +160811,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=315592&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -163636,7 +163637,7 @@
       "identitySourceUrl": "https://www.blackrock.com/jp/individual-en/en/products/279438/fund/1480664184455.ajax?tab=all&fileType=json&asOfDate=20260930",
       "identityCheckedAt": "2026-11-26T18:05:43.324042+00:00",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
         "lastSuccessAt": "2026-11-26T18:05:43.324042+00:00",
         "status": "failed",
         "asOf": "2026-09-30",
@@ -163882,7 +163883,7 @@
       },
       "sourceRowCount": 2751,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core MSCI EM IMI UCITS ETF",
       "sourceIsin": "IE00BKM4GZ66",
@@ -163895,8 +163896,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets Investable Market (IMI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés. La ligne non cotée sans ISIN reste dans le solde. Son poids est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -164106,7 +164107,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -166476,7 +166477,7 @@
       "identifiedWeight": 99.27207000000016,
       "sourceRowCount": 3545,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T16:52:20.663623+00:00",
+      "checkedAt": "2026-12-06T19:57:49.836259+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Small Cap UCITS ETF",
       "sourceIsin": "IE00BF4RFH31",
@@ -166489,8 +166490,8 @@
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Small Cap. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-06T16:52:20.663623+00:00",
-        "lastSuccessAt": "2026-12-06T16:52:20.663623+00:00",
+        "checkedAt": "2026-12-06T19:57:49.836259+00:00",
+        "lastSuccessAt": "2026-12-06T19:57:49.836259+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -166684,7 +166685,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06T16:52:20.663623+00:00"
+          "checkedAt": "2026-12-06T19:57:49.836259+00:00"
         },
         "constituents": null,
         "targetConstituents": null
