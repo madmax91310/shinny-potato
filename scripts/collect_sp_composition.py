@@ -25,12 +25,17 @@ def parse_public_data(body, config, now):
     if body[:2] == b'\x1f\x8b': body = gzip.decompress(body)
     if len(body) > 4_000_000: reject('S&P JSON exceeds size limit')
     data = json.loads(body)
-    detail = data['indexDetailHolder']['indexDetail']
     index_id = config['compositionIndexId']
-    if data.get('status') is not True or data['indexDetailHolder'].get('status') is not True:
+    detail_holder = data.get('indexDetailHolder', {})
+    if data.get('status') is not True or detail_holder.get('status') is not True:
         reject('S&P data service unavailable')
+    detail = detail_holder['indexDetail']
     if detail['indexId'] != index_id or detail['indexName'] != config['compositionDataName'] or detail['currencyCode'] != config['returnCurrency']:
         reject('Wrong S&P exact composition identity')
+    required = ('indexCharacteristics', 'idsIndexCountryBreakdownHolder',
+                'indexSectorBreakdownHolder', 'constituentHolder')
+    missing = [key for key in required if not isinstance(data.get(key), dict)]
+    if missing: reject('S&P official numerical composition incomplete: missing ' + ', '.join(missing))
     characteristics = data['indexCharacteristics']
     if characteristics['indexId'] != index_id: reject('S&P characteristics identity mismatch')
     count = characteristics['constituentsCount']
@@ -122,15 +127,12 @@ def parse_composition(text, legend_a, legend_b, config, now):
 def collect(config, now, fetch=download):
     if config.get('compositionDataUrl'):
         if fetch is download:
+            from sp_public_feed import official_response, read_response
             try:
-                body = download(config['compositionDataUrl'], headers={
-                    'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
-                    'Accept':'application/json', 'Accept-Language':'en-GB,en;q=0.9',
-                    'Referer':config['compositionPageUrl']})
+                body = official_response(config, fetch=download)
             except (urllib.error.URLError, TimeoutError) as error:
                 if config.get('allowPublicHandoff', True) is False:
                     raise
-                from sp_public_feed import read_response
                 try:
                     retained = read_response(config, now)
                     retained['source']['primaryAccessError'] = str(error)

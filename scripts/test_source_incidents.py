@@ -78,7 +78,8 @@ class SourceIncidents(unittest.TestCase):
             with tempfile.TemporaryDirectory() as d:
                 path=pathlib.Path(d)/'feed.json';original=(ROOT/'scripts/observations/sp-public-feed.json').read_bytes();path.write_bytes(original)
                 def failed(config):raise urllib.error.HTTPError(config['compositionDataUrl'],code,'blocked',{},None)
-                with self.assertRaises(urllib.error.HTTPError):refresh(configs,NOW,path,failed)
+                with self.assertRaisesRegex(ValueError, f'sp-global-dividend-aristocrats.*{code}.*sp-euro-dividend-aristocrats.*{code}'):
+                    refresh(configs, NOW, path, failed)
                 self.assertEqual(path.read_bytes(),original)
 
     def test_http_failures_preserve_last_records_and_bound_retries(self):

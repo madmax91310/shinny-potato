@@ -91,15 +91,22 @@ class FeedTests(unittest.TestCase):
     def test_failed_pair_does_not_change_old_retrieval_time(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory)/'feed.json';path.write_text('previous')
+            attempts = []
             def incomplete(config):
-                if config==CONFIGS[1]: raise TimeoutError('unavailable')
-                return fixture(config)
-            with self.assertRaises(TimeoutError):refresh(CONFIGS,NOW,path,incomplete)
+                attempts.append(config['id'])
+                if config == CONFIGS[0]: raise TimeoutError('unavailable')
+                partial = json.loads(fixture(config))
+                del partial['indexCharacteristics']
+                return json.dumps(partial).encode()
+            with self.assertRaisesRegex(ValueError, 'sp-global-dividend-aristocrats.*unavailable.*sp-euro-dividend-aristocrats.*missing indexCharacteristics'):
+                refresh(CONFIGS, NOW, path, incomplete)
+            self.assertEqual(attempts, [config['id'] for config in CONFIGS])
             self.assertEqual(path.read_text(),'previous')
 
     def test_wrong_successful_document_never_uses_handoff(self):
         with patch('collect_sp_composition.download',return_value=b'{"wrong":true}'), patch('sp_public_feed.read_response') as fallback:
-            with self.assertRaises(KeyError):collect(CONFIGS[0],NOW,collector.download)
+            with self.assertRaisesRegex(ValueError, 'S&P data service unavailable'):
+                collect(CONFIGS[0], NOW, collector.download)
             fallback.assert_not_called()
 
 

@@ -16,10 +16,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 FEED = ROOT / 'scripts/observations/sp-public-feed.json'
 
 
-def official_response(config):
-    return download(config['compositionDataUrl'], max_bytes=4_000_000, headers={
+def official_response(config, fetch=download):
+    return fetch(config['compositionDataUrl'], max_bytes=4_000_000, headers={
         'Accept': 'application/json', 'Referer': config['compositionPageUrl'],
-        'User-Agent': 'Mozilla/5.0'})
+        'Accept-Language': 'en-GB,en;q=0.9',
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'})
 
 
 def read_response(config, now, path=FEED):
@@ -44,20 +45,27 @@ def read_response(config, now, path=FEED):
     return facts
 
 
-def refresh(configs, now, path=FEED, fetch=official_response):
+def refresh(configs, now=None, path=FEED, fetch=official_response):
     from collect_sp_composition import parse_public_data
     # Both responses must validate before the atomic write. Failed retrievals
     # leave the old timestamps unchanged so expiry remains visible to CI.
     observations = {}
+    failures = []
     for config in configs:
         if not config.get('compositionDataUrl'): continue
-        body = fetch(config)
-        facts = parse_public_data(body, config, now)
+        try:
+            body = fetch(config)
+            retrieved_at = now or dt.datetime.now(UTC)
+            facts = parse_public_data(body, config, retrieved_at)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failures.append(f"{config['id']} ({config['compositionDataUrl']}): {error}")
+            continue
         body = gzip.compress(body, mtime=0)  # Lossless original response, compact handoff.
         observations[config['id']] = {'sourceUrl': config['compositionDataUrl'],
-            'retrievedAt': now.isoformat(), 'sha256': proof(body),
+            'retrievedAt': retrieved_at.isoformat(), 'sha256': proof(body),
             'bodyBase64': base64.b64encode(body).decode('ascii')}
         print(config['id'], facts['asOf'], facts['constituents'], len(facts['holdings']))
+    if failures: reject('S&P official handoff rejected: ' + '; '.join(failures))
     if len(observations) != 2: reject('Expected both S&P Dividend Aristocrats responses')
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix('.tmp')
@@ -70,4 +78,4 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=pathlib.Path, default=FEED)
     args = parser.parse_args()
     configs = json.loads((ROOT / 'scripts/index-automation.json').read_text())['indices']
-    refresh(configs, dt.datetime.now(UTC), args.output)
+    refresh(configs, path=args.output)

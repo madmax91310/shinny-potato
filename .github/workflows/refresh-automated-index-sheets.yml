@@ -16,6 +16,8 @@ on:
       - 'scripts/*korea_companies*'
       - 'scripts/index-company-sources.json'
       - 'scripts/build-index-company-compositions.mjs'
+      - 'scripts/lib/em-imi-company-concentration.mjs'
+      - 'scripts/test-index-concentration.mjs'
       - 'src/data/index-company*'
       - 'src/data/index-concentration-core.js'
       - 'scripts/collect_sp_composition.py'
