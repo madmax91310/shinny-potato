@@ -135,7 +135,10 @@ assert.deepEqual(emTop.top[0].securities, ['KR7005930003', 'KR7005931001'])
 assert.equal(emTop.top[0].weightPct, 6.40198)
 assert.deepEqual(em, originalEm)
 assert.equal(emImiCompanyConcentration(emBook([...emRows, emRows[2]]), identities).available, false)
+assert.equal(emImiCompanyConcentration({ ...em, rows: [...emRows, emRows[2]] }, identities).available, false)
 assert.equal(emImiCompanyConcentration(emBook(emRows, { ...dummy, weightPct: .02 }), identities).available, false)
+const adjustedMiTac = { ...emRows[2], weightPct: emRows[2].weightPct + 100 - em.navReconciliation.selectedWeightPct + .00002 }
+assert.equal(emImiCompanyConcentration(emBook(emRows.map(row => row === emRows[2] ? adjustedMiTac : row)), identities).reason, 'Somme des poids incohérente')
 const unaccounted = emBook()
 unaccounted.navReconciliation.unidentifiedPositions = []
 assert.equal(emImiCompanyConcentration(unaccounted, identities).available, false)

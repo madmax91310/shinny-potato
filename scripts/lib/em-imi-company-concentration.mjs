@@ -4,6 +4,9 @@ import { holdingsReconciliationDetails } from '../../src/data/holdings-reconcili
 // The BlackRock book lists the unlisted MiTAC placeholder separately from the
 // ordinary share. Leave its NAV weight in the remainder without assigning an ISIN.
 export function emImiCompanyConcentration(record, identities) {
+  if (new Set(record.rows.map(row => row.isin)).size !== record.rows.length) {
+    return { available: false, reason: 'MSCI EM IMI : identifiant de titre en doublon.' }
+  }
   const unidentified = record.rows.filter(row => row.isin === null)
   if (!unidentified.length) return calculateConcentration(record, identities)
 
@@ -17,8 +20,11 @@ export function emImiCompanyConcentration(record, identities) {
     && row.weightPct === placeholder.weightPct && row.weightPct > 0
     && placeholder.ticker === null && placeholder.exchange === 'NO MARKET (E.G. UNLISTED)'
     && placeholder.currency === 'TWD' && ordinaryShare?.name === 'MITAC HOLDINGS CORP'
-  if (!exactPlaceholder || new Set(securities.map(security => security.isin)).size !== securities.length) {
-    return { available: false, reason: 'MSCI EM IMI : ligne sans ISIN non rapprochée ou titre identifié en doublon.' }
+  if (!exactPlaceholder) {
+    return { available: false, reason: 'MSCI EM IMI : ligne sans ISIN non rapprochée.' }
+  }
+  if (accounting.selectedWeightPct > 100.00001) {
+    return { available: false, reason: 'Somme des poids incohérente' }
   }
 
   const concentration = calculateConcentration({ ...record, rows: securities }, identities)
