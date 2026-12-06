@@ -17,6 +17,10 @@ assert.equal(grouped[0].weightPct, 3.14159 + 2.71828)
 assert.equal(grouped.find(r=>r.name==='Samsung Electronics').weightPct, 5)
 assert.equal(grouped.find(r=>r.id==='KR7009150004').weightPct, 3, 'Similar names remain distinct')
 for (const id of ['cac40','dow-jones','dax','world','acwi','sp500-pea','nasdaq-pea','msci-korea']) assert.ok(records[id].available, id)
+for (const id of ['sp-global-dividend-aristocrats', 'sp-euro-dividend-aristocrats']) {
+  assert.notEqual(records[id].approximation, true, `${id} must use official index composition only`)
+  assert.equal(SHEETS.find(sheet => sheet.id === id).indexFacts.holdings.length, 10)
+}
 assert.equal(records['msci-korea'].approximation,true)
 assert.equal(records['msci-korea'].asOf,records['msci-korea'].classificationAsOf)
 assert.equal(records['msci-korea'].top.find(r=>r.name==='Samsung Electronics').securities.length,2)

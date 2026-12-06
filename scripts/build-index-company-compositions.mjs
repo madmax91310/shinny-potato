@@ -23,6 +23,7 @@ if(individualContract)individualContract.start(process.argv[contractReportAt+1])
 const output = {}
 const labelRows = rows => rows.map(row => [row.label ?? row.name, row.weightPct])
 const missing = reason => ({ available: false, reason })
+const officialSpCompositions = new Set(['sp-global-dividend-aristocrats', 'sp-euro-dividend-aristocrats'])
 const embeddedAllocationMethods = new Map([
   ['same-snapshot-equity-country-of-risk-and-sector', 'Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.'],
   ['same-dws-holdings-payload-allocations', 'Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.'],
@@ -112,7 +113,8 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
 }
 const failures = []
 for (const [id, candidate] of Object.entries(output)) {
-  const previous = qualified[id]?.companies
+  const saved = qualified[id]?.companies
+  const previous = officialSpCompositions.has(id) && saved?.approximation ? undefined : saved
   output[id] = candidate.sourceBasis==='qualified-native-index'||previous?.sourceBasis==='qualified-native-index'
     ? retainIndexCompanyView(candidate,previous) : retainQualifiedComposition(candidate, previous)
   if (!candidate.available && previous?.available) failures.push({ id, field: 'company-composition', error: candidate.reason })
