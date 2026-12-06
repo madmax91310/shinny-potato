@@ -22412,7 +22412,7 @@
         "sha256": "ed4349fbe1714f43c4924d70fcbdecc139c00d37745a232084d3805b1f10dc93",
         "label": "FTSE Russell · fiche archivée à la date des positions trimestrielles",
         "archiveUrl": "https://research.ftserussell.com/Analytics/FactSheets/Home/GetIssueListByCode?issueName=US1000USD",
-        "archiveSha256": "89afafe51576b54ef48e5de8e655a8b69d3eccbb73caac9b3751eb39d04da2ab",
+        "archiveSha256": "301ca623fec5ca73915d4dd048542131c21a1d0e2df8b81ae3f3f60dd679199b",
         "sourceUrls": [
           "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssueByDate?IssueName=US1000USD&IssueDate=20260630&IsManual=id",
           "https://research.ftserussell.com/analytics/factsheets/Home/DownloadConstituentsWeights/?indexdetails=US1000",
@@ -22421,7 +22421,7 @@
         "rawSourceHashes": {
           "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssueByDate?IssueName=US1000USD&IssueDate=20260630&IsManual=id": "ed4349fbe1714f43c4924d70fcbdecc139c00d37745a232084d3805b1f10dc93",
           "https://research.ftserussell.com/analytics/factsheets/Home/DownloadConstituentsWeights/?indexdetails=US1000": "5da48894939e99dbe2b9c3c3295c53cb6b8bf28b157b289aa34662c95c5e9f29",
-          "https://research.ftserussell.com/Analytics/FactSheets/Home/GetIssueListByCode?issueName=US1000USD": "89afafe51576b54ef48e5de8e655a8b69d3eccbb73caac9b3751eb39d04da2ab"
+          "https://research.ftserussell.com/Analytics/FactSheets/Home/GetIssueListByCode?issueName=US1000USD": "301ca623fec5ca73915d4dd048542131c21a1d0e2df8b81ae3f3f60dd679199b"
         }
       },
       "provenance": "Russell 1000 exact : fiche officielle et rapport ESMA de même date. Pays agrégés depuis toutes les lignes et leurs poids natifs ; résidu de poids conservé, aucune renormalisation. Top dix des lignes, classes séparées. Photographie trimestrielle distincte des secteurs mensuels ; pas de portefeuille complet identifié pour le recouvrement."
@@ -25624,7 +25624,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-06",
-        "sha256": "39e274642d9817d0fce56fd99f636ab9f73716a9f73a014f1716306f5eee3ebe",
+        "sha256": "24c04c531bc6830360696c4c3dd2751b02a2e28a3c6f76e18d5a1a4e9f4a447a",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -25931,7 +25931,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-06",
-        "sha256": "2f014dde188a9739c22361aeba5c9252d21af6bfb7b20fb01f4a01f35b3b670b",
+        "sha256": "4a8e0486859e387a5c320e7cec9170a0bdee4735ff6b0f9289a29bb95b197a5f",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -26099,7 +26099,7 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-06",
-        "sha256": "50c27793bf046ba3078e2c4fdbef29358a25b0f179ef4124ae60c68533880ad2",
+        "sha256": "b37490bb11fc83a41f9be7baa580a9cafccd8f7cc02f501e1af17c07e3a91a83",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
@@ -30767,7 +30767,7 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-06",
-        "sha256": "8aac1f9b7bc807bbc093e021edd6613811a6148b2b498a8dbb62aaad07c6a801",
+        "sha256": "b9636d021ac22437bdc77b2da54619286072e611ade8fe7ef6960b9a5a2d80f0",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
@@ -33085,7 +33085,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-global-dividend-aristocrats-ucits-etf-dist-zprg-gy",
         "checkedAt": "2026-12-06",
-        "sha256": "3cd312bc656b2132b1185e37960a98967ce872daaec6f4f50ea51fbf9a91811a",
+        "sha256": "6a84e9385b8768ec3ecba6035b159f3b8be1e69eb61238683ef6cf44a91dbf2a",
         "label": "Rendements calendaires officiels automatisés · S&P Global Dividend Aristocrats Quality Income"
       },
       "performance": {
@@ -33942,7 +33942,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-euro-dividend-aristocrats-ucits-etf-dist-spyw-gy",
         "checkedAt": "2026-12-06",
-        "sha256": "5034717939972d4d312d2d76cbe187fb04dd3bc60f0f903f94d647453bcf6587",
+        "sha256": "fb16b1608a5e10c012e19643c27598fb61a81920b00efe7084de9f7532eb861c",
         "label": "Rendements calendaires officiels automatisés · S&P Euro High Yield Dividend Aristocrats"
       },
       "performance": {
@@ -34631,7 +34631,7 @@
       "source": {
         "url": "https://www.blackrock.com/jp/individual-en/en/products/279438/ishares-core-topix-etf",
         "checkedAt": "2026-12-06",
-        "sha256": "cf4b4f35691632ea3747792ea4e4d2ae52fb9c65961b851947175ba1273ba73b",
+        "sha256": "1d6a58a768847a35615efba4ff24ade679a3620c4c19be477b6d53570313a8eb",
         "label": "Rendements calendaires officiels automatisés · TOPIX"
       },
       "performance": {
