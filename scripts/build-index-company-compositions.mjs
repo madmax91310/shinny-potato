@@ -14,6 +14,7 @@ import config from './index-company-sources.json' with { type: 'json' }
 import identities from '../src/data/index-company-identities.json' with { type: 'json' }
 import { calculateConcentration, retainQualifiedComposition, qualifyPhysicalProxyIdentity } from '../src/data/index-concentration-core.js'
 import {nativeIndexCompanyView,retainIndexCompanyView} from './lib/native-index-company-view.mjs'
+import { emImiCompanyConcentration } from './lib/em-imi-company-concentration.mjs'
 
 const expectedIndexIds = [...new Set([...SHEETS.map(d=>d.id),...config.additionalIndices.map(d=>d.id),...Object.keys(config.physicalProxies),...Object.keys(config.nativeReferences??{})])]
 const contractReportAt=process.argv.indexOf('--report')
@@ -22,6 +23,7 @@ if(individualContract)individualContract.start(process.argv[contractReportAt+1])
 const output = {}
 const labelRows = rows => rows.map(row => [row.label ?? row.name, row.weightPct])
 const missing = reason => ({ available: false, reason })
+const officialSpCompositions = new Set(['sp-global-dividend-aristocrats', 'sp-euro-dividend-aristocrats'])
 const embeddedAllocationMethods = new Map([
   ['same-snapshot-equity-country-of-risk-and-sector', 'Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.'],
   ['same-dws-holdings-payload-allocations', 'Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.'],
@@ -89,14 +91,15 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
       throw new Error(`Dates des positions, pays et secteurs incompatibles (positions ${full.asOf}, pays ${date(allocations?.countries)}, secteurs ${date(allocations?.sectors)}) ; aucun mélange de photographies`)
     }
     const record = { ...full, checkedAt: full.checkedAt ?? holdingsStatus[proxy.isin]?.lastSuccessAt }
-    const result = calculateConcentration(record, identities)
+    const result = id === 'msci-em-imi' && proxy.isin === 'IE00BKM4GZ66'
+      ? emImiCompanyConcentration(record, identities) : calculateConcentration(record, identities)
     if (!result.available) throw new Error(result.reason)
     output[id] = { ...result, sourceRowCount: full.rows.length, asOf: full.asOf, checkedAt: record.checkedAt,
       sourceUrl: full.sourceUrl, sourceLabel: INSTRUMENTS_BY_ISIN[proxy.isin]?.name ?? proxy.isin, sourceIsin: proxy.isin,
       identitySourceUrl: facts.characteristicsSource.url, identityCheckedAt: facts.characteristicsSource.checkedAt,
       observedIdentitySourceUrl: fund.sourceUrl, observedIdentityCheckedAt: observed.checkedAt,
       productStructure: replication.structure, replicationMethodology: replication.methodology,
-      approximation: true, method: `Positions d’un ETF physique suivant exactement ${proxy.benchmark}. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.${embeddedMethod ? ' ' + embeddedMethod : ''}`,
+      approximation: true, method: `Positions d’un ETF physique suivant exactement ${proxy.benchmark}. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.${embeddedMethod ? ' ' + embeddedMethod : ''}${result.unidentifiedHolding ? ' La ligne non cotée sans ISIN reste dans le solde. Son poids est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.' : ''}`,
       ...(embeddedMethod && embedded.countries.sourceUrl ? {
         allocationSourceUrl: embedded.countries.sourceUrl, allocationSha256: embedded.countries.sha256,
       } : {}),
@@ -110,7 +113,8 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
 }
 const failures = []
 for (const [id, candidate] of Object.entries(output)) {
-  const previous = qualified[id]?.companies
+  const saved = qualified[id]?.companies
+  const previous = officialSpCompositions.has(id) && saved?.approximation ? undefined : saved
   output[id] = candidate.sourceBasis==='qualified-native-index'||previous?.sourceBasis==='qualified-native-index'
     ? retainIndexCompanyView(candidate,previous) : retainQualifiedComposition(candidate, previous)
   if (!candidate.available && previous?.available) failures.push({ id, field: 'company-composition', error: candidate.reason })

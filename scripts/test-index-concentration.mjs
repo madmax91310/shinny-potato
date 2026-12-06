@@ -6,6 +6,7 @@ import records from '../src/data/index-company-compositions.json' with { type: '
 import observations from '../src/data/index-company-observations.json' with { type: 'json' }
 import full from '../src/data/dca-complete-holdings.json' with { type: 'json' }
 import { SHEETS } from '../src/data/index-factsheets.js'
+import { emImiCompanyConcentration } from './lib/em-imi-company-concentration.mjs'
 const grouped = aggregateCompanies([
   {isin:'US02079K3059',name:'Alphabet A',weightPct:3.14159}, {isin:'US02079K1079',name:'Different class label',weightPct:2.71828},
   {isin:'KR7005930003',name:'Samsung Electronics',weightPct:4}, {isin:'KR7005931001',name:'Preferred',weightPct:1},
@@ -16,6 +17,10 @@ assert.equal(grouped[0].weightPct, 3.14159 + 2.71828)
 assert.equal(grouped.find(r=>r.name==='Samsung Electronics').weightPct, 5)
 assert.equal(grouped.find(r=>r.id==='KR7009150004').weightPct, 3, 'Similar names remain distinct')
 for (const id of ['cac40','dow-jones','dax','world','acwi','sp500-pea','nasdaq-pea','msci-korea']) assert.ok(records[id].available, id)
+for (const id of ['sp-global-dividend-aristocrats', 'sp-euro-dividend-aristocrats']) {
+  assert.notEqual(records[id].approximation, true, `${id} must use official index composition only`)
+  assert.equal(SHEETS.find(sheet => sheet.id === id).indexFacts.holdings.length, 10)
+}
 assert.equal(records['msci-korea'].approximation,true)
 assert.equal(records['msci-korea'].asOf,records['msci-korea'].classificationAsOf)
 assert.equal(records['msci-korea'].top.find(r=>r.name==='Samsung Electronics').securities.length,2)
@@ -91,6 +96,53 @@ const eleven=[{isin:'US02079K3059',name:'Alphabet A',weightPct:4},{isin:'US02079
 const elevenResult=calculateConcentration({...record,rows:eleven,topCompaniesCertified:true},identities)
 assert.equal(elevenResult.top.length,10)
 assert.ok(elevenResult.top.some(r=>r.id===rows[8].isin))
+
+// Exact BlackRock exception from the 2026-12-03 EM IMI proxy portfolio.
+const dummy = { isin: null, name: 'MITAC HOLDINGS CORP DUMMY', weightPct: 0.00017 }
+const emRows = [
+  { isin: 'KR7005930003', name: 'SAMSUNG ELECTRONICS LTD', weightPct: 5.5907 },
+  { isin: 'KR7005931001', name: 'SAMSUNG ELECTRONICS NON VOTING PRE', weightPct: 0.81128 },
+  { isin: 'TW0003706008', name: 'MITAC HOLDINGS CORP', weightPct: 0.01721 },
+  ...Array.from({ length: 153 }, (_, i) => ({
+    isin: `US${String(i).padStart(10, '0')}`, name: `Verified line ${i}`, weightPct: i < 10 ? 1 - i / 100 : 0.58,
+  })),
+]
+function emBook(securities = emRows, placeholder = dummy) {
+  const rows = [...securities, placeholder]
+  const selectedWeightPct = rows.reduce((sum, row) => sum + row.weightPct, 0)
+  const cash = 100 - selectedWeightPct
+  const {name, weightPct} = placeholder
+  return {
+    ...record, asOf: '2026-12-03', checkedAt: '2026-12-04T16:33:24.142497+00:00',
+    basis: 'fund', complete: true, rows,
+    navReconciliation: {
+      schemaVersion: 1, method: 'Original NAV weights', asOf: '2026-12-03', normalizationApplied: false,
+      sourceRowCount: rows.length + 1, selectedRowCount: rows.length, excludedRowCount: 1,
+      publishedNetWeightPct: 100, selectedWeightPct, sourceWeightPctByType: { Equity: selectedWeightPct, Cash: cash },
+      excludedWeightPctByType: { Cash: cash },
+      unidentifiedPositions: [{ name, weightPct, ticker: null, exchange: 'NO MARKET (E.G. UNLISTED)', currency: 'TWD' }],
+    },
+  }
+}
+const em = emBook()
+const originalEm = structuredClone(em)
+assert.equal(calculateConcentration(em, identities).available, false)
+const emTop = emImiCompanyConcentration(em, identities)
+assert.equal(emTop.available, true)
+assert.equal(emTop.unidentifiedHolding.weightPct, dummy.weightPct)
+assert.equal(emTop.identifiedWeight, calculateConcentration({ ...em, rows: emRows }, identities).identifiedWeight)
+assert.deepEqual(emTop.top[0].securities, ['KR7005930003', 'KR7005931001'])
+assert.equal(emTop.top[0].weightPct, 6.40198)
+assert.deepEqual(em, originalEm)
+assert.equal(emImiCompanyConcentration(emBook([...emRows, emRows[2]]), identities).available, false)
+assert.equal(emImiCompanyConcentration({ ...em, rows: [...emRows, emRows[2]] }, identities).available, false)
+assert.equal(emImiCompanyConcentration(emBook(emRows, { ...dummy, weightPct: .02 }), identities).available, false)
+const adjustedMiTac = { ...emRows[2], weightPct: emRows[2].weightPct + 100 - em.navReconciliation.selectedWeightPct + .00002 }
+assert.equal(emImiCompanyConcentration(emBook(emRows.map(row => row === emRows[2] ? adjustedMiTac : row)), identities).reason, 'Somme des poids incohérente')
+const unaccounted = emBook()
+unaccounted.navReconciliation.unidentifiedPositions = []
+assert.equal(emImiCompanyConcentration(unaccounted, identities).available, false)
+
 await import('./test-native-index-company-view.mjs')
 
 await import('./test-dow-concentration-refresh.mjs')

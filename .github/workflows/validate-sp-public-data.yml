@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, macos-15]
+        # Match the scheduled ETF/index collector as well as the existing controls.
+        os: [ubuntu-24.04, ubuntu-26.04, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
@@ -35,17 +36,32 @@ jobs:
           sys.path.insert(0, 'scripts')
           from collect_sp_composition import collect
           from data_automation import UTC
+          from issuer_documents import download
           configurations = json.loads(pathlib.Path('scripts/index-automation.json').read_text())['indices']
+          failures = []
           for config in configurations:
               if not config.get('compositionDataUrl'): continue
-              facts = collect(config, dt.datetime.now(UTC))
-              # collect validates live responses first, and enforces the same
-              # 48-hour handoff limit if the primary access actually fails.
-              assert len(facts['holdings']) == 10
+              try:
+                  facts = collect(config, dt.datetime.now(UTC))
+                  assert len(facts['holdings']) == 10
+              except Exception as error:
+                  failures.append(config['id'])
+                  print(json.dumps({'id': config['id'], 'url': config['compositionDataUrl'], 'error': str(error)}), flush=True)
+                  # These official publications are diagnostic leads only. The
+                  # numerical validator still requires all four exact blocks.
+                  for field in ('compositionPageUrl', 'sourceUrl'):
+                      url = config[field]
+                      try:
+                          body = download(url, timeout=12, max_attempts=1)
+                          print(json.dumps({'id': config['id'], 'url': url, 'bytes': len(body), 'status': 'downloaded-unqualified'}), flush=True)
+                      except (OSError, ValueError) as alternative_error:
+                          print(json.dumps({'id': config['id'], 'url': url, 'error': str(alternative_error)}), flush=True)
+                  continue
               print(json.dumps({'id': config['id'], 'asOf': facts['asOf'],
                   'constituents': facts['constituents'], 'topTen': len(facts['holdings']),
                   'transport': facts['source'].get('transport', 'official-direct-response'),
                   'checkedAt': facts['source']['checkedAt'],
                   'retrievedAt': facts['source'].get('retrievedAt'),
                   'primaryAccessError': facts['source'].get('primaryAccessError')}))
+          if failures: raise SystemExit('S&P composition failures: ' + ', '.join(failures))
           PY
