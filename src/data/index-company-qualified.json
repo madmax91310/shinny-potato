@@ -95,8 +95,8 @@
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
       "refresh": {
-        "checkedAt": "2026-12-06T15:57:18.464620+00:00",
-        "lastSuccessAt": "2026-12-06T15:57:18.464620+00:00",
+        "checkedAt": "2026-12-06T16:38:15.712609+00:00",
+        "lastSuccessAt": "2026-12-06T16:38:15.712609+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -732,8 +732,8 @@
       "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
       "refresh": {
-        "checkedAt": "2026-12-06T15:57:18.464620+00:00",
-        "lastSuccessAt": "2026-12-06T15:57:18.464620+00:00",
+        "checkedAt": "2026-12-06T16:38:15.712609+00:00",
+        "lastSuccessAt": "2026-12-06T16:38:15.712609+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -1333,8 +1333,8 @@
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
       "refresh": {
-        "checkedAt": "2026-12-06T15:57:18.464620+00:00",
-        "lastSuccessAt": "2026-12-06T15:57:18.464620+00:00",
+        "checkedAt": "2026-12-06T16:38:15.712609+00:00",
+        "lastSuccessAt": "2026-12-06T16:38:15.712609+00:00",
         "status": "validated",
         "asOf": "2026-10-31"
       },
@@ -143061,9 +143061,9 @@
       "sourceLabel": "iShares MSCI World Islamic UCITS ETF",
       "sourceIsin": "IE00B27YCN58",
       "identitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "identityCheckedAt": "2026-12-05",
+      "identityCheckedAt": "2026-12-06",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-05",
+      "observedIdentityCheckedAt": "2026-12-06",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
@@ -149145,7 +149145,7 @@
       "otherWeight": 22.14,
       "identifiedWeight": 99.83999999999999,
       "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T15:57:18.464620+00:00",
+      "checkedAt": "2026-12-06T16:38:15.712609+00:00",
       "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.03",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
@@ -149159,8 +149159,8 @@
       "classificationAsOf": "2026-12-03",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "refresh": {
-        "checkedAt": "2026-12-06T15:57:18.464620+00:00",
-        "lastSuccessAt": "2026-12-06T15:57:18.464620+00:00",
+        "checkedAt": "2026-12-06T16:38:15.712609+00:00",
+        "lastSuccessAt": "2026-12-06T16:38:15.712609+00:00",
         "status": "validated",
         "asOf": "2026-12-03"
       },
@@ -149258,7 +149258,7 @@
         ],
         "source": {
           "url": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.03",
-          "checkedAt": "2026-12-06T15:57:18.464620+00:00",
+          "checkedAt": "2026-12-06T16:38:15.712609+00:00",
           "sha256": "ba3906ca06f544dc4667e9876ee28f398beb34c3a7935cfa4200ff281a4080c0"
         },
         "constituents": null,
@@ -163785,7 +163785,7 @@
         {
           "id": "TW0002330008",
           "name": "TSMC",
-          "weightPct": 13.59363,
+          "weightPct": 13.66743,
           "securities": [
             "TW0002330008"
           ]
@@ -163793,7 +163793,7 @@
         {
           "id": "KR7005930003",
           "name": "Samsung Electronics",
-          "weightPct": 5.743270000000001,
+          "weightPct": 6.40198,
           "securities": [
             "KR7005930003",
             "KR7005931001"
@@ -163802,7 +163802,7 @@
         {
           "id": "KR7000660001",
           "name": "SK HYNIX",
-          "weightPct": 3.60595,
+          "weightPct": 4.5286,
           "securities": [
             "KR7000660001"
           ]
@@ -163810,7 +163810,7 @@
         {
           "id": "KYG875721634",
           "name": "TENCENT HOLDINGS",
-          "weightPct": 2.24871,
+          "weightPct": 2.11289,
           "securities": [
             "KYG875721634"
           ]
@@ -163818,7 +163818,7 @@
         {
           "id": "KYG017191142",
           "name": "Alibaba",
-          "weightPct": 1.4755,
+          "weightPct": 1.50286,
           "securities": [
             "KYG017191142"
           ]
@@ -163826,7 +163826,7 @@
         {
           "id": "TW0002454006",
           "name": "MEDIATEK",
-          "weightPct": 1.35792,
+          "weightPct": 1.38846,
           "securities": [
             "TW0002454006"
           ]
@@ -163834,7 +163834,7 @@
         {
           "id": "CNE1000002H1",
           "name": "China Construction Bank",
-          "weightPct": 0.9499500000000001,
+          "weightPct": 0.85548,
           "securities": [
             "CNE1000002H1",
             "CNE100000742"
@@ -163843,7 +163843,7 @@
         {
           "id": "INE040A01034",
           "name": "HDFC BANK",
-          "weightPct": 0.88814,
+          "weightPct": 0.83204,
           "securities": [
             "INE040A01034"
           ]
@@ -163851,153 +163851,165 @@
         {
           "id": "INE090A01021",
           "name": "ICICI BANK",
-          "weightPct": 0.80048,
+          "weightPct": 0.73752,
           "securities": [
             "INE090A01021"
           ]
         },
         {
-          "id": "INE002A01018",
-          "name": "RELIANCE INDUSTRIES LTD",
-          "weightPct": 0.71373,
+          "id": "TW0002317005",
+          "name": "HON HAI PRECISION INDUSTRY LTD",
+          "weightPct": 0.67227,
           "securities": [
-            "INE002A01018"
+            "TW0002317005"
           ]
         }
       ],
-      "topWeight": 31.37728,
-      "otherWeight": 68.62272,
-      "identifiedWeight": 99.31645999999999,
-      "sourceRowCount": 2843,
-      "asOf": "2026-11-25",
-      "checkedAt": "2026-11-26T18:05:43.324042+00:00",
+      "topWeight": 32.699529999999996,
+      "otherWeight": 67.30047,
+      "identifiedWeight": 99.47350000000003,
+      "unidentifiedHolding": {
+        "name": "MITAC HOLDINGS CORP DUMMY",
+        "weightPct": 0.00017,
+        "ticker": null,
+        "exchange": "NO MARKET (E.G. UNLISTED)",
+        "currency": "TWD",
+        "asOf": "2026-12-03",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "sha256": "28ea9efe3e78a57244cab2f18c8b4cf0efbb7433152fd208bcc6f06b43618faf",
+        "tenthWeightPct": 0.67227,
+        "eleventhWeightPct": 0.63814
+      },
+      "sourceRowCount": 2751,
+      "asOf": "2026-12-03",
+      "checkedAt": "2026-12-06T15:26:44.596160+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core MSCI EM IMI UCITS ETF",
       "sourceIsin": "IE00BKM4GZ66",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKM4GZ66",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-02",
+      "observedIdentityCheckedAt": "2026-12-06",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
-      "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets Investable Market (IMI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
+      "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets Investable Market (IMI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés. La ligne non cotée sans ISIN reste dans le solde. Son poids est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.",
       "refresh": {
-        "checkedAt": "2026-11-26T18:05:43.324042+00:00",
-        "lastSuccessAt": "2026-11-26T18:05:43.324042+00:00",
+        "checkedAt": "2026-12-06T15:26:44.596160+00:00",
+        "lastSuccessAt": "2026-12-06T15:26:44.596160+00:00",
         "status": "validated",
-        "asOf": "2026-11-25"
+        "asOf": "2026-12-03"
       },
       "visualFacts": {
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-03",
         "countries": [
           [
             "Taiwan",
-            26.135640000000016
-          ],
-          [
-            "China",
-            18.965920000000043
+            26.95100999999998
           ],
           [
             "Korea (South)",
-            16.543280000000006
+            18.64036999999999
+          ],
+          [
+            "China",
+            18.24555
           ],
           [
             "India",
-            15.878919999999994
+            14.75910999999999
           ],
           [
             "Brazil",
-            3.39079
+            3.320620000000002
           ],
           [
             "South Africa",
-            3.144550000000002
+            3.1149799999999996
           ],
           [
             "Saudi Arabia",
-            2.48035
+            2.36088
           ],
           [
             "Mexico",
-            1.8813200000000005
+            1.7429900000000003
           ],
           [
             "United Arab Emirates",
-            1.5761300000000003
+            1.5213499999999993
           ],
           [
             "Poland",
-            1.3093899999999998
+            1.26834
           ],
           [
             "Thailand",
-            1.2081999999999995
+            1.1562099999999997
           ],
           [
             "Malaysia",
-            1.1980899999999999
-          ],
-          [
-            "Kuwait",
-            0.6810999999999998
+            1.12648
           ],
           [
             "Greece",
-            0.6609899999999997
+            0.64935
+          ],
+          [
+            "Kuwait",
+            0.6302899999999998
           ],
           [
             "Qatar",
-            0.6062000000000001
+            0.5788
           ],
           [
             "Indonesia",
-            0.5608899999999998
+            0.52905
           ],
           [
             "Chile",
-            0.5023200000000001
+            0.49057
           ],
           [
             "Turkey",
-            0.4938499999999999
+            0.4454099999999999
           ],
           [
             "Germany",
-            0.44754
+            0.39685
           ],
           [
             "Peru",
-            0.36662
+            0.34995
           ],
           [
             "Philippines",
-            0.34478
+            0.3124700000000002
           ],
           [
             "Hungary",
-            0.30998999999999993
+            0.29907
           ],
           [
             "Ireland",
-            0.22114
+            0.20001
           ],
           [
             "Colombia",
-            0.19239
+            0.18359999999999999
           ],
           [
             "Czech Republic",
-            0.12248
+            0.11298
           ],
           [
             "Egypt",
-            0.08836000000000001
+            0.08326999999999998
           ],
           [
             "Hong Kong",
-            0.00516
+            0.00404
           ],
           [
             "Russian Federation",
@@ -164007,98 +164019,94 @@
         "sectors": [
           [
             "Information Technology",
-            35.156779999999976
+            37.94762999999997
           ],
           [
             "Financials",
-            21.498589999999997
+            20.24081999999998
           ],
           [
             "Consumer Discretionary",
-            8.536709999999998
+            8.070939999999998
           ],
           [
             "Industrials",
-            7.431500000000006
+            7.596059999999996
           ],
           [
             "Materials",
-            6.090490000000004
+            6.037740000000002
           ],
           [
             "Communication",
-            5.856140000000004
+            5.501379999999998
           ],
           [
             "Health Care",
-            3.907960000000002
-          ],
-          [
-            "Consumer Staples",
-            3.497099999999997
+            3.8633100000000002
           ],
           [
             "Energy",
-            3.4737799999999996
+            3.302740000000003
+          ],
+          [
+            "Consumer Staples",
+            3.2170000000000027
           ],
           [
             "Utilities",
-            2.1345399999999985
+            2.057669999999999
           ],
           [
             "Real Estate",
-            1.731720000000001
-          ],
-          [
-            "Non classé",
-            0.00115
+            1.6383799999999988
           ]
         ],
         "holdings": [
           [
             "TSMC",
-            13.59363
+            13.66743
           ],
           [
             "Samsung Electronics",
-            5.743270000000001
+            6.40198
           ],
           [
             "SK HYNIX",
-            3.60595
+            4.5286
           ],
           [
             "TENCENT HOLDINGS",
-            2.24871
+            2.11289
           ],
           [
             "Alibaba",
-            1.4755
+            1.50286
           ],
           [
             "MEDIATEK",
-            1.35792
+            1.38846
           ],
           [
             "China Construction Bank",
-            0.9499500000000001
+            0.85548
           ],
           [
             "HDFC BANK",
-            0.88814
+            0.83204
           ],
           [
             "ICICI BANK",
-            0.80048
+            0.73752
           ],
           [
-            "RELIANCE INDUSTRIES LTD",
-            0.71373
+            "HON HAI PRECISION INDUSTRY LTD",
+            0.67227
           ]
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-11-26T18:05:43.324042+00:00"
+          "checkedAt": "2026-12-06T15:26:44.596160+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -166038,6 +166046,339 @@
           "source": {
             "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
             "checkedAt": "2026-11-26T18:05:43.324042+00:00"
+          },
+          "constituents": null,
+          "targetConstituents": null
+        }
+      },
+      "2026-12-03": {
+        "available": true,
+        "top": [
+          {
+            "id": "TW0002330008",
+            "name": "TSMC",
+            "weightPct": 13.66743,
+            "securities": [
+              "TW0002330008"
+            ]
+          },
+          {
+            "id": "KR7005930003",
+            "name": "Samsung Electronics",
+            "weightPct": 6.40198,
+            "securities": [
+              "KR7005930003",
+              "KR7005931001"
+            ]
+          },
+          {
+            "id": "KR7000660001",
+            "name": "SK HYNIX",
+            "weightPct": 4.5286,
+            "securities": [
+              "KR7000660001"
+            ]
+          },
+          {
+            "id": "KYG875721634",
+            "name": "TENCENT HOLDINGS",
+            "weightPct": 2.11289,
+            "securities": [
+              "KYG875721634"
+            ]
+          },
+          {
+            "id": "KYG017191142",
+            "name": "Alibaba",
+            "weightPct": 1.50286,
+            "securities": [
+              "KYG017191142"
+            ]
+          },
+          {
+            "id": "TW0002454006",
+            "name": "MEDIATEK",
+            "weightPct": 1.38846,
+            "securities": [
+              "TW0002454006"
+            ]
+          },
+          {
+            "id": "CNE1000002H1",
+            "name": "China Construction Bank",
+            "weightPct": 0.85548,
+            "securities": [
+              "CNE1000002H1",
+              "CNE100000742"
+            ]
+          },
+          {
+            "id": "INE040A01034",
+            "name": "HDFC BANK",
+            "weightPct": 0.83204,
+            "securities": [
+              "INE040A01034"
+            ]
+          },
+          {
+            "id": "INE090A01021",
+            "name": "ICICI BANK",
+            "weightPct": 0.73752,
+            "securities": [
+              "INE090A01021"
+            ]
+          },
+          {
+            "id": "TW0002317005",
+            "name": "HON HAI PRECISION INDUSTRY LTD",
+            "weightPct": 0.67227,
+            "securities": [
+              "TW0002317005"
+            ]
+          }
+        ],
+        "topWeight": 32.699529999999996,
+        "otherWeight": 67.30047,
+        "identifiedWeight": 99.47350000000003,
+        "unidentifiedHolding": {
+          "name": "MITAC HOLDINGS CORP DUMMY",
+          "weightPct": 0.00017,
+          "ticker": null,
+          "exchange": "NO MARKET (E.G. UNLISTED)",
+          "currency": "TWD",
+          "asOf": "2026-12-03",
+          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+          "sha256": "28ea9efe3e78a57244cab2f18c8b4cf0efbb7433152fd208bcc6f06b43618faf",
+          "tenthWeightPct": 0.67227,
+          "eleventhWeightPct": 0.63814
+        },
+        "sourceRowCount": 2751,
+        "asOf": "2026-12-03",
+        "checkedAt": "2026-12-06T15:26:44.596160+00:00",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "sourceLabel": "iShares Core MSCI EM IMI UCITS ETF",
+        "sourceIsin": "IE00BKM4GZ66",
+        "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKM4GZ66",
+        "identityCheckedAt": "2026-09-29",
+        "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "observedIdentityCheckedAt": "2026-12-06",
+        "productStructure": "Physical",
+        "replicationMethodology": "Replicated",
+        "approximation": true,
+        "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets Investable Market (IMI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés. La ligne non cotée sans ISIN reste dans le solde. Son poids est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.",
+        "refresh": {
+          "checkedAt": "2026-12-06T15:26:44.596160+00:00",
+          "lastSuccessAt": "2026-12-06T15:26:44.596160+00:00",
+          "status": "validated",
+          "asOf": "2026-12-03"
+        },
+        "visualFacts": {
+          "asOf": "2026-12-03",
+          "countries": [
+            [
+              "Taiwan",
+              26.95100999999998
+            ],
+            [
+              "Korea (South)",
+              18.64036999999999
+            ],
+            [
+              "China",
+              18.24555
+            ],
+            [
+              "India",
+              14.75910999999999
+            ],
+            [
+              "Brazil",
+              3.320620000000002
+            ],
+            [
+              "South Africa",
+              3.1149799999999996
+            ],
+            [
+              "Saudi Arabia",
+              2.36088
+            ],
+            [
+              "Mexico",
+              1.7429900000000003
+            ],
+            [
+              "United Arab Emirates",
+              1.5213499999999993
+            ],
+            [
+              "Poland",
+              1.26834
+            ],
+            [
+              "Thailand",
+              1.1562099999999997
+            ],
+            [
+              "Malaysia",
+              1.12648
+            ],
+            [
+              "Greece",
+              0.64935
+            ],
+            [
+              "Kuwait",
+              0.6302899999999998
+            ],
+            [
+              "Qatar",
+              0.5788
+            ],
+            [
+              "Indonesia",
+              0.52905
+            ],
+            [
+              "Chile",
+              0.49057
+            ],
+            [
+              "Turkey",
+              0.4454099999999999
+            ],
+            [
+              "Germany",
+              0.39685
+            ],
+            [
+              "Peru",
+              0.34995
+            ],
+            [
+              "Philippines",
+              0.3124700000000002
+            ],
+            [
+              "Hungary",
+              0.29907
+            ],
+            [
+              "Ireland",
+              0.20001
+            ],
+            [
+              "Colombia",
+              0.18359999999999999
+            ],
+            [
+              "Czech Republic",
+              0.11298
+            ],
+            [
+              "Egypt",
+              0.08326999999999998
+            ],
+            [
+              "Hong Kong",
+              0.00404
+            ],
+            [
+              "Russian Federation",
+              0.00007000000000000001
+            ]
+          ],
+          "sectors": [
+            [
+              "Information Technology",
+              37.94762999999997
+            ],
+            [
+              "Financials",
+              20.24081999999998
+            ],
+            [
+              "Consumer Discretionary",
+              8.070939999999998
+            ],
+            [
+              "Industrials",
+              7.596059999999996
+            ],
+            [
+              "Materials",
+              6.037740000000002
+            ],
+            [
+              "Communication",
+              5.501379999999998
+            ],
+            [
+              "Health Care",
+              3.8633100000000002
+            ],
+            [
+              "Energy",
+              3.302740000000003
+            ],
+            [
+              "Consumer Staples",
+              3.2170000000000027
+            ],
+            [
+              "Utilities",
+              2.057669999999999
+            ],
+            [
+              "Real Estate",
+              1.6383799999999988
+            ]
+          ],
+          "holdings": [
+            [
+              "TSMC",
+              13.66743
+            ],
+            [
+              "Samsung Electronics",
+              6.40198
+            ],
+            [
+              "SK HYNIX",
+              4.5286
+            ],
+            [
+              "TENCENT HOLDINGS",
+              2.11289
+            ],
+            [
+              "Alibaba",
+              1.50286
+            ],
+            [
+              "MEDIATEK",
+              1.38846
+            ],
+            [
+              "China Construction Bank",
+              0.85548
+            ],
+            [
+              "HDFC BANK",
+              0.83204
+            ],
+            [
+              "ICICI BANK",
+              0.73752
+            ],
+            [
+              "HON HAI PRECISION INDUSTRY LTD",
+              0.67227
+            ]
+          ],
+          "source": {
+            "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+            "checkedAt": "2026-12-06T15:26:44.596160+00:00"
           },
           "constituents": null,
           "targetConstituents": null
