@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-07T17:44:00.860Z",
+  "checkedAt": "2026-12-07T21:48:02.531Z",
   "total": 708,
   "outside": 64,
-  "complete": 637,
+  "complete": 636,
   "gaps": [
     {
       "asset": "lifestrategy20",
@@ -140,6 +140,31 @@
       }
     },
     {
+      "asset": "IE000RDRMSD1",
+      "isin": "IE000RDRMSD1",
+      "name": "iShares Blockchain Technology UCITS ETF",
+      "kind": "etf",
+      "provider": "iShares",
+      "countries": {
+        "coverage": 100,
+        "eligible": 100,
+        "outside": false,
+        "missing": 0,
+        "reasons": [],
+        "asOf": "2026-12-04"
+      },
+      "sectors": {
+        "coverage": 0,
+        "eligible": 100,
+        "outside": false,
+        "missing": 100,
+        "reasons": [
+          "Poids signés incompatibles avec un donut"
+        ],
+        "asOf": null
+      }
+    },
+    {
       "asset": "IE00BJ5JPG56",
       "isin": "IE00BJ5JPG56",
       "name": "iShares MSCI China UCITS ETF (Acc)",
@@ -156,12 +181,12 @@
         "asOf": null
       },
       "sectors": {
-        "coverage": 99.99,
+        "coverage": 100,
         "eligible": 100,
         "outside": false,
-        "missing": 0.010000000000005116,
+        "missing": 0,
         "reasons": [],
-        "asOf": "2026-12-03"
+        "asOf": "2026-12-04"
       }
     },
     {
