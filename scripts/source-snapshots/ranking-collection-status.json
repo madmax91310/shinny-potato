@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T16:00:34.930975+00:00",
+  "checkedAt": "2026-12-07T12:10:47.134648+00:00",
   "attemptedIds": [
     "fx:TWD",
     "fx:ECB"
@@ -10,11 +10,11 @@
     "TWD": {
       "id": "fx:TWD",
       "status": "validated",
-      "checkedAt": "2026-12-06T16:00:34.930975+00:00",
+      "checkedAt": "2026-12-07T12:10:47.134648+00:00",
       "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
       "sourceAttempts": [
         {
-          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-06",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-07",
           "error": "The read operation timed out"
         },
         {
@@ -38,7 +38,7 @@
     "ECB": {
       "id": "fx:ECB",
       "status": "validated",
-      "checkedAt": "2026-12-06T16:00:34.930975+00:00"
+      "checkedAt": "2026-12-07T12:10:47.134648+00:00"
     }
   },
   "series": [
