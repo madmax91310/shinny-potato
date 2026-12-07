@@ -2,110 +2,110 @@
   "cac40": {
     "facts": {
       "index": "CAC 40",
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "constituents": 40,
       "countries": [
         [
           "France",
-          98.68
+          98.72
         ],
         [
           "Pays-Bas",
-          1.32
+          1.28
         ]
       ],
       "sectors": [
         [
           "Industrie",
-          29.37
+          28.56
         ],
         [
           "Finance",
-          13.41
+          13.72
         ],
         [
           "Conso Cyclique",
-          10.84
-        ],
-        [
-          "Énergie",
-          9.82
-        ],
-        [
-          "Conso non Cyclique",
-          9.35
+          10.78
         ],
         [
           "Santé",
-          8.77
+          9.84
+        ],
+        [
+          "Conso non Cyclique",
+          9.62
+        ],
+        [
+          "Énergie",
+          8.91
         ],
         [
           "Matériaux",
-          7.72
+          8.05
         ],
         [
           "Services publics",
-          3.65
+          3.78
         ],
         [
           "Technologies de l'info.",
-          3.61
+          3.18
         ],
         [
           "Services de communication",
-          2.88
+          2.96
         ],
         [
           "Immobilier",
-          0.6
+          0.59
         ]
       ],
       "holdings": [
         [
           "TOTALENERGIES SE PARIS",
-          9.82
+          8.91
         ],
         [
           "SCHNEIDER ELECT SE",
-          8.1
-        ],
-        [
-          "AIRBUS SE PARIS",
-          6.59
+          7.04
         ],
         [
           "AIR LIQUIDE SA",
-          6.4
+          6.77
         ],
         [
-          "L OREAL (PARIS)",
-          5.75
-        ],
-        [
-          "LVMH MOET HENNESSY LOUIS VUI",
-          5.36
-        ],
-        [
-          "BNP PARIBAS",
-          5.18
-        ],
-        [
-          "SAFRAN SA",
-          4.95
+          "AIRBUS SE PARIS",
+          6.42
         ],
         [
           "SANOFI - PARIS",
-          4.94
+          6.19
+        ],
+        [
+          "L OREAL (PARIS)",
+          5.87
+        ],
+        [
+          "LVMH MOET HENNESSY LOUIS VUI",
+          5.48
+        ],
+        [
+          "BNP PARIBAS",
+          5.31
+        ],
+        [
+          "SAFRAN SA",
+          5.29
         ],
         [
           "AXA SA",
-          4.29
+          4.5
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013380607/FRA/FRA/INSTITUTIONNEL/ETF",
-        "checkedAt": "2026-12-06",
-        "sha256": "4b72ac4f75e19171c244b4f45703eca637a7645e546e1e20dbc2c475b3746b03",
+        "checkedAt": "2026-12-07",
+        "sha256": "51f0f21b3451182443cee24e3dd34d3848d2cfe4f6db7061bd98304efa8fdb83",
         "label": "Composition de l’indice publiée par Amundi"
       },
       "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
@@ -330,13 +330,123 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-11-30": {
+        "index": "CAC 40",
+        "asOf": "2026-11-30",
+        "constituents": 40,
+        "countries": [
+          [
+            "France",
+            98.72
+          ],
+          [
+            "Pays-Bas",
+            1.28
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrie",
+            28.56
+          ],
+          [
+            "Finance",
+            13.72
+          ],
+          [
+            "Conso Cyclique",
+            10.78
+          ],
+          [
+            "Santé",
+            9.84
+          ],
+          [
+            "Conso non Cyclique",
+            9.62
+          ],
+          [
+            "Énergie",
+            8.91
+          ],
+          [
+            "Matériaux",
+            8.05
+          ],
+          [
+            "Services publics",
+            3.78
+          ],
+          [
+            "Technologies de l'info.",
+            3.18
+          ],
+          [
+            "Services de communication",
+            2.96
+          ],
+          [
+            "Immobilier",
+            0.59
+          ]
+        ],
+        "holdings": [
+          [
+            "TOTALENERGIES SE PARIS",
+            8.91
+          ],
+          [
+            "SCHNEIDER ELECT SE",
+            7.04
+          ],
+          [
+            "AIR LIQUIDE SA",
+            6.77
+          ],
+          [
+            "AIRBUS SE PARIS",
+            6.42
+          ],
+          [
+            "SANOFI - PARIS",
+            6.19
+          ],
+          [
+            "L OREAL (PARIS)",
+            5.87
+          ],
+          [
+            "LVMH MOET HENNESSY LOUIS VUI",
+            5.48
+          ],
+          [
+            "BNP PARIBAS",
+            5.31
+          ],
+          [
+            "SAFRAN SA",
+            5.29
+          ],
+          [
+            "AXA SA",
+            4.5
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013380607/FRA/FRA/INSTITUTIONNEL/ETF",
+          "checkedAt": "2026-12-07",
+          "sha256": "51f0f21b3451182443cee24e3dd34d3848d2cfe4f6db7061bd98304efa8fdb83",
+          "label": "Composition de l’indice publiée par Amundi"
+        },
+        "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
       }
     },
     "status": {
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
-      "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+      "lastSuccessAt": "2026-12-07T17:48:39.013585+00:00",
       "status": "validated",
-      "asOf": "2026-10-31"
+      "asOf": "2026-11-30"
     }
   },
   "dow-jones": {
@@ -432,7 +542,7 @@
       ],
       "source": {
         "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0007056841/FRA/FRA/INSTITUTIONNEL/ETF",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "sha256": "e1a6dca38e29f01db0d752a30b8fa45b118db01074f6bd6b22eabbf6405980a5",
         "label": "Composition de l’indice publiée par Amundi"
       },
@@ -637,8 +747,8 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
-      "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+      "lastSuccessAt": "2026-12-07T17:48:39.013585+00:00",
       "status": "validated",
       "asOf": "2026-10-31"
     }
@@ -646,7 +756,7 @@
   "dax": {
     "facts": {
       "index": "DAX",
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "constituents": 40,
       "countries": [
         [
@@ -657,91 +767,91 @@
       "sectors": [
         [
           "Industrie",
-          33.73
+          32.06
         ],
         [
           "Finance",
-          21.77
+          22.89
         ],
         [
           "Technologies de l'info.",
-          15.72
+          14.54
         ],
         [
           "Santé",
-          6.7
+          7.25
         ],
         [
           "Conso Cyclique",
-          5.97
+          6.16
         ],
         [
           "Services de communication",
-          5.29
+          5.76
         ],
         [
           "Services publics",
-          4.7
+          4.74
         ],
         [
           "Matériaux",
-          4.41
+          4.68
         ],
         [
           "Conso non Cyclique",
-          1.07
+          1.19
         ],
         [
           "Immobilier",
-          0.65
+          0.74
         ]
       ],
       "holdings": [
         [
           "SAP SE / XETRA",
-          11.77
+          11.28
         ],
         [
           "SIEMENS AG-REG",
-          11.26
+          10.63
         ],
         [
           "ALLIANZ SE-REG",
-          9.37
-        ],
-        [
-          "SIEMENS ENERGY AG",
-          6.58
+          10.11
         ],
         [
           "AIRBUS SE-BERLIN",
-          6.48
+          6.61
+        ],
+        [
+          "SIEMENS ENERGY AG",
+          5.89
         ],
         [
           "DEUTSCHE TELEKOM NAM (XETRA)",
-          4.97
+          5.43
         ],
         [
           "MUENCHENER RUECKVER AG-REG",
-          3.96
-        ],
-        [
-          "INFINEON TECHNOLOGIES AG",
-          3.95
-        ],
-        [
-          "DEUTSCHE BANK NAMEN",
-          3.34
+          4.26
         ],
         [
           "DEUTSCHE BOERSE AG",
-          3.29
+          3.42
+        ],
+        [
+          "DEUTSCHE BANK NAMEN",
+          3.33
+        ],
+        [
+          "INFINEON TECHNOLOGIES AG",
+          3.26
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU0252633754/FRA/FRA/INSTITUTIONNEL/ETF",
-        "checkedAt": "2026-12-06",
-        "sha256": "286de9e00ece3ab0ecc0e731d5cff9c88a46456bf725d9ee88f945d9611dc113",
+        "checkedAt": "2026-12-07",
+        "sha256": "979d5f0c9e9b753223088f2c9c51b88a1dbd900042975b3decd063bf40570883",
         "label": "Composition de l’indice publiée par Amundi"
       },
       "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
@@ -950,13 +1060,115 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-11-30": {
+        "index": "DAX",
+        "asOf": "2026-11-30",
+        "constituents": 40,
+        "countries": [
+          [
+            "Allemagne",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrie",
+            32.06
+          ],
+          [
+            "Finance",
+            22.89
+          ],
+          [
+            "Technologies de l'info.",
+            14.54
+          ],
+          [
+            "Santé",
+            7.25
+          ],
+          [
+            "Conso Cyclique",
+            6.16
+          ],
+          [
+            "Services de communication",
+            5.76
+          ],
+          [
+            "Services publics",
+            4.74
+          ],
+          [
+            "Matériaux",
+            4.68
+          ],
+          [
+            "Conso non Cyclique",
+            1.19
+          ],
+          [
+            "Immobilier",
+            0.74
+          ]
+        ],
+        "holdings": [
+          [
+            "SAP SE / XETRA",
+            11.28
+          ],
+          [
+            "SIEMENS AG-REG",
+            10.63
+          ],
+          [
+            "ALLIANZ SE-REG",
+            10.11
+          ],
+          [
+            "AIRBUS SE-BERLIN",
+            6.61
+          ],
+          [
+            "SIEMENS ENERGY AG",
+            5.89
+          ],
+          [
+            "DEUTSCHE TELEKOM NAM (XETRA)",
+            5.43
+          ],
+          [
+            "MUENCHENER RUECKVER AG-REG",
+            4.26
+          ],
+          [
+            "DEUTSCHE BOERSE AG",
+            3.42
+          ],
+          [
+            "DEUTSCHE BANK NAMEN",
+            3.33
+          ],
+          [
+            "INFINEON TECHNOLOGIES AG",
+            3.26
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU0252633754/FRA/FRA/INSTITUTIONNEL/ETF",
+          "checkedAt": "2026-12-07",
+          "sha256": "979d5f0c9e9b753223088f2c9c51b88a1dbd900042975b3decd063bf40570883",
+          "label": "Composition de l’indice publiée par Amundi"
+        },
+        "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
       }
     },
     "status": {
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
-      "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+      "lastSuccessAt": "2026-12-07T17:48:39.013585+00:00",
       "status": "validated",
-      "asOf": "2026-10-31"
+      "asOf": "2026-11-30"
     }
   },
   "msci-korea": {
@@ -1056,7 +1268,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-korea-index.pdf",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "label": "Composition officielle automatisée · MSCI Korea",
         "sha256": "14fd46400f6ee73b605ee2f59d3782f6f17b6e673151659b2a06c1b66ada65d7"
       },
@@ -1371,14 +1583,14 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
-      "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+      "lastSuccessAt": "2026-12-07T17:48:39.013585+00:00",
       "status": "validated",
       "asOf": "2026-11-30"
     },
     "companyFund": {
-      "asOf": "2026-12-03",
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
+      "asOf": "2026-12-04",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
       "basis": "physical-creation-basket",
       "complete": true,
       "rows": [
@@ -1386,61 +1598,61 @@
           "isin": "KR7005930003",
           "name": "SAMSUNG ELECTRONICS LTD",
           "sourceName": "삼성전자",
-          "weightPct": 33.37
+          "weightPct": 33.12
         },
         {
           "isin": "KR7000660001",
           "name": "SK HYNIX",
           "sourceName": "SK하이닉스",
-          "weightPct": 26.88
+          "weightPct": 26.63
         },
         {
           "isin": "KR7005931001",
           "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
           "sourceName": "삼성전자우",
-          "weightPct": 4.7
+          "weightPct": 4.69
         },
         {
           "isin": "KR7402340004",
           "name": "SK SQUARE",
           "sourceName": "SK스퀘어",
-          "weightPct": 2.78
+          "weightPct": 2.74
         },
         {
           "isin": "KR7009150004",
           "name": "SAMSUNG ELECTRO MECHANICS",
           "sourceName": "삼성전기",
-          "weightPct": 2.11
+          "weightPct": 2.03
         },
         {
           "isin": "KR7105560007",
           "name": "KB FINANCIAL GROUP",
           "sourceName": "KB금융",
-          "weightPct": 1.8
-        },
-        {
-          "isin": "KR7005380001",
-          "name": "HYUNDAI MOTOR",
-          "sourceName": "현대차",
-          "weightPct": 1.31
+          "weightPct": 1.89
         },
         {
           "isin": "KR7055550008",
           "name": "SHINHAN FINANCIAL GROUP",
           "sourceName": "신한지주",
-          "weightPct": 1.28
+          "weightPct": 1.34
+        },
+        {
+          "isin": "KR7005380001",
+          "name": "HYUNDAI MOTOR",
+          "sourceName": "현대차",
+          "weightPct": 1.34
         },
         {
           "isin": "KR7068270008",
           "name": "CELLTRION",
           "sourceName": "셀트리온",
-          "weightPct": 1.17
+          "weightPct": 1.24
         },
         {
           "isin": "KR7086790003",
           "name": "HANA FINANCIAL GROUP",
           "sourceName": "하나금융지주",
-          "weightPct": 1.14
+          "weightPct": 1.23
         },
         {
           "isin": "KR7006400006",
@@ -1452,79 +1664,85 @@
           "isin": "KR7012450003",
           "name": "HANWHA AEROSPACE LTD",
           "sourceName": "한화에어로스페이스",
-          "weightPct": 0.9
+          "weightPct": 0.91
         },
         {
           "isin": "KR7028260008",
           "name": "SAMSUNG C&T CORP",
           "sourceName": "삼성물산",
-          "weightPct": 0.87
-        },
-        {
-          "isin": "KR7034020008",
-          "name": "DOOSAN ENERBILITY LTD",
-          "sourceName": "두산에너빌리티",
-          "weightPct": 0.87
-        },
-        {
-          "isin": "KR7035420009",
-          "name": "NAVER",
-          "sourceName": "NAVER",
-          "weightPct": 0.83
+          "weightPct": 0.88
         },
         {
           "isin": "KR7000270009",
           "name": "KIA CORPORATION",
           "sourceName": "기아",
-          "weightPct": 0.82
+          "weightPct": 0.86
+        },
+        {
+          "isin": "KR7035420009",
+          "name": "NAVER",
+          "sourceName": "NAVER",
+          "weightPct": 0.84
+        },
+        {
+          "isin": "KR7034020008",
+          "name": "DOOSAN ENERBILITY LTD",
+          "sourceName": "두산에너빌리티",
+          "weightPct": 0.83
         },
         {
           "isin": "KR7032830002",
           "name": "SAMSUNG LIFE LTD",
           "sourceName": "삼성생명",
-          "weightPct": 0.8
-        },
-        {
-          "isin": "KR7034730002",
-          "name": "SK INC",
-          "sourceName": "SK",
-          "weightPct": 0.74
-        },
-        {
-          "isin": "KR7012330007",
-          "name": "HYUNDAI MOBIS LTD",
-          "sourceName": "현대모비스",
-          "weightPct": 0.74
+          "weightPct": 0.82
         },
         {
           "isin": "KR7316140003",
           "name": "WOORI FINANCIAL GROUP INC",
           "sourceName": "우리금융지주",
-          "weightPct": 0.73
+          "weightPct": 0.76
+        },
+        {
+          "isin": "KR7034730002",
+          "name": "SK INC",
+          "sourceName": "SK",
+          "weightPct": 0.76
+        },
+        {
+          "isin": "KR7012330007",
+          "name": "HYUNDAI MOBIS LTD",
+          "sourceName": "현대모비스",
+          "weightPct": 0.75
         },
         {
           "isin": "KR7005490008",
           "name": "POSCO",
           "sourceName": "POSCO홀딩스",
-          "weightPct": 0.68
-        },
-        {
-          "isin": "KR7066570003",
-          "name": "LG ELECTRONICS INC",
-          "sourceName": "LG전자",
-          "weightPct": 0.62
+          "weightPct": 0.7
         },
         {
           "isin": "KR7000810002",
           "name": "SAMSUNG FIRE & MARINE INSURANCE LT",
           "sourceName": "삼성화재",
-          "weightPct": 0.59
+          "weightPct": 0.61
+        },
+        {
+          "isin": "KR7066570003",
+          "name": "LG ELECTRONICS INC",
+          "sourceName": "LG전자",
+          "weightPct": 0.61
         },
         {
           "isin": "KR7207940008",
           "name": "SAMSUNG BIOLOGICS",
           "sourceName": "삼성바이오로직스",
-          "weightPct": 0.54
+          "weightPct": 0.58
+        },
+        {
+          "isin": "KR7033780008",
+          "name": "KT&G CORP",
+          "sourceName": "KT&G",
+          "weightPct": 0.56
         },
         {
           "isin": "KR7373220003",
@@ -1533,45 +1751,39 @@
           "weightPct": 0.54
         },
         {
-          "isin": "KR7033780008",
-          "name": "KT&G CORP",
-          "sourceName": "KT&G",
-          "weightPct": 0.53
-        },
-        {
           "isin": "KR7267260008",
           "name": "HD HYUNDAI ELECTRIC",
           "sourceName": "HD현대일렉트릭",
-          "weightPct": 0.49
+          "weightPct": 0.46
         },
         {
           "isin": "KR7010120004",
           "name": "LS ELECTRIC LTD",
           "sourceName": "LS ELECTRIC",
-          "weightPct": 0.46
+          "weightPct": 0.44
         },
         {
           "isin": "KR7298040007",
           "name": "HYOSUNG HEAVY INDUSTRIES CORP",
           "sourceName": "효성중공업",
-          "weightPct": 0.44
-        },
-        {
-          "isin": "KR7010140002",
-          "name": "SAMSUNG HEAVY INDUSTRIES LTD",
-          "sourceName": "삼성중공업",
-          "weightPct": 0.39
+          "weightPct": 0.42
         },
         {
           "isin": "KR7009540006",
           "name": "HD KOREA SHIPBUILDING & OFFSHORE E",
           "sourceName": "HD한국조선해양",
-          "weightPct": 0.38
+          "weightPct": 0.39
         },
         {
           "isin": "KR7051910008",
           "name": "LG CHEM LTD",
           "sourceName": "LG화학",
+          "weightPct": 0.38
+        },
+        {
+          "isin": "KR7010140002",
+          "name": "SAMSUNG HEAVY INDUSTRIES LTD",
+          "sourceName": "삼성중공업",
           "weightPct": 0.38
         },
         {
@@ -1587,16 +1799,22 @@
           "weightPct": 0.35
         },
         {
-          "isin": "KR7138040001",
-          "name": "MERITZ FINANCIAL GROUP INC",
-          "sourceName": "메리츠금융지주",
-          "weightPct": 0.32
-        },
-        {
           "isin": "KR7018260000",
           "name": "SAMSUNG SDS",
           "sourceName": "삼성에스디에스",
-          "weightPct": 0.32
+          "weightPct": 0.35
+        },
+        {
+          "isin": "KR7138040001",
+          "name": "MERITZ FINANCIAL GROUP INC",
+          "sourceName": "메리츠금융지주",
+          "weightPct": 0.33
+        },
+        {
+          "isin": "KR7003550001",
+          "name": "LG",
+          "sourceName": "LG",
+          "weightPct": 0.3
         },
         {
           "isin": "KR7329180004",
@@ -1605,15 +1823,21 @@
           "weightPct": 0.3
         },
         {
-          "isin": "KR7003550001",
-          "name": "LG",
-          "sourceName": "LG",
-          "weightPct": 0.29
-        },
-        {
           "isin": "KR7086280005",
           "name": "HYUNDAI GLOVIS LTD",
           "sourceName": "현대글로비스",
+          "weightPct": 0.29
+        },
+        {
+          "isin": "KR7278470000",
+          "name": "APR LTD",
+          "sourceName": "에이피알",
+          "weightPct": 0.28
+        },
+        {
+          "isin": "KR7017670001",
+          "name": "SK TELECOM",
+          "sourceName": "SK텔레콤",
           "weightPct": 0.28
         },
         {
@@ -1623,33 +1847,33 @@
           "weightPct": 0.27
         },
         {
-          "isin": "KR7278470000",
-          "name": "APR LTD",
-          "sourceName": "에이피알",
-          "weightPct": 0.27
-        },
-        {
-          "isin": "KR7017670001",
-          "name": "SK TELECOM",
-          "sourceName": "SK텔레콤",
-          "weightPct": 0.27
+          "isin": "KR7005830005",
+          "name": "DB INSURANCE LTD",
+          "sourceName": "DB손해보험",
+          "weightPct": 0.26
         },
         {
           "isin": "KR7042700005",
           "name": "HANMI SEMICONDUCTOR",
           "sourceName": "한미반도체",
-          "weightPct": 0.26
+          "weightPct": 0.25
+        },
+        {
+          "isin": "KR7071050009",
+          "name": "KOREA INVESTMENT HOLDINGS LTD",
+          "sourceName": "한국금융지주",
+          "weightPct": 0.25
         },
         {
           "isin": "KR7015760002",
           "name": "KOREA ELECTRIC POWER",
           "sourceName": "한국전력",
-          "weightPct": 0.24
+          "weightPct": 0.25
         },
         {
-          "isin": "KR7005830005",
-          "name": "DB INSURANCE LTD",
-          "sourceName": "DB손해보험",
+          "isin": "KR7047810007",
+          "name": "KOREA AEROSPACE INDUSTRIES",
+          "sourceName": "한국항공우주",
           "weightPct": 0.24
         },
         {
@@ -1659,51 +1883,51 @@
           "weightPct": 0.24
         },
         {
-          "isin": "KR7071050009",
-          "name": "KOREA INVESTMENT HOLDINGS LTD",
-          "sourceName": "한국금융지주",
-          "weightPct": 0.24
-        },
-        {
-          "isin": "KR7047810007",
-          "name": "KOREA AEROSPACE INDUSTRIES",
-          "sourceName": "한국항공우주",
-          "weightPct": 0.24
-        },
-        {
-          "isin": "KR7079550000",
-          "name": "LIG DEFENSE&AEROSPACE LTD",
-          "sourceName": "LIG디펜스앤에어로스페이스",
+          "isin": "KR7096770003",
+          "name": "SK INNOVATION",
+          "sourceName": "SK이노베이션",
           "weightPct": 0.23
         },
         {
           "isin": "KR7003670007",
           "name": "POSCO FUTURE M LTD",
           "sourceName": "포스코퓨처엠",
-          "weightPct": 0.23
+          "weightPct": 0.22
         },
         {
-          "isin": "KR7096770003",
-          "name": "SK INNOVATION",
-          "sourceName": "SK이노베이션",
+          "isin": "KR7079550000",
+          "name": "LIG DEFENSE&AEROSPACE LTD",
+          "sourceName": "LIG디펜스앤에어로스페이스",
           "weightPct": 0.22
         },
         {
           "isin": "KR7000720003",
           "name": "HYUNDAI ENGINEERING & CONSTRUCTION",
           "sourceName": "현대건설",
-          "weightPct": 0.21
+          "weightPct": 0.22
         },
         {
           "isin": "KR7003490000",
           "name": "KOREAN AIR LINES",
           "sourceName": "대한항공",
-          "weightPct": 0.2
+          "weightPct": 0.21
+        },
+        {
+          "isin": "KR7003230000",
+          "name": "SAM YANG FOODS INC",
+          "sourceName": "삼양식품",
+          "weightPct": 0.21
         },
         {
           "isin": "KR7267250009",
           "name": "HD HYUNDAI LTD",
           "sourceName": "HD현대",
+          "weightPct": 0.2
+        },
+        {
+          "isin": "KR7011200003",
+          "name": "HMM LTD",
+          "sourceName": "HMM",
           "weightPct": 0.2
         },
         {
@@ -1713,39 +1937,27 @@
           "weightPct": 0.2
         },
         {
-          "isin": "KR7003230000",
-          "name": "SAM YANG FOODS INC",
-          "sourceName": "삼양식품",
-          "weightPct": 0.2
-        },
-        {
-          "isin": "KR7064350002",
-          "name": "HYUNDAI-ROTEM",
-          "sourceName": "현대로템",
-          "weightPct": 0.19
-        },
-        {
-          "isin": "KR7011200003",
-          "name": "HMM LTD",
-          "sourceName": "HMM",
-          "weightPct": 0.19
-        },
-        {
-          "isin": "KR7006800007",
-          "name": "MIRAE ASSET SECURITIES CO LTD",
-          "sourceName": "미래에셋증권",
+          "isin": "KR7005382007",
+          "name": "HYUNDAI MOTOR S2 PREF",
+          "sourceName": "현대차2우B",
           "weightPct": 0.19
         },
         {
           "isin": "KR7259960003",
           "name": "KRAFTON",
           "sourceName": "크래프톤",
+          "weightPct": 0.19
+        },
+        {
+          "isin": "KR7064350002",
+          "name": "HYUNDAI-ROTEM",
+          "sourceName": "현대로템",
           "weightPct": 0.18
         },
         {
-          "isin": "KR7005382007",
-          "name": "HYUNDAI MOTOR S2 PREF",
-          "sourceName": "현대차2우B",
+          "isin": "KR7006800007",
+          "name": "MIRAE ASSET SECURITIES CO LTD",
+          "sourceName": "미래에셋증권",
           "weightPct": 0.18
         },
         {
@@ -1755,10 +1967,16 @@
           "weightPct": 0.18
         },
         {
+          "isin": "KR7024110009",
+          "name": "INDUSTRIAL BANK OF KOREA",
+          "sourceName": "기업은행",
+          "weightPct": 0.17
+        },
+        {
           "isin": "KR7000150003",
           "name": "DOOSAN CORP",
           "sourceName": "두산",
-          "weightPct": 0.17
+          "weightPct": 0.16
         },
         {
           "isin": "KR7011070000",
@@ -1767,22 +1985,16 @@
           "weightPct": 0.16
         },
         {
-          "isin": "KR7024110009",
-          "name": "INDUSTRIAL BANK OF KOREA",
-          "sourceName": "기업은행",
-          "weightPct": 0.16
-        },
-        {
           "isin": "KR7010950004",
           "name": "S-OIL",
           "sourceName": "S-Oil",
-          "weightPct": 0.15
+          "weightPct": 0.16
         },
         {
           "isin": "KR7352820005",
           "name": "HYBE",
           "sourceName": "하이브",
-          "weightPct": 0.15
+          "weightPct": 0.16
         },
         {
           "isin": "KR7090430000",
@@ -1812,7 +2024,7 @@
           "isin": "KR7005940002",
           "name": "NH INVESTMENT & SECURITIES",
           "sourceName": "NH투자증권",
-          "weightPct": 0.12
+          "weightPct": 0.13
         },
         {
           "isin": "KR7005381009",
@@ -1824,78 +2036,68 @@
           "isin": "KR7032640005",
           "name": "LG UPLUS",
           "sourceName": "LG유플러스",
-          "weightPct": 0.05
+          "weightPct": 0.06
         }
       ],
       "countries": [
         [
           "Corée du Sud",
-          99.84
+          99.86999999999998
         ]
       ],
       "sectors": [
         [
           "💻 Technologie",
-          68.83
+          68.25999999999999
         ],
         [
           "🏭 Industrie",
-          12.28
+          12.180000000000003
         ],
         [
           "🏦 Finance",
-          7.750000000000001
+          8.11
         ],
         [
           "🛍️ Consommation cyclique",
-          3.9200000000000004
+          4.0
         ],
         [
           "🏥 Santé",
-          2.21
+          2.32
         ],
         [
           "📡 Communication",
-          1.8299999999999998
+          1.88
         ],
         [
           "🛒 Consommation de base",
-          1.15
+          1.2
         ],
         [
           "🪨 Matériaux",
-          1.06
+          1.08
         ],
         [
           "⚡ Énergie",
-          0.5700000000000001
+          0.5900000000000001
         ],
         [
           "💡 Services publics",
-          0.24
+          0.25
         ]
       ],
-      "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.03",
-      "sha256": "ba3906ca06f544dc4667e9876ee28f398beb34c3a7935cfa4200ff281a4080c0",
-      "datedBasketProof": {
-        "requestedAsOf": "2026-12-03",
-        "serverFileName": "HANARO MSCI KOREA TR_PDF_2026.12.03.xlsx",
-        "fragmentUrl": "https://www.hanaroetf.com/api/v1/fund/CEBA1E927AC1478B/get-fund-holdings-list?baseDate=2026.12.03",
-        "fragmentSha256": "3c59a3903b689c5a6e2308888231e6165abfcb420c1175c50d70edf9741259ed",
-        "latestPublisherAsOf": "2026-12-04",
-        "publicationPageUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
-        "method": "Same-date physical basket explicitly confirmed by issuer download filename and every HTML/Excel position; latest mismatched basket excluded"
-      },
-      "cashWeightPct": 0.15,
+      "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+      "sha256": "00cfcf291f324c12c7c0e6582777aba167d4e3081d56d9ca39f941048f0caf9e",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
       "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
-      "identityCheckedAt": "2026-12-06",
+      "identityCheckedAt": "2026-12-07",
       "identitySha256": "4838bb201f9e4d201ddcddfbff97958f0171bc39bf8686a69ad08cd82ca1d0b7",
       "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "classificationSha256": "ecdd281ba2fb84dbe4fed1b89d71645115d6798913c0f9b9028ab5a550258917",
-      "classificationAsOf": "2026-12-03",
-      "classificationCheckedAt": "2026-12-06T21:03:15.803276+00:00",
+      "classificationSha256": "89200b2c17838de57f0c00ad04a8c6eb14f965f59c8a3769a50f6e60432e5226",
+      "classificationAsOf": "2026-12-04",
+      "classificationCheckedAt": "2026-12-07T17:48:39.013585+00:00",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé."
     },
@@ -16293,13 +16495,526 @@
         "classificationCheckedAt": "2026-12-04T15:22:14.943401+00:00",
         "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
         "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé."
+      },
+      "2026-12-04": {
+        "asOf": "2026-12-04",
+        "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+        "basis": "physical-creation-basket",
+        "complete": true,
+        "rows": [
+          {
+            "isin": "KR7005930003",
+            "name": "SAMSUNG ELECTRONICS LTD",
+            "sourceName": "삼성전자",
+            "weightPct": 33.12
+          },
+          {
+            "isin": "KR7000660001",
+            "name": "SK HYNIX",
+            "sourceName": "SK하이닉스",
+            "weightPct": 26.63
+          },
+          {
+            "isin": "KR7005931001",
+            "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
+            "sourceName": "삼성전자우",
+            "weightPct": 4.69
+          },
+          {
+            "isin": "KR7402340004",
+            "name": "SK SQUARE",
+            "sourceName": "SK스퀘어",
+            "weightPct": 2.74
+          },
+          {
+            "isin": "KR7009150004",
+            "name": "SAMSUNG ELECTRO MECHANICS",
+            "sourceName": "삼성전기",
+            "weightPct": 2.03
+          },
+          {
+            "isin": "KR7105560007",
+            "name": "KB FINANCIAL GROUP",
+            "sourceName": "KB금융",
+            "weightPct": 1.89
+          },
+          {
+            "isin": "KR7055550008",
+            "name": "SHINHAN FINANCIAL GROUP",
+            "sourceName": "신한지주",
+            "weightPct": 1.34
+          },
+          {
+            "isin": "KR7005380001",
+            "name": "HYUNDAI MOTOR",
+            "sourceName": "현대차",
+            "weightPct": 1.34
+          },
+          {
+            "isin": "KR7068270008",
+            "name": "CELLTRION",
+            "sourceName": "셀트리온",
+            "weightPct": 1.24
+          },
+          {
+            "isin": "KR7086790003",
+            "name": "HANA FINANCIAL GROUP",
+            "sourceName": "하나금융지주",
+            "weightPct": 1.23
+          },
+          {
+            "isin": "KR7006400006",
+            "name": "SAMSUNG SDI LTD",
+            "sourceName": "삼성SDI",
+            "weightPct": 1.03
+          },
+          {
+            "isin": "KR7012450003",
+            "name": "HANWHA AEROSPACE LTD",
+            "sourceName": "한화에어로스페이스",
+            "weightPct": 0.91
+          },
+          {
+            "isin": "KR7028260008",
+            "name": "SAMSUNG C&T CORP",
+            "sourceName": "삼성물산",
+            "weightPct": 0.88
+          },
+          {
+            "isin": "KR7000270009",
+            "name": "KIA CORPORATION",
+            "sourceName": "기아",
+            "weightPct": 0.86
+          },
+          {
+            "isin": "KR7035420009",
+            "name": "NAVER",
+            "sourceName": "NAVER",
+            "weightPct": 0.84
+          },
+          {
+            "isin": "KR7034020008",
+            "name": "DOOSAN ENERBILITY LTD",
+            "sourceName": "두산에너빌리티",
+            "weightPct": 0.83
+          },
+          {
+            "isin": "KR7032830002",
+            "name": "SAMSUNG LIFE LTD",
+            "sourceName": "삼성생명",
+            "weightPct": 0.82
+          },
+          {
+            "isin": "KR7316140003",
+            "name": "WOORI FINANCIAL GROUP INC",
+            "sourceName": "우리금융지주",
+            "weightPct": 0.76
+          },
+          {
+            "isin": "KR7034730002",
+            "name": "SK INC",
+            "sourceName": "SK",
+            "weightPct": 0.76
+          },
+          {
+            "isin": "KR7012330007",
+            "name": "HYUNDAI MOBIS LTD",
+            "sourceName": "현대모비스",
+            "weightPct": 0.75
+          },
+          {
+            "isin": "KR7005490008",
+            "name": "POSCO",
+            "sourceName": "POSCO홀딩스",
+            "weightPct": 0.7
+          },
+          {
+            "isin": "KR7000810002",
+            "name": "SAMSUNG FIRE & MARINE INSURANCE LT",
+            "sourceName": "삼성화재",
+            "weightPct": 0.61
+          },
+          {
+            "isin": "KR7066570003",
+            "name": "LG ELECTRONICS INC",
+            "sourceName": "LG전자",
+            "weightPct": 0.61
+          },
+          {
+            "isin": "KR7207940008",
+            "name": "SAMSUNG BIOLOGICS",
+            "sourceName": "삼성바이오로직스",
+            "weightPct": 0.58
+          },
+          {
+            "isin": "KR7033780008",
+            "name": "KT&G CORP",
+            "sourceName": "KT&G",
+            "weightPct": 0.56
+          },
+          {
+            "isin": "KR7373220003",
+            "name": "LG ENERGY SOLUTION LTD",
+            "sourceName": "LG에너지솔루션",
+            "weightPct": 0.54
+          },
+          {
+            "isin": "KR7267260008",
+            "name": "HD HYUNDAI ELECTRIC",
+            "sourceName": "HD현대일렉트릭",
+            "weightPct": 0.46
+          },
+          {
+            "isin": "KR7010120004",
+            "name": "LS ELECTRIC LTD",
+            "sourceName": "LS ELECTRIC",
+            "weightPct": 0.44
+          },
+          {
+            "isin": "KR7298040007",
+            "name": "HYOSUNG HEAVY INDUSTRIES CORP",
+            "sourceName": "효성중공업",
+            "weightPct": 0.42
+          },
+          {
+            "isin": "KR7009540006",
+            "name": "HD KOREA SHIPBUILDING & OFFSHORE E",
+            "sourceName": "HD한국조선해양",
+            "weightPct": 0.39
+          },
+          {
+            "isin": "KR7051910008",
+            "name": "LG CHEM LTD",
+            "sourceName": "LG화학",
+            "weightPct": 0.38
+          },
+          {
+            "isin": "KR7010140002",
+            "name": "SAMSUNG HEAVY INDUSTRIES LTD",
+            "sourceName": "삼성중공업",
+            "weightPct": 0.38
+          },
+          {
+            "isin": "KR7196170005",
+            "name": "ALTEOGEN INC",
+            "sourceName": "알테오젠",
+            "weightPct": 0.36
+          },
+          {
+            "isin": "KR7035720002",
+            "name": "KAKAO",
+            "sourceName": "카카오",
+            "weightPct": 0.35
+          },
+          {
+            "isin": "KR7018260000",
+            "name": "SAMSUNG SDS",
+            "sourceName": "삼성에스디에스",
+            "weightPct": 0.35
+          },
+          {
+            "isin": "KR7138040001",
+            "name": "MERITZ FINANCIAL GROUP INC",
+            "sourceName": "메리츠금융지주",
+            "weightPct": 0.33
+          },
+          {
+            "isin": "KR7003550001",
+            "name": "LG",
+            "sourceName": "LG",
+            "weightPct": 0.3
+          },
+          {
+            "isin": "KR7329180004",
+            "name": "HD HYUNDAI HEAVY INDUSTRIES LTD",
+            "sourceName": "HD현대중공업",
+            "weightPct": 0.3
+          },
+          {
+            "isin": "KR7086280005",
+            "name": "HYUNDAI GLOVIS LTD",
+            "sourceName": "현대글로비스",
+            "weightPct": 0.29
+          },
+          {
+            "isin": "KR7278470000",
+            "name": "APR LTD",
+            "sourceName": "에이피알",
+            "weightPct": 0.28
+          },
+          {
+            "isin": "KR7017670001",
+            "name": "SK TELECOM",
+            "sourceName": "SK텔레콤",
+            "weightPct": 0.28
+          },
+          {
+            "isin": "KR7086520004",
+            "name": "ECOPRO LTD",
+            "sourceName": "에코프로",
+            "weightPct": 0.27
+          },
+          {
+            "isin": "KR7005830005",
+            "name": "DB INSURANCE LTD",
+            "sourceName": "DB손해보험",
+            "weightPct": 0.26
+          },
+          {
+            "isin": "KR7042700005",
+            "name": "HANMI SEMICONDUCTOR",
+            "sourceName": "한미반도체",
+            "weightPct": 0.25
+          },
+          {
+            "isin": "KR7071050009",
+            "name": "KOREA INVESTMENT HOLDINGS LTD",
+            "sourceName": "한국금융지주",
+            "weightPct": 0.25
+          },
+          {
+            "isin": "KR7015760002",
+            "name": "KOREA ELECTRIC POWER",
+            "sourceName": "한국전력",
+            "weightPct": 0.25
+          },
+          {
+            "isin": "KR7047810007",
+            "name": "KOREA AEROSPACE INDUSTRIES",
+            "sourceName": "한국항공우주",
+            "weightPct": 0.24
+          },
+          {
+            "isin": "KR7042660001",
+            "name": "HANWHA OCEAN LTD",
+            "sourceName": "한화오션",
+            "weightPct": 0.24
+          },
+          {
+            "isin": "KR7096770003",
+            "name": "SK INNOVATION",
+            "sourceName": "SK이노베이션",
+            "weightPct": 0.23
+          },
+          {
+            "isin": "KR7003670007",
+            "name": "POSCO FUTURE M LTD",
+            "sourceName": "포스코퓨처엠",
+            "weightPct": 0.22
+          },
+          {
+            "isin": "KR7079550000",
+            "name": "LIG DEFENSE&AEROSPACE LTD",
+            "sourceName": "LIG디펜스앤에어로스페이스",
+            "weightPct": 0.22
+          },
+          {
+            "isin": "KR7000720003",
+            "name": "HYUNDAI ENGINEERING & CONSTRUCTION",
+            "sourceName": "현대건설",
+            "weightPct": 0.22
+          },
+          {
+            "isin": "KR7003490000",
+            "name": "KOREAN AIR LINES",
+            "sourceName": "대한항공",
+            "weightPct": 0.21
+          },
+          {
+            "isin": "KR7003230000",
+            "name": "SAM YANG FOODS INC",
+            "sourceName": "삼양식품",
+            "weightPct": 0.21
+          },
+          {
+            "isin": "KR7267250009",
+            "name": "HD HYUNDAI LTD",
+            "sourceName": "HD현대",
+            "weightPct": 0.2
+          },
+          {
+            "isin": "KR7011200003",
+            "name": "HMM LTD",
+            "sourceName": "HMM",
+            "weightPct": 0.2
+          },
+          {
+            "isin": "KR7247540008",
+            "name": "ECOPRO BM",
+            "sourceName": "에코프로비엠",
+            "weightPct": 0.2
+          },
+          {
+            "isin": "KR7005382007",
+            "name": "HYUNDAI MOTOR S2 PREF",
+            "sourceName": "현대차2우B",
+            "weightPct": 0.19
+          },
+          {
+            "isin": "KR7259960003",
+            "name": "KRAFTON",
+            "sourceName": "크래프톤",
+            "weightPct": 0.19
+          },
+          {
+            "isin": "KR7064350002",
+            "name": "HYUNDAI-ROTEM",
+            "sourceName": "현대로템",
+            "weightPct": 0.18
+          },
+          {
+            "isin": "KR7006800007",
+            "name": "MIRAE ASSET SECURITIES CO LTD",
+            "sourceName": "미래에셋증권",
+            "weightPct": 0.18
+          },
+          {
+            "isin": "KR7272210006",
+            "name": "HANWHA SYSTEMS LTD",
+            "sourceName": "한화시스템",
+            "weightPct": 0.18
+          },
+          {
+            "isin": "KR7024110009",
+            "name": "INDUSTRIAL BANK OF KOREA",
+            "sourceName": "기업은행",
+            "weightPct": 0.17
+          },
+          {
+            "isin": "KR7000150003",
+            "name": "DOOSAN CORP",
+            "sourceName": "두산",
+            "weightPct": 0.16
+          },
+          {
+            "isin": "KR7011070000",
+            "name": "LG INNOTEK LTD",
+            "sourceName": "LG이노텍",
+            "weightPct": 0.16
+          },
+          {
+            "isin": "KR7010950004",
+            "name": "S-OIL",
+            "sourceName": "S-Oil",
+            "weightPct": 0.16
+          },
+          {
+            "isin": "KR7352820005",
+            "name": "HYBE",
+            "sourceName": "하이브",
+            "weightPct": 0.16
+          },
+          {
+            "isin": "KR7090430000",
+            "name": "AMOREPACIFIC",
+            "sourceName": "아모레퍼시픽",
+            "weightPct": 0.15
+          },
+          {
+            "isin": "KR7000100008",
+            "name": "YUHAN",
+            "sourceName": "유한양행",
+            "weightPct": 0.14
+          },
+          {
+            "isin": "KR7161390000",
+            "name": "HANKOOK TIRE & TECHNOLOGY LTD",
+            "sourceName": "한국타이어앤테크놀로지",
+            "weightPct": 0.14
+          },
+          {
+            "isin": "KR7323410001",
+            "name": "KAKAOBANK",
+            "sourceName": "카카오뱅크",
+            "weightPct": 0.14
+          },
+          {
+            "isin": "KR7005940002",
+            "name": "NH INVESTMENT & SECURITIES",
+            "sourceName": "NH투자증권",
+            "weightPct": 0.13
+          },
+          {
+            "isin": "KR7005381009",
+            "name": "HYUNDAI MOTOR S1 PREF",
+            "sourceName": "현대차우",
+            "weightPct": 0.11
+          },
+          {
+            "isin": "KR7032640005",
+            "name": "LG UPLUS",
+            "sourceName": "LG유플러스",
+            "weightPct": 0.06
+          }
+        ],
+        "countries": [
+          [
+            "Corée du Sud",
+            99.86999999999998
+          ]
+        ],
+        "sectors": [
+          [
+            "💻 Technologie",
+            68.25999999999999
+          ],
+          [
+            "🏭 Industrie",
+            12.180000000000003
+          ],
+          [
+            "🏦 Finance",
+            8.11
+          ],
+          [
+            "🛍️ Consommation cyclique",
+            4.0
+          ],
+          [
+            "🏥 Santé",
+            2.32
+          ],
+          [
+            "📡 Communication",
+            1.88
+          ],
+          [
+            "🛒 Consommation de base",
+            1.2
+          ],
+          [
+            "🪨 Matériaux",
+            1.08
+          ],
+          [
+            "⚡ Énergie",
+            0.5900000000000001
+          ],
+          [
+            "💡 Services publics",
+            0.25
+          ]
+        ],
+        "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+        "sha256": "00cfcf291f324c12c7c0e6582777aba167d4e3081d56d9ca39f941048f0caf9e",
+        "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
+        "sourceProductCode": "KRX 332940",
+        "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
+        "identityCheckedAt": "2026-12-07",
+        "identitySha256": "4838bb201f9e4d201ddcddfbff97958f0171bc39bf8686a69ad08cd82ca1d0b7",
+        "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "classificationSha256": "89200b2c17838de57f0c00ad04a8c6eb14f965f59c8a3769a50f6e60432e5226",
+        "classificationAsOf": "2026-12-04",
+        "classificationCheckedAt": "2026-12-07T17:48:39.013585+00:00",
+        "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
+        "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé."
       }
     },
     "companyStatus": {
-      "checkedAt": "2026-12-06T21:03:15.803276+00:00",
-      "lastSuccessAt": "2026-12-06T21:03:15.803276+00:00",
+      "checkedAt": "2026-12-07T17:48:39.013585+00:00",
+      "lastSuccessAt": "2026-12-07T17:48:39.013585+00:00",
       "status": "validated",
-      "asOf": "2026-12-03"
+      "asOf": "2026-12-04"
     }
   }
 }
