@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-06T20:00:30.086Z",
+  "checkedAt": "2026-12-07T17:44:00.860Z",
   "total": 708,
   "outside": 64,
-  "complete": 638,
+  "complete": 637,
   "gaps": [
     {
       "asset": "lifestrategy20",
@@ -140,18 +140,43 @@
       }
     },
     {
+      "asset": "IE00BJ5JPG56",
+      "isin": "IE00BJ5JPG56",
+      "name": "iShares MSCI China UCITS ETF (Acc)",
+      "kind": "etf",
+      "provider": "iShares",
+      "countries": {
+        "coverage": 0,
+        "eligible": 100,
+        "outside": false,
+        "missing": 100,
+        "reasons": [
+          "Poids signés incompatibles avec un donut"
+        ],
+        "asOf": null
+      },
+      "sectors": {
+        "coverage": 99.99,
+        "eligible": 100,
+        "outside": false,
+        "missing": 0.010000000000005116,
+        "reasons": [],
+        "asOf": "2026-12-03"
+      }
+    },
+    {
       "asset": "IE0003R87OG3",
       "isin": "IE0003R87OG3",
       "name": "Avantis Global Small Cap Value UCITS ETF USD Acc",
       "kind": "etf",
       "provider": "Avantis",
       "countries": {
-        "coverage": 99.3000000000001,
+        "coverage": 99.31000000000009,
         "eligible": 100,
         "outside": false,
-        "missing": 0.6999999999999034,
+        "missing": 0.6899999999999125,
         "reasons": [],
-        "asOf": "2026-12-03"
+        "asOf": "2026-12-04"
       },
       "sectors": {
         "coverage": 100,
