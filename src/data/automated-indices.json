@@ -25624,7 +25624,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-07",
-        "sha256": "cb94236e8711c7b94767e20c19be1940c2e0105b30006bfc57eb88a7036ee4dc",
+        "sha256": "2e97789ee77ee993abfa586c908963c74ae06a1c0780385f15b4261067374f88",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -25931,7 +25931,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-07",
-        "sha256": "781b8d38768950bedffd8eb86d1a44edd186d18fc0b14396ae021098c36f8a5a",
+        "sha256": "7b89148f263b374b1b2fa18257d88c26ffa51522c5f984e5e7b1836f08147f02",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -26065,7 +26065,7 @@
   },
   "stoxx600": {
     "returns": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "currency": "EUR",
       "variant": "NET",
       "values": [
@@ -26099,13 +26099,13 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-07",
-        "sha256": "9b47cc4001b83d45dea14b27efbbb9ef52b24f70c3aae96e2becf0ad7b37ff1e",
+        "sha256": "5bb521619b2711bf6c58ef2bd0b965bd8261d6a505bd761f98d40a1f62269dbd",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
         "kind": "indice",
         "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
-        "date": "2026-12-04"
+        "date": "2026-12-07"
       }
     },
     "returnsHistory": {
@@ -27912,170 +27912,214 @@
           "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
           "date": "2026-12-04"
         }
+      },
+      "2026-12-07": {
+        "asOf": "2026-12-07",
+        "currency": "EUR",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            19.8
+          ],
+          [
+            2024,
+            8.79
+          ],
+          [
+            2023,
+            15.8
+          ],
+          [
+            2022,
+            -10.64
+          ],
+          [
+            2021,
+            24.91
+          ],
+          [
+            2020,
+            -1.99
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://stoxx.com/index/sxxr/",
+          "checkedAt": "2026-12-07",
+          "sha256": "5bb521619b2711bf6c58ef2bd0b965bd8261d6a505bd761f98d40a1f62269dbd",
+          "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
+          "date": "2026-12-07"
+        }
       }
     },
     "facts": {
       "index": "STOXX Europe 600",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "constituents": 600,
       "countries": [
         [
           "United Kingdom",
-          23.510086
+          23.470257
         ],
         [
           "France",
-          14.946908
+          14.944744
         ],
         [
           "Switzerland",
-          14.613183
+          14.58723
         ],
         [
           "Germany",
-          12.861982
+          12.854335
         ],
         [
           "Netherlands",
-          7.011946
+          7.15161
         ],
         [
           "Spain",
-          5.844834
+          5.813844
         ],
         [
           "Italy",
-          5.378687
+          5.337222
         ],
         [
           "Sweden",
-          4.830877
+          4.858525
         ],
         [
           "Denmark",
-          2.78266
+          2.794587
         ],
         [
           "Belgium",
-          2.041991
+          2.047402
         ],
         [
           "Finland",
-          1.810275
+          1.825104
         ],
         [
           "Norway",
-          1.26647
+          1.254716
         ],
         [
           "Poland",
-          0.982282
+          0.967232
         ],
         [
           "Ireland",
-          0.709938
+          0.706255
         ],
         [
           "Austria",
-          0.593382
+          0.583888
         ],
         [
           "Greece",
-          0.503956
+          0.495749
         ],
         [
           "Portugal",
-          0.310542
+          0.307301
         ]
       ],
       "sectors": [
         [
           "Financials",
-          25.156569
+          24.810867
         ],
         [
           "Industrials",
-          18.282866
+          18.531531
         ],
         [
           "Health Care",
-          13.905632
+          13.918768
         ],
         [
           "Consumer Staples",
-          8.659056
+          8.602086
         ],
         [
           "Information Technology",
-          7.480448
+          7.685715
         ],
         [
           "Consumer Discretionary",
-          6.41326
+          6.416476
         ],
         [
           "Energy",
-          5.834717
+          5.754456
         ],
         [
           "Materials",
-          5.427972
+          5.468467
         ],
         [
           "Utilities",
-          5.070689
+          5.07475
         ],
         [
           "Others",
-          3.768792
+          3.736883
         ]
       ],
       "holdings": [
         [
           "ASML HOLDING NV",
-          3.441452
+          3.598059
         ],
         [
           "ROCHE HOLDING AG - GENUSSS CHF",
-          2.300974
+          2.29442
         ],
         [
           "NOVARTIS AG-REG",
-          1.975252
+          1.974608
         ],
         [
           "ASTRAZENECA GBP",
-          1.966848
+          1.957139
         ],
         [
           "HSBC HOLDINGS PLC",
-          1.95585
+          1.950654
         ],
         [
           "SHELL PLC EUR",
-          1.865941
+          1.839115
         ],
         [
           "NESTLE SA-REG",
-          1.797291
+          1.791028
         ],
         [
           "SIEMENS AG-REG",
-          1.406262
+          1.449559
         ],
         [
           "SAP SE / XETRA",
-          1.39712
+          1.373154
         ],
         [
           "TOTALENERGIES SE PARIS",
-          1.377869
+          1.354251
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-07",
-        "sha256": "fd41f2ec03f128809ff7f63664b5b1ac83608298ab88055cf229cb511436c617",
+        "sha256": "e664db771047d44c71ac5e30e22ca593ffcef4f4c402c1745b6e3d5a86576531",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "LU0908500753",
         "controlledFields": [
@@ -30728,12 +30772,189 @@
           ]
         },
         "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+      },
+      "2026-12-03": {
+        "index": "STOXX Europe 600",
+        "asOf": "2026-12-03",
+        "constituents": 600,
+        "countries": [
+          [
+            "United Kingdom",
+            23.470257
+          ],
+          [
+            "France",
+            14.944744
+          ],
+          [
+            "Switzerland",
+            14.58723
+          ],
+          [
+            "Germany",
+            12.854335
+          ],
+          [
+            "Netherlands",
+            7.15161
+          ],
+          [
+            "Spain",
+            5.813844
+          ],
+          [
+            "Italy",
+            5.337222
+          ],
+          [
+            "Sweden",
+            4.858525
+          ],
+          [
+            "Denmark",
+            2.794587
+          ],
+          [
+            "Belgium",
+            2.047402
+          ],
+          [
+            "Finland",
+            1.825104
+          ],
+          [
+            "Norway",
+            1.254716
+          ],
+          [
+            "Poland",
+            0.967232
+          ],
+          [
+            "Ireland",
+            0.706255
+          ],
+          [
+            "Austria",
+            0.583888
+          ],
+          [
+            "Greece",
+            0.495749
+          ],
+          [
+            "Portugal",
+            0.307301
+          ]
+        ],
+        "sectors": [
+          [
+            "Financials",
+            24.810867
+          ],
+          [
+            "Industrials",
+            18.531531
+          ],
+          [
+            "Health Care",
+            13.918768
+          ],
+          [
+            "Consumer Staples",
+            8.602086
+          ],
+          [
+            "Information Technology",
+            7.685715
+          ],
+          [
+            "Consumer Discretionary",
+            6.416476
+          ],
+          [
+            "Energy",
+            5.754456
+          ],
+          [
+            "Materials",
+            5.468467
+          ],
+          [
+            "Utilities",
+            5.07475
+          ],
+          [
+            "Others",
+            3.736883
+          ]
+        ],
+        "holdings": [
+          [
+            "ASML HOLDING NV",
+            3.598059
+          ],
+          [
+            "ROCHE HOLDING AG - GENUSSS CHF",
+            2.29442
+          ],
+          [
+            "NOVARTIS AG-REG",
+            1.974608
+          ],
+          [
+            "ASTRAZENECA GBP",
+            1.957139
+          ],
+          [
+            "HSBC HOLDINGS PLC",
+            1.950654
+          ],
+          [
+            "SHELL PLC EUR",
+            1.839115
+          ],
+          [
+            "NESTLE SA-REG",
+            1.791028
+          ],
+          [
+            "SIEMENS AG-REG",
+            1.449559
+          ],
+          [
+            "SAP SE / XETRA",
+            1.373154
+          ],
+          [
+            "TOTALENERGIES SE PARIS",
+            1.354251
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-07",
+          "sha256": "e664db771047d44c71ac5e30e22ca593ffcef4f4c402c1745b6e3d5a86576531",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU0908500753",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     }
   },
   "eurostoxx50": {
     "returns": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "currency": "EUR",
       "variant": "NET",
       "values": [
@@ -30767,13 +30988,13 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-07",
-        "sha256": "217ce9847d4a770a69c237ef107ad4f5615f8b3169fa3263ffa214a8510a2ab0",
+        "sha256": "a4582183f144f7326c1b3206574281c2bf0033d54711f1abb5c0ff568a2d98e3",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
         "kind": "indice",
         "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
-        "date": "2026-12-04"
+        "date": "2026-12-07"
       }
     },
     "returnsHistory": {
@@ -32448,130 +32669,174 @@
           "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
           "date": "2026-12-04"
         }
+      },
+      "2026-12-07": {
+        "asOf": "2026-12-07",
+        "currency": "EUR",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            21.2
+          ],
+          [
+            2024,
+            11.01
+          ],
+          [
+            2023,
+            22.23
+          ],
+          [
+            2022,
+            -9.49
+          ],
+          [
+            2021,
+            23.34
+          ],
+          [
+            2020,
+            -3.21
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://stoxx.com/index/sx5t/",
+          "checkedAt": "2026-12-07",
+          "sha256": "a4582183f144f7326c1b3206574281c2bf0033d54711f1abb5c0ff568a2d98e3",
+          "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
+          "date": "2026-12-07"
+        }
       }
     },
     "facts": {
       "index": "EURO STOXX 50",
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "constituents": 50,
       "countries": [
         [
           "France",
-          31.56
+          33.16
         ],
         [
           "Allemagne",
-          29.7
+          29.14
         ],
         [
           "Pays-Bas",
-          14.4
+          12.47
         ],
         [
           "Espagne",
-          10.83
+          11.44
         ],
         [
           "Italie",
-          8.47
+          8.63
         ],
         [
           "Belgique",
-          2.8
+          3.03
         ],
         [
           "Finlande",
-          2.25
+          2.13
         ]
       ],
       "sectors": [
         [
           "Finance",
-          26.43
+          27.6
         ],
         [
           "Industrie",
-          19.7
+          19.09
         ],
         [
           "Technologies de l'info.",
-          17.67
+          15.07
         ],
         [
           "Conso Cyclique",
-          8.29
-        ],
-        [
-          "Services publics",
-          5.77
-        ],
-        [
-          "Énergie",
-          5.59
-        ],
-        [
-          "Conso non Cyclique",
-          5.53
+          8.59
         ],
         [
           "Santé",
-          5.39
+          6.27
+        ],
+        [
+          "Services publics",
+          6.17
+        ],
+        [
+          "Conso non Cyclique",
+          5.91
+        ],
+        [
+          "Énergie",
+          5.27
         ],
         [
           "Matériaux",
-          3.63
+          3.86
         ],
         [
           "Services de communication",
-          2.0
+          2.18
         ]
       ],
       "holdings": [
         [
           "ASML HOLDING NV",
-          10.31
+          8.37
         ],
         [
           "SAP SE / XETRA",
-          4.75
+          4.53
         ],
         [
           "SIEMENS AG-REG",
-          4.54
+          4.27
         ],
         [
           "TOTALENERGIES SE PARIS",
-          4.36
+          4.12
         ],
         [
           "ALLIANZ SE-REG",
-          3.78
+          4.06
         ],
         [
           "BANCO SANTANDER SA MADRID",
-          3.56
-        ],
-        [
-          "SCHNEIDER ELECT SE",
-          3.23
+          3.77
         ],
         [
           "IBERDROLA SA",
-          3.09
+          3.31
+        ],
+        [
+          "SCHNEIDER ELECT SE",
+          2.93
         ],
         [
           "BANCO BILBAO VIZCAYA ARGENTA",
-          2.76
+          2.86
         ],
         [
-          "AIRBUS SE PARIS",
-          2.61
+          "AIR LIQUIDE SA",
+          2.82
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR001400ZGP1/FRA/FRA/INSTITUTIONNEL/ETF",
         "checkedAt": "2026-12-07",
-        "sha256": "d69fbcbc24ce0e623e883ddd97d04834dd6c8c2b2801f00269a9b2c9d7d1c5ce",
+        "sha256": "7f892545ffea43ba896fd77888aeac6cbc2c23ece7864cd40b87c087ea0c9689",
         "label": "Composition de l’indice publiée par Amundi"
       },
       "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
@@ -32825,6 +33090,132 @@
           "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR001400ZGP1/FRA/FRA/INSTITUTIONNEL/ETF",
           "checkedAt": "2026-11-06",
           "sha256": "d69fbcbc24ce0e623e883ddd97d04834dd6c8c2b2801f00269a9b2c9d7d1c5ce",
+          "label": "Composition de l’indice publiée par Amundi"
+        },
+        "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-11-30": {
+        "index": "EURO STOXX 50",
+        "asOf": "2026-11-30",
+        "constituents": 50,
+        "countries": [
+          [
+            "France",
+            33.16
+          ],
+          [
+            "Allemagne",
+            29.14
+          ],
+          [
+            "Pays-Bas",
+            12.47
+          ],
+          [
+            "Espagne",
+            11.44
+          ],
+          [
+            "Italie",
+            8.63
+          ],
+          [
+            "Belgique",
+            3.03
+          ],
+          [
+            "Finlande",
+            2.13
+          ]
+        ],
+        "sectors": [
+          [
+            "Finance",
+            27.6
+          ],
+          [
+            "Industrie",
+            19.09
+          ],
+          [
+            "Technologies de l'info.",
+            15.07
+          ],
+          [
+            "Conso Cyclique",
+            8.59
+          ],
+          [
+            "Santé",
+            6.27
+          ],
+          [
+            "Services publics",
+            6.17
+          ],
+          [
+            "Conso non Cyclique",
+            5.91
+          ],
+          [
+            "Énergie",
+            5.27
+          ],
+          [
+            "Matériaux",
+            3.86
+          ],
+          [
+            "Services de communication",
+            2.18
+          ]
+        ],
+        "holdings": [
+          [
+            "ASML HOLDING NV",
+            8.37
+          ],
+          [
+            "SAP SE / XETRA",
+            4.53
+          ],
+          [
+            "SIEMENS AG-REG",
+            4.27
+          ],
+          [
+            "TOTALENERGIES SE PARIS",
+            4.12
+          ],
+          [
+            "ALLIANZ SE-REG",
+            4.06
+          ],
+          [
+            "BANCO SANTANDER SA MADRID",
+            3.77
+          ],
+          [
+            "IBERDROLA SA",
+            3.31
+          ],
+          [
+            "SCHNEIDER ELECT SE",
+            2.93
+          ],
+          [
+            "BANCO BILBAO VIZCAYA ARGENTA",
+            2.86
+          ],
+          [
+            "AIR LIQUIDE SA",
+            2.82
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR001400ZGP1/FRA/FRA/INSTITUTIONNEL/ETF",
+          "checkedAt": "2026-12-07",
+          "sha256": "7f892545ffea43ba896fd77888aeac6cbc2c23ece7864cd40b87c087ea0c9689",
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
@@ -33085,7 +33476,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-global-dividend-aristocrats-ucits-etf-dist-zprg-gy",
         "checkedAt": "2026-12-07",
-        "sha256": "15506226af94f3e1c3222835df6724a287dc3800931945d3f8673705cb05cecd",
+        "sha256": "0e49a28a7d73ba590e79a7f4cee303812c151f1607f78329a548f5f08ce46074",
         "label": "Rendements calendaires officiels automatisés · S&P Global Dividend Aristocrats Quality Income"
       },
       "performance": {
@@ -33942,7 +34333,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-euro-dividend-aristocrats-ucits-etf-dist-spyw-gy",
         "checkedAt": "2026-12-07",
-        "sha256": "ffe6cb938e303d451a8cbc8a86c68e9adf5cc2e2e5cb4755cbc657b6b6fb0fc5",
+        "sha256": "0393435a37f011a2dd47383f6fda9f9680977a6a3432184600668c48c7a9a460",
         "label": "Rendements calendaires officiels automatisés · S&P Euro High Yield Dividend Aristocrats"
       },
       "performance": {
@@ -34631,7 +35022,7 @@
       "source": {
         "url": "https://www.blackrock.com/jp/individual-en/en/products/279438/ishares-core-topix-etf",
         "checkedAt": "2026-12-07",
-        "sha256": "6ea5c659574a96c80543e65b4453bad8bba6aab4e0b06e933eaacf9d36ee4717",
+        "sha256": "6ae943e7c627c24bd4dfa08dbbfce613a5c2d647066f6ee9237185ff1cda9242",
         "label": "Rendements calendaires officiels automatisés · TOPIX"
       },
       "performance": {
@@ -34684,7 +35075,7 @@
     },
     "facts": {
       "index": "TOPIX",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "constituents": 1670,
       "countries": [
         [
@@ -34695,91 +35086,91 @@
       "sectors": [
         [
           "Industrials",
-          25.739989
+          25.763462
         ],
         [
           "Financials",
-          18.330554
+          18.251109
         ],
         [
           "Consumer Discretionary",
-          15.666525
+          15.403147
         ],
         [
           "Information Technology",
-          14.556864
-        ],
-        [
-          "Communication Services",
-          5.87298
+          14.897608
         ],
         [
           "Health Care",
-          5.857744
+          5.877465
+        ],
+        [
+          "Communication Services",
+          5.873747
         ],
         [
           "Materials",
-          5.077492
+          5.117205
         ],
         [
           "Consumer Staples",
-          4.946799
+          4.887551
         ],
         [
           "Others",
-          2.199867
+          2.192151
         ],
         [
           "Real Estate",
-          1.751186
+          1.736554
         ]
       ],
       "holdings": [
         [
           "MITSUBISHI UFJ FINANCIAL GROUP",
-          3.634041
+          3.635687
         ],
         [
           "TOYOTA MOTOR CORP",
-          2.972437
-        ],
-        [
-          "SONY GROUP CORP (JT)",
-          2.559414
+          2.954037
         ],
         [
           "HITACHI LTD",
-          2.504167
+          2.560212
         ],
         [
-          "RECRUIT HOLDINGS CO LTD",
-          2.444024
+          "SONY GROUP CORP (JT)",
+          2.533045
         ],
         [
           "SUMITOMO MITSUI FINANCIAL GROUP",
-          2.397292
+          2.384459
+        ],
+        [
+          "RECRUIT HOLDINGS CO LTD",
+          2.32411
         ],
         [
           "MIZUHO FINANCIAL GROUP INC",
-          1.957538
+          1.955926
         ],
         [
           "MITSUBISHI CORPORATION",
-          1.693207
-        ],
-        [
-          "TOKYO ELECTRON  JPY50",
-          1.636112
+          1.706346
         ],
         [
           "ADVANTEST CORP  Y50",
-          1.624474
+          1.700923
+        ],
+        [
+          "TOKYO ELECTRON  JPY50",
+          1.680062
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-07",
-        "sha256": "1c4ec431511119aa88daa7db7c13600a8cb4ea4b8e43721bb787603f6b182a1c",
+        "sha256": "69fe37cd378a6c427b84cf75060e3a6c46b7cd4cdf9501e098f309a63fd4845c",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "FR0013411980",
         "controlledFields": [
@@ -36582,6 +36973,119 @@
           ]
         },
         "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+      },
+      "2026-12-03": {
+        "index": "TOPIX",
+        "asOf": "2026-12-03",
+        "constituents": 1670,
+        "countries": [
+          [
+            "Japan",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrials",
+            25.763462
+          ],
+          [
+            "Financials",
+            18.251109
+          ],
+          [
+            "Consumer Discretionary",
+            15.403147
+          ],
+          [
+            "Information Technology",
+            14.897608
+          ],
+          [
+            "Health Care",
+            5.877465
+          ],
+          [
+            "Communication Services",
+            5.873747
+          ],
+          [
+            "Materials",
+            5.117205
+          ],
+          [
+            "Consumer Staples",
+            4.887551
+          ],
+          [
+            "Others",
+            2.192151
+          ],
+          [
+            "Real Estate",
+            1.736554
+          ]
+        ],
+        "holdings": [
+          [
+            "MITSUBISHI UFJ FINANCIAL GROUP",
+            3.635687
+          ],
+          [
+            "TOYOTA MOTOR CORP",
+            2.954037
+          ],
+          [
+            "HITACHI LTD",
+            2.560212
+          ],
+          [
+            "SONY GROUP CORP (JT)",
+            2.533045
+          ],
+          [
+            "SUMITOMO MITSUI FINANCIAL GROUP",
+            2.384459
+          ],
+          [
+            "RECRUIT HOLDINGS CO LTD",
+            2.32411
+          ],
+          [
+            "MIZUHO FINANCIAL GROUP INC",
+            1.955926
+          ],
+          [
+            "MITSUBISHI CORPORATION",
+            1.706346
+          ],
+          [
+            "ADVANTEST CORP  Y50",
+            1.700923
+          ],
+          [
+            "TOKYO ELECTRON  JPY50",
+            1.680062
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-07",
+          "sha256": "69fe37cd378a6c427b84cf75060e3a6c46b7cd4cdf9501e098f309a63fd4845c",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "FR0013411980",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     }
   },
@@ -37271,7 +37775,7 @@
   },
   "gold-physical": {
     "returns": {
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "PRICE",
       "values": [
@@ -37305,13 +37809,13 @@
       "source": {
         "url": "https://www.ishares.com/gls-download/literature/fact-sheet/sgln-ishares-physical-gold-etc-fund-fact-sheet-en-gb.pdf",
         "checkedAt": "2026-12-07",
-        "sha256": "4f19efab1edf62dd144b0aaee1110105458eadf8992a2a983fa9d1d9a708d928",
+        "sha256": "ff7929414a1c837e6157273e8932de42ad79de797a16071f1ee4855a300a8bfa",
         "label": "Rendements calendaires officiels automatisés · Or physique"
       },
       "performance": {
         "kind": "actif",
         "detail": "Or physique · USD · cours de référence du métal",
-        "date": "2026-10-31"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -37446,12 +37950,56 @@
           "detail": "Or physique · USD · cours de référence du métal",
           "date": "2026-10-31"
         }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "PRICE",
+        "values": [
+          [
+            2025,
+            65.0
+          ],
+          [
+            2024,
+            26.59
+          ],
+          [
+            2023,
+            13.8
+          ],
+          [
+            2022,
+            -0.43
+          ],
+          [
+            2021,
+            -3.75
+          ],
+          [
+            2020,
+            24.17
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.ishares.com/gls-download/literature/fact-sheet/sgln-ishares-physical-gold-etc-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-07",
+          "sha256": "ff7929414a1c837e6157273e8932de42ad79de797a16071f1ee4855a300a8bfa",
+          "label": "Rendements calendaires officiels automatisés · Or physique"
+        },
+        "performance": {
+          "kind": "actif",
+          "detail": "Or physique · USD · cours de référence du métal",
+          "date": "2026-11-30"
+        }
       }
     }
   },
   "silver-physical": {
     "returns": {
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "currency": "USD",
       "variant": "PRICE",
       "values": [
@@ -37485,13 +38033,13 @@
       "source": {
         "url": "https://www.ishares.com/gls-download/literature/fact-sheet/ssln-ishares-physical-silver-etc-fund-fact-sheet-en-gb.pdf",
         "checkedAt": "2026-12-07",
-        "sha256": "e4fbfaa009b8f73e5b7b088454b465e3c9a2edb21d513a3089da7489269b23b5",
+        "sha256": "df3eb9b0663966ac9ef85bfdedc8c8d3d57e76b1221fee0516bb09e90585b04c",
         "label": "Rendements calendaires officiels automatisés · Argent physique"
       },
       "performance": {
         "kind": "actif",
         "detail": "Argent physique · USD · cours de référence du métal",
-        "date": "2026-10-31"
+        "date": "2026-11-30"
       }
     },
     "returnsHistory": {
@@ -37625,6 +38173,50 @@
           "kind": "actif",
           "detail": "Argent physique · USD · cours de référence du métal",
           "date": "2026-10-31"
+        }
+      },
+      "2026-11-30": {
+        "asOf": "2026-11-30",
+        "currency": "USD",
+        "variant": "PRICE",
+        "values": [
+          [
+            2025,
+            149.06
+          ],
+          [
+            2024,
+            21.5
+          ],
+          [
+            2023,
+            -0.65
+          ],
+          [
+            2022,
+            3.73
+          ],
+          [
+            2021,
+            -12.84
+          ],
+          [
+            2020,
+            46.77
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://www.ishares.com/gls-download/literature/fact-sheet/ssln-ishares-physical-silver-etc-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-07",
+          "sha256": "df3eb9b0663966ac9ef85bfdedc8c8d3d57e76b1221fee0516bb09e90585b04c",
+          "label": "Rendements calendaires officiels automatisés · Argent physique"
+        },
+        "performance": {
+          "kind": "actif",
+          "detail": "Argent physique · USD · cours de référence du métal",
+          "date": "2026-11-30"
         }
       }
     }
