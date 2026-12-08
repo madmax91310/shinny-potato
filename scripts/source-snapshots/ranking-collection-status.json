@@ -1,6 +1,30 @@
 {
-  "checkedAt": "2026-12-08T19:08:24.369724+00:00",
+  "checkedAt": "2026-12-08T21:58:03.268150+00:00",
   "attemptedIds": [
+    "long-msciWorld",
+    "long-msciEmerging",
+    "long-msciWorldSmallCap",
+    "long-msciAcwi",
+    "long-msciWorldExUsa",
+    "long-sp500",
+    "long-apple",
+    "long-microsoft",
+    "long-nvidia",
+    "long-amazon",
+    "long-google",
+    "long-meta",
+    "long-euroGov13",
+    "long-euroCorporateBond",
+    "long-euroHighYieldBond",
+    "long-globalBondEur",
+    "gold-invesco-usd",
+    "long-msciEurope",
+    "long-msciUsa",
+    "world-net",
+    "emerging-net",
+    "japan-net",
+    "acwi-gross",
+    "aerospace-paris-eur",
     "fx:TWD",
     "fx:ECB"
   ],
@@ -10,8 +34,8 @@
     "TWD": {
       "id": "fx:TWD",
       "status": "failed",
-      "checkedAt": "2026-12-08T19:08:24.369724+00:00",
-      "reason": "Stale cross-rate month-end observation",
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00",
+      "reason": "Wrong H.10 XML TWD currency, frequency or unit",
       "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
       "sourceAttempts": [
         {
@@ -25,137 +49,137 @@
         {
           "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
           "status": "downloaded",
-          "sha256": "b4803057bc0663547dddb788542347028400963d0eba6e2aff4a7f29784e6ae0"
+          "sha256": "bafde07391d1f2837030bc9d7a501be69851fabf94739c67b2c9b8a3e50090ee"
         }
       ],
-      "responseSha256": "b4803057bc0663547dddb788542347028400963d0eba6e2aff4a7f29784e6ae0"
+      "responseSha256": "bafde07391d1f2837030bc9d7a501be69851fabf94739c67b2c9b8a3e50090ee"
     },
     "ECB": {
       "id": "fx:ECB",
       "status": "validated",
-      "checkedAt": "2026-12-08T19:08:24.369724+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     }
   },
   "series": [
     {
       "id": "acwi-gross",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "aerospace-paris-eur",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "emerging-net",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "gold-invesco-usd",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "japan-net",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-amazon",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-apple",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-euroCorporateBond",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-euroGov13",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-euroHighYieldBond",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-globalBondEur",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-google",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-meta",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-microsoft",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciAcwi",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciEmerging",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciEurope",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciUsa",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciWorld",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciWorldExUsa",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-msciWorldSmallCap",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-nvidia",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "long-sp500",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     },
     {
       "id": "world-net",
       "status": "validated",
-      "checkedAt": "2026-12-08T18:15:32.472002+00:00"
+      "checkedAt": "2026-12-08T21:58:03.268150+00:00"
     }
   ]
 }
