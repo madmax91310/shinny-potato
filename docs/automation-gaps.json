@@ -1093,10 +1093,10 @@
       "label": "Secteurs",
       "configured": true,
       "status": "not-published",
-      "asOf": "2026-12-04",
-      "checkedAt": "2026-12-07",
+      "asOf": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "596c4c8926b6a16a638ed13ac6c8088fc0b75f2ca46d5c3f453f4b2b8d5888d8",
+      "sha256": "000775edaaa67a8a22e560012b3676825f4a02c2030de0669d9ebcf82dfbbbe7",
       "reason": "Aucun tableau sectoriel complet du fonds dans la page officielle contrôlée.",
       "evidence": {
         "datedCountryTable": true,
@@ -1156,36 +1156,36 @@
       "label": "Pays",
       "configured": true,
       "status": "not-published",
-      "checkedAt": "2026-12-07",
-      "asOf": "2026-10-31",
+      "checkedAt": "2026-12-08",
+      "asOf": "2026-11-30",
       "sourceUrl": "https://res.americancentury.com/docs/avantis-global-small-cap-value-ucits-etf-fact-sheet.pdf",
-      "sha256": "3746ae8969ce086505485cc7c74176db1a1227baef6dd4dcc7038987140d77a7",
-      "reason": "La fiche ne publie que les cinq premiers pays (89.28 %). Le solde ne peut pas être attribué à des pays sans source complète.",
+      "sha256": "740624cb9c709905e1dd6c8283987443ebd898113edc38c40954527f2952e21d",
+      "reason": "La fiche ne publie que les cinq premiers pays (89.1 %). Le solde ne peut pas être attribué à des pays sans source complète.",
       "evidence": {
         "scope": "top-five-countries",
         "rows": [
           {
             "name": "United States",
-            "weightPct": 69.95
+            "weightPct": 69.3
           },
           {
             "name": "Japan",
-            "weightPct": 9.79
+            "weightPct": 10
           },
           {
             "name": "United Kingdom",
-            "weightPct": 3.57
+            "weightPct": 3.58
           },
           {
             "name": "Canada",
-            "weightPct": 3.23
+            "weightPct": 3.4
           },
           {
             "name": "Australia",
-            "weightPct": 2.74
+            "weightPct": 2.82
           }
         ],
-        "coveragePct": 89.28
+        "coveragePct": 89.1
       }
     },
     {
@@ -1863,9 +1863,9 @@
       "configured": true,
       "status": "unqualified",
       "reason": "La section de performance ne fournit pas de calendrier annuel qualifié pour la part USD distribuante. Les rendements capitalisants ou glissants ne sont pas substitués.",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "d32a7f6e822f8ea4b319adcb204e73e2f0ca94b47c130d18bb17f1b87c0336ec",
+      "sha256": "205b07508ea44c60d65ac03bedce2b8b83f0539034bbe172fc5e4d028f6ff39f",
       "evidence": []
     },
     {
@@ -1877,9 +1877,9 @@
       "configured": true,
       "status": "unqualified",
       "reason": "Aucune allocation géographique économique complète qualifiée dans la page ; les pays de commercialisation et le panier de substitution sont exclus.",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "d32a7f6e822f8ea4b319adcb204e73e2f0ca94b47c130d18bb17f1b87c0336ec",
+      "sha256": "205b07508ea44c60d65ac03bedce2b8b83f0539034bbe172fc5e4d028f6ff39f",
       "evidence": []
     },
     {
@@ -1891,9 +1891,9 @@
       "configured": true,
       "status": "unqualified",
       "reason": "Table sectorielle de référence à recouper avec l’indice exact avant utilisation ; aucune allocation du panier de substitution utilisée.",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "d32a7f6e822f8ea4b319adcb204e73e2f0ca94b47c130d18bb17f1b87c0336ec",
+      "sha256": "205b07508ea44c60d65ac03bedce2b8b83f0539034bbe172fc5e4d028f6ff39f",
       "evidence": [
         "Reference Index Sector Breakdown",
         "As of 30 Nov 2026",
@@ -1930,9 +1930,9 @@
       "configured": true,
       "status": "source-conflict",
       "reason": "Poids différents pour les mêmes titres dans la section datée de l’indice : AMZN, GOOGL, META, MSFT, NVDA, TSLA.",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "d32a7f6e822f8ea4b319adcb204e73e2f0ca94b47c130d18bb17f1b87c0336ec",
+      "sha256": "205b07508ea44c60d65ac03bedce2b8b83f0539034bbe172fc5e4d028f6ff39f",
       "evidence": [
         "Top 10 Reference Index Constituents",
         "As of 04 Dec 2026",

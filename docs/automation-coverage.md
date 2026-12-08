@@ -1,4 +1,4 @@
-# Automatisation des données — état du 2026-12-07
+# Automatisation des données — état du 2026-12-08
 
 Inventaire courant par champ et motif : [détail des lacunes](automation-gaps.md), avec [version JSON](automation-gaps.json).
 
