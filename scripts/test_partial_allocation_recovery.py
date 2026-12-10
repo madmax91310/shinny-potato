@@ -141,8 +141,8 @@ class AdditionalStaleCountriesKeepIndependentFields(unittest.TestCase):
   facts['fundMethodologyTypeCode']['value']='Synthetic Replication'
   merged,report=self.refresh(b)
   self.assertEqual(report['shares'][0]['status'],'failed');self.assertNotIn(self.isin,merged)
- def test_all_three_additional_refusals_use_existing_isolation(self):
-  wanted={'IE00B2NPKV68','IE00BFM6T814','IE00B3F81K65'}
+ def test_additional_stale_country_routes_use_existing_isolation(self):
+  wanted={'IE00B2NPKV68','IE00BFM6T814','IE00B3F81K65','IE00BZ048462'}
   selected=[s for s in json.loads((ROOT/'scripts/additional-etf-sources.json').read_text())['instruments']if s['isin']in wanted]
   self.assertEqual({s['isin']for s in selected},wanted)
   for s in selected:
