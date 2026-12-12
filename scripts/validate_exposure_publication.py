@@ -184,8 +184,61 @@ def qualified_pdf_with_retained_allocations(row, outcome, configured, checked, p
     return record.get('characteristicChecks') == {'terPct': expected_check}
 
 
+def qualified_battery_fields(row, outcome, configured, checked, previous):
+    """No AUM fallback. Only fresh independent issuer fields after a proven disagreement."""
+    if (configured.get('isin') != 'IE00BKLF1R75' or configured.get('parser') != 'wisdomtree-html'
+            or outcome.get('status') != 'failed' or outcome.get('field') != 'aum'
+            or outcome.get('operationAttempted') is not True or outcome.get('sourceAttempted') is False):
+        return False
+    errors = row.get('collectionErrors', [])
+    if (len(errors) != 1 or errors[0].get('field') != 'aum' or errors[0].get('phase') != 'validation'
+            or errors[0].get('retainedPrimary') is not False):
+        return False
+    attempts = [a for a in row.get('sourceAttempts', []) if a.get('status') == 'quarantined']
+    if len(attempts) != 1 or attempts[0].get('fields') != ['aum']:
+        return False
+    from issuer_routes import ROUTES
+    directory_url = ROUTES['wisdomtree']['fundDirectory']
+    pair = attempts[0].get('comparison', {})
+    page, directory = pair.get('primary', {}), pair.get('directory', {})
+    if not (pair.get('amountsCompared') is True and page.get('sourceUrl') == configured['sourceUrl']
+            and directory.get('sourceUrl') == attempts[0].get('url') == errors[0].get('url') == directory_url
+            and page.get('asOf') == directory.get('asOf') and page.get('amount') != directory.get('amount')):
+        return False
+    import math
+    for proof in (page, directory):
+        if (proof.get('scope') != 'fund' or proof.get('currency') != 'USD'
+                or not re.fullmatch('[a-f0-9]{64}', str(proof.get('sha256')))
+                or type(proof.get('amount')) not in (float, int)
+                or not math.isfinite(proof['amount']) or proof['amount'] <= 0):
+            return False
+    record = row.get('record', {})
+    if (not previous.get('aum') or record.get('aum') != previous['aum']
+            or record.get('currency') != 'USD' or record.get('productId') != configured['isin']
+            or record.get('sourceUrl') != configured['sourceUrl'] or record.keys() != previous.keys()
+            or record.get('provider') != previous.get('provider')):
+        return False
+    day = checked.date().isoformat()
+    for key in ('countries','sectors','holdings','characteristics','performance'):
+        field = record.get(key, {})
+        if (field.get('checkedAt') != day or not field.get('asOf')
+                or not previous.get(key, {}).get('asOf', '') <= field['asOf'] <= day):
+            return False
+        if key == 'performance':
+            if (field.get('sourceUrl') != configured['factsheetUrl'] or field.get('basis') != 'fund'
+                    or field.get('currency') != 'USD' or not re.fullmatch('[a-f0-9]{64}', str(field.get('sha256')))
+                    or field.get('method') != 'calendar-year exact-share NAV return, net of fees'
+                    or field.get('years') != previous['performance']['years']):
+                return False
+        elif any(field.get(k) != page.get(k) for k in ('sourceUrl','sha256','asOf')):
+            return False
+    expected = dict(checkedAt=day, sourceUrl=page['sourceUrl'], asOf=page['asOf'])
+    return record.get('characteristicChecks') == {'terPct': expected}
+
+
 def qualified_publication_fallback(row, outcome, configured, checked, previous):
     return (qualified_transport_fallback(row, outcome, configured, checked)
+            or qualified_battery_fields(row, outcome, configured, checked, previous)
             or qualified_pdf_with_retained_allocations(row, outcome, configured, checked, previous))
 
 

@@ -401,6 +401,16 @@ def collect(config, baseline, now=None, fetch=get_text):
         # Fetch the latest structured snapshot directly, without the HTML consent page.
         body, url, attempts = fetch_product(share, fetch)
         result = parse_share_with_dated_holdings(body, share, now, fetch=fetch)
+        if share.get('isolateAllocationFailures') and result.get('sectors', {}).get('rows'):
+            from apply_etf_collection import issuer_sector_names
+            names = issuer_sector_names(result)
+            unknown = [row['name'] for row in result['sectors']['rows'] if row['name'] not in names]
+            if unknown:
+                # Reject the entire snapshot, never rescale the remaining weights.
+                result['sectors'] = {'status': 'collection-error', 'rows': []}
+                result.setdefault('collectionErrors', []).append({
+                    'field': 'sectors-primary', 'url': url, 'fallbackQualified': False,
+                    'reason': 'Unknown issuer sector: ' + ', '.join(unknown)})
         from ishares_metrics import parse_metrics
         try:
             result['metrics'] = parse_metrics(result['rawComponents'], now, url)

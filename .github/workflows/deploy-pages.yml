@@ -300,6 +300,7 @@ jobs:
       - run: node scripts/test-practical-sheets.mjs
       - run: node scripts/test-performance-links.mjs
       - run: node scripts/test-deploy-scope.mjs
+      - run: python3 scripts/test_pages_financial_gate.py
       - run: node scripts/test-pages-gate-definition.mjs && node scripts/test-pages-snapshot.mjs && node scripts/test-bounded-command.mjs && node scripts/test-data-incidents.mjs
       - run: node scripts/test-fallback-snapshot.mjs
       - run: node scripts/test-validated-data-publisher.mjs
@@ -787,6 +788,13 @@ jobs:
           path: dist
       - if: steps.data.outputs.refresh == 'true'
         run: git reset --hard "${{ steps.data.outputs.data_sha }}"
+      # A same-job refresh leaves the exact uploaded tar in RUNNER_TEMP.
+      # Only the previous build job requires a download.
+      - uses: actions/download-artifact@v4
+        if: steps.data.outputs.refresh != 'true'
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/financial-artifact
       - name: Skip superseded production snapshots
         id: current
         env:
@@ -794,6 +802,18 @@ jobs:
           PAGES_CODE_SHA: ${{ steps.data.outputs.code_sha }}
           PAGES_FALLBACK: ${{ steps.data.outputs.refresh }}
         run: bash scripts/check-pages-head.sh
+      - name: Requalify sealed Pages artifact at publication time
+        if: steps.current.outputs.current == 'true'
+        env:
+          REFRESHED: ${{ steps.data.outputs.refresh }}
+          UPLOADED_ID: ${{ steps.current_data_artifact.outputs.artifact_id }}
+        run: |
+          archive="$RUNNER_TEMP/financial-artifact/artifact.tar"
+          if [[ "$REFRESHED" == true ]]; then
+            test -n "$UPLOADED_ID"
+            archive="$RUNNER_TEMP/artifact.tar"
+          fi
+          python3 scripts/pages_financial_gate.py "$archive" "${{ steps.data.outputs.code_sha }}" "${{ steps.data.outputs.data_sha }}"
       # The upload returns the exact ID before the artifact list is consistent.
       # Publish this artifact by ID with the already-tested data publication client.
       - id: deployment_refreshed
@@ -903,6 +923,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.fallback-build.outputs.data_sha }}
+      - uses: actions/download-artifact@v4
+        if: success()
+        with:
+          name: github-pages-fallback
+          path: ${{ runner.temp }}/financial-artifact
       - name: Skip superseded production snapshots
         id: current
         env:
@@ -910,6 +935,9 @@ jobs:
           PAGES_CODE_SHA: ${{ needs.fallback-build.outputs.code_sha }}
           PAGES_FALLBACK: 'true'
         run: bash scripts/check-pages-head.sh
+      - name: Requalify sealed Pages artifact at publication time
+        if: steps.current.outputs.current == 'true'
+        run: python3 scripts/pages_financial_gate.py "$RUNNER_TEMP/financial-artifact/artifact.tar" "${{ needs.fallback-build.outputs.code_sha }}" "${{ needs.fallback-build.outputs.data_sha }}"
       - id: deployment
         if: steps.current.outputs.current == 'true'
         uses: actions/deploy-pages@v5.0.1

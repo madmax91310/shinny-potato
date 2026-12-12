@@ -351,4 +351,30 @@ class MixedWisdomTreePublication(unittest.TestCase):
      self.assertEqual(published, self.baseline)
 
 
+
+
+class BatteryAumIsolation(unittest.TestCase):
+ def test_only_independent_battery_fields_can_move(self):
+  import copy, datetime, json
+  from validate_exposure_publication import qualified_publication_fallback
+  proof=json.loads((ROOT/'scripts/fixtures/battery-aum-conflict-20261210.json').read_text())
+  row=proof['row']
+  configured=next(x for x in json.loads((ROOT/'scripts/exposure-etf-expansion.json').read_text())['instruments']
+                  if x['isin']==row['isin'])
+  previous=copy.deepcopy(row['record'])
+  def accept(candidate):
+   return qualified_publication_fallback(candidate,proof['outcome'],configured,
+       datetime.datetime.fromisoformat(proof['checkedAt']),previous)
+  self.assertTrue(accept(row))
+  self.assertEqual(proof['outcome']['status'],'failed')
+  for change in (lambda r:r['record']['aum'].update(checkedAt='2026-12-12'),
+                 lambda r:r['record']['performance'].update(years={}),
+                 lambda r:r['record']['countries'].update(sha256=''),
+                 lambda r:r['collectionErrors'].append({'field':'holdings'}),
+                 lambda r:r['sourceAttempts'][0]['comparison']['directory'].update(currency='EUR')):
+   altered=copy.deepcopy(row)
+   change(altered)
+   self.assertFalse(accept(altered))
+
+
 if __name__=='__main__':unittest.main()

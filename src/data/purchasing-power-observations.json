@@ -59,16 +59,16 @@
       }
     },
     "latestLevels": {
-      "general": 102.78,
+      "general": 102.72,
       "alimentation": 101.49,
-      "energie": 119.12
+      "energie": 118.6
     },
-    "provisional": true,
+    "provisional": false,
     "sources": {
       "general": {
         "seriesId": "011814630",
         "sourceUrl": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011814630?startPeriod=2010",
-        "sourceUpdatedAt": "2026-11-27",
+        "sourceUpdatedAt": "2026-12-11",
         "title": "Indice des prix à la consommation - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
         "scope": "FE",
         "frequency": "M",
@@ -275,7 +275,7 @@
           "2026-08": 103.35,
           "2026-09": 103.07,
           "2026-10": 103.46,
-          "2026-11": 102.78
+          "2026-11": 102.72
         },
         "quality": {
           "2010-01": "DEF",
@@ -480,16 +480,16 @@
           "2026-08": "DEF",
           "2026-09": "DEF",
           "2026-10": "DEF",
-          "2026-11": "P"
+          "2026-11": "DEF"
         },
         "pendingObservations": [],
-        "sha256": "1424b5ac1bff49184b2f39b7d04902292ecf84ccecde0a0be25e41a408d6d55b",
-        "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+        "sha256": "8a515e18526e3c62036a9b9711fe0229cd243bb34773c0c14e7b9c48dc57e171",
+        "checkedAt": "2026-12-12T17:40:15.471261+00:00"
       },
       "alimentation": {
         "seriesId": "011813717",
         "sourceUrl": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011813717?startPeriod=2010",
-        "sourceUpdatedAt": "2026-11-27",
+        "sourceUpdatedAt": "2026-12-11",
         "title": "Indice des prix à la consommation - Base 2025 - Ensemble des ménages - France - Alimentation",
         "scope": "FE",
         "frequency": "M",
@@ -901,16 +901,16 @@
           "2026-08": "DEF",
           "2026-09": "DEF",
           "2026-10": "DEF",
-          "2026-11": "P"
+          "2026-11": "DEF"
         },
         "pendingObservations": [],
-        "sha256": "9ee14a1eb07a7eb5d295702a6e60c489115ab489a1563e13c40ea075a030b2a4",
-        "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+        "sha256": "eca8ea3410a68d0ccaeae59806ea98c5ffde9f9a716f1c6be84242c3361cc846",
+        "checkedAt": "2026-12-12T17:40:15.471261+00:00"
       },
       "energie": {
         "seriesId": "011813864",
         "sourceUrl": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011813864?startPeriod=2010",
-        "sourceUpdatedAt": "2026-11-27",
+        "sourceUpdatedAt": "2026-12-11",
         "title": "Indice des prix à la consommation - Base 2025 - Ensemble des ménages - France - Énergie",
         "scope": "FE",
         "frequency": "M",
@@ -1117,7 +1117,7 @@
           "2026-08": 115.6,
           "2026-09": 120.13,
           "2026-10": 122.43,
-          "2026-11": 119.12
+          "2026-11": 118.6
         },
         "quality": {
           "2010-01": "DEF",
@@ -1322,14 +1322,14 @@
           "2026-08": "DEF",
           "2026-09": "DEF",
           "2026-10": "DEF",
-          "2026-11": "P"
+          "2026-11": "DEF"
         },
         "pendingObservations": [],
-        "sha256": "4124d922ffcd264bec58a96d8cde994eed587518cdc7a2022fcf8a6475cec135",
-        "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+        "sha256": "3c485f278d2e68cc451d95489a0d212e1827f8dae2063b2de1f1b097970a4d7a",
+        "checkedAt": "2026-12-12T17:40:15.471261+00:00"
       }
     },
-    "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+    "checkedAt": "2026-12-12T17:40:15.471261+00:00"
   },
   "irl": {
     "asOf": "2026-Q3",
@@ -1548,10 +1548,10 @@
         "2026-Q3": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "400c016b664b95a1a0eb0ff46ea2e9c8ca2b13be5c80abf5fba22fccaeb51355",
-      "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+      "sha256": "9c04f056582a9215b6f6be845bf2887a952dd0d7326f01874b82504ab4dcd8c6",
+      "checkedAt": "2026-12-12T17:40:15.471261+00:00"
     },
-    "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+    "checkedAt": "2026-12-12T17:40:15.471261+00:00"
   },
   "smic": {
     "asOf": "2026-12",
@@ -2181,10 +2181,10 @@
         "2026-12": "DEF"
       },
       "pendingObservations": [],
-      "sha256": "86e5e6ff58dcb4c3c974b9f1cad8ad11670f4db9b3352fdedaa1b5101dd39a72",
-      "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+      "sha256": "8486313356142b4895e103129426cd0b13a1364cd266747555d69de2ea7eb8ea",
+      "checkedAt": "2026-12-12T17:40:15.471261+00:00"
     },
-    "checkedAt": "2026-12-08T21:52:09.676672+00:00"
+    "checkedAt": "2026-12-12T17:40:15.471261+00:00"
   },
   "schemaVersion": 1
 }

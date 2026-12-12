@@ -20,7 +20,7 @@ import {instrumentOption,exposureGroup} from '../src/data/asset-selection.js'
 import {filterAssetOptions} from '../src/lib/asset-picker-preferences.js'
 import {buildText,buildFactRows} from '../src/pages/etf-sheets/lib.js'
 import {AUTOMATED_ETF} from '../src/data/automated-etf.js'
-import {QUALIFIED_FUND_CALENDARS} from '../src/data/qualified-annual-calendars.js'
+import {fundCalendarObservation,currentAnnualEvidence,qualifyFundCalendar,QUALIFIED_FUND_CALENDARS} from '../src/data/qualified-annual-calendars.js'
 import {DATA_CATALOG} from '../src/data/catalog.js'
 import {ASSETS as PORTFOLIO} from '../src/data/portfolio-assets.js'
 import {ASSETS as MONTHLY} from '../src/data/market-history.js'
@@ -59,7 +59,6 @@ for(const identity of IDENTITIES){
  for(const query of [isin,identity.name,listing.ticker])assert(filterAssetOptions([option],{query}).some(r=>r.id===id),query)
  const art=getETFArt(id);assert(fs.existsSync(`public/asset-art/${art.scene}`))
  assert.deepEqual(getManualDuelArt(identity),art)
- assert(DUEL_ASSETS.some(a=>a.isin===isin),`${isin}: manual duel admission`)
  const text=buildText(etf)
  assert(text.includes(isin)&&text.includes(listing.ticker)&&text.includes(ETF_TER_BY_ISIN[isin].replace(/(\d)\s*%/g,'$1 %')))
  assert(text.includes('Ce que tu achètes')&&text.includes('Le point de vigilance'))
@@ -68,14 +67,29 @@ for(const identity of IDENTITIES){
  const catalogue=DATA_CATALOG.find(r=>r.id===isin)
  assert(catalogue?.consumers.some(c=>c.tool==='Présentation ETF'))
  assert(catalogue.fields.find(f=>f.label==='Identité').metadata.sourceUrls.length)
- const calendar=QUALIFIED_FUND_CALENDARS[isin];assert(calendar&&calendar.basis==='fund-nav')
+ const observation=fundCalendarObservation(isin,record,etf)
+ assert(observation?.basis==='fund-nav',`${isin}: exact-share NAV calendar observation`)
+ assert.equal(observation.currency,record.currency,`${isin}: native currency`)
  const first=currentStrategyFirstYear(isin)
- for(const year of Object.keys(calendar.years))assert(Number(year)<new Date().getUTCFullYear()&&(!first||Number(year)>=first))
+ for(const year of Object.keys(observation.years))assert(Number(year)<new Date().getUTCFullYear()&&(!first||Number(year)>=first))
  const annualId='annual-'+isin
- assert(ANNUAL_ASSETS[annualId])
- assert.deepEqual(ANNUAL_ASSETS[annualId].years,calendar.years)
- assert(PERFORMANCE[annualId]||Object.values(PERFORMANCE).some(a=>a.isin===isin))
- if(PERFORMANCE[annualId])assert(getAnnualReturns(annualId,Number(Object.keys(calendar.years).sort().at(-1))).length)
+ // Historical rankings retain the dated observation. Live NAV routes require current evidence.
+ assert.deepEqual(ANNUAL_ASSETS[annualId]?.years,observation.years,`${isin}: historical ranking`)
+ // Only age may close a route. Missing, invalid or already stale evidence at
+ // verification is a defect even when the current projection is empty.
+ assert(currentAnnualEvidence(observation.checkedAt,observation.asOf,'etf.performance',
+   new Date(observation.checkedAt)), `${isin}: invalid annual evidence at verification`)
+ assert(Date.parse(observation.checkedAt)<=Date.now(), `${isin}: future verification`)
+ const fresh=currentAnnualEvidence(observation.checkedAt,observation.asOf,'etf.performance')
+ const calendar=QUALIFIED_FUND_CALENDARS[isin]
+ assert.deepEqual(calendar,fresh?observation:undefined,`${isin}: freshness qualification`)
+ assert.equal(ANNUAL_ASSETS[annualId].currency,observation.currency)
+ if(fresh){
+  assert(PERFORMANCE[annualId]||Object.values(PERFORMANCE).some(a=>a.isin===isin))
+  if(PERFORMANCE[annualId])assert(getAnnualReturns(annualId,Number(Object.keys(calendar.years).sort().at(-1))).length)
+ }else{
+  assert.equal(PERFORMANCE[annualId],undefined,`${isin}: expired annual performance route`)
+ }
  const portfolio=PORTFOLIO.find(a=>a.isin===isin)
  if(portfolio){assert(portfolio.manualOnly);assert.equal(portfolio.cat,identity.portfolioCategory)}
 }
@@ -106,7 +120,6 @@ for(const comparison of COMPARISONS){
  for(const isin of comparison.funds)assert(text.includes(isin))
 }
 // A missing future year never becomes a zero, an index return or a synthetic quote.
-const {qualifyFundCalendar}=await import('../src/data/qualified-annual-calendars.js')
 const source=IDENTITIES[0],record=AUTOMATED_ETF[source.isin],sheet=ETFS.find(e=>e.isin===source.isin)
 assert.equal(qualifyFundCalendar(source.isin,{...record,performance:{...record.performance,years:{}}},sheet),null)
 assert.equal(qualifyFundCalendar(source.isin,{...record,performance:{...record.performance,basis:'index'}},sheet),null)
@@ -121,6 +134,12 @@ console.log('Toutes les cotations officielles des nouveaux fonds sont recherchab
 
 for(const fund of IDENTITIES){
  const asset=DUEL_ASSETS.find(a=>a.isin===fund.isin)
+ const calendar=QUALIFIED_FUND_CALENDARS[fund.isin]
+ if(!calendar)assert.notEqual(asset?.basis,'fund-nav',`${fund.isin}: expired NAV excluded from Duels`)
+ if(!asset){
+  assert(!calendar,`${fund.isin}: manual duel admission with fresh proof`)
+  continue
+ }
  const result=buildCustomDuel({left:[{id:asset.id,pct:100}],right:[{id:asset.id,pct:100}]})
  let capital=10000
  for(const year of result.years){
@@ -136,7 +155,6 @@ for(const fund of IDENTITIES){
    currency=quote.currency
   }else{
    assert.equal(asset.basis,'fund-nav')
-   const calendar=QUALIFIED_FUND_CALENDARS[fund.isin]
    assert.equal(asset.currency,calendar.currency)
    raw=calendar.years[year];currency=calendar.currency
   }
@@ -150,7 +168,7 @@ for(const fund of IDENTITIES){
  assert(Math.abs(result.a.final-capital)<1e-7)
  assert.equal(result.a.final,result.b.final)
 }
-console.log('Duels manuels : 21 instruments, NAV ou cotation exacte sélectionnée, change historique de décembre et capitalisation rapprochés.')
+console.log('Duels manuels : preuves NAV à jour ou cotations exactes sélectionnées, change historique de décembre et capitalisation rapprochés.')
 
 // A newly qualified exchange history must retain the exact identity's role.
 for(const identity of IDENTITIES){

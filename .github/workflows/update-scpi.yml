@@ -10,18 +10,22 @@ on:
     paths: ['scripts/commit-scpi-observations.py', 'scripts/observation_rebase_guard.py', 'scripts/validate-producer-publication.sh', 'scripts/test_observation_rebase.py', 'scripts/publication_periods.py', 'scripts/test_publication_periods.py', '.github/workflows/update-scpi.yml', 'scripts/collect_scpi.py', 'scripts/test-scpi.mjs', 'scripts/collect_iroko_snapshot.py', 'scripts/collect_corum.py', 'scripts/corum_vector_ocr.py', 'scripts/fixtures/corum/vector-labels.json', 'scripts/corum-quarterly-qualified.json', 'scripts/collect_extended_scpi.py', 'scripts/activimmo_scpi_geography.py', 'scripts/test_activimmo_scpi_geography.py', 'scripts/fixtures/activimmo-geography/**', 'scripts/collect_atland_scpi.py']
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     runs-on: ubuntu-26.04
     # Initial acquisition plus two fully validated recollections.
     timeout-minutes: 40
     concurrency:
-      group: scpi-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+      group: active-market-data-${{ github.event_name == 'pull_request' && format('{0}-{1}', github.workflow, github.ref) || 'production' }}
       cancel-in-progress: false
       queue: max
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       failed: ${{ steps.commit.outputs.collection_failed || steps.collect.outcome == 'failure' }}
     steps:
@@ -55,6 +59,14 @@ jobs:
         run: node scripts/test-scpi.mjs
       - name: "Validate observations: npm run audit:data-catalog"
         run: npm run audit:data-catalog
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/financial_candidates.py scpi
       - name: "Validate observations: npm run build"
         run: npm run build
       - name: Validate collected observations
@@ -103,4 +115,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte SCPI partielle : les dernières fiches validées sont conservées. Voir scpi-observations.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

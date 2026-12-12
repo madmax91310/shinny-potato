@@ -54,39 +54,48 @@ try {
         return original.call(this, value, x, y, ...rest)
       }
     })
-    await page.goto(base + 'portefeuilles-investisseurs', { waitUntil: 'networkidle' })
-    for (const model of INVESTOR_MODELS) {
-      await part(page, 'Réglages')
-      const picker = page.locator('#ip-investor')
-      await picker.getByRole('searchbox').fill(model.name)
-      await choose(picker, model.id)
-      await page.waitForFunction(id => document.querySelector('#ip-draft')?.value.includes(id), model.hook)
-      await part(page, 'Aperçu'); await tab(page, 'Texte')
-      const expected = buildTweet(modelPortfolio(model.id))
-      assert.equal(await page.locator('#ip-draft').inputValue(), expected)
-      assert.equal(await page.locator('.ip-row').count(), model.rows.length)
-      for (const row of modelPortfolio(model.id).holdings) assert((await page.locator('.ip-preview').innerText()).includes(percentage(row.weight)))
-      await page.getByRole('button', { name: '📋 Copier le tweet', exact: true }).click()
-      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected)
-      await page.evaluate(() => { window.__modelPaints = [] })
-      await tab(page, 'Image')
-      const image = page.locator('.publication-image-stage img').first()
-      await image.waitFor(); await image.evaluate(img => img.decode())
-      const png = await image.getAttribute('src')
-      const paints = await page.evaluate(() => window.__modelPaints)
-      assert(paints.some(row => row.value === 'Cibles théoriques · aucune détention personnelle'))
-      for (const row of paints) for (const other of paints) {
-        if (row === other) continue
-        const overlap = Math.min(row.right, other.right) - Math.max(row.left, other.left) > 1 && Math.min(row.bottom, other.bottom) - Math.max(row.top, other.top) > 1
-        assert(!overlap, `${model.id}: ${row.value} overlaps ${other.value}`)
+    // Keep the legacy canvas checks and exercise the default D4 download too.
+    for (const suffix of ['?investorRender=legacy', '']) {
+      await page.goto(base + 'portefeuilles-investisseurs' + suffix, { waitUntil: 'networkidle' })
+      for (const model of INVESTOR_MODELS) {
+        await part(page, 'Réglages')
+        const picker = page.locator('#ip-investor')
+        await page.locator('.ip-choose button[aria-expanded=false]').first().click()
+        await picker.getByRole('searchbox').fill(model.name)
+        await choose(picker, model.id)
+        await page.waitForFunction(id => document.querySelector('#ip-draft')?.value.includes(id), model.hook)
+        await part(page, 'Aperçu'); await tab(page, 'Texte')
+        const expected = buildTweet(modelPortfolio(model.id))
+        assert.equal(await page.locator('#ip-draft').inputValue(), expected)
+        assert.equal(await page.locator('.ip-row').count(), model.rows.length)
+        for (const row of modelPortfolio(model.id).holdings) assert((await page.locator('.ip-preview').innerText()).includes(percentage(row.weight)))
+        await page.getByRole('button', { name: '📋 Copier le tweet', exact: true }).click()
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected)
+        await page.evaluate(() => { window.__modelPaints = [] })
+        await tab(page, 'Image')
+        const image = page.locator('.publication-image-stage img').first()
+        await image.waitFor(); await image.evaluate(img => img.decode())
+        const png = await image.getAttribute('src')
+        if (suffix) {
+          const paints = await page.evaluate(() => window.__modelPaints)
+          assert(paints.some(row => row.value === 'Cibles théoriques · aucune détention personnelle'))
+          for (const row of paints) for (const other of paints) {
+            if (row === other) continue
+            const overlap = Math.min(row.right, other.right) - Math.max(row.left, other.left) > 1 && Math.min(row.bottom, other.bottom) - Math.max(row.top, other.top) > 1
+            assert(!overlap, `${model.id}: ${row.value} overlaps ${other.value}`)
+          }
+          assert(!paints.some(row => /Positions au|hors options|Autres positions/.test(row.value)))
+        } else {
+          assert.equal(await image.evaluate(img => img.naturalWidth), 1080)
+          assert.equal(await page.locator('.ip-d4 img').getAttribute('src'), png)
+        }
+        await noOverflow(page, model.id + ' image ' + width)
+        if (model.rows.length === 12 || model.rows.length === 2 || model.id === 'marc-faber-meb') await page.screenshot({ path: `${dir}/${model.id}${suffix ? '-legacy' : ''}-${width}-page.png`, fullPage: true })
+        await tab(page, 'Texte')
+        await downloaded(page, page.getByRole('button', { name: '⬇️ Télécharger le PNG', exact: true }), `${model.id}${suffix ? '-legacy' : ''}-${width}`, png)
+        await noOverflow(page, model.id + ' text ' + width)
+        report.push({ width, kind: suffix ? 'model-legacy' : 'model', id: model.id, rows: model.rows.length, exportMatchesPreview: true })
       }
-      assert(!paints.some(row => /Positions au|hors options|Autres positions/.test(row.value)))
-      await noOverflow(page, model.id + ' image ' + width)
-      if (model.rows.length === 12 || model.rows.length === 2 || model.id === 'marc-faber-meb') await page.screenshot({ path: `${dir}/${model.id}-${width}-page.png`, fullPage: true })
-      await tab(page, 'Texte')
-      await downloaded(page, page.getByRole('button', { name: '⬇️ Télécharger le PNG', exact: true }), `${model.id}-${width}`, png)
-      await noOverflow(page, model.id + ' text ' + width)
-      report.push({ width, kind: 'model', id: model.id, rows: model.rows.length, exportMatchesPreview: true })
     }
     for (const selection of PUBLICATION_SELECTIONS) {
       await page.goto(base + 'comparatif-etf', { waitUntil: 'networkidle' }); await part(page, 'Réglages')
@@ -152,5 +161,5 @@ try {
   }
   assert.deepEqual(errors, [])
   await writeFile(`${dir}/report.json`, JSON.stringify(report, null, 2))
-  console.log('Chromium 1440/390/360 px: 8 models, 21 assets / 10 comparisons + practical sheets; 84 PNG downloads inspected and identical to previews, source JSON, searches, text/copy, absent calendars and layouts verified.')
+  console.log('Chromium 1440/390/360 px: 8 models, 21 assets / 10 comparisons + practical sheets; 108 PNG downloads inspected and identical to previews, source JSON, searches, text/copy, absent calendars and layouts verified.')
 } finally { await browser?.close(); server.kill('SIGTERM') }
