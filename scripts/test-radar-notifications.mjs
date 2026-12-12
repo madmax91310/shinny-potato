@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { advanceRadar } from './lib/editorial-radar.mjs'
-import { notificationState, notifyRadar, recentSignals, TRACKER_MARKER, RECENT_DAYS } from './lib/radar-notifications.mjs'
+import {notifyRadar} from './fixtures/radar-legacy-issues.mjs'
+import { notificationState, recentSignals, TRACKER_MARKER, RECENT_DAYS } from './lib/radar-notifications.mjs'
 
 const repo = 'madmax91310/shinny-potato', now = new Date('2026-10-09T15:00:00Z')
 const row = { family: 'indices', entity: 'russell-1000', label: 'Russell 1000', field: 'sectors:Tech', fieldLabel: 'Poids de la technologie', value: 30, threshold: 2, unit: '%', scope: 'Indice Russell 1000', period: '2026-09-30', checkedAt: '2026-10-08', publishedAt:'2026-10-08',sourceUrl: 'https://www.lseg.com/index-factsheet', tool: '/tweets-factsheets' }

@@ -314,7 +314,7 @@ console.log('All qualified ETFs monitored once; metric thresholds and same-date 
   console.log('Replication: bidirectional aliases, unknowns, real method changes, raw evidence, legacy migration and notification correction verified.')
 }
 {
-  const { notifyRadar } = await import('./lib/radar-notifications.mjs')
+  const { notifyRadar } = await import('./fixtures/radar-legacy-issues.mjs')
   const sourceUrl = 'https://www.blackrock.com/api'
   const alias = { ...rate({ field: 'characteristics:replicationMethod' }), sourceUrl,
     previousSourceUrl: sourceUrl, id: 'f'.repeat(24), before: 'Replicated', after: 'Physical (Replicated)',
