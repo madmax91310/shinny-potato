@@ -1,9 +1,10 @@
 import { logoIdentity } from './media.js'
 import { monetaryStatus, portfolioOwner, weightLabel } from './publication.js'
-import { editorialCopy } from './editorial.js'
+import { dateFR, editorialCopy } from './editorial.js'
 import { investorModel } from '../../data/investor-models.js'
 import { modelPortfolio, buildModelTweet } from './models.js'
 import { INVESTORS } from '../../data/investor-roster.js'
+export { dateFR }
 export { INVESTORS } from '../../data/investor-roster.js'
 
 export const ATTRIBUTION = 'Données : Tracefour · tracefour.com · CC BY 4.0'
@@ -77,10 +78,6 @@ export function normalizePortfolio(payload) {
 
 export function percentage(weight) {
   return weightLabel(weight)
-}
-
-export function dateFR(iso) {
-  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
 }
 
 // Preserve security and share-class boundaries; provider groupings remain explicit.
