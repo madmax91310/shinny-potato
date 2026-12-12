@@ -107,9 +107,20 @@
       "lastAttemptAt": "2026-12-12",
       "status": "ok",
       "changedAt": "2026-11-24",
-      "reviewRequired": true,
+      "reviewRequired": false,
       "lastSuccessfulCheckAt": "2026-12-12",
-      "editorialReview": null
+      "editorialReview": {
+        "sourceUrl": "https://support.linxea.com/fr/articles/746251-quels-sont-les-etf-disponibles-sur-les-contrats-spirica",
+        "contentHash": "6663c857d6710ed68897e7d3291f9bb87a920311652653cf8df7becac6e1f99e",
+        "documentSha256": "5097656a3634d636bdc403db3a8a2e0c44f3db2052cecb2f3cb05202a49c2c89",
+        "publishedAt": null,
+        "reviewedAt": "2026-12-12",
+        "topics": [
+          "gold-av-cto"
+        ],
+        "evidence": "docs/revue-spirica-20261212.md",
+        "conclusion": "Liste Spirica vérifiée dans la capture du 12 décembre. Aucun des deux ISIN recherché. Disponibilité non démontrée par cette liste."
+      }
     },
     "ibonds": {
       "title": "iShares iBonds Dec 2026 Term € Corp UCITS ETF EUR Dist — DIC",
