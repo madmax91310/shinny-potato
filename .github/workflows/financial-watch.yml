@@ -24,7 +24,7 @@ jobs:
       - name: Diagnostic des preuves et des échéances
         env:
           GH_TOKEN: ${{ github.event_name == 'schedule' && github.token || '' }}
-          CANDIDATES: ${{ vars.FINANCIAL_CANDIDATES }}
+          CANDIDATES: ${{ vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true' }}
         run: node scripts/financial-watch.mjs >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.0
         with:
