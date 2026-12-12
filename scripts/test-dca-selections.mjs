@@ -5,8 +5,8 @@ import {filterProfiles,profileSelection,readSaved,writeSaved,SAVED_KEY} from '..
 import {buildTweetText,pickUnseenProfile} from '../src/pages/dca-profiles/lib.js'
 assert.equal(PROFILES.length,100)
 assert.equal(CONTROVERSIAL_PROFILES.length,50)
-assert.equal(ALL_PROFILES.length,150)
-assert.equal(new Set(ALL_PROFILES.map(p=>p.id)).size,150)
+assert.equal(ALL_PROFILES.length,170)
+assert.equal(new Set(ALL_PROFILES.map(p=>p.id)).size,170)
 const prepared=ALL_PROFILES.map(prepareProfile)
 assert.deepEqual(filterProfiles(prepared,{}).map(p=>p.id),PROFILES.map(p=>p.id))
 assert.equal(CONTROVERSIAL_PROFILES.filter(p=>p.age>=19&&p.age<=30).length,40)
@@ -27,7 +27,7 @@ for(const raw of CONTROVERSIAL_PROFILES){
  assert(!banned.test(tweet),`${p.id}: public category or commentary`)
  assert(tweet.includes(p.job)&&tweet.includes(`${p.age} ans`)&&tweet.includes('💼 Son portefeuille'),p.id)
  assert(tweet.endsWith('Pas un conseil financier'))
- assert(tweet.includes('Que pensez-vous du DCA'))
+ assert(tweet.includes("? 👇") && !tweet.includes("Que pensez-vous du DCA"))
  const analysis=analyzeProfile(p)
  assert.deepEqual(analysis.errors,[],p.id)
  for(const field of ['countries','sectors']){
@@ -39,7 +39,7 @@ assert(differentFlows>=45)
 assert(new Set(CONTROVERSIAL_PROFILES.map(p=>p.lines.map(l=>l.asset).sort().join('|'))).size>=48)
 assert.equal(new Set(CONTROVERSIAL_PROFILES.map(p=>p.lines.map((l,i)=>`${l.asset}:${p.holdings[i]}:${l.amount}`).sort().join('|'))).size,50)
 // Every combination of filters stays within its selected bank, including empty results.
-for(const selection of ['classic','controversial'])for(const budget of ['','small','medium','large','high'])for(const lines of ['',2,3,4,5])for(const kind of ['','equity','crypto','metal','thematic'])for(const unused of [false,true]){
+for(const selection of ["classic","controversial","flows"])for(const budget of ['','small','medium','large','high'])for(const lines of ['',2,3,4,5])for(const kind of ['','equity','crypto','metal','thematic'])for(const unused of [false,true]){
  const used=prepared.filter((_,i)=>i%2===0).map(p=>p.id)
  const filters={selection,budget,lines,kind,unused}
  const pool=filterProfiles(prepared,filters,used)
@@ -56,4 +56,28 @@ assert.equal(readSaved(storage)[0].profile.selection,'classic')
 assert.equal(readSaved(storage)[0].draft,'Texte conservé')
 const item={id:'new',title:'Nouvelle sauvegarde',profile:prepareProfile(CONTROVERSIAL_PROFILES[0]),draft:'Texte édité',field:'sectors'}
 writeSaved(storage,[item]);assert.deepEqual(readSaved(storage),[item])
-console.log('50 nouveaux profils : chiffres, supports, exports neutres, 500 combinaisons de filtres/tirages et anciennes sauvegardes validés.')
+console.log('Profils DCA : chiffres, supports, exports neutres, 750 combinaisons de filtres/tirages et anciennes sauvegardes validés.')
+
+import { createHash } from 'node:crypto'
+import { publicationBasis, changedFields } from '../src/pages/dca-profiles/review.js'
+const tweets=prepared.map(buildTweetText)
+const hooks=tweets.slice(0,150).map(text=>text.split('\n').slice(0,3))
+assert.equal(createHash('sha256').update(JSON.stringify(hooks)).digest('hex'),'f063097c2e2b607acd21158aff6efdbaa0ffe8dc1ec1f26760d828c1de5cb34f')
+assert.equal(new Set(tweets.map(text=>text.split(' 👇')[0].split('\n').at(-1))).size,170)
+assert(tweets.every(text=>text.includes('? 👇')&&!/profil fictif|undefined|\bNaN\b|\\n/i.test(text)))
+const flows=filterProfiles(prepared,{selection:'flows'})
+assert.equal(flows.length,20)
+for(const profile of flows){
+ assert.deepEqual(validateProfile(profile),[])
+ assert(profile.lines.some(l=>l.weight>0 && l.amount===0))
+ assert(profile.monthly>0 && profile.monthly<=profile.income)
+ const tweet=buildTweetText(profile)
+ assert(tweet.includes('Sans nouveau versement')&&!tweet.includes('→ 0 €'))
+ assert(buildTweetText({...profile,lines:profile.lines.map(l=>({...l,amount:l.amount+1}))}).includes('Que pensez-vous du DCA'))
+}
+assert(tweets[0].includes('ETP Bitcoin'))
+assert(!buildTweetText(flows[0]).includes('ETP Bitcoin'))
+const original=publicationBasis(prepared[0])
+assert.deepEqual(changedFields(publicationBasis({...prepared[0],exposureLimit:6}),original),[])
+assert.deepEqual(changedFields(publicationBasis({...prepared[0],income:4400}),original),['présentation'])
+assert.deepEqual(changedFields(publicationBasis({...prepared[0],lines:prepared[0].lines.map(l=>({...l,amount:0}))}),original),['versements'])

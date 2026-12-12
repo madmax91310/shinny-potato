@@ -65,6 +65,10 @@ try {
       const profile=raw.lines.every(l=>Number.isFinite(l.weight))?raw:prepareProfile(raw,index)
       labels=[];boxes=[]
       const canvas=await renderDcaImage(profile,field,profile.id==='fifty-lines'?50:8)
+      if(field==='all' && labels.includes('Non ventilé ici') && ['karim','laurent'].includes(profile.id)){
+        const partial=boxes.filter(b=>b.value==='Non ventilé ici' && b.left<1050)
+        if(!partial.length && boxes.some(b=>b.value==='Non ventilé ici' && b.left>1050 && boxes.some(v=>v.left>1400 && v.top<b.bottom && v.bottom>b.top && parseInt(v.value)>50)))throw Error('Missing majority coverage warning')
+      }
       if(field==='all'&&!labels.includes('Répartition des actifs'))throw Error('Missing allocation donut')
       if(labels.some(l=>/fictif|simulé|inventé|polémique|controversial|problématique|risqué|provocateur|undefined|\bNaN\b/i.test(l)))throw Error(profile.id+' unwanted text')
       if(field==='all'){
@@ -89,7 +93,7 @@ try {
     CanvasRenderingContext2D.prototype.fillText=original
     return output
   })
-  assert.equal(records.length,644)
+  assert.equal(records.length,724)
   await mkdir('test-artifacts/dca',{recursive:true})
   for(const record of records.filter(r=>r.png))await writeFile(`test-artifacts/dca/${record.id}.png`,Buffer.from(record.png.split(',')[1],'base64'))
   const preview=page.locator('.dca-publication-column .dca-simple-preview img')
@@ -106,8 +110,18 @@ try {
   assert(await downloadButton.isEnabled(),'Unapproved participants can export a draft')
   assert(!await page.getByRole('checkbox',{name:'La personne a validé',exact:false}).isChecked())
   const imageBeforeText=await preview.getAttribute('src')
+  const copyText=page.getByRole("button",{name:"Copier le texte",exact:true})
   await page.locator('#dca-draft').fill('Texte personnalisé à conserver')
   assert.equal(await preview.getAttribute('src'),imageBeforeText,'Text does not invalidate image')
+  await page.getByLabel("DCA position 1",{exact:true}).fill("350")
+  assert(await copyText.isDisabled())
+  assert.equal(await page.locator("#dca-draft").inputValue(),"Texte personnalisé à conserver")
+  await page.getByRole("button",{name:"J’ai vérifié le texte"}).click()
+  assert(await copyText.isEnabled())
+  await page.getByLabel("DCA position 1",{exact:true}).fill("300")
+  assert(await copyText.isDisabled())
+  await page.getByRole("button",{name:"J’ai vérifié le texte"}).click()
+  await preview.waitFor()
   const download=page.waitForEvent('download');await downloadButton.click()
   const participantId=await page.evaluate(()=>JSON.parse(localStorage.getItem('el-dca-draft-v1')).profile.id)
   assert.match(participantId,/^subscriber:[0-9a-f-]{36}$/,'Participants have their own stable identity')
@@ -161,6 +175,6 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile has no horizontal overflow')
   await page.screenshot({path:'test-artifacts/dca/mobile.png',fullPage:true})
   assert.equal(await page.getByRole('group',{name:/Support position/}).count(),0,'No second ISIN confirmation')
-  console.log('644 DCA images and simplified workflow: participant draft export, text-independent PNG, stale image protection, saves, automatic restore, filters and mobile verified.')
+  console.log('724 DCA images and simplified workflow: participant draft export, text-independent PNG, stale image protection, saves, automatic restore, filters and mobile verified.')
 } finally {await browser?.close();server.kill('SIGTERM')}
 

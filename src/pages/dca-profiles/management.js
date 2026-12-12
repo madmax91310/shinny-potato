@@ -1,8 +1,8 @@
 import { validManualIdentity } from './placements.js'
-import { ASSETS } from './data.js'
+import { ASSETS, profileSelection } from './data.js'
 import { validateProfile, MAX_EXPOSURE_POSITIONS, PROFILE_SCOPES, references } from './engine.js'
 const legacyAliases={'novo-nordisk':'novo','saint-gobain':'saintgobain',linde:'lin',moodys:'mco'}
-export const profileSelection = profile => profile?.selection === 'controversial' ? 'controversial' : 'classic'
+export { profileSelection }
 export function migrateProfile(profile){return profile&&Array.isArray(profile.lines)?{...profile,selection:profileSelection(profile),lines:profile.lines.map(line=>({...line,asset:legacyAliases[line.asset]||line.asset}))}:profile}
 export const SAVED_KEY='el-dca-portfolios-v2'
 const thematic=new Set(['timber','agribusiness','materials','utilities','healthcare','industrials','semiconductors','water','cybersecurity','infrastructure','reit'])

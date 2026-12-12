@@ -1,3 +1,4 @@
+import { publicLabel } from './lib.js'
 import { integerPercentages, exposurePercentage } from './image.js'
 import { radialDonutLayout, shortDonutName, individualColor, holdingPercentage, INDIVIDUAL_LABEL_FONT } from './donut-layout.js'
 import { fitImageCanvas } from './image-canvas.js'
@@ -14,7 +15,7 @@ function intersects(a,b){
  }
  return true
 }
-export function holdingImageRows(lines){return lines.filter(l=>l.weight>0).sort((a,b)=>b.weight-a.weight).map((l,i)=>({...l,name:shortDonutName(l.label),color:individualColor(i)}))}
+export function holdingImageRows(lines){return lines.filter(l=>l.weight>0).sort((a,b)=>b.weight-a.weight).map((l,i)=>({...l,name:shortDonutName(publicLabel(l)),color:individualColor(i)}))}
 function text(ctx,value,x,y,size=56,align='left',serif=false,color=IVORY){
  ctx.font=`${serif?400:600} ${size}px ${serif?'DcaEditorial, Georgia':'Arial'}`;ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(value,x,y)
 }

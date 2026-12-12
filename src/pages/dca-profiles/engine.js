@@ -1,6 +1,6 @@
 import { isManualLine, validManualIdentity } from './placements.js'
 import { references, exposureRecords } from './records.js'
-import { ASSETS } from './data.js'
+import { ASSETS, profileSelection } from './data.js'
 import { publishedExposure } from './exposure.js'
 export { references }
 // No product limit on positions; explicit finite limits remain available to callers.
@@ -16,7 +16,7 @@ export function prepareProfile(profile) {
   const weights = profile.holdings?.length === profile.lines.length
     ? profile.holdings
     : profile.lines.map((_,i)=>i===0?100:0)
-  return {...profile, selection:profile.selection === 'controversial' ? 'controversial' : 'classic', mode:'prepared',scope:'Portefeuille investi', approved:false,
+  return {...profile, selection:profileSelection(profile), mode:'prepared',scope:'Portefeuille investi', approved:false,
     lines:profile.lines.map((line,i)=>({...line,weight:weights[i],isin:references[line.asset]?.isin ?? ''}))}
 }
 export function validateProfile(profile, maxPositions=profilePositionLimit(profile)) {
