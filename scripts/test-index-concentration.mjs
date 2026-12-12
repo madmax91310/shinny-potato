@@ -125,6 +125,36 @@ function emBook(securities = emRows, placeholder = dummy) {
   }
 }
 const em = emBook()
+// December BlackRock EM IMI and EM ex-China. Bound the total unresolved
+// weight, even if each individual line would pass the rank-gap test.
+function decemberEm(weight = 0.00081) {
+  const accton = { isin: 'TW0002345006', name: 'ACCTON TECHNOLOGY', weightPct: 0.1 }
+  const starlux = { isin: 'TW0002646007', name: 'STARLUX AIRLINES LTD', weightPct: 0.01 }
+  const rows = [
+    { ...dummy, name: 'ACCTON TECHNOLOGY CORP DUMMY', weightPct: weight },
+    { ...dummy, name: 'STARLUX AIRLINES CO LTD DUMMY', weightPct: weight },
+  ]
+  const book = emBook([...emRows, accton, starlux, ...rows])
+  const entries = book.navReconciliation.unidentifiedPositions
+  for (const { name, weightPct } of rows) entries.push({ ...entries[0], name, weightPct })
+  return book
+}
+const decEm = decemberEm()
+const projectedEm = emImiCompanyConcentration(decEm, identities)
+assert.equal(projectedEm.available, true)
+assert.equal(projectedEm.unidentifiedHolding.positions.length, 3)
+assert.equal(projectedEm.unidentifiedHolding.weightPct, 0.00081 * 2 + dummy.weightPct)
+assert.equal(emImiCompanyConcentration(decEm, identities, true).available, false)
+assert.equal(emImiCompanyConcentration(decemberEm(0.006), identities).available, false)
+for (const change of [{currency:'USD'}, {exchange:'TSE'}, {ticker:'X'}, {name:'Unknown'}]) {
+  const altered = decemberEm()
+  Object.assign(altered.navReconciliation.unidentifiedPositions[1], change)
+  assert.equal(emImiCompanyConcentration(altered, identities).available, false)
+}
+const exChina = emBook([...emRows, { isin: 'TW0002345006', name: 'ACCTON TECHNOLOGY', weightPct: 0.1 }],
+  { ...dummy, name: 'ACCTON TECHNOLOGY CORP DUMMY', weightPct: 0.00115 })
+assert.equal(emImiCompanyConcentration(exChina, identities, true).available, true)
+
 const originalEm = structuredClone(em)
 assert.equal(calculateConcentration(em, identities).available, false)
 const emTop = emImiCompanyConcentration(em, identities)
