@@ -39,7 +39,7 @@ async function capture(page, id, model) {
   const bytes = await verifyBudgetPng(page, p)
   writeFileSync(`${output}/${id}.png`, bytes)
   const drawn = await page.evaluate(() => window.budgetCanvasText)
-  if (balance < 0) assert(drawn.some(line => ['Reste négatif', 'Déficit prévu'].includes(line.text)))
+  if (balance < 0) assert(drawn.some(line => line.text.includes('Déficit')))
   assert(!drawn.some(line => line.text.includes('Quelle priorité choisiriez-vous')), 'Les questions restent dans le texte')
   await page.getByRole('button', { name: 'Copier le texte', exact: true }).click()
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text)
@@ -177,5 +177,5 @@ try {
   assert.equal(await page.evaluate(key => localStorage.getItem(key), WORKSPACE_KEY), '{damaged-subscriber-storage')
   await expect(page.getByRole('status').filter({ hasText: 'Brouillon en mémoire' })).toBeVisible(); await broken.close()
   writeFileSync(`${output}/browser-results.json`, JSON.stringify(results, null, 2))
-  console.log('Subscriber browser: creation, multiple saved profiles, manual questions, add/remove lines, EUR/CHF, 72 rows/deficits, single PNG, exact copy, custom preservation, dated statuses, backup conflicts and corrupt storage passed at 1440/390/320 px.')
+  console.log('Subscriber browser: creation, multiple saved profiles, manual questions, add/remove lines, EUR/CHF, 72 rows/deficits, paginated PNG and ZIP, exact copy, custom preservation, dated statuses, backup conflicts and corrupt storage passed at 1440/390/320 px.')
 } finally { await browser.close(); server?.kill() }

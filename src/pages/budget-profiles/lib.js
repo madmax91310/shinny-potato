@@ -1,3 +1,4 @@
+import { budgetExpenseLabel, restoreExpenseLabel } from './imageLabel.js'
 import publications from './publications-x.json' with { type: 'json' }
 import { budgetScenarioText } from './closure-scenarios.js'
 import { budgetRowSymbol, budgetPublicBasis, budgetSalaryLabel, budgetIntroduction, budgetTransfers, budgetGeneralQuestion, budgetPublicContext, budgetQualification } from './presentation.js'
@@ -60,8 +61,7 @@ export function analyzeBudget(profile) {
 export const editorialFor = profile => profile.kind === 'participant' ? null : BUDGET_EDITORIAL[profile.id]
 export const publicationContextFor = profile => profile.kind === 'participant' ? null : BUDGET_PUBLICATION_CONTEXT[profile.id]
 export function budgetBalanceText(profile, balance) {
-  const approximate = publicationContextFor(profile)?.budget?.approximateBalance
-  if (approximate && Math.abs(balance) < 5) return `≈ ${euro(0, profile.currency)}`
+  // Une estimation de revenu ne change pas le solde calculé au centime.
   return euro(balance, profile.currency)
 }
 export const budgetDisplayName = profile => editorialFor(profile)?.alias || profile.name
@@ -180,7 +180,9 @@ export function budgetPublicIncomeRows(profile) {
   }))
 }
 export function budgetPublicExpenseRows(profile) {
-  return publicBudgetRows(profile, 'expenses').map(row => ({ ...row, label: provisionLabel(row) }))
+  return publicBudgetRows(profile, 'expenses').map((row, i) => ({
+    ...row, label: budgetExpenseLabel(profile.expenses[i].label, provisionLabel(row)),
+  }))
 }
 export function budgetPublicSavingsRows(profile) {
   return publicBudgetRows(profile, 'savings')
@@ -347,7 +349,7 @@ function reviseNoemieDraft(record, profile, textFinance) {
 // Generated drafts are refreshed. Personal prose is retained and only proven
 // ledger changes for the specific reference migration are applied in place.
 export function refreshBudgetDraft(record) {
-  const profile = record.profile.kind === 'participant' ? record.profile : BUDGET_PROFILES.find(p => p.id === record.profile.id) || record.profile
+  const profile = record.profile.kind === 'participant' ? restoreExpenseLabel(record.profile) : BUDGET_PROFILES.find(p => p.id === record.profile.id) || record.profile
   const currentFinance = budgetFinancialReference(profile)
   if (!record.edited) return { ...record, profile, text: buildBudgetText(profile), textFinance: currentFinance, textCorrections: undefined }
   const corrections = Array.isArray(record.textCorrections) ? record.textCorrections.filter(change =>

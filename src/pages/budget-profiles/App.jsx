@@ -173,12 +173,25 @@ export default function App() {
       <div className="dca-publication-column">
         <section className="dca-simple-card dca-simple-preview" aria-label="Image du budget" aria-busy={image.busy}>
           <h2>Image pour X</h2>
-          {image.url && <p className="budget-image-count" role="status">1 image · 1 080 × 1 350 px</p>}
-          {image.url ? <img src={image.url} alt={`Le budget de ${profile.name} · revenus, dépenses et capacité d’épargne`}/> : <p>{a.errors.length ? 'Complète le budget pour préparer l’image.' : image.error ? 'Aucune image disponible.' : 'Préparation de l’image…'}</p>}
-          <div className="dca-export-actions"><Button disabled={!image.url} onClick={() => { try { image.download(`budget-${profile.id}.png`); setFeedback('Téléchargement lancé.') } catch { setFeedback('L’image n’est pas encore disponible.') } }}>Télécharger le PNG</Button>
-            {image.url && <a href={image.url} target="_blank" rel="noreferrer">Ouvrir l’image</a>}
+          {image.pages.length > 0 && <p className="budget-image-count" role="status">{image.pages.length} image{image.pages.length > 1 ? 's' : ''} · 1 080 × 1 350 px</p>}
+          {image.pages.length > 1 && <p>Chaque PNG contient une page. Le ZIP contient toutes les pages et le texte.</p>}
+          {image.pages.map(({ url }, index) => {
+            const multi = image.pages.length > 1
+            const suffix = multi ? '-' + String(index + 1).padStart(2, '0') : ''
+            const page = multi ? ' · page ' + (index + 1) : ''
+            return <div key={url}>
+              <img src={url} alt={`Le budget de ${profile.name} · revenus, dépenses et capacité d’épargne${page}`}/>
+              <div className="dca-export-actions">
+                <Button onClick={() => { try { image.download(`budget-${profile.id}${suffix}.png`, index); setFeedback('Téléchargement lancé.') } catch { setFeedback('L’image n’est pas encore disponible.') } }}>Télécharger le PNG{page}</Button>
+                <a href={url} target="_blank" rel="noreferrer">Ouvrir l’image{page}</a>
+              </div>
+            </div>
+          })}
+          {!image.pages.length && <div className="dca-export-actions">
+            <Button disabled>Télécharger le PNG</Button>
             {image.error && <Button variant="secondary" onClick={image.retry}>Réessayer l’image</Button>}
-          </div><p role="status">{image.error || (image.busy ? 'Préparation de l’image…' : '')}</p>
+          </div>}
+          <p role="status">{a.errors.length ? 'Complète le budget pour préparer l’image.' : image.error || (image.busy ? 'Préparation de l’image…' : '')}</p>
         </section>
         <details className="dca-simple-card"><summary>Vérifier et télécharger la publication</summary><Suspense fallback={<p>Chargement…</p>}><PreparationPanel record={record} image={image} onFeedback={setFeedback}/></Suspense></details>
         <Suspense fallback={<p>Chargement du texte…</p>}>

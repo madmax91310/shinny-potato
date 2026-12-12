@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { expect } from 'playwright/test'
 import { buildBudgetText } from '../src/pages/budget-profiles/lib.js'
 import { BUDGET_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { captureBudgetCanvas, verifyBudgetPng } from './budget-browser-image.mjs'
+import { captureBudgetCanvas, verifyBudgetPng, verifyBudgetZip } from './budget-browser-image.mjs'
 import { waitPreview } from './wait-preview.mjs'
 
 const [shard, shards] = process.argv.slice(2).map(Number)
@@ -32,13 +32,15 @@ try {
   const layout = []
   for (const profile of roster) {
     await pick.locator(`[data-value="${profile.id}"]`).click()
-    writeFileSync(`${output}/${profile.id}.png`, await verifyBudgetPng(page, profile))
+    const bytes = await verifyBudgetPng(page, profile)
+    writeFileSync(`${output}/${profile.id}.png`, bytes)
     const drawn = await page.evaluate(() => window.budgetCanvasText)
-    layout.push({ id: profile.id, truncated: drawn.filter(line => line.text.includes('…')),
-      labels: drawn.filter(line => line.y >= 742 && line.y < 1155 && !/[€]|CHF/u.test(line.text)).map(line => line.text) })
+    layout.push({ drawn, id: profile.id, truncated: drawn.filter(line => line.text.includes('…')),
+      labels: drawn.filter(line => line.color === '#122e2b' && line.size >= 34 && !/€|CHF/u.test(line.text)).map(line => line.text) })
     const draft = page.getByLabel('Texte prêt à publier')
     const expected = buildBudgetText(profile)
     await expect(draft).toHaveValue(expected)
+    await verifyBudgetZip(page, [bytes], expected)
     await page.getByRole('button', { name: 'Copier le texte', exact: true }).click()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected, profile.id)
   }
