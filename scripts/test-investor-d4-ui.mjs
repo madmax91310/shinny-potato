@@ -63,7 +63,7 @@ try {
     assert.equal(bytes.readUInt32BE(16), 1080)
     assert.equal(bytes.readUInt32BE(20), 1350)
     const off = bytes.indexOf('iTXtDescription')
-    const { meta, periodEnd, positions, total, title } = JSON.parse(
+    const { meta, periodEnd, positions, total, title, portrait } = JSON.parse(
       bytes.subarray(off + 20, off + 4 + bytes.readUInt32BE(off - 4)),
     )
     console.log(
@@ -86,6 +86,9 @@ try {
         assert(
           Math.abs(other.x - l.x) >= (other.w + l.w) / 2 || Math.abs(other.y - l.y) >= (other.h + l.h) / 2,
         )
+    }
+    if (portrait?.license.startsWith('CC BY')) {
+      assert(portrait.source && portrait.author && portrait.licenseUrl && portrait.adaptation)
     }
     if (model) continue
     assert.equal(periodEnd, p.snapshot.periodEnd)

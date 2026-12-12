@@ -19,6 +19,14 @@ export function alphabetPair(rows, date) {
   )
   return pair.length === 2 && new Set(pair.map((r) => r.cusip)).size === 2 ? pair.map((r) => r.cusip) : []
 }
+// Some older portrait manifests include the exact licence but omit its URL.
+function attribution(photo) {
+  if (photo?.status !== 'ready') return {}
+  const cc = /^CC (BY(?:-SA)?) (\d+\.\d+)$/.exec(photo.license)
+  if (photo.licenseUrl || !cc) return photo
+  return { ...photo, licenseUrl: `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/` }
+}
+
 export function adapt(p, byTitle = false) {
   const issue = publicationIssue(p)
   if (issue) throw Error(issue)
@@ -124,7 +132,7 @@ export function adapt(p, byTitle = false) {
     quarter: 'T' + Number(periodKey[1]) / 3 + ' ' + periodKey[0],
     logo: known ? marks[profile.logo] : null,
     sources: p.snapshot.sourceDocuments,
-    photo: photo?.status === 'ready' ? photo : {},
+    photo: attribution(photo),
     identity: p.identity,
     original,
     rows,
