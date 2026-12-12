@@ -166,3 +166,13 @@
 .dca-subscriber-row .dca-buttons{margin-top:12px}
 
 .profile-publication{border:1px solid var(--border,#d1d5db);border-radius:12px;padding:12px;margin:12px 0;min-width:0}.profile-publication fieldset{min-width:0;margin-top:12px}.profile-publication input[type=date]{max-width:100%;min-height:44px}.profile-publication button{min-height:44px}.profile-publication .dca-buttons{flex-wrap:wrap}
+
+#dca-editor{display:grid;min-width:0;gap:16px}
+.dca-simple .dca-jump{display:none}
+.dca-review{padding:12px;border:1px solid currentColor;border-radius:12px}
+.dca-review p{margin:0 0 10px}
+@media(max-width:760px){
+ .dca-simple .dca-jump{display:flex;flex-wrap:wrap}
+ #dca-editor.dca-collapsed{display:none}
+ .dca-publication-column,#dca-compose{scroll-margin-top:88px}
+}

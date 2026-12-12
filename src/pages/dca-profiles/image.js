@@ -3,12 +3,12 @@ import { fitImageCanvas } from './image-canvas.js'
 import { exposureRecords } from './records.js'
 import { exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
 import { profilePositionLimit, analyzeProfile, prepareProfile, euro, pct, references } from './engine.js'
-import { incomeLabel, sortHoldings, sortContributions } from './lib.js'
+import { publicLabel, incomeLabel, sortHoldings, sortContributions } from './lib.js'
 import { portfolioAnalytics, analyzedLines, analysisView, selectConcentrationGroup } from './analytics.js'
 const C={navy:'#071d36',ivory:'#fff4df',yellow:'#ffd342',muted:'#9eb7d2',panel:'#0d263e'}
 const colors=['#ffd342','#3899ff','#63dfbd','#bd9eff','#ff9b70','#b7ce6e','#ec99cd','#aec8df']
 export function allocationRows(lines){
- return sortHoldings(lines).map((l,i)=>({name:shortDonutName(l.label),weight:l.weight,color:holdingColor(i)}))
+ return sortHoldings(lines).map((l,i)=>({name:shortDonutName(publicLabel(l)),weight:l.weight,color:holdingColor(i)}))
 }
 function text(ctx,value,x,y,width,size,color=C.ivory,weight=700,family='Arial'){
  value=String(value);ctx.font=`${weight} ${size}px ${family}`
@@ -42,6 +42,11 @@ export function donutData(analysis,field='countries',limit=4){
  else if(missing>0)return {...view,group,rows:rows.map(row=>({...row,weight:100*row.weight/total}))}
  return {...view,group,rows}
 }
+// When most of the scope is unavailable, foreground that limitation.
+function centerRow(rows){
+ const missing=rows.findIndex(row=>row.name==='Non ventilé ici' && row.weight>=50)
+ return missing>=0?missing:rows.findIndex(row=>!['Non ventilé','Non ventilé ici','Sans objet'].includes(row.name))
+}
 function exposurePanel(ctx,a,field,x,y,width,limit,showScope=true){
  const {rows,scope}=donutData(a,field,limit)
  centered(ctx,field==='countries'?'Exposition géographique':'Exposition sectorielle',x+width/2,y,width,36)
@@ -49,7 +54,7 @@ function exposurePanel(ctx,a,field,x,y,width,limit,showScope=true){
  let angle=-Math.PI/2
  for(const row of rows){const end=angle+row.weight/100*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,angle,end);ctx.arc(cx,cy,inner,end,angle,true);ctx.closePath();ctx.fillStyle=row.color;ctx.fill();angle=end}
  const percentages=integerPercentages(rows)
- const lead=rows.findIndex(r=>!['Non ventilé ici','Sans objet'].includes(r.name))
+ const lead=centerRow(rows)
  if(lead>=0){centered(ctx,exposurePercentage(rows[lead].weight,percentages[lead]),cx,cy+5,270,52);centered(ctx,rows[lead].name,cx,cy+47,260,23,C.muted,400)}
  rows.forEach((row,i)=>{
   if(!showScope){
@@ -103,7 +108,7 @@ function denseAllocationPlan(ctx,p){
  return {rows,height,exposureTop:125+height+25,totalHeight:125+height+25+815+60}
 }
 function densePortfolio(ctx,p,a,plan){
- centered(ctx,'Épargnant Libre',800,83,1480,49)
+ centered(ctx,'Épargnant Libre',800,83,1480,54,C.yellow)
  panel(ctx,35,125,1530,plan.height)
  text(ctx,'Répartition des actifs',70,190,1460,40,C.ivory,700,'DcaEditorial')
  ring(ctx,plan.rows,270,425,170,114)
@@ -120,7 +125,7 @@ function densePortfolio(ctx,p,a,plan){
  }
 }
 function fullPortfolio(ctx,p,a){
- centered(ctx,'Épargnant Libre',800,83,1480,49)
+ centered(ctx,'Épargnant Libre',800,83,1480,54,C.yellow)
  panel(ctx,35,125,665,815)
  panel(ctx,725,125,840,395);panel(ctx,725,545,840,395)
  text(ctx,'Répartition des actifs',70,190,595,40,C.ivory,700,'DcaEditorial')
@@ -135,23 +140,27 @@ function fullPortfolio(ctx,p,a){
  holdings.forEach((row,i)=>{
   const y=top+i*gap
   ctx.fillStyle=row.color;ctx.beginPath();ctx.arc(83,y-9,7,0,Math.PI*2);ctx.fill()
-  wrappedLabel(ctx,row.name,103,y,445,size)
-  text(ctx,holdingPercentage(row.weight),574,y,90,size+2)
+  wrappedLabel(ctx,row.name,103,y,445,Math.max(size,28))
+  ctx.save();ctx.textAlign='right'
+  text(ctx,holdingPercentage(row.weight),665,y,110,32)
+  ctx.restore()
  })
  for(const [field,y] of [['countries',125],['sectors',545]]){
   const {rows}=donutData(a,field,p.exposureLimit)
   text(ctx,field==='countries'?'Exposition géographique':'Exposition sectorielle',755,y+59,780,37,C.ivory,700,'DcaEditorial')
-  text(ctx,donutData(a,field,p.exposureLimit).scope,755,y+87,780,19,C.muted,400)
+  text(ctx,donutData(a,field,p.exposureLimit).scope,755,y+87,780,24,C.muted,400)
   ring(ctx,rows,899,y+235,140,94)
-  const rounded=integerPercentages(rows),lead=rows.findIndex(r=>!['Non ventilé','Non ventilé ici'].includes(r.name))
+  const rounded=integerPercentages(rows),lead=centerRow(rows)
   if(lead>=0){centered(ctx,exposurePercentage(rows[lead].weight,rounded[lead]),899,y+231,173,41);centered(ctx,rows[lead].name,899,y+273,168,17,C.muted,400)}
-  else centered(ctx,'Non ventilé',899,y+239,170,23,C.muted)
-  const gap=rows.length>6?34:rows.length>5?37:49,legendSize=rows.length>6?24:27
+  else centered(ctx,rows[0]?.name==='Sans objet'?'Sans objet':'Non ventilé',899,y+239,170,23,C.muted)
+  const gap=rows.length>6?34:rows.length>5?37:49,legendSize=rows.length>6?26:30
   rows.forEach((row,i)=>{
    const top=y+137+i*gap
    ctx.fillStyle=row.color;ctx.beginPath();ctx.arc(1076,top-9,6,0,Math.PI*2);ctx.fill()
    text(ctx,row.name,1095,top,322,legendSize,C.ivory,400)
-   text(ctx,exposurePercentage(row.weight,rounded[i]),1454,top,85,legendSize)
+   ctx.save();ctx.textAlign='right'
+   text(ctx,exposurePercentage(row.weight,rounded[i]),1539,top,110,legendSize+1)
+   ctx.restore()
   })
  }
 }
@@ -258,7 +267,7 @@ export async function renderDcaImage(input,field='countries',maxPositions=profil
   const y=top+i*rowHeight
   rule(ctx,66,y,710)
   text(ctx,euro(l.amount),66,y+rowHeight*.66,235,Math.min(49,rowHeight*.65),C.yellow,700,'DcaEditorial')
-  wrappedLabel(ctx,shortDonutName(l.label),324,y+rowHeight*.42,450,Math.min(31,rowHeight*.40),'DcaEditorial',700)
+  wrappedLabel(ctx,shortDonutName(publicLabel(l)),324,y+rowHeight*.42,450,Math.min(31,rowHeight*.40),'DcaEditorial',700)
  })
  text(ctx,'Son portefeuille',865,112,670,65,C.ivory,700,'DcaEditorial')
  text(ctx,field==='sectors'?'Exposition sectorielle':'Exposition géographique',880,163,650,32,C.muted,400)

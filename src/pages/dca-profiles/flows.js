@@ -1,0 +1,23 @@
+// Poids déjà détenu (%) et versement mensuel (€) sont indépendants.
+export const flows = [
+ ['ines-marie','Inès-Marie',29,'kinésithérapeute',2900,[['world',50,300],['sp500',25,0],['emerging',10,100],['crypto-btc',15,100]],'Vous garderiez le S&P 500 sans y verser un euro ou vous le vendriez pour simplifier ?'],
+ ['gaelle','Gaëlle',32,'libraire',1800,[['world',80,0],['europe',20,120]],'Vous consacreriez tout votre budget du mois à l’Europe ?'],
+ ['malik','Malik',38,'chauffeur de bus',2300,[['airliquide',60,0],['world',40,300]],'Pour réduire le poids d’Air Liquide, vous attendriez que les versements sur le World fassent effet ?'],
+ ['nina','Nina',25,'éducatrice spécialisée',1950,[['nasdaq',70,0],['sp500',20,50],['world',10,150]],'Une fois les achats sur le Nasdaq arrêtés, vous continueriez à alimenter les deux autres ETF ?'],
+ ['victorine','Victorine',44,'pharmacienne',3600,[['gold',30,0],['allworld',70,600]],'À quel poids de l’or vous reprendriez les achats ?'],
+ ['nabil','Nabil',35,'électricien',2450,[['world',65,250],['crypto-btc',30,0],['crypto-eth',5,50]],'Vous continueriez à acheter de l’Ethereum avec déjà 30 % de Bitcoin en portefeuille ?'],
+ ['maud','Maud',27,'assistante sociale',2050,[['livret-a',90,0],['world',10,200]],'Vous attendriez quel montant sur le Livret A avant de consacrer vos 200 € à la Bourse ?'],
+ ['denis','Denis',58,'cadre commercial',4200,[['world',75,0],['fonds-euros',25,800]],'Vous commenceriez à quel âge à diriger tous vos versements vers le fonds en euros ?'],
+ ['amel','Amel',30,'opticienne',2230,[['world',50,100],['europe',30,0],['emerging',20,100]],'Les émergents représentent 20 % du portefeuille et la moitié des achats. Vous iriez jusque-là ?'],
+ ['remi','Rémi',33,'pâtissier',2100,[['tesla',45,0],['nvidia',35,0],['sp500',20,250]],'Vous vendriez une partie des deux actions ou vous achèteriez simplement le S&P 500 chaque mois ?'],
+ ['muriel','Muriel',50,'comptable',2850,[['allworld',80,250],['gold',15,0],['silver',5,50]],'Vous achèteriez encore de l’argent après avoir arrêté les versements sur l’or ?'],
+ ['adil','Adil',22,'alternant',1200,[['world',95,0],['small',5,60]],'Avec 60 € par mois, vous viseriez quel poids pour les petites capitalisations ?'],
+ ['zoe','Zoé',31,'ergothérapeute',2200,[['lvmh',30,0],['airliquide',30,0],['world',40,350]],'Vous conserveriez les deux actions françaises si tous vos nouveaux achats allaient sur le World ?'],
+ ['samuel','Samuel',40,'artisan à son compte',3300,[['acwi',65,200],['europe',25,0],['small',10,300]],'Vous mettriez davantage sur les petites capitalisations que sur l’ACWI chaque mois ?'],
+ ['sonia','Sonia',37,'secrétaire médicale',1900,[['sp500',80,0],['europe',15,100],['emerging',5,50]],'Vous feriez une pause sur les États-Unis pour renforcer ces deux régions ?'],
+ ['clovis','Clovis',24,'technicien réseau',2050,[['crypto-btc',60,0],['crypto-eth',20,0],['world',20,400]],'Si les cryptos pesaient 80 % de votre portefeuille, vous compteriez sur les seuls versements pour changer la répartition ?'],
+ ['lucile','Lucile',45,'documentaliste',2500,[['world',70,300],['water',10,0],['healthcare',10,0],['energy',10,0]],'Vous conserveriez trois ETF sectoriels que vous n’alimentez plus ?'],
+ ['yves','Yves',61,'ingénieur',4550,[['fonds-euros',60,0],['world',30,600],['gold',10,100]],'À 61 ans, vous verseriez encore 600 € par mois en actions ?'],
+ ['irene','Irène',36,'architecte salariée',3200,[['acwi',70,400],['microsoft',15,0],['apple',15,100]],'À poids égal au départ, pourquoi continuer à acheter Apple plutôt que Microsoft ?'],
+ ['luc','Luc',28,'aide-soignant',1850,[['europe',50,0],['world',45,150],['emerging',5,50]],'Vous laisseriez la part de l’Europe diminuer au fil des versements ou vous vendriez une partie maintenant ?'],
+]
