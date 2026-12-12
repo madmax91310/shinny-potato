@@ -397,3 +397,6 @@ console.log('All qualified ETFs monitored once; metric thresholds and same-date 
  assert.deepEqual(JSON.parse(compact),feed,'No source, individual status, scope, dates or financial observation is removed')
  assert(compact.endsWith('\n'))
 }
+
+// Both the existing Radar workflow and npm run test:radar exercise the offline guard.
+await import('./test-radar-lot1.mjs')
