@@ -59,6 +59,9 @@ on:
       - 'src/pages/tweet-midi/**'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     concurrency:
@@ -128,9 +131,8 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
-        env:
-          RECOVER_EQUITY_CLOSES: ${{ vars.RECOVER_EQUITY_CLOSES }}
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py publication
       - name: "Validate observations: node scripts test-anniversary-indices.mjs"
         run: node scripts/test-anniversary-indices.mjs

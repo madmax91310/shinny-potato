@@ -17,6 +17,9 @@ on:
       - 'src/data/*practical*'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     concurrency:
@@ -71,7 +74,8 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py practical-sheets
       - name: "Validate observations: npm run build"
         run: npm run build

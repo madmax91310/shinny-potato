@@ -50,3 +50,21 @@ class ExposureCapture(unittest.TestCase):
         self.assertIn('candidate_status: ${{ steps.candidates.outcome }}', text)
         self.assertIn("needs.refresh.outputs.collection_failed == 'true'", text)
         self.assertEqual(watch.SCOPE['exposure-expansion'], ['exposure-etf-expansion-records'])
+
+class PublicArchive(unittest.TestCase):
+    def test_explicit_switches_and_exclusions(self):
+        from financial_candidates import public_payload, encode
+        from pathlib import Path
+        for path in Path('.github/workflows').glob('*.yml'):
+            text = path.read_text()
+            if 'python3 scripts/financial_candidates.py ' in text:
+                self.assertIn("FINANCIAL_CANDIDATES: 'true'", text)
+                self.assertIn("env.FINANCIAL_CANDIDATES == 'true'", text)
+                self.assertIn("RECOVER_EQUITY_CLOSES: 'false'", text)
+                self.assertNotIn('vars.RECOVER_EQUITY_CLOSES', text)
+        for obj in ({}, [], {'password':'test'}, {'url':'https://example.org/?sig=test'},
+                    {'rawResponse':'test'}, {'contact':'test@example.org'}):
+            with self.assertRaises(ValueError):
+                public_payload(encode(obj))
+        self.assertFalse(public_payload(encode({'path':'DownloadConstituentsWeights'})))
+        self.assertTrue(public_payload(encode({'asOf':'2026-12-10'})))

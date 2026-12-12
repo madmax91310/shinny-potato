@@ -64,6 +64,9 @@ on:
       - '.github/workflows/update-exposure-expansion.yml'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     runs-on: ubuntu-24.04
@@ -121,7 +124,8 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py exposure-expansion
       - name: Validate expanded exposures
         run: bash scripts/validate-exposure-publication.sh validate

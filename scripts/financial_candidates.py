@@ -205,7 +205,8 @@ def persist(family, files, batch, identities, rules, source, now):
             # Avoid duplicate commits on retries of an unchanged generation.
             if parent:
                 old = json.loads(git('show',parent+':capture.json'))
-                if old['hashes'] == manifest['hashes'] and old['rules'] == rules:
+                if (old['hashes'] == manifest['hashes'] and old['rules'] == rules
+                        and old['source'].get('invalidRegisters') == source.get('invalidRegisters')):
                     return parent, selected
             payload['capture.json'] = encode(manifest)
             oid = commit_tree(parent, payload)
@@ -218,6 +219,26 @@ def persist(family, files, batch, identities, rules, source, now):
             time.sleep(2**attempt)
 
 
+# Only normalized repository data. Never copy a response body or a signed URL
+# into the public evidence branch. The exception list is conservative.
+PRIVATE = re.compile(
+    r'(?i)bearer\s+|-----BEGIN [^"]*PRIVATE KEY|github_pat_|gh[pousr]_|'
+    r'(?i:password|authorization|access[_-]?token|api[_-]?key|client[_-]?secret|cookie)"\s*:|'
+    r'[?&](?:token|key|auth|signature|sig|x-amz-signature|x-goog-signature|access_token|api_key)='
+    r'|https?://[^/\s"]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,}|"(?:rawResponse|requestHeaders|responseHeaders)"\s*:')
+RESTRICTED = re.compile(r'(?i)downloadconstituentsweights|trackinsight|etfexpress')
+
+
+def public_payload(data):
+    parsed = json.loads(data)
+    if not isinstance(parsed, (list, dict)) or not parsed:
+        raise ValueError('Empty or invalid data register')
+    normalized = encode(parsed).decode()
+    if PRIVATE.search(normalized):
+        raise ValueError('Unpublishable content')
+    return not RESTRICTED.search(normalized)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('family', choices=SCOPE)
@@ -227,11 +248,14 @@ def main():
             or os.getenv('GITHUB_EVENT_NAME') not in ('schedule','push','workflow_dispatch')
             or os.getenv('GITHUB_REPOSITORY') != 'madmax91310/shinny-potato'):
         raise RuntimeError('Only trusted master producers may write candidates')
+    if os.getenv('FINANCIAL_CANDIDATES') != 'true':
+        raise RuntimeError('Capture requires explicit activation')
     now = dt.datetime.now(UTC)
     source = {'commit':git('rev-parse','HEAD'), 'run':os.environ['GITHUB_RUN_ID'],
               'attempt':os.environ['GITHUB_RUN_ATTEMPT']}
     files = {}
     rejected = []
+    withheld = {}
     paths = ['src/data/' + name + '.json' for name in SCOPE[family]]
     paths += {
         'publication': ['scripts/source-snapshots/anniversary-indices.json'],
@@ -252,7 +276,9 @@ def main():
         # Whole source registries remain quarantined. No reconstruction from loose values.
         data = p.read_bytes()
         try:
-            encode(json.loads(data))
+            if path.startswith('scripts/source-snapshots/') or not public_payload(data):
+                withheld[path] = hashlib.sha256(data).hexdigest()
+                continue
         except ValueError:
             rejected.append(path)
             continue
@@ -264,8 +290,15 @@ def main():
             report = load(Path(os.environ['RUNNER_TEMP'])/'anniversary-observation.json')
             levels = load(LEVELS)
             batch = equity_batch(levels, identities, report, now)
+            if batch and not public_payload(encode(batch)):
+                batch = {}
+                rejected.append('equity redistribution')
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            batch = {}
             rejected.append('equity evidence')
+    if withheld:
+        files['withheld.json'] = encode(withheld)
+        print('Restricted data omitted, digests only:', sorted(withheld))
     if not files and not batch and not rejected and family != 'publication':
         print('No changed financial input')
         return

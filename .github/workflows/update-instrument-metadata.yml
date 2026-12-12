@@ -57,6 +57,9 @@ permissions:
 concurrency:
   group: metadata-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   source-evidence:
     if: github.event_name == 'pull_request'
@@ -284,7 +287,8 @@ jobs:
       - name: Preserve financial candidates outside Pages
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py instrument-metadata
       - name: Check active field freshness
         id: freshness

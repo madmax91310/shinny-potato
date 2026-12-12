@@ -10,6 +10,9 @@ on:
     paths: ['scripts/accepted-source-wording.json', 'scripts/accepted_wording.py', 'scripts/publication_periods.py', 'scripts/test_publication_periods.py', '.github/workflows/update-insurance.yml', 'scripts/collect_insurance.py', 'scripts/collect_other_insurance.py', 'scripts/insurance_literal.py', 'scripts/collect_scpi.py', 'scripts/fixtures/linxea-vie-essential.txt']
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     runs-on: ubuntu-26.04
@@ -56,7 +59,8 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py insurance
       - name: "Validate observations: npm run build"
         run: npm run build

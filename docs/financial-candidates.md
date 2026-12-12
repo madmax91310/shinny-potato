@@ -1,6 +1,10 @@
 # Candidats financiers et reprise
 
-La fusion active uniquement l’archivage pour les producteurs de master. Les tests travaillent sur des dépôts temporaires. FINANCIAL_CANDIDATES absente ou true autorise la capture, false ou toute autre valeur non vide la bloque. Ne pas modifier le jeton ou les secrets. La restauration des clôtures exige séparément RECOVER_EQUITY_CLOSES à true. Pour arrêter les deux, fixer explicitement les deux variables à false. Supprimer la variable de capture réactive l’archivage.
+Les quatorze producteurs déclarent explicitement FINANCIAL_CANDIDATES=true et RECOVER_EQUITY_CLOSES=false dans leur environnement GitHub Actions. La variable de dépôt FINANCIAL_CANDIDATES=false reste un arrêt prioritaire. L’activation de la reprise nécessite une nouvelle revue après plusieurs cycles concluants. Aucune valeur de secret à modifier.
+
+Les fichiers de scripts/source-snapshots et les registres contenant des références à diffusion restreinte sont exclus de la copie. Seule leur empreinte figure dans withheld.json. Un champ privé ou une URL signée interrompt la capture du registre en cause et déclenche un échec distinct. Un fichier absent de la capture doit être reconstitué par son producteur. Le contrôle automatisé ne remplace pas la vérification des droits avant ajout de sources. Les quatorze producteurs utilisent 33 chemins distincts, dont trois fichiers de preuves sources. Les candidatures sont publiques et n’autorisent aucune redistribution de document fournisseur.
+
+Le contrôle pages_financial_gate.py relit le fichier tar de l’artefact effectivement désigné par chaque voie de déploiement sous le verrou pages-production. Il exige l’identité du code et des données, les empreintes des registres, le certificat FLOT et les dates admissibles à l’instant du contrôle. Si le jour UTC des certificats est passé, une nouvelle validation est nécessaire. Le contrôle précède la demande de déploiement et ne peut pas garantir le délai interne du CDN.
 
 ## Séparation des rôles
 

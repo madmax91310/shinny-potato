@@ -10,6 +10,9 @@ on:
     paths: ['scripts/commit-scpi-observations.py', 'scripts/observation_rebase_guard.py', 'scripts/validate-producer-publication.sh', 'scripts/test_observation_rebase.py', 'scripts/publication_periods.py', 'scripts/test_publication_periods.py', '.github/workflows/update-scpi.yml', 'scripts/collect_scpi.py', 'scripts/test-scpi.mjs', 'scripts/collect_iroko_snapshot.py', 'scripts/collect_corum.py', 'scripts/corum_vector_ocr.py', 'scripts/fixtures/corum/vector-labels.json', 'scripts/corum-quarterly-qualified.json', 'scripts/collect_extended_scpi.py', 'scripts/activimmo_scpi_geography.py', 'scripts/test_activimmo_scpi_geography.py', 'scripts/fixtures/activimmo-geography/**', 'scripts/collect_atland_scpi.py']
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     runs-on: ubuntu-26.04
@@ -61,7 +64,8 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py scpi
       - name: "Validate observations: npm run build"
         run: npm run build
