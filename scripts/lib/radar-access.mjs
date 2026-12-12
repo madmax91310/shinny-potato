@@ -30,7 +30,7 @@ export function fakeTransport({strict = true} = {}) {
 // An interrupted reservation stays closed until reconciliation.
 export function reserveDelivery(receipts, decision) {
   const key = decision.deliveryKey
-  if (!key || decision.delivery !== 'eligible' || Object.hasOwn(receipts, key)) return null
+  if (!key || decision.silent !== false || decision.category !== 'candidate' || decision.delivery !== 'eligible' || Object.hasOwn(receipts, key)) return null
   return {...receipts, [key]: {status: 'reserved', version: decision.version}}
 }
 
@@ -39,7 +39,7 @@ export function simulateDelivery(decisions, receipts = {}, transport = fakeTrans
   const simulated = new Set()
   for (const decision of decisions) {
     const key = decision.deliveryKey
-    if (decision.delivery !== 'eligible' || !key || simulated.has(key) || Object.hasOwn(receipts, key)) continue
+    if (decision.silent !== false || decision.category !== 'candidate' || decision.delivery !== 'eligible' || !key || simulated.has(key) || Object.hasOwn(receipts, key)) continue
     simulated.add(key)
     transport.send(key)
   }

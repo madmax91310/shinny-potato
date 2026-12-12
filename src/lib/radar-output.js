@@ -1,3 +1,4 @@
+import {investorFilingType} from './radar-fact-types.js'
 // Final editorial boundary, independent of financial collection and ranking.
 // Structured facts use stable, language-independent identifiers from the producer.
 const technical = /^(aum|nav|performance|returns?|metric|countries|sectors|top10|weights?|holdings?|positions?|numHoldings|count|composition|factsheet|asOf|referenceDate|downloadedAt|html|layout|coverage)(:|$)/i
@@ -26,6 +27,7 @@ export function classifySignal(event) {
   if (status === 'wording-only' || factType === 'source-revision') return decision('technical',status === 'wording-only' ? status : factType)
   if (factType === 'coverage' || (event.kind === 'new' && !fact?.action && !event.announcementEvidence &&
       !['announcement','publication','release'].includes(field))) return decision('technical','coverage')
+  if (investorFilingType(event) === 'revision') return decision('technical','filing-revision')
   const action = fact?.action ?? event.announcementEvidence?.type
   if (event.promotionEndsAt || event.recurringPromotion || event.editorial?.material?.promotion ||
       /prime de bienvenue|offre promotionnelle|taux boosté|offre de bonification|% brut pendant \d+ mois/i.test(event.label ?? event.title ?? ''))
@@ -34,7 +36,7 @@ export function classifySignal(event) {
     return decision('excluded','listing-without-fr-impact')
   if (!action && technical.test(field)) return decision('technical','routine-measure')
   if (!fact && before != null && JSON.stringify(semanticValue(before)) === JSON.stringify(semanticValue(after)) &&
-      !event.correctionOf && event.kind !== 'publication') return decision('technical','same-content')
+      !event.beforeEffectiveAt && !event.correctionOf && event.kind !== 'publication') return decision('technical','same-content')
   if (action || structural.test(field) || event.correctionOf) return decision('candidate',action || (event.correctionOf ? 'correction' : field))
   if (['announcement','publication','release','filing','index','value'].includes(field) ||
       event.changeEvidence || event.factType === 'regulatory-measure') return decision('candidate','review-publication')

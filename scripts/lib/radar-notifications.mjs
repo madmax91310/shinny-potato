@@ -34,6 +34,10 @@ export function notificationState(previous, ledger, now = new Date()) {
 // Signals worth a notification: thresholds applied, contradictions and harmless
 // revalidations of a dated snapshot excluded, duplicates collapsed.
 export function notifiableEvents(events) {
+  return checkedEvents(events).filter(editorialOutput)
+}
+
+function checkedEvents(events) {
   const blocked=new Set(events.filter(compositionEventIssue).map(compositionDossierKey).filter(Boolean))
   const seen = new Set()
   return events.filter(event => {
@@ -69,7 +73,7 @@ export function historicalPlan(events, ledger, now = new Date(), mode = 'digest'
 function rankNotifications(events, ledger, now, mode, accepts) {
   const acknowledgedIds=new Set(ledger.acknowledged)
   const knownKeys=new Set([...(ledger.acknowledgedPublications??[]),...events.filter(e=>acknowledgedIds.has(e.id)).map(publicationKey)])
-  const pending = pendingNotifications(events, ledger).filter(accepts).filter(event => {const a=editorialAssessment(event,+now);return !knownKeys.has(publicationKey(event))&&a.reliability.usable&&a.material.status==='sufficient'})
+  const pending = historicalPending(events, ledger).filter(accepts).filter(event => {const a=editorialAssessment(event,+now);return !knownKeys.has(publicationKey(event))&&a.reliability.usable&&a.material.status==='sufficient'})
   const groups = groupSignals(pending, +now, {notification:true}).filter(group => {
     const assessment = editorialAssessment(group.event, +now)
     const date = publicationTime(group.event)
@@ -85,14 +89,22 @@ function rankNotifications(events, ledger, now, mode, accepts) {
 }
 
 export function pendingNotifications(events, ledger) {
+  return historicalPending(events,ledger).filter(editorialOutput)
+}
+
+export function historicalPending(events, ledger) {
   const seen = new Set(ledger.acknowledged)
-  return notifiableEvents(events).filter(event => !seen.has(event.id)).sort((a, b) => a.detectedAt.localeCompare(b.detectedAt) || a.id.localeCompare(b.id))
+  return checkedEvents(events).filter(event => !seen.has(event.id)).sort((a, b) => a.detectedAt.localeCompare(b.detectedAt) || a.id.localeCompare(b.id))
 }
 
 // Signals still worth a look: detected within the recent window, newest first.
 export function recentSignals(events, now = new Date()) {
+  return historicalRecent(events,now).filter(editorialOutput)
+}
+
+export function historicalRecent(events, now = new Date()) {
   const floor = new Date(now.getTime() - RECENT_DAYS * 86400000).toISOString()
-  return notifiableEvents(events).filter(event => event.detectedAt >= floor).sort((a, b) => b.detectedAt.localeCompare(a.detectedAt) || a.id.localeCompare(b.id))
+  return checkedEvents(events).filter(event => event.detectedAt >= floor).sort((a, b) => b.detectedAt.localeCompare(a.detectedAt) || a.id.localeCompare(b.id))
 }
 
 function eventBody(event, repo, revision, compact = false, now = new Date()) {

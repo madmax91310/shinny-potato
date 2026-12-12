@@ -113,6 +113,7 @@ export function editorialAssessment(event, now = Date.now(), rules = SCORE_RULES
 }
 export const editorialScore = (event, now) => editorialAssessment(event, now).score
 export function publicationKey(event) {
+  if (event.fact?.action && event.radarDecision?.deliveryKey) return event.radarDecision.deliveryKey
   if (event.correctionOf) return JSON.stringify(['correction',event.correctionOf,event.id])
   if (event.compositionEventKey) return event.compositionEventKey
   if (event.eventKey) return event.eventKey

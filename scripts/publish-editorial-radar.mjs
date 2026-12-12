@@ -93,8 +93,11 @@ if (refresh) {
   const [news, purchasing, publications, access] = await Promise.all([collectRadarNews(new Date(),sourceFetch), collectPurchasingNews(new Date(), sourceFetch, previous), collectPublications(new Date(), sourceFetch, previous?.publications), checkSourceAccess(new Date(), sourceFetch, previous?.sourceAccess)])
   const launches = await enrichEtfLaunches(news.observations, new Date(), fetch, undefined, previous?.documentQueue)
   errors.push(...launches.errors)
+  // Source metadata belongs to the Radar projection, never to the cached proof.
+  const publishedRows = Object.values(publications.state.documents).flatMap(item => item.observation
+    ? [{...item.observation, sourceId:item.source, parserVersion:item.parserVersion}] : [])
   // Replace re-observed keys, never duplicate a cached observation on a light pass.
-  for (const row of [...launches.observations, ...purchasing.observations, ...publications.observations]) {
+  for (const row of [...launches.observations, ...purchasing.observations, ...publishedRows]) {
     const index = observations.findIndex(o => o.family === row.family && o.entity === row.entity && o.field === row.field && o.scope === row.scope)
     if (index >= 0) observations[index] = row; else observations.push(row)
   }

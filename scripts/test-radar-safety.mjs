@@ -25,13 +25,15 @@ const child = spawnSync(process.execPath, ['--input-type=module','-e', `
 assert.equal(child.status, 0, child.stderr)
 assert.match(child.stdout, /Radar arrêté/)
 
-const candidate = {delivery:'eligible',deliveryKey:'a',version:'1'}
+const candidate = {category:'candidate',silent:false,delivery:'eligible',deliveryKey:'a',version:'1'}
 const receipts = Object.freeze({})
 assert.throws(() => simulateDelivery([candidate], receipts, deny), /Unexpected/)
 assert.deepEqual(deny.attempts, ['a'])
 const mock = fakeTransport({strict:false})
 assert.deepEqual(simulateDelivery([candidate,candidate],receipts,mock),['a'])
 assert.deepEqual(receipts,{})
+assert.equal(reserveDelivery(receipts,{...candidate,silent:true}),null)
+assert.deepEqual(simulateDelivery([{...candidate,category:'technical'}]),[])
 const reserved = reserveDelivery(receipts,candidate)
 assert.equal(reserveDelivery(reserved,candidate),null)
 assert.deepEqual(simulateDelivery([candidate],reserved,mock),[])
