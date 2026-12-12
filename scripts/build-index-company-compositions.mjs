@@ -1,3 +1,4 @@
+import {dwsEqualWeight} from './lib/dws-equal-weight.mjs'
 import {producerContract} from './producer-result-contract.mjs'
 // Compact derived data. Full portfolios stay in the canonical holdings register.
 import { writeFileSync } from 'node:fs'
@@ -92,7 +93,9 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
     }
     const record = { ...full, checkedAt: full.checkedAt ?? holdingsStatus[proxy.isin]?.lastSuccessAt }
     const result = id === 'msci-em-imi' && proxy.isin === 'IE00BKM4GZ66'
-      ? emImiCompanyConcentration(record, identities) : calculateConcentration(record, identities)
+      ? emImiCompanyConcentration(record, identities) : id === 'sp500-equal-weight' && proxy.isin === 'IE00BLNMYC90' && embeddedMethod
+        && embedded.method === 'same-dws-holdings-payload-allocations'
+        ? dwsEqualWeight(record, identities) : calculateConcentration(record, identities)
     if (!result.available) throw new Error(result.reason)
     output[id] = { ...result, sourceRowCount: full.rows.length, asOf: full.asOf, checkedAt: record.checkedAt,
       sourceUrl: full.sourceUrl, sourceLabel: INSTRUMENTS_BY_ISIN[proxy.isin]?.name ?? proxy.isin, sourceIsin: proxy.isin,

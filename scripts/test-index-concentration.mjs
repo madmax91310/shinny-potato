@@ -160,3 +160,25 @@ await import('./test-dow-concentration-refresh.mjs')
  assert.deepEqual(new Set(a[0].securities),new Set(rows.map(r=>r.isin)))
  assert.equal(JSON.stringify(rows),before)
 }
+
+const {dwsEqualWeight} = await import('./lib/dws-equal-weight.mjs')
+const dws = full.IE00BLNMYC90
+if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
+  const accepted = dwsEqualWeight(dws, identities)
+  assert(accepted.available)
+  assert(!calculateConcentration(dws, identities).available)
+  assert.deepEqual(accepted.top, aggregateCompanies(dws.rows, identities).slice(0,10))
+  assert.equal(accepted.topWeight + accepted.otherWeight, 100)
+  for (const corrupt of [
+    b => {b.navReconciliation.normalizationApplied = true},
+    b => {b.navReconciliation.excludedWeightPctByType.Cash = 0},
+    b => {b.navReconciliation.qualifiedExcludedPositions[0].isin = 'IE00BLNMYC90'},
+    b => {b.navReconciliation.asOf = '1900-01-01'},
+    b => {b.rows[0].isin = b.rows[1].isin},
+    b => {b.sourceUrl += '/other'},
+  ]) {
+    const changed = structuredClone(dws)
+    corrupt(changed)
+    assert.equal(dwsEqualWeight(changed, identities).available,false)
+  }
+}
