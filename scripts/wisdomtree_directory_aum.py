@@ -114,6 +114,12 @@ def parse(payload,share,now):
 def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
     """A failed secondary route never certifies a retained value or erases a primary."""
     url=ROUTES['wisdomtree']['fundDirectory'];prior=copy.deepcopy(result.get('aum'))
+    # Both fund amounts for 10 December disagree in USD. A single reachable
+    # route must not erase the conflict observed on the other route.
+    def disputed(value):
+        return share['isin']=='IE00BKLF1R75' and value and value.get('asOf')=='2026-12-10'
+    if disputed(prior):
+        result.pop('aum',None)
     try:
         identity=result.get('characteristics',{})
         if (result.get('productId')!=share['isin'] or result.get('currency')!=share['currency']
@@ -123,6 +129,12 @@ def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
         document_date(identity['asOf'],now)
         payload,url,digest,attempts=acquire(now,fetch,browser_fetch=browser_fetch,with_attempts=True)
         value=parse(payload,share,now)
+        if disputed(prior) and value['asOf'] < prior['asOf']:
+            raise ValueError('Older directory cannot resolve the disputed Battery Solutions AUM')
+        if disputed(value) and not (disputed(prior) and prior.get('amount')!=value.get('amount')
+                                    and prior.get('currency')==value.get('currency')):
+            if not prior or prior.get('asOf','')<=value['asOf']:
+                raise ValueError('Battery Solutions 2026-12-10 fund AUM quarantined pending issuer reconciliation')
         # A usable field via the second transport does not repair primary access.
         for attempt in attempts:
             if attempt['status']=='unavailable':

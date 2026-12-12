@@ -1,0 +1,66 @@
+import datetime as dt
+import json
+import unittest
+from pathlib import Path
+import pages_financial_gate as gate
+
+
+class FinalGate(unittest.TestCase):
+    def setUp(self):
+        self.now = dt.datetime(2026,12,12,12,tzinfo=gate.UTC)
+        self.info = dict(sha='a'*40, dataSha='b'*40, builtAt=self.now.isoformat())
+        self.levels = {k:dict(asOf='2026-12-06',maxAgeDays=7) for k in
+            ['eq','etfLU1737652823Nav','etfCH0454664001Nav','nasdaq100']}
+        self.record = dict(checkedAt='2026-12-12', rows=[
+            dict(id='IE00BZ048462',field='performance',state='current')])
+
+    def check(self, now, wrong=False):
+        encode=lambda x:json.dumps(x).encode()
+        src={'src/data/'+k+'.json':encode(v) for k,v in {
+            'anniversary-levels':self.levels,'non-bond-levels':{},
+            'global-equities':[{'id':'eq'}],'freshness-policy':{}}.items()}
+        coverage=encode(self.record)
+        hashes={k:gate.blob(v) for k,v in src.items()}
+        hashes['public/data/asset-field-coverage.json']=gate.blob(coverage)
+        if wrong:
+            src['src/data/anniversary-levels.json']+=b' '
+        gate.validate({'build-info.json':encode(self.info),
+            'data/asset-field-coverage.json':coverage,
+            'data/publication-manifest.json':encode({'files':hashes})},'a'*40,'b'*40,now,src.__getitem__)
+
+    def test_exact_snapshot(self):
+        self.check(self.now)
+        with self.assertRaisesRegex(ValueError,'Unsealed'):
+            self.check(self.now,True)
+        self.info['dataSha']='c'*40
+        with self.assertRaisesRegex(ValueError,'revision'):
+            self.check(self.now)
+
+    def test_midnight_and_outage(self):
+        for days in (1,7,30,91,183):
+            with self.assertRaises(ValueError):
+                self.check(self.now+days*gate.DAY)
+        self.record['checkedAt']='2026-12-13'
+        with self.assertRaisesRegex(ValueError,'expired'):
+            self.check(self.now+gate.DAY)
+        self.record['checkedAt']='2027-01-01'
+        with self.assertRaisesRegex(ValueError,'rollover'):
+            self.check(dt.datetime(2027,1,1,tzinfo=gate.UTC))
+
+    def test_missing_and_overdue(self):
+        self.record['rows'][0]['state']='check-overdue'
+        with self.assertRaisesRegex(ValueError,'FLOT'):
+            self.check(self.now)
+        del self.levels['eq']
+        with self.assertRaisesRegex(ValueError,'Missing priority'):
+            self.check(self.now)
+
+    def test_every_production_lane(self):
+        for workflow,count in [('deploy-pages',2),('publish-validated-data',1)]:
+            text=Path('.github/workflows/'+workflow+'.yml').read_text()
+            self.assertEqual(text.count('scripts/pages_financial_gate.py'),count)
+            self.assertEqual(text.count('group: pages-production'),count)
+
+
+if __name__=='__main__':
+    unittest.main()
