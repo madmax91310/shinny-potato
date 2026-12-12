@@ -1,3 +1,4 @@
+import {editorialOutput} from '../../src/lib/radar-output.js'
 import {compositionEventIssue,compositionDossierKey} from '../../src/lib/radar-composition.js'
 import {publicationTime} from '../../src/lib/radar-qualification.js'
 import { editorialExclusion } from '../../src/lib/radar-policy.js'
@@ -57,9 +58,18 @@ export function migrateNotificationPolicy(previous, ledger, now=new Date()) {
   return {...ledger,editorialVersion:3,acknowledged:[...new Set([...ledger.acknowledged,...silent])],policyMigration:{at:now.toISOString(),retainedPending:retained.filter(e=>!ledger.acknowledged.includes(e.id)).length,silentHistorical:silent.length}}
 }
 export function planNotifications(events, ledger, now = new Date(), mode = 'digest') {
+  return rankNotifications(events, ledger, now, mode, editorialOutput)
+}
+
+// Retain the former ranking for the frozen comparison and the protocol fixtures.
+export function historicalPlan(events, ledger, now = new Date(), mode = 'digest') {
+  return rankNotifications(events, ledger, now, mode, () => true)
+}
+
+function rankNotifications(events, ledger, now, mode, accepts) {
   const acknowledgedIds=new Set(ledger.acknowledged)
   const knownKeys=new Set([...(ledger.acknowledgedPublications??[]),...events.filter(e=>acknowledgedIds.has(e.id)).map(publicationKey)])
-  const pending = pendingNotifications(events, ledger).filter(event => {const a=editorialAssessment(event,+now);return !knownKeys.has(publicationKey(event))&&a.reliability.usable&&a.material.status==='sufficient'})
+  const pending = pendingNotifications(events, ledger).filter(accepts).filter(event => {const a=editorialAssessment(event,+now);return !knownKeys.has(publicationKey(event))&&a.reliability.usable&&a.material.status==='sufficient'})
   const groups = groupSignals(pending, +now, {notification:true}).filter(group => {
     const assessment = editorialAssessment(group.event, +now)
     const date = publicationTime(group.event)

@@ -1,3 +1,4 @@
+import {editorialOutput} from './radar-output.js'
 import {compositionEventIssue,importantComposition,compositionDossierKey} from './radar-composition.js'
 import {investorFilingType,etfAnnouncement} from './radar-fact-types.js'
 export {investorFilingType,etfAnnouncement} from './radar-fact-types.js'
@@ -161,7 +162,10 @@ export function recentEditorial(event, now = Date.now()) {
 
 // One selection contract for the home, Radar and notification planner.
 export function publicationSelection(events,{now=Date.now(),limit=EDITORIAL_LIMIT}={}) {
-  const groups=groupSignals(events,now)
+  const groups=groupSignals(events,now).map(group => {
+    if (group.state !== 'ready' || editorialOutput(group.event)) return group
+    return {...group, state:'secondary', assessment:{...group.assessment,state:'secondary',priority:false,major:false}}
+  })
   const ready=groups.filter(g=>g.state==='ready'&&g.assessment.reliability.usable&&recentEditorial(g.event,now))
   return {groups,ready,...selectEditorial(ready.filter(g=>g.assessment.priority&&!g.event.backfill&&!g.event.migratedEditorial),limit)}
 }

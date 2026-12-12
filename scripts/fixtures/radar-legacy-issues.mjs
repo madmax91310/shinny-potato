@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto'
 import {groupSignals, editorialAssessment, publicationKey} from '../../src/lib/radar-editorial.js'
 import {parisClock} from '../lib/radar-schedule.mjs'
-import {planNotifications, pendingNotifications, recentSignals, trackerBody, correctReplicationNotification,
+import {historicalPlan as planNotifications, pendingNotifications, recentSignals, trackerBody, correctReplicationNotification,
   TRACKER_MARKER, isBotIssue, signals, batches} from '../lib/radar-notifications.mjs'
 
 export async function notifyRadar({ events, archiveEvents = events, ledger, api, repo, assignee = 'madmax91310', evidenceRevision = 'radar-data', now = new Date(), maintain = false, mode = 'all' }) {
