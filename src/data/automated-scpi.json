@@ -1,0 +1,1527 @@
+{
+  "records": [
+    {
+      "id": "iroko-zen",
+      "name": "Iroko Zen",
+      "sourceUrl": "https://www.iroko.eu/scpi/zen",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "checkedAt": "2026-12-12",
+        "countries": [
+          {
+            "label": "France",
+            "value": 27.7
+          },
+          {
+            "label": "Royaume-Uni",
+            "value": 26.9
+          },
+          {
+            "label": "Espagne",
+            "value": 14.5
+          },
+          {
+            "label": "Pays-Bas",
+            "value": 9.4
+          },
+          {
+            "label": "Irlande",
+            "value": 10.3
+          },
+          {
+            "label": "Allemagne",
+            "value": 8.5
+          },
+          {
+            "label": "Belgique",
+            "value": 2.0
+          },
+          {
+            "label": "Italie",
+            "value": 0.7
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Commerces",
+            "value": 35.5
+          },
+          {
+            "label": "Bureaux",
+            "value": 32.7
+          },
+          {
+            "label": "Locaux d’activité",
+            "value": 11.2
+          },
+          {
+            "label": "Santé, hôtellerie, autre",
+            "value": 11.9
+          },
+          {
+            "label": "Entrepôts et Logistique",
+            "value": 8.7
+          }
+        ],
+        "sourceUrls": [
+          "https://iroko-documents.s3.eu-west-3.amazonaws.com/Iroko_Zen_bulletin_trimestriel.pdf"
+        ],
+        "dateNote": "Date explicite des données du portefeuille ; distincte de la validité du bulletin. Valeur d’expertise hors droits ; entrepôts et logistique publiés comme catégorie commune.",
+        "sha256": "6b42208fa4c104879d5cb025a5d46e7fdc79a370c7200fe9b8bc0ed8fe7caae1"
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 7.12
+          },
+          {
+            "year": 2024,
+            "distribution": 7.32
+          },
+          {
+            "year": 2025,
+            "distribution": 7.14
+          }
+        ],
+        "sourceUrl": "https://opendata.iroko.com/api/figure-embed.js",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 205,
+        "asOf": "2026-12-01",
+        "previousValue": 200,
+        "previousAsOf": "2020-12-31",
+        "sourceUrl": "https://www.iroko.eu/scpi/zen"
+      },
+      "conditions": {
+        "minimum": 5000.0,
+        "enjoyment": "Premier jour du 4e mois suivant l’enregistrement de la souscription.",
+        "frequency": "mensuels",
+        "subscriptionFee": 0,
+        "managementFee": 14.4,
+        "managementBasis": "loyers HT et autres produits HT encaissés",
+        "exit": "Jusqu’à 6 % TTC du montant remboursé avant 6 ans ; avant 3 ans pour les parts souscrites avant le 01/09/2026.",
+        "otherFees": "Commissions possibles sur les acquisitions, travaux et arbitrages ; détail dans la note d’information.",
+        "sourceUrl": "https://iroko-documents.s3.eu-west-3.amazonaws.com/Iroko_Zen_note_information.pdf"
+      },
+      "occupancy": {
+        "value": 96.6,
+        "asOf": "2026-09-30",
+        "sourceUrl": "https://www.iroko.eu/scpi/zen"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 191,
+          "asOf": "2026-09-30",
+          "label": "Actifs immobiliers",
+          "sourceUrl": "https://www.iroko.eu/scpi/zen"
+        },
+        "tenants": {
+          "value": 537,
+          "asOf": "2026-09-30",
+          "label": "Locataires",
+          "sourceUrl": "https://www.iroko.eu/scpi/zen"
+        },
+        "occupancy": {
+          "value": 96.6,
+          "asOf": "2026-09-30",
+          "label": "Taux d’occupation financier",
+          "sourceUrl": "https://www.iroko.eu/scpi/zen"
+        }
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2020-12-31",
+            "value": 200
+          },
+          {
+            "asOf": "2021-03-31",
+            "value": 200
+          },
+          {
+            "asOf": "2021-06-30",
+            "value": 200
+          },
+          {
+            "asOf": "2021-09-30",
+            "value": 200
+          },
+          {
+            "asOf": "2021-12-31",
+            "value": 200
+          },
+          {
+            "asOf": "2022-03-31",
+            "value": 200
+          },
+          {
+            "asOf": "2022-06-30",
+            "value": 200
+          },
+          {
+            "asOf": "2022-09-30",
+            "value": 200
+          },
+          {
+            "asOf": "2022-12-31",
+            "value": 200
+          },
+          {
+            "asOf": "2023-03-31",
+            "value": 200
+          },
+          {
+            "asOf": "2023-06-30",
+            "value": 200
+          },
+          {
+            "asOf": "2023-09-30",
+            "value": 200
+          },
+          {
+            "asOf": "2023-12-31",
+            "value": 200
+          },
+          {
+            "asOf": "2024-03-31",
+            "value": 200
+          },
+          {
+            "asOf": "2024-06-30",
+            "value": 200
+          },
+          {
+            "asOf": "2024-09-30",
+            "value": 202
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 202
+          },
+          {
+            "asOf": "2025-03-31",
+            "value": 202
+          },
+          {
+            "asOf": "2025-06-30",
+            "value": 202
+          },
+          {
+            "asOf": "2025-08-01",
+            "value": 204
+          },
+          {
+            "asOf": "2025-09-30",
+            "value": 204
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 204
+          },
+          {
+            "asOf": "2026-06-30",
+            "value": 204
+          },
+          {
+            "asOf": "2026-08-01",
+            "value": 205
+          },
+          {
+            "asOf": "2026-10-01",
+            "value": 205
+          },
+          {
+            "asOf": "2026-11-01",
+            "value": 205
+          },
+          {
+            "asOf": "2026-12-01",
+            "value": 205
+          }
+        ],
+        "sourceUrl": "https://www.iroko.eu/scpi/zen",
+        "dateNote": "Prix publiés dans les observations datées de l’émetteur."
+      },
+      "collectionStatus": {
+        "status": "success",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "remake-live",
+      "name": "Remake Live",
+      "sourceUrl": "https://www.remake.fr/remake-live",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "Royaume-Uni",
+            "value": 31,
+            "color": "#585681"
+          },
+          {
+            "label": "France",
+            "value": 22,
+            "color": "#787887"
+          },
+          {
+            "label": "Pays-Bas",
+            "value": 10,
+            "color": "#C867B6"
+          },
+          {
+            "label": "Espagne",
+            "value": 9,
+            "color": "#4A8BD5"
+          },
+          {
+            "label": "Pologne",
+            "value": 10,
+            "color": "#FFF48B"
+          },
+          {
+            "label": "Irlande",
+            "value": 9,
+            "color": "#DFA7D4"
+          },
+          {
+            "label": "Allemagne",
+            "value": 5,
+            "color": "#FFE700"
+          },
+          {
+            "label": "Italie",
+            "value": 3,
+            "color": "#ACCAEC"
+          },
+          {
+            "label": "Portugal",
+            "value": 1,
+            "color": "#9292ae"
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 39,
+            "color": "#585681"
+          },
+          {
+            "label": "Santé & éducation",
+            "value": 18,
+            "color": "#787887"
+          },
+          {
+            "label": "Logistique et locaux d’activité",
+            "value": 18,
+            "color": "#C867B6"
+          },
+          {
+            "label": "Commerces",
+            "value": 13,
+            "color": "#4A8BD5"
+          },
+          {
+            "label": "Hôtels, tourisme & loisirs",
+            "value": 8,
+            "color": "#FFF48B"
+          },
+          {
+            "label": "Résidentiel",
+            "value": 3,
+            "color": "#DFA7D4"
+          },
+          {
+            "label": "Alternatifs",
+            "value": 1,
+            "color": "#FFE700"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.remake.fr/remake-live",
+          "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf"
+        ]
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 7.79
+          },
+          {
+            "year": 2024,
+            "distribution": 7.5
+          },
+          {
+            "year": 2025,
+            "distribution": 7.05
+          }
+        ],
+        "sourceUrl": "https://www.remake.fr/remake-live",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 204.0,
+        "asOf": "2026-09-30",
+        "sourceUrl": "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf"
+      },
+      "conditions": {
+        "minimum": 204.0,
+        "enjoyment": "Premier jour du 4e mois suivant celui de la souscription.",
+        "frequency": "mensuels",
+        "subscriptionFee": 0,
+        "managementFee": 0.0,
+        "managementBasis": "produits locatifs HT et autres produits encaissés",
+        "exit": "5 % TTC du montant remboursé avant 5 ans, sauf exceptions prévues dans la note.",
+        "otherFees": "5 % TTC du prix net vendeur pour les acquisitions et 5 % TTC du montant TTC des travaux.",
+        "sourceUrl": "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 78,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf",
+          "label": "Immeubles"
+        },
+        "occupancy": {
+          "value": 98.81,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut les locaux sous franchise de loyer ; distinct du taux physique. Le nombre de baux n’est pas un nombre de locataires."
+        }
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2023-12-31",
+            "value": 204.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 204.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 204.0
+          },
+          {
+            "asOf": "2026-09-30",
+            "value": 204.0
+          }
+        ],
+        "sourceUrls": [
+          "https://www.remake.fr/wp-content/uploads/2026/08/Rapport-Annuel-Remake-Live-2025-1.pdf",
+          "https://www.remake.fr/wp-content/uploads/2026/11/REMAKE_LIVE_BT_T3-nov-2026.pdf"
+        ],
+        "dateNote": "Prix au 31 décembre du rapport actuellement lié sur la page officielle (exercice 2025), puis prix du bulletin courant. Aucune année intermédiaire non publiée n’est ajoutée."
+      },
+      "collectionStatus": {
+        "status": "success",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12",
+        "internalReviewDue": "2027-02-14",
+        "issuerPublicationDeadline": null,
+        "deadlineBasis": "internal-monitoring-policy"
+      }
+    },
+    {
+      "id": "corum-origin",
+      "name": "CORUM Origin",
+      "sourceUrl": "https://www.corum.fr/nos-scpi/corum-origin",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "Pays-Bas",
+            "value": 28.0
+          },
+          {
+            "label": "Italie",
+            "value": 17.0
+          },
+          {
+            "label": "Irlande",
+            "value": 12.0
+          },
+          {
+            "label": "Espagne",
+            "value": 9.0
+          },
+          {
+            "label": "Finlande",
+            "value": 7.0
+          },
+          {
+            "label": "Belgique",
+            "value": 7.0
+          },
+          {
+            "label": "France",
+            "value": 7.0
+          },
+          {
+            "label": "Allemagne",
+            "value": 5.0
+          },
+          {
+            "label": "Lituanie",
+            "value": 2.0
+          },
+          {
+            "label": "Slovénie",
+            "value": 2.0
+          },
+          {
+            "label": "Portugal",
+            "value": 2.0
+          },
+          {
+            "label": "Estonie",
+            "value": 1.0
+          },
+          {
+            "label": "Lettonie",
+            "value": 1.0
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 60.0
+          },
+          {
+            "label": "Commerces",
+            "value": 24.0
+          },
+          {
+            "label": "Hôtellerie",
+            "value": 8.0
+          },
+          {
+            "label": "Logistique",
+            "value": 4.0
+          },
+          {
+            "label": "Activités",
+            "value": 2.0
+          },
+          {
+            "label": "Santé",
+            "value": 1.0
+          },
+          {
+            "label": "Éducation et loisirs",
+            "value": 1.0
+          }
+        ],
+        "sourceUrls": [
+          "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Origin-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web%20%281%29_0.pdf"
+        ],
+        "dateNote": "Répartitions du bulletin trimestriel officiel : libellés et pourcentages imprimés associés par leurs coordonnées dans le PDF ; totaux contrôlés, aucune estimation des surfaces.",
+        "sha256": "42dc72447853212c97b769ed027c998dd368faf3e73ea5763b3e00a7ae80fb43"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 170,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Origin-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web%20%281%29_0.pdf",
+          "label": "Immeubles"
+        },
+        "tenants": {
+          "value": 444,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Origin-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web%20%281%29_0.pdf",
+          "label": "Locataires"
+        },
+        "occupancy": {
+          "value": 95.48,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Origin-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web%20%281%29_0.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut les locaux sous franchise de loyer ; distinct du taux physique."
+        }
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2021-12-31",
+            "value": 1090.0
+          },
+          {
+            "asOf": "2022-12-31",
+            "value": 1135.0
+          },
+          {
+            "asOf": "2023-12-31",
+            "value": 1135.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 1135.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 1135.0
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20Origin%202025_0.pdf"
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 6.06
+          },
+          {
+            "year": 2024,
+            "distribution": 6.05
+          },
+          {
+            "year": 2025,
+            "distribution": 6.5
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20Origin%202025_0.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 1135.0,
+        "asOf": "2022-04-01",
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20Origin%20%20Note%20d%20information%20%202026.pdf"
+      },
+      "conditions": {
+        "minimum": 1135.0,
+        "enjoyment": "Premier jour du 6e mois suivant la souscription et son règlement.",
+        "frequency": "mensuels",
+        "subscriptionFee": 11.964,
+        "managementFee": 12.4,
+        "managementTax": "TTC",
+        "managementBasis": "produits locatifs HT encaissés et produits financiers nets",
+        "exit": "Prix de retrait égal au prix de souscription diminué de la commission de souscription ; rachat non garanti.",
+        "otherFees": "Commissions possibles lors de la vente des immeubles ; conditions détaillées dans la note d’information.",
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20Origin%20%20Note%20d%20information%20%202026.pdf"
+      },
+      "collectionStatus": {
+        "status": "success",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "corum-xl",
+      "name": "CORUM XL",
+      "sourceUrl": "https://www.corum.fr/nos-scpi/corum-xl",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "Royaume-Uni",
+            "value": 54.0
+          },
+          {
+            "label": "Pologne",
+            "value": 21.0
+          },
+          {
+            "label": "Irlande",
+            "value": 4.0
+          },
+          {
+            "label": "Espagne",
+            "value": 3.0
+          },
+          {
+            "label": "Italie",
+            "value": 3.0
+          },
+          {
+            "label": "Norvège",
+            "value": 2.0
+          },
+          {
+            "label": "Belgique",
+            "value": 1.0
+          },
+          {
+            "label": "Canada",
+            "value": 1.0
+          },
+          {
+            "label": "Portugal",
+            "value": 1.0
+          },
+          {
+            "label": "Allemagne",
+            "value": 1.0
+          },
+          {
+            "label": "Pays-Bas",
+            "value": 9.0
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 55.0
+          },
+          {
+            "label": "Commerces",
+            "value": 18.0
+          },
+          {
+            "label": "Hôtellerie",
+            "value": 14.0
+          },
+          {
+            "label": "Industriel et logistique",
+            "value": 6.0
+          },
+          {
+            "label": "Santé",
+            "value": 4.0
+          },
+          {
+            "label": "Éducation et loisirs",
+            "value": 2.0
+          },
+          {
+            "label": "Parkings",
+            "value": 1.0
+          }
+        ],
+        "sourceUrls": [
+          "https://www.corum.fr/sites/default/files/2026-10/CORUM%20XL%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf"
+        ],
+        "dateNote": "Répartitions du bulletin trimestriel officiel : libellés et pourcentages imprimés associés par leurs coordonnées dans le PDF ; totaux contrôlés, aucune estimation des surfaces.",
+        "sha256": "7033aea37cc61baec474807378399fe47b017fdd20d265891f97a28ad92dd2e3"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 98,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20XL%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Immeubles"
+        },
+        "tenants": {
+          "value": 251,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20XL%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Locataires"
+        },
+        "occupancy": {
+          "value": 95.44,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20XL%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut les locaux sous franchise de loyer ; distinct du taux physique."
+        }
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2021-12-31",
+            "value": 189.0
+          },
+          {
+            "asOf": "2022-12-31",
+            "value": 195.0
+          },
+          {
+            "asOf": "2023-12-31",
+            "value": 195.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 195.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 195.0
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20XL%202025.pdf"
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 5.4
+          },
+          {
+            "year": 2024,
+            "distribution": 5.53
+          },
+          {
+            "year": 2025,
+            "distribution": 5.3
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20XL%202025.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 195.0,
+        "asOf": "2022-06-01",
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20XL%20%20Note%20d%20information%20%202026%20clean.pdf"
+      },
+      "conditions": {
+        "minimum": 195.0,
+        "enjoyment": "Premier jour du 6e mois suivant la souscription et son règlement.",
+        "frequency": "mensuels",
+        "subscriptionFee": 12.0,
+        "managementFee": 12.4,
+        "managementTax": "TTC",
+        "managementBasis": "produits locatifs HT encaissés et produits financiers nets",
+        "exit": "Prix de retrait égal au prix de souscription diminué de la commission de souscription ; rachat non garanti.",
+        "otherFees": "Commissions possibles lors de la vente des immeubles ; conditions détaillées dans la note d’information.",
+        "managementZones": {
+          "euro": 12.4,
+          "outside": 15.9
+        },
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20XL%20%20Note%20d%20information%20%202026%20clean.pdf"
+      },
+      "collectionStatus": {
+        "status": "success",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "corum-eurion",
+      "name": "CORUM Eurion",
+      "sourceUrl": "https://www.corum.fr/nos-scpi/eurion",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "Pays-Bas",
+            "value": 27.0
+          },
+          {
+            "label": "Irlande",
+            "value": 19.0
+          },
+          {
+            "label": "France",
+            "value": 19.0
+          },
+          {
+            "label": "Italie",
+            "value": 14.0
+          },
+          {
+            "label": "Portugal",
+            "value": 8.0
+          },
+          {
+            "label": "Espagne",
+            "value": 6.0
+          },
+          {
+            "label": "Finlande",
+            "value": 6.0
+          },
+          {
+            "label": "Lettonie",
+            "value": 1.0
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 72.0
+          },
+          {
+            "label": "Hôtellerie",
+            "value": 11.0
+          },
+          {
+            "label": "Industriel et logistique",
+            "value": 8.0
+          },
+          {
+            "label": "Commerces",
+            "value": 8.0
+          },
+          {
+            "label": "Éducation et loisirs",
+            "value": 1.0
+          }
+        ],
+        "sourceUrls": [
+          "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Eurion%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf"
+        ],
+        "dateNote": "Répartitions du bulletin trimestriel officiel : libellés et pourcentages imprimés associés par leurs coordonnées dans le PDF ; totaux contrôlés, aucune estimation des surfaces.",
+        "sha256": "e42b7e567b2271db2fab85e07d367eb8f2a26a53eca20f6a8b9fda7160060afa"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 55,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Eurion%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Immeubles"
+        },
+        "tenants": {
+          "value": 131,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Eurion%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Locataires"
+        },
+        "occupancy": {
+          "value": 99.92,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/CORUM%20Eurion%20-%20Fil%20d%27Actualit%C3%A9s%202026-T3-web_0.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut les locaux sous franchise de loyer ; distinct du taux physique."
+        }
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2021-12-31",
+            "value": 204.0
+          },
+          {
+            "asOf": "2022-12-31",
+            "value": 215.0
+          },
+          {
+            "asOf": "2023-12-31",
+            "value": 215.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 215.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 215.0
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20Eurion%202025.pdf"
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 5.67
+          },
+          {
+            "year": 2024,
+            "distribution": 5.53
+          },
+          {
+            "year": 2025,
+            "distribution": 5.73
+          }
+        ],
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-04/Rapport%20annuel%20CORUM%20Eurion%202025.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 215.0,
+        "asOf": "2022-07-01",
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20Eurion%20%20Note%20d%20information%202026%20clean.pdf"
+      },
+      "conditions": {
+        "minimum": 215.0,
+        "enjoyment": "Premier jour du 6e mois suivant la souscription et son règlement.",
+        "frequency": "mensuels",
+        "subscriptionFee": 12.0,
+        "managementFee": 12.4,
+        "managementTax": "TTC",
+        "managementBasis": "produits locatifs HT encaissés et produits financiers nets",
+        "exit": "Prix de retrait égal au prix de souscription diminué de la commission de souscription ; rachat non garanti.",
+        "otherFees": "Commissions possibles lors de la vente des immeubles ; conditions détaillées dans la note d’information.",
+        "sourceUrl": "https://www.corum.fr/sites/default/files/2026-10/Corum%20Eurion%20%20Note%20d%20information%202026%20clean.pdf"
+      },
+      "collectionStatus": {
+        "status": "success",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "transitions-europe",
+      "name": "Transitions Europe",
+      "sourceUrl": "https://www.arkea-reim.com/immobilier/pa_89367/scpi-transitions-europe",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "Espagne",
+            "value": 29.0
+          },
+          {
+            "label": "Allemagne",
+            "value": 22.0
+          },
+          {
+            "label": "Pays-Bas",
+            "value": 11.0
+          },
+          {
+            "label": "Irlande",
+            "value": 10.0
+          },
+          {
+            "label": "Italie",
+            "value": 14.0
+          },
+          {
+            "label": "Pologne",
+            "value": 6.0
+          },
+          {
+            "label": "Belgique",
+            "value": 3.0
+          },
+          {
+            "label": "Suisse",
+            "value": 5.0
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 39.0
+          },
+          {
+            "label": "Commerce",
+            "value": 26.0
+          },
+          {
+            "label": "Logistique",
+            "value": 15.0
+          },
+          {
+            "label": "Life Science",
+            "value": 9.0
+          },
+          {
+            "label": "Hospitalité",
+            "value": 5.0
+          },
+          {
+            "label": "Activité",
+            "value": 4.0
+          },
+          {
+            "label": "Éducation",
+            "value": 2.0
+          }
+        ],
+        "sourceUrls": [
+          "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf"
+        ]
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 8.16
+          },
+          {
+            "year": 2024,
+            "distribution": 8.25
+          },
+          {
+            "year": 2025,
+            "distribution": 7.6
+          }
+        ],
+        "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 202.0,
+        "asOf": "2026-09-30",
+        "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf"
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2023-12-31",
+            "value": 200.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 200.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 202.0
+          }
+        ],
+        "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf"
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 65,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+          "label": "Actifs immobiliers"
+        },
+        "tenants": {
+          "value": 379,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+          "label": "Locataires"
+        },
+        "occupancy": {
+          "value": 97.9,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut les garanties locatives de certaines surfaces vacantes ; distinct du taux physique."
+        }
+      },
+      "conditions": {
+        "minimum": 1010.0,
+        "enjoyment": "Premier jour du 6e mois suivant la souscription.",
+        "frequency": "trimestriels",
+        "subscriptionFee": 10.0,
+        "subscriptionTax": "HT",
+        "subscriptionFeeMax": true,
+        "managementFee": 10.0,
+        "managementTax": "HT",
+        "managementFeeMax": true,
+        "managementBasis": "produits locatifs exigibles et encaissés HT hors charges refacturées et produits financiers nets",
+        "exit": "Prix de retrait minoré de la commission de souscription HT ; rachat soumis aux conditions de liquidité.",
+        "otherFees": "Commissions possibles sur les travaux et cessions ; détail dans la note d’information.",
+        "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+        "sourceUrls": [
+          "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+          "https://www.arkea-reim.com/upload/docs/application/pdf/2022-12/scpi_transitions_europe_-_note_d_information.pdf"
+        ]
+      },
+      "snapshotPublication": {
+        "asOf": "2026-09-30",
+        "periodMonths": 3,
+        "sourceUrl": "https://www.arkea-reim.com/upload/docs/application/pdf/2026-10/te_t3-2026.pdf",
+        "basis": "issuer-linked-bulletin-period",
+        "issuerPublicationDeadline": null
+      },
+      "collectionStatus": {
+        "status": "waiting-publication",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12",
+        "internalReviewDue": "2027-02-14",
+        "issuerPublicationDeadline": null,
+        "deadlineBasis": "internal-monitoring-policy",
+        "publicationPeriodMonths": 3,
+        "accessStatus": "success",
+        "reason": "Current issuer-linked bulletin checked; next reporting period or its normal publication interval pending. Internal review date, no issuer deadline established."
+      }
+    },
+    {
+      "id": "activimmo",
+      "name": "ActivImmo",
+      "sourceUrl": "https://alderan.fr/scpi-activimmo/",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "France",
+            "value": 73.3
+          },
+          {
+            "label": "Espagne",
+            "value": 14.6
+          },
+          {
+            "label": "Italie",
+            "value": 3.8
+          },
+          {
+            "label": "Allemagne",
+            "value": 3.2
+          },
+          {
+            "label": "Pays-Bas",
+            "value": 2.7
+          },
+          {
+            "label": "Irlande",
+            "value": 1.5
+          },
+          {
+            "label": "Portugal",
+            "value": 0.9
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Entrepôt logistique",
+            "value": 55.5
+          },
+          {
+            "label": "Locaux d’activités",
+            "value": 29.6
+          },
+          {
+            "label": "Logistique urbaine",
+            "value": 7.7
+          },
+          {
+            "label": "Transport",
+            "value": 6.5
+          },
+          {
+            "label": "Autres",
+            "value": 0.7
+          }
+        ],
+        "sourceUrls": [
+          "https://alderan.fr/wp-content/uploads/2026/11/BTI-T3-2026-ActivImmo.pdf",
+          "https://alderan.fr/scpi-activimmo/",
+          "https://alderan.fr/wp-content/uploads/2026/11/Repartition_Geographique_T3_2026-02-01.webp"
+        ],
+        "geographyEvidence": {
+          "asOf": "2026-09-30",
+          "sourceUrls": [
+            "https://alderan.fr/scpi-activimmo/",
+            "https://alderan.fr/wp-content/uploads/2026/11/Repartition_Geographique_T3_2026-02-01.webp"
+          ],
+          "basis": "issuer-labelled-geography-market-value",
+          "method": "printed-white-glyphs-tesseract-eng-psm6-and11-agree",
+          "pageSha256": "e801ee867e1b05ed9bb01eb311dc6a00b8a1c89b316f16ce2d8acf9783a8b416",
+          "imageSha256": "6521873838e3afa5fc28fd1859839046d17f2e3a972a2090ca31c34522dac318"
+        }
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 5.52
+          },
+          {
+            "year": 2024,
+            "distribution": 5.5
+          },
+          {
+            "year": 2025,
+            "distribution": 5.49
+          }
+        ],
+        "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/04/20250410-Rapport-annuel-2025-ActivImmo.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 613.5,
+        "asOf": "2026-07-01",
+        "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/07/2026-07-01-Annexe-Note-dinformation-SCPI-ActivImmo-Modification-des-prix-de-part.pdf"
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2023-01-01",
+            "value": 610.0
+          },
+          {
+            "asOf": "2024-01-01",
+            "value": 610.0
+          },
+          {
+            "asOf": "2025-01-01",
+            "value": 610.0
+          },
+          {
+            "asOf": "2026-07-01",
+            "value": 613.5
+          }
+        ],
+        "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/04/20250410-Rapport-annuel-2025-ActivImmo.pdf",
+        "sourceUrls": [
+          "https://alderan.fr/wp-content/uploads/2026/04/20250410-Rapport-annuel-2025-ActivImmo.pdf",
+          "https://alderan.fr/wp-content/uploads/2026/07/2026-07-01-Annexe-Note-dinformation-SCPI-ActivImmo-Modification-des-prix-de-part.pdf"
+        ],
+        "dateNote": "Rapport : prix au 1er janvier de chaque année ; dernière valeur issue de l’annexe tarifaire."
+      },
+      "portfolio": {
+        "occupancy": {
+          "value": 91.5,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/11/BTI-T3-2026-ActivImmo.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Hors développements ; inclut une indemnité de résiliation anticipée. Ce taux n’est pas un taux physique."
+        },
+        "tenants": {
+          "value": 366,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/11/BTI-T3-2026-ActivImmo.pdf",
+          "label": "Locataires"
+        },
+        "buildings": {
+          "value": 179,
+          "asOf": "2025-12-31",
+          "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/04/20250410-Rapport-annuel-2025-ActivImmo.pdf",
+          "label": "Actifs immobiliers"
+        }
+      },
+      "conditions": {
+        "minimum": 613.5,
+        "enjoyment": "Premier jour du 6e mois suivant la souscription et son règlement.",
+        "frequency": "mensuels",
+        "subscriptionFee": 10.6,
+        "subscriptionTax": "HT",
+        "managementFee": 10.0,
+        "managementTax": "HT",
+        "managementBasis": "recettes locatives HT et produits financiers nets",
+        "exit": "Prix de retrait égal au prix de souscription moins la commission de souscription HT ; revente non garantie.",
+        "otherFees": "Commissions complémentaires possibles ; TVA récupérée par la SCPI selon la note d’information.",
+        "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/06/20260427-Note-dinformation-SCPI-ActivImmo-1.pdf",
+        "sourceUrls": [
+          "https://alderan.fr/wp-content/uploads/2026/06/20260427-Note-dinformation-SCPI-ActivImmo-1.pdf",
+          "https://alderan.fr/wp-content/uploads/2026/07/2026-07-01-Annexe-Note-dinformation-SCPI-ActivImmo-Modification-des-prix-de-part.pdf"
+        ]
+      },
+      "snapshotPublication": {
+        "asOf": "2026-09-30",
+        "periodMonths": 3,
+        "sourceUrl": "https://alderan.fr/wp-content/uploads/2026/11/BTI-T3-2026-ActivImmo.pdf",
+        "basis": "issuer-linked-bulletin-period",
+        "issuerPublicationDeadline": null
+      },
+      "collectionStatus": {
+        "status": "waiting-publication",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12",
+        "internalReviewDue": "2027-02-14",
+        "issuerPublicationDeadline": null,
+        "deadlineBasis": "internal-monitoring-policy",
+        "publicationPeriodMonths": 3,
+        "accessStatus": "success",
+        "reason": "Current issuer-linked bulletin checked; next reporting period or its normal publication interval pending. Internal review date, no issuer deadline established."
+      }
+    },
+    {
+      "id": "epargne-pierre",
+      "name": "Épargne Pierre",
+      "sourceUrl": "https://atland-voisin.com/scpi/epargne-pierre/",
+      "checkedAt": "2026-12-12",
+      "snapshot": {
+        "asOf": "2026-09-30",
+        "countries": [
+          {
+            "label": "France",
+            "value": 100
+          }
+        ],
+        "regions": [
+          {
+            "label": "Paris et Île-de-France",
+            "value": 27.14
+          },
+          {
+            "label": "Nord",
+            "value": 12.54
+          },
+          {
+            "label": "Nord-Ouest",
+            "value": 17.59
+          },
+          {
+            "label": "Nord-Est",
+            "value": 13.44
+          },
+          {
+            "label": "Sud-Ouest",
+            "value": 16.34
+          },
+          {
+            "label": "Sud-Est",
+            "value": 12.95
+          }
+        ],
+        "sectors": [
+          {
+            "label": "Bureaux",
+            "value": 46.8
+          },
+          {
+            "label": "Commerces",
+            "value": 28.79
+          },
+          {
+            "label": "Tourisme / Hôtel",
+            "value": 10.44
+          },
+          {
+            "label": "Activités / Entrepôts",
+            "value": 8.21
+          },
+          {
+            "label": "Santé / Education",
+            "value": 5.51
+          },
+          {
+            "label": "Résidentiel / Alternatif",
+            "value": 0.25
+          }
+        ],
+        "sourceUrls": [
+          "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf"
+        ],
+        "dateNote": "Valeurs vénales hors VEFA non livrées ; exposition française détaillée par régions dans le bulletin."
+      },
+      "portfolio": {
+        "buildings": {
+          "value": 417,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+          "label": "Actifs immobiliers"
+        },
+        "tenants": {
+          "value": 762,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+          "label": "Locataires"
+        },
+        "occupancy": {
+          "value": 94.05,
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+          "label": "Taux d’occupation financier",
+          "basis": "Inclut des locaux sous franchise et des locaux non disponibles à la location selon la méthode du bulletin."
+        }
+      },
+      "annual": {
+        "years": [
+          {
+            "year": 2023,
+            "distribution": 5.28
+          },
+          {
+            "year": 2024,
+            "distribution": 5.28
+          },
+          {
+            "year": 2025,
+            "distribution": 5.28
+          }
+        ],
+        "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/05/ATLAND_RA_Epargne_Pierre_2025_OPTI_compresse.pdf",
+        "publication": {
+          "latestPublishedYear": 2025,
+          "expectedYear": 2025,
+          "awaitingPublication": false
+        }
+      },
+      "price": {
+        "value": 20.8,
+        "asOf": "2026-07-01",
+        "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf"
+      },
+      "priceHistory": {
+        "years": [
+          {
+            "asOf": "2023-12-31",
+            "value": 208.0
+          },
+          {
+            "asOf": "2024-12-31",
+            "value": 208.0
+          },
+          {
+            "asOf": "2025-12-31",
+            "value": 208.0
+          },
+          {
+            "asOf": "2026-07-01",
+            "value": 20.8
+          }
+        ],
+        "corporateActions": [
+          {
+            "asOf": "2026-07-01",
+            "ratio": 10,
+            "oldPrice": 208.0,
+            "newPrice": 20.8,
+            "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+            "description": "Division du prix de part par dix le 01/07/2026, avec multiplication par dix des parts détenues : le passage de 208 € à 20,8 € ne représente pas une baisse de valeur du placement."
+          }
+        ],
+        "sourceUrls": [
+          "https://atland-voisin.com/wp-content/uploads/2026/05/ATLAND_RA_Epargne_Pierre_2025_OPTI_compresse.pdf",
+          "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf"
+        ],
+        "dateNote": "Division du prix de part par dix le 01/07/2026, avec multiplication par dix des parts détenues : le passage de 208 € à 20,8 € ne représente pas une baisse de valeur du placement. Les prix antérieurs sont ceux publiés avant cette division."
+      },
+      "conditions": {
+        "minimum": 2080.0,
+        "enjoyment": "Premier jour du mois suivant la souscription et son règlement, pour les souscriptions du 01/02/2026 au 31/12/2026 ; règle habituelle : premier jour du 6e mois.",
+        "frequency": "trimestriels",
+        "subscriptionFee": 12.0,
+        "subscriptionTax": "TTC",
+        "managementFee": 12.0,
+        "managementTax": "TTC",
+        "managementBasis": "recettes brutes encaissées",
+        "exit": "Prix de retrait diminué de la commission de souscription HT ; contrepartie nécessaire et délai de revente non garanti.",
+        "otherFees": "Commissions de cession et de travaux distinctes ; distributions mensuelles annoncées à compter de janvier 2027.",
+        "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+        "sourceUrls": [
+          "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+          "https://atland-voisin.com/scpi/epargne-pierre/"
+        ]
+      },
+      "snapshotPublication": {
+        "asOf": "2026-09-30",
+        "periodMonths": 3,
+        "sourceUrl": "https://atland-voisin.com/wp-content/uploads/2026/10/BPI3T2026-EP-vdef-web-1.pdf",
+        "basis": "issuer-linked-bulletin-period",
+        "issuerPublicationDeadline": null
+      },
+      "collectionStatus": {
+        "status": "waiting-publication",
+        "lastAttemptAt": "2026-12-12",
+        "lastAccessSuccessAt": "2026-12-12",
+        "internalReviewDue": "2027-02-14",
+        "issuerPublicationDeadline": null,
+        "deadlineBasis": "internal-monitoring-policy",
+        "publicationPeriodMonths": 3,
+        "accessStatus": "success",
+        "reason": "Current issuer-linked bulletin checked; next reporting period or its normal publication interval pending. Internal review date, no issuer deadline established."
+      }
+    }
+  ]
+}
