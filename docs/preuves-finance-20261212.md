@@ -1,0 +1,17 @@
+# Vérifications du 12 décembre 2026
+
+## Vanguard E161
+
+[La fiche officielle du 31 octobre](https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf) identifie uniquement IE000VAHT5T0, USD capitalisante. Les deux lignes SIX distinguent VALL(CHF), SEDOL BSKQ8K9 et RIC VALLCHF.S, de VALL en USD, BW9MHM1 et VALL.S. Le libellé imprimé est conservé tel quel. Les sept lignes sont documentées, sans extrapolation de symbole de marché. Le contrat de présentation préexistant retient VGLA Xetra EUR, BW9L7S4 et VGLA.DE. La sélection conserve cette ligne précise lorsqu’elle est documentée. Le test de présentation initial demeure inchangé.
+
+## Enerfip
+
+[Convention en vigueur au 30 novembre](https://www.enerfip.eu/fr/legal/convention-investisseur). Le minimum de dix euros et les deux exceptions d’un euro relatives aux virements entrants de moins de cent euros et aux souscriptions non libérées d’au moins 2 500 euros figurent dans le texte source. Les assertions sur les frais directs et indirects demeurent obligatoires. La date d’effet est lue dans l’en-tête du contrat. Le contrôle de régression compare aussi cette date au dernier état accepté.
+
+## WisdomTree
+
+Le fonds IE00BDVPNG13 présente au 10 décembre un encours de 1 154 682 973 USD sur la page du fonds et de 1 154 683 008 USD dans le répertoire. Les deux observations portent sur le fonds en dollars. Le jeu de test wtai-aum-conflict-20261212.json conserve les deux sources, leur empreinte et le refus. L’état antérieur dans cette capture reproduit le défaut et ne constitue pas une preuve validée d’encours.
+
+Le commit e41a478 avait réintroduit le montant du répertoire lors d’un accès partiel. Le registre de production reprend intégralement la dernière observation non contestée de 41430e8, au 4 décembre, vérifiée le 8. Aucun nouveau contrôle de ce montant n’est revendiqué. Les deux routes du 10 décembre sont mises en quarantaine comme pour IE00BKLF1R75. Seule une observation postérieure qualifiée peut prendre le relais automatiquement.
+
+La fiche officielle de performance, les frais, les pays, les secteurs et les positions sont contrôlés séparément. La composition WTAI au 10 décembre reste celle du répertoire détaillé lorsque les noms et l’ordre coïncident et que les poids de la page sont identiques ou correspondent à l’arrondi à deux décimales. Le rapport conserve les lignes de comparaison. Le collecteur ne lit aucune nouvelle dépendance lors de ce rapprochement. L’empreinte de contrôle de concurrence a été renouvelée, sans modifier les chemins indépendants autorisés.
