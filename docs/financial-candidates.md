@@ -16,7 +16,7 @@ Les caches et artefacts expirent. Une seconde base de données ajouterait un ser
 
 Une action inclut son identifiant, l’ISIN du registre, la place lorsqu’elle existe, le symbole, la devise, la date économique, le prix brut, la méthode et la preuve du collecteur. L’empreinte des fichiers de règles, le commit, le run et sa tentative sont dans la capture. Une VL convertie doit conserver taux, devise native et dates. Un calendrier inclut ses années, sa convention et ses justificatifs. Une composition inclut le livre, les exclusions et la réconciliation. Aucun de ces ensembles n’est reconstruit en mélangeant des morceaux de deux collectes.
 
-SCOPE liste les treize producteurs couverts et leurs registres principaux. Les registres hors clôtures sont des sources de reprise à requalifier par leurs propres producteurs, jamais une autorisation de réimport automatique. Les rapports d’échec détaillés restent dans les artefacts et le moniteur. Aucune extension aux traitements à jeton en lecture seule, au service privé, au Radar ou aux investisseurs. Une interruption avant le point de capture impose une nouvelle collecte.
+SCOPE liste les quatorze producteurs couverts et leurs registres principaux. Les registres hors clôtures sont des sources de reprise à requalifier par leurs propres producteurs, jamais une autorisation de réimport automatique. Les rapports d’échec détaillés restent dans les artefacts et le moniteur. Aucune extension aux traitements à jeton en lecture seule, au service privé, au Radar ou aux investisseurs. Une interruption avant le point de capture impose une nouvelle collecte.
 
 ## Exploitation et retour arrière
 
@@ -25,3 +25,7 @@ Dans Actions, consulter Preserve financial candidates outside Pages. Contrôler 
 Seuls les fichiers suivis et modifiés sont conservés, avec plafond de 32 Mo par fichier et déduplication Git. Les entrées admissibles expirées disparaissent de la sélection au passage suivant. Les anciens commits restent récupérables. Examiner le volume tous les trimestres, garder au moins un exercice complet de preuves et les commits requis par une publication ou une investigation. Aucune purge destructive automatique. Toute rotation de branche nécessite vérification d’une archive récupérable et revue distincte. En cas de retour arrière, désactiver les deux variables, laisser finir les validations engagées et revenir par PR sur le code sans modifier l’historique financier.
 
 Le résumé du moniteur programmé distingue la dernière capture de chaque producteur, le registre à la révision inspectée sur master et le manifeste public. Une différence de contenu ne prouve pas une perte, par exemple si master est plus récent. Les registres absents du manifeste public restent non vérifiables. Les dates de revue ne sont pas toutes bloquantes.
+
+### Collecte partielle des expositions
+
+La capture exposure-expansion conserve le registre après application des seules fiches qualifiées. En cas de refus, la fiche antérieure reste datée et le résultat de collecte signale le défaut. Ce registre mixte reste en quarantaine. Le validateur normal vérifie ensuite le plan des instruments, les résultats individuels, les dates et l’identité des fiches inchangées avant le build. Le rapport de collecte demeure dans les artefacts du run. Aucun encours contesté ne doit être reconstruit à partir du registre.

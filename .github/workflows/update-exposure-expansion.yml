@@ -77,6 +77,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       collection_failed: ${{ steps.collect.outcome == 'failure' }}
     steps:
@@ -115,6 +116,13 @@ jobs:
           else
             python scripts/collect_exposure_expansion.py --apply --report "$RUNNER_TEMP/exposure-expansion.json"
           fi
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/financial_candidates.py exposure-expansion
       - name: Validate expanded exposures
         run: bash scripts/validate-exposure-publication.sh validate
       - name: Verify DCA holdings in browser
@@ -165,4 +173,14 @@ jobs:
     steps:
       - run: |
           echo 'ETF exposure collection incomplete; previous validated observations preserved.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

@@ -19,6 +19,7 @@ EQUITIES = 'src/data/global-equities.json'
 CONFIG = 'scripts/monthly-automation.json'
 POLICY = 'src/data/freshness-policy.json'
 SCOPE = {
+    'exposure-expansion': ['exposure-etf-expansion-records'],
     'publication': ['anniversary-levels', 'anniversary-index-history', 'purchasing-power-observations'],
     'pilot': ['automated-etf', 'automated-indices', 'annual-fx', 'official-performance-currencies'],
     'economic-data': ['automated-economic'],

@@ -39,3 +39,14 @@ class Producers(unittest.TestCase):
                           "(vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')"):
                 self.assertIn(guard, matches[0])
             self.assertNotIn("RECOVER_EQUITY_CLOSES: true", matches[0])
+
+class ExposureCapture(unittest.TestCase):
+    def test_partial_exposure_is_saved_before_global_validation(self):
+        from pathlib import Path
+        text = Path('.github/workflows/update-exposure-expansion.yml').read_text()
+        capture = text.index('run: python3 scripts/financial_candidates.py exposure-expansion')
+        self.assertLess(text.index('collect_exposure_expansion.py --apply'), capture)
+        self.assertLess(capture, text.index('bash scripts/validate-exposure-publication.sh validate'))
+        self.assertIn('candidate_status: ${{ steps.candidates.outcome }}', text)
+        self.assertIn("needs.refresh.outputs.collection_failed == 'true'", text)
+        self.assertEqual(watch.SCOPE['exposure-expansion'], ['exposure-etf-expansion-records'])
