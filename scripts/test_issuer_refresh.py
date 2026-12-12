@@ -47,6 +47,21 @@ class IssuerRefreshTests(unittest.TestCase):
         self.assertEqual(result['performance']['years'], {'2024': 10, '2025': 10})
         self.assertEqual(result['characteristics']['inceptionDate'], '2023-10-31')
 
+    def test_em_value_published_subindustries_are_scoped_to_the_verified_product(self):
+        names = ['Brewers', 'Air Freight & Logistics', 'Diversified Banks']
+        weights = [0.77, 0.18, 99.05]
+        share = {'isin': 'IE00BG0SKF03', 'productId': 297452, 'currency': 'USD',
+                 'sourceUrl': 'https://www.blackrock.com/', 'characteristics': {'distribution': 'Accumulating'},
+                 'sectors': {'asOf': '2026-12-10', 'rows': [
+                     {'name': n, 'weightPct': w} for n, w in zip(names, weights)]}}
+        report = {'checkedAt': '2026-12-12', 'shares': [share]}
+        rows = merge_collection(report, {}, {})[share['isin']]['sectors']['rows']
+        self.assertEqual([row['label'] for row in rows[:2]], names[:2])
+        self.assertEqual([row['weightPct'] for row in rows], weights)
+        share['provider'] = 'Other'
+        with self.assertRaisesRegex(ValueError, 'Unknown issuer sector'):
+            merge_collection(report, {}, {})
+
     def test_state_street_corporate_bond_agency_keeps_published_weight(self):
         isin = 'IE00B3T9LM79'
         share = {
