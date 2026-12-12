@@ -1,3 +1,4 @@
+import { publicationIssue } from '../src/pages/investor-portfolio/eligibility.js'
 // Real UI downloads for every available investor, against a built or public site.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -25,7 +26,7 @@ try {
  const reviews=await (await fetch(base+'data/investors/review-metadata.json')).json()
  page.on('pageerror',error=>errors.push(error.message))
  for(const width of baseline ? [1440] : [1440,390,320]) {
-  await page.setViewportSize({width,height:1000});await page.goto(base+'portefeuilles-investisseurs')
+  await page.setViewportSize({width,height:1000});await page.goto(base+'portefeuilles-investisseurs?investorRender=legacy')
   for(const [slug] of INVESTORS) {
    const payload=await(await fetch(base+`data/investors/${slug}.json?visual=${Date.now()}`)).json(),portfolio=normalizePortfolio(payload)
    await choose(page.getByLabel('Choisir un investisseur'),slug)
@@ -34,7 +35,7 @@ try {
    const report={slug,width,investor:portfolio.identity.displayName,entity:portfolio.identity.entityName,period:portfolio.snapshot.periodEnd,
     review:reviews.find(row=>row.data.identity.slug===slug),source:portfolio.sourceUrl}
    if(width<700)await page.getByRole('button',{name:'Aperçu',exact:true}).click()
-   if (!baseline && !portfolio.problem) {
+   if (!baseline && !publicationIssue(portfolio)) {
     const copy = editorialCopy(portfolio)
     assert.equal(copy.status, 'reviewed', slug)
     report.shortLength = parseTweet(copy.short).weightedLength
@@ -45,14 +46,10 @@ try {
     await short.locator('summary').click()
    }
    const downloadButton=page.getByRole('button',{name:'⬇️ Télécharger le PNG',exact:true})
-   if(portfolio.problem) {
+   if(publicationIssue(portfolio)) {
     assert(await downloadButton.isDisabled());
-    if(process.env.INVESTOR_FULL_ZIPS==='1'){
-     await page.getByRole('tab',{name:'Texte',exact:true}).click()
-     const [zip]=await Promise.all([page.waitForEvent('download',{timeout:180000}),page.getByRole('button',{name:'Télécharger les PNG détaillés (ZIP)',exact:true}).click()])
-     await zip.saveAs(`${out}/${slug}-details-${width}.zip`)
-    }
-    results.push({...report,status:'incomplete',problem:portfolio.problem})
+    assert(await page.getByRole('button',{name:'Télécharger les PNG détaillés (ZIP)',exact:true}).isDisabled())
+    results.push({...report,status:'incomplete',problem:publicationIssue(portfolio)})
    } else {
     const path=`${out}/${slug}-${width}.png`
     assert(!await page.getByLabel('Positions du visuel',{exact:true}).innerText().then(text=>text.includes('unité ?')||text.includes('devise inconnue')),`${slug}: qualified aggregate must retain its currency/unit`)
@@ -135,3 +132,5 @@ try {
  await writeFile(`${out}/results.json`,JSON.stringify({base,checkedAt:new Date().toISOString(),results,errors},null,2))
  await browser.close()
 }
+
+if (!baseline) await import('./test-investor-d4-ui.mjs')

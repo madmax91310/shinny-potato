@@ -154,3 +154,4 @@ let found=false
 for(let offset=8;offset<attributed.length;){const size=attributed.readUInt32BE(offset),type=attributed.toString('ascii',offset+4,offset+8),content=attributed.subarray(offset+8,offset+8+size)
  if(type==='iTXt'){found=true;assert.equal(content.toString('utf8'),'Description\0\0\0\0\0{"author":"Créateur","license":"CC0"}');assert.equal(attributed.readUInt32BE(offset+8+size),zlib.crc32(attributed.subarray(offset+4,offset+8+size)))}offset+=size+12}
 assert(found)
+import './test-investor-d4.mjs'
