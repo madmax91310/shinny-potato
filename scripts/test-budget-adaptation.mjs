@@ -95,3 +95,23 @@ assert(!staleBudgetText(unchanged), 'Un classement interne seul ne change pas le
 const invalid = structuredClone(unchanged)
 invalid.story.context.currency = 'invalid'
 assert.throws(() => parseBudgetBackup(JSON.stringify(invalid)), /invalides/)
+
+// Seule l’ancienne copie documentaire intacte peut être corrigée automatiquement.
+const stock = example('Quentin')
+const envelope = draft => draft.profile.expenses.find(row => row.amount === 110)
+const reload = draft => refreshBudgetDraft(parseBudgetBackup(JSON.stringify(draft)).drafts[0])
+assert.match(envelope(reload(stock)).label, /sport/)
+assert.doesNotMatch(buildBudgetLedger(stock.profile), /téléphone/i)
+const oldCopy = structuredClone(stock)
+envelope(oldCopy).label = 'Transports, assurances, téléphone et abonnements'
+oldCopy.text = 'Ma rédaction personnelle.'
+const migrated = reload(reviewedStory(oldCopy))
+assert.match(envelope(migrated).label, /sport/)
+assert.equal(migrated.text, oldCopy.text)
+assert(staleBudgetText(migrated))
+assert.deepEqual(envelope(reload(migrated)), envelope(migrated))
+const privateCopy = structuredClone(oldCopy)
+delete privateCopy.profile.provenance
+assert.deepEqual(envelope(reload(privateCopy)), envelope(oldCopy))
+envelope(oldCopy).label = 'Mon forfait et mes trajets'
+assert.deepEqual(envelope(reload(oldCopy)), envelope(oldCopy))

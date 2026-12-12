@@ -205,8 +205,8 @@ assert.match(buildBudgetLedger(zoeScope), /Courses alimentaires : 130/)
 assert.equal(analyzeBudget(publicProfile('Mathieu')).balance, -40)
 assert.equal(analyzeBudget(hugo).balance, -4.99)
 assert.equal(analyzeBudget(publicProfile('Séverine')).balance, 1)
-assert.match(planSocialBudget(publicProfile('Séverine')).balanceText, /^≈ 0\s€$/)
-assert.match(buildBudgetLedger(publicProfile('Séverine')), /≈ 0\s€/)
+assert.match(planSocialBudget(publicProfile('Séverine')).balanceText, /^1\s€$/)
+assert.match(buildBudgetLedger(publicProfile('Séverine')), /Reste après versements : 1\s€ \/ mois/)
 assert.equal(planSocialBudget(publicProfile('Marc')).showAllocation, false)
 
 // D is the default export. Keep the legacy checks above for the rollback build.

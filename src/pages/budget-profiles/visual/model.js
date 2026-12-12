@@ -1,4 +1,3 @@
-import { budgetExpenseLabel } from '../imageLabel.js'
 import { BUDGET_PROFILES } from '../data.js'
 import {
   analyzeBudget,
@@ -61,11 +60,6 @@ export function budgetImageModel(profile) {
     available - transfers !== balance
   )
     throw new Error('Les montants du budget ne se réconcilient pas. Vérifie les lignes avant l’export.')
-  // Public shorthand for this combined envelope otherwise substitutes phone for sport.
-  for (const r of expenseRows) {
-    const source = profile.expenses[r.sourceIndex].label
-    if (catalogue) r.label = budgetExpenseLabel(source, r.label)
-  }
   const forecast =
     budgetQualification(profile) || (participant && / · Budget prévu$/i.test(profile.job) ? 'Budget prévu' : '')
   return {

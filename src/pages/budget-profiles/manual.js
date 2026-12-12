@@ -1,4 +1,3 @@
-import { budgetExpenseLabel } from './imageLabel.js'
 import { EXPENSE_CATEGORIES } from './data.js'
 import { budgetPublicBasis, budgetQualification } from './presentation.js'
 import { monthlyProvision } from './row-input.js'
@@ -45,7 +44,6 @@ export function adaptBudget(record, id) {
     return { ...structuredClone(record), profile: { ...structuredClone(record.profile), id, provenance: copy.profile.provenance } }
   }
   copy.profile.incomeNote = ''
-  copy.profile.expenses.forEach((row, i) => { row.label = budgetExpenseLabel(record.profile.expenses[i].label, row.label) })
   const draft = reviewedStory({ ...copy, text: record.text, edited: true })
   return staleBudgetText(record) ? { ...draft, textFinance: '' } : draft
 }
