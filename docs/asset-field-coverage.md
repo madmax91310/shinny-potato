@@ -15,7 +15,7 @@ Les états décrivent les observations enregistrées, pas une garantie réseau. 
 | Distribution | 282/286 | 282 | 0 | 0 |
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
-| Cotations | 282/286 | 281 | 1 | 0 |
+| Cotations | 282/286 | 282 | 0 | 0 |
 | Éligibilité PEA | 259/286 | 259 | 0 | 0 |
 | Couverture de change | 282/286 | 282 | 0 | 0 |
 
