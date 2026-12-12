@@ -25,8 +25,9 @@ INDEPENDENT = {'src/data/anniversary-levels.json',
 CUSTOM_COLLECTOR = 'scripts/collect_exposure_expansion.py'
 # The collector checks the publication fallback before staging its record.
 # The check only reads the collected receipts, the original record and issuer
-# routes. The independent paths above are still outside acquisition.
-CUSTOM_SHA256 = '2046cf90b4d451b33617334ecf96c41e8be6f50d296357b9c512d24521073b37'
+# routes. Precision reconciliation reads only the two in-memory records.
+# The independent paths above are still outside acquisition.
+CUSTOM_SHA256 = '24e0cf80b2b2ab67e2f678a7ffa28202bdf72ca51a815da17b22e76535cbe605'
 
 
 def git_bytes(root, ref, path):
@@ -184,11 +185,48 @@ def qualified_pdf_with_retained_allocations(row, outcome, configured, checked, p
     return record.get('characteristicChecks') == {'terPct': expected_check}
 
 
-def qualified_battery_fields(row, outcome, configured, checked, previous):
+RANKINGS = ('countries', 'sectors', 'holdings')
+
+
+def prefer_precise_rankings(candidate, previous):
+    """Keep the original API receipt when the page only rounds the very same book."""
+    if candidate.get('isin') != 'IE00BDVPNG13':
+        return
+    record = candidate['record']
+    for key in RANKINGS:
+        old, new = previous.get(key, {}), record.get(key, {})
+        if (old.get('rankClassificationID') is not None and
+                old.get('asOf') == new.get('asOf') and old != new):
+            candidate.setdefault('pageRankings', {})[key] = new
+            record[key] = old
+
+
+def corroborates_precise_book(old, page_field, configured):
+    if (not old.get('rows') or old.get('basis') != 'fund' or page_field.get('basis') != 'fund'
+            or old.get('asOf') != page_field.get('asOf')
+            or old.get('identitySourceUrl') != configured['factsheetUrl']
+            or not re.fullmatch('[a-f0-9]{64}', str(old.get('sha256')))
+            or len(old['rows']) != len(page_field.get('rows', []))):
+        return False
+    for prior, shown in zip(old['rows'], page_field['rows']):
+        if (not prior.get('name') or prior['name'] != shown.get('name')
+                or type(prior.get('weightPct')) not in (int, float)
+                or type(shown.get('weightPct')) not in (int, float)
+                or shown['weightPct'] not in (prior['weightPct'], round(prior['weightPct'], 2))):
+            return False
+    return True
+
+
+def qualified_wisdomtree_fields(row, outcome, configured, checked, previous):
     """No AUM fallback. Only fresh independent issuer fields after a proven disagreement."""
-    if (configured.get('isin') != 'IE00BKLF1R75' or configured.get('parser') != 'wisdomtree-html'
+    if (configured.get('isin') not in {'IE00BKLF1R75', 'IE00BDVPNG13'} or configured.get('parser') != 'wisdomtree-html'
             or outcome.get('status') != 'failed' or outcome.get('field') != 'aum'
             or outcome.get('operationAttempted') is not True or outcome.get('sourceAttempted') is False):
+        return False
+    isin = configured['isin']
+    if (row.get('isin') != isin or outcome.get('instrument', isin) != isin
+            or previous.get('productId') != isin or previous.get('currency') != 'USD'
+            or previous.get('provider') != 'WisdomTree'):
         return False
     errors = row.get('collectionErrors', [])
     if (len(errors) != 1 or errors[0].get('field') != 'aum' or errors[0].get('phase') != 'validation'
@@ -219,8 +257,20 @@ def qualified_battery_fields(row, outcome, configured, checked, previous):
             or record.get('provider') != previous.get('provider')):
         return False
     day = checked.date().isoformat()
-    for key in ('countries','sectors','holdings','characteristics','performance'):
+    supplementary = row.get('pageRankings', {})
+    if supplementary and (isin != 'IE00BDVPNG13' or not set(supplementary) <= set(RANKINGS)):
+        return False
+    for key in (*RANKINGS, 'characteristics', 'performance'):
         field = record.get(key, {})
+        if key in supplementary:
+            if (field != previous.get(key)
+                    or not corroborates_precise_book(field, supplementary[key], configured)):
+                return False
+            field = supplementary[key]
+        elif (isin == 'IE00BDVPNG13' and key in RANKINGS
+              and previous.get(key, {}).get('rankClassificationID') is not None
+              and field.get('asOf') == previous[key]['asOf'] and field != previous[key]):
+            return False
         if (field.get('checkedAt') != day or not field.get('asOf')
                 or not previous.get(key, {}).get('asOf', '') <= field['asOf'] <= day):
             return False
@@ -238,7 +288,7 @@ def qualified_battery_fields(row, outcome, configured, checked, previous):
 
 def qualified_publication_fallback(row, outcome, configured, checked, previous):
     return (qualified_transport_fallback(row, outcome, configured, checked)
-            or qualified_battery_fields(row, outcome, configured, checked, previous)
+            or qualified_wisdomtree_fields(row, outcome, configured, checked, previous)
             or qualified_pdf_with_retained_allocations(row, outcome, configured, checked, previous))
 
 

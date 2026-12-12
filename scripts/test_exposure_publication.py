@@ -353,6 +353,36 @@ class MixedWisdomTreePublication(unittest.TestCase):
 
 
 
+class WisdomTreeAIIsolation(unittest.TestCase):
+ def test_precise_book_and_failed_aum_survive_independent_renewal(self):
+  proof=json.loads((ROOT/'scripts/fixtures/wtai-aum-conflict-20261212.json').read_text())
+  row,previous=proof['row'],proof['previous']
+  share=next(x for x in json.loads((ROOT/'scripts/exposure-etf-expansion.json').read_text())['instruments']
+             if x['isin']==row['isin'])
+  def accept(candidate):
+   return publication.qualified_publication_fallback(candidate,proof['outcome'],share,
+      dt.datetime.fromisoformat(proof['checkedAt']),previous)
+  self.assertFalse(accept(row))
+  publication.prefer_precise_rankings(row, previous)
+  self.assertTrue(accept(row))
+  self.assertEqual(proof['outcome']['status'],'failed')
+  self.assertEqual(row['record']['aum'],previous['aum'])
+  self.assertNotEqual(row['record']['characteristics'],previous['characteristics'])
+  for field in publication.RANKINGS:
+   self.assertEqual(row['record'][field],previous[field])
+  for change in (lambda r:r['record']['aum'].update(amount=1),
+                 lambda r:r['record']['performance'].update(years={}),
+                 lambda r:r['pageRankings']['sectors']['rows'][0].update(weightPct=1),
+                 lambda r:r['pageRankings']['countries']['rows'].pop(),
+                 lambda r:r['pageRankings']['holdings'].update(asOf='2026-12-11'),
+                 lambda r:r['record']['holdings'].update(checkedAt='2026-12-13'),
+                 lambda r:r.update(isin='IE00BKLF1R75'),
+                 lambda r:r['sourceAttempts'][0]['comparison']['directory'].update(scope='share')):
+   altered=copy.deepcopy(row)
+   change(altered)
+   self.assertFalse(accept(altered))
+
+
 class BatteryAumIsolation(unittest.TestCase):
  def test_only_independent_battery_fields_can_move(self):
   import copy, datetime, json
