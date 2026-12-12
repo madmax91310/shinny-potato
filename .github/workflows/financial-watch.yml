@@ -1,0 +1,33 @@
+name: Surveillance financière
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/financial-watch.yml'
+      - 'scripts/*financial-watch.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+      - run: node scripts/test-financial-watch.mjs
+      - name: Diagnostic des preuves et des échéances
+        env:
+          GH_TOKEN: ${{ github.event_name == 'schedule' && github.token || '' }}
+          CANDIDATES: ${{ vars.FINANCIAL_CANDIDATES }}
+        run: node scripts/financial-watch.mjs >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.0
+        with:
+          name: surveillance-financiere
+          path: financial-watch.json
+          retention-days: 7
