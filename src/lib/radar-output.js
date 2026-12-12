@@ -46,5 +46,6 @@ export function classifySignal(event) {
 // Keep history accessible, never upgrade an archived or unqualified signal via the score.
 export function editorialOutput(event) {
   if (event.backfill || event.migratedEditorial || event.parserMigration || event.radarDecision?.silent) return false
+  if (['confirmed-return','official-confirmation'].includes(event.radarDecision?.transition) && classifySignal(event).reason === 'same-content') return true
   return classifySignal(event).category === 'candidate'
 }

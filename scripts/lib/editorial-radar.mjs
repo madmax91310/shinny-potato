@@ -59,12 +59,13 @@ export function displayValue(value, unit = '') {
 function makeEvent(before, after, detectedAt, kind = 'change') {
   const isPublication = after.rule === 'publication' && (before?.period !== after.period || Boolean(before?.publicationId && after.publicationId && before.publicationId !== after.publicationId))
   const id = digest({ key: observationKey(after), ...(after.fact ? {fact:after.fact} : {}),
+    ...(after.confirmedAt || after.evidenceLevel === 'official' ? {confirmation:after.confirmedAt,level:after.evidenceLevel,document:after.sourceUrl,publication:after.publishedAt} : {}),
     ...(after.effectiveAt && before?.effectiveAt && after.effectiveAt!==before.effectiveAt ? {effectiveAt:after.effectiveAt} : {}), ...(after.publicationId ? { publicationId: after.publicationId } : {}), before: before?.value ?? null, after: after.value, beforePeriod: before?.period ?? null, afterPeriod: after.period })
   const beforeText = before ? displayValue(before.value, after.unit) : 'Pas encore suivi'
   const afterText = displayValue(after.value, after.unit)
   const purchasing = after.family === 'pouvoir-achat'
   const metadata = purchasing ? Object.fromEntries(['topic', 'topicLabel', 'publisher', 'status', 'statusEvidence', 'summary', 'publishedAt', 'publicationId', 'evidence', 'factType'].map(key => [key, after[key] ?? ''])) : Object.fromEntries(['compositionEvidence', 'compositionEventKey', 'sourceDeclaredPublicationDate', 'publicationDateNote', 'housing', 'qualification', 'extraction', 'dossierKey', 'relationship', 'productDossiers', 'supportingCalendarEvidence', 'exposureKey', 'launchDetails', 'products', 'announcementEvidence', 'calendarEvidence', 'evidence', 'publicationId', 'publishedAt', 'referencePeriod', 'population', 'populationScope', 'topic', 'summary', 'publisher', 'factType', 'backfill', 'documentUrl', 'documentCheckedAt', 'documentHash'].filter(key => after[key] !== undefined).map(key => [key, after[key]]))
-  for (const key of ['fact','sourceId','actorId','sourceHash','recurringPromotion','originalPublishedAt','independenceKey','analysisContribution','dossierKey','relationship','productDossiers','qualification','extraction','supportingDocuments','supportingCalendarEvidence','changeEvidence','housing','announcedProductCount','conditions','correctionPublishedAt','referencePeriod','populationScope','evidenceLevel','sources','effectiveAt','promotionEndsAt','eventKey','correctionOf','backfill']) if (after[key] !== undefined) metadata[key] = after[key]
+  for (const key of ['confirmedAt','fact','sourceId','actorId','sourceHash','recurringPromotion','originalPublishedAt','independenceKey','analysisContribution','dossierKey','relationship','productDossiers','qualification','extraction','supportingDocuments','supportingCalendarEvidence','changeEvidence','housing','announcedProductCount','conditions','correctionPublishedAt','referencePeriod','populationScope','evidenceLevel','sources','effectiveAt','promotionEndsAt','eventKey','correctionOf','backfill']) if (after[key] !== undefined) metadata[key] = after[key]
   if(before && kind!=='new' && !isPublication && !after.factType && before.scope===after.scope && (before.unit??'')===(after.unit??'') && typeof before.value===typeof after.value && ['number','boolean'].includes(typeof after.value) && before.value!==after.value && /^(ter|pea|fee|rate|profile:|top10|countries:|sectors:)/.test(after.field) && (!datedEtfSnapshot(after)||before.period!==after.period))metadata.financialChangeEvidence={version:1,scope:after.scope,unit:after.unit??'',before:before.value,after:after.value,beforeCheckedAt:before.checkedAt,observedAt:after.checkedAt,beforeSourceUrl:before.sourceUrl,sourceUrl:after.sourceUrl,beforeHash:digest(before),afterHash:digest(after)}
   if (before?.effectiveAt && after.effectiveAt && compareDates(before.effectiveAt,after.effectiveAt)) metadata.beforeEffectiveAt = before.effectiveAt
   if (after.parserMigration) metadata.migratedEditorial=true
@@ -188,7 +189,9 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
     // is conflicting evidence. Keep the last accepted observation for review.
     const roundTrip = latest && !replicationEquivalent(latest, after) && !same(latest.value, after.value) && state.events.some(event =>
       observationKey(event) === key && event.beforePeriod === after.period && event.period === after.period && same(event.before, after.value) && !replicationWordingEvent(event))
-    if (roundTrip) {
+    const datedConfirmation = after.confirmedAt || (after.evidenceLevel === 'official' && after.publishedAt)
+    const previousProof = latest?.confirmedAt || latest?.publishedAt || latest?.checkedAt
+    if (roundTrip && !(Date.parse(datedConfirmation) > Date.parse(previousProof) && Date.parse(datedConfirmation) <= +now)) {
       issues.push({ family: after.family, entity: after.entity, reason: `Valeur contradictoire pour la même période : ${after.fieldLabel}. Dernière observation conservée.` })
       continue
     }
@@ -226,7 +229,10 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
       state.anchors[key] = after
       continue
     }
-    const newStage = after.fact && stable(before.fact) !== stable(after.fact) ||
+    const newEvidence = after.confirmedAt && after.confirmedAt !== before.confirmedAt ||
+      after.evidenceLevel === 'official' && (before.evidenceLevel !== 'official' ||
+        after.sourceUrl !== before.sourceUrl || after.publishedAt !== before.publishedAt)
+    const newStage = newEvidence || after.fact && stable(before.fact) !== stable(after.fact) ||
       after.effectiveAt && before.effectiveAt && Date.parse(before.effectiveAt) !== Date.parse(after.effectiveAt)
     if (!newStage && !meaningful(before, after)) continue
     const event = makeEvent(before, after, stamp)

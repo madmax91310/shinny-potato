@@ -20,7 +20,13 @@ assert.deepEqual(simulateDelivery(journal),[])
 for (const row of history) {
   const now = new Date(row.detectedAt)
   const d = journal.find(r=>r.signalId===row.id)
-  if (['ter','fees:etfTrade'].includes(row.field) && row.kind==='change') assert.equal(d.silent,false)
+  if (row.id === '0862ef590bd97645ff84caae') {
+    // Collected twice, without a dated fee notice. Keep the candidate under review.
+    assert.equal(d.category,'candidate')
+    assert.equal(d.transition,'verify-return')
+    assert.equal(d.exclusion,'older-version')
+    assert(d.silent)
+  } else if (['ter','fees:etfTrade'].includes(row.field) && row.kind==='change') assert.equal(d.silent,false)
   if (row.field.startsWith('sectors:') || row.announcementEvidence?.type==='trading') {
     assert.equal(d.silent,true)
     assert.deepEqual(notifiableEvents([row]),[])
@@ -163,3 +169,113 @@ assert.equal(run({fact:{...fact,product:'PER'},publishedAt:null}).originalPublis
 assert.equal(run({fact:{...fact,action:'listing'}}).exclusion,'listing-without-fr-impact')
 assert.equal(run({fact:{...fact,action:'listing',frenchImpact:true}}).silent,false)
 console.log('Radar lot 1: historical projections, reconstructed copy, synthetic collection and independent facts passed.')
+
+// A verified occurrence is different from the content signature.
+for (const [field,firstValue,secondValue] of [
+  ['ter',.2,.15],['rate',2,3],['pea',true,false],['contract','available','suspended'],
+  ['contract','free','paid'],['contract','promotion','expired']
+]) {
+  const local = {}
+  const change = (before,after,date,extra={}) => decide(local,{
+    id:date,sourceUrl:'https://issuer.example/notice',field,before,after,
+    evidenceLevel:'official',publishedAt:date,...extra
+  },new Date(date))
+  const jan = change(null,firstValue,'2026-01-01')
+  const mar = change(firstValue,secondValue,'2026-03-01')
+  for (const patch of [{publishedAt:null},{publishedAt:'2026-01-01'},{parserMigration:true},{backfill:true},
+    {publishedAt:null,checkedAt:'2026-06-01',period:'2026-06-01'}]) {
+    const cache = change(secondValue,firstValue,'2026-06-01',patch)
+    assert(cache.silent)
+    assert.equal(local[jan.subjectId].current,mar.version)
+  }
+  const sep = change(secondValue,firstValue,'2026-09-01')
+  assert.equal(sep.transition,'confirmed-return')
+  assert(!sep.silent)
+  assert.notEqual(sep.deliveryKey,jan.deliveryKey)
+  assert.equal(change(secondValue,firstValue,'2026-09-01').exclusion,'duplicate')
+  assert.equal(change(firstValue,secondValue,'2026-10-01').transition,'confirmed-return')
+  assert(change(secondValue,firstValue,'2026-11-01',{recurringPromotion:true}).silent)
+}
+const pendingReturn = advance(comparison.state,[{...sample,period:'2026-10-10'}])
+assert.equal(pendingReturn.decisions[0].transition,'verify-return')
+const restored = advance(pendingReturn.state,[{...sample,period:'2026-10-10',confirmedAt:'2026-10-10T12:00:01Z'}],
+  {now:new Date('2026-10-10T12:01Z')})
+assert.equal(restored.candidates.length,1)
+assert(editorialOutput(restored.candidates[0]))
+assert.equal(restored.decisions[0].transition,'confirmed-return')
+
+for (const initial of ['journalistic','rumour']) {
+  const local = {}
+  const report = (hour,patch={},baseline) => {
+    const time = new Date(Date.UTC(2026,9,10,hour))
+    return decide(local,{...event,id:String(hour),publishedAt:time.toISOString(),
+      evidenceLevel:'official',...patch},time,baseline)
+  }
+  const press = report(8,{evidenceLevel:initial,sourceUrl:'https://media.example/pea'})
+  assert.equal(report(9,{evidenceLevel:'journalistic'}).exclusion,'duplicate')
+  const bank = report(10)
+  assert.equal(bank.transition,'official-confirmation')
+  assert.equal(bank.subjectId,press.subjectId)
+  assert.equal(bank.originalPublishedAt,press.originalPublishedAt)
+  assert(!bank.silent)
+  assert.equal(report(11,{sourceUrl:'https://regulator.example/pea'}).exclusion,'duplicate')
+  assert.equal(local[bank.subjectId].proofs.length,4)
+  assert.equal(report(12).exclusion,'duplicate')
+  const tariff = report(14,{fact:{...fact,value:{open:true,price:1}}})
+  assert.equal(tariff.subjectId,press.subjectId)
+  assert(!tariff.silent)
+  assert.equal(report(15,{fact:{...fact,stage:'available',value:{open:true,price:1}}}).silent,false)
+}
+for (const extra of [{denied:true},{frenchImpact:true},{value:{pea:true}}]) {
+  const local = {}
+  const rumor = decide(local,{...event,evidenceLevel:'rumour'},now,'migration')
+  const confirmation = decide(local,{...event,id:'bank',publishedAt:'2026-10-10',
+    evidenceLevel:'official',fact:{...fact,...extra}},now)
+  assert.equal(confirmation.subjectId,rumor.subjectId)
+  assert(!confirmation.silent)
+  assert.notEqual(confirmation.version,rumor.version)
+}
+const migratedTopics = {}
+decide(migratedTopics,{...event,evidenceLevel:'journalistic'},now,'migration')
+assert.equal(decide(migratedTopics,{...event,id:'proof',publishedAt:'2026-10-10',
+  evidenceLevel:'official'},now).transition,'official-confirmation')
+
+// Same observation key, no change of wording or value. Both feeds are initialized.
+const article = {...sample,field:'announcement',fact,value:'open',evidenceLevel:'journalistic',
+  publishedAt:'2026-10-10T08:00:00Z'}
+const pressBase = advance(null,[{...article,value:'closed',fact:{...fact,value:'closed'}}])
+const pressState = advance(pressBase.state,[article])
+const officialRow = {...article,publishedAt:'2026-10-10T10:00:00Z',evidenceLevel:'official'}
+const verified = advance(pressState.state,[officialRow])
+assert.equal(verified.decisions[0].transition,'official-confirmation')
+assert.equal(verified.candidates.length,1)
+assert.equal(advance(verified.state,[officialRow]).decisions.length,0)
+assert.equal(advance(pressState.state,[officialRow],{migration:true}).candidates.length,0)
+assert.equal(advance(pressState.state,[officialRow],{resume:true}).candidates.length,0)
+assert.equal(advance(pressState.state,[{...officialRow,sourceId:'first-read'}]).candidates.length,0)
+assert.deepEqual(simulateDelivery(verified.decisions),[])
+
+// An archived launch is never reissued by a reindex. New territorial evidence is distinct.
+const launchArchive = {}
+const archive = {...event,evidenceLevel:'official',publishedAt:'2026-01-03'}
+assert(decide(launchArchive,archive,now,'migration').silent)
+assert(decide(launchArchive,{...archive,id:'mirror'},now).silent)
+const fr = decide(launchArchive,{...archive,id:'fr',publishedAt:'2026-10-10',
+  fact:{...fact,frenchImpact:true}},now)
+assert(!fr.silent)
+assert.equal(fr.originalPublishedAt,'2026-01-03')
+assert.equal(fr.publishedAt,'2026-10-10')
+assert.equal(decide(launchArchive,archive,now).transition,'verify-return')
+const equalPrice = advance(comparison.state,[{...changed,evidenceLevel:'official',publishedAt:'2026-10-10T12:00Z'}])
+assert.equal(equalPrice.decisions[0].transition,'official-confirmation')
+assert(editorialOutput(equalPrice.candidates[0]))
+
+// A recurring promotion has a history per campaign and still cannot reach the output.
+const campaigns = {}
+const offer = operationId=>decide(campaigns,{...event,recurringPromotion:true,
+  fact:{...fact,action:'offer',operationId}},now)
+const spring=offer('spring'), autumn=offer('autumn')
+assert.notEqual(spring.subjectId,autumn.subjectId)
+assert.equal(autumn.exclusion,'promotion')
+assert.equal(offer('autumn').duplicate,'duplicate')
+console.log('Radar review: fresh returns, deferred evidence, campaigns, official confirmations and archives passed.')
