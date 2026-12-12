@@ -1,7 +1,7 @@
 import { projectBudgetScenario } from '../src/pages/budget-profiles/closure-scenarios.js'
 import assert from 'node:assert/strict'
 import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_PUBLICATION_REVIEW, BUDGET_BEFORE_CLOSURE, BUDGET_PUBLICATION_CLOSURE, BUDGET_BEFORE_COHERENCE } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, blankBudget, budgetExpenseColumns, budgetTransferLabel, budgetTransferPlan, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, blankBudget, budgetExpenseColumns, budgetTransferLabel, budgetTransferPlan, buildBudgetLedger, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { planSocialBudget, SOCIAL_SIZE, SOCIAL_BODY_SIZE } from '../src/pages/budget-profiles/socialImage.js'
 import { duplicateBudget } from '../src/pages/budget-profiles/manual.js'
 import { staleBudgetText, budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
@@ -33,7 +33,7 @@ for (const profile of [...BUDGET_PROFILES, dense]) {
   assert.equal(sum(plan.transferRows), cents(plan.totals.savings))
   assert.equal(plan.showAllocation, !plan.presentation.averageBeforeInvestments && plan.totals.income > 0 && plan.totals.balance >= 0)
   assert.equal(JSON.stringify(profile), before)
-  const text = buildBudgetText(profile)
+  const text = buildBudgetLedger(profile)
   assert(text.includes(plan.presentation.averageBeforeInvestments ? 'Solde moyen avant placements' : plan.totals.available < 0 ? 'Déficit avant versements' : 'Capacité d’épargne'), profile.id)
   assert((text.match(/^💬 /gm) || []).length <= 2, profile.id)
   assert.doesNotMatch(text, /(?:sa|leur) part du budget|mensuel · sa part|—/i, profile.id)
@@ -51,8 +51,8 @@ assert.throws(() => planSocialBudget({ ...dense, expenses: [] }), /Ajoute les d�
 
 const noCash = { ...dense, income: [row('Titres-restaurant', 100, { inKind: true })] }
 assert.equal(planSocialBudget(noCash).totals.income, 0)
-assert.doesNotMatch(buildBudgetText(noCash), /Infinity|NaN/)
-assert.match(buildBudgetText(noCash), /Déficit avant versements/)
+assert.doesNotMatch(buildBudgetLedger(noCash), /Infinity|NaN/)
+assert.match(buildBudgetLedger(noCash), /Déficit avant versements/)
 const duplicate = duplicateBudget({ profile: dense, edited: false }, 'copie-budget').profile
 assert.deepEqual(analyzeBudget(duplicate), analyzeBudget(dense))
 assert.deepEqual(duplicate.expenses.map(row => row.constraint), dense.expenses.map(row => row.constraint))
@@ -63,7 +63,7 @@ const noemie = BUDGET_PROFILES.find(profile => profile.id === BUDGET_NOEMIE_PREV
 const totals = analyzeBudget(noemie)
 assert.deepEqual([totals.income, totals.expenses, totals.savings, totals.balance, totals.available], [3500, 2670, 750, 80, 830])
 assert.deepEqual(budgetExpenseColumns(noemie).map(section => section.amount), [2350, 320])
-const noemieText = buildBudgetText(noemie)
+const noemieText = buildBudgetLedger(noemie)
 assert.match(noemieText, /^💰 Budget de Noémie, 24 ans/)
 assert.equal((noemieText.match(/Salaire net/g) || []).length, 1)
 assert.match(noemieText, /2\s350\s€ \(67 %\)/)
@@ -100,7 +100,7 @@ for (const [id, changes] of Object.entries(BUDGET_PUBLICATION_REVIEW)) {
     assert.notEqual(change.before, change.after)
     const current = change.index === null ? context.budget[change.field] : context[change.field][change.index].text
     assert.equal(current, change.after, id)
-    if (!BUDGET_PUBLICATION_CLOSURE[id]) assert(buildBudgetText(profile).includes(current), id)
+    if (!BUDGET_PUBLICATION_CLOSURE[id]) assert(buildBudgetLedger(profile).includes(current), id)
     if (change.basis === 'assumption') {
       assert.equal(profile.provenance.nature, 'editorial-character', id)
       assert(context[change.field][change.index].evidence.some(index => context.evidence[index].reviewKind === 'assumption'))
@@ -110,7 +110,7 @@ for (const [id, changes] of Object.entries(BUDGET_PUBLICATION_REVIEW)) {
 const julieAndAlex = BUDGET_PROFILES.find(item => item.id === 'reddit-couple-nord-2026-07-09')
 const gifts = planSocialBudget(julieAndAlex).expenses[1][0].rows.find(row => row.label === 'Cadeaux, remplac.')
 assert.deepEqual(gifts.members.map(row => [row.label, row.amount]), [['Provision cadeaux et remplacements', 80]])
-assert.match(buildBudgetText(julieAndAlex), /Provision cadeaux et remplacements : 80\s€/)
+assert.match(buildBudgetLedger(julieAndAlex), /Provision cadeaux et remplacements : 80\s€/)
 const personalJulie = { profile: julieAndAlex, edited: true, text: 'Mon introduction.\nBudget reconstitué · Dépenses ventilées à titre éditorial.\nMon texte à 80 €.' }
 assert.equal(refreshBudgetDraft(personalJulie).text, 'Mon introduction.\nMon texte à 80 €.')
 
@@ -129,15 +129,15 @@ for (const profile of closed) {
   assert.equal(refreshBudgetDraft(old).text, text)
 }
 const [hugo, romain, elise, djamila, david] = closed
-assert.match(buildBudgetText(hugo), /^💰 Budget d’Hugo, 19 ans · mois avec bonus/)
-assert.doesNotMatch(buildBudgetText(hugo), /1\s221\s€ \/ mois/)
-assert.match(buildBudgetText(hugo), /il manquerait 4,99 € avant versements, ou 154,99 €/)
-assert.match(buildBudgetText(romain), /Solde moyen avant placements : 3\s749\sCHF/)
-assert.doesNotMatch(buildBudgetText(romain), /Capacité d’épargne|Versements retenus : 0/)
+assert.match(buildBudgetLedger(hugo), /^💰 Budget d’Hugo, 19 ans · mois avec bonus/)
+assert.doesNotMatch(buildBudgetLedger(hugo), /1\s221\s€ \/ mois/)
+assert.match(buildBudgetLedger(hugo), /il manquerait 4,99 € avant versements, ou 154,99 €/)
+assert.match(buildBudgetLedger(romain), /Solde moyen avant placements : 3\s749\sCHF/)
+assert.doesNotMatch(buildBudgetLedger(romain), /Capacité d’épargne|Versements retenus : 0/)
 assert.equal(planSocialBudget(romain).showAllocation, false)
 assert.equal(romain.currency, 'CHF')
-assert.match(buildBudgetText(elise), /Crédits regroupés en juillet : 922,03\s€/)
-assert.match(buildBudgetText(elise), /Les 291,98 € de marge présentés sont ceux du budget de juillet/)
+assert.match(buildBudgetLedger(elise), /Crédits regroupés en juillet : 922,03\s€/)
+assert.match(buildBudgetLedger(elise), /Les 291,98 € de marge présentés sont ceux du budget de juillet/)
 assert.equal(analyzeBudget(djamila).balance, -890)
 assert.equal(publicationContextFor(djamila).scenario.monthlyPension, 0)
 assert.deepEqual(projectBudgetScenario(publicationContextFor(djamila).scenario, analyzeBudget(djamila)), { monthlyWithdrawal: 890, remainingReserve: 0 })
@@ -146,8 +146,8 @@ const davidProjection = projectBudgetScenario(publicationContextFor(david).scena
 assert.equal(Math.round(davidProjection.payment * 100), 26953)
 assert.equal(davidProjection.monthlyPayment, 270)
 assert.deepEqual(davidProjection.rents, [{ rent: 550, beforeLoan: 160, afterLoan: -110 }, { rent: 700, beforeLoan: 10, afterLoan: -260 }])
-assert.match(buildBudgetText(david), /il lui manquerait 110\s€/)
-assert.match(buildBudgetText(david), /il lui manquerait 260\s€/)
+assert.match(buildBudgetLedger(david), /il lui manquerait 110\s€/)
+assert.match(buildBudgetLedger(david), /il lui manquerait 260\s€/)
 
 
 const adrien = BUDGET_PROFILES.find(profile => profile.id === 'finary-cyber-24-2026-08-27')
@@ -163,17 +163,17 @@ assert.deepEqual(adrienPlan.plan.rows.map(row => [row.label, row.amount, row.sta
 ])
 assert(adrienPlan.expenses[1][0].rows.some(row => row.label === 'Vêtements et cadeaux' && row.amount === 90))
 assert.deepEqual(adrienPlan.transferRows.map(row => row.label), ['Provision prêt étudiant', 'Réserve prévue', 'Futur PEA'])
-assert.match(buildBudgetText(adrien), /Reste si le plan est suivi : 130\s€/)
-assert.match(buildBudgetText(adrien), /450 € de côté pour préparer le remboursement/)
-assert.doesNotMatch(buildBudgetText(adrien), /trois ans|16[\s ]200/)
+assert.match(buildBudgetLedger(adrien), /Reste si le plan est suivi : 130\s€/)
+assert.match(buildBudgetLedger(adrien), /450 € de côté pour préparer le remboursement/)
+assert.doesNotMatch(buildBudgetLedger(adrien), /trois ans|16[\s ]200/)
 const previousAdrien = { profile: adrienBefore, text: 'Texte personnel à 160 €', edited: true, textFinance: budgetFinancialReference(adrienBefore) }
 assert.equal(refreshBudgetDraft(previousAdrien).text, previousAdrien.text)
 assert(staleBudgetText(refreshBudgetDraft(previousAdrien)))
 
 const plannedDeficit = { ...dense, savings: [row('Livret prévu (prévu)', 8000, { transferStatus: 'planned' })] }
 assert.equal(budgetTransferPlan(plannedDeficit).label, 'Versements prévus')
-assert.match(buildBudgetText(plannedDeficit), /Déficit si le plan est suivi : -[0-9]/)
-assert.doesNotMatch(buildBudgetText(plannedDeficit), /prévu \(prévu\)/)
+assert.match(buildBudgetLedger(plannedDeficit), /Déficit si le plan est suivi : -[0-9]/)
+assert.doesNotMatch(buildBudgetLedger(plannedDeficit), /prévu \(prévu\)/)
 assert.equal(planSocialBudget(plannedDeficit).showAllocation, false)
 
 const adrienCopy = duplicateBudget({ profile: adrien, edited: false }, 'participation-adrien-test')
@@ -184,24 +184,24 @@ assert.match(adrienCopy.text, /Reste si le plan est suivi : 130\s€/)
 const publicProfile = name => BUDGET_PROFILES.find(profile => profile.name === name)
 const apollineScope = publicProfile('Apolline')
 assert.equal(analyzeBudget(apollineScope).balance, 24.78)
-assert.match(buildBudgetText(apollineScope), /compter sa contribution et le montant d’aide réellement versé/)
+assert.match(buildBudgetLedger(apollineScope), /compter sa contribution et le montant d’aide réellement versé/)
 assert.equal(planSocialBudget(apollineScope).incomeLabel, 'Alternance prévue · Hors aide')
 const patriceScope = publicProfile('Patrice')
 assert.equal(analyzeBudget(patriceScope).balance, -170)
-assert.match(buildBudgetText(patriceScope), /Provision entretien de la maison : 70/)
-assert.match(buildBudgetText(publicProfile('Thomas à Paris')), /seuls les 57 € de location du parking seraient économisés/)
-assert.match(buildBudgetText(publicProfile('Enzo')), /Reste si le plan est suivi/)
+assert.match(buildBudgetLedger(patriceScope), /Provision entretien de la maison : 70/)
+assert.match(buildBudgetLedger(publicProfile('Thomas à Paris')), /seuls les 57 € de location du parking seraient économisés/)
+assert.match(buildBudgetLedger(publicProfile('Enzo')), /Reste si le plan est suivi/)
 assert.equal(planSocialBudget(publicProfile('Enzo')).presentation.projected, true)
 assert.equal(planSocialBudget(publicProfile('Morgane')).incomeLabel, 'Moyenne annuelle · Activité saisonnière')
 const zoeScope = publicProfile('Zoé')
 assert.equal(analyzeBudget(zoeScope).balance, 219.03)
 assert.equal(planSocialBudget(zoeScope).incomeLabel, 'Mois de stage · Octobre 2025')
-assert.match(buildBudgetText(zoeScope), /Loyer CROUS après APL : 287/)
-assert.match(buildBudgetText(zoeScope), /Courses alimentaires : 130/)
+assert.match(buildBudgetLedger(zoeScope), /Loyer CROUS après APL : 287/)
+assert.match(buildBudgetLedger(zoeScope), /Courses alimentaires : 130/)
 
 assert.equal(analyzeBudget(publicProfile('Mathieu')).balance, -40)
 assert.equal(analyzeBudget(hugo).balance, -4.99)
 assert.equal(analyzeBudget(publicProfile('Séverine')).balance, 1)
 assert.match(planSocialBudget(publicProfile('Séverine')).balanceText, /^≈ 0\s€$/)
-assert.match(buildBudgetText(publicProfile('Séverine')), /≈ 0\s€/)
+assert.match(buildBudgetLedger(publicProfile('Séverine')), /≈ 0\s€/)
 assert.equal(planSocialBudget(publicProfile('Marc')).showAllocation, false)

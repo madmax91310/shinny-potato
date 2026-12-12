@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_ORIGINAL_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetImageExpenses, budgetPublicPresentation, blankBudget, sourceReply } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, budgetImageExpenses, budgetPublicPresentation, blankBudget, sourceReply } from '../src/pages/budget-profiles/lib.js'
 import { budgetQualification } from '../src/pages/budget-profiles/presentation.js'
 import { budgetBeforePelCorrection } from './budget-audit-history.mjs'
 const ledger=JSON.parse(readFileSync(new URL('../docs/audit-budget-2026-11-13/calculs-verifies.json',import.meta.url)))
@@ -12,7 +12,7 @@ for(const p of BUDGET_PROFILES){
  const a=analyzeBudget(budgetBeforePelCorrection(p)),old=ledger[p.id]
  assert.deepEqual(a.errors,[])
  for(const k of ['income','expenses','savings','available','balance'])assert.equal(Math.round(a[k]*100),old[k],`${p.id}: original financial totals preserved`)
- const text=buildBudgetText(p)
+ const text=buildBudgetLedger(p)
  assert(!/\bexemples?\b|ficti[fv]|version éditoriale|personnage éditorial/i.test(text),p.id)
  assert(!text.includes('Période du budget :'), 'Periods belong in the profile, not an automatic tweet line')
  assert.match(sourceReply(p),/^Source : /)

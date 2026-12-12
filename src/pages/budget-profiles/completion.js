@@ -52,4 +52,14 @@ export const budgetFinancialReference = profile => JSON.stringify([profile.curre
   ...(profile.income.some(row => row.inKind) ? [{ inKind: profile.income.map(row => !!row.inKind) }] : []),
   ...(profile.savings.some(row => row.transferStatus) ? [{ transferStatus: profile.savings.map(row => row.transferStatus || '') }] : []),
   ...(profile.expenses.some(row => row.annualProvision) ? [profile.expenses.map(row => row.annualProvision || null)] : [])])
-export const staleBudgetText = record => record.edited && record.textFinance !== budgetFinancialReference(record.profile)
+export const staleBudgetText = record => record.edited && (record.textFinance !== budgetFinancialReference(record.profile) || changedStoryFields(record).length > 0 || record.reviewPending === true)
+
+export const storyFields = {
+  name: 'prénom et signature', age: 'âge', job: 'activité', household: 'foyer et logement',
+  location: 'localisation', period: 'période', incomeBasis: 'base des revenus', approximate: 'arrondis',
+  context: 'contexte, réserve et projets', question: 'question finale', currency: 'devise',
+}
+export const storyContext = profile => Object.fromEntries(Object.keys(storyFields).map(key => [key, profile[key]]))
+export const changedStoryFields = ({ story, profile }) => story
+  ? Object.keys(storyFields).filter(key => story.context[key] !== profile[key]).map(key => storyFields[key])
+  : []

@@ -4,7 +4,7 @@ import previous from '../src/pages/budget-profiles/editorial-lives-2026-11-06.js
 import patches from '../src/pages/budget-profiles/editorial-copy-2026-11-14.json' with { type: 'json' }
 import { reviseEditorialCopy } from '../src/pages/budget-profiles/editorial-copy.js'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { buildBudgetText, publicationContextFor } from '../src/pages/budget-profiles/lib.js'
+import { buildBudgetLedger, publicationContextFor } from '../src/pages/budget-profiles/lib.js'
 
 assert.deepEqual(Object.keys(patches).sort(), BUDGET_PROFILES.map(p => p.id).sort(), 'The review covers exactly the complete current collection')
 for (const profile of BUDGET_PROFILES) {
@@ -19,13 +19,13 @@ for (const profile of BUDGET_PROFILES) {
   assert.equal(context.budgetQuestion, '')
   assert(context.questions.length >= 1 && context.questions.length <= 2)
   assert.equal(new Set(context.questions.map(q => q.text)).size, context.questions.length)
-  assert(!/Que pensez-vous de (?:ce|son|leur) budget/.test(buildBudgetText(profile)))
+  assert(!/Que pensez-vous de (?:ce|son|leur) budget/.test(buildBudgetLedger(profile)))
   assert.equal(context.evidence.findLast(item => item.editorialReview).editorialReview.monthlyAmountsChanged, false)
   assert.equal(context.evidence.findLast(item => item.editorialReview).editorialReview.sourceConsultedAgain, false)
 }
 const emilie = BUDGET_PROFILES.find(p => p.name === 'Émilie')
-assert.match(buildBudgetText(emilie), /commencer à investir en Bourse/)
-assert.match(buildBudgetText(emilie), /Avec 65 € de marge/)
-assert.match(buildBudgetText(emilie), /attendriez-vous l’achat immobilier/)
+assert.match(buildBudgetLedger(emilie), /commencer à investir en Bourse/)
+assert.match(buildBudgetLedger(emilie), /Avec 65 € de marge/)
+assert.match(buildBudgetLedger(emilie), /attendriez-vous l’achat immobilier/)
 assert.equal(reviseEditorialCopy(previous[emilie.id], null), previous[emilie.id])
 console.log('Budget editorial copy: 70 reviewed profiles, immutable prior evidence, unchanged financial ledgers and one or two distinct questions verified.')

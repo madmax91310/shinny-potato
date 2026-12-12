@@ -6,7 +6,7 @@ import { annualRow, monthlyRow, moveBudgetRow } from './row-input.js'
 import { useState } from 'react'
 const number = value => value === '' ? null : Number(value)
 
-export default function ParticipantEditor({ profile, edit }) {
+export default function ParticipantEditor({ profile, edit, story }) {
   const [preset, setPreset] = useState('')
   function changeRow(key, index, patch) {
     edit({ [key]: profile[key].map((row, i) => {
@@ -38,8 +38,8 @@ export default function ParticipantEditor({ profile, edit }) {
     </fieldset>
   }
   return <>
-          <h2>Le profil de votre abonné</h2>
-          <p className="dca-note">Ajoutez ou retirez les lignes nécessaires. Les totaux, le texte et l’image se mettent à jour à partir de votre saisie.</p>
+          <h2>{story ? 'Adapter un cas du catalogue' : 'Le profil de votre abonné'}</h2>
+          <p className="dca-note">{story ? 'Les totaux et l’image suivent vos modifications. Le récit reste éditable séparément.' : 'Ajoutez ou retirez les lignes nécessaires. Les totaux, le texte et l’image se mettent à jour à partir de votre saisie.'}</p>
           {profile.provenance?.nature === 'manual-copy' && <details><summary>Origine du modèle copié</summary><p>Vérifiez la présentation et les montants pour cette nouvelle fiche. Les statuts du modèle n’ont pas été copiés.</p><pre className="budget-provenance">{JSON.stringify(profile.provenance.copiedFrom, null, 2)}</pre></details>}
           <label>Prénom ou pseudonyme<input maxLength={70} value={profile.name} onChange={e => edit({ name: e.target.value })}/></label>
           <details><summary>Présentation du profil</summary><div className="dca-fields">
@@ -60,7 +60,7 @@ export default function ParticipantEditor({ profile, edit }) {
           </details>
           <label>Contexte<textarea maxLength={3000} value={profile.context} onChange={e => edit({ context: e.target.value })}/></label>
           <label>Questions pour les lecteurs<textarea aria-label="Questions pour les lecteurs" maxLength={3000} value={profile.question} onChange={e => edit({ question: e.target.value })} placeholder="Une question par ligne"/></label>
-          <p className="dca-note">Vos questions sont conservées quand les chiffres changent. Aucune question n’est ajoutée automatiquement.</p>
+          <p className="dca-note">{story ? 'Notez ici vos projets, votre réserve ou vos questions pour le détail financier. Reportez vous-même les changements dans le récit.' : 'Vos questions sont conservées quand les chiffres changent. Aucune question n’est ajoutée automatiquement.'}</p>
   </>
 
 }

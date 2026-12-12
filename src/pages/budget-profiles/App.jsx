@@ -5,7 +5,7 @@ import Button from '../../design-system/Button'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
 import { BUDGET_PROFILES } from './data.js'
 import { analyzeBudget, budgetBalanceText, budgetRemainingLabel, budgetTransferPlan, budgetPublicPresentation, budgetPublicExpenseRows, blankBudget, compareBudgetRecency, matchesBudgetFilters, budgetDisplayName, budgetKind, buildBudgetText, euro, refreshBudgetDraft } from './lib.js'
-import { budgetFinancialReference, staleBudgetText } from './completion.js'
+import { budgetFinancialReference } from './completion.js'
 import { findSavedDraft, loadSavedDrafts, loadDraft, loadPublished, loadQueued, loadUsage, saveDraft, savePublished, saveQueued, saveUsage, peekWorkspace, WORKSPACE_KEY } from './workspace.js'
 import { publicationLabel } from '../../lib/publication-date.js'
 import { useBudgetImage } from './useBudgetImage.js'
@@ -14,6 +14,7 @@ import './budget-profiles.css'
 
 const profiles = [...BUDGET_PROFILES].sort(compareBudgetRecency)
 const PublicationStatus = lazy(() => import('./PublicationStatus.jsx'))
+const BudgetTextEditor = lazy(() => import('./BudgetTextEditor.jsx'))
 const PreparationPanel = lazy(() => import('./PreparationPanel.jsx'))
 const PublicationQueue = lazy(() => import('./PublicationQueue.jsx'))
 const PublicationSelection = lazy(() => import('./PublicationSelection.jsx'))
@@ -28,7 +29,7 @@ export default function App() {
     return { ...loaded, value: refreshBudgetDraft(loaded.value) }
   })
   const [record, setRecord] = useState(initial.value)
-  const { profile, text, edited } = record
+  const { profile } = record
   const money = value => euro(value, profile.currency)
   const [usageInitial] = useState(loadUsage), [used, setUsed] = useState(usageInitial.value)
   const [publishedInitial] = useState(loadPublished), [published, setPublished] = useState(publishedInitial.value)
@@ -73,8 +74,8 @@ export default function App() {
   async function adapt() {
     setAdapting(true)
     try {
-      const { duplicateBudget } = await import('./manual.js')
-      const next = duplicateBudget(record, `participation-${crypto.randomUUID()}`)
+      const { adaptBudget } = await import('./manual.js')
+      const next = adaptBudget(record, `participation-${crypto.randomUUID()}`)
       setSubscriberOpen(true); setApproved(false); setRecord(next); setFeedback('Copie créée avec un nouvel identifiant. Vérifie la présentation et les lignes avant de publier.')
     } catch {
       setFeedback('La copie a échoué. Le profil ouvert est conservé.')
@@ -162,7 +163,7 @@ export default function App() {
           <Button variant="secondary" onClick={adapt} disabled={adapting}>Adapter ce budget</Button>
         </>}
         {!prepared && <Button variant="secondary" onClick={adapt}>Dupliquer ce profil</Button>}
-        {!prepared && <Suspense fallback={<p>Chargement de la participation…</p>}><ParticipantEditor profile={profile} edit={edit}/></Suspense>}
+        {!prepared && <Suspense fallback={<p>Chargement de la participation…</p>}><ParticipantEditor story={record.story} profile={profile} edit={edit}/></Suspense>}
         {!!a.errors.length && <div className="dca-errors" role="alert">{a.errors.map(error => <p key={error}>{error}</p>)}</div>}
         {!a.errors.length && <dl className="budget-totals"><div><dt>Dépenses</dt><dd>{money(a.expenses)}</dd></div><div><dt>{budgetPublicPresentation(profile).averageBeforeInvestments ? 'Solde moyen avant placements' : a.available < 0 ? 'Déficit avant versements' : 'Reste avant versements'}</dt><dd>{money(a.available)}</dd></div>{!!profile.savings.length && <div><dt>{budgetTransferPlan(profile).planned ? budgetRemainingLabel(a.balance, true) : 'Reste disponible après versements'}</dt><dd>{budgetBalanceText(profile, a.balance)}</dd></div>}</dl>}
         {profile.source && <details className="dca-evidence" onToggle={e => { if (e.currentTarget.open) setEvidenceOpen(true) }}><summary>Source et vérification du profil</summary>
@@ -180,20 +181,9 @@ export default function App() {
           </div><p role="status">{image.error || (image.busy ? 'Préparation de l’image…' : '')}</p>
         </section>
         <details className="dca-simple-card"><summary>Vérifier et télécharger la publication</summary><Suspense fallback={<p>Chargement…</p>}><PreparationPanel record={record} image={image} onFeedback={setFeedback}/></Suspense></details>
-        <section className="dca-simple-card dca-text-card">
-          <label htmlFor="budget-draft">Texte prêt à publier</label><textarea id="budget-draft" maxLength={20000} value={text} onChange={e => { setApproved(false); setRecord({ ...record, text: e.target.value, edited: true }) }}/>
-          {Array.isArray(record.textCorrections) && record.textCorrections.length > 0 && <details className="dca-note" open>
-            <summary>Montants corrigés dans votre texte</summary>
-            <ul>{record.textCorrections.map(({ label, before, after }, index) => <li key={index}>{label} · {before} → {after}</li>)}</ul>
-          </details>}
-          {staleBudgetText(record) && <div className="dca-errors" role="alert"><p>Les montants du budget ont changé. Les passages qui nécessitent une vérification restent dans votre texte. Relisez-les avant la publication.</p><Button variant="secondary" onClick={() => setRecord({ ...record, textFinance: budgetFinancialReference(profile) })}>J’ai vérifié les montants de mon texte</Button></div>}
-          <div className="dca-buttons"><Button disabled={!text.trim() || !!a.errors.length} onClick={() => copy(text)}>Copier le texte</Button><Button variant="secondary" onClick={() => { setApproved(false); setRecord({ ...record, text: buildBudgetText(profile), edited: false, textFinance: budgetFinancialReference(profile), textCorrections: undefined }) }}>Rétablir le texte</Button></div>
-          <label className="budget-check"><input type="checkbox" checked={queued.includes(profile.id)} onChange={e => markQueued(e.target.checked)}/>À publier prochainement</label><p className="dca-note">Trois statuts indépendants, enregistrés manuellement dans ce navigateur.</p>
-          {edited && <p className="dca-note">{prepared ? 'Texte personnalisé conservé. « Rétablir le texte » reprend les chiffres du budget.' : 'Texte personnalisé conservé. « Rétablir le texte » réactive la mise à jour depuis les lignes et garde vos questions.'}</p>}
-          {!prepared && <label className="budget-check"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)}/>La personne a validé les informations à publier.</label>}
-          {!prepared && !approved && <p className="dca-note">Participation à faire valider avant publication.</p>}
-          <p role="status" aria-live="polite">{feedback}</p>
-        </section>
+        <Suspense fallback={<p>Chargement du texte…</p>}>
+          <BudgetTextEditor {...{ record, setRecord, approved, setApproved, prepared, a, copy, queued, markQueued, feedback }}/>
+        </Suspense>
       </div>
     </div>
   </div>

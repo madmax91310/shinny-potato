@@ -1,3 +1,4 @@
+import publications from './publications-x.json' with { type: 'json' }
 import { budgetScenarioText } from './closure-scenarios.js'
 import { budgetRowSymbol, budgetPublicBasis, budgetSalaryLabel, budgetIntroduction, budgetTransfers, budgetGeneralQuestion, budgetPublicContext, budgetQualification } from './presentation.js'
 import { budgetFinancialReference } from './completion.js'
@@ -203,7 +204,22 @@ export function budgetCashIncome(profile) {
   return { cash, salary, netSalary: salary && /\bnets?\b/i.test(salary.label) ? salary : null }
 }
 
+// Catalogue copy is reviewed as a whole. Never apply it to a participant,
+// an older snapshot or a budget whose lines have changed.
 export function buildBudgetText(profile) {
+  if (profile.kind !== 'participant' && Object.hasOwn(publications, profile.id)) {
+    const current = BUDGET_PROFILES.find(p => p.id === profile.id)
+    if (current && current.kind === profile.kind && current.name === profile.name &&
+        current.age === profile.age && current.period === profile.period &&
+        current.household === profile.household && current.job === profile.job &&
+        budgetFinancialReference(current) === budgetFinancialReference(profile))
+      return publications[profile.id]
+  }
+  return buildBudgetLedger(profile)
+}
+
+// Detailed reconstruction for financial reviews, manual records and new profiles.
+export function buildBudgetLedger(profile) {
   const a = analyzeBudget(profile)
   if (a.errors.length) return ''
   const e = editorialFor(profile), p = budgetPublicPresentation(profile), context = publicationContextFor(profile)

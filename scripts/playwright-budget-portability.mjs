@@ -95,7 +95,7 @@ try {
   await page.getByRole('button',{name:'Annuler l’import',exact:true}).click();await page.getByRole('button',{name:'Modifier la date de publication',exact:true}).click();await page.getByLabel('Date de publication',{exact:true}).fill('2026-10-14');await page.getByRole('button',{name:'Enregistrer la date',exact:true}).click();await expect(page.getByText('Publié le 14/10/2026',{exact:true})).toBeVisible()
   const datedExportPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter les brouillons et statuts',exact:true}).click();const datedExport=JSON.parse(readFileSync(await(await datedExportPromise).path(),'utf8'));assert.equal(datedExport.workspace.publicationDates[p.id],'2026-10-14')
   await page.getByRole('button',{name:'Adapter ce budget',exact:true}).click()
-  const approval=page.getByLabel('La personne a validé les informations à publier.',{exact:true})
+  const approval=page.getByLabel('J’ai validé les informations de ce cas adapté.',{exact:true})
   await expect(approval).not.toBeChecked();await expect(publication).not.toBeChecked()
   const participationId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).activeId,WORKSPACE_KEY);assert(participationId.startsWith('participation-'))
   await page.getByLabel('Texte prêt à publier').fill(custom);await publication.click();await page.getByRole('button',{name:'Confirmer la publication',exact:true}).click();await expect(approval).not.toBeChecked();await expect(publication).toBeChecked();await expect(page.getByLabel('Texte prêt à publier')).toHaveValue(custom)

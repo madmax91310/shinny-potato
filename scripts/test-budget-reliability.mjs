@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { BUDGET_PROFILES, BUDGET_RELIABLE_PROFILES, BUDGET_RELIABLE_PUBLICATION_CONTEXT, BUDGET_PREVIOUS_PROFILES, BUDGET_COMPLETENESS, BUDGET_PREVIOUS_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, publicationContextFor, budgetImageExpenses, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, publicationContextFor, budgetImageExpenses, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 const expected = JSON.parse(readFileSync(new URL('./fixtures/budget-reliability-2026-11-06.json', import.meta.url))).profiles
 for (const [i,p] of BUDGET_RELIABLE_PROFILES.entries()) {
@@ -44,8 +44,8 @@ const paris=find('prepared-tom281-2026-10-30')
 assert.equal(analyzeBudget(paris).income,2350)
 assert(!paris.income.some(r=>r.amount===180))
 const hugo=find('finary-alternant-19-2025-09-27')
-assert.match(buildBudgetText(hugo),/bonus/)
-assert.match(buildBudgetText(hugo),/5 €|4,99/)
+assert.match(buildBudgetLedger(hugo),/bonus/)
+assert.match(buildBudgetLedger(hugo),/5 €|4,99/)
 assert.equal(analyzeBudget(hugo).savings,150)
 const julie=find('reddit-couple-nord-2026-07-09')
 assert(!publicationContextFor(julie).paragraphs.some(r=>/347/.test(r.text)))

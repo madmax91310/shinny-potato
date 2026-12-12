@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_EDITORIAL_CREATIONS } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 import { budgetBeforePelCorrection } from './budget-audit-history.mjs'
 
@@ -48,7 +48,7 @@ for (const [salary, key] of [[3200, 'lowMonth'], [3350, 'averageMonth'], [3500, 
   assert.equal(salary - a.expenses - a.savings, facts('Aïcha')[key])
 }
 assert(story('Aïcha').includes('20 €'))
-const pauline = byName('Pauline'), pt = buildBudgetText(pauline)
+const pauline = byName('Pauline'), pt = buildBudgetLedger(pauline)
 assert.doesNotMatch(pt, /sa part du budget du foyer/i)
 assert.match(pt, /Pauline paie 45 % du crédit/)
 assert.equal(analyzeBudget(pauline).available * 24, facts('Pauline').maximum24MonthFundingWithoutStock)
