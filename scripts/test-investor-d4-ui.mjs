@@ -96,7 +96,7 @@ try {
       await page.locator('.ip-reg summary').click()
       const search = page.getByLabel('Rechercher un titre')
       await search.fill('GOOG')
-      await page.locator('.ip-reg').getByText('2 résultat(s)').waitFor()
+      await page.locator('.ip-reg').getByText('2 résultats').waitFor()
       await search.evaluate((el) => el.closest('details').scrollIntoView({ block: 'center' }))
       await page.screenshot({ path: out + '/registre.png' })
       await page.locator('.ip-reg summary').click()
