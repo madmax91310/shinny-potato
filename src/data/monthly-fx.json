@@ -1,8 +1,8 @@
 {
   "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-12",
   "convention": "Units of currency per EUR, final ECB reference observation in each completed month",
-  "sha256": "d823fcbbd94ad266eccb8b4b59e9d1bf836761451a71845e002e19838b68a94d",
+  "sha256": "8904e7aa8a8e799179312a440b5c22db51ddc77231f5b1b155a9a4bde0d53c06",
   "months": {
     "1999-01": {
       "asOf": "1999-01-29",
@@ -12765,7 +12765,8 @@
         "PHP": 69.451,
         "SGD": 1.4071,
         "THB": 36.925,
-        "ZAR": 19.0111
+        "ZAR": 19.0111,
+        "TWD": 35.863
       }
     }
   },
@@ -12774,16 +12775,9 @@
       "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
       "series": "DEXTAUS",
       "secondarySourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
-      "checkedAt": "2026-12-07",
-      "sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf",
-      "secondarySha256": "877f166b78d33e613a4d5c83a311965b6498c7d314165a7fdbe90f8cfba6a341",
-      "pendingMonths": [
-        {
-          "month": "2026-11",
-          "latestAvailableAsOf": "2026-11-23",
-          "reason": "Awaiting a qualified month-end observation within the existing H.10 weekly release window"
-        }
-      ],
+      "checkedAt": "2026-12-12",
+      "sha256": "bafde07391d1f2837030bc9d7a501be69851fabf94739c67b2c9b8a3e50090ee",
+      "secondarySha256": "8904e7aa8a8e799179312a440b5c22db51ddc77231f5b1b155a9a4bde0d53c06",
       "sourceSeries": "H10/H10/RXI_N.B.TA",
       "sourceDiscoveryUrl": "https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm",
       "sourceFormat": "Official complete H.10 SDMX XML ZIP",
@@ -26186,11 +26180,49 @@
             "THB": 37.683,
             "ZAR": 18.6455
           }
+        },
+        "2026-11": {
+          "asOf": "2026-11-30",
+          "usdPerEur": 1.0894,
+          "perUsd": 32.92,
+          "value": 35.863,
+          "ecbRates": {
+            "EUR": 1.0,
+            "USD": 1.0894,
+            "JPY": 173.91,
+            "CZK": 24.409,
+            "DKK": 7.4736,
+            "GBP": 0.8349,
+            "HUF": 369.65,
+            "PLN": 4.474,
+            "RON": 5.3445,
+            "SEK": 11.232,
+            "CHF": 0.9153,
+            "ISK": 137.2,
+            "NOK": 10.7135,
+            "TRY": 55.3554,
+            "AUD": 1.6479,
+            "BRL": 6.0563,
+            "CAD": 1.5554,
+            "CNY": 7.2472,
+            "HKD": 8.5326,
+            "IDR": 20038.75,
+            "ILS": 3.6069,
+            "INR": 100.5595,
+            "KRW": 1449.87,
+            "MXN": 21.4597,
+            "MYR": 4.4938,
+            "NZD": 2.007,
+            "PHP": 69.451,
+            "SGD": 1.4071,
+            "THB": 36.925,
+            "ZAR": 19.0111
+          }
         }
       },
       "sourceAttempts": [
         {
-          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-07",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-12",
           "error": "The read operation timed out"
         },
         {
@@ -26200,7 +26232,7 @@
         {
           "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
           "status": "downloaded",
-          "sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf"
+          "sha256": "bafde07391d1f2837030bc9d7a501be69851fabf94739c67b2c9b8a3e50090ee"
         }
       ]
     }
