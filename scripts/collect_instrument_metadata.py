@@ -580,6 +580,33 @@ def lse_listing_rows(body,source,url,checked):
     return [{k:listing[k]for k in ['ticker','mic','exchange','currency','symbol']}|{'referenceDate':as_of.isoformat(),
         'excerpt':source['isin']+' | '+json.dumps(row,ensure_ascii=False,sort_keys=True)}]
 
+IEMS_PDF = "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf"
+
+
+def iems_listings(text, isin, checked):
+    from issuer_documents import document_date
+    if isin != 'IE00B3F81G20' or re.findall(r'\bISIN\s*:\s*([A-Z0-9]{12})\b', text) != [isin]:
+        raise ValueError('Wrong or ambiguous IEMS share')
+    dates = re.findall(r'All other data as at\s+(\d{2}-[A-Za-z]{3}-\d{4})', text)
+    if len(dates) != 1 or text.count('TRADING INFORMATION') != 1:
+        raise ValueError('Missing or ambiguous IEMS reference')
+    reference = document_date(dates[0].replace('-', ' '), dt.datetime.fromisoformat(checked))
+    table = text.split('TRADING INFORMATION')[1].split('\f', 1)[0]
+    # Require the entire three-column matrix, including independent security codes.
+    if ' '.join(table.split()) != (
+        'Exchange London Stock Deutsche Boerse SIX Swiss Exchange Xetra Exchange '
+        'Ticker IEMS EUNI IEMS Bloomberg IEMS LN EUNI GY IEMS SW Ticker '
+        'RIC IEMS.L EUNI.DE IEMS.S SEDOL B3F81G2 BVFZHT4 B55CLK2 Listing USD EUR USD Currency'
+    ):
+        raise ValueError('IEMS listing matrix changed')
+    return [dict(ticker=ticker, mic=mic, exchange=market, currency=currency, symbol=ric,
+                 referenceDate=reference, excerpt=' | '.join([isin, market, ticker, currency, ric, reference]))
+            for ticker, mic, market, currency, ric in [
+                ('IEMS', 'XLON', 'London Stock Exchange', 'USD', 'IEMS.L'),
+                ('EUNI', 'XETR', 'Xetra', 'EUR', 'EUNI.DE'),
+                ('IEMS', 'XSWX', 'SIX Swiss Exchange', 'USD', 'IEMS.S')]]
+
+
 def parse_listings(body,source,url,checked):
     if 'www.justetf.com/' in url:return []  # Listings require an issuer or exchange row, not a specialist profile alone.
     # Mirrors (fund-data platforms, document aggregators) may describe a fund but are not listing evidence.
@@ -596,6 +623,9 @@ def parse_listings(body,source,url,checked):
     if legacy.hostname=='etf.deutsche-am.com' and (legacy.netloc!='etf.deutsche-am.com' or legacy.query or legacy.fragment
         or not re.fullmatch(r'/api/pdp/(?:en-gb|fr-fr)/etf/'+re.escape(source['isin'])+r'/pdpMetaTagsTealium',legacy.path)):return []
     isin=source['isin'];digest=hashlib.sha256(body).hexdigest();rows=[]
+    if url == IEMS_PDF:
+        if not body.startswith(b'%PDF-'):raise ValueError('Expected official IEMS PDF')
+        return [r|{'sourceUrl':url,'checkedAt':checked,'sha256':digest,'evidenceId':f"{isin}-{r['mic']}-{r['ticker']}-{r['currency']}"} for r in iems_listings(text_of(body),isin,checked)]
     if urlsplit(url).hostname=='apidata.londonstockexchange.com':
         return [r|{'sourceUrl':url,'checkedAt':checked,'sha256':digest,'evidenceId':f"{isin}-{r['mic']}-{r['ticker']}-{r['currency']}"}for r in lse_listing_rows(body,source,url,checked)]
     if urlsplit(url).hostname=='dng-api.invesco.com' and urlsplit(url).path==f'/cache/v1/accounts/fr_FR/shareclasses/{isin}' and 'variationType=' not in urlsplit(url).query:
@@ -692,6 +722,8 @@ def collect(source,now,fetch=download,on_document=None):
         if urlsplit(url).hostname=='bourse.fortuneo.fr' and urlsplit(url).path=='/api/search' and urlsplit(values.get('pea',{}).get('sourceUrl','')).hostname=='bourse.fortuneo.fr':continue
         try:
             body,url=fetch_document(url,fetch,source['isin'])
+            if requested_url == IEMS_PDF and url != requested_url:
+                raise ValueError('Unexpected IEMS PDF redirect')
             if on_document:on_document(requested_url,url,body)
             if urlsplit(url).hostname=='bourse.fortuneo.fr' and urlsplit(url).path=='/api/search':
                 candidates=fortuneo_reference_urls(body,source['isin'],url)
@@ -701,7 +733,8 @@ def collect(source,now,fetch=download,on_document=None):
                 continue
             try:
                 from urllib.parse import urlsplit
-                if urlsplit(url).hostname=='apidata.londonstockexchange.com':fields={}
+                if url == IEMS_PDF:fields={}  # Only the trading matrix is qualified.
+                elif urlsplit(url).hostname=='apidata.londonstockexchange.com':fields={}
                 elif url in ('https://api.primary.21shares.com/api/product_details/ABTC', 'https://api.secondary.21shares.com/api/product_details/ABTC'):fields={}  # Exact listing only; null product characteristics are not negative statements.
                 elif urlsplit(url).hostname=='dng-api.invesco.com':
                     fields=invesco_characteristics(body,source['isin'],url,now.date()) if '/fr_FR/' in urlsplit(url).path and 'variationType=' not in urlsplit(url).query else {}

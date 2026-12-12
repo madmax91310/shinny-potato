@@ -24660,29 +24660,18 @@
     }
   },
   "IE00B3F81G20": {
-    "checkedAt": "2026-12-12T21:50:28.283663+00:00",
+    "checkedAt": "2026-12-12T22:22:04.355092+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "listings",
+      "pea",
       "currencyHedge"
     ],
-    "pending": [
-      "pea"
-    ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T21:50:28.283663+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
-      {
-        "sourceUrl": "https://www.quantalys.com/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_XTQOKY524HA5YTSDHWQX7E6ZJBSGB3I43RJQYXPNRUZCMAY53QWQ====/Fonds/53338",
-        "error": "No public exact-share fund reference found"
-      },
-      {
-        "sourceUrl": "https://www.quantalys.com/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_XTQOKY524HA5YTSDHWQX7E6ZJBSGB3I43RJQYXPNRUZCMAY53QWQ====/Fonds/53338",
-        "error": "No explicit supported metadata fields"
-      },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
         "error": "HTTP Error 503: Service Unavailable"
@@ -24692,13 +24681,14 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24707,13 +24697,14 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24722,56 +24713,46 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://www.quantalys.com/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_XTQOKY524HA5YTSDHWQX7E6ZJBSGB3I43RJQYXPNRUZCMAY53QWQ====/Fonds/53338",
-            "error": "No public exact-share fund reference found"
-          },
-          {
-            "sourceUrl": "https://www.quantalys.com/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_XTQOKY524HA5YTSDHWQX7E6ZJBSGB3I43RJQYXPNRUZCMAY53QWQ====/Fonds/53338",
-            "error": "No explicit supported metadata fields"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
-            "error": "HTTP Error 503: Service Unavailable"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24780,13 +24761,14 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,

@@ -17164,10 +17164,11 @@
           "exchange": "Xetra",
           "currency": "EUR",
           "symbol": "EUNI.DE",
-          "excerpt": "IE00B3F81G20 | Deutsche Boerse Xetra | EUNI | EUR | EUNI.DE",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06",
-          "sha256": "ff3a225ca883ab0e3cbd0e7b856ad763837374f874cb9c08bad44a57e9b4548b",
+          "referenceDate": "2026-12-03",
+          "excerpt": "IE00B3F81G20 | Xetra | EUNI | EUR | EUNI.DE | 2026-12-03",
+          "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XETR-EUNI-EUR"
         },
         {
@@ -17188,10 +17189,11 @@
           "exchange": "SIX Swiss Exchange",
           "currency": "USD",
           "symbol": "IEMS.S",
-          "excerpt": "IE00B3F81G20 | SIX Swiss Exchange | IEMS | USD | IEMS.S",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06",
-          "sha256": "ff3a225ca883ab0e3cbd0e7b856ad763837374f874cb9c08bad44a57e9b4548b",
+          "referenceDate": "2026-12-03",
+          "excerpt": "IE00B3F81G20 | SIX Swiss Exchange | IEMS | USD | IEMS.S | 2026-12-03",
+          "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XSWX-IEMS-USD"
         }
       ],
@@ -17203,13 +17205,13 @@
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-      "sha256": "6645bb44e5899872be7d9b15ee71f766ef71fcd6a9b3b0de8487b4da04ec907e"
+      "sha256": "272264a393091730bde300147a9923d401349d33f187e24293b26ffc58e9caf7"
     },
     "pea": {
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.quantalys.com/Fonds/53338",
-      "sha256": "3b9c3af8f72259992162ffa71e5052b1e91f5b9b5244bf087b742559df39a2f0"
+      "sha256": "5a9f2c5bfcd6c93d499c3de0e259bd0237ef1172ae633704400e936d72b253c4"
     }
   },
   "IE00BSPLC298": {
