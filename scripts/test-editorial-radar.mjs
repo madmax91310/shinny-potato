@@ -314,7 +314,7 @@ console.log('All qualified ETFs monitored once; metric thresholds and same-date 
   console.log('Replication: bidirectional aliases, unknowns, real method changes, raw evidence, legacy migration and notification correction verified.')
 }
 {
-  const { notifyRadar } = await import('./lib/radar-notifications.mjs')
+  const { notifyRadar } = await import('./fixtures/radar-legacy-issues.mjs')
   const sourceUrl = 'https://www.blackrock.com/api'
   const alias = { ...rate({ field: 'characteristics:replicationMethod' }), sourceUrl,
     previousSourceUrl: sourceUrl, id: 'f'.repeat(24), before: 'Replicated', after: 'Physical (Replicated)',
@@ -397,3 +397,6 @@ console.log('All qualified ETFs monitored once; metric thresholds and same-date 
  assert.deepEqual(JSON.parse(compact),feed,'No source, individual status, scope, dates or financial observation is removed')
  assert(compact.endsWith('\n'))
 }
+
+// Both the existing Radar workflow and npm run test:radar exercise the offline guard.
+await import('./test-radar-lot1.mjs')

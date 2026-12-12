@@ -108,7 +108,7 @@ assert.equal(planNotifications(manyMajor,{acknowledged:[],majorDay:'2026-10-24',
 assert.equal(planNotifications(manyMajor,{acknowledged:[],majorDay:'2026-10-24',majorGroups:3},now,'major').events.length,2)
 assert.equal(planNotifications(manyMajor,{acknowledged:[],lastDigest:'2026-10-24'},now,'digest').events.length,0)
 assert.equal(planNotifications([event,samePublication],{acknowledged:[]},now,'digest').events.length,2,'Two facts are one publication group')
-const {notifyRadar}=await import('./lib/radar-notifications.mjs')
+const {notifyRadar}=await import('./fixtures/radar-legacy-issues.mjs')
 let tracker=null,comments=[],failComment=true
 const api=async(path,method='GET',body)=>{
  if(path.startsWith('issues?'))return tracker?[tracker]:[]

@@ -1,3 +1,4 @@
+import {editorialOutput} from './radar-output.js'
 import {compositionEventIssue,importantComposition,compositionDossierKey} from './radar-composition.js'
 import {investorFilingType,etfAnnouncement} from './radar-fact-types.js'
 export {investorFilingType,etfAnnouncement} from './radar-fact-types.js'
@@ -112,6 +113,7 @@ export function editorialAssessment(event, now = Date.now(), rules = SCORE_RULES
 }
 export const editorialScore = (event, now) => editorialAssessment(event, now).score
 export function publicationKey(event) {
+  if (event.fact?.action && event.radarDecision?.deliveryKey) return event.radarDecision.deliveryKey
   if (event.correctionOf) return JSON.stringify(['correction',event.correctionOf,event.id])
   if (event.compositionEventKey) return event.compositionEventKey
   if (event.eventKey) return event.eventKey
@@ -119,7 +121,7 @@ export function publicationKey(event) {
   return JSON.stringify([event.family, event.entity, event.period])
 }
 // Group exact publications, keeping all child facts and legacy read identifiers.
-export function groupSignals(events, now = Date.now(), {notification=false}={}) {
+export function groupSignals(events, now = Date.now(), {notification=false,preferCandidates=false}={}) {
   const groups = new Map(), studies=new Map(), dossierKeys=new Set(events.map(e=>e.dossierKey).filter(Boolean))
   const studyId=e=>e.publicationId&&e.referencePeriod?JSON.stringify([e.publicationId.replace(/\/$/,''),e.referencePeriod]):null
   for(const event of events)if(studyId(event)&&['statistical-publication','publication-watch'].includes(event.factType)&&!event.correctionOf){const prior=studies.get(studyId(event));if(!prior||!prior.publishedAt&&event.publishedAt)studies.set(studyId(event),event)}
@@ -134,7 +136,7 @@ export function groupSignals(events, now = Date.now(), {notification=false}={}) 
   return [...groups.values()].map(group => {
     const official=e=>e.evidenceLevel==='official'||e.sourceUrl?.startsWith('https://www.insee.fr/fr/statistiques/')
     group.events.sort((a,b)=>(Number(b.entity==='salary-median')-Number(a.entity==='salary-median'))||Number(editorialState(b,now)==='ready')-Number(editorialState(a,now)==='ready')||Number(official(b))-Number(official(a))||editorialScore(b,now)-editorialScore(a,now)||b.detectedAt.localeCompare(a.detectedAt)||a.id.localeCompare(b.id))
-    let event=group.events[0]
+    const event = (preferCandidates && group.events.find(e => editorialOutput(e) && editorialState(e,now)==='ready')) || group.events[0]
     const relatedStages=event.relatedStages??[]
     const assessment=editorialAssessment(event,now),pending=group.events.map(compositionEventIssue).find(Boolean)
     if(pending){assessment.state='watch';assessment.priority=false;assessment.major=false;assessment.reliability={usable:false,reasons:[...new Set([...assessment.reliability.reasons,pending])]};assessment.material={...assessment.material,status:'verify',angle:null,question:null,missing:[...new Set([...assessment.material.missing,pending])]}}
@@ -161,7 +163,10 @@ export function recentEditorial(event, now = Date.now()) {
 
 // One selection contract for the home, Radar and notification planner.
 export function publicationSelection(events,{now=Date.now(),limit=EDITORIAL_LIMIT}={}) {
-  const groups=groupSignals(events,now)
+  const groups=groupSignals(events,now,{preferCandidates:true}).map(group => {
+    if (group.state !== 'ready' || editorialOutput(group.event)) return group
+    return {...group, state:'secondary', assessment:{...group.assessment,state:'secondary',priority:false,major:false}}
+  })
   const ready=groups.filter(g=>g.state==='ready'&&g.assessment.reliability.usable&&recentEditorial(g.event,now))
   return {groups,ready,...selectEditorial(ready.filter(g=>g.assessment.priority&&!g.event.backfill&&!g.event.migratedEditorial),limit)}
 }

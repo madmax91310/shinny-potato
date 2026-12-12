@@ -1,6 +1,6 @@
 // Small projection of the existing feed, not a second editorial store. Produced
 // with the same ranking as the Radar; never contains technical incidents.
-export const RADAR_POLICY_VERSION = 4
+export const RADAR_POLICY_VERSION = 5
 export function overviewSubject(group) {
   const event=group.event,material=group.assessment.material
   return {id:event.id,eventIds:group.events.map(e=>e.id),readEventIds:group.readIds,title:event.title,mainFact:material.mainFact,

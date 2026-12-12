@@ -22,8 +22,16 @@ import { collectObservations } from './update-editorial-radar.mjs'
 import { advanceRadar, shouldRefreshRadar } from './lib/editorial-radar.mjs'
 import { collectPurchasingNews } from './lib/purchasing-power-news.mjs'
 import { collectRadarNews, enrichEtfLaunches } from './lib/radar-news.mjs'
-import { notificationState, notifyRadar, migrateNotificationPolicy, planNotifications } from './lib/radar-notifications.mjs'
+import { notificationState, migrateNotificationPolicy } from './lib/radar-notifications.mjs'
 import { editorialState } from '../src/lib/radar-editorial.js'
+
+import { radarAccess } from './lib/radar-access.mjs'
+
+// Before contract creation, credential access, collection and any GitHub request.
+if (!radarAccess(() => process.env.RADAR_MODE).publish) {
+  console.log('Radar arrêté : aucune collecte distante, publication ou livraison.')
+  process.exit(0)
+}
 
 // Data publication is one atomic commit on a dedicated branch. It does not
 // rewrite master or depend on an application rebuild for each observation.
@@ -85,8 +93,11 @@ if (refresh) {
   const [news, purchasing, publications, access] = await Promise.all([collectRadarNews(new Date(),sourceFetch), collectPurchasingNews(new Date(), sourceFetch, previous), collectPublications(new Date(), sourceFetch, previous?.publications), checkSourceAccess(new Date(), sourceFetch, previous?.sourceAccess)])
   const launches = await enrichEtfLaunches(news.observations, new Date(), fetch, undefined, previous?.documentQueue)
   errors.push(...launches.errors)
+  // Source metadata belongs to the Radar projection, never to the cached proof.
+  const publishedRows = Object.values(publications.state.documents).flatMap(item => item.observation
+    ? [{...item.observation, sourceId:item.source, parserVersion:item.parserVersion}] : [])
   // Replace re-observed keys, never duplicate a cached observation on a light pass.
-  for (const row of [...launches.observations, ...purchasing.observations, ...publications.observations]) {
+  for (const row of [...launches.observations, ...purchasing.observations, ...publishedRows]) {
     const index = observations.findIndex(o => o.family === row.family && o.entity === row.entity && o.field === row.field && o.scope === row.scope)
     if (index >= 0) observations[index] = row; else observations.push(row)
   }
@@ -162,33 +173,9 @@ if (refresh) {
   result = {state:previous,feed:contract.finish({...previousFeed,contractDiagnosticsAttempted:false,contractResults:{successes:[],errors:[]},contractSkipped:skipped}),newEvents:[]}
   nextCommit = { sha: ref.object.sha }
   nextTree = { sha: (await api(`git/commits/${ref.object.sha}`)).tree.sha }
-  console.log('Contrôle identique récent : collecte évitée ; notifications en attente retentées.')
-  if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, 'Contrôle identique récent : collecte évitée ; notifications en attente retentées.\n')
+  console.log('Contrôle identique récent : collecte évitée.')
+  if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, 'Contrôle identique récent : collecte évitée.\n')
 }
 const output = resolve(process.env.RUNNER_TEMP ?? '/tmp', 'editorial-radar')
 await mkdir(output, { recursive: true })
 await writeFile(resolve(output, 'feed.json'), radarReportContent(result.feed))
-
-// Data has already been committed. A notification failure leaves the daily
-// feed working and the unacknowledged events available for tomorrow's retry.
-let notification, notificationError
-try {
-  notification = await notifyRadar({ events: result.state.events, mode: schedule.digest && ledger.lastDigest !== schedule.date ? 'digest' : 'major', archiveEvents: result.state.events, ledger, api, repo, evidenceRevision: nextCommit.sha, maintain: true })
-  notification.ledger.delivery = { ...notification.ledger.delivery, status: 'ok', checkedAt: new Date().toISOString(), sent: notification.sent, recovered: notification.recovered, pending: planNotifications(result.state.events, notification.ledger, new Date(), 'digest').pending }
-} catch (error) {
-  notificationError = error
-  notification = { ledger: { ...ledger, delivery: { status: 'error', checkedAt: new Date().toISOString(), reason: error.message, pending: planNotifications(result.state.events, ledger, new Date(), 'digest').pending } }, issues: [], sent: 0, recovered: 0 }
-}
-result.feed.notifications = notification.ledger.delivery
-if (JSON.stringify(notification.ledger) !== JSON.stringify(ledger)) {
-  const blob = await api('git/blobs', 'POST', { content: `${JSON.stringify(notification.ledger, null, 2)}\n`, encoding: 'utf-8' })
-  const feedBlob = await api('git/blobs', 'POST', { content: `${JSON.stringify(result.feed, null, 2)}\n`, encoding: 'utf-8' })
-  const receiptTree = await api('git/trees', 'POST', { base_tree: nextTree.sha, tree: [{ path: 'notifications.json', mode: '100644', type: 'blob', sha: blob.sha }, { path: 'feed.json', mode: '100644', type: 'blob', sha: feedBlob.sha }] })
-  const receiptCommit = await api('git/commits', 'POST', { message: `Radar: acknowledge ${notification.sent} notified and ${notification.recovered} recovered signals`, tree: receiptTree.sha, parents: [nextCommit.sha] })
-  await api(`git/refs/heads/${branch}`, 'PATCH', { sha: receiptCommit.sha, force: false })
-}
-console.log(`Notifications radar : ${notification.sent} signaux envoyés, ${notification.recovered} déjà présents dans les issues.`)
-if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `\n## Notifications GitHub\n\n${notification.sent} signaux notifiés ; ${notification.recovered} reçus retrouvés.\n${notification.issues.map(url => `- ${url}`).join('\n')}\n`, { flag: 'a' })
-
-await writeFile(resolve(output, 'feed.json'), radarReportContent(result.feed))
-if (notificationError) throw notificationError
