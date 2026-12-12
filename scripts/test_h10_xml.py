@@ -47,6 +47,24 @@ class H10XmlTests(unittest.TestCase):
             z.writestr('H10_data.xml',ET.tostring(root))
         return out.getvalue()
 
+    def test_numeric_unit_needs_both_labels_and_exact_ddp_rates(self):
+        root, target = self.compact_release()
+        original = parse(self.archive(root), NOW)
+        target.set('CURRENCY', 'NA')
+        with self.assertRaises(ValueError):
+            parse(self.archive(root), NOW)
+        target.set('UNIT', 'Number')
+        self.assertEqual(parse(self.archive(root), NOW), original)
+        label = next(x for x in target.iter() if x.text == 'Taiwan Dollar')
+        label.text = 'Another currency'
+        with self.assertRaisesRegex(ValueError, 'descriptions'):
+            parse(self.archive(root), NOW)
+        label.text = 'Taiwan Dollar'
+        row = next(r for r in target.findall(OBS) if r.get('TIME_PERIOD') == '1999-01-04')
+        row.set('OBS_VALUE','1.00')
+        with self.assertRaisesRegex(ValueError, 'not reconciled'):
+            parse(self.archive(root), NOW)
+
     def test_wrong_identity_frequency_unit_status_duplicate_future_and_empty_are_rejected(self):
         original, _ = self.compact_release()
         mutations = [

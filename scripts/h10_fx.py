@@ -1,6 +1,7 @@
 """Exact Federal Reserve H.10 daily TWD/USD, the primary source of FRED DEXTAUS."""
 import csv
 import datetime as dt
+import hashlib
 import io
 import math
 import zipfile
@@ -43,7 +44,18 @@ def parse_xml_zip(body, now):
     series = candidates[0]
     # FREQ=9 is Business day in the official H10_struct.xml codelist.
     identity = {'CURRENCY':'TWD','FREQ':'9','FX':'TWD','SERIES_NAME':'RXI_N.B.TA','UNIT':'Currency','UNIT_MULT':'1'}
-    if series.attrib != identity:
+    # FRB release prepared 2026-12-08, SHA-256 of FRB_h10_xml.zip
+    # bafde07391d1f2837030bc9d7a501be69851fabf94739c67b2c9b8a3e50090ee
+    # Generic unit metadata is insufficient without the exact Taiwanese labels
+    # and identical rates across the complete frozen DDP window below.
+    numeric = series.attrib == {**identity, 'CURRENCY':'NA', 'UNIT':'Number'}
+    if numeric:
+        sdmx = '{http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common}'
+        labels = [(a.findtext(sdmx+'AnnotationType'), a.findtext(sdmx+'AnnotationText'))
+                  for a in series.findall(common+'Annotations/'+sdmx+'Annotation')]
+        if labels != [('Short Description','Taiwan Dollar'), ('Long Description','Taiwanese N.T. Dollar')]:
+            raise ValueError('Wrong H.10 XML TWD descriptions')
+    elif series.attrib != identity:
         raise ValueError('Wrong H.10 XML TWD currency, frequency or unit')
     values = {}; seen = set()
     for row in series.findall(common+'Obs'):
@@ -62,6 +74,12 @@ def parse_xml_zip(body, now):
         values[day] = rate
     if not values:
         raise ValueError('Empty H.10 XML TWD history')
+    if numeric:
+        # Exact 6,966 dates and values in reports/data-review-2026-10-23/preuves/h10-daily-rates.csv.gz.
+        sample = ''.join(f'{d}={values[d]}\n' for d in sorted(values)
+                         if dt.date(1999,1,4) <= d <= dt.date(2026,10,16))
+        if hashlib.sha256(sample.encode()).hexdigest() != '3ff1b03656d3aea3c5e08833fb74f38a19e947cca3d9d0b64e7879467d16ee34':
+            raise ValueError('H.10 numeric unit not reconciled with qualified TWD history')
     return values
 
 
