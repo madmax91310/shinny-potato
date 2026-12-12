@@ -1,3 +1,4 @@
+import './test-budget-financial-coherence.mjs'
 import './test-budget-studio.mjs'
 import './audit-budget-studio.mjs'
 import './test-budget-chantier4.mjs'

@@ -1,5 +1,5 @@
 import { BUDGET_COMPLETENESS } from './data.js'
-import { analyzeBudget, budgetPublicExpenseRows, budgetPublicIncomeRows, budgetPublicSavingsRows } from './lib.js'
+import { analyzeBudget, budgetPublicPresentation, budgetPublicExpenseRows, budgetPublicIncomeRows, budgetPublicSavingsRows } from './lib.js'
 
 // A label can establish the presence of a line, never complete insurance,
 // tax or household coverage. Vague envelopes remain questions to review.
@@ -28,7 +28,7 @@ export function reviewBudget(profile) {
     const status = matched.length ? matched.some(row => row.annualProvision || row.periodicity === 'annual-provision' || /^provision/i.test(row.label)) ? 'provision' : proven.length && legacy?.coverage?.[id] === 'grouped' ? 'grouped' : 'listed' : external ? 'external' : nonApplicable ? 'not-applicable' : 'unknown'
     return { id, label, status, rows: matched.map(row => row.label), basis: external || nonApplicable || (proven.length ? evidence.basis : ''), limits: evidence?.unknowns || [] }
   })
-  const totals = analyzeBudget(profile), questions = profile.question.split('\n').filter(s => s.trim())
+  const totals = analyzeBudget(profile), questions = budgetPublicPresentation(profile).question.split('\n').filter(s => s.trim())
   const notes = []
   const labels = rows.map(row => row.label.trim().toLocaleLowerCase('fr'))
   const repeated = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))]
