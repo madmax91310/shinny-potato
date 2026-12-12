@@ -97,6 +97,7 @@ on:
   pull_request:
     paths:
       - 'scripts/check-coulisses-holdings.mjs'
+      - 'scripts/lib/dws-equal-weight.mjs'
       - 'scripts/native_source_evidence.py'
       - 'scripts/test_native_source_evidence.py'
       - 'scripts/collect_qualified_exposures.py'
