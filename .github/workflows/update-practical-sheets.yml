@@ -17,6 +17,9 @@ on:
       - 'src/data/*practical*'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     concurrency:
@@ -28,6 +31,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       failed: ${{ steps.collect.outcome == 'failure' }}
     steps:
@@ -65,6 +69,14 @@ jobs:
           PY
       - name: "Validate observations: npm run audit:data-catalog"
         run: npm run audit:data-catalog
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/financial_candidates.py practical-sheets
       - name: "Validate observations: npm run build"
         run: npm run build
       - uses: actions/upload-artifact@v7.0.1
@@ -104,4 +116,14 @@ jobs:
     steps:
       - run: |
           echo 'Documents modifiés ou collecte partielle. Consulter practical-observations et Données à revoir.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

@@ -304,6 +304,16 @@ class CurrentRussellMethod(unittest.TestCase):
                 changed=dict(texts);key=bodies[documents[index]['sourceUrl']];changed[key]=changed[key].replace(term,'unqualified replacement')
                 with patch('invesco_economic_index.pdf_text',side_effect=changed.__getitem__),self.assertRaisesRegex(ValueError,'Missing official common'):
                     return_weight_method('russell2000-equity-members',now,lambda url:bodies[url])
+        # New binary observed 12 December. Both v7.4 weight clauses and
+        # both v1.2 calculation clauses were re-read on the official URLs.
+        hashes[bodies[documents[0]['sourceUrl']]] = '282fc346ad5c1dd6b9cbdb5aab2264ca687c7bbabf2f38d3d1f100b59e8c0d39'
+        with patch('invesco_economic_index.digest',side_effect=hashes.__getitem__),patch('invesco_economic_index.pdf_text',side_effect=texts.__getitem__):
+            reviewed=dt.datetime(2026,12,12,tzinfo=dt.timezone.utc)
+            with self.assertRaisesRegex(ValueError,'requires qualification'):
+                return_weight_method('russell2000-equity-members',reviewed-dt.timedelta(days=1),lambda url:bodies[url])
+            _,proof=return_weight_method('russell2000-equity-members',reviewed,lambda url:bodies[url])
+            self.assertEqual(proof['documents'][0]['sha256'],hashes[bodies[documents[0]['sourceUrl']]])
+            self.assertTrue(proof['targetReturnSeriesUnchanged'])
         self.assertEqual(documents[0]['version'],'v7.4, November2026')
         self.assertEqual(review['documents'][1]['sha256'],review['documents'][1]['priorSha256'])
 

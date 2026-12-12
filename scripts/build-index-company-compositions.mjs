@@ -1,3 +1,4 @@
+import {dwsEqualWeight} from './lib/dws-equal-weight.mjs'
 import {producerContract} from './producer-result-contract.mjs'
 // Compact derived data. Full portfolios stay in the canonical holdings register.
 import { writeFileSync } from 'node:fs'
@@ -92,14 +93,18 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
     }
     const record = { ...full, checkedAt: full.checkedAt ?? holdingsStatus[proxy.isin]?.lastSuccessAt }
     const result = id === 'msci-em-imi' && proxy.isin === 'IE00BKM4GZ66'
-      ? emImiCompanyConcentration(record, identities) : calculateConcentration(record, identities)
+      ? emImiCompanyConcentration(record, identities)
+      : id === 'msci-em-ex-china' && proxy.isin === 'IE00BMG6Z448'
+        ? emImiCompanyConcentration(record, identities, true) : id === 'sp500-equal-weight' && proxy.isin === 'IE00BLNMYC90' && embeddedMethod
+        && embedded.method === 'same-dws-holdings-payload-allocations'
+        ? dwsEqualWeight(record, identities) : calculateConcentration(record, identities)
     if (!result.available) throw new Error(result.reason)
     output[id] = { ...result, sourceRowCount: full.rows.length, asOf: full.asOf, checkedAt: record.checkedAt,
       sourceUrl: full.sourceUrl, sourceLabel: INSTRUMENTS_BY_ISIN[proxy.isin]?.name ?? proxy.isin, sourceIsin: proxy.isin,
       identitySourceUrl: facts.characteristicsSource.url, identityCheckedAt: facts.characteristicsSource.checkedAt,
       observedIdentitySourceUrl: fund.sourceUrl, observedIdentityCheckedAt: observed.checkedAt,
       productStructure: replication.structure, replicationMethodology: replication.methodology,
-      approximation: true, method: `Positions d’un ETF physique suivant exactement ${proxy.benchmark}. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.${embeddedMethod ? ' ' + embeddedMethod : ''}${result.unidentifiedHolding ? ' La ligne non cotée sans ISIN reste dans le solde. Son poids est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.' : ''}`,
+      approximation: true, method: `Positions d’un ETF physique suivant exactement ${proxy.benchmark}. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.${embeddedMethod ? ' ' + embeddedMethod : ''}${result.unidentifiedHolding ? ' Le poids des lignes non cotées sans ISIN reste dans le solde. Il est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.' : ''}`,
       ...(embeddedMethod && embedded.countries.sourceUrl ? {
         allocationSourceUrl: embedded.countries.sourceUrl, allocationSha256: embedded.countries.sha256,
       } : {}),

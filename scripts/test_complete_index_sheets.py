@@ -31,6 +31,10 @@ INDEX PERFORMANCE — NET RETURNS (%)
         for id, expected in [('acwi-net', 12.34), ('world-net', 23.45)]:
             record = {**records[id], 'documentName': 'MSCI ACWI'}
             self.assertEqual(msci_returns(text, record, january)[0], [2026, expected])
+            tick = text.replace('    Year', '            Year').replace('                                           Markets', ' 600                                   Markets')
+            self.assertEqual(msci_returns(tick, record, january), msci_returns(text, record, january))
+            with self.assertRaisesRegex(ValueError, 'columns'):
+                msci_returns(tick.replace(' 600 ', ' 600 EUR '), record, january)
             with self.assertRaisesRegex(ValueError, 'unfinished'):
                 msci_returns(text, record, NOW)
             with self.assertRaisesRegex(ValueError, 'columns not identified'):
