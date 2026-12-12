@@ -53,6 +53,15 @@ def checked_observation(incoming, previous, checked):
     return {**values, 'checkedAt': checked, 'modifiedAt': checked}
 
 
+def issuer_sector_names(share):
+    # Preserve the exact iShares sub-industry and weight, without reclassification.
+    if (share['isin'] == 'IE00B4JNQZ49' and share['productId'] == 280523
+            and share.get('provider', 'iShares') == 'iShares'):
+        name = 'Commercial & Residential Mortgage Finance'
+        return {**SECTORS, name: name}
+    return SECTORS
+
+
 def merge_collection(report, current, baseline, sibling_aum=None):
     next_records = copy.deepcopy(current)
     checked = report['checkedAt'][:10]
@@ -78,7 +87,7 @@ def merge_collection(report, current, baseline, sibling_aum=None):
             if active_date and incoming['asOf'] < active_date:
                 continue
             if field == 'sectors':
-                sector_names=SECTORS
+                sector_names=issuer_sector_names(share)
                 if isin == 'IE00B3T9LM79' and share.get('provider') == 'State Street':
                     # The identical French and English issuer snapshots label
                     # this bond category Agence/Agency. Preserve its own weight.

@@ -31,6 +31,33 @@ class PartialAllocationRecovery(unittest.TestCase):
   merged=merge_collection(report,{ISIN:old},self.baseline)[ISIN]
   self.assertEqual(merged['sectors'],old['sectors']);self.assertEqual(merged['aum']['checkedAt'],'2026-10-26')
   self.assertTrue(any(x['field']=='sectors-primary'and not x['fallbackQualified']for x in r['collectionErrors']))
+ def test_financial_subindustry_is_exact_and_unknown_table_stays_unverified(self):
+  isin='IE00B4JNQZ49'
+  share=next(s for s in json.loads((ROOT/'scripts/etf-pilot.json').read_text())['instruments'] if s['isin']==isin)
+  label='Commercial & Residential Mortgage Finance'
+  sectors={'asOf':'2026-12-10','rows':[{'name':'Diversified Banks','weightPct':99.81},{'name':label,'weightPct':0.19}]}
+  observation={'isin':isin,'productId':280523,'currency':'USD','rawComponents':{},'characteristics':{'distribution':'Accumulating'},'sectors':sectors,
+               'performance':{'currency':'USD','basis':'fund','method':'calendar-year NAV total return, income reinvested, fund fees included','years':{'2025':14.6}}}
+  def replay():
+   with patch('collect_etf_pilot.fetch_product',return_value=({},'https://www.blackrock.com/',[])), \
+        patch('collect_etf_pilot.parse_share_with_dated_holdings',return_value=copy.deepcopy(observation)), \
+        patch('ishares_metrics.parse_metrics',return_value={}):
+    return collect({'instruments':[{**share,'collectHoldings':False}]},{isin:{'currency':'USD'}},dt.datetime(2026,12,12,tzinfo=dt.timezone.utc))
+  report=replay()
+  self.assertFalse(report['failures'])
+  first=merge_collection(report,{}, {})[isin]
+  self.assertEqual(first['sectors']['rows'][-1],{'name':label,'label':label,'weightPct':0.19})
+  report['shares'][0]['productId']=123
+  with self.assertRaisesRegex(ValueError,'Unknown issuer sector'):
+   merge_collection(report,{}, {})
+  first['sectors']['checkedAt']='2026-12-10'
+  first['performance']['checkedAt']='2026-12-10'
+  sectors['rows'][-1]['name']='Unknown sub-industry'
+  report=replay()
+  self.assertFalse(report['shares'][0]['collectionErrors'][0]['fallbackQualified'])
+  merged=merge_collection(report,{isin:first},{})[isin]
+  self.assertEqual(merged['sectors'],first['sectors'])
+  self.assertEqual(merged['performance']['checkedAt'],'2026-12-12')
  def test_partial_weight_count_date_and_scope_are_refused_for_allocations(self):
   for defect in ['count','weight','date','scope','duplicate']:
    b=copy.deepcopy(self.body);h=self.holdings(b)
