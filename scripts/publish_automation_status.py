@@ -1836,6 +1836,13 @@ def main():
         return subprocess.run(['gh','api',f'repos/{repo}/actions/jobs/{job_id}/logs'],check=True,capture_output=True,text=True,timeout=45).stdout
     state=observe_monitor_history(state,api,repo,dt.datetime.now(dt.timezone.utc).isoformat(),monitor_job_log)
     state['monitoring'] = evaluate_monitoring(state, context, REGISTRY, dt.datetime.now(dt.timezone.utc).isoformat(), radar)
+    if args.monitor_only and os.environ.get('GITHUB_STEP_SUMMARY'):
+        from financial_watch import write_summary
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+            try:
+                write_summary(state, context, public_manifest, dt.datetime.now(dt.timezone.utc), summary)
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                print('**Prévision financière incomplète** · ' + type(error).__name__, file=summary)
     state=pack_report_scopes(state)
     segmented = snapshot_head is not None or readers_ready(repo)
     compressed = segmented or reader_ready(repo)

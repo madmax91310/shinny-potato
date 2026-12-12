@@ -36,6 +36,8 @@ on:
     paths:
       - ".github/workflows/automation-status.yml"
       - "scripts/publish_automation_status.py"
+      - "scripts/financial_watch.py"
+      - "scripts/test_financial_watch.py"
       - "scripts/automation-report-contracts.json"
       - "scripts/test_automation_product.py"
       - "scripts/automation_status_storage.py"
@@ -128,6 +130,7 @@ jobs:
       - run: node scripts/test-monitoring-context.mjs
       - run: node scripts/test-automation-retirement.mjs
       - run: node scripts/test-monitor-storage.mjs
+      - run: python -m unittest discover -s scripts -p 'test_financial_watch.py'
       - run: python -m unittest discover -s scripts -p 'test_automation*.py'
       - run: python -m unittest discover -s scripts -p 'test_producer_report_contract.py'
       - run: python -m unittest discover -s scripts -p 'test_source_revision.py'

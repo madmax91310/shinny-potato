@@ -89,7 +89,7 @@ jobs:
         continue-on-error: true
         if: >-
           !cancelled() && github.ref == 'refs/heads/master' &&
-          github.event_name != 'pull_request' && vars.FINANCIAL_CANDIDATES == 'true'
+          github.event_name != 'pull_request' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py lifestrategy
       - name: "Validate observations: npm run build"
         run: npm run build
