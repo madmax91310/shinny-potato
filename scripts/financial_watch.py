@@ -86,3 +86,10 @@ def write_summary(state, context, manifest, now, output):
             print('- '+html.escape(line),file=output)
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as error:
         print('**Journal non vérifiable** · '+type(error).__name__,file=output)
+
+
+if __name__ == '__main__':
+    # Only the monitor entry point needs archive readers. Acquisition modules
+    # import the receipt normalizer and must not import other producers' data.
+    from publish_automation_status import main
+    main(financial_summary=write_summary)
