@@ -33,3 +33,9 @@ Le résumé du moniteur programmé distingue la dernière capture de chaque prod
 ### Collecte partielle des expositions
 
 La capture exposure-expansion conserve le registre après application des seules fiches qualifiées. En cas de refus, la fiche antérieure reste datée et le résultat de collecte signale le défaut. Ce registre mixte reste en quarantaine. Le validateur normal vérifie ensuite le plan des instruments, les résultats individuels, les dates et l’identité des fiches inchangées avant le build. Le rapport de collecte demeure dans les artefacts du run. Aucun encours contesté ne doit être reconstruit à partir du registre.
+
+## Concurrence des producteurs
+
+Les exécutions 49004530812 et 49004530789 ont bien conservé leurs candidats. Leur enregistrement public a été refusé après le changement de master par 49004530741. Les six producteurs qui utilisaient encore des files propres rejoignent donc la file active-market-data-production avant leur lecture de master. Les contrôles de PR gardent une file distincte par workflow et référence. La file accepte les demandes en attente sans annuler la précédente. Le verrou se libère à la fin du travail de collecte et validation, avant la publication Pages.
+
+Le délai des collectes simultanées peut augmenter. Examiner les horaires de début et de fin de chaque travail après trois cycles. Une intervention Git ou un autre producteur hors de cette file peut encore modifier master pendant une collecte. Dans ce cas, les gardes de reprise restent obligatoires. Relancer la collecte sur le dernier master si la revalidation refuse le nouvel état. Ne jamais copier directement une branche de candidats.
