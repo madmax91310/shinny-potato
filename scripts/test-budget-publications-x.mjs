@@ -14,7 +14,9 @@ const values = text => [...spaces(text).matchAll(/(\d+(?: \d{3})*(?:,\d+)?) (€
 // Additional amounts calculated for a specific story. The detailed ledger
 // already covers documented flows, historical amounts and existing scenarios.
 const calculations = {
-  'reddit-salarie-26-2026-01-04': [700 + 300], // Thomas
+  'finary-cyber-24-2026-08-27': [500 + 500], // Adrien
+  'finary-ingenieur-aero-2025-11-30': [368 - 2500 / 18], // Mathieu · PEA après travaux, hors intérêts
+  'reddit-salarie-26-2026-01-04': [700 + 300, 24 * (700 + 300)], // Thomas
   'finary-batiment-21-2025-09-30': [23500 + 24 * 500], // Antoine
   'reference-famille-lyon-2026': [450 - 200], // Mélina et Loïc
   'editorial-complementary-freelance-2026-11-16': [1301 - 1300], // Séverine
@@ -35,7 +37,7 @@ const calculations = {
   'prepared-lot2-14-2026-10-30': [1100 - 790], // Chloé et Nathan
   'prepared-lot2-16-2026-10-30': [6000 - 4000, (720 - 550) * 12], // Victor
   'prepared-lot2-20-2026-10-30': [2500 - 400], // Vincent et Sarah
-  'budget-conseil-personne_seule-2025-2026': [130 * 9], // Lina
+  'budget-conseil-personne_seule-2025-2026': [130 * 9, 1200 - 130 * 9], // Lina
   'budget-conseil-couple-2025-2026': [240 - 120 - 30], // Maëlle et Éric
   'budget-conseil-couple_1enfant-2025-2026': [1800 - 600], // Mélissa et Johan
   'budget-conseil-couple_2enfants-2025-2026': [2200 + 2300, 1400 + 1140], // Salomé et Fabien
@@ -89,6 +91,7 @@ for (const p of BUDGET_PROFILES) {
   // Quentin's savings rate includes his Livret A, it is not the rate of
   // investment in equities. Other ratios already appear in the documentation.
   if (budgetDisplayName(p) === 'Quentin') allowed.add(cents(Math.round(100 * totals.savings / totals.income)) + '/%')
+  if (budgetDisplayName(p) === 'Françoise') allowed.add(cents(Math.ceil((47000 / 60000) * 10) * 10) + '/%')
   for (const [amount, symbol] of values(text)) {
     assert(allowed.has(amount + '/' + symbol), id + ' — référence à vérifier ' + amount / 100 + ' ' + symbol)
     if (symbol === '%') continue
@@ -152,3 +155,11 @@ checkComparison('reference-famille-lyon-2026', /250 € serviront/, (_, __, savi
   saving('Enveloppe vacances prévue') + saving('Enveloppe rentrée scolaire prévue') === 250)
 checkComparison('editorial-solene-marin-2026-11-15', /10 000 €.*plus des deux tiers des 14 000 €/s, () => 10000 / 14000 > 2 / 3)
 checkComparison('editorial-complementary-freelance-2026-11-16', /tout juste 1 €/, t => t.balance === 1)
+
+checkComparison('reddit-salarie-26-2026-01-04', /24 000 € de côté/, t => t.savings * 24 === 24000)
+checkComparison('finary-ingenieur-aero-2025-11-30', /229,11 € par mois/, t =>
+  cents(t.available) - cents(2500 / 18) === 22911 && t.balance === -40)
+checkComparison('finary-cyber-24-2026-08-27', /1 000 € à parts égales/, t => t.savings - 450 === 1000)
+checkComparison('budget-conseil-personne_seule-2025-2026', /30 CHF/, t => 1200 + 9 * t.balance === 30)
+checkComparison('editorial-qualified-36724-2026-11-15', /Près de 80 %.*47 000 €.*13 000 €/s, () =>
+  Math.round(100 * 47000 / 60000) === 78)
