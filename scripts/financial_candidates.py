@@ -161,7 +161,11 @@ def read_batch(oid, family):
         raise ValueError('Unknown candidate format')
     if family != 'publication':
         return {}
-    return json.loads(git('show', oid+':equities.json'))
+    payload = git('show', oid+':equities.json').encode()
+    if (manifest.get('status') != 'quarantined' or
+            hashlib.sha256(payload).hexdigest() != manifest['hashes']['equities.json']):
+        raise ValueError('Damaged candidate manifest')
+    return json.loads(payload)
 
 
 def commit_tree(parent, files):
@@ -226,27 +230,49 @@ def main():
     source = {'commit':git('rev-parse','HEAD'), 'run':os.environ['GITHUB_RUN_ID'],
               'attempt':os.environ['GITHUB_RUN_ATTEMPT']}
     files = {}
-    for name in SCOPE[family]:
-        path = 'src/data/' + name + '.json'
+    rejected = []
+    paths = ['src/data/' + name + '.json' for name in SCOPE[family]]
+    paths += {
+        'publication': ['scripts/source-snapshots/anniversary-indices.json'],
+        'bitcoin-monthly': ['scripts/source-snapshots/bitcoin-automated.json'],
+        'non-bond-expansion': ['scripts/source-snapshots/non-bond-monthly-active.json'],
+        'lifestrategy': ['src/data/dca-holdings-status.json','src/data/dca-security-classifications.json'],
+        'qualified-exposures': ['src/data/' + name + '.json' for name in (
+            'dca-holdings-status','dca-security-classifications','vanguard-equity-underliers',
+            'dca-equity-exposures','automated-etf','qualified-listing-records')],
+    }.get(family, [])
+    for path in paths:
         if not git('diff','--name-only','HEAD','--',path):
             continue
         p = Path(path)
-        if p.is_symlink() or p.stat().st_size > 32_000_000:
-            raise ValueError('Invalid candidate path or size')
+        if p.is_symlink() or not p.is_file() or p.stat().st_size > 32_000_000:
+            rejected.append(path)
+            continue
         # Whole source registries remain quarantined. No reconstruction from loose values.
         data = p.read_bytes()
-        encode(json.loads(data))
+        try:
+            encode(json.loads(data))
+        except ValueError:
+            rejected.append(path)
+            continue
         files[path] = data
     identities = registry()
     batch = {}
     if family == 'publication':
-        report = load(Path(os.environ['RUNNER_TEMP'])/'anniversary-observation.json')
-        levels = load(LEVELS)
-        batch = equity_batch(levels, identities, report, now)
-    if not files and not batch and family != 'publication':
+        try:
+            report = load(Path(os.environ['RUNNER_TEMP'])/'anniversary-observation.json')
+            levels = load(LEVELS)
+            batch = equity_batch(levels, identities, report, now)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            rejected.append('equity evidence')
+    if not files and not batch and not rejected and family != 'publication':
         print('No changed financial input')
         return
+    if rejected:
+        source['invalidRegisters'] = rejected
     oid, selected = persist(family, files, batch, identities, fingerprint(), source, now)
+    if rejected:
+        raise ValueError('Incomplete capture, rejected: ' + ', '.join(rejected))
     print(f'{family}: {oid}, {len(files)} quarantined registers, {len(batch)} confirmed closes')
     if family == 'publication':
         print('Still eligible at this execution:', len(selected))

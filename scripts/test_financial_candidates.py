@@ -100,6 +100,17 @@ class CandidateTest(unittest.TestCase):
                 fc.persist('publication',{'new.json':b'{}'}, {},IDS,'rules',{},self.now)
             self.assertEqual(remote(),first)
             self.assertEqual(len(fc.read_batch(first,'publication')),185)
+            damaged = real(first,{'capture.json':fc.git('show',first+':capture.json').encode(),
+                                  'equities.json':b'{}'})
+            with self.assertRaisesRegex(ValueError,'Damaged candidate manifest'):
+                fc.read_batch(damaged,'publication')
+            # Replay successive verified groups despite independent build failures.
+            for i in range(1,4):
+                _, survivors=fc.persist('publication',{'snapshot.json':fc.encode({'attempt':i})},
+                    {},IDS,'rules',{},self.now+dt.timedelta(days=i))
+                self.assertEqual(set(survivors), {key for key,row in items if fc.eligible(
+                    row,IDS[key],self.now+dt.timedelta(days=i))})
+            first=remote()
             self.assertFalse(fc.git('ls-remote','origin','refs/heads/master'))
             for name in ('pilot','instrument-metadata','economic-data'):
                 oid,_ = fc.persist(name,{'input.json':b'{}'}, {},IDS,'rules',{},self.now)
