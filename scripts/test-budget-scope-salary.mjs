@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_ORIGINAL_PROFILES, BUDGET_ORIGINAL_PUBLICATION_CONTEXT, BUDGET_EDITORIAL_CREATIONS } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, blankBudget, budgetPublicIncomeRows, budgetPublicExpenseRows, budgetPublicSavingsRows, budgetImageExpenses, budgetExpenseSections, budgetPublicPresentation, buildBudgetText, publicationContextFor, refreshBudgetDraft, hasSeparateBudgetCapacity } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, blankBudget, budgetPublicIncomeRows, budgetPublicExpenseRows, budgetPublicSavingsRows, budgetImageExpenses, budgetExpenseSections, budgetPublicPresentation, buildBudgetLedger, buildBudgetText, publicationContextFor, refreshBudgetDraft, hasSeparateBudgetCapacity } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 import { budgetBeforeChantier4 } from './budget-audit-history.mjs'
 import { budgetSalaryLabel, budgetPublicBasis } from '../src/pages/budget-profiles/presentation.js'
@@ -14,7 +14,7 @@ assert.deepEqual(BUDGET_PROFILES.map(p=>p.id), baseline.ids)
 assert.equal(hash([BUDGET_ORIGINAL_PROFILES, BUDGET_ORIGINAL_PUBLICATION_CONTEXT]), baseline.sourceHash, 'Every original source field, period, hypothesis and question stays unchanged')
 assert.equal(hash(BUDGET_PROFILES.map(budgetBeforeChantier4).map(p=>[p.id,p.currency||'EUR',...['income','expenses','savings'].map(k=>p[k]),p.capacity])), baseline.financeHash, 'No monthly amount, original label, order or allocation changes during public clarification')
 for (const p of BUDGET_PROFILES) {
-  const expected = baseline.profiles[p.id], c=publicationContextFor(p), r=BUDGET_EDITORIAL_CREATIONS[p.id], text=buildBudgetText(p)
+  const expected = baseline.profiles[p.id], c=publicationContextFor(p), r=BUDGET_EDITORIAL_CREATIONS[p.id], text=buildBudgetLedger(p)
   const cents = k=>p[k].reduce((s,row)=>s+Math.round(row.amount*100),0)
   const [income,expense,transfers]=['income','expenses','savings'].map(cents), cash=[income,expense,transfers,income-expense-transfers]
   assert.deepEqual(cash,p.name==='Marc'?[2250000,633300,0,1616700]:expected.cash)
@@ -53,7 +53,7 @@ for(const input of ['Salaire net après impôt','Salaire net après prélèvemen
 const personal={...blankBudget(),id:'participation-scope-test',name:'Éva',income:[{label:'Salaire net après impôt',amount:2000}],expenses:[{label:'constructor',amount:1000}],question:'Ma propre question ?'}
 for (const [label, expected] of [['Salaire déclaré','Salaire'],['Salaire déclaré de Julie','Salaire de Julie'],['Salaires déclarés','Salaires'],['Salaire déclaréprévu','Salaire déclaréprévu']]) assert.equal(budgetSalaryLabel(label),expected, 'Accented words use a Unicode boundary, without erasing a longer label')
 for (const p of BUDGET_PROFILES) {
-  assert(!/salaire[^\n]*déclaré|Versement PEA au budget|Les aides évoquées|Un crédit à la consommation plus court est aussi évoqué/i.test(buildBudgetText(p)), p.id)
+  assert(!/salaire[^\n]*déclaré|Versement PEA au budget|Les aides évoquées|Un crédit à la consommation plus court est aussi évoqué/i.test(buildBudgetLedger(p)), p.id)
   assert.deepEqual(budgetPublicSavingsRows(p).map(({label:_label,...row})=>row), p.savings.map(({label:_label,...row})=>row))
 }
 const romain=BUDGET_PROFILES.find(p=>p.name==='Romain')

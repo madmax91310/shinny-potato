@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import entries from '../src/pages/budget-profiles/editorial-profiles-roadmap-2026-11-16.json' with { type: 'json' }
 import before from '../docs/budget-roadmap-2026-11-16/financial-before.json' with { type: 'json' }
 import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_BEFORE_COHERENCE, BUDGET_PUBLICATION_SELECTION, BUDGET_PUBLICATION_CONTEXT, BUDGET_STUDIO_EDITORIAL_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetImageExpenses, refreshBudgetDraft, validBudget, matchesBudgetFilters } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, budgetImageExpenses, refreshBudgetDraft, validBudget, matchesBudgetFilters } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
 import { parseBudgetBackup } from '../src/pages/budget-profiles/storage.js'
 const ids=new Set(entries.map(e=>e.profile.id))
@@ -20,7 +20,7 @@ for(const [i,e]of entries.entries()){
  assert(p.income.every(r=>r.origin==='source'));assert(p.expenses.every(r=>['source','editorial-created'].includes(r.origin)))
  assert.equal(p.provenance.sourceSnapshot.transport,'public-web-reader');assert.equal(p.provenance.sourceSnapshot.authorHash.length,64)
  assert.deepEqual(p.provenance.sourceFacts,e.creation.sourceFacts);assert(p.provenance.createdFields.length)
- const text=buildBudgetText(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
+ const text=buildBudgetLedger(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
  assert(!/exemple|ficti[fv]|reconstitu|version éditoriale|scénario|simulation|hypothèse|préparé le|vérifié le|budget personnel|abonné|m’a confié/i.test(text))
  assert(!/20\d\d/.test(text.split('\n')[0]));assert(c.questions.length>=1&&c.questions.length<=2);assert.equal(c.budgetQuestion,'')
  assert.equal((text.match(/\?/g)||[]).length,c.questions.length)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import historicalEntries from '../src/pages/budget-profiles/editorial-profiles-2026-11-15.json' with { type: 'json' }
 import { BUDGET_PROFILES, BUDGET_REFERENCE_PROFILES, BUDGET_NEW_EDITORIAL_PROFILES, BUDGET_QUALIFIED_EDITORIAL_PROFILES, BUDGET_COMPLEMENTARY_EDITORIAL_PROFILES, BUDGET_ROADMAP_EDITORIAL_PROFILES, BUDGET_STUDIO_EDITORIAL_PROFILES, BUDGET_EDITORIAL, BUDGET_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetImageExpenses, budgetPublicPresentation, validBudget, sourceReply, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, budgetImageExpenses, budgetPublicPresentation, validBudget, sourceReply, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
 import { validDraft, validWorkspace, parseBudgetBackup } from '../src/pages/budget-profiles/storage.js'
 
@@ -36,7 +36,7 @@ for(const [i,entry] of entries.entries()) {
   assert(p.provenance.sourceFacts.length && p.provenance.createdFields.length && p.provenance.coverage)
   assert.equal(p.provenance.nature,'editorial-character')
   assert.equal(BUDGET_EDITORIAL[p.id].alias,name)
-  const text=buildBudgetText(p),c=BUDGET_PUBLICATION_CONTEXT[p.id],view=budgetPublicPresentation(p)
+  const text=buildBudgetLedger(p),c=BUDGET_PUBLICATION_CONTEXT[p.id],view=budgetPublicPresentation(p)
   assert(text.startsWith('💰 Budget '));assert(text.includes(name))
   assert(!/exemple|ficti[fv]|reconstitu|version éditoriale|personnage éditorial|abonné|m’a confié|nous a envoyé|données de 20\d\d|impôt non précisé/i.test(text))
   assert(!/20\d\d/.test(text.split('\n')[0]))
@@ -69,13 +69,13 @@ for(const [name,high,nHigh,low,nLow,reserve,expectedDraw] of [
 }
 const morgane = BUDGET_PROFILES.find(profile => profile.name === 'Morgane')
 assert.equal(analyzeBudget(morgane).balance, 190)
-assert.match(buildBudgetText(morgane), /60 € pour les révisions, les pneus et le contrôle technique/)
+assert.match(buildBudgetLedger(morgane), /60 € pour les révisions, les pneus et le contrôle technique/)
 const cedric=analyzeBudget(BUDGET_NEW_EDITORIAL_PROFILES.find(p=>p.name==='Cédric'))
 assert.equal(cedric.expenses-350+800+120+20+250,1840,'Future food and home insurance replace the parents’ contribution')
 assert.equal(2000-1840-cedric.savings,-840)
 assert.equal(6000+600*10,12000)
 const noemie=BUDGET_NEW_EDITORIAL_PROFILES.find(p=>p.name==='Noémie')
-assert.equal(noemie.country,'Belgique');assert(!/PEA|Livret A/.test(buildBudgetText(noemie)))
+assert.equal(noemie.country,'Belgique');assert(!/PEA|Livret A/.test(buildBudgetLedger(noemie)))
 assert.equal(noemie.income.find(r=>r.inKind)?.amount,200,'Meal vouchers are tracked outside spendable cash')
 assert(!noemie.income.some(r=>/bonus/i.test(r.label)))
 assert(!BUDGET_NEW_EDITORIAL_PROFILES.find(p=>p.name==='Patrice').income.some(r=>r.amount===180000||/SCPI|vente/.test(r.label)))

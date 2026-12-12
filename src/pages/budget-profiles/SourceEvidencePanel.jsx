@@ -20,7 +20,7 @@ export default function SourceEvidencePanel({ profile, onCopy }) {
     <details><summary>Faits conservés de la source</summary>
       <ul>{profile.provenance.sourceFacts.map((fact, i) => <li key={i}>{fact}</li>)}</ul>
     </details>
-    <details><summary>Provenance du récit et des questions</summary>
+    <details><summary>Provenance du récit et des questions</summary><p>Le texte pour X et sa question sont des créations éditoriales. Les éléments ci-dessous documentent la préparation antérieure du cas.</p>
       <pre className="budget-provenance">{JSON.stringify(publicationContextFor(profile), null, 2)}</pre>
     </details>
     <Button variant="secondary" onClick={() => onCopy(sourceReply(profile))}>Copier la source pour une réponse</Button>
@@ -46,7 +46,7 @@ export default function SourceEvidencePanel({ profile, onCopy }) {
       <table className="budget-audit-table"><thead><tr><th>Montants mensuels</th><th>Avant</th><th>Version affichée</th></tr></thead><tbody>{[['income','Ressources'],['expenses','Dépenses et provisions'],['available','Reste avant versements'],['savings','Versements'],['balance','Reste après versements']].map(([key,label]) => <tr key={key}><th>{label}</th><td>{amounts(before[key])}</td><td>{amounts(after[key])}</td></tr>)}</tbody></table>
       <pre className="budget-provenance">{JSON.stringify(review, null, 2)}</pre>
     </details>}
-    {publicationContextFor(profile) && <details><summary>Provenance du récit et des questions</summary><p>« expressed » : question sourcée ; « editorial » : question aux lecteurs.</p><pre className="budget-provenance">{JSON.stringify(publicationContextFor(profile), null, 2)}</pre>
+    {publicationContextFor(profile) && <details><summary>Provenance du récit et des questions</summary><p>Le texte pour X et sa question sont des créations éditoriales. Les éléments ci-dessous documentent la préparation antérieure du cas.</p><p>« expressed » : question sourcée ; « editorial » : question aux lecteurs.</p><pre className="budget-provenance">{JSON.stringify(publicationContextFor(profile), null, 2)}</pre>
       <details><summary>Récit antérieur</summary><pre className="budget-provenance">{JSON.stringify(BUDGET_ORIGINAL_PUBLICATION_CONTEXT[profile.id], null, 2)}</pre></details>
     </details>}
     <Button variant="secondary" onClick={() => onCopy(sourceReply(profile))}>Copier la source pour une réponse</Button>

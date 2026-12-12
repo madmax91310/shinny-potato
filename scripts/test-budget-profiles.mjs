@@ -1,3 +1,4 @@
+import './test-budget-publications-x.mjs'
 import './test-budget-financial-coherence.mjs'
 import './test-budget-studio.mjs'
 import './audit-budget-studio.mjs'
@@ -15,7 +16,7 @@ import assert from 'node:assert/strict'
 import './test-budget-editorial-context.mjs'
 import { createHash } from 'node:crypto'
 import { BUDGET_EDITORIAL, BUDGET_PROFILES, BUDGET_ORIGINAL_PROFILES, BUDGET_BEFORE_COHERENCE, BUDGET_COMPLETENESS } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, blankBudget, budgetDisplayName, budgetExpenseSections, budgetImageExpenses, budgetPublicIncomeRows, budgetPublicExpenseRows, budgetPublicPresentation, buildBudgetText, compareBudgetRecency, euro, refreshBudgetDraft, sourceReply, validBudget } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, blankBudget, budgetDisplayName, budgetExpenseSections, budgetImageExpenses, budgetPublicIncomeRows, budgetPublicExpenseRows, budgetPublicPresentation, buildBudgetLedger, buildBudgetText, compareBudgetRecency, euro, refreshBudgetDraft, sourceReply, validBudget } from '../src/pages/budget-profiles/lib.js'
 import { TOOLS, HOME_TOOLS } from '../src/tools.js'
 
 assert(BUDGET_PROFILES.length > 0)
@@ -25,7 +26,7 @@ for (const p of BUDGET_PROFILES) {
   assert.deepEqual(analyzeBudget(p).errors, [], p.id)
   assert(p.source.url.startsWith('https://'))
   assert(!p.publishedAt || p.publishedAt <= p.checkedAt)
-  const text = buildBudgetText(p)
+  const text = buildBudgetLedger(p)
   assert(text.includes(budgetDisplayName(p)))
   assert(!/prénoms? fictifs?/.test(text))
   assert(!text.split('\n')[0].includes(' — '), 'Dates stay in verification, outside the public title')
@@ -47,21 +48,21 @@ for (const p of BUDGET_PROFILES) {
   if (p.age === null) assert(!/\d+ ans/.test(text.split('\n')[0]))
   assert(sourceReply(p).includes(p.source.url))
   assert(!/prépar|arrondis|prénoms? fictifs?|l’auteur|sa femme|vérification|\.json|PR\s*#/i.test(sourceReply(p)), `${p.id}: source replies must also be ready to publish`)
-  assert(!buildBudgetText(p).includes('abonné'), 'A public witness must not become a received subscriber testimony')
+  assert(!buildBudgetLedger(p).includes('abonné'), 'A public witness must not become a received subscriber testimony')
 }
 assert.equal(new Set(BUDGET_PROFILES.map(budgetDisplayName)).size, BUDGET_PROFILES.length)
 for (const id of Object.keys(BUDGET_EDITORIAL)) assert(BUDGET_PROFILES.some(p => p.id === id), id)
 const grouped = BUDGET_PROFILES.find(p => p.id === 'finary-alternant-22-2025-05-15')
 assert(budgetExpenseSections(grouped).some(section => section.id === 'mixed'))
-assert.match(buildBudgetText(grouped), /livret|Livret/, 'The earlier capital withdrawal stays distinct from newly funded transfers')
+assert.match(buildBudgetLedger(grouped), /livret|Livret/, 'The earlier capital withdrawal stays distinct from newly funded transfers')
 const detailed = BUDGET_PROFILES.find(p => p.id === 'finary-alternant-19-2025-09-27')
 assert.equal(budgetExpenseSections(detailed).length, 2)
 assert.equal(budgetExpenseSections({ ...detailed, expenses: [...detailed.expenses, { label: 'Poste non ventilé', amount: 10 }] }).find(section => section.id === 'mixed').rows.at(-1).amount, 10)
-assert(buildBudgetText(detailed).includes(`Capacité d’épargne : ${euro(analyzeBudget(detailed).available)}`))
-assert(buildBudgetText(detailed).includes(`Déficit après versements : ${euro(4.99)}`))
+assert(buildBudgetLedger(detailed).includes(`Capacité d’épargne : ${euro(analyzeBudget(detailed).available)}`))
+assert(buildBudgetLedger(detailed).includes(`Déficit après versements : ${euro(4.99)}`))
 assert(BUDGET_PROFILES.find(p => p.id === 'finary-ingenieur-aero-2025-11-30').expenses.some(row => row.label === 'Impôts' && row.amount === 260), 'Simplifying the wage keeps the tax expense')
 assert(BUDGET_PROFILES.find(p => p.id === 'finary-fonctionnaire-30-2025-05-21').expenses.some(r=>/vacances/i.test(r.label)), 'Previously unfinanced holidays now have an explicit provision')
-const techText = buildBudgetText(BUDGET_PROFILES.find(p => p.id === 'reddit-tech-26-2026-02-06'))
+const techText = buildBudgetLedger(BUDGET_PROFILES.find(p => p.id === 'reddit-tech-26-2026-02-06'))
 assert(techText.includes(`Capacité d’épargne : ${euro(830)}`))
 assert(techText.includes(`Reste après versements : ${euro(230)}`))
 assert(techText.includes('2 400 €'), 'The created starting reserve is explicit in the editorial story')
@@ -111,9 +112,9 @@ for (const [id, income, expenses, savings, balance] of [
 }
 const swiss = BUDGET_PROFILES.find(p => p.currency === 'CHF')
 assert.equal(swiss.capacity, 3750, 'The source rounded average savings must not become a fabricated transfer or be silently changed')
-assert.match(buildBudgetText(swiss), /héritage et ventes inclus/)
-assert.match(buildBudgetText(swiss), /3 749|3\u202f749/)
-assert(!buildBudgetText(swiss).includes('€'), 'No euro label on the Swiss budget')
+assert.match(buildBudgetLedger(swiss), /héritage et ventes inclus/)
+assert.match(buildBudgetLedger(swiss), /3 749|3\u202f749/)
+assert(!buildBudgetLedger(swiss).includes('€'), 'No euro label on the Swiss budget')
 assert.equal(euro(100, 'CHF'), '100 CHF')
 assert(validBudget({ ...swiss, kind: 'participant', source: null }), 'Swiss adaptations retain their currency')
 assert(!validBudget({ ...swiss, currency: 'USD' }))
@@ -121,17 +122,17 @@ assert(!validBudget({ ...swiss, currency: null }))
 const futureApprentice = BUDGET_PROFILES.find(p => p.id === 'finary-etudiant-20-2025-03-19')
 assert.equal(BUDGET_ORIGINAL_PROFILES.find(p=>p.id===futureApprentice.id).kind, 'planned'); assert(futureApprentice.completion.forecast)
 assert.match(futureApprentice.period, /septembre 2025/i)
-assert.match(buildBudgetText(futureApprentice), /budget prévu/i)
+assert.match(buildBudgetLedger(futureApprentice), /budget prévu/i)
 assert.equal(analyzeBudget(BUDGET_PROFILES.find(p => p.id === 'finary-celibataire-31-2026-02-03')).expenses,1775, 'Detailed editorial expenses preserve the combined envelopes')
 
-assert.match(buildBudgetText(BUDGET_PROFILES.find(p => p.id === 'finary-batiment-21-2025-09-30')), /pendant deux ans/)
-const mathieuCopy = buildBudgetText(BUDGET_PROFILES.find(p => p.id === 'finary-ingenieur-aero-2025-11-30'))
+assert.match(buildBudgetLedger(BUDGET_PROFILES.find(p => p.id === 'finary-batiment-21-2025-09-30')), /pendant deux ans/)
+const mathieuCopy = buildBudgetLedger(BUDGET_PROFILES.find(p => p.id === 'finary-ingenieur-aero-2025-11-30'))
 assert.match(mathieuCopy, /deux crédits/)
 assert.match(mathieuCopy, /cuisine/)
 
 const apprentice = BUDGET_PROFILES.find(p => p.id === 'reddit-alternant-20-2025-09-03')
 assert(apprentice.completion.forecast)
-assert.match(buildBudgetText(apprentice), /Logé et nourri chez ses parents/)
+assert.match(buildBudgetLedger(apprentice), /Logé et nourri chez ses parents/)
 const couple35 = BUDGET_PROFILES.find(p => p.id === 'reddit-couple-35-2025-10-15')
 assert.equal(couple35.capacity, null)
 assert.equal(couple35.savings.length, 0)
@@ -164,7 +165,7 @@ for (const p of BUDGET_PROFILES.filter(p => p.kind === 'prepared')) {
   const source = BUDGET_ORIGINAL_PROFILES.find(q=>q.id===p.id) || BUDGET_BEFORE_COHERENCE.find(q=>q.id===p.id)
   if (source.kind==='prepared') assert.equal(analyzeBudget(source).balance, source.provenance?.expectedBalance ?? 0, p.id)
   assert.match(sourceReply(p), /^Source(?: d’inspiration)? : /)
-  assert.match(buildBudgetText(p), /^💰 Budget /)
+  assert.match(buildBudgetLedger(p), /^💰 Budget /)
   assert(!sourceReply(p).includes('Montants déclarés par la personne'))
   assert(p.provenance?.method || p.completion && BUDGET_COMPLETENESS[p.id].conclusion)
 }
@@ -256,15 +257,15 @@ const belgianReference = bankProfile('reference-indexo-belgique-2026-11')
 assert.equal(belgianReference.publishedAt, null, 'An update date is not an established original publication date')
 assert.equal(belgianReference.provenance.sourceUpdatedAt, '2026-10-31')
 const lille = bankProfile('reference-couple-lille-budget-2026-01')
-assert.match(buildBudgetText(lille), /Salaire net d’Hugo/)
-assert.match(buildBudgetText(lille), /32 ans et infirmière de 30 ans/)
+assert.match(buildBudgetLedger(lille), /Salaire net d’Hugo/)
+assert.match(buildBudgetLedger(lille), /32 ans et infirmière de 30 ans/)
 assert.equal(BUDGET_PROFILES.filter(p => p.source.url === lille.source.url).length, 2, 'Two distinct reference cases share an article, not an identity or ledger')
 const familyReference = bankProfile('reference-famille-lyon-2026')
 assert.equal(familyReference.expenses.length, 24, 'Retain every source expense, including the two loans')
 assert.equal(familyReference.expenses.slice(0, 12).reduce((n, row) => n + row.amount, 0), 2380, 'Published fixed subtotal is 200 euros too high; never add a fictitious expense to match it')
 assert.equal(budgetImageExpenses(familyReference, 'summary').find(r => r.category === 'credit').amount, 430)
 assert.equal(budgetImageExpenses(familyReference, 'summary').find(r => r.category === 'food').amount, 905)
-assert(!buildBudgetText(bankProfile('reference-vendeuse-rennes-2026')).includes('SMIC'), 'Do not turn an outdated illustrative wage into a current statutory minimum')
+assert(!buildBudgetLedger(bankProfile('reference-vendeuse-rennes-2026')).includes('SMIC'), 'Do not turn an outdated illustrative wage into a current statutory minimum')
 assert(compareBudgetRecency(bordeaux, bankProfile('finary-freelance-lille-2025-03-02')) < 0, 'Preparation in November does not turn a March 2025 budget into a recent one')
 const previousFinancials = BUDGET_ORIGINAL_PROFILES.slice(0, 61).map(p => ({ id: p.id, currency: p.currency || 'EUR', income: p.income.map(r => r.amount), expenses: p.expenses.map(r => r.amount), savings: p.savings.map(r => r.amount), capacity: p.capacity }))
 assert.equal(createHash('sha256').update(JSON.stringify(previousFinancials)).digest('hex'), '65ca0d1444787d3aa231dcdcb308c75caef562aed116ec698c0ffe82bbf9ef4d', 'Preserve all 61 previous financial profiles and identifiers')

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { BUDGET_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, budgetPublicPresentation, buildBudgetText, euro, matchesBudgetFilters, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, budgetPublicPresentation, buildBudgetLedger, euro, matchesBudgetFilters, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { duplicateBudget } from '../src/pages/budget-profiles/manual.js'
 import { planSocialBudget } from '../src/pages/budget-profiles/socialImage.js'
 
@@ -42,7 +42,7 @@ function checkReferences(profile, text) {
 }
 
 for (const p of BUDGET_PROFILES) {
-  const text = buildBudgetText(p)
+  const text = buildBudgetLedger(p)
   checkReferences(p, text)
   const view = budgetPublicPresentation(p)
   const png = planSocialBudget(p)
@@ -89,7 +89,7 @@ assert.throws(() => checkReferences(mathieu, 'Crédit auto : 150 €\n💬 Vous 
 assert.throws(() => checkReferences(hugo, 'Objectif : 120 €\n💬 Suspendriez-vous les 120 € de versements ?'), assert.AssertionError)
 checkTotals(mathieu, [3050, 2682, 368, 408, -40])
 assert.equal(mathieu.savings[0].transferStatus, 'planned')
-const kitchen = spaces(buildBudgetText(mathieu))
+const kitchen = spaces(buildBudgetLedger(mathieu))
 assert.match(kitchen, /60 € de charges sans préciser si elles incluent l’énergie/)
 assert.match(kitchen, /Déficit si le plan est suivi : -40 €/)
 assert.match(kitchen, /2 500 € de travaux de cuisine dans dix-huit mois/)
@@ -103,7 +103,7 @@ assert.deepEqual(hugo.savings.map(row => row.amount), [100, 50])
 const ordinary = hugo.income.filter(row => !/bonus/i.test(row.label))
 assert.deepEqual(ordinary.map(row => row.amount), [770, 301])
 checkTotals({ ...hugo, income: ordinary }, [1071, 1075.99, -4.99, 150, -154.99])
-const september = spaces(buildBudgetText(hugo))
+const september = spaces(buildBudgetLedger(hugo))
 assert.match(september, /septembre 2025.*bonus inclus.*1 221 €/)
 assert.match(september, /Bonus, fréquence non précisée : 150 €/)
 assert.match(september, /Sans le bonus.*4,99 € avant versements.*154,99 €/)
@@ -115,7 +115,7 @@ const provision = adrien.savings.find(row => /prêt étudiant/.test(row.label))
 assert.equal(provision.amount, 450)
 assert.equal(provision.transferStatus, 'planned')
 checkTotals({ ...adrien, savings: adrien.savings.filter(row => row !== provision) }, [2800, 1220, 1580, 1000, 580])
-const border = spaces(buildBudgetText(adrien))
+const border = spaces(buildBudgetLedger(adrien))
 assert.match(border, /15 000 € est encore en différé.*mensualité contractuelle reste inconnue.*580 €/)
 assert.match(border, /40 € par mois sont une estimation.*fréquence.*inconnus.*130 €/)
 assert.match(border, /Provision pour le prêt étudiant : 450 € prévus/)
@@ -131,7 +131,7 @@ assert.equal(loaded.text, 'Mon brouillon privé')
 const copy = duplicateBudget(loaded, 'participation-test-axel')
 assert.doesNotMatch(copy.text, /locataire|loyer/i)
 assert(matchesBudgetFilters(copy.profile, { housing: 'owner' }))
-const move = spaces(buildBudgetText(axel))
+const move = spaces(buildBudgetLedger(axel))
 assert.doesNotMatch([axel.household, ...axel.expenses.map(row => row.label), move, JSON.stringify(planSocialBudget(axel).expenses)].join(' '), /locataire|loyer/i)
 assert.match(move, /600 € sont affectés au logement par estimation.*mensualité.*pas précisée/)
 assert.match(move, /200 € du LDDS.*dépenses annuelles.*pas forcément une épargne durable/)
