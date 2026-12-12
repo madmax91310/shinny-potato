@@ -55,6 +55,21 @@ class FinalGate(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Missing priority'):
             self.check(self.now)
 
+    def test_same_job_validates_the_uploaded_file_without_remote_race(self):
+        for workflow, step in [('publish-validated-data','pages_artifact'),
+                               ('deploy-pages','current_data_artifact')]:
+            text = Path('.github/workflows/'+workflow+'.yml').read_text()
+            block = text.split('id: '+step+'\n',1)[1].split('python3 scripts/pages_financial_gate.py',1)
+            self.assertIn('steps.'+step+'.outputs.artifact_id',block[0])
+            self.assertIn('test -n "$UPLOADED_ID"',block[0])
+            if workflow == 'publish-validated-data':
+                self.assertNotIn('download-artifact',block[0])
+                self.assertTrue(block[1].startswith(' "$RUNNER_TEMP/artifact.tar"'))
+            else:
+                self.assertIn("if: steps.data.outputs.refresh != 'true'",block[0])
+                self.assertIn('archive="$RUNNER_TEMP/artifact.tar"',block[0])
+                self.assertIn('archive="$RUNNER_TEMP/financial-artifact/artifact.tar"',block[0])
+
     def test_every_production_lane(self):
         for workflow,count in [('deploy-pages',2),('publish-validated-data',1)]:
             text=Path('.github/workflows/'+workflow+'.yml').read_text()

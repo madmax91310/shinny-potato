@@ -113,11 +113,8 @@ jobs:
         with:
           name: validated-data-pages
           path: dist
-      - uses: actions/download-artifact@v4
-        if: steps.plan.outputs.current == 'true' && steps.producer.outcome == 'success'
-        with:
-          name: validated-data-pages
-          path: ${{ runner.temp }}/financial-artifact
+      # upload-pages-artifact v5 uploads this exact runner file. Its remote
+      # download can still return 404 immediately after finalize (49004530729).
       - name: Restore source identity for the publication order guard
         if: steps.plan.outputs.current == 'true' && steps.producer.outcome == 'success'
         run: git reset --hard "${{ steps.compose.outputs.data_sha }}"
@@ -130,7 +127,11 @@ jobs:
         run: bash scripts/check-pages-head.sh
       - name: Requalify sealed Pages artifact at publication time
         if: steps.order.outputs.current == 'true'
-        run: python3 scripts/pages_financial_gate.py "$RUNNER_TEMP/financial-artifact/artifact.tar" "${{ steps.compose.outputs.code_sha }}" "${{ steps.compose.outputs.data_sha }}"
+        env:
+          UPLOADED_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
+        run: |
+          test -n "$UPLOADED_ID"
+          python3 scripts/pages_financial_gate.py "$RUNNER_TEMP/artifact.tar" "${{ steps.compose.outputs.code_sha }}" "${{ steps.compose.outputs.data_sha }}"
       - id: deployment
         if: steps.order.outputs.current == 'true'
         env:
