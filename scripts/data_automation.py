@@ -83,6 +83,10 @@ def get_json(url, opener=urllib.request.urlopen, sleep=time.sleep, max_attempts=
                 return json.loads(body.decode('utf-8'),
                                   parse_constant=lambda value: reject(f'Invalid JSON number: {value}'))
         except urllib.error.HTTPError as error:
+            # Yahoo chart throttling is shared by the batch, including both hosts.
+            if error.code == 429 and (error.headers or {}).get('Retry-After') and url.startswith(('https://query2.finance.yahoo.com/v8/finance/chart/',
+                                                     'https://query1.finance.yahoo.com/v8/finance/chart/')):
+                raise
             if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
             delay = retry_delay(error, attempt)

@@ -70,7 +70,7 @@ def parse_sources(html, pdf, api, config, now):
         raise ValueError('Missing published asset allocation')
     allocation_date = french_date(allocation.get_text(' ', strip=True).split('Au ', 1)[1], now)
     rows = []
-    labels = {'Obligation': 'Obligations', 'Action': 'Actions', 'Réserves à court terme': 'Liquidités'}
+    labels = {'Obligation': 'Obligations', 'Action': 'Actions', 'Actions': 'Actions', 'Réserves à court terme': 'Liquidités'}
     for tr in allocation.find_all('tr'):
         cells = [c.get_text(' ', strip=True) for c in tr.find_all('td')]
         if len(cells) == 2:

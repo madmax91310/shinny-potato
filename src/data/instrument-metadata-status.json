@@ -21796,33 +21796,40 @@
     }
   },
   "IE00B3F81G20": {
-    "checkedAt": "2026-12-08T21:37:33.558238+00:00",
+    "checkedAt": "2026-12-12T15:58:40.268806+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "listings",
-      "pea",
       "currencyHedge"
     ],
-    "pending": [],
-    "firstPendingAt": {},
+    "pending": [
+      "pea"
+    ],
+    "firstPendingAt": {
+      "pea": "2026-12-12T15:58:40.268806+00:00"
+    },
     "errors": [
       {
-        "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
+        "sourceUrl": "https://www.quantalys.com/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/Fonds/53338",
+        "error": "No public exact-share fund reference found"
+      },
+      {
+        "sourceUrl": "https://www.quantalys.com/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/Fonds/53338",
+        "error": "No explicit supported metadata fields"
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -21836,8 +21843,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -21851,8 +21858,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -21864,9 +21871,9 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "observed",
-        "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
+        "status": "retained",
+        "category": "source-unavailable",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21875,14 +21882,27 @@
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
-        "cause": null,
-        "sourceErrors": []
+        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
+        "sourceErrors": [
+          {
+            "sourceUrl": "https://www.quantalys.com/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/Fonds/53338",
+            "error": "No public exact-share fund reference found"
+          },
+          {
+            "sourceUrl": "https://www.quantalys.com/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/redirect_C434YTOURL5SN63JOZQQT5J2LW25MLGVZVZUQGEAUFE6RHAMBKLA====/redirect_KH3IZGYEDVO2QKEIY7BDI55P24IV7W4KMWYOXF554VZGV3L4CIDA====/Fonds/53338",
+            "error": "No explicit supported metadata fields"
+          },
+          {
+            "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
+            "error": "HTTP Error 503: Service Unavailable"
+          }
+        ]
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -21896,8 +21916,8 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-08T21:37:33.558238+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "lastAttemptAt": "2026-12-12T15:58:40.268806+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
