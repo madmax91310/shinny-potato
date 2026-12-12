@@ -28,14 +28,19 @@ Total 100%
             'performanceDetails':{'items':{'quarterlyReturns':{'totalReturns':{'items':[
                 {'returnPeriod':'1YR','percent':5,'effectiveDate':'2025-12-31'},
                 {'returnPeriod':'1YR','percent':6,'effectiveDate':'2026-08-31'}]}}}}}]}}
-    def parse(self, identity=None, text=None, api=None, allocation_date='31 août 2026'):
+    def parse(self, identity=None, text=None, api=None, allocation_date='31 août 2026', label='Action'):
         html = f'''<script id="financial-product-json-ld">{json.dumps(identity or self.identity)}</script>
 <a href="https://fund-docs.vanguard.com/LifeStrategy_60_Equity_UCITS_ETF_EUR_Accumulating_9494_FR_INT_FR.pdf">Factsheet</a>
 <europe-core-asset-allocations>Au {allocation_date}<table>
-<tr><td>Action</td><td>60,00 %</td></tr><tr><td>Obligation</td><td>40,00 %</td></tr>
+<tr><td>{label}</td><td>60,00 %</td></tr><tr><td>Obligation</td><td>40,00 %</td></tr>
 </table></europe-core-asset-allocations>'''
         with patch('collect_lifestrategy.pdf_text', return_value=text or self.text):
             return parse_sources(html, b'%PDF-synthetic-regression', api or self.api, (60,'9494','IE00BMVB5P51'),self.now)
+    def test_plural_equity_label_keeps_exact_weights(self):
+        self.assertEqual(self.parse(label='Actions')['assetAllocation'], self.parse()['assetAllocation'])
+        with self.assertRaisesRegex(ValueError, 'Unknown Vanguard'):
+            self.parse(label='Actions et dérivés')
+
     def test_exact_share_not_fund_total(self):
         r=self.parse();self.assertEqual(r['aum']['amount'],966e6)
         self.assertEqual(r['aum']['asOf'],'2026-08-31');self.assertIn('arrondi',r['aum']['precisionNote'])
