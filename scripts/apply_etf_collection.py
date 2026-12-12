@@ -55,11 +55,13 @@ def checked_observation(incoming, previous, checked):
 
 def issuer_sector_names(share):
     # Preserve the exact iShares sub-industry and weight, without reclassification.
-    if (share['isin'] == 'IE00B4JNQZ49' and share['productId'] == 280523
-            and share.get('provider', 'iShares') == 'iShares'):
-        name = 'Commercial & Residential Mortgage Finance'
-        return {**SECTORS, name: name}
-    return SECTORS
+    if share.get('provider', 'iShares') != 'iShares':
+        return SECTORS
+    labels = {
+        ('IE00B4JNQZ49', 280523): ('Commercial & Residential Mortgage Finance',),
+        ('IE00BG0SKF03', 297452): ('Brewers', 'Air Freight & Logistics'),
+    }.get((share['isin'], share['productId']))
+    return {**SECTORS, **{name: name for name in labels}} if labels else SECTORS
 
 
 def merge_collection(report, current, baseline, sibling_aum=None):
