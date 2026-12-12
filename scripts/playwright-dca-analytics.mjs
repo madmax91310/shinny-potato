@@ -215,6 +215,11 @@ try{
  assert((await partial.locator('.dca-concentration').innerText()).includes('60 %'))
  await recovery.locator('.dca-publication-column .dca-simple-preview img').waitFor()
  const partialPreview=await recovery.locator('.dca-publication-column .dca-simple-preview img').getAttribute('src')
+ assert(await recovery.getByRole("checkbox",{name:"La personne a validé"}).isDisabled())
+ assert(await recovery.getByRole("button",{name:"Copier le texte",exact:true}).isDisabled())
+ await recovery.getByRole("button",{name:"J’ai vérifié le texte",exact:true}).click()
+ assert(await recovery.getByRole("button",{name:"Copier le texte",exact:true}).isEnabled())
+ assert.equal(await recovery.getByRole("checkbox",{name:"La personne a validé"}).isChecked(),false)
  await recovery.getByRole('checkbox',{name:'La personne a validé',exact:false}).check()
  failBucket=false
  await partial.getByText('Sources, couverture du catalogue et détail des comparaisons',{exact:true}).click()

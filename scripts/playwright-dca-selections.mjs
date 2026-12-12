@@ -90,6 +90,8 @@ try{
  // Contributions retain their approval flow after editing and restoring.
  await page.getByRole('button',{name:'Créer une participation',exact:true}).click()
  const consent=page.getByRole('checkbox',{name:'La personne a validé',exact:false})
+  assert(await page.getByRole('button',{name:'Copier le texte',exact:true}).isDisabled())
+  await page.getByRole('button',{name:'J’ai vérifié le texte',exact:true}).click()
  await consent.check();await page.getByLabel('Pseudonyme',{exact:true}).fill('Participation validée à nouveau')
  assert(!await consent.isChecked())
  await page.getByRole('button',{name:'Profils préparés',exact:true}).click()
