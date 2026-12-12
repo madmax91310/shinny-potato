@@ -24660,7 +24660,7 @@
     }
   },
   "IE00B3F81G20": {
-    "checkedAt": "2026-12-12T18:43:43.441941+00:00",
+    "checkedAt": "2026-12-12T22:22:04.355092+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -24673,25 +24673,22 @@
     "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24700,13 +24697,14 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24715,13 +24713,14 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24730,13 +24729,14 @@
       "pea": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24745,13 +24745,14 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -24760,13 +24761,14 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T22:22:04.355092+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
           "https://www.quantalys.com/Fonds/53338",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
         ],
         "cause": null,
@@ -31985,31 +31987,23 @@
     }
   },
   "IE000VAHT5T0": {
-    "checkedAt": "2026-12-12T18:43:43.441941+00:00",
+    "checkedAt": "2026-12-12T21:50:28.283663+00:00",
     "observed": [
+      "listings",
       "domicile",
       "pea",
       "distribution",
       "replicationMethod",
       "currencyHedge"
     ],
-    "pending": [
-      "listings"
-    ],
-    "firstPendingAt": {
-      "listings": "2026-11-18T07:01:14.916909+00:00"
-    },
-    "errors": [
-      {
-        "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
-        "error": "Vanguard venue and Reuters suffix disagree"
-      }
-    ],
+    "pending": [],
+    "firstPendingAt": {},
+    "errors": [],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
@@ -32024,7 +32018,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
@@ -32039,7 +32033,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
@@ -32054,7 +32048,7 @@
       "pea": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
@@ -32069,7 +32063,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
         "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
@@ -32082,10 +32076,10 @@
         "sourceErrors": []
       },
       "listings": {
-        "status": "unobserved",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-12T18:43:43.441941+00:00",
-        "lastSuccessAt": null,
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-12T21:50:28.283663+00:00",
+        "lastSuccessAt": "2026-12-12",
         "sourceUrls": [
           "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
           "https://www.vanguard.co.uk/professional/product/etf/equity/E161/vanguard-ftse-global-all-cap-ucits-etf-usd-acc",
@@ -32093,13 +32087,8 @@
           "https://www.justetf.com/fr/etf-profile.html?isin=IE000VAHT5T0",
           "https://bourse.fortuneo.fr/api/search?term=IE000VAHT5T0"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
-            "error": "Vanguard venue and Reuters suffix disagree"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       }
     }
   },

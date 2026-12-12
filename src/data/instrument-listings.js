@@ -2077,6 +2077,14 @@ export function formatInstrumentListings(isin) {
 // Choix éditorial commun : EUR d'abord, puis Paris / Amsterdam / Milan / Xetra.
 // Ce choix n'affirme ni la liquidité ni la disponibilité chez un courtier.
 export function getPreferredInstrumentListing(isin) {
+  // Preserve the reviewed E161 presentation listing when Vanguard also reports
+  // Amsterdam and Milan. Never manufacture a listing if its receipt is absent.
+  if (isin === 'IE000VAHT5T0') {
+    const xetra = getInstrumentListings(isin).find(row =>
+      row.evidenceId === 'IE000VAHT5T0-XETR-VGLA-EUR' &&
+      row.mic === 'XETR' && row.ticker === 'VGLA' && row.currency === 'EUR');
+    if (xetra) return xetra;
+  }
   const rank = ({ currency, mic }) => (currency === 'EUR' ? 0 : currency === 'USD' ? 100 : 200)
     + ({ XPAR: 0, XAMS: 1, ETFP: 2, XETR: 3, XLON: 4, XSWX: 5 }[mic] ?? 9);
   return [...getInstrumentListings(isin)].sort((a, b) => rank(a) - rank(b))[0] ?? null;

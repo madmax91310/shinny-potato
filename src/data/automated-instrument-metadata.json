@@ -17141,14 +17141,14 @@
     "distribution": {
       "value": "Distributing",
       "checkedAt": "2026-12-12",
-      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "f52067ca21797e48eb9c9091f044f1fd9caf62d37fa4dcd5ee53e0b52c00b137"
+      "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
+      "sha256": "bf39121b09beeb317f95a96252f324d67232f2e2d60ce88d83dd5a05a57c1769"
     },
     "domicile": {
       "value": "Ireland",
       "checkedAt": "2026-12-12",
-      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "f52067ca21797e48eb9c9091f044f1fd9caf62d37fa4dcd5ee53e0b52c00b137"
+      "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
+      "sha256": "bf39121b09beeb317f95a96252f324d67232f2e2d60ce88d83dd5a05a57c1769"
     },
     "replicationMethod": {
       "value": "Physical",
@@ -17164,10 +17164,11 @@
           "exchange": "Xetra",
           "currency": "EUR",
           "symbol": "EUNI.DE",
-          "excerpt": "IE00B3F81G20 | Deutsche Boerse Xetra | EUNI | EUR | EUNI.DE",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06",
-          "sha256": "ff3a225ca883ab0e3cbd0e7b856ad763837374f874cb9c08bad44a57e9b4548b",
+          "referenceDate": "2026-12-03",
+          "excerpt": "IE00B3F81G20 | Xetra | EUNI | EUR | EUNI.DE | 2026-12-03",
+          "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XETR-EUNI-EUR"
         },
         {
@@ -17188,10 +17189,11 @@
           "exchange": "SIX Swiss Exchange",
           "currency": "USD",
           "symbol": "IEMS.S",
-          "excerpt": "IE00B3F81G20 | SIX Swiss Exchange | IEMS | USD | IEMS.S",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-06",
-          "sha256": "ff3a225ca883ab0e3cbd0e7b856ad763837374f874cb9c08bad44a57e9b4548b",
+          "referenceDate": "2026-12-03",
+          "excerpt": "IE00B3F81G20 | SIX Swiss Exchange | IEMS | USD | IEMS.S | 2026-12-03",
+          "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XSWX-IEMS-USD"
         }
       ],
@@ -17203,13 +17205,13 @@
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-      "sha256": "17a188b78413ed6917943e1a7481230240a1c77f6b833d8177167d3abb46207a"
+      "sha256": "272264a393091730bde300147a9923d401349d33f187e24293b26ffc58e9caf7"
     },
     "pea": {
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.quantalys.com/Fonds/53338",
-      "sha256": "3b9c3af8f72259992162ffa71e5052b1e91f5b9b5244bf087b742559df39a2f0"
+      "sha256": "5a9f2c5bfcd6c93d499c3de0e259bd0237ef1172ae633704400e936d72b253c4"
     }
   },
   "IE00BSPLC298": {
@@ -23225,31 +23227,122 @@
       "value": "Ireland",
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.vanguard.co.uk/professional/product/etf/equity/E161/vanguard-ftse-global-all-cap-ucits-etf-usd-acc",
-      "sha256": "9a55160b1ecae92962a1e7346fb5549699d910d26fb98ff8975e3d6821e6e736"
+      "sha256": "d41c8bb42b709934d44683d036b1691bc9ea4c4c0f7d2df6ffecc8e7c36fea1b"
     },
     "pea": {
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://bourse.fortuneo.fr/trackers/cours-vanguard-ftse-global-all-cap-ucits-etf-usd-acc-VALL-IE000VAHT5T0-46",
-      "sha256": "818df3b18892b496577c858808f10244d04e66f190d120557da6de767da1c497"
+      "sha256": "1f1d249d9c34bc5a69fc896a25851a73d5aa6584c0d4a36869595b7b8b022617"
     },
     "distribution": {
       "value": "Capitalisation",
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE000VAHT5T0",
-      "sha256": "9ad72c77586828d95ac56a74f619d06b25db7dd1a702c79bfff55215b924ad8e"
+      "sha256": "5132ba3ce6a07557150e4cb1276b371dcaf07094c05d00c176607094c5a6c812"
     },
     "replicationMethod": {
       "value": "Physique",
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE000VAHT5T0",
-      "sha256": "9ad72c77586828d95ac56a74f619d06b25db7dd1a702c79bfff55215b924ad8e"
+      "sha256": "5132ba3ce6a07557150e4cb1276b371dcaf07094c05d00c176607094c5a6c812"
     },
     "currencyHedge": {
       "value": false,
       "checkedAt": "2026-12-12",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE000VAHT5T0",
-      "sha256": "9ad72c77586828d95ac56a74f619d06b25db7dd1a702c79bfff55215b924ad8e"
+      "sha256": "5132ba3ce6a07557150e4cb1276b371dcaf07094c05d00c176607094c5a6c812"
+    },
+    "listings": {
+      "value": [
+        {
+          "ticker": "VALL",
+          "mic": "XLON",
+          "exchange": "London Stock Exchange",
+          "currency": "GBP",
+          "symbol": "VALL.L",
+          "excerpt": "IE000VAHT5T0 | London Stock Exchange GBP VALL BW9N973 VALL.L VALL LN iVALUGBP —",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XLON-VALL-GBP"
+        },
+        {
+          "ticker": "VALU",
+          "mic": "XLON",
+          "exchange": "London Stock Exchange",
+          "currency": "USD",
+          "symbol": "VAVALU.L",
+          "excerpt": "IE000VAHT5T0 | London Stock Exchange USD VALU BW9N906 VAVALU.L VALU LN iVALUUSD —",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XLON-VALU-USD"
+        },
+        {
+          "ticker": "VALL(CHF)",
+          "mic": "XSWX",
+          "exchange": "SIX Swiss Exchange",
+          "currency": "CHF",
+          "symbol": "VALLCHF.S",
+          "excerpt": "IE000VAHT5T0 | SIX Swiss Exchange CHF VALL(CHF) BSKQ8K9 VALLCHF.S VALLCHF SW iVALUCHF 155925036",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XSWX-VALL(CHF)-CHF"
+        },
+        {
+          "ticker": "VALL",
+          "mic": "XSWX",
+          "exchange": "SIX Swiss Exchange",
+          "currency": "USD",
+          "symbol": "VALL.S",
+          "excerpt": "IE000VAHT5T0 | SIX Swiss Exchange USD VALL BW9MHM1 VALL.S VALL SW iVALUUSD 155925036",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XSWX-VALL-USD"
+        },
+        {
+          "ticker": "VALL",
+          "mic": "XAMS",
+          "exchange": "Euronext Amsterdam",
+          "currency": "EUR",
+          "symbol": "VALL.AS",
+          "excerpt": "IE000VAHT5T0 | NYSE Euronext EUR VALL BW9L7Y0 VALL.AS VALL NA iVALUEUR —",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XAMS-VALL-EUR"
+        },
+        {
+          "ticker": "VGLA",
+          "mic": "XETR",
+          "exchange": "Xetra",
+          "currency": "EUR",
+          "symbol": "VGLA.DE",
+          "excerpt": "IE000VAHT5T0 | Deutsche Börse EUR VGLA BW9L7S4 VGLA.DE VGLA GY iVALUEUR —",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-XETR-VGLA-EUR"
+        },
+        {
+          "ticker": "VALL",
+          "mic": "ETFP",
+          "exchange": "Borsa Italiana",
+          "currency": "EUR",
+          "symbol": "VALL.MI",
+          "excerpt": "IE000VAHT5T0 | Borsa Italiana S.p.A. EUR VALL BW9L7W8 VALL.MI VALL IM iVALUEUR —",
+          "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+          "checkedAt": "2026-12-12",
+          "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2",
+          "evidenceId": "IE000VAHT5T0-ETFP-VALL-EUR"
+        }
+      ],
+      "checkedAt": "2026-12-12",
+      "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_UK_EN.pdf",
+      "sha256": "bfa8ecdc02f17906a291d28c93701f1e0f73a46087e1e432e8d59adaff4319f2"
     }
   },
   "IE00B1FZSF77": {

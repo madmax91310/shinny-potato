@@ -117,7 +117,7 @@ def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
     # Both fund amounts for 10 December disagree in USD. A single reachable
     # route must not erase the conflict observed on the other route.
     def disputed(value):
-        return share['isin']=='IE00BKLF1R75' and value and value.get('asOf')=='2026-12-10'
+        return share['isin'] in {'IE00BKLF1R75','IE00BDVPNG13'} and value and value.get('asOf')=='2026-12-10'
     if disputed(prior):
         result.pop('aum',None)
     try:
@@ -130,11 +130,11 @@ def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
         payload,url,digest,attempts=acquire(now,fetch,browser_fetch=browser_fetch,with_attempts=True)
         value=parse(payload,share,now)
         if disputed(prior) and value['asOf'] < prior['asOf']:
-            raise ValueError('Older directory cannot resolve the disputed Battery Solutions AUM')
+            raise ValueError('Older directory cannot resolve the disputed WisdomTree AUM')
         if disputed(value) and not (disputed(prior) and prior.get('amount')!=value.get('amount')
                                     and prior.get('currency')==value.get('currency')):
             if not prior or prior.get('asOf','')<=value['asOf']:
-                raise ValueError('Battery Solutions 2026-12-10 fund AUM quarantined pending issuer reconciliation')
+                raise ValueError(f"{share['isin']} 2026-12-10 fund AUM quarantined pending issuer reconciliation")
         # A usable field via the second transport does not repair primary access.
         for attempt in attempts:
             if attempt['status']=='unavailable':
