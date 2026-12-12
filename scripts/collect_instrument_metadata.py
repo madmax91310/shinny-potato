@@ -401,9 +401,14 @@ def vanguard_listing_rows(text, isin):
     for line in block[1].splitlines():
         if not line.strip():continue
         if line.strip() in venues:venue=venues[line.strip()];venue_label=line.strip();continue
-        match=re.fullmatch(r'\s*([A-Z]{3})\s+([A-Z0-9]+)\s+([A-Z0-9]{7})\s+([A-Z0-9]+\.([A-Z]+))\s+.*',line)
+        match=re.fullmatch(r'\s*([A-Z]{3})\s+([A-Z0-9]+(?:\([A-Z]{3}\))?)\s+([A-Z0-9]{7})\s+([A-Z0-9]+\.([A-Z]+))\s+.*',line)
         if not match:venue=None;continue
         if not venue or match[5]!=venue[1]:raise ValueError('Vanguard venue and Reuters suffix disagree')
+        # Keep the literal issuer label. VALL(CHF) and VALL are separate SIX lines.
+        if '(' in match[2]:
+            root, suffix = match[2][:-1].split('(')
+            if venue[0] != 'XSWX' or suffix != match[1] or match[4] != root + suffix + '.S':
+                raise ValueError('Unconfirmed Vanguard currency-qualified ticker')
         rows.append(dict(ticker=match[2],mic=venue[0],exchange=CANONICAL_EXCHANGES[venue[0]],currency=match[1],symbol=match[4],excerpt=isin+' | '+venue_label+' '+' '.join(line.split())))
     return rows
 
