@@ -54,10 +54,17 @@ if (process.argv.includes('--browser')) {
   await page.getByLabel('Vérifications regroupées par source').locator(':scope > summary').click()
   assert.ok(await page.getByLabel('Vérifications regroupées par source').locator('details').count()>0)
   await page.goto(base+'/portefeuilles-investisseurs',{waitUntil:'networkidle'})
-  assert.equal(await page.getByText('Évolution des photographies 13F archivées',{exact:true}).count(),1)
-  await page.getByText('Sources, crédits et méthode',{exact:true}).click()
-  await page.getByText('Évolution des photographies 13F archivées',{exact:true}).click()
-  assert.match(await page.locator('.portfolio-exposure').first().innerText(),/photographie|total déclaré/)
+  // The financial history is loaded lazily inside a collapsed source panel.
+  const sources=page.getByText('Sources, crédits et méthode',{exact:true})
+  await sources.click()
+  const history=page.getByText('Évolution des photographies 13F archivées',{exact:true})
+  await history.waitFor({state:'visible'})
+  assert.equal(await history.count(),1)
+  await history.click()
+  const archive=page.locator('.portfolio-exposure').filter({has:history})
+  await archive.getByText(/^[0-9]{4}-[0-9]{2}-[0-9]{2} : [0-9]+ titres hors options/).first().waitFor()
+  assert.match(await archive.innerText(),/photographie|total déclaré/)
+  assert.match(await archive.innerText(),/cinq premières positions/)
   for(const route of ['/fiches-etf','/fiches-pratiques?fiche=etf-volatility','/performance-depuis']) {
    const href=route==='/performance-depuis'?route+'?asset=apple':route
    await page.goto(base+href,{waitUntil:'networkidle'});await page.locator('h1').waitFor()
