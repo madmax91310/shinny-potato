@@ -30,3 +30,16 @@
   max-width: 100%;
   margin-top: .25rem;
 }
+.ip-d4{min-width:0;color:#194239;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.ip-d4 img{display:block;width:100%;height:auto;max-width:440px;margin:auto}
+.ip-d4 summary{font-weight:700;cursor:pointer;padding:12px 0}
+.ip-d4 details{border-top:1px solid #d5e0dc}
+.ip-d4 input,.ip-d4 select{width:100%;min-width:0;background:#fff;border:1px solid #aebfb8;border-radius:10px;font:inherit;font-size:16px;padding:10px;color:#143a2f}
+.ip-reg div{border-top:1px solid #e3ebe5;padding:10px 0}
+.ip-pack button,.ip-pack label{display:block;margin:10px 0;width:100%}
+.ip-scope .tool-settings{min-width:0}
+
+.ip-scope .ip-choose{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.ip-choose>div{grid-column:1/-1;min-width:0}
+.ip-choose .choice-picker-grid{max-height:28vh;overflow:auto}
+.ip-scope .ip-choose [hidden]{display:none}
