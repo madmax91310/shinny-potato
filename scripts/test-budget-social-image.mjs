@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_PUBLICATION_REVIEW, BUDGET_BEFORE_CLOSURE, BUDGET_PUBLICATION_CLOSURE, BUDGET_BEFORE_COHERENCE } from '../src/pages/budget-profiles/data.js'
 import { analyzeBudget, blankBudget, budgetExpenseColumns, budgetTransferLabel, budgetTransferPlan, buildBudgetLedger, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { planSocialBudget, SOCIAL_SIZE, SOCIAL_BODY_SIZE } from '../src/pages/budget-profiles/socialImage.js'
-import { duplicateBudget } from '../src/pages/budget-profiles/manual.js'
+import { adaptBudget, duplicateBudget } from '../src/pages/budget-profiles/manual.js'
 import { staleBudgetText, budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
+import { budgetSegments } from '../src/pages/budget-profiles/visual/flows.js'
+import { budgetImageModel } from '../src/pages/budget-profiles/visual/model.js'
+import { period } from '../src/pages/budget-profiles/visual/labels.js'
 
 assert.deepEqual(SOCIAL_SIZE, { width: 1080, height: 1350 })
 assert.equal(SOCIAL_BODY_SIZE, 31)
@@ -205,3 +208,47 @@ assert.equal(analyzeBudget(publicProfile('Séverine')).balance, 1)
 assert.match(planSocialBudget(publicProfile('Séverine')).balanceText, /^≈ 0\s€$/)
 assert.match(buildBudgetLedger(publicProfile('Séverine')), /≈ 0\s€/)
 assert.equal(planSocialBudget(publicProfile('Marc')).showAllocation, false)
+
+// D is the default export. Keep the legacy checks above for the rollback build.
+
+const images = BUDGET_PROFILES.map(budgetImageModel)
+assert.equal(images.length, 101)
+assert.equal(images.filter(p => budgetSegments(p).length).length, 86)
+assert.equal(images.filter(p => p.avg).length, 2)
+for (const p of images) {
+  assert(p.adapted)
+  const segments = budgetSegments(p)
+  if (p.totals[4] < 0 || p.avg) assert.deepEqual(segments, [])
+  else assert(Math.abs(segments.reduce((n, s) => n + s.ratio, 0) - 1) < 1e-12)
+  if (!p.totals[4]) assert(!segments.some(s => s.label.startsWith('Reste')))
+}
+const imageFor = name => images.find(p => p.n === name)
+assert.deepEqual(imageFor('Mélodie et Yann').totals, [360000, 355000, 0, 5000, 5000])
+assert.match(period(imageFor('Mélodie et Yann')), /prévisionnel/)
+assert.match(budgetSegments(imageFor('Mélodie et Yann'))[0].label, /98,6/)
+assert.deepEqual(imageFor('Quentin').totals, [109000, 21000, 75000, 88000, 13000])
+assert.match(budgetSegments(imageFor('Quentin'))[1].label, /68,8/)
+assert.deepEqual(imageFor('Djamila').totals, [114600, 201600, 2000, -87000, -89000])
+assert.equal(imageFor('Séverine').totals[4], 100)
+assert.match(budgetSegments(imageFor('Séverine')).at(-1).label, /< 0,1/)
+assert.equal(imageFor('Michel').totals[4], 0)
+assert.deepEqual(imageFor('Hugo').totals, [122100, 107599, 15000, 14501, -499])
+function adaptForImage(name) {
+  const profile = BUDGET_PROFILES.find(p => p.name === name)
+  return adaptBudget({ profile, text: buildBudgetText(profile) }, 'participation-test').profile
+}
+const withoutBonus = adaptForImage('Hugo')
+withoutBonus.income = withoutBonus.income.filter(r => !/bonus/i.test(r.label))
+assert.deepEqual(budgetImageModel(withoutBonus).totals, [107100, 107599, 15000, -499, -15499])
+assert.match(adaptForImage('Quentin').expenses.find(r => r.amount === 110).label, /sport/)
+const changedSalary = adaptForImage('Mathieu')
+assert.equal(budgetImageModel(changedSalary).totals[4], -4000)
+changedSalary.income[0].amount = 3200
+assert.equal(budgetImageModel(changedSalary).totals[4], 11000)
+assert.equal(budgetSegments(budgetImageModel(changedSalary)).length, 3)
+changedSalary.income[0].amount = 0
+assert.deepEqual(budgetSegments(budgetImageModel(changedSalary)), [])
+assert.equal(period({period:''}), 'Budget mensuel')
+assert.equal(budgetImageModel({...changedSalary, provenance:undefined}).adapted, false)
+changedSalary.income[0].amount = NaN
+assert.throws(() => budgetImageModel(changedSalary))
