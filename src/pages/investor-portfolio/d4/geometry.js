@@ -1,12 +1,12 @@
-import { TAU, pi, sin, cos, hypot, abs, max, min, clip, sum, pc, tools } from './canvas.js'
-export function boxes(c, d, R, Y) {
-  const { font } = tools(c),
-    N = d.rows.length
+import advances from './advances.json' with { type: 'json' }
+import { TAU, pi, sin, cos, hypot, abs, max, min, clip, sum, pc } from './canvas.js'
+export function boxes(d, R, Y) {
+  const N = d.rows.length
   const sz = d.fs,
     ps = d.ps
   const margin = 17,
     top = 228,
-    bot = 1161,
+    bot = d.model ? 1238 : 1196,
     step = 0.016,
     gap = 7
   const memo = {}
@@ -22,19 +22,17 @@ export function boxes(c, d, R, Y) {
               : e.name,
       p = pc(e.w)
     let size = e.group ? 30 : sz
-    font(size, 800)
-    if (e.group && R <= 348) {
-      while (size > 24 && c.measureText(name).width > 175) font(--size, 800)
-    }
-    while (c.measureText(name).width > 165 && size > 30) font(--size, 800)
-    if (c.measureText(name).width > (e.group ? 270 : 180)) {
+    // Fixed Inter glyph advances keep pagination independent of Canvas rounding.
+    const width = (label, px, weight = 800) =>
+      Array.from(label).reduce((em, ch) => em + (advances[weight][ch] ?? 1) - 0.028, 0) * px
+    if (e.group && R <= 348) while (size > 24 && width(name, size) > 175) size--
+    while (width(name, size) > 165 && size > 30) size--
+    if (width(name, size) > (e.group ? 270 : 180)) {
       name = e.name.slice(0, 8) + '…'
-      while (c.measureText(name).width > 174) name = name.slice(0, -2) + '…'
+      while (width(name, size) > 174 && name.length > 2) name = name.slice(0, -2) + '…'
     }
-    let tw = c.measureText(name).width
-    font(ps, 850)
-    let w = Math.ceil(max(tw, c.measureText(p).width, e.other ? 189 : 0)) + 3,
-      h = size + ps + 2
+    const w = Math.ceil(max(width(name, size), width(p, ps, 850), e.other ? 189 : 0)) + 3
+    let h = size + ps + 2
     if (e.other) h += 32
     return { name, p, w, h, size }
   }
@@ -171,6 +169,13 @@ export function boxes(c, d, R, Y) {
     while (path.last) {
       Object.assign(rows[path.i], path.last)
       path = path.parent
+    }
+    for (const row of rows) {
+      const b = row.b
+      if (row.w < 0.01 && b.y < Y - R && abs(b.x - 540) < R * 0.5) {
+        const lifted = { ...b, y: max(top + b.h / 2, b.y - 14) }
+        if (!rows.some((other) => other !== row && clash(lifted, other.b))) row.b = lifted
+      }
     }
     if (rows.some((e, i) => rows.slice(i + 1).some((g) => clash(e.b, g.b)))) continue
     return { rows, rest, n, start, attempts }

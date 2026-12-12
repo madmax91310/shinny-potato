@@ -16,6 +16,20 @@ const b = await engine.launch(executablePath ? { executablePath } : {})
 await mkdir(out, { recursive: true })
 try {
   const page = await b.newPage({ viewport: { width: 390, height: 844 }, acceptDownloads: true })
+  // Inspect actual Canvas strings before encoding, independently of iTXt.
+  await page.addInitScript(() => {
+    const ctx = CanvasRenderingContext2D.prototype,
+      draw = ctx.fillText
+    const frames = new WeakMap()
+    ctx.fillText = function (text, x, y, ...args) {
+      if (this.canvas.width === 1080 && this.canvas.height === 1350) {
+        if (!frames.has(this)) frames.set(this, [])
+        frames.get(this).push([String(text), x, y])
+        if (text === 'Épargnant Libre') window.posterText = frames.get(this)
+      }
+      return draw.call(this, text, x, y, ...args)
+    }
+  })
   const errors = []
   page.on('pageerror', (e) => {
     errors.push(e.message)
@@ -90,6 +104,37 @@ try {
     if (portrait?.license.startsWith('CC BY')) {
       assert(portrait.source && portrait.author && portrait.licenseUrl && portrait.adaptation)
     }
+    const strings = await page.evaluate(() => window.posterText)
+    const footer = strings.filter(([, x, y]) => y >= (model ? 1250 : 1210))
+    const expected = ['Épargnant Libre']
+    if (!model) {
+      const value = p.total
+      expected.unshift(
+        value >= 1e9
+          ? (value / 1e9).toFixed(2).replace('.', ',') + ' Md$'
+          : value >= 1e6
+            ? (value / 1e6).toFixed(2).replace('.', ',') + ' M$'
+            : value.toLocaleString('fr-FR') + ' $',
+      )
+      const quarter = 'T' + Number(periodEnd.slice(5, 7)) / 3 + ' ' + periodEnd.slice(0, 4)
+      assert(strings.some(([t]) => t.endsWith(quarter)))
+      assert(strings.some(([text]) => text === meta.stat[2]))
+      if (slug === 'berkshire') {
+        assert(strings.some(([t]) => t === 'PORTEFEUILLE DÉCLARÉ DE'))
+        assert(strings.some(([t]) => t === quarter))
+        assert.equal(portrait, null)
+      }
+    }
+    assert(
+      strings.every(([t]) => !/(groupes?|repère historique|lignes?|hors options)/i.test(t)),
+      slug,
+    )
+    assert.deepEqual(
+      footer.map(([text]) => text),
+      expected,
+    )
+    assert(footer.every(([, x]) => x === 540))
+    assert.deepEqual(meta.footer, expected)
     if (model) continue
     assert.equal(periodEnd, p.snapshot.periodEnd)
     assert.equal(total, p.total)
@@ -106,9 +151,16 @@ try {
       await page.locator('.ip-pack summary').click()
       await download(/CSV des titres/, slug + '.csv')
       assert.match(await readFile(out + '/' + slug + '.csv', 'utf8'), /02079K305/)
-      await page.locator('.ip-d4 select').first().selectOption('titles')
+      await page.getByRole('button', { name: 'Par titre', exact: true }).click()
       await img.waitFor()
       await download(/Télécharger le PNG/, slug + '-titres.png')
+      const raw = await readFile(out + '/' + slug + '-titres.png')
+      const index = raw.indexOf('iTXtDescription')
+      const details = JSON.parse(raw.subarray(index + 20, index + 4 + raw.readUInt32BE(index - 4)))
+      assert.equal(details.view, 'titres')
+      assert.equal(details.total, total)
+      assert(!details.positions.some((r) => r.label === 'GOOG + GOOGL'))
+      assert.notEqual(details.meta.stat[1], meta.stat[1])
     }
     if (['tepper', 'cathie-wood', 'renaissance'].includes(slug)) {
       await img.evaluate((el) => el.scrollIntoView({ block: 'center' }))
@@ -121,6 +173,12 @@ try {
       if (slug === 'cathie-wood') {
         await page.screenshot({ path: out + '/telechargement.png' })
         await download(/Télécharger cette suite/, 'suite.png')
+        const suite = await page.evaluate(() => window.posterText)
+        assert.deepEqual(
+          suite.filter(([, x, y]) => y > 1255).map(([text]) => text),
+          ['Épargnant Libre'],
+        )
+        assert(suite.some(([text]) => /^1 \/ \d+$/.test(text)))
       }
     }
   }

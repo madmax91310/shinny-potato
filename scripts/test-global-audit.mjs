@@ -55,6 +55,7 @@ if (process.argv.includes('--browser')) {
   assert.ok(await page.getByLabel('Vérifications regroupées par source').locator('details').count()>0)
   await page.goto(base+'/portefeuilles-investisseurs',{waitUntil:'networkidle'})
   assert.equal(await page.getByText('Évolution des photographies 13F archivées',{exact:true}).count(),1)
+  await page.getByText('Sources, crédits et méthode',{exact:true}).click()
   await page.getByText('Évolution des photographies 13F archivées',{exact:true}).click()
   assert.match(await page.locator('.portfolio-exposure').first().innerText(),/photographie|total déclaré/)
   for(const route of ['/fiches-etf','/fiches-pratiques?fiche=etf-volatility','/performance-depuis']) {

@@ -21,7 +21,9 @@ export function alphabetPair(rows, date) {
 }
 // Some older portrait manifests include the exact licence but omit its URL.
 function attribution(photo) {
-  if (photo?.status !== 'ready') return {}
+  if (photo?.status !== 'ready' || !photo.source || !photo.author || !photo.sourceDigest) return {}
+  if (!['CC0', 'Domaine public'].includes(photo.license) && !/^CC BY(?:-SA)? [234]\.0$/.test(photo.license))
+    return {}
   const cc = /^CC (BY(?:-SA)?) (\d+\.\d+)$/.exec(photo.license)
   if (photo.licenseUrl || !cc) return photo
   return { ...photo, licenseUrl: `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/` }
@@ -116,7 +118,7 @@ export function adapt(p, byTitle = false) {
       },
     ].sort(descending)
   }
-  const historical = ['berkshire', 'gates-trust', 'renaissance'].includes(k)
+  const historical = ['gates-trust', 'renaissance'].includes(k)
   const photo =
     known &&
     (historical ||
@@ -132,14 +134,15 @@ export function adapt(p, byTitle = false) {
     quarter: 'T' + Number(periodKey[1]) / 3 + ' ' + periodKey[0],
     logo: known ? marks[profile.logo] : null,
     sources: p.snapshot.sourceDocuments,
-    photo: attribution(photo),
+    photo: k === 'berkshire' ? {} : attribution(photo),
+    issuerLabels: new Set(original.map((h) => h.issuer)).size,
     identity: p.identity,
     original,
     rows,
     t,
     grouped,
     canGroup: pair.length === 2,
-    view: grouped ? 'groupes' : 'titres',
+    view: grouped ? 'consolide' : 'titres',
   }
 }
 // Group members are accounted for once. Their breakdown belongs to the registry and CSV.

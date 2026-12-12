@@ -34,26 +34,16 @@ export async function detail(d, list, index, total, signal) {
       label = label.replace(/.?…?$/u, '').slice(0, -1) + '…'
     txt(label, x, y, 42, 690, ink, 'left', end - x)
   }
-  line(31, 1260, 1049, 1260, '#8baa98')
-  txt(
-    '13F hors options   ·   ' +
-      (d.grouped ? 'Rangs par titre' : 'Rangs') +
-      ' ' +
-      (d.original.indexOf(list[0]) + 1) +
-      ' à ' +
-      (d.original.indexOf(list.at(-1)) + 1),
-    31,
-    1306,
-    33,
-    630,
-    ink,
-    'left',
-    686,
-  )
-  txt('Épargnant Libre', 1048, 1306, 36, 820, green, 'right', 322)
+  txt('Épargnant Libre', 540, 1305, 40, 810, green)
   const png = pngCredits(c.canvas.toDataURL(), {
     title: d.name,
     period: d.period,
+    view: d.view,
+    scope: 'Déclaration SEC 13F hors options',
+    page: index,
+    pages: total,
+    classes: list.map((r) => r.cls),
+    weights: list.map((r) => r.w),
     source: d.sources,
     rows: list.map((e) => [d.original.indexOf(e) + 1, e.cusip, e.issuer, e.value, e.art?.source]),
   })

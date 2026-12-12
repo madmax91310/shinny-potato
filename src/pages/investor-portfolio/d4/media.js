@@ -18,7 +18,13 @@ export async function preload(d, signal) {
           { signal },
         )
         if (!response.ok) continue
-        url = URL.createObjectURL(await response.blob())
+        const blob = await response.blob()
+        const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())
+        if (
+          Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('') !== art.sha256
+        )
+          continue
+        url = URL.createObjectURL(blob)
         const image = new Image()
         image.src = url
         await image.decode()
@@ -32,7 +38,7 @@ export async function preload(d, signal) {
   }
   await Promise.all(Array.from({ length: Math.min(5, queue.length) }, worker))
   if (d.photo?.file) {
-    const { image } = await portfolioPortrait(d.identity, d.photo)
+    const { image } = await portfolioPortrait(d.identity, d.photo, d.photo.sourceDigest)
     if (image) cache['photo-' + d.k] = image
   }
   signal?.throwIfAborted()

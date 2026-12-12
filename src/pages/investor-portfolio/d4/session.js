@@ -13,7 +13,7 @@ export function session(portfolio, byTitle, legacy) {
     const d = adapt(portfolio, byTitle)
     const { png, meta } = await render(d, signal)
     signal.throwIfAborted()
-    return { png, meta, d, pages: pagination(d, meta.n) }
+    return { png, meta, d, snapshot: portfolio.snapshot, pages: pagination(d, meta.n) }
   })
   job.image = async () => (await job.result()).png
   return job

@@ -206,7 +206,8 @@ export function sectorArt({ c, cache, X, Y, R, inner, path, pts, img, bg, tint, 
         q.putImageData(rgba, 0, 0)
         im = q.canvas
       }
-      let f = min((pitch * 0.91) / im.width, (pitch * 0.69) / im.height),
+      // Wide wordmarks get the full available slot. Preserve the mark's own colors.
+      let f = min((pitch * 0.97) / im.width, (pitch * 0.75) / im.height),
         w = f * im.width,
         h = f * im.height
       while (!contained(e, x, y, w, h, 0, 4) && w > 25) {

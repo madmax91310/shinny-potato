@@ -22,6 +22,12 @@ import { preload } from './media.js'
 import { boxes } from './geometry.js'
 import { stats, header } from './header.js'
 import { sectorArt } from './logos.js'
+export function amount(total) {
+  if (total >= 1e9) return fmt(total / 1e9, 2) + ' Md$'
+  if (total >= 1e6) return fmt(total / 1e6, 2) + ' M$'
+  return total.toLocaleString('fr-FR') + ' $'
+}
+
 export async function render(d, signal) {
   if (
     !d.t ||
@@ -43,7 +49,7 @@ export async function render(d, signal) {
     green = '#006346',
     paper = '#fbfcf9'
   const X = 540,
-    Y = 694
+    Y = d.model ? 730 : 712
   let layout = null,
     R
   for (let [r, fs, ps] of [
@@ -56,7 +62,7 @@ export async function render(d, signal) {
   ]) {
     d.fs = rows.length <= 7 ? 40 : fs
     d.ps = rows.length <= 7 ? 43 : ps
-    let l = boxes(c, d, r, Y)
+    let l = boxes(d, r, Y)
     if (l && (!layout || l.n > layout.n)) {
       layout = { ...l, ps: d.ps }
       R = r
@@ -102,7 +108,8 @@ export async function render(d, signal) {
     c.closePath()
   }
   const bg = (e) => {
-    if (e.other) return 'dfe9df'
+    if (e.other) return 'edf3ee'
+    if (e.art?.id === 'american-express') return '006fcf'
     let h =
       colors[e.tk] ||
       (e.art
@@ -227,12 +234,16 @@ export async function render(d, signal) {
       im.width * scale,
       im.height * scale,
     )
+    if (/^CC BY/.test(d.photo.license)) photoCredit(c, d.photo, X, Y, inner, paper)
+  } else if (k === 'berkshire') {
+    txt('BERKSHIRE', X, Y - 21, 47, 850, ink, 'center', inner * 1.78)
+    txt('HATHAWAY', X, Y + 27, 43, 675, green, 'center', inner * 1.66)
   } else if (cache[d.logo?.id]) {
     img(cache[d.logo.id], X, Y, inner * 1.7, inner)
   } else {
     txt(String(rows.length), X, Y - 24, inner * 0.64, 825, '#093d32', 'center', inner * 1.55)
     txt(
-      d.model ? 'classes d’actifs' : d.grouped ? 'groupes' : 'positions',
+      d.model ? 'classes d’actifs' : d.grouped ? 'expositions' : 'positions',
       X,
       Y + inner * 0.32,
       36,
@@ -258,10 +269,21 @@ export async function render(d, signal) {
     let endR = R + 8
     let ptsLine = [pts(e.mid, R + 2)]
     for (let j = 0; j <= 16; j++) ptsLine.push(pts(e.mid + (delta * j) / 16, R + 2 + (5 * j) / 16))
+    // Keep tiny adjacent sectors independently traceable near noon.
+    if (e.w < 0.01 && y < Y - R && abs(sx - X) < R * 0.25) {
+      const target = clip(sx, x - w / 2 + 12, x + w / 2 - 12)
+      const bottom = y + h / 2 + 4
+      if (bottom < sy - 6)
+        ptsLine = [
+          [sx, sy],
+          [sx, sy - 5],
+          [target, bottom],
+        ]
+    }
     let [a1, a2] = ptsLine.at(-1),
       q = min((w / 2 + 4) / abs(cos(ang)), (h / 2 + 4) / abs(sin(ang)))
     let end = [x - cos(ang) * q, y - sin(ang) * q]
-    if (hypot(end[0] - X, end[1] - Y) > endR) {
+    if (ptsLine.length !== 3 && hypot(end[0] - X, end[1] - Y) > endR) {
       for (let f = 0.05; f <= 1.01; f += 0.05) {
         let pt = [a1 + (end[0] - a1) * f, a2 + (end[1] - a2) * f]
         if (occupied.some((t) => abs(pt[0] - t.x) < t.w / 2 + 3 && abs(pt[1] - t.y) < t.h / 2 + 3)) break
@@ -282,11 +304,11 @@ export async function render(d, signal) {
     let { name: tk, p, size: sz } = e.box,
       ps = layout.ps
     let y0 = y - (e.other ? 16 : 0)
-    let fs = txt(tk, x, y0 - ps / 2 - 1, sz, 800, ink)
-    let fp = txt(p, x, y0 + sz / 2 + 1, ps, 850, green)
+    let fs = txt(tk, x, y0 - ps / 2 - 1, sz, 800, ink, 'center', w)
+    let fp = txt(p, x, y0 + sz / 2 + 1, ps, 850, green, 'center', w)
     if (e.other)
       txt(
-        e.count.toLocaleString('fr-FR') + (d.grouped ? ' groupes' : ' positions'),
+        rest.reduce((total, row) => total + row.ids.length, 0).toLocaleString('fr-FR') + ' titres',
         x,
         y + h / 2 - 14,
         27,
@@ -317,7 +339,7 @@ export async function render(d, signal) {
         xx - ww / 2 < 16 ||
         xx + ww / 2 > 1064 ||
         yy - hh / 2 < 226 ||
-        yy + hh / 2 > 1155 ||
+        yy + hh / 2 > 1196 ||
         hypot(max(abs(xx - X) - ww / 2, 0), max(abs(yy - Y) - hh / 2, 0)) < R + 24
       )
         continue
@@ -333,38 +355,11 @@ export async function render(d, signal) {
     }
     if (!ok) meta.empty.push(e.i)
   }
-  let totalText = d.t >= 1e9 ? fmt(d.t / 1e9, 2) + ' Md$' : fmt(d.t / 1e6, 1) + ' M$'
-  let main = totalText + '  ·  ' + rows.length.toLocaleString('fr-FR') + ' positions'
-  let date = d.model
-    ? ''
-    : new Date(d.period + 'T12:00:00Z').toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-  let source = 'Déclaration SEC 13F hors options  ·  ' + date
-  if (d.model) {
-    main = d.foot
-    source =
-      k === 'israelsen-7twelve'
-        ? '¹ Matières premières et énergies propres'
-        : 'Allocation cible · pondérations théoriques'
-  }
-  if (d.grouped)
-    main =
-      totalText +
-      ' · ' +
-      rows.length +
-      (d.k === 'li-lu' ? ' entreprises' : ' groupes') +
-      ' · ' +
-      d.original.length +
-      ' positions'
-  if (!d.grouped && !cache['photo-' + k] && !cache[d.logo?.id] && !d.model)
-    main = totalText + ' de titres déclarés'
-  txt(main, 540, 1202, 45, 780, ink, 'center', 995)
-  txt(source, 540, 1254, 33, 535, '#405954', 'center', 1010)
-  txt('Épargnant Libre', 540, 1310, 37, 810, green)
+  const footer = d.model ? ['Épargnant Libre'] : [amount(d.t), 'Épargnant Libre']
+  if (!d.model) txt(footer[0], 540, 1240, 56, 815, ink)
+  txt('Épargnant Libre', 540, 1305, 40, 810, green)
+  meta.footer = footer
+
   const credits = {
     ...d.photo,
     adaptation: d.photo.file ? 'Détourage du dépôt, recadrage circulaire' : 'Sans photographie',
@@ -390,10 +385,41 @@ export async function render(d, signal) {
     portrait: cache['photo-' + k] ? credits : null,
     visual: { logos, center: cache['photo-' + k] ? 'portrait' : 'filing-symbol' },
     periodEnd: d.period,
+    scope: d.model ? 'Allocation modèle' : 'Déclaration SEC 13F hors options',
+    view: d.view,
+    count: d.original.length,
     total: d.t,
     positions,
     meta,
   })
   c.canvas.width = 0
   return { meta, png }
+}
+
+// Attribute the photograph on its own edge even when a platform strips iTXt.
+function photoCredit(c, photo, x, y, inner, paper) {
+  const text = photo.author + ' · ' + photo.license + ' · adaptée'
+  const radius = inner - 15
+  c.save()
+  c.translate(x, y)
+  c.font = '600 17px PortfolioInter'
+  c.letterSpacing = '0px'
+  const widths = Array.from(text, (ch) => c.measureText(ch).width)
+  const angle = widths.reduce((a, b) => a + b, 0) / radius
+  c.beginPath()
+  c.arc(0, 0, radius, Math.PI / 2 - angle / 2 - 0.055, Math.PI / 2 + angle / 2 + 0.055)
+  c.lineWidth = 24
+  c.strokeStyle = paper
+  c.stroke()
+  c.rotate(angle / 2)
+  c.fillStyle = '#153f36'
+  c.textBaseline = 'middle'
+  c.textAlign = 'center'
+  Array.from(text).forEach((ch, i) => {
+    const turn = -widths[i] / radius / 2
+    c.rotate(turn)
+    c.fillText(ch, 0, radius)
+    c.rotate(turn)
+  })
+  c.restore()
 }

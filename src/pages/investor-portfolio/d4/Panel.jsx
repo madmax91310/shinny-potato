@@ -12,6 +12,17 @@ function Registry({ d }) {
   return (
     <details className="ip-reg">
       <summary>Registre complet · {d.original.length} titres</summary>
+      <p>
+        {d.entity} · {d.period} · {d.original.length} titres hors options · {d.issuerLabels} libellés
+        d’émetteur distincts dans la déclaration.
+      </p>
+      <p>
+        {d.sources.map((url, i) => (
+          <a key={url} href={url} target="_blank" rel="noreferrer">
+            Document SEC {i + 1}{' '}
+          </a>
+        ))}
+      </p>
       <input
         type="search"
         aria-label="Rechercher un titre"
@@ -22,7 +33,9 @@ function Registry({ d }) {
           setPage(0)
         }}
       />
-      <p>{found.length} résultat{found.length > 1 ? 's' : ''}</p>
+      <p>
+        {found.length} résultat{found.length > 1 ? 's' : ''}
+      </p>
       {found.slice(page * 24, page * 24 + 24).map((h) => (
         <div key={h.cusip}>
           <strong>
@@ -61,13 +74,13 @@ export default function Panel({ job, p, byTitle, setByTitle, file }) {
   const [data, setData] = useState(),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
-    [page, setPage] = useState(0),
+    [suite, setSuite] = useState('1'),
     [attempt, retry] = useState(0)
   useEffect(() => {
     let active = true
     setError('')
     setBusy(false)
-    setPage(0)
+    setSuite('1')
     job.result().then(
       (r) => {
         if (active) setData({ ...r, job })
@@ -90,6 +103,8 @@ export default function Panel({ job, p, byTitle, setByTitle, file }) {
   )
   if (data?.job !== job) return failed || <p role="status">Préparation de l’aperçu…</p>
   const { d, png, meta, pages } = data
+  const page = Number(suite) - 1
+  const valid = Number.isInteger(page) && page >= 0 && page < pages.length
   const rest = pages.slice(3).flat().length
   async function run(kind) {
     const signal = job.controller.signal
@@ -111,35 +126,45 @@ export default function Panel({ job, p, byTitle, setByTitle, file }) {
         {new Date(d.period + 'T12:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' })}
       </p>
       {d.canGroup && (
-        <label>
-          Vue du graphique
-          <select
-            value={byTitle ? 'titles' : 'groups'}
-            onChange={(e) => setByTitle(e.target.value === 'titles')}
+        <div role="group" aria-label="Vue du graphique">
+          <Button
+            variant={byTitle ? 'secondary' : 'primary'}
+            aria-pressed={!byTitle}
+            onClick={() => setByTitle(false)}
           >
-            <option value="groups">Regrouper Alphabet</option>
-            <option value="titles">Par titre</option>
-          </select>
-        </label>
+            Regrouper Alphabet
+          </Button>
+          <Button
+            variant={byTitle ? 'primary' : 'secondary'}
+            aria-pressed={byTitle}
+            onClick={() => setByTitle(true)}
+          >
+            Par titre
+          </Button>
+        </div>
       )}
       <img src={png} alt={'Aperçu D4 · ' + d.name} width="1080" height="1350" />
       {d.grouped && (
-        <p>
-          Alphabet regroupe GOOG et GOOGL. Le tweet et le registre restent par titre. Vérifie les comparaisons
-          de rang et de concentration.{' '}
-          <a href={alphabetSource} target="_blank" rel="noreferrer">
-            Classes A et C ↗
-          </a>
-        </p>
+        <details>
+          <summary>Alphabet · classes et tweet par titre</summary>
+          <p>
+            Alphabet regroupe GOOG et GOOGL. Le tweet et le registre restent par titre. Vérifie les
+            comparaisons de rang et de concentration.{' '}
+            <a href={alphabetSource} target="_blank" rel="noreferrer">
+              Classes A et C ↗
+            </a>
+          </p>
+        </details>
       )}
       {!d.model && (
         <>
           <p>
-            {meta.n} {d.grouped ? 'groupes' : 'positions'} · {pc(1 - meta.rest / d.t)} détaillés sur la
-            couverture
+            {meta.n} {d.grouped ? 'expositions' : 'positions'} · {pc(1 - meta.rest / d.t)} sur la couverture
           </p>
           <details className="ip-pack">
-            <summary>Exports pour X · {1 + Math.min(3, pages.length)} image{pages.length ? 's' : ''}</summary>
+            <summary>
+              Exports pour X · {1 + Math.min(3, pages.length)} image{pages.length ? 's' : ''}
+            </summary>
             <p>
               {d.original.length - rest} titres sur {d.original.length} dans le lot · {rest} à retrouver dans
               le registre.
@@ -151,21 +176,24 @@ export default function Panel({ job, p, byTitle, setByTitle, file }) {
               <>
                 <label>
                   Suite à télécharger
-                  <select value={page} onChange={(e) => setPage(Number(e.target.value))}>
-                    {pages.map((list, i) => (
-                      <option value={i} key={i}>
-                        {i + 1} / {pages.length} · {list.length} titres
-                      </option>
-                    ))}
-                  </select>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min="1"
+                    max={pages.length}
+                    value={suite}
+                    onChange={(e) => setSuite(e.target.value)}
+                  />
+                  sur {pages.length}
+                  {valid && ' · ' + pages[page].length + ' titres'}
                 </label>
-                <Button disabled={busy} variant="secondary" onClick={() => run('page')}>
+                <Button disabled={busy || !valid} variant="secondary" onClick={() => run('page')}>
                   Télécharger cette suite
                 </Button>
               </>
             )}
             <Button disabled={busy} variant="secondary" onClick={() => run('csv')}>
-              CSV des titres et groupes
+              CSV des titres et correspondances
             </Button>
           </details>
           {failed}

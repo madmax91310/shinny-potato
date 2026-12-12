@@ -56,7 +56,12 @@ for (const [k] of INVESTORS) {
         ['02079K107', '02079K305'],
       )
     }
-    const [count, w] = stats(d)
+    const [count, w, caption] = stats(d)
+    assert(!/groupe|ligne/i.test(caption))
+    if (d.period === '2026-09-30' && d.grouped && ['cathie-wood', 'berkshire'].includes(k))
+      assert.equal(caption, '5 premières entreprises')
+    if (d.grouped && k === 'gayner') assert.match(caption, /expositions/)
+    if (d.period === '2026-09-30' && k === 'pabrai') assert.equal(caption, 'sur seulement 2 positions')
     assert.equal(w, d.rows.slice(0, count).reduce((a, r) => a + r.value, 0) / d.t)
     assert(count < d.rows.length || count === 1)
     for (const n of [1, Math.ceil(d.rows.length / 2), d.rows.length]) {

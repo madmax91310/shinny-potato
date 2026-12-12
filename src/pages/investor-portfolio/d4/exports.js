@@ -29,6 +29,16 @@ export function csv(p, d) {
       'Groupe',
       'Source',
       'Justificatif du symbole',
+      'Déclarant',
+      'Pièces SEC',
+      'Titres hors options',
+      'Libellés émetteurs distincts',
+      'Vue',
+      'Règle de consolidation',
+      'Logo source',
+      'Crédit et adaptation photo',
+      'Source photo',
+      'Licence photo',
     ],
   ]
   for (const h of p.snapshot.holdings) {
@@ -52,6 +62,16 @@ export function csv(p, d) {
       label,
       p.sourceUrl,
       a ? a.proof : '',
+      d.entity,
+      d.sources.join(' '),
+      d.original.length,
+      d.issuerLabels,
+      d.view,
+      d.grouped ? 'Alphabet A + C uniquement au ' + d.period : 'Par titre',
+      a?.art?.source,
+      d.photo.author ? d.photo.author + ' · détourage et recadrage' : '',
+      d.photo.source,
+      d.photo.licenseUrl || d.photo.license,
     ])
   }
   return '\uFEFF' + lines.map((line) => line.map(cell).join(';')).join('\r\n')
@@ -60,7 +80,8 @@ export async function transfer(p, result, kind, file, signal, index = 0) {
   const issue = publicationIssue(p)
   if (issue) throw Error(issue)
   const { d, png, pages } = result
-  if (p.identity.slug !== d.k || p.snapshot.periodEnd !== d.period) throw Error('Le relevé a changé.')
+  if (result.snapshot !== p.snapshot || p.identity.slug !== d.k || p.snapshot.periodEnd !== d.period)
+    throw Error('Le relevé a changé.')
   const send = (b, name) => {
     signal.throwIfAborted()
     downloadPublicationBlob(b, name, 60000)

@@ -150,7 +150,7 @@ export default function InvestorPortfolio() {
     '-' +
     (model ? model.checkedAt : portfolio?.snapshot.periodEnd) +
     '-' +
-    (model ? 'modele' : byTitle ? 'titres' : 'consolide')
+    'd4r2-' + (model ? 'modele' : byTitle ? 'titres' : 'consolide')
   const imageFilename = legacy
     ? `portefeuille-${slug}-${model ? 'allocation-modele' : portfolio?.snapshot.periodEnd}.png`
     : file + '-001.png'
