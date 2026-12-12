@@ -176,7 +176,7 @@ jobs:
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/publish_automation_status.py --monitor-only
+        run: python scripts/financial_watch.py --monitor-only
       # A changed official clause or contract title becomes a pull request that adds
       # the new wording; merging it is the human validation. Never blocks monitoring.
       - name: Propose validation of changed official wording
