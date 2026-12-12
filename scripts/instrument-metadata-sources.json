@@ -1287,9 +1287,10 @@
         "checkedAt": "2026-12-08"
       },
       "urls": [
-        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75",
+        "https://www.wisdomtree.com/gb/products/equities/wisdomtree-battery-solutions-ucits-etf---usd-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75/",
-        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BKLF1R75"
+        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BKLF1R75",
+        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75"
       ]
     },
     {
@@ -10691,7 +10692,7 @@
         "checkedAt": "2026-12-08"
       },
       "urls": [
-        "https://www.wisdomtree.com/nl/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+        "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98/",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE0002Y8CX98",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98"
@@ -10744,6 +10745,7 @@
       },
       "urls": [
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
+        "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2/",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE000W8WMSL2"
       ]
@@ -12686,15 +12688,15 @@
       "listings": [
         {
           "ticker": "IEMS",
-          "exchange": "London Stock Exchange",
-          "excerpt": "London Stock Exchange | IEMS | USD | 20090309 | IEMS.L",
           "mic": "XLON",
+          "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "IEMS.L",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+          "excerpt": "IE00B3F81G20 | London Stock Exchange | IEMS | USD | IEMS.L",
+          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "checkedAt": "2026-12-12",
-          "evidenceId": "IE00B3F81G20-XLON-IEMS-USD",
-          "sha256": "d0752cce67dde2573859fb9b638c1cddf65c787a372b0dbc5a78ab55c110b482"
+          "sha256": "f52067ca21797e48eb9c9091f044f1fd9caf62d37fa4dcd5ee53e0b52c00b137",
+          "evidenceId": "IE00B3F81G20-XLON-IEMS-USD"
         },
         {
           "ticker": "EUNI",
