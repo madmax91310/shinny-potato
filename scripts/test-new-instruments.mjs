@@ -75,6 +75,11 @@ for(const identity of IDENTITIES){
  const annualId='annual-'+isin
  // Historical rankings retain the dated observation. Live NAV routes require current evidence.
  assert.deepEqual(ANNUAL_ASSETS[annualId]?.years,observation.years,`${isin}: historical ranking`)
+ // Only age may close a route. Missing, invalid or already stale evidence at
+ // verification is a defect even when the current projection is empty.
+ assert(currentAnnualEvidence(observation.checkedAt,observation.asOf,'etf.performance',
+   new Date(observation.checkedAt)), `${isin}: invalid annual evidence at verification`)
+ assert(Date.parse(observation.checkedAt)<=Date.now(), `${isin}: future verification`)
  const fresh=currentAnnualEvidence(observation.checkedAt,observation.asOf,'etf.performance')
  const calendar=QUALIFIED_FUND_CALENDARS[isin]
  assert.deepEqual(calendar,fresh?observation:undefined,`${isin}: freshness qualification`)

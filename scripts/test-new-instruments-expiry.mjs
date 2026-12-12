@@ -12,6 +12,25 @@ const scenarios = ['fresh', 'expired']
 const scenario = process.argv[2]
 
 if (!scenario) {
+  const { closedCalendarYears } = await import('../src/data/qualified-annual-calendars.js')
+  const share = RECORDS[isin]
+  assert.equal(String(share.productId), '288500')
+  assert.equal(share.characteristics.distribution, 'Distributing')
+  assert.equal(performance.basis, 'fund')
+  assert.match(performance.method, /NAV total return, income reinvested, fund fees included/)
+  const source = new URL(performance.sourceUrl)
+  assert.equal(source.origin, 'https://www.blackrock.com')
+  assert.equal(source.searchParams.get('portfolioId'), '288500')
+  for (let year = 2018; year <= 2025; year++) {
+    assert(Number.isFinite(performance.years[year]))
+    assert.match(performance.yearEvidence[year].sha256, /^[a-f0-9]{64}$/)
+  }
+  // An incomplete year is never published. January cannot manufacture a missing return.
+  const fixture = {2025: 1, 2026: 2}
+  assert.deepEqual(closedCalendarYears(fixture, new Date('2026-12-31T23:59:59Z')), {2025: 1})
+  assert.deepEqual(closedCalendarYears({2025: 1}, new Date('2027-01-02')), {2025: 1})
+  assert.deepEqual(closedCalendarYears(fixture, new Date('2027-01-02')), fixture)
+
   // Start each scenario with a clean module cache. These projections read Date
   // on import, so the clock must be set before the application modules load.
   for (const phase of scenarios) {
