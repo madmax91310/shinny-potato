@@ -4441,13 +4441,13 @@
     "checkedAt": "2026-12-08T21:52:14.045481+00:00"
   },
   "etfFR0011871110": {
-    "value": 99.5334,
-    "asOf": "2026-12-04",
+    "value": 99.0232,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "FR0011871110",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 99.5334,
+    "nativeValue": 99.0232,
     "nativeCurrency": "EUR",
     "fxAsOf": null,
     "fxFactor": 1,
@@ -4455,19 +4455,19 @@
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "a23ff761bdb3d2bd85cdb6f8e6b08acd8113ef83b4826a0b4d1700c8da7f6871"
+    "sha256": "70ef7e9ea17830fb8469cc08466794e4c2d418e5c8762f520f1168a91cef556f"
   },
   "etfFR0011871128": {
-    "value": 59.228,
-    "asOf": "2026-12-04",
+    "value": 58.7065,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "FR0011871128",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 59.228,
+    "nativeValue": 58.7065,
     "nativeCurrency": "EUR",
     "fxAsOf": null,
     "fxFactor": 1,
@@ -4475,10 +4475,10 @@
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "1209881a61f3b5fa57bd913d943e73b3e987ffac447b2e1227392fcdc90637f9"
+    "sha256": "3f06ad6a3de2d8999c417977b2e0df72c92954c6b41dc755a56d83c24a7940c6"
   },
   "etfIE00B1FZS350": {
     "value": 22.75,
@@ -4877,25 +4877,25 @@
     "checkedAt": "2026-12-08T21:52:14.045481+00:00"
   },
   "etfFR0013416716": {
-    "value": 136.5894824553282,
-    "asOf": "2026-12-04",
+    "value": 137.99025735294117,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "FR0013416716",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 147.5303,
+    "nativeValue": 150.1334,
     "nativeCurrency": "USD",
-    "fxAsOf": "2026-12-04",
-    "fxFactor": 0.9258401999814831,
+    "fxAsOf": "2026-12-09",
+    "fxFactor": 0.9191176470588235,
     "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "6c5330831f71c9501e46c997422e3335e5f8342685ec03c69da4d5b5ce30a8d3"
+    "sha256": "4b67c61df258f965008548b8029f4de0ae7212a5396d0fbed69bd83de9e739d1"
   },
   "roche": {
     "value": 420.20001220703125,
@@ -10418,25 +10418,25 @@
     "checkedAt": "2026-12-08T21:52:14.045481+00:00"
   },
   "etfLU2089238385": {
-    "value": 37.62081977579764,
-    "asOf": "2026-12-04",
+    "value": 36.84608108108108,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "LU2089238385",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 6544.1416,
+    "nativeValue": 6462.0657,
     "nativeCurrency": "JPY",
-    "fxAsOf": "2026-12-04",
-    "fxFactor": 0.005748778384593274,
+    "fxAsOf": "2026-12-09",
+    "fxFactor": 0.0057019044360816515,
     "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "bb42ee1d078a154d8ea9c92bbd08c2a56b13c859fff6796b5a55d405d980ad91"
+    "sha256": "8ad67e01abd21360439ff4844849ab75d25ef52dc5ddfdc91d025d7efd8407e5"
   },
   "etfLU3038520774": {
     "value": 5.921000003814697,
@@ -11317,13 +11317,13 @@
     "checkedAt": "2026-12-08T21:52:14.045481+00:00"
   },
   "etfFR0010342592Nav": {
-    "value": 8.1574,
-    "asOf": "2026-12-04",
+    "value": 8.0944,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "FR0010342592",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 8.1574,
+    "nativeValue": 8.0944,
     "nativeCurrency": "EUR",
     "fxAsOf": null,
     "fxFactor": 1,
@@ -11331,19 +11331,19 @@
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "4aebbf147ffdcb6e4e8d4ea5b9c6c9350c7765d9fc4de6445abd7622a276c9bb"
+    "sha256": "9da6260643bfe7f31a036224ff54adc445fbe447c94dd24f1e185d2d23667e5e"
   },
   "etfFR0007054358Nav": {
-    "value": 70.8637,
-    "asOf": "2026-12-04",
+    "value": 70.966,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "FR0007054358",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-price",
-    "nativeValue": 70.8637,
+    "nativeValue": 70.966,
     "nativeCurrency": "EUR",
     "fxAsOf": null,
     "fxFactor": 1,
@@ -11351,10 +11351,10 @@
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle publiée de la part exacte, hors distributions ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "a180eb2262c6909ae3c083dbb220c60661b2ff91e872346d71903a6bc18b301f"
+    "sha256": "06f99b1b03cce554b8cbcade52f1eef1a3350180cb8b73d85f76bcb1a5c9bd39"
   },
   "etfLU2196470426Nav": {
     "value": 113.94261947105731,
@@ -11379,16 +11379,16 @@
     "sha256": "de458598e354bf30b1efb2bcf9bed7a29857c66d1da1f95597b0d0ea1a4b6f58"
   },
   "etfCH0454664001Nav": {
-    "value": 14.301886792452828,
-    "asOf": "2026-12-07",
+    "value": 14.010166358595194,
+    "asOf": "2026-12-11",
     "currency": "EUR",
     "isin": "CH0454664001",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-total-return",
-    "nativeValue": 15.539,
+    "nativeValue": 15.159,
     "nativeCurrency": "USD",
-    "fxAsOf": "2026-12-07",
-    "fxFactor": 0.9203865623561895,
+    "fxAsOf": "2026-12-11",
+    "fxFactor": 0.9242144177449167,
     "sourceUrl": "https://api.secondary.21shares.com/api/product_details/ABTC",
     "sourceUrls": [
       "https://api.secondary.21shares.com/api/product_details/ABTC",
@@ -11396,19 +11396,19 @@
       "https://api.secondary.21shares.com/api/product_performance_metrics/ABTC",
       "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:22:31.162276+00:00",
     "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "4697695c0cfdfb7b349a8e275b249eb3d443b370d8de83d6ad08ffd17469e1e8"
+    "sha256": "d226babe4277ccd58d20f6fd7a52f8a48763decb172f9bd5b04685e957926f90"
   },
   "etfLU1737652823Nav": {
-    "value": 58.7254,
-    "asOf": "2026-12-04",
+    "value": 56.5794,
+    "asOf": "2026-12-09",
     "currency": "EUR",
     "isin": "LU1737652823",
     "parser": "official-nav",
     "valuationBasis": "fund-nav-price",
-    "nativeValue": 58.7254,
+    "nativeValue": 56.5794,
     "nativeCurrency": "EUR",
     "fxAsOf": null,
     "fxFactor": 1,
@@ -11416,10 +11416,10 @@
     "sourceUrls": [
       "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     ],
-    "checkedAt": "2026-12-08T21:52:14.045481+00:00",
+    "checkedAt": "2026-12-12T14:13:51.533100+00:00",
     "method": "Valeur liquidative officielle publiée de la part exacte, hors distributions ; conversion BCE si nécessaire",
     "maxAgeDays": 7,
-    "sha256": "be93651bb191a1a78cb83e7c4056d01a5890b271a077c54ed2c052f598e12d31"
+    "sha256": "76e26a4c87660bfb6308b67a46372f7fdb832f9b9b9147897f71399bc3f9bc08"
   },
   "etfFR0013412269": {
     "value": 73.43000030517578,
