@@ -34,7 +34,7 @@ Aucun ajustement des 1 547 lignes ni des informations personnelles. Les données
 
 Les références chiffrées supplémentaires sont rapprochées par identifiant dans `scripts/test-budget-publications-x.mjs`. Un rapprochement par montant ne vérifie pas à lui seul la signification d’un chiffre. Relire le rôle, l’unité et la période de chaque montant lors de toute modification, en particulier les versements prévus, les avantages en nature et les hypothèses sur les prêts.
 
-## Dernière passe par rapport à `3b5acef`
+## Passe précédente par rapport à `3b5acef`
 
 32 textes conservés et 69 retouchés. Comptage par comparaison exacte du premier bloc (24 accroches), des paragraphes intermédiaires (49 corps) et du bloc 💬 (46 questions). La signature reste sobre, le titre et la marque étant déjà sur le PNG.
 
@@ -53,14 +53,30 @@ Dix repères chiffrés mis en avant ou ajoutés, sans toucher aux comptes mensue
 | B073 Solène | 10 000 ÷ 14 000 ≈ 71,4 % du plan d’épargne entreprise. |
 | B095 Séverine | 1 301 − 1 300 = 1 € de marge sur le mois, hors solde antérieur. |
 
+## Clôture par rapport à `40a26eb`
+
+74 textes intacts, 27 retouchés. Les 18 ouvertures, 20 corps et 19 questions modifiés se recoupent. Les montants des comptes, les hypothèses du relevé et les données de l’image restent inchangés.
+
+| Cas | Repère éditorial ajouté ou précisé |
+|---|---|
+| B003 Thomas | 24 × 1 000 € = 24 000 € de nouveaux versements si le rythme tient. Ni les 8 000 € déjà détenus ni un rendement ne sont ajoutés. Les 7 200 € pour partir font partie de ce total. |
+| B004 Mathieu | 368 € disponibles moins 2 500 € ÷ 18 donnent environ 229,11 € par mois pour le PEA en finançant la cuisine sur salaire. Ce scénario remplace les 408 € prévus et ne modifie pas le déficit initial de 40 €. Arrondir à 138,89 € pendant 18 mois donne 2 centimes de plus que le coût du chantier. |
+| B011 Adrien | 500 € sur le PEA et 500 € sur livret donnent 1 000 €. Les 450 € sont une provision distincte. |
+| B041 Zoé | 600 € ÷ 219,03 € ≈ 2,74 mois si sa marge de stage se maintient. |
+| B052 Lina | 1 200 CHF − 9 × 130 CHF = 30 CHF avant de payer la formation si le déficit est financé par la réserve. |
+| B087 Françoise | 47 000 € ÷ 60 000 € ≈ 78,3 % en espèces sur le seul PEA, d’où « près de 80 % ». |
+| B090 Florent | Le salaire annuel actuel est approximatif. L’écart d’environ 750 € par mois ne représente pas un gain net. |
+
+Un texte personnel lié à une fiche du catalogue peut être comparé à la rédaction courante dans le volet de comparaison. Ce volet apparaît si le texte diffère, quelle que soit l’ancienneté du brouillon. Il ne date pas la retouche et ne remplace jamais le texte à l’ouverture. Aucun rapprochement par prénom pour les participations privées. Après confirmation d’une adaptation, tout nouvel écart financier réactive l’alerte et bloque à nouveau le ZIP et la copie.
+
 ## Relecture des 101 textes
 
 Les 28 profils initialement excellents, 39 intéressants, 30 à potentiel inexploité et 4 prioritaires ont tous été réécrits. L’ancien classement sert à retrouver les cas. Il n’évalue pas les nouveaux textes.
 
-- De 638 à 1 039 caractères, médiane de 781, espaces, retours à la ligne et signature compris, en points de code Unicode. Il ne s’agit pas du compteur pondéré de X. Aucun plafond imposé.
+- De 638 à 1 105 caractères, médiane de 785, espaces, retours à la ligne et signature compris, en points de code Unicode. Il ne s’agit pas du compteur pondéré de X. Aucun plafond imposé.
 - 101 accroches et 101 questions distinctes, même après neutralisation des nombres, de la casse, de la ponctuation et des emojis. Aucun paragraphe entier dupliqué hors signature selon cette méthode.
-- Neuf accroches commencent par « À [âge] ans » après retrait des emojis. Aucune suite normalisée de sept mots n’est commune à deux questions.
-- Des traits de série sont conservés. Une question marquée 💬 et une signature sont présentes dans chaque texte. Avant signature, 64 textes ont cinq blocs, 33 en ont six, deux en ont sept et deux en ont huit. Les blocs ne remplissent pas toujours la même fonction. Un comptage ne garantit ni la qualité éditoriale ni la performance sur X.
+- Dix accroches commencent par « À [âge] ans » après retrait des emojis. Aucune suite normalisée de sept mots n’est commune à deux questions.
+- Des traits de série sont conservés. Une question marquée 💬 et une signature sont présentes dans chaque texte. Avant signature, 65 textes ont cinq blocs, 32 en ont six, deux en ont sept et deux en ont huit. Les blocs ne remplissent pas toujours la même fonction. Un comptage ne garantit ni la qualité éditoriale ni la performance sur X.
 - Les budgets comparables ont été relus côte à côte. Par exemple, parmi les foyers suisses, Nadia prépare des lunettes, Karine envisage un camp et Salomé cherche à passer davantage de temps avec ses enfants sans économie de garde.
 
 ## Vérification

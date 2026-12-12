@@ -6,12 +6,18 @@ import { reviewedStory, reviewChanges } from './manual.js'
 export default function BudgetTextEditor({ record, setRecord, approved, setApproved, prepared, a, copy, queued, markQueued, feedback }) {
   const { profile, text, edited, story } = record
   const stale = staleBudgetText(record)
+  const catalogue = prepared && edited ? buildBudgetText(profile) : null
   return (
     <section className="dca-simple-card dca-text-card">
       <label htmlFor="budget-draft">{story && stale ? 'Brouillon à relire' : 'Texte prêt à publier'}</label><textarea id="budget-draft" maxLength={20000} value={text} onChange={e => { setApproved(false); setRecord({ ...record, text: e.target.value, edited: true, ...(story && stale && { reviewPending: true }) }) }}/>
       {Array.isArray(record.textCorrections) && record.textCorrections.length > 0 && <details className="dca-note" open>
         <summary>Montants corrigés dans votre texte</summary>
         <ul>{record.textCorrections.map(({ label, before, after }, index) => <li key={index}>{label} · {before} → {after}</li>)}</ul>
+      </details>}
+      {catalogue && catalogue !== text && <details>
+        <summary>Comparer avec la version actuelle du catalogue</summary>
+        <p>Votre texte personnel est conservé. Seul « Rétablir le texte » le remplacera par cette version.</p>
+        <pre className="budget-import-text">{catalogue}</pre>
       </details>}
       {story && <>
         <details><summary>Détail financier actualisé</summary><pre className="budget-import-text">{buildBudgetLedger(profile) || 'Complétez les lignes du budget.'}</pre></details>

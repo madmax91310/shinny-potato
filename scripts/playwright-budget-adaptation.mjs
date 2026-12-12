@@ -72,6 +72,19 @@ try {
       await expect(text).toHaveValue(personal)
       await page.getByText('Vérifier et télécharger la publication', { exact: true }).click()
       await expect(zip).toBeEnabled({ timeout: 30000 })
+      const download = page.waitForEvent('download')
+      await zip.click()
+      const archive = await download
+      assert.equal(await archive.failure(), null)
+      assert.equal(archive.suggestedFilename(), 'budget-publication.zip')
+      await field('Revenus · montant 1').fill('3050')
+      await expect(review).toBeVisible()
+      await expect(text).toHaveValue(personal)
+      await expect(copy).toBeDisabled()
+      await expect(zip).toBeDisabled()
+      await field('Revenus · montant 1').fill('3200')
+      await expect(copy).toBeEnabled()
+      await expect(review).toHaveCount(0)
     }
     await page.close()
   }
