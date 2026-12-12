@@ -366,7 +366,10 @@ class WorkflowContracts(unittest.TestCase):
         # checkout, rather than exempting those inputs from financial checks.
         groups = []
         for filename in ('collect-etf-pilot.yml', 'update-exposure-expansion.yml',
-                         'update-non-bond-expansion.yml'):
+                         'update-non-bond-expansion.yml', 'update-economic-data.yml',
+                         'update-insurance.yml', 'update-presentation-actors.yml',
+                         'update-practical-sheets.yml', 'update-scpi.yml',
+                         'update-regulatory-data.yml'):
             workflow = (ROOT/'.github/workflows'/filename).read_text()
             job = workflow.split('  refresh:\n', 1)[1]
             before_steps = job.split('    steps:', 1)[0]

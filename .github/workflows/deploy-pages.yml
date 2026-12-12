@@ -788,10 +788,12 @@ jobs:
           path: dist
       - if: steps.data.outputs.refresh == 'true'
         run: git reset --hard "${{ steps.data.outputs.data_sha }}"
+      # A same-job refresh leaves the exact uploaded tar in RUNNER_TEMP.
+      # Only the previous build job requires a download.
       - uses: actions/download-artifact@v4
-        if: success()
+        if: steps.data.outputs.refresh != 'true'
         with:
-          name: ${{ steps.data.outputs.refresh == 'true' && format('github-pages-current-data-{0}', github.run_attempt) || 'github-pages' }}
+          name: github-pages
           path: ${{ runner.temp }}/financial-artifact
       - name: Skip superseded production snapshots
         id: current
@@ -802,7 +804,16 @@ jobs:
         run: bash scripts/check-pages-head.sh
       - name: Requalify sealed Pages artifact at publication time
         if: steps.current.outputs.current == 'true'
-        run: python3 scripts/pages_financial_gate.py "$RUNNER_TEMP/financial-artifact/artifact.tar" "${{ steps.data.outputs.code_sha }}" "${{ steps.data.outputs.data_sha }}"
+        env:
+          REFRESHED: ${{ steps.data.outputs.refresh }}
+          UPLOADED_ID: ${{ steps.current_data_artifact.outputs.artifact_id }}
+        run: |
+          archive="$RUNNER_TEMP/financial-artifact/artifact.tar"
+          if [[ "$REFRESHED" == true ]]; then
+            test -n "$UPLOADED_ID"
+            archive="$RUNNER_TEMP/artifact.tar"
+          fi
+          python3 scripts/pages_financial_gate.py "$archive" "${{ steps.data.outputs.code_sha }}" "${{ steps.data.outputs.data_sha }}"
       # The upload returns the exact ID before the artifact list is consistent.
       # Publish this artifact by ID with the already-tested data publication client.
       - id: deployment_refreshed
