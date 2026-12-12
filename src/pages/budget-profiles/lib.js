@@ -149,7 +149,8 @@ export function budgetRemainingLabel(balance, planned) {
 
 export function budgetPublicPresentation(profile) {
   const e = editorialFor(profile)
-  const copy = publicationContextFor(profile)?.budget
+  const context = publicationContextFor(profile)
+  const copy = context?.budget
   return {
     name: budgetDisplayName(profile),
     averageBeforeInvestments: !!copy?.averageBeforeInvestments,
@@ -159,9 +160,9 @@ export function budgetPublicPresentation(profile) {
     household: budgetPublicContext(copy?.household ?? e?.publicHousehold ?? (profile.household === 'Situation familiale non précisée' ? '' : profile.household)),
     incomeNote: budgetPublicContext(copy?.incomeNote ?? e?.publicIncomeNote ?? profile.incomeNote),
     location: copy?.location ?? profile.location,
-    story: e?.publicStory ?? profile.context,
+    story: context ? context.paragraphs.map(entry => entry.text).join('\n\n') : profile.context,
     basis: copy?.basis ?? (profile.kind === 'prepared' ? (e?.publicBasis || 'Montants mensuels') : profile.incomeBasis),
-    question: e?.question ?? profile.question,
+    question: context ? context.questions.map(entry => entry.text).join('\n') : profile.question,
   }
 }
 

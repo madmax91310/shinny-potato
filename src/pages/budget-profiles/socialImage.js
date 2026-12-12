@@ -1,5 +1,5 @@
 import { analyzeBudget, budgetBalanceText, budgetCashIncome, budgetExpenseColumns, budgetPublicPresentation,
-  budgetTransferPlan, cleanTransferLabel, euro, publicationContextFor } from './lib.js'
+  budgetTransferPlan, cleanTransferLabel, editorialFor, euro, publicationContextFor } from './lib.js'
 import { budgetProfileHousehold, budgetRowSymbol } from './presentation.js'
 import socialLabels from './social-labels.json' with { type: 'json' }
 
@@ -97,7 +97,9 @@ function shortLabel(row) {
 export function planSocialBudget(profile) {
   const totals = analyzeBudget(profile)
   const presentation = budgetPublicPresentation(profile)
-  const question = normalizeMatch(presentation.question || '')
+  // Keep the existing layout hint (e.g. Pauline’s housing maintenance).
+  // It only selects a row to display, never the published question or amount.
+  const question = normalizeMatch(editorialFor(profile)?.question ?? presentation.question ?? '')
   if (totals.errors.length) throw new Error(totals.errors.join(' '))
   const [left, right] = budgetExpenseColumns(profile)
   const fixed = left.rows.filter(row => !row.mixed), mixed = left.rows.filter(row => row.mixed)

@@ -1,7 +1,7 @@
 {
   "finary-ingenieur-aero-2025-11-30": {
     "budget": {
-      "incomeNote": "Le budget retient 60 € de charges. Si l’énergie est facturée à part et coûte 70 € de plus par mois, il lui manquerait 110 € après son PEA.",
+      "incomeNote": "Le relevé indique 60 € de charges sans préciser si elles incluent l’énergie. Toute facture en plus creuserait le déficit du même montant.",
       "expenseLabels": {
         "Charges": "Charges du relevé"
       },
@@ -10,15 +10,20 @@
     },
     "reason": "Le témoignage chiffre le versement au PEA à 408 €. Le message original indique seulement « Charges : 60 € ». Aucun détail ne confirme que l’énergie est comprise ou séparée.",
     "paragraphs": {
-      "1": "Il prévoit de rafraîchir sa cuisine pour 2 500 € dans dix-huit mois. Avec 408 € prévus au PEA dans le relevé, les dépenses recensées laissent déjà un manque de 40 €."
+      "1": "Avec les 40 € prévus pour l’entretien auto en plus des dépenses du relevé, il manque déjà 40 € pour verser les 408 € prévus sur le PEA. Pour financer les 2 500 € de travaux de cuisine dans dix-huit mois en partant de zéro, il faudrait réserver environ 138,89 € par mois, hors intérêts."
     },
     "rows": {
       "savings": {
         "Versement PEA au budget": {
-          "amount": 408
+          "amount": 408,
+          "transferStatus": "planned"
         }
       }
-    }
+    },
+    "questions": [
+      "Sur les 408 € prévus pour le PEA, combien réaffecteriez-vous pour couvrir le déficit et financer la cuisine ?"
+    ],
+    "hook": "3 050 € avant impôt, deux crédits et 408 € prévus sur le PEA. Voici le budget de cet ingénieur de 28 ans 👇"
   },
   "finary-fonctionnaire-30-2025-05-21": {
     "budget": {
@@ -35,7 +40,8 @@
     "reason": "Le relevé donne 5 050 € de salaires pour le couple, sans détail par personne. Les aides au logement des deux mères sont déjà dans les dépenses.",
     "paragraphs": {
       "1": "Leurs enveloppes personnelles couvrent vêtements, cadeaux et petits équipements. Les sorties communes ont leur ligne. Une fois le téléphone payé, les 130 € en moins porteraient la marge à 541 € si le reste du budget suit le même rythme."
-    }
+    },
+    "hook": "5 050 € de salaires à deux et 411 € de reste dans leur budget. Ce couple de 35 ans se demande s’il peut accueillir un enfant 👇"
   },
   "finary-cyber-24-2026-08-27": {
     "budget": {
@@ -70,11 +76,12 @@
           "emoji": "📈",
           "order": 3
         }
-      }
+      },
+      "incomeNote": "Ce budget individuel couvre les dépenses à sa charge. Seul son salaire est compté."
     },
     "paragraphs": {
-      "2": "Adrien se déplace sans voiture. Il compte 40 € dans son enveloppe de mobilité.",
-      "1": "🎓 Son prêt étudiant de 15 000 € est encore en différé. Dans ce plan, il mettrait 450 € de côté pour préparer le remboursement."
+      "2": "Adrien se déplace sans voiture. Les 40 € par mois sont une estimation pour ses déplacements. Le tarif et la fréquence des trajets France–Luxembourg restent inconnus. Avec tous les virements prévus, chaque euro de transport au-delà de cette enveloppe réduit les 130 € restants d’autant.",
+      "1": "🎓 Son prêt étudiant de 15 000 € est encore en différé. Dans ce plan, il mettrait 450 € de côté pour préparer le remboursement. La mensualité contractuelle reste inconnue. Sans cette provision et en gardant les deux autres virements prévus, il resterait 580 € avant le début des remboursements."
     },
     "reason": "Le témoignage indique un prêt étudiant en différé. Les 450 € sont une provision de l’adaptation et relèvent du plan. Le coût complet du trajet frontalier reste inconnu.",
     "rows": {
@@ -319,14 +326,22 @@
   "finary-installation-projet-2026-02-21": {
     "budget": {
       "imageCaption": "Installation · dépenses prévues",
-      "incomeNote": "Le logement a déjà été acheté. Les 600 € ventilent son budget d’installation. La mensualité de financement du logement reste inconnue.",
-      "expenseLabels": {
-        "Loyer": "Enveloppe de logement"
-      }
+      "incomeNote": "Axel prépare son emménagement dans le logement déjà acheté. Sur les 1 350 € de charges et d’alimentation prévues, 600 € sont affectés au logement par estimation. La mensualité du prêt immobilier n’est pas précisée."
     },
     "housing": "owner",
-    "household": "Célibataire · installation dans son logement",
-    "reason": "Le logement est acheté d’après le relevé d’origine. Les 600 € appartiennent à une ventilation de préparation des charges, sans mensualité de crédit attestée."
+    "household": "Célibataire · propriétaire",
+    "reason": "Le logement est acheté d’après le relevé d’origine. Les 600 € appartiennent à une ventilation de préparation des charges, sans mensualité de crédit attestée. Le crédit équipement est un ajout éditorial distinct. La source prévoit le LDDS pour les dépenses annuelles et le surplus pour les loisirs.",
+    "paragraphs": {
+      "1": "Il envisage de fermer le contrat piloté pour renforcer le PEA sur plus de dix ans. Sur les 1 000 € de virements prévus, 500 € vont au PEA et 300 € au fonds euros pour des projets à cinq ans. Les 200 € du LDDS servent notamment aux dépenses annuelles. Ils ne constituent pas forcément une épargne durable.",
+      "2": "Le budget suppose aussi un crédit d’équipement sans frais de 600 €, distinct de l’enveloppe de logement. Ses douze mensualités de 50 € sont déjà comptées dans les dépenses."
+    },
+    "rows": {
+      "expenses": {
+        "Loyer": {
+          "label": "Enveloppe de logement"
+        }
+      }
+    }
   },
   "finary-alternante-projet-2026-10-06": {
     "budget": {
@@ -488,7 +503,7 @@
       "omitReportedCapacity": true
     },
     "paragraphs": {
-      "2": "Sans le bonus, il manquerait 4,99 € avant versements, ou 154,99 € en maintenant les 150 € affectés au CTO et au livret."
+      "2": "En septembre, les 150 € de versements dépassent de 4,99 € les 145,01 € disponibles. Sans le bonus, il manquerait 4,99 € avant versements, ou 154,99 € en maintenant les 150 € affectés au CTO et au livret."
     },
     "rows": {
       "savings": {
@@ -496,7 +511,11 @@
           "amount": 100
         }
       }
-    }
+    },
+    "hook": "À 19 ans, il dispose de 1 221 € en septembre 2025, bonus inclus, pour 150 € de placements prévus. Son budget, poste par poste 👇",
+    "questions": [
+      "Si le bonus ne revient pas, suspendriez-vous les 150 € de versements ou réduiriez-vous d’abord les dépenses ?"
+    ]
   },
   "mustachian-ingenieur-28-2025-08-16": {
     "reason": "Précisions éditoriales sur le périmètre et la période du budget.",
@@ -509,5 +528,13 @@
     "paragraphs": {
       "1": "Les 291,98 € de marge présentés sont ceux du budget de juillet. Ils s’attendent à une baisse de 150 € à la fin du prêt auto. À dépenses et revenus identiques, leur marge atteindrait alors 441,98 €."
     }
+  },
+  "finary-alternant-22-2025-05-15": {
+    "hook": "Il gagne 1 500 € et prévoit 750 € sur son PEA. Il a déjà puisé dans son livret pour investir 👇",
+    "reason": "Le plan retient 750 € pour le PEA. L’ancienne accroche utilisait 1 000 €."
+  },
+  "reddit-alternant-20-2025-09-03": {
+    "hook": "Il touche 900 € et prévoit de répartir 380 € entre épargne et investissements. Ses parents le logent et le nourrissent 👇",
+    "reason": "Le plan retient 200 + 100 + 60 + 20 €, soit 380 €."
   }
 }

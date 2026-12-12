@@ -1,3 +1,5 @@
+import { BUDGET_PUBLICATION_CONTEXT } from './data.js'
+
 // Public wording and symbols only: source categories and financial rows stay intact.
 const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const symbols = {
@@ -29,7 +31,7 @@ export function budgetRowSymbol(row, section = 'expenses') {
 }
 export function budgetQualification(profile) {
   if (profile.kind === 'participant') return ''
-  return profile.kind === 'planned' || profile.completion?.forecast ? 'Budget prévu' : ''
+  return profile.kind === 'planned' || profile.completion?.forecast || BUDGET_PUBLICATION_CONTEXT[profile.id]?.budget?.projected ? 'Budget prévu' : ''
 }
 export function budgetPublicContext(value) {
   return value.replace(/(^| · )budget personnel(?: avec |\.?(?: · |$))/gi, '$1').replace(/ · $/, '')
