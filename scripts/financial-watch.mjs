@@ -1,6 +1,6 @@
 import {buildAssetFieldReport, etfFreshnessKey, freshness} from './report-asset-fields.mjs'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
@@ -9,9 +9,13 @@ const read = name => JSON.parse(readFileSync('src/data/'+name+'.json'))
 const critical = new Set([...read('global-equities').map(x=>x.id),'etfLU1737652823Nav','etfCH0454664001Nav'])
 const publication = 'update-publication-observations'
 const families = ['anniversary-levels','non-bond-levels']
-const workflows = [publication,'update-non-bond-expansion','collect-etf-pilot','update-market-monthly',
-  'update-instrument-metadata','update-lifestrategy','update-qualified-exposures','refresh-automated-index-sheets',
-  'update-insurance','update-scpi','update-investor-13f','update-etf-flows','update-exposure-expansion']
+// Discover the real capture steps, independently of field-to-source attribution.
+export const captureWorkflows = readdirSync('.github/workflows')
+  .filter(name=>name.endsWith('.yml') && /^ +run: python3 scripts\/financial_candidates\.py [a-z-]+ *$/m
+    .test(readFileSync('.github/workflows/'+name,'utf8')))
+  .map(name=>name.slice(0,-4)).sort()
+const workflows = [...new Set([publication,'update-non-bond-expansion',...captureWorkflows,
+  'update-market-monthly','refresh-automated-index-sheets','update-investor-13f','update-etf-flows'])]
 const producers=new Map()
 for(const [workflow,configs] of [
   ['collect-etf-pilot',['etf-pilot','additional-etf-sources','amundi-etf','ssga-etf']],
@@ -27,11 +31,12 @@ for(const [workflow,configs] of [
 for(const id of Object.keys(read('lifestrategy')))producers.set(id,'update-lifestrategy')
 export function producer(row){
   if(row.type==='instrument'){
+    if(row.field==='listings')return undefined // Mixed venue and issuer proofs, no single renewal slot.
     if(row.field==='completeHoldings')return 'update-qualified-exposures'
     if(['performance','countries','sectors','holdings','aum','ter'].includes(row.field))return producers.get(row.id)
   }
   if(row.sourceRegistry==='src/data/non-bond-monthly-records.json')return 'update-non-bond-expansion'
-  if(row.sourceRegistry==='src/data/bitcoin-yahoo-monthly.json')return undefined
+  if(row.sourceRegistry==='src/data/bitcoin-yahoo-monthly.json')return 'update-bitcoin-monthly'
   return ({scpi:'update-scpi',insurance:'update-insurance',series:'update-market-monthly',
     equity:'update-market-monthly'})[row.type]
 }
@@ -111,6 +116,11 @@ async function signals(){
       const {workflow_runs:runs}=await get('actions/workflows/'+w+'.yml/runs?event=schedule&per_page=5')
       if(stalled(runs))alerts.push(w+' • trois cycles sans succès, vérifier collecte et écriture')
       if(!runs.length)alerts.push(w+' • aucun cycle visible')
+      else {
+        const next=nextSlot(readFileSync('.github/workflows/'+w+'.yml','utf8'),Date.now())
+        if(next && Date.parse(runs[0].created_at)<next-2*day)
+          alerts.push(w+' • plus d’une journée de retard sur le dernier créneau quotidien')
+      }
     }catch{alerts.push(w+' • historique inaccessible')}
   }
   try{
@@ -137,7 +147,7 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals():['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)
   writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts}))
-  console.log(['## Surveillance financière UTC',counts.join(' | '),
+  console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),
     'Créneau théorique tardif hors niveaux prioritaires • '+late.length,
