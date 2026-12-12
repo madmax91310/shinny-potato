@@ -1,3 +1,4 @@
+import companySources from './index-company-sources.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { aggregateCompanies, calculateConcentration, roundedComposition, retainQualifiedComposition } from '../src/data/index-concentration-core.js'
 import { getIndexConcentration, compositionImageSheet, retainedCompositionDate } from '../src/data/index-company-compositions.js'
@@ -27,6 +28,12 @@ assert.equal(records['msci-korea'].top.find(r=>r.name==='Samsung Electronics').s
 assert.match(records['dow-jones'].method, /prix/)
 assert.equal(records['dow-jones'].approximation, false)
 // A failed refresh may retain an older qualified snapshot, including its visual facts.
+// Dow Jones, Amundi FR0007056841, 2026-11-30. Identity corroborated by
+// Amundi IE0003XJA0J9 and IE0009HF1MK9 holdings dated 2026-12-04.
+const homeDepot = name => aggregateCompanies([{name, weightPct:4.24,
+  isin:companySources.reviewedSecurityLabels[name]}],identities)
+assert.deepEqual(homeDepot('HOME DEPOT INC')[0].securities,['US4370761029'])
+assert.throws(()=>homeDepot('HOME DEPOT INC UNREVIEWED'), /Identifiant/)
 const dow = records['dow-jones']
 assert.equal(dow.asOf, dow.visualFacts.asOf)
 assert.equal(dow.topWeight, dow.top.reduce((sum, row) => sum + row.weightPct, 0))
