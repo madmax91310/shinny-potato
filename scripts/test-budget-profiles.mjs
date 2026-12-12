@@ -1,3 +1,4 @@
+import './test-budget-adaptation.mjs'
 import './test-budget-publications-x.mjs'
 import './test-budget-financial-coherence.mjs'
 import './test-budget-studio.mjs'

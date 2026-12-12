@@ -5,8 +5,18 @@
 Dans `src/pages/budget-profiles/publications-x.json`, chaque identifiant du catalogue correspond à un texte complet, de l’accroche à la signature. La question est posée par Épargnant Libre. Les 101 cas portent la mention « Cas adapté ». Les textes ne sont pas des témoignages reçus. Ils ne sont ni assemblés à partir de phrases à trous ni raccourcis à la copie.
 
 - `buildBudgetText` fournit le texte à l’éditeur, à la restauration d’un brouillon automatique et à la réinitialisation volontaire. La copie et le ZIP prennent le texte du brouillon courant. Un brouillon personnalisé peut donc rester différent du catalogue.
-- `buildBudgetLedger` conserve le détail de la PR #1500, ses ventilations, ses hypothèses et ses anciennes questions. Les tests qui exigent chaque ligne du relevé ou le libellé historique portent sur ce rendu. Les participations manuelles, les variantes de montants et les profils sans rédaction dédiée gardent ce parcours.
+- `buildBudgetLedger` conserve le détail de la PR #1500, ses ventilations, ses hypothèses et ses anciennes questions. Les tests qui exigent chaque ligne du relevé ou le libellé historique portent sur ce rendu. Les participations saisies à partir d’une fiche vide et les profils sans rédaction dédiée gardent ce parcours.
 - La vérification interne lit la question de la publication. Le panneau des sources distingue l’écriture pour X de l’historique documentaire. Le regroupement des lignes du PNG ne change pas.
+
+## Adapter sans perdre le récit
+
+Avant cette passe, « Adapter ce budget » créait une fiche manuelle avec un nouvel identifiant. Le texte passait au récapitulatif avant même la première saisie. Le changement de parcours se fait dans `adaptBudget`. La fonction de calcul reste indépendante du brouillon.
+
+- Une adaptation reprend le texte affiché, y compris les retouches personnelles. Elle garde son propre identifiant et ne reprend aucun statut de publication. Les participations privées continuent d’utiliser leur parcours de duplication.
+- Le brouillon conserve le dernier état relu des champs de présentation, des notes et des deux soldes dans `story`, avec la référence chiffrée existante `textFinance`. Ces données facultatives suivent le brouillon dans la sauvegarde locale et le transfert. Aucun brouillon existant n’est converti automatiquement.
+- La saisie actualise le PNG, les totaux et le détail financier. Une différence sur une ligne ou sur la présentation déclenche « Brouillon à relire ». L’alerte indique les champs ou postes, les soldes avant et après versements et la part des versements dans les revenus. Ce ratio peut inclure des provisions. Le contexte est un champ libre pour la réserve et les objectifs. Son contenu ne devient jamais un flux mensuel.
+- Copier et télécharger le ZIP demandent une relecture explicite en cas de différence. Le PNG seul reste disponible si la fiche est valide. Revenir aux valeurs relues lève l’alerte, sauf si le texte a lui-même été modifié pendant la relecture. Dupliquer ou restaurer ne valide rien. Le bouton de remplacement par le détail financier quitte volontairement le mode récit.
+- Limite volontaire : même un réordonnancement de lignes peut demander une relecture. Aucune substitution globale, aucune déduction automatique de l’intention du rédacteur. Une confirmation humaine reste nécessaire pour juger la pertinence d’une question ou d’une comparaison. Les anciens brouillons personnels gardent leur alerte et la possibilité de copier leur propre texte.
 
 ## Provenance et calculs
 
@@ -24,14 +34,33 @@ Aucun ajustement des 1 547 lignes ni des informations personnelles. Les données
 
 Les références chiffrées supplémentaires sont rapprochées par identifiant dans `scripts/test-budget-publications-x.mjs`. Un rapprochement par montant ne vérifie pas à lui seul la signification d’un chiffre. Relire le rôle, l’unité et la période de chaque montant lors de toute modification, en particulier les versements prévus, les avantages en nature et les hypothèses sur les prêts.
 
+## Dernière passe par rapport à `3b5acef`
+
+32 textes conservés et 69 retouchés. Comptage par comparaison exacte du premier bloc (24 accroches), des paragraphes intermédiaires (49 corps) et du bloc 💬 (46 questions). La signature reste sobre, le titre et la marque étant déjà sur le PNG.
+
+Dix repères chiffrés mis en avant ou ajoutés, sans toucher aux comptes mensuels. Ces calculs sont éditoriaux. Toute projection suppose que les flux restent identiques, sans retrait ni rendement.
+
+| Cas | Comparaison ou simulation |
+|---|---|
+| B003 Thomas | 700 + 300 = 1 000 € de virements prévus, distincts des 1 050 € disponibles. |
+| B015 Antoine | 23 500 + 24 × 500 = 35 500 € sur livrets. |
+| B017 Sébastien | 2 000 ÷ 200 = dix mois du budget commun aux cadeaux et aux vacances. |
+| B031 Inès | 6 000 ÷ 1 755 ≈ 3,42 mois de dépenses si elle restait sans revenu. |
+| B039 Anaïs | 170 − 150 = 20 € de marge hors primes. |
+| B051 Élise et Karim | 922,03 ÷ 246,90 ≈ 3,73 fois le loyer. |
+| B053 Nadia | 400 ÷ 40 = dix mois de l’enveloppe lunettes et dents. |
+| B070 Mélina et Loïc | 450 − 200 = 250 € pour les vacances et la rentrée. |
+| B073 Solène | 10 000 ÷ 14 000 ≈ 71,4 % du plan d’épargne entreprise. |
+| B095 Séverine | 1 301 − 1 300 = 1 € de marge sur le mois, hors solde antérieur. |
+
 ## Relecture des 101 textes
 
 Les 28 profils initialement excellents, 39 intéressants, 30 à potentiel inexploité et 4 prioritaires ont tous été réécrits. L’ancien classement sert à retrouver les cas. Il n’évalue pas les nouveaux textes.
 
-- De 685 à 986 caractères, médiane de 786, espaces, retours à la ligne et signature compris, en points de code Unicode. Il ne s’agit pas du compteur pondéré de X. Aucun plafond imposé.
+- De 638 à 1 039 caractères, médiane de 781, espaces, retours à la ligne et signature compris, en points de code Unicode. Il ne s’agit pas du compteur pondéré de X. Aucun plafond imposé.
 - 101 accroches et 101 questions distinctes, même après neutralisation des nombres, de la casse, de la ponctuation et des emojis. Aucun paragraphe entier dupliqué hors signature selon cette méthode.
-- Neuf paragraphes commencent par « À [âge] ans » dans la version finale. Pour les questions, le début de trois mots le plus fréquent est « Si vous avez » dans cinq cas. Aucune suite normalisée de sept mots n’est commune à deux questions.
-- Des traits de série sont conservés. Une question marquée 💬 et une signature sont présentes dans chaque texte. Avant signature, 66 textes ont cinq blocs, 34 en ont six et un en a sept. Les blocs ne remplissent pas toujours la même fonction. Un comptage ne garantit ni la qualité éditoriale ni la performance sur X.
+- Neuf accroches commencent par « À [âge] ans » après retrait des emojis. Aucune suite normalisée de sept mots n’est commune à deux questions.
+- Des traits de série sont conservés. Une question marquée 💬 et une signature sont présentes dans chaque texte. Avant signature, 64 textes ont cinq blocs, 33 en ont six, deux en ont sept et deux en ont huit. Les blocs ne remplissent pas toujours la même fonction. Un comptage ne garantit ni la qualité éditoriale ni la performance sur X.
 - Les budgets comparables ont été relus côte à côte. Par exemple, parmi les foyers suisses, Nadia prépare des lunettes, Karine envisage un camp et Salomé cherche à passer davantage de temps avec ses enfants sans économie de garde.
 
 ## Vérification

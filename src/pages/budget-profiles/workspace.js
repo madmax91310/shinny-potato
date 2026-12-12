@@ -6,7 +6,16 @@ export const DRAFT_KEY = 'el-budget-draft-v1'
 export const USAGE_KEY = 'el-budget-usage-v1'
 export const PUBLISHED_KEY = 'el-budget-published-v1'
 export const WORKSPACE_KEY = 'el-budget-workspace-v2'
-export const validDraft = item => !!item && validBudget(item.profile) && typeof item.text === 'string' && item.text.length <= 20000 && typeof item.edited === 'boolean' && (item.textFinance === undefined || typeof item.textFinance === 'string' && item.textFinance.length <= 20000)
+function validStory({ story, reviewPending, edited, profile }) {
+  if (story === undefined) return reviewPending === undefined
+  return edited === true && profile?.kind === 'participant' &&
+    (reviewPending === undefined || typeof reviewPending === 'boolean') &&
+    ['EUR', 'CHF'].includes(story?.context?.currency) &&
+    !Array.isArray(story.context) && Object.values(story.context).every(value =>
+      value == null || ['number', 'boolean'].includes(typeof value) || typeof value === 'string' && value.length <= 3000) &&
+    Number.isFinite(story.available) && Number.isFinite(story.balance)
+}
+export const validDraft = item => !!item && validStory(item) && validBudget(item.profile) && typeof item.text === 'string' && item.text.length <= 20000 && typeof item.edited === 'boolean' && (item.textFinance === undefined || typeof item.textFinance === 'string' && item.textFinance.length <= 20000)
 export const validUsage = ids => Array.isArray(ids) && ids.length <= 5000 && new Set(ids).size === ids.length && ids.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100)
 export const BUDGET_WORKSPACE_VERSION = 5
 export const emptyBudgetWorkspace = () => ({ version: BUDGET_WORKSPACE_VERSION, drafts: [], activeId: null, used: [], published: [], queued: [], publicationDates: {}, scheduledDates: {} })
