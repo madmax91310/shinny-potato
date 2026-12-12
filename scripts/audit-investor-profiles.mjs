@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { publicationIssue } from '../src/pages/investor-portfolio/eligibility.js'
 import { readFileSync } from 'node:fs'
 import { INVESTOR_PROFILES, investorIntroduction } from '../src/data/investor-profiles.js'
@@ -64,7 +63,8 @@ for (const [slug] of INVESTORS) {
         assert(text.includes('hors options') && text.includes('Pas un conseil financier.'), slug)
         assert(!/je me suis arrêté|je garderais|j.irais|\{[^}]+\}/i.test(text), slug)
       }
-      assert(parseTweet(editorial.short).weightedLength <= 280, slug)
+      // The browser suite checks the weighted X limit with twitter-text.
+      assert.notEqual(editorial.short, tweet, slug)
       const credit = tweet.split('\n\n').find(line => line.startsWith('Portrait détouré'))
       if (credit) assert(editorial.short.includes(credit), slug)
     }
