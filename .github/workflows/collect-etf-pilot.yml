@@ -223,6 +223,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       collection_failed: ${{ steps.ishares.outcome == 'failure' || steps.amundi.outcome == 'failure' || steps.ssga.outcome == 'failure' || steps.additional.outcome == 'failure' || steps.presentation_performance.outcome == 'failure' || steps.indices.outcome == 'failure' || steps.fx.outcome == 'failure' || steps.performance_currency.outcome == 'failure' }}
     steps:
@@ -352,6 +353,13 @@ jobs:
         id: indices
         continue-on-error: true
         run: python scripts/refresh_index_sources.py --output "$RUNNER_TEMP/index-observation.json" --apply
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && vars.FINANCIAL_CANDIDATES == 'true'
+        run: python3 scripts/financial_candidates.py pilot
       - run: bash scripts/validate-etf-publication.sh project
       - name: Validate ETF observations and consumers
         run: bash scripts/validate-etf-publication.sh validate
@@ -405,3 +413,13 @@ jobs:
           echo 'Une source ETF ou indice a échoué. Ses dernières données fiables sont conservées ; les autres collectes validées ont été publiées si les audits et le déploiement ont réussi.' >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
+          exit 1

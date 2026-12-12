@@ -44,6 +44,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       collection_failed: ${{ steps.collect.outcome == 'failure' || steps.held_share.outcome == 'failure' || steps.held_classifications.outcome == 'failure' || steps.lookthrough.outcome == 'failure' }}
     steps:
@@ -83,6 +84,13 @@ jobs:
       - run: node scripts/automation-gap-inventory.mjs --write
       - name: "Validate observations: npm run audit:instrument-catalog"
         run: npm run audit:instrument-catalog
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && vars.FINANCIAL_CANDIDATES == 'true'
+        run: python3 scripts/financial_candidates.py lifestrategy
       - name: "Validate observations: npm run build"
         run: npm run build
       - if: github.event_name == 'pull_request'
@@ -146,4 +154,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte partielle : dernières valeurs fiables conservées ; données validées publiées si les contrôles réussissent.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

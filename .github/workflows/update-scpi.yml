@@ -22,6 +22,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       failed: ${{ steps.commit.outputs.collection_failed || steps.collect.outcome == 'failure' }}
     steps:
@@ -55,6 +56,13 @@ jobs:
         run: node scripts/test-scpi.mjs
       - name: "Validate observations: npm run audit:data-catalog"
         run: npm run audit:data-catalog
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && vars.FINANCIAL_CANDIDATES == 'true'
+        run: python3 scripts/financial_candidates.py scpi
       - name: "Validate observations: npm run build"
         run: npm run build
       - name: Validate collected observations
@@ -103,4 +111,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte SCPI partielle : les dernières fiches validées sont conservées. Voir scpi-observations.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

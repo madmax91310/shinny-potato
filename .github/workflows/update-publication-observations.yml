@@ -74,6 +74,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       changed: ${{ steps.commit.outputs.changed }}
       collection_failed: ${{ steps.prices.outcome == 'failure' || steps.levels.outcome == 'failure' || steps.indices.outcome == 'failure' }}
@@ -122,6 +123,15 @@ jobs:
           else
             python scripts/refresh_anniversary_levels.py --apply --output "$RUNNER_TEMP/anniversary-observation.json"
           fi
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && vars.FINANCIAL_CANDIDATES == 'true'
+        env:
+          RECOVER_EQUITY_CLOSES: ${{ vars.RECOVER_EQUITY_CLOSES }}
+        run: python3 scripts/financial_candidates.py publication
       - name: "Validate observations: node scripts test-anniversary-indices.mjs"
         run: node scripts/test-anniversary-indices.mjs
       - name: "Validate observations: node scripts test-publication-consumers.mjs"
@@ -178,4 +188,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte partielle : dernières observations validées conservées. Voir publication-observations.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1
