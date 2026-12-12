@@ -150,6 +150,9 @@ export async function verifyBudgetPng(page, profile) {
         reader.readAsDataURL(blob)
       })
     })
+    // Chromium limite les rafales à dix téléchargements par seconde.
+    // Espacer les clics sur les très longs budgets sans sauter de page.
+    if (i > 0 && i % 10 === 0) await page.waitForTimeout(1100)
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       region
@@ -173,6 +176,7 @@ export async function verifyBudgetPng(page, profile) {
   else {
     assert.equal(profile.kind, 'participant')
     assert(drawn.some((a) => a.text === 'Page ' + images.length + ' / ' + images.length))
+    if (images.length % 10 === 0) await page.waitForTimeout(1100)
     await verifyBudgetZip(page, pngs, await page.getByLabel('Texte prêt à publier').inputValue())
   }
   return pngs[0]
