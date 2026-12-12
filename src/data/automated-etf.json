@@ -13220,74 +13220,74 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
     "provider": "iShares",
     "aum": {
-      "amount": 2279807248.03,
+      "amount": 2201938314.06,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-12-03",
-      "checkedAt": "2026-12-04",
-      "modifiedAt": "2026-12-04"
+      "asOf": "2026-12-11",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "Diversified Banks",
-          "weightPct": 23.18,
+          "weightPct": 22.54,
           "label": "Diversified Banks"
         },
         {
           "name": "Transaction & Payment Processing Services",
-          "weightPct": 18.39,
+          "weightPct": 18.85,
           "label": "Transaction & Payment Processing Services"
         },
         {
           "name": "Multi-Sector Holdings",
-          "weightPct": 13.3,
+          "weightPct": 13.61,
           "label": "Multi-Sector Holdings"
         },
         {
           "name": "Investment Banking & Brokerage",
-          "weightPct": 9.02,
+          "weightPct": 8.95,
           "label": "Investment Banking & Brokerage"
         },
         {
-          "name": "Asset Management & Custody Banks",
-          "weightPct": 7.76,
-          "label": "Asset Management & Custody Banks"
-        },
-        {
           "name": "Property & Casualty Insurance",
-          "weightPct": 7.7,
+          "weightPct": 7.81,
           "label": "Property & Casualty Insurance"
         },
         {
           "name": "Financial Exchanges & Data",
-          "weightPct": 7.5,
+          "weightPct": 7.74,
           "label": "Financial Exchanges & Data"
         },
         {
+          "name": "Asset Management & Custody Banks",
+          "weightPct": 7.54,
+          "label": "Asset Management & Custody Banks"
+        },
+        {
           "name": "Insurance Brokers",
-          "weightPct": 3.77,
+          "weightPct": 3.8,
           "label": "Insurance Brokers"
         },
         {
           "name": "Consumer Finance",
-          "weightPct": 3.75,
+          "weightPct": 3.68,
           "label": "Consumer Finance"
         },
         {
           "name": "Life & Health Insurance",
-          "weightPct": 2.29,
+          "weightPct": 2.21,
           "label": "Life & Health Insurance"
         },
         {
           "name": "Regional Banks",
-          "weightPct": 2.07,
+          "weightPct": 1.98,
           "label": "Regional Banks"
         },
         {
           "name": "Diversified Financial Services",
-          "weightPct": 0.72,
+          "weightPct": 0.69,
           "label": "Diversified Financial Services"
         },
         {
@@ -13296,34 +13296,39 @@
           "label": "Reinsurance"
         },
         {
+          "name": "Commercial & Residential Mortgage Finance",
+          "weightPct": 0.19,
+          "label": "Commercial & Residential Mortgage Finance"
+        },
+        {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.36,
+          "weightPct": 0.22,
           "label": "Cash and/or Derivatives"
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
-      "checkedAt": "2026-12-04",
-      "modifiedAt": "2026-12-04"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 99.90144
+          "weightPct": 99.89756
         },
         {
           "name": "Ireland",
-          "weightPct": 0.0944
+          "weightPct": 0.09804
         },
         {
           "name": "United Kingdom",
-          "weightPct": 0.00238
+          "weightPct": 0.00257
         },
         {
           "name": "European Union",
-          "weightPct": 0.00181
+          "weightPct": 0.00187
         },
         {
           "name": "Other",
@@ -13331,67 +13336,67 @@
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-12-04",
-      "modifiedAt": "2026-12-04"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
           "name": "BERKSHIRE HATHAWAY INC CLASS B",
-          "weightPct": 13.40294,
+          "weightPct": 13.60889,
           "isin": "US0846707026"
         },
         {
           "name": "JPMORGAN CHASE & CO",
-          "weightPct": 10.68528,
+          "weightPct": 10.44849,
           "isin": "US46625H1005"
         },
         {
           "name": "VISA CLASS A",
-          "weightPct": 9.18655,
+          "weightPct": 9.51228,
           "isin": "US92826C8394"
         },
         {
           "name": "MASTERCARD CLASS A",
-          "weightPct": 6.75395,
+          "weightPct": 6.95386,
           "isin": "US57636Q1040"
         },
         {
           "name": "BANK OF AMERICA",
-          "weightPct": 3.86833,
+          "weightPct": 3.82085,
           "isin": "US0605051046"
         },
         {
-          "name": "GOLDMAN SACHS GROUP",
-          "weightPct": 3.07287,
-          "isin": "US38141G1040"
-        },
-        {
           "name": "WELLS FARGO",
-          "weightPct": 3.07017,
+          "weightPct": 3.01107,
           "isin": "US9497461015"
         },
         {
+          "name": "GOLDMAN SACHS GROUP",
+          "weightPct": 2.98445,
+          "isin": "US38141G1040"
+        },
+        {
           "name": "MORGAN STANLEY",
-          "weightPct": 2.59731,
+          "weightPct": 2.51249,
           "isin": "US6174464486"
         },
         {
           "name": "CITIGROUP",
-          "weightPct": 2.47098,
+          "weightPct": 2.36987,
           "isin": "US1729674242"
         },
         {
-          "name": "BLACKROCK",
-          "weightPct": 2.0897,
-          "isin": "US09290D1019"
+          "name": "AMERICAN EXPRESS",
+          "weightPct": 2.06343,
+          "isin": "US0258161092"
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-12-04",
-      "modifiedAt": "2026-12-04"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
       "terPct": 0.15,
@@ -13405,7 +13410,7 @@
         "fundMethodologyTypeCode": "Replicated"
       },
       "productStructure": "Physical",
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-12",
       "modifiedAt": "2026-10-23"
     },
     "performance": {
@@ -13427,24 +13432,24 @@
       "checkedAt": "2026-12-12"
     },
     "countriesRisk": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 99.90144
+          "weightPct": 99.89756
         },
         {
           "name": "Ireland",
-          "weightPct": 0.0944
+          "weightPct": 0.09804
         },
         {
           "name": "United Kingdom",
-          "weightPct": 0.00238
+          "weightPct": 0.00257
         },
         {
           "name": "European Union",
-          "weightPct": 0.00181
+          "weightPct": 0.00187
         },
         {
           "name": "Other",
@@ -13453,47 +13458,47 @@
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "checkedAt": "2026-12-04",
-      "modifiedAt": "2026-12-04"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -13503,12 +13508,12 @@
         "value": 77.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=280523&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-04",
-        "modifiedAt": "2026-12-04"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       }
     }
   },
@@ -36786,411 +36791,367 @@
   "IE0002Y8CX98": {
     "currency": "EUR",
     "productId": "IE0002Y8CX98",
-    "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
+    "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
     "provider": "WisdomTree",
     "aum": {
-      "amount": 4433019392.0,
+      "amount": 4514545152.0,
       "currency": "EUR",
       "scope": "fund",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-10",
       "method": "Issuer collective directory AUM, native fund/base/listing currency; no AUMusd, NAV-times-shares or Net_Assets substitution",
       "controlledListingIds": [
         "3474438"
       ],
       "nonNativeListingsExcluded": 2,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "79fc4453ec7d79e2d8af2bd5bec48c539f93ad66577116a76f0b5c62bea0e9ae",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
-      "identitySha256": "83808d1c90f3f6b73aae4ec12fc656f727019cd436fd4cb12a176332c1157fe7",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "0cb064581faed8c66d04e494901876b50b050b040b0baf89e78a0b5bfbbbaa0f",
+      "identitySourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+      "identitySha256": "b6bb113e5363ac08e7d75831b66eaf91d06ca44358d0af7ecbfa6afdbeec34ce",
+      "identityAsOf": "2026-12-10",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
       "rows": [
         {
           "name": "Industrials",
-          "weightPct": 97.4131,
+          "weightPct": 97.48,
           "label": "Industrials"
         },
         {
           "name": "Information Technology",
-          "weightPct": 2.2497,
+          "weightPct": 2.21,
           "label": "Information Technology"
         },
         {
           "name": "Communication Services",
-          "weightPct": 0.337,
+          "weightPct": 0.32,
           "label": "Communication"
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 2,
-      "method": "Exact issuer Fund Sector ranking; original percentages, not country or index groups",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WDEF%20LN&isoCode=en-GB",
-      "sha256": "a1715d95c0f53b2da5f64a69e81eed8913c988c4015671195fe8f948ca646041",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
-      "identitySha256": "83808d1c90f3f6b73aae4ec12fc656f727019cd436fd4cb12a176332c1157fe7",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+      "sha256": "b6bb113e5363ac08e7d75831b66eaf91d06ca44358d0af7ecbfa6afdbeec34ce",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
       "rows": [
         {
           "name": "France",
-          "weightPct": 33.7469
+          "weightPct": 33.663
         },
         {
           "name": "United Kingdom",
-          "weightPct": 24.9316
+          "weightPct": 25.1214
         },
         {
           "name": "Germany",
-          "weightPct": 14.0721
+          "weightPct": 14.1903
         },
         {
           "name": "Sweden",
-          "weightPct": 8.091
+          "weightPct": 8.1089
         },
         {
           "name": "Italy",
-          "weightPct": 7.9994
+          "weightPct": 7.9372
         },
         {
           "name": "Norway",
-          "weightPct": 7.426
+          "weightPct": 7.3349
         },
         {
           "name": "Spain",
-          "weightPct": 1.7585
+          "weightPct": 1.7425
         },
         {
           "name": "Cyprus",
-          "weightPct": 0.7523
+          "weightPct": 0.7271
         },
         {
           "name": "Czech Republic",
-          "weightPct": 0.3728
+          "weightPct": 0.3663
         },
         {
           "name": "Finland",
-          "weightPct": 0.2776
+          "weightPct": 0.2589
         },
         {
           "name": "Unknown",
-          "weightPct": 0.2373
+          "weightPct": 0.2286
         },
         {
           "name": "Denmark",
-          "weightPct": 0.1741
+          "weightPct": 0.1688
         },
         {
           "name": "Luxembourg",
-          "weightPct": 0.1035
+          "weightPct": 0.0979
         },
         {
           "name": "Switzerland",
-          "weightPct": 0.0457
+          "weightPct": 0.0437
         },
         {
           "name": "Poland",
-          "weightPct": 0.0112
+          "weightPct": 0.0104
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rankClassificationID": 6,
       "method": "Exact issuer Incorporated Country allocation; original published percentages, no renormalisation",
-      "unclassifiedWeightPct": 0.2373,
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WDEF%20LN&isoCode=en-GB",
-      "sha256": "a1715d95c0f53b2da5f64a69e81eed8913c988c4015671195fe8f948ca646041",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
-      "identitySha256": "83808d1c90f3f6b73aae4ec12fc656f727019cd436fd4cb12a176332c1157fe7",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "unclassifiedWeightPct": 0.2286,
+      "dateProof": "Exact rendered table reconciled to its publisher country rows; overview/NAV clock excluded",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+      "sha256": "b6bb113e5363ac08e7d75831b66eaf91d06ca44358d0af7ecbfa6afdbeec34ce",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
       "rows": [
         {
           "name": "Thales SA",
-          "weightPct": 13.655800000000001
+          "weightPct": 13.72
         },
         {
           "name": "BAE Systems PLC",
-          "weightPct": 13.0911
+          "weightPct": 13.1
         },
         {
           "name": "Rheinmetall AG",
-          "weightPct": 9.0443
+          "weightPct": 9.09
         },
         {
           "name": "SAAB AB-B SEK NPV",
-          "weightPct": 7.7518
+          "weightPct": 7.78
         },
         {
           "name": "Leonardo Spa",
-          "weightPct": 7.192900000000001
+          "weightPct": 7.13
         },
         {
           "name": "Airbus SE",
-          "weightPct": 7.1913
+          "weightPct": 7.0
         },
         {
           "name": "Rolls-Royce Holdings PLC",
-          "weightPct": 7.015299999999999
+          "weightPct": 6.95
         },
         {
           "name": "Kongsberg Gruppen Asa",
-          "weightPct": 6.9618
+          "weightPct": 6.87
         },
         {
           "name": "Safran SA",
-          "weightPct": 6.7902000000000005
+          "weightPct": 6.71
         },
         {
           "name": "DASSAULT AVIATION EUR 0.8",
-          "weightPct": 4.7802
+          "weightPct": 4.92
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 1,
-      "scope": "top-10",
-      "weightBasis": "issuer-fund-ranking-unqualified-nav-denominator",
-      "method": "Top ten of the exact issuer Fund ranking; original published pct weights, NAV denominator and excluded cash not qualified; not renormalised",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WDEF%20LN&isoCode=en-GB",
-      "sha256": "a1715d95c0f53b2da5f64a69e81eed8913c988c4015671195fe8f948ca646041",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
-      "identitySha256": "83808d1c90f3f6b73aae4ec12fc656f727019cd436fd4cb12a176332c1157fe7",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+      "sha256": "b6bb113e5363ac08e7d75831b66eaf91d06ca44358d0af7ecbfa6afdbeec34ce",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
-      "asOf": "2026-11-30",
-      "sourceUrl": "https://www.wisdomtree.com/nl/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "sha256": "17a5833858d71966b6281aea1999a709be6e3d0e7978be90d7390478b066e8c4",
+      "asOf": "2026-12-10",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+      "sha256": "b6bb113e5363ac08e7d75831b66eaf91d06ca44358d0af7ecbfa6afdbeec34ce",
       "terPct": 0.4,
-      "checkedAt": "2026-12-02",
-      "modifiedAt": "2026-12-02"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-08",
-        "asOf": "2026-11-30",
-        "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98",
-        "sourceAsOf": "2026-10-30",
-        "sha256": "83808d1c90f3f6b73aae4ec12fc656f727019cd436fd4cb12a176332c1157fe7",
-        "controlMethod": "unchanged-fee-corroboration",
-        "observationEvidence": {
-          "checkedAt": "2026-12-02",
-          "sourceUrl": "https://www.wisdomtree.com/nl/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-          "asOf": "2026-11-30"
-        }
+        "checkedAt": "2026-12-12",
+        "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+        "asOf": "2026-12-10"
       }
     }
   },
   "IE000W8WMSL2": {
     "currency": "USD",
     "productId": "IE000W8WMSL2",
-    "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
+    "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
     "provider": "WisdomTree",
     "aum": {
-      "amount": 312299360.0,
+      "amount": 315467840.0,
       "currency": "USD",
       "scope": "fund",
-      "asOf": "2026-12-04",
-      "method": "Issuer collective directory AUM, native fund/base/listing currency; no AUMusd, NAV-times-shares or Net_Assets substitution",
-      "controlledListingIds": [
-        "3578824"
-      ],
-      "nonNativeListingsExcluded": 1,
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "79fc4453ec7d79e2d8af2bd5bec48c539f93ad66577116a76f0b5c62bea0e9ae",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-      "identitySha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "asOf": "2026-12-10",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+      "sha256": "cc5c90d490599a71a31bda977df9b9c20aab51cac85d721b62bec34c80a6b99e",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 81.9782,
+          "weightPct": 81.99,
           "label": "Information Technology"
         },
         {
           "name": "Communication Services",
-          "weightPct": 10.6148,
+          "weightPct": 10.6,
           "label": "Communication"
         },
         {
           "name": "Industrials",
-          "weightPct": 4.3736999999999995,
+          "weightPct": 4.38,
           "label": "Industrials"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 3.0331,
+          "weightPct": 3.03,
           "label": "Consumer Discretionary"
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 2,
-      "method": "Exact issuer Fund Sector ranking; original percentages, not country or index groups",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WQTM%20LN&isoCode=en-GB",
-      "sha256": "fac58c94a3766253f40e8894bb9e792d88a421dc01a8080aa4d00451c8e63159",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-      "identitySha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+      "sha256": "cc5c90d490599a71a31bda977df9b9c20aab51cac85d721b62bec34c80a6b99e",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
       "rows": [
         {
           "name": "United States",
-          "weightPct": 59.5662
+          "weightPct": 59.556
         },
         {
           "name": "Japan",
-          "weightPct": 14.2108
+          "weightPct": 14.5411
         },
         {
           "name": "Canada",
-          "weightPct": 7.4076
+          "weightPct": 7.0328
         },
         {
           "name": "Switzerland",
-          "weightPct": 3.4557
+          "weightPct": 3.3357
         },
         {
           "name": "Germany",
-          "weightPct": 3.1927
+          "weightPct": 3.1997
         },
         {
           "name": "Finland",
-          "weightPct": 2.9385
+          "weightPct": 2.9743
         },
         {
           "name": "France",
-          "weightPct": 2.6563
+          "weightPct": 2.7655
         },
         {
           "name": "South Korea",
-          "weightPct": 2.1891
+          "weightPct": 2.2597
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.5033
+          "weightPct": 1.5049
         },
         {
           "name": "United Kingdom",
-          "weightPct": 1.1717
+          "weightPct": 1.1837
         },
         {
           "name": "Luxembourg",
-          "weightPct": 1.1134
+          "weightPct": 1.1083
         },
         {
           "name": "Singapore",
-          "weightPct": 0.5947
+          "weightPct": 0.5382
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rankClassificationID": 6,
       "method": "Exact issuer Incorporated Country allocation; original published percentages, no renormalisation",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WQTM%20LN&isoCode=en-GB",
-      "sha256": "fac58c94a3766253f40e8894bb9e792d88a421dc01a8080aa4d00451c8e63159",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-      "identitySha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "dateProof": "Exact rendered table reconciled to its publisher country rows; overview/NAV clock excluded",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+      "sha256": "cc5c90d490599a71a31bda977df9b9c20aab51cac85d721b62bec34c80a6b99e",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
       "rows": [
         {
           "name": "Ionq Inc",
-          "weightPct": 5.9745
+          "weightPct": 5.86
         },
         {
           "name": "D-Wave Quantum Inc",
-          "weightPct": 5.9183
+          "weightPct": 5.65
         },
         {
           "name": "Quantinuum Inc-A",
-          "weightPct": 4.8488999999999995
+          "weightPct": 5.07
         },
         {
           "name": "Rigetti Computing Inc",
-          "weightPct": 4.7837
+          "weightPct": 4.78
         },
         {
           "name": "Infleqtion Inc",
-          "weightPct": 4.1795
-        },
-        {
-          "name": "Fujitsu Ltd",
-          "weightPct": 3.5596
+          "weightPct": 4.03
         },
         {
           "name": "International Business Machines Corp",
-          "weightPct": 3.4866
+          "weightPct": 3.69
         },
         {
-          "name": "Alphabet Inc-Cl A",
-          "weightPct": 3.0604
+          "name": "Fujitsu Ltd",
+          "weightPct": 3.65
         },
         {
           "name": "Amazon.com Inc",
-          "weightPct": 3.0332000000000003
+          "weightPct": 3.03
         },
         {
-          "name": "Intel Corp",
-          "weightPct": 2.8925
+          "name": "Alphabet Inc-Cl A",
+          "weightPct": 2.95
+        },
+        {
+          "name": "Quantum Computing Inc",
+          "weightPct": 2.85
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 1,
-      "scope": "top-10",
-      "weightBasis": "issuer-fund-ranking-unqualified-nav-denominator",
-      "method": "Top ten of the exact issuer Fund ranking; original published pct weights, NAV denominator and excluded cash not qualified; not renormalised",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WQTM%20LN&isoCode=en-GB",
-      "sha256": "fac58c94a3766253f40e8894bb9e792d88a421dc01a8080aa4d00451c8e63159",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-      "identitySha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+      "sha256": "cc5c90d490599a71a31bda977df9b9c20aab51cac85d721b62bec34c80a6b99e",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
-      "asOf": "2026-10-30",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-      "sha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
+      "asOf": "2026-12-10",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+      "sha256": "cc5c90d490599a71a31bda977df9b9c20aab51cac85d721b62bec34c80a6b99e",
       "terPct": 0.5,
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-11-20"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-08",
-        "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
-        "asOf": "2026-10-30"
+        "checkedAt": "2026-12-12",
+        "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-quantum-computing-ucits-etf---usd-acc",
+        "asOf": "2026-12-10"
       }
     }
   },
   "IE00BZ56SW52": {
     "currency": "USD",
     "productId": "IE00BZ56SW52",
-    "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
+    "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
     "provider": "WisdomTree",
     "aum": {
       "amount": 1681545344.0,
@@ -37214,255 +37175,241 @@
       "rows": [
         {
           "name": "Health Care",
-          "weightPct": 21.0234,
+          "weightPct": 20.89,
           "label": "Health Care"
         },
         {
           "name": "Industrials",
-          "weightPct": 19.855800000000002,
+          "weightPct": 20.01,
           "label": "Industrials"
         },
         {
           "name": "Information Technology",
-          "weightPct": 17.0672,
+          "weightPct": 17.04,
           "label": "Information Technology"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 13.7976,
+          "weightPct": 13.81,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Financials",
-          "weightPct": 8.9831,
+          "weightPct": 8.95,
           "label": "Financials"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 8.3497,
+          "weightPct": 8.37,
           "label": "Consumer Staples"
         },
         {
           "name": "Communication Services",
-          "weightPct": 4.021,
+          "weightPct": 4.06,
           "label": "Communication"
         },
         {
           "name": "Materials",
-          "weightPct": 3.7367999999999997,
+          "weightPct": 3.7,
           "label": "Materials"
         },
         {
           "name": "Energy",
-          "weightPct": 2.3685,
+          "weightPct": 2.38,
           "label": "Energy"
         },
         {
           "name": "Utilities",
-          "weightPct": 0.7646,
+          "weightPct": 0.76,
           "label": "Utilities"
         },
         {
           "name": "Real Estate",
-          "weightPct": 0.031799999999999995,
+          "weightPct": 0.03,
           "label": "Immobilier"
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 2,
-      "method": "Exact issuer Fund Sector ranking; original percentages, not country or index groups",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=GGRA%20LN&isoCode=en-GB",
-      "sha256": "4d6dfa30c7582fc8431f0b03922792a22a1651eb7579e03ca30bba43355cb967",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
-      "identitySha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
+      "sha256": "a44b80904824768b395158e368a785369d2c9c6cf7309abe38e40eaf98967f80",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
       "rows": [
         {
           "name": "United States",
-          "weightPct": 58.0994
+          "weightPct": 57.8701
         },
         {
           "name": "Switzerland",
-          "weightPct": 6.5793
+          "weightPct": 6.4962
         },
         {
           "name": "United Kingdom",
-          "weightPct": 6.4433
+          "weightPct": 6.482
         },
         {
           "name": "France",
-          "weightPct": 6.2793
+          "weightPct": 6.3122
         },
         {
           "name": "Japan",
-          "weightPct": 5.4091
+          "weightPct": 5.5865
         },
         {
           "name": "Germany",
-          "weightPct": 2.9671
+          "weightPct": 2.9942
         },
         {
           "name": "Canada",
-          "weightPct": 2.3564
+          "weightPct": 2.3327
         },
         {
           "name": "Sweden",
-          "weightPct": 2.3024
+          "weightPct": 2.2946
         },
         {
           "name": "Spain",
-          "weightPct": 1.5433
+          "weightPct": 1.5318
         },
         {
           "name": "Denmark",
-          "weightPct": 1.1756
+          "weightPct": 1.2044
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.1349
+          "weightPct": 1.1323
         },
         {
           "name": "Italy",
-          "weightPct": 1.0582
+          "weightPct": 1.0505
         },
         {
           "name": "Australia",
-          "weightPct": 0.846
+          "weightPct": 0.8466
         },
         {
           "name": "Finland",
-          "weightPct": 0.7819
+          "weightPct": 0.7838
         },
         {
           "name": "Ireland",
-          "weightPct": 0.7565
-        },
-        {
-          "name": "Belgium",
-          "weightPct": 0.4989
+          "weightPct": 0.7609
         },
         {
           "name": "Singapore",
-          "weightPct": 0.4783
+          "weightPct": 0.5024
+        },
+        {
+          "name": "Belgium",
+          "weightPct": 0.4963
         },
         {
           "name": "Norway",
-          "weightPct": 0.3961
+          "weightPct": 0.4094
         },
         {
           "name": "Austria",
-          "weightPct": 0.2527
+          "weightPct": 0.2538
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.2163
+          "weightPct": 0.225
         },
         {
           "name": "Portugal",
-          "weightPct": 0.1067
+          "weightPct": 0.1054
         },
         {
           "name": "Israel",
-          "weightPct": 0.1011
+          "weightPct": 0.1038
         },
         {
           "name": "China",
-          "weightPct": 0.0889
+          "weightPct": 0.093
         },
         {
           "name": "Bermuda",
-          "weightPct": 0.0582
+          "weightPct": 0.0589
         },
         {
           "name": "Jersey",
-          "weightPct": 0.0375
+          "weightPct": 0.0385
         },
         {
           "name": "Luxembourg",
-          "weightPct": 0.0328
+          "weightPct": 0.0343
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rankClassificationID": 6,
       "method": "Exact issuer Incorporated Country allocation; original published percentages, no renormalisation",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=GGRA%20LN&isoCode=en-GB",
-      "sha256": "4d6dfa30c7582fc8431f0b03922792a22a1651eb7579e03ca30bba43355cb967",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
-      "identitySha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "dateProof": "Exact rendered table reconciled to its publisher country rows; overview/NAV clock excluded",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
+      "sha256": "a44b80904824768b395158e368a785369d2c9c6cf7309abe38e40eaf98967f80",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
       "rows": [
         {
           "name": "Microsoft Corp",
-          "weightPct": 4.4245
+          "weightPct": 4.34
         },
         {
           "name": "Apple Inc",
-          "weightPct": 3.7418
+          "weightPct": 3.72
         },
         {
           "name": "Johnson & Johnson",
-          "weightPct": 3.071
+          "weightPct": 3.0
         },
         {
           "name": "AbbVie Inc",
-          "weightPct": 2.8072
+          "weightPct": 2.89
         },
         {
           "name": "Nvidia Corp",
-          "weightPct": 2.6842
+          "weightPct": 2.62
         },
         {
           "name": "Home Depot Inc",
-          "weightPct": 2.2515
+          "weightPct": 2.25
         },
         {
           "name": "Coca-Cola Co/The",
-          "weightPct": 2.1446
+          "weightPct": 2.16
         },
         {
           "name": "Novartis AG",
-          "weightPct": 2.1034
+          "weightPct": 2.09
         },
         {
           "name": "Roche Holding Ag",
-          "weightPct": 2.0969
+          "weightPct": 2.04
         },
         {
           "name": "Walmart Inc",
-          "weightPct": 1.9591999999999998
+          "weightPct": 1.98
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 1,
-      "scope": "top-10",
-      "weightBasis": "issuer-fund-ranking-unqualified-nav-denominator",
-      "method": "Top ten of the exact issuer Fund ranking; original published pct weights, NAV denominator and excluded cash not qualified; not renormalised",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=GGRA%20LN&isoCode=en-GB",
-      "sha256": "4d6dfa30c7582fc8431f0b03922792a22a1651eb7579e03ca30bba43355cb967",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
-      "identitySha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
+      "sha256": "a44b80904824768b395158e368a785369d2c9c6cf7309abe38e40eaf98967f80",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
-      "asOf": "2026-10-30",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
-      "sha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
+      "asOf": "2026-12-10",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
+      "sha256": "a44b80904824768b395158e368a785369d2c9c6cf7309abe38e40eaf98967f80",
       "terPct": 0.38,
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-11-20"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "performance": {
       "currency": "USD",
@@ -37482,14 +37429,14 @@
       "asOf": "2026-10-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
       "sha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-12",
       "modifiedAt": "2026-11-20"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-08",
-        "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
-        "asOf": "2026-10-30"
+        "checkedAt": "2026-12-12",
+        "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-global-quality-dividend-growth-ucits-etf---usd-acc",
+        "asOf": "2026-12-10"
       }
     }
   },
@@ -39574,7 +39521,7 @@
   "IE00BJGWQN72": {
     "currency": "USD",
     "productId": "IE00BJGWQN72",
-    "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
+    "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
     "provider": "WisdomTree",
     "aum": {
       "amount": 371423808.0,
@@ -39598,125 +39545,111 @@
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 91.7432,
+          "weightPct": 91.72,
           "label": "Information Technology"
         },
         {
           "name": "Industrials",
-          "weightPct": 3.4964000000000004,
+          "weightPct": 3.55,
           "label": "Industrials"
         },
         {
           "name": "Health Care",
-          "weightPct": 3.3483,
+          "weightPct": 3.36,
           "label": "Health Care"
         },
         {
           "name": "Financials",
-          "weightPct": 1.4119,
+          "weightPct": 1.37,
           "label": "Financials"
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 2,
-      "method": "Exact issuer Fund Sector ranking; original percentages, not country or index groups",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WCLD%20LN&isoCode=en-GB",
-      "sha256": "30856a9b15cb87b08ba9f6381bf95fe138f2c0977df0b8489aead6b7819d750c",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-      "identitySha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
+      "sha256": "eaa046275966a77744c715e11aab7e5189ac1440ea01c8cb8d4305f84d909f52",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
       "rows": [
         {
           "name": "United States",
-          "weightPct": 92.9182
+          "weightPct": 92.8549
         },
         {
           "name": "Israel",
-          "weightPct": 5.6123
+          "weightPct": 5.6288
         },
         {
           "name": "Canada",
-          "weightPct": 1.4695
+          "weightPct": 1.5163
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rankClassificationID": 6,
       "method": "Exact issuer Incorporated Country allocation; original published percentages, no renormalisation",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WCLD%20LN&isoCode=en-GB",
-      "sha256": "30856a9b15cb87b08ba9f6381bf95fe138f2c0977df0b8489aead6b7819d750c",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-      "identitySha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "dateProof": "Exact rendered table reconciled to its publisher country rows; overview/NAV clock excluded",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
+      "sha256": "eaa046275966a77744c715e11aab7e5189ac1440ea01c8cb8d4305f84d909f52",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
       "rows": [
         {
           "name": "Netskope Inc-Cl A",
-          "weightPct": 3.5888999999999998
+          "weightPct": 3.67
         },
         {
           "name": "Tenable Holdings Inc",
-          "weightPct": 2.3482
-        },
-        {
-          "name": "Okta Inc",
-          "weightPct": 2.2984
+          "weightPct": 2.4
         },
         {
           "name": "Sentinelone Inc -Class A",
-          "weightPct": 2.2653
-        },
-        {
-          "name": "Zscaler Inc",
-          "weightPct": 2.2434
+          "weightPct": 2.33
         },
         {
           "name": "Braze Inc-A",
-          "weightPct": 2.2355
+          "weightPct": 2.32
         },
         {
-          "name": "Docusign Inc",
-          "weightPct": 2.1155
+          "name": "Okta Inc",
+          "weightPct": 2.24
+        },
+        {
+          "name": "Zscaler Inc",
+          "weightPct": 2.23
         },
         {
           "name": "Pagerduty Inc",
-          "weightPct": 2.0403000000000002
+          "weightPct": 2.08
+        },
+        {
+          "name": "Docusign Inc",
+          "weightPct": 2.08
         },
         {
           "name": "AvePoint Inc",
-          "weightPct": 2.0145
+          "weightPct": 2.01
         },
         {
-          "name": "Gitlab Inc-Cl A",
-          "weightPct": 1.9207999999999998
+          "name": "Bill Holdings Inc",
+          "weightPct": 1.99
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
-      "rankClassificationID": 1,
-      "scope": "top-10",
-      "weightBasis": "issuer-fund-ranking-unqualified-nav-denominator",
-      "method": "Top ten of the exact issuer Fund ranking; original published pct weights, NAV denominator and excluded cash not qualified; not renormalised",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WCLD%20LN&isoCode=en-GB",
-      "sha256": "30856a9b15cb87b08ba9f6381bf95fe138f2c0977df0b8489aead6b7819d750c",
-      "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-      "identitySha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-      "identityAsOf": "2026-10-30",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
+      "sha256": "eaa046275966a77744c715e11aab7e5189ac1440ea01c8cb8d4305f84d909f52",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
-      "asOf": "2026-10-30",
-      "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-      "sha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
+      "asOf": "2026-12-10",
+      "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
+      "sha256": "eaa046275966a77744c715e11aab7e5189ac1440ea01c8cb8d4305f84d909f52",
       "terPct": 0.4,
       "listings": [
         {
@@ -39785,8 +39718,8 @@
           "sha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46"
         }
       ],
-      "checkedAt": "2026-11-20",
-      "modifiedAt": "2026-11-20"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "performance": {
       "currency": "USD",
@@ -39803,7 +39736,7 @@
       "asOf": "2026-10-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
       "sha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-12",
       "modifiedAt": "2026-11-20"
     },
     "listingObservation": {
@@ -39815,7 +39748,7 @@
           "currency": "USD",
           "symbol": "WCLD.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "checkedAt": "2026-12-08",
+          "checkedAt": "2026-12-12",
           "sourceDocumentAsOf": "2026-10-30",
           "evidenceId": "IE00BJGWQN72-XLON-WCLD-USD",
           "excerpt": "LSE                       USD                WCLD               WCLD LN                WCLD.L            BK77FY2       IE00BJGWQN72          A2PQVE            06/09/2019",
@@ -39828,7 +39761,7 @@
           "currency": "EUR",
           "symbol": "WCLD.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "checkedAt": "2026-12-08",
+          "checkedAt": "2026-12-12",
           "sourceDocumentAsOf": "2026-10-30",
           "evidenceId": "IE00BJGWQN72-ETFP-WCLD-EUR",
           "excerpt": "Borsa Italiana            EUR                WCLD               WCLD IM                WCLD.MI           BK77G05       IE00BJGWQN72          A2PQVE            07/10/2019",
@@ -39841,7 +39774,7 @@
           "currency": "EUR",
           "symbol": "WTEJ.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "checkedAt": "2026-12-08",
+          "checkedAt": "2026-12-12",
           "sourceDocumentAsOf": "2026-10-30",
           "evidenceId": "IE00BJGWQN72-XETR-WTEJ-EUR",
           "excerpt": "Xetra                     EUR                 WTEJ              WTEJ GY                WTEJ.DE           BJS9KV2       IE00BJGWQN72          A2PQVE            14/10/2019",
@@ -39854,7 +39787,7 @@
           "currency": "USD",
           "symbol": "WCLD.S",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "checkedAt": "2026-12-08",
+          "checkedAt": "2026-12-12",
           "sourceDocumentAsOf": "2026-10-30",
           "evidenceId": "IE00BJGWQN72-XSWX-WCLD-USD",
           "excerpt": "SIX                       USD                WCLD               WCLD SW                WCLD.S            BMVLFV1       IE00BJGWQN72          A2PQVE            27/07/2020",
@@ -39867,7 +39800,7 @@
           "currency": "EUR",
           "symbol": "WCLD.PA",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "checkedAt": "2026-12-08",
+          "checkedAt": "2026-12-12",
           "sourceDocumentAsOf": "2026-10-30",
           "evidenceId": "IE00BJGWQN72-XPAR-WCLD-EUR",
           "excerpt": "Euronext(FR)              EUR                WCLD               WCLD FP                WCLD.PA           BMCZH61       IE00BJGWQN72          A2PQVE            23/10/2023",
@@ -39877,22 +39810,14 @@
       "asOf": "2026-10-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
       "sha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-08",
-        "asOf": "2026-10-30",
-        "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-        "sourceAsOf": "2026-10-30",
-        "sha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
-        "controlMethod": "unchanged-fee-corroboration",
-        "observationEvidence": {
-          "checkedAt": "2026-11-20",
-          "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
-          "asOf": "2026-10-30"
-        }
+        "checkedAt": "2026-12-12",
+        "sourceUrl": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cloud-computing-ucits-etf---usd-acc",
+        "asOf": "2026-12-10"
       },
       "listings": {
         "checkedAt": "2026-11-20",
@@ -53834,135 +53759,120 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
     "provider": "iShares",
     "aum": {
-      "amount": 1513277043.09,
+      "amount": 1570220153.17,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-11-25",
-      "checkedAt": "2026-11-26",
-      "modifiedAt": "2026-11-26"
+      "asOf": "2026-12-10",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "Semiconductors",
-          "weightPct": 20.46,
+          "weightPct": 23.32,
           "label": "Semiconductors"
         },
         {
-          "name": "Diversified Banks",
-          "weightPct": 19.2,
-          "label": "Diversified Banks"
-        },
-        {
           "name": "Technology Hardware, Storage & Peripherals",
-          "weightPct": 15.27,
+          "weightPct": 15.69,
           "label": "Technology Hardware, Storage & Peripherals"
         },
         {
+          "name": "Diversified Banks",
+          "weightPct": 13.47,
+          "label": "Diversified Banks"
+        },
+        {
           "name": "Integrated Oil & Gas",
-          "weightPct": 6.43,
+          "weightPct": 5.33,
           "label": "Integrated Oil & Gas"
         },
         {
           "name": "Steel",
-          "weightPct": 3.08,
+          "weightPct": 4.3,
           "label": "Steel"
         },
         {
-          "name": "Electronic Manufacturing Services",
-          "weightPct": 3.05,
-          "label": "Electronic Manufacturing Services"
-        },
-        {
-          "name": "Automobile Manufacturers",
-          "weightPct": 2.8,
-          "label": "Automobile Manufacturers"
-        },
-        {
-          "name": "Electronic Components",
-          "weightPct": 2.68,
-          "label": "Electronic Components"
-        },
-        {
-          "name": "Real Estate Development",
-          "weightPct": 2.45,
-          "label": "Real Estate Development"
-        },
-        {
-          "name": "Pharmaceuticals",
-          "weightPct": 1.57,
-          "label": "Pharmaceuticals"
-        },
-        {
-          "name": "Packaged Foods & Meats",
-          "weightPct": 1.48,
-          "label": "Packaged Foods & Meats"
-        },
-        {
-          "name": "Automotive Parts & Equipment",
-          "weightPct": 1.39,
-          "label": "Automotive Parts & Equipment"
-        },
-        {
           "name": "Industrial Conglomerates",
-          "weightPct": 1.29,
+          "weightPct": 4.07,
           "label": "Industrial Conglomerates"
         },
         {
-          "name": "Marine Transportation",
-          "weightPct": 1.13,
-          "label": "Marine Transportation"
+          "name": "Electronic Manufacturing Services",
+          "weightPct": 3.11,
+          "label": "Electronic Manufacturing Services"
         },
         {
           "name": "Aluminum",
-          "weightPct": 1.12,
+          "weightPct": 2.85,
           "label": "Aluminum"
         },
         {
+          "name": "Automobile Manufacturers",
+          "weightPct": 2.82,
+          "label": "Automobile Manufacturers"
+        },
+        {
+          "name": "Real Estate Development",
+          "weightPct": 2.57,
+          "label": "Real Estate Development"
+        },
+        {
           "name": "Oil & Gas Refining & Marketing & Transportation",
-          "weightPct": 1.05,
+          "weightPct": 1.89,
           "label": "Oil & Gas Refining & Marketing & Transportation"
         },
         {
-          "name": "Interactive Media & Services",
-          "weightPct": 1.01,
-          "label": "Interactive Media & Services"
+          "name": "Pharmaceuticals",
+          "weightPct": 1.61,
+          "label": "Pharmaceuticals"
         },
         {
-          "name": "Property & Casualty Insurance",
-          "weightPct": 1.0,
-          "label": "Property & Casualty Insurance"
+          "name": "Precious Metals & Minerals",
+          "weightPct": 1.43,
+          "label": "Precious Metals & Minerals"
         },
         {
-          "name": "Specialized Finance",
-          "weightPct": 0.98,
-          "label": "Specialized Finance"
-        },
-        {
-          "name": "Regional Banks",
-          "weightPct": 0.82,
-          "label": "Regional Banks"
-        },
-        {
-          "name": "Copper",
-          "weightPct": 0.81,
-          "label": "Copper"
+          "name": "Packaged Foods & Meats",
+          "weightPct": 1.29,
+          "label": "Packaged Foods & Meats"
         },
         {
           "name": "Electric Utilities",
-          "weightPct": 0.73,
+          "weightPct": 0.86,
           "label": "Electric Utilities"
         },
         {
+          "name": "MULTI-LINE INSURANCE",
+          "weightPct": 0.85,
+          "label": "MULTI-LINE INSURANCE"
+        },
+        {
+          "name": "Marine Transportation",
+          "weightPct": 0.83,
+          "label": "Marine Transportation"
+        },
+        {
+          "name": "Interactive Media & Services",
+          "weightPct": 0.79,
+          "label": "Interactive Media & Services"
+        },
+        {
           "name": "Gold",
-          "weightPct": 0.72,
+          "weightPct": 0.78,
           "label": "Gold"
         },
         {
-          "name": "Broadline Retail",
-          "weightPct": 0.65,
-          "label": "Broadline Retail"
+          "name": "Brewers",
+          "weightPct": 0.77,
+          "label": "Brewers"
+        },
+        {
+          "name": "Specialized Finance",
+          "weightPct": 0.74,
+          "label": "Specialized Finance"
         },
         {
           "name": "Diversified Chemicals",
@@ -53971,52 +53881,67 @@
         },
         {
           "name": "Gas Utilities",
-          "weightPct": 0.6,
+          "weightPct": 0.62,
           "label": "Gas Utilities"
         },
         {
-          "name": "Paper Products",
-          "weightPct": 0.55,
-          "label": "Paper Products"
-        },
-        {
-          "name": "Construction & Engineering",
-          "weightPct": 0.52,
-          "label": "Construction & Engineering"
-        },
-        {
-          "name": "Precious Metals & Minerals",
-          "weightPct": 0.5,
-          "label": "Precious Metals & Minerals"
-        },
-        {
-          "name": "Independent Power Producers & Energy Traders",
-          "weightPct": 0.44,
-          "label": "Independent Power Producers & Energy Traders"
+          "name": "Investment Banking & Brokerage",
+          "weightPct": 0.62,
+          "label": "Investment Banking & Brokerage"
         },
         {
           "name": "Integrated Telecommunication Services",
-          "weightPct": 0.43,
+          "weightPct": 0.58,
           "label": "Integrated Telecommunication Services"
         },
         {
-          "name": "Construction Materials",
-          "weightPct": 0.42,
-          "label": "Construction Materials"
+          "name": "Communications Equip.",
+          "weightPct": 0.55,
+          "label": "Communications Equip."
+        },
+        {
+          "name": "Property & Casualty Insurance",
+          "weightPct": 0.52,
+          "label": "Property & Casualty Insurance"
+        },
+        {
+          "name": "Copper",
+          "weightPct": 0.5,
+          "label": "Copper"
+        },
+        {
+          "name": "Construction & Engineering",
+          "weightPct": 0.5,
+          "label": "Construction & Engineering"
         },
         {
           "name": "IT Consulting & Other Services",
-          "weightPct": 0.38,
+          "weightPct": 0.47,
           "label": "IT Consulting & Other Services"
         },
         {
-          "name": "Life Sciences Tools & Services",
-          "weightPct": 0.36,
-          "label": "Life Sciences Tools & Services"
+          "name": "Electronic Components",
+          "weightPct": 0.46,
+          "label": "Electronic Components"
+        },
+        {
+          "name": "Coal & Consumable Fuels",
+          "weightPct": 0.41,
+          "label": "Coal & Consumable Fuels"
+        },
+        {
+          "name": "Life & Health Insurance",
+          "weightPct": 0.41,
+          "label": "Life & Health Insurance"
+        },
+        {
+          "name": "Biotechnology",
+          "weightPct": 0.34,
+          "label": "Biotechnology"
         },
         {
           "name": "Passenger Airlines",
-          "weightPct": 0.33,
+          "weightPct": 0.32,
           "label": "Passenger Airlines"
         },
         {
@@ -54025,13 +53950,18 @@
           "label": "Health Care Distributors"
         },
         {
-          "name": "Tires & Rubber",
-          "weightPct": 0.31,
-          "label": "Tires & Rubber"
+          "name": "Construction Materials",
+          "weightPct": 0.3,
+          "label": "Construction Materials"
+        },
+        {
+          "name": "Broadline Retail",
+          "weightPct": 0.29,
+          "label": "Broadline Retail"
         },
         {
           "name": "Construction Machinery & Heavy Transportation Equipment",
-          "weightPct": 0.28,
+          "weightPct": 0.29,
           "label": "Construction Machinery & Heavy Transportation Equipment"
         },
         {
@@ -54040,9 +53970,9 @@
           "label": "Marine Ports & Services"
         },
         {
-          "name": "Investment Banking & Brokerage",
+          "name": "Regional Banks",
           "weightPct": 0.26,
-          "label": "Investment Banking & Brokerage"
+          "label": "Regional Banks"
         },
         {
           "name": "Automotive Retail",
@@ -54051,28 +53981,28 @@
         },
         {
           "name": "Consumer Staples Merchandise Retail",
-          "weightPct": 0.18,
+          "weightPct": 0.19,
           "label": "Consumer Staples Merchandise Retail"
         },
         {
-          "name": "Personal Care Products",
-          "weightPct": 0.17,
-          "label": "Personal Care Products"
-        },
-        {
-          "name": "Communications Equip.",
-          "weightPct": 0.16,
-          "label": "Communications Equip."
-        },
-        {
-          "name": "Coal & Consumable Fuels",
-          "weightPct": 0.15,
-          "label": "Coal & Consumable Fuels"
+          "name": "Air Freight & Logistics",
+          "weightPct": 0.18,
+          "label": "Air Freight & Logistics"
         },
         {
           "name": "Renewable Electricity",
-          "weightPct": 0.14,
+          "weightPct": 0.16,
           "label": "Renewable Electricity"
+        },
+        {
+          "name": "Wireless Telecommunication Services",
+          "weightPct": 0.16,
+          "label": "Wireless Telecommunication Services"
+        },
+        {
+          "name": "Oil & Gas Drilling",
+          "weightPct": 0.15,
+          "label": "Oil & Gas Drilling"
         },
         {
           "name": "Electronic Equipment & Instruments",
@@ -54080,144 +54010,138 @@
           "label": "Electronic Equipment & Instruments"
         },
         {
-          "name": "Oil & Gas Drilling",
-          "weightPct": 0.12,
-          "label": "Oil & Gas Drilling"
+          "name": "Oil & Gas Exploration & Production",
+          "weightPct": 0.13,
+          "label": "Oil & Gas Exploration & Production"
         },
         {
-          "name": "Wireless Telecommunication Services",
+          "name": "Automotive Parts & Equipment",
           "weightPct": 0.04,
-          "label": "Wireless Telecommunication Services"
-        },
-        {
-          "name": "Biotechnology",
-          "weightPct": 0.03,
-          "label": "Biotechnology"
-        },
-        {
-          "name": "MULTI-LINE INSURANCE",
-          "weightPct": 0.03,
-          "label": "MULTI-LINE INSURANCE"
+          "label": "Automotive Parts & Equipment"
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.85,
+          "weightPct": 0.6,
           "label": "Cash and/or Derivatives"
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
-      "checkedAt": "2026-11-26",
-      "modifiedAt": "2026-11-26"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "China",
-          "weightPct": 30.3
-        },
-        {
-          "name": "Taiwan",
-          "weightPct": 23.85
+          "weightPct": 24.88
         },
         {
           "name": "Korea (South)",
-          "weightPct": 20.81
+          "weightPct": 23.95
         },
         {
-          "name": "Brazil",
-          "weightPct": 7.76
+          "name": "Taiwan",
+          "weightPct": 22.09
         },
         {
           "name": "India",
-          "weightPct": 7.11
+          "weightPct": 8.98
         },
         {
-          "name": "United Arab Emirates",
-          "weightPct": 2.45
+          "name": "Brazil",
+          "weightPct": 8.62
         },
         {
           "name": "South Africa",
-          "weightPct": 1.86
+          "weightPct": 2.85
+        },
+        {
+          "name": "United Arab Emirates",
+          "weightPct": 2.57
         },
         {
           "name": "Poland",
-          "weightPct": 1.28
+          "weightPct": 1.2
+        },
+        {
+          "name": "Hungary",
+          "weightPct": 1.02
         },
         {
           "name": "Turkey",
-          "weightPct": 1.16
-        },
-        {
-          "name": "Other",
-          "weightPct": 2.5900000000000003
+          "weightPct": 0.94
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.85
+          "weightPct": 0.6
+        },
+        {
+          "name": "Other",
+          "weightPct": 2.28
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries",
-      "checkedAt": "2026-11-26",
-      "modifiedAt": "2026-11-26"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
           "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
-          "weightPct": 13.38124,
+          "weightPct": 12.75587,
           "isin": "TW0002330008"
         },
         {
           "name": "SAMSUNG ELECTRONICS LTD",
-          "weightPct": 7.35903,
+          "weightPct": 8.10855,
           "isin": "KR7005930003"
         },
         {
           "name": "SK HYNIX",
-          "weightPct": 5.62452,
+          "weightPct": 7.30267,
           "isin": "KR7000660001"
         },
         {
-          "name": "CHINA CONSTRUCTION BANK CORP H",
-          "weightPct": 3.6892,
-          "isin": "CNE1000002H1"
-        },
-        {
-          "name": "BANK OF CHINA LTD H",
-          "weightPct": 3.17474,
-          "isin": "CNE1000001Z5"
-        },
-        {
-          "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
-          "weightPct": 3.13167,
-          "isin": "CNE1000003G1"
-        },
-        {
           "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
-          "weightPct": 2.69304,
+          "weightPct": 2.92666,
           "isin": "KR7005931001"
         },
         {
+          "name": "CHINA CONSTRUCTION BANK CORP H",
+          "weightPct": 2.853,
+          "isin": "CNE1000002H1"
+        },
+        {
           "name": "HON HAI PRECISION INDUSTRY LTD",
-          "weightPct": 2.57209,
+          "weightPct": 2.66406,
           "isin": "TW0002317005"
         },
         {
-          "name": "AGRICULTURAL BANK OF CHINA H",
-          "weightPct": 2.15464,
-          "isin": "CNE100000Q43"
+          "name": "SK SQUARE",
+          "weightPct": 2.59617,
+          "isin": "KR7402340004"
+        },
+        {
+          "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
+          "weightPct": 2.46993,
+          "isin": "CNE1000003G1"
+        },
+        {
+          "name": "PETROLEO BRASILEIRO ADR REPTG  PRE",
+          "weightPct": 2.25691,
+          "isin": "US71654V1017"
         },
         {
           "name": "EMAAR PROPERTIES",
-          "weightPct": 2.11849,
+          "weightPct": 2.25269,
           "isin": "AEE000301011"
         }
       ],
-      "checkedAt": "2026-11-26",
-      "modifiedAt": "2026-11-26"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristics": {
       "terPct": 0.4,
@@ -54231,7 +54155,7 @@
         "fundMethodologyTypeCode": "Replicated"
       },
       "productStructure": "Physical",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-12",
       "modifiedAt": "2026-10-23"
     },
     "performance": {
@@ -54252,90 +54176,90 @@
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
     },
     "metrics": {
       "numHoldings": {
-        "value": 151.0,
+        "value": 153.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
         "scope": "Fund portfolio",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "priceEarnings": {
-        "value": 10.60829,
+        "value": 10.82902,
         "label": "PER du portefeuille selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
         "scope": "Fund portfolio",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "priceBook": {
-        "value": 1.23729,
+        "value": 1.37195,
         "label": "Cours / actif net comptable selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
         "scope": "Fund portfolio",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "volatilitySourced3YrAnnualized": {
-        "value": 20.529286,
+        "value": 20.801669,
         "label": "Volatilité annualisée sur 3 ans",
         "unit": "%",
-        "asOf": "2026-10-31",
+        "asOf": "2026-11-30",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "Standard deviation measures how dispersed returns are around the average. A higher standard deviation indicates that returns are spread out over a larger range of values and thus, more volatile.",
         "scope": "Fund portfolio",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-07"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       }
     }
   },
@@ -63839,61 +63763,66 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
     "provider": "iShares",
     "aum": {
-      "amount": 537385602.37,
+      "amount": 504299012.9,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "Banking",
-          "weightPct": 47.04,
+          "weightPct": 46.79,
           "label": "Banking"
         },
         {
           "name": "Supranational",
-          "weightPct": 19.89,
+          "weightPct": 20.49,
           "label": "Supranational"
         },
         {
           "name": "Consumer Cyclical",
-          "weightPct": 8.49,
+          "weightPct": 8.34,
           "label": "Consumer Cyclical"
         },
         {
           "name": "Owned No Guarantee",
-          "weightPct": 6.19,
+          "weightPct": 6.24,
           "label": "Owned No Guarantee"
         },
         {
           "name": "Insurance",
-          "weightPct": 4.61,
+          "weightPct": 4.49,
           "label": "Insurance"
         },
         {
           "name": "Capital Goods",
-          "weightPct": 3.19,
+          "weightPct": 3.21,
           "label": "Capital Goods"
         },
         {
           "name": "Healthcare",
-          "weightPct": 2.76,
+          "weightPct": 2.78,
           "label": "Healthcare"
         },
         {
+          "name": "Technology",
+          "weightPct": 2.11,
+          "label": "Technology"
+        },
+        {
           "name": "Communications",
-          "weightPct": 1.41,
+          "weightPct": 1.43,
           "label": "Communication"
         },
         {
           "name": "Brokerage/Asset Managers/Exchanges",
-          "weightPct": 0.87,
+          "weightPct": 0.79,
           "label": "Brokerage/Asset Managers/Exchanges"
         },
         {
@@ -63903,17 +63832,17 @@
         },
         {
           "name": "Energy",
-          "weightPct": 0.66,
+          "weightPct": 0.59,
           "label": "Energy"
         },
         {
           "name": "Consumer Non-Cyclical",
-          "weightPct": 0.55,
+          "weightPct": 0.44,
           "label": "Consumer Non-Cyclical"
         },
         {
           "name": "Local Government Guarantee",
-          "weightPct": 0.37,
+          "weightPct": 0.38,
           "label": "Local Government Guarantee"
         },
         {
@@ -63923,12 +63852,12 @@
         },
         {
           "name": "Government Guaranteed",
-          "weightPct": 0.25,
+          "weightPct": 0.26,
           "label": "Government Guaranteed"
         },
         {
           "name": "Reits",
-          "weightPct": 0.24,
+          "weightPct": 0.25,
           "label": "Reits"
         },
         {
@@ -63952,277 +63881,280 @@
           "label": "Industrial Other"
         },
         {
-          "name": "Other",
-          "weightPct": 1.91,
-          "label": "Autres"
-        },
-        {
           "name": "Cash and/or Derivatives",
-          "weightPct": -0.02,
+          "weightPct": -0.18,
           "label": "Cash and/or Derivatives"
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
-      "asOf": "2026-10-08",
-      "rows": [
-        {
-          "name": "United States",
-          "weightPct": 35.65
-        },
-        {
-          "name": "Supranational",
-          "weightPct": 19.59
-        },
-        {
-          "name": "Australia",
-          "weightPct": 7.65
-        },
-        {
-          "name": "Canada",
-          "weightPct": 5.71
-        },
-        {
-          "name": "Japan",
-          "weightPct": 5.49
-        },
-        {
-          "name": "United Kingdom",
-          "weightPct": 5.04
-        },
-        {
-          "name": "Korea (South)",
-          "weightPct": 3.77
-        },
-        {
-          "name": "Germany",
-          "weightPct": 2.73
-        },
-        {
-          "name": "Netherlands",
-          "weightPct": 2.53
-        },
-        {
-          "name": "France",
-          "weightPct": 1.88
-        },
-        {
-          "name": "Norway",
-          "weightPct": 1.83
-        },
-        {
-          "name": "Sweden",
-          "weightPct": 1.76
-        },
-        {
-          "name": "Switzerland",
-          "weightPct": 1.41
-        },
-        {
-          "name": "Singapore",
-          "weightPct": 1.24
-        },
-        {
-          "name": "Finland",
-          "weightPct": 1.15
-        },
-        {
-          "name": "New Zealand",
-          "weightPct": 1.03
-        },
-        {
-          "name": "Other",
-          "weightPct": 0.94
-        },
-        {
-          "name": "Cash and/or Derivatives",
-          "weightPct": 0.62
-        }
-      ],
-      "sourceComponent": "exposureBreakdowns.geography.countries",
-      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
-    },
-    "countriesRisk": {
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 35.47175
+          "weightPct": 35.57522
         },
         {
           "name": "Supranational",
-          "weightPct": 19.87878
+          "weightPct": 20.49318
         },
         {
           "name": "Australia",
-          "weightPct": 7.71604
+          "weightPct": 7.46171
         },
         {
           "name": "Canada",
-          "weightPct": 5.51017
+          "weightPct": 5.64482
         },
         {
           "name": "Japan",
-          "weightPct": 5.46735
+          "weightPct": 5.42218
         },
         {
           "name": "United Kingdom",
-          "weightPct": 5.16401
+          "weightPct": 5.37451
         },
         {
           "name": "Korea (South)",
-          "weightPct": 3.73477
+          "weightPct": 3.80395
         },
         {
           "name": "Netherlands",
-          "weightPct": 2.54981
+          "weightPct": 2.57767
         },
         {
           "name": "Germany",
-          "weightPct": 2.51669
+          "weightPct": 2.53164
         },
         {
           "name": "Norway",
-          "weightPct": 1.9554
+          "weightPct": 1.93794
         },
         {
           "name": "Sweden",
-          "weightPct": 1.83493
+          "weightPct": 1.82963
         },
         {
           "name": "France",
-          "weightPct": 1.73925
-        },
-        {
-          "name": "Switzerland",
-          "weightPct": 1.32985
+          "weightPct": 1.75827
         },
         {
           "name": "Singapore",
-          "weightPct": 1.29868
+          "weightPct": 1.31777
         },
         {
           "name": "Finland",
-          "weightPct": 1.14776
+          "weightPct": 1.15829
         },
         {
           "name": "Spain",
-          "weightPct": 1.03147
+          "weightPct": 1.04297
         },
         {
           "name": "New Zealand",
-          "weightPct": 1.02764
+          "weightPct": 1.02738
+        },
+        {
+          "name": "Switzerland",
+          "weightPct": 0.95279
         },
         {
           "name": "Ireland",
-          "weightPct": 0.61343
+          "weightPct": 0.07788
         },
         {
           "name": "European Union",
-          "weightPct": 0.00889
+          "weightPct": 0.0089
         },
         {
           "name": "Mexico",
-          "weightPct": 0.00333
+          "weightPct": 0.00322
+        }
+      ],
+      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
+    },
+    "countriesRisk": {
+      "asOf": "2026-12-10",
+      "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
+      "rows": [
+        {
+          "name": "United States",
+          "weightPct": 35.57522
+        },
+        {
+          "name": "Supranational",
+          "weightPct": 20.49318
+        },
+        {
+          "name": "Australia",
+          "weightPct": 7.46171
+        },
+        {
+          "name": "Canada",
+          "weightPct": 5.64482
+        },
+        {
+          "name": "Japan",
+          "weightPct": 5.42218
+        },
+        {
+          "name": "United Kingdom",
+          "weightPct": 5.37451
+        },
+        {
+          "name": "Korea (South)",
+          "weightPct": 3.80395
+        },
+        {
+          "name": "Netherlands",
+          "weightPct": 2.57767
+        },
+        {
+          "name": "Germany",
+          "weightPct": 2.53164
+        },
+        {
+          "name": "Norway",
+          "weightPct": 1.93794
+        },
+        {
+          "name": "Sweden",
+          "weightPct": 1.82963
+        },
+        {
+          "name": "France",
+          "weightPct": 1.75827
+        },
+        {
+          "name": "Singapore",
+          "weightPct": 1.31777
+        },
+        {
+          "name": "Finland",
+          "weightPct": 1.15829
+        },
+        {
+          "name": "Spain",
+          "weightPct": 1.04297
+        },
+        {
+          "name": "New Zealand",
+          "weightPct": 1.02738
+        },
+        {
+          "name": "Switzerland",
+          "weightPct": 0.95279
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 0.07788
+        },
+        {
+          "name": "European Union",
+          "weightPct": 0.0089
+        },
+        {
+          "name": "Mexico",
+          "weightPct": 0.00322
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
-      "asOf": "2026-11-20",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
           "name": "EUROPEAN BANK FOR RECONSTRUCTION A MTN · US29875BAK26",
-          "weightPct": 1.14312,
+          "weightPct": 1.13066,
           "isin": "US29875BAK26"
         },
         {
           "name": "EUROPEAN BANK FOR RECONSTRUCTION A MTN · US29874QEU40",
-          "weightPct": 1.08273,
+          "weightPct": 1.09426,
           "isin": "US29874QEU40"
         },
         {
           "name": "INTERNATIONAL BANK FOR RECONSTRUCT MTN · US459058JF11",
-          "weightPct": 0.99945,
+          "weightPct": 1.01007,
           "isin": "US459058JF11"
         },
         {
           "name": "EUROPEAN BANK FOR RECONSTRUCTION A MTN · US29875BAM81",
-          "weightPct": 0.88418,
+          "weightPct": 0.90512,
           "isin": "US29875BAM81"
         },
         {
           "name": "INTERNATIONAL FINANCE CORP MTN · US45950KDL17",
-          "weightPct": 0.81596,
+          "weightPct": 0.81585,
           "isin": "US45950KDL17"
         },
         {
+          "name": "INTER-AMERICAN DEVELOPMENT BANK · US45828RAA32",
+          "weightPct": 0.80982,
+          "isin": "US45828RAA32"
+        },
+        {
           "name": "INTER-AMERICAN DEVELOPMENT BANK MTN · US4581X0EC87",
-          "weightPct": 0.80919,
+          "weightPct": 0.80086,
           "isin": "US4581X0EC87"
         },
         {
+          "name": "KOMMUNALBANKEN AS MTN 144A · US50047JAR95",
+          "weightPct": 0.78887,
+          "isin": "US50047JAR95"
+        },
+        {
           "name": "KOMMUNALBANKEN AS MTN 144A · US50047JAP30",
-          "weightPct": 0.80516,
+          "weightPct": 0.78809,
           "isin": "US50047JAP30"
         },
         {
           "name": "INTERNATIONAL BANK FOR RECONSTRUCT · US459058KD44",
-          "weightPct": 0.80413,
+          "weightPct": 0.78361,
           "isin": "US459058KD44"
-        },
-        {
-          "name": "INTER-AMERICAN DEVELOPMENT BANK · US45828RAA32",
-          "weightPct": 0.80221,
-          "isin": "US45828RAA32"
-        },
-        {
-          "name": "KOMMUNALBANKEN AS MTN 144A · US50047JAR95",
-          "weightPct": 0.78312,
-          "isin": "US50047JAR95"
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "metrics": {
       "numHoldings": {
         "value": 564.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-11-20",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-11-22",
-        "modifiedAt": "2026-11-22"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "modelOad": {
-        "value": 0.0163,
+        "value": 0.01446,
         "label": "Duration effective",
         "unit": "ans",
-        "asOf": "2026-11-19",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "A measure of the responsiveness of a bond&#39;s or portfolio&#39;s price to changes in interest rates. Effective Duration adjusts for changes in projected cash flows as a result of yield changes, accounting for embedded optionality.",
-        "checkedAt": "2026-11-22",
-        "modifiedAt": "2026-11-20"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       }
     },
     "characteristics": {
@@ -64238,48 +64170,48 @@
       "productStructure": "Physical",
       "terPct": 0.1,
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "869fba3f74d427a12cd3a6e1f838add9fd845e48ecf125f77f1390bd50909e47",
-      "checkedAt": "2026-11-22",
-      "modifiedAt": "2026-11-22"
+      "sha256": "524887bd0bb05de4df4ec6b99b6e1c61fc5dda4ff9d86601399aa55223a8c542",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "distribution": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "terPct": {
-        "checkedAt": "2026-11-22",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=288500&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -64353,14 +64285,14 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
     "provider": "iShares",
     "aum": {
-      "amount": 11449672.55,
+      "amount": 11479883.14,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
       "asOf": "2026-12-07",
@@ -64383,188 +64315,188 @@
       "modifiedAt": "2026-12-08"
     },
     "countries": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "Korea (South)",
-          "weightPct": 20.08941
+          "weightPct": 20.99513
         },
         {
           "name": "India",
-          "weightPct": 20.04386
+          "weightPct": 20.9021
         },
         {
           "name": "China",
-          "weightPct": 20.03784
+          "weightPct": 20.86832
         },
         {
           "name": "Malaysia",
-          "weightPct": 12.86345
+          "weightPct": 13.44743
         },
         {
           "name": "Indonesia",
-          "weightPct": 11.59515
+          "weightPct": 12.04011
         },
         {
           "name": "Thailand",
-          "weightPct": 9.99768
+          "weightPct": 10.46875
         },
         {
           "name": "Philippines",
-          "weightPct": 5.29046
-        },
-        {
-          "name": "United States",
-          "weightPct": 0.07404
+          "weightPct": 5.54226
         },
         {
           "name": "European Union",
-          "weightPct": 0.00781
+          "weightPct": 0.00806
         },
         {
           "name": "United Kingdom",
-          "weightPct": 0.0003
+          "weightPct": 0.00031
+        },
+        {
+          "name": "United States",
+          "weightPct": -4.27249
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countriesRisk": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "Korea (South)",
-          "weightPct": 20.08941
+          "weightPct": 20.99513
         },
         {
           "name": "India",
-          "weightPct": 20.04386
+          "weightPct": 20.9021
         },
         {
           "name": "China",
-          "weightPct": 20.03784
+          "weightPct": 20.86832
         },
         {
           "name": "Malaysia",
-          "weightPct": 12.86345
+          "weightPct": 13.44743
         },
         {
           "name": "Indonesia",
-          "weightPct": 11.59515
+          "weightPct": 12.04011
         },
         {
           "name": "Thailand",
-          "weightPct": 9.99768
+          "weightPct": 10.46875
         },
         {
           "name": "Philippines",
-          "weightPct": 5.29046
-        },
-        {
-          "name": "United States",
-          "weightPct": 0.07404
+          "weightPct": 5.54226
         },
         {
           "name": "European Union",
-          "weightPct": 0.00781
+          "weightPct": 0.00806
         },
         {
           "name": "United Kingdom",
-          "weightPct": 0.0003
+          "weightPct": 0.00031
+        },
+        {
+          "name": "United States",
+          "weightPct": -4.27249
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
           "name": "KOREA (REPUBLIC OF) · KR103502GD31",
-          "weightPct": 2.76834,
+          "weightPct": 2.59941,
           "isin": "KR103502GD31"
         },
         {
-          "name": "INDIA (REPUBLIC OF) · IN0020210244",
-          "weightPct": 2.61611,
-          "isin": "IN0020210244"
-        },
-        {
           "name": "CHINA PEOPLES REPUBLIC OF (GOVERNM · CND10008WR28",
-          "weightPct": 2.45449,
+          "weightPct": 2.55744,
           "isin": "CND10008WR28"
         },
         {
           "name": "CHINA PEOPLES REPUBLIC OF (GOVERNM · CND10008S8G8",
-          "weightPct": 2.37469,
+          "weightPct": 2.47067,
           "isin": "CND10008S8G8"
         },
         {
-          "name": "KOREA (REPUBLIC OF) · KR103502GE63",
-          "weightPct": 2.37229,
-          "isin": "KR103502GE63"
-        },
-        {
           "name": "CHINA PEOPLES REPUBLIC OF (GOVERNM · CND100098JS4",
-          "weightPct": 2.28922,
+          "weightPct": 2.3853,
           "isin": "CND100098JS4"
         },
         {
+          "name": "KOREA (REPUBLIC OF) · KR103502GE63",
+          "weightPct": 2.27326,
+          "isin": "KR103502GE63"
+        },
+        {
           "name": "CHINA PEOPLES REPUBLIC OF (GOVERNM · CND10007NT77",
-          "weightPct": 2.16866,
+          "weightPct": 2.25729,
           "isin": "CND10007NT77"
         },
         {
-          "name": "KOREA (REPUBLIC OF) · KR103502GB66",
-          "weightPct": 1.92913,
-          "isin": "KR103502GB66"
+          "name": "INDIA (REPUBLIC OF) · IN0020210244",
+          "weightPct": 2.19692,
+          "isin": "IN0020210244"
         },
         {
           "name": "INDIA (REPUBLIC OF) · IN0020200153",
-          "weightPct": 1.91911,
+          "weightPct": 2.0015,
           "isin": "IN0020200153"
         },
         {
           "name": "INDONESIA (REPUBLIC OF) · IDG000023607",
-          "weightPct": 1.78575,
+          "weightPct": 1.85952,
           "isin": "IDG000023607"
+        },
+        {
+          "name": "KOREA (REPUBLIC OF) · KR103502GB66",
+          "weightPct": 1.76507,
+          "isin": "KR103502GB66"
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "metrics": {
       "numHoldings": {
-        "value": 162.0,
+        "value": 157.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-07",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-08",
-        "modifiedAt": "2026-12-08"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "modelOad": {
-        "value": 6.82999,
+        "value": 6.87325,
         "label": "Duration effective",
         "unit": "ans",
-        "asOf": "2026-12-07",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "A measure of the responsiveness of a bond&#39;s or portfolio&#39;s price to changes in interest rates. Effective Duration adjusts for changes in projected cash flows as a result of yield changes, accounting for embedded optionality.",
-        "checkedAt": "2026-12-08",
-        "modifiedAt": "2026-12-08"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       }
     },
     "characteristics": {
@@ -64580,48 +64512,48 @@
       "productStructure": "Physical",
       "terPct": 0.5,
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "distribution": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "terPct": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -64640,47 +64572,47 @@
         "2025": 5.89
       },
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6",
+      "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb",
       "asOf": "2025-12-31",
       "yearEvidence": {
         "2019": {
           "asOf": "2019-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2020": {
           "asOf": "2020-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2021": {
           "asOf": "2021-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2022": {
           "asOf": "2022-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2023": {
           "asOf": "2023-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2024": {
           "asOf": "2024-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         },
         "2025": {
           "asOf": "2025-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297675&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "04a8af8350ea1257d058a1f64c2d54829b9198a66d6ad00bbbbaf8fa4929f3a6"
+          "sha256": "bc87f47d03d03363c5d1a561f0adbb99e9891cc945add263d3049e322a6be6cb"
         }
       },
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     }
   },
   "IE00BYPC1H27": {
@@ -65294,210 +65226,210 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
     "provider": "iShares",
     "aum": {
-      "amount": 1314851727.1,
+      "amount": 1315905598.28,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "sectors": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "Treasury",
-          "weightPct": 99.75,
+          "weightPct": 99.78,
           "label": "Treasury"
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.25,
+          "weightPct": 0.22,
           "label": "Cash and/or Derivatives"
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countries": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 56.05331
+          "weightPct": 55.02621
         },
         {
           "name": "Japan",
-          "weightPct": 11.92209
+          "weightPct": 11.69203
         },
         {
           "name": "France",
-          "weightPct": 8.0734
+          "weightPct": 8.01832
         },
         {
           "name": "Italy",
-          "weightPct": 7.30824
+          "weightPct": 7.26771
         },
         {
           "name": "United Kingdom",
-          "weightPct": 7.30601
+          "weightPct": 7.1931
         },
         {
           "name": "Germany",
-          "weightPct": 6.63426
+          "weightPct": 6.60784
         },
         {
           "name": "Canada",
-          "weightPct": 2.67229
+          "weightPct": 2.60834
         },
         {
           "name": "European Union",
-          "weightPct": 0.02236
+          "weightPct": 1.57874
         },
         {
           "name": "Switzerland",
-          "weightPct": 0.00809
+          "weightPct": 0.00781
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "countriesRisk": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "method": "Country of risk, all published holdings including cash/derivatives, no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 56.05331
+          "weightPct": 55.02621
         },
         {
           "name": "Japan",
-          "weightPct": 11.92209
+          "weightPct": 11.69203
         },
         {
           "name": "France",
-          "weightPct": 8.0734
+          "weightPct": 8.01832
         },
         {
           "name": "Italy",
-          "weightPct": 7.30824
+          "weightPct": 7.26771
         },
         {
           "name": "United Kingdom",
-          "weightPct": 7.30601
+          "weightPct": 7.1931
         },
         {
           "name": "Germany",
-          "weightPct": 6.63426
+          "weightPct": 6.60784
         },
         {
           "name": "Canada",
-          "weightPct": 2.67229
+          "weightPct": 2.60834
         },
         {
           "name": "European Union",
-          "weightPct": 0.02236
+          "weightPct": 1.57874
         },
         {
           "name": "Switzerland",
-          "weightPct": 0.00809
+          "weightPct": 0.00781
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "holdings": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
+          "name": "TREASURY NOTE · US91282CBL46",
+          "weightPct": 0.55341,
+          "isin": "US91282CBL46"
+        },
+        {
+          "name": "TREASURY NOTE · US91282CKQ32",
+          "weightPct": 0.52373,
+          "isin": "US91282CKQ32"
+        },
+        {
           "name": "TREASURY NOTE · US91282CLF67",
-          "weightPct": 0.51429,
+          "weightPct": 0.50605,
           "isin": "US91282CLF67"
         },
         {
           "name": "TREASURY NOTE · US91282CNT44",
-          "weightPct": 0.4748,
+          "weightPct": 0.46754,
           "isin": "US91282CNT44"
         },
         {
+          "name": "TREASURY NOTE · US91282CPJ44",
+          "weightPct": 0.46544,
+          "isin": "US91282CPJ44"
+        },
+        {
           "name": "TREASURY NOTE (OLD) · US91282CRF04",
-          "weightPct": 0.4689,
+          "weightPct": 0.46197,
           "isin": "US91282CRF04"
         },
         {
           "name": "TREASURY NOTE · US91282CJJ18",
-          "weightPct": 0.45925,
+          "weightPct": 0.45154,
           "isin": "US91282CJJ18"
         },
         {
+          "name": "TREASURY NOTE (OLD) · US91282CRU70",
+          "weightPct": 0.45056,
+          "isin": "US91282CRU70"
+        },
+        {
           "name": "TREASURY NOTE · US91282CNC19",
-          "weightPct": 0.456,
+          "weightPct": 0.44883,
           "isin": "US91282CNC19"
         },
         {
           "name": "TREASURY NOTE (2OLD) · US91282CQQ77",
-          "weightPct": 0.4536,
+          "weightPct": 0.44683,
           "isin": "US91282CQQ77"
-        },
-        {
-          "name": "TREASURY NOTE · US91282CLW90",
-          "weightPct": 0.43831,
-          "isin": "US91282CLW90"
-        },
-        {
-          "name": "TREASURY NOTE · US91282CMM00",
-          "weightPct": 0.43655,
-          "isin": "US91282CMM00"
-        },
-        {
-          "name": "US TREASURY N/B · US91282CAE12",
-          "weightPct": 0.43116,
-          "isin": "US91282CAE12"
-        },
-        {
-          "name": "TREASURY NOTE · US91282CKQ32",
-          "weightPct": 0.43085,
-          "isin": "US91282CKQ32"
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "metrics": {
       "numHoldings": {
         "value": 906.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-07",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-08",
-        "modifiedAt": "2026-12-08"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "modelOad": {
-        "value": 6.36209,
+        "value": 6.38095,
         "label": "Duration effective",
         "unit": "ans",
-        "asOf": "2026-12-07",
+        "asOf": "2026-12-10",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "A measure of the responsiveness of a bond&#39;s or portfolio&#39;s price to changes in interest rates. Effective Duration adjusts for changes in projected cash flows as a result of yield changes, accounting for embedded optionality.",
-        "checkedAt": "2026-12-08",
-        "modifiedAt": "2026-12-08"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       }
     },
     "characteristics": {
@@ -65513,48 +65445,48 @@
       "productStructure": "Physical",
       "terPct": 0.2,
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     },
     "characteristicChecks": {
       "distribution": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "terPct": {
-        "checkedAt": "2026-12-08",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -65576,62 +65508,62 @@
         "2025": 6.45
       },
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9",
+      "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf",
       "asOf": "2025-12-31",
       "yearEvidence": {
         "2016": {
           "asOf": "2016-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2017": {
           "asOf": "2017-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2018": {
           "asOf": "2018-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2019": {
           "asOf": "2019-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2020": {
           "asOf": "2020-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2021": {
           "asOf": "2021-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2022": {
           "asOf": "2022-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2023": {
           "asOf": "2023-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2024": {
           "asOf": "2024-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         },
         "2025": {
           "asOf": "2025-12-31",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251753&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "sha256": "270fd3cf9f4d2388734823975282d3b12096bec0e23040f1fcad74573db5f1e9"
+          "sha256": "51ebb472861f68b51993aca517640bebd10de6cc119c63dbd2d0ac4fc893f8cf"
         }
       },
-      "checkedAt": "2026-12-08",
-      "modifiedAt": "2026-12-08"
+      "checkedAt": "2026-12-12",
+      "modifiedAt": "2026-12-12"
     }
   },
   "IE00BSKRJX20": {

@@ -22437,159 +22437,151 @@
     "terPct": 0.4,
     "index": "MSCI Emerging Markets Select Value Factor Focus NET Index",
     "aum": {
-      "amount": 1513277043.09,
+      "amount": 1570220153.17,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-11-25"
+      "asOf": "2026-12-10"
     },
     "countries": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "China",
-          "weightPct": 30.3
-        },
-        {
-          "name": "Taiwan",
-          "weightPct": 23.85
+          "weightPct": 24.88
         },
         {
           "name": "Korea (South)",
-          "weightPct": 20.81
+          "weightPct": 23.95
         },
         {
-          "name": "Brazil",
-          "weightPct": 7.76
+          "name": "Taiwan",
+          "weightPct": 22.09
         },
         {
           "name": "India",
-          "weightPct": 7.11
+          "weightPct": 8.98
         },
         {
-          "name": "United Arab Emirates",
-          "weightPct": 2.45
+          "name": "Brazil",
+          "weightPct": 8.62
         },
         {
           "name": "South Africa",
-          "weightPct": 1.86
+          "weightPct": 2.85
+        },
+        {
+          "name": "United Arab Emirates",
+          "weightPct": 2.57
         },
         {
           "name": "Poland",
-          "weightPct": 1.28
+          "weightPct": 1.2
+        },
+        {
+          "name": "Hungary",
+          "weightPct": 1.02
         },
         {
           "name": "Turkey",
-          "weightPct": 1.16
-        },
-        {
-          "name": "Other",
-          "weightPct": 2.5900000000000003
+          "weightPct": 0.94
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.85
+          "weightPct": 0.6
+        },
+        {
+          "name": "Other",
+          "weightPct": 2.28
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries"
     },
     "sectors": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "rows": [
         {
           "name": "Semiconductors",
-          "weightPct": 20.46
-        },
-        {
-          "name": "Diversified Banks",
-          "weightPct": 19.2
+          "weightPct": 23.32
         },
         {
           "name": "Technology Hardware, Storage & Peripherals",
-          "weightPct": 15.27
+          "weightPct": 15.69
+        },
+        {
+          "name": "Diversified Banks",
+          "weightPct": 13.47
         },
         {
           "name": "Integrated Oil & Gas",
-          "weightPct": 6.43
+          "weightPct": 5.33
         },
         {
           "name": "Steel",
-          "weightPct": 3.08
-        },
-        {
-          "name": "Electronic Manufacturing Services",
-          "weightPct": 3.05
-        },
-        {
-          "name": "Automobile Manufacturers",
-          "weightPct": 2.8
-        },
-        {
-          "name": "Electronic Components",
-          "weightPct": 2.68
-        },
-        {
-          "name": "Real Estate Development",
-          "weightPct": 2.45
-        },
-        {
-          "name": "Pharmaceuticals",
-          "weightPct": 1.57
-        },
-        {
-          "name": "Packaged Foods & Meats",
-          "weightPct": 1.48
-        },
-        {
-          "name": "Automotive Parts & Equipment",
-          "weightPct": 1.39
+          "weightPct": 4.3
         },
         {
           "name": "Industrial Conglomerates",
-          "weightPct": 1.29
+          "weightPct": 4.07
         },
         {
-          "name": "Marine Transportation",
-          "weightPct": 1.13
+          "name": "Electronic Manufacturing Services",
+          "weightPct": 3.11
         },
         {
           "name": "Aluminum",
-          "weightPct": 1.12
+          "weightPct": 2.85
+        },
+        {
+          "name": "Automobile Manufacturers",
+          "weightPct": 2.82
+        },
+        {
+          "name": "Real Estate Development",
+          "weightPct": 2.57
         },
         {
           "name": "Oil & Gas Refining & Marketing & Transportation",
-          "weightPct": 1.05
+          "weightPct": 1.89
         },
         {
-          "name": "Interactive Media & Services",
-          "weightPct": 1.01
+          "name": "Pharmaceuticals",
+          "weightPct": 1.61
         },
         {
-          "name": "Property & Casualty Insurance",
-          "weightPct": 1.0
+          "name": "Precious Metals & Minerals",
+          "weightPct": 1.43
         },
         {
-          "name": "Specialized Finance",
-          "weightPct": 0.98
-        },
-        {
-          "name": "Regional Banks",
-          "weightPct": 0.82
-        },
-        {
-          "name": "Copper",
-          "weightPct": 0.81
+          "name": "Packaged Foods & Meats",
+          "weightPct": 1.29
         },
         {
           "name": "Electric Utilities",
-          "weightPct": 0.73
+          "weightPct": 0.86
+        },
+        {
+          "name": "MULTI-LINE INSURANCE",
+          "weightPct": 0.85
+        },
+        {
+          "name": "Marine Transportation",
+          "weightPct": 0.83
+        },
+        {
+          "name": "Interactive Media & Services",
+          "weightPct": 0.79
         },
         {
           "name": "Gold",
-          "weightPct": 0.72
+          "weightPct": 0.78
         },
         {
-          "name": "Broadline Retail",
-          "weightPct": 0.65
+          "name": "Brewers",
+          "weightPct": 0.77
+        },
+        {
+          "name": "Specialized Finance",
+          "weightPct": 0.74
         },
         {
           "name": "Diversified Chemicals",
@@ -22597,62 +22589,78 @@
         },
         {
           "name": "Gas Utilities",
-          "weightPct": 0.6
+          "weightPct": 0.62
         },
         {
-          "name": "Paper Products",
-          "weightPct": 0.55
-        },
-        {
-          "name": "Construction & Engineering",
-          "weightPct": 0.52
-        },
-        {
-          "name": "Precious Metals & Minerals",
-          "weightPct": 0.5
-        },
-        {
-          "name": "Independent Power Producers & Energy Traders",
-          "weightPct": 0.44
+          "name": "Investment Banking & Brokerage",
+          "weightPct": 0.62
         },
         {
           "name": "Integrated Telecommunication Services",
-          "weightPct": 0.43
+          "weightPct": 0.58
         },
         {
-          "name": "Construction Materials",
-          "weightPct": 0.42
+          "name": "Communications Equip.",
+          "weightPct": 0.55
+        },
+        {
+          "name": "Property & Casualty Insurance",
+          "weightPct": 0.52
+        },
+        {
+          "name": "Copper",
+          "weightPct": 0.5
+        },
+        {
+          "name": "Construction & Engineering",
+          "weightPct": 0.5
         },
         {
           "name": "IT Consulting & Other Services",
-          "weightPct": 0.38
+          "weightPct": 0.47
         },
         {
-          "name": "Life Sciences Tools & Services",
-          "weightPct": 0.36
+          "name": "Electronic Components",
+          "weightPct": 0.46
+        },
+        {
+          "name": "Coal & Consumable Fuels",
+          "weightPct": 0.41
+        },
+        {
+          "name": "Life & Health Insurance",
+          "weightPct": 0.41
+        },
+        {
+          "name": "Biotechnology",
+          "weightPct": 0.34
         },
         {
           "name": "Passenger Airlines",
-          "weightPct": 0.33
+          "weightPct": 0.32
         },
         {
           "name": "Health Care Distributors",
           "weightPct": 0.32
         },
         {
-          "name": "Tires & Rubber",
-          "weightPct": 0.31
+          "name": "Construction Materials",
+          "weightPct": 0.3
+        },
+        {
+          "name": "Broadline Retail",
+          "weightPct": 0.29
         },
         {
           "name": "Construction Machinery & Heavy Transportation Equipment",
-          "weightPct": 0.28
+          "weightPct": 0.29
         },
         {
           "name": "Marine Ports & Services",
           "weightPct": 0.27
         },
         {
-          "name": "Investment Banking & Brokerage",
+          "name": "Regional Banks",
           "weightPct": 0.26
         },
         {
@@ -22661,47 +22669,39 @@
         },
         {
           "name": "Consumer Staples Merchandise Retail",
+          "weightPct": 0.19
+        },
+        {
+          "name": "Air Freight & Logistics",
           "weightPct": 0.18
         },
         {
-          "name": "Personal Care Products",
-          "weightPct": 0.17
-        },
-        {
-          "name": "Communications Equip.",
+          "name": "Renewable Electricity",
           "weightPct": 0.16
         },
         {
-          "name": "Coal & Consumable Fuels",
-          "weightPct": 0.15
+          "name": "Wireless Telecommunication Services",
+          "weightPct": 0.16
         },
         {
-          "name": "Renewable Electricity",
-          "weightPct": 0.14
+          "name": "Oil & Gas Drilling",
+          "weightPct": 0.15
         },
         {
           "name": "Electronic Equipment & Instruments",
           "weightPct": 0.13
         },
         {
-          "name": "Oil & Gas Drilling",
-          "weightPct": 0.12
+          "name": "Oil & Gas Exploration & Production",
+          "weightPct": 0.13
         },
         {
-          "name": "Wireless Telecommunication Services",
+          "name": "Automotive Parts & Equipment",
           "weightPct": 0.04
         },
         {
-          "name": "Biotechnology",
-          "weightPct": 0.03
-        },
-        {
-          "name": "MULTI-LINE INSURANCE",
-          "weightPct": 0.03
-        },
-        {
           "name": "Cash and/or Derivatives",
-          "weightPct": 0.85
+          "weightPct": 0.6
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector"
@@ -22721,57 +22721,57 @@
       }
     },
     "holdings": {
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-10",
       "basis": "fund",
       "rows": [
         {
           "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
-          "weightPct": 13.38124,
+          "weightPct": 12.75587,
           "isin": "TW0002330008"
         },
         {
           "name": "SAMSUNG ELECTRONICS LTD",
-          "weightPct": 7.35903,
+          "weightPct": 8.10855,
           "isin": "KR7005930003"
         },
         {
           "name": "SK HYNIX",
-          "weightPct": 5.62452,
+          "weightPct": 7.30267,
           "isin": "KR7000660001"
         },
         {
-          "name": "CHINA CONSTRUCTION BANK CORP H",
-          "weightPct": 3.6892,
-          "isin": "CNE1000002H1"
-        },
-        {
-          "name": "BANK OF CHINA LTD H",
-          "weightPct": 3.17474,
-          "isin": "CNE1000001Z5"
-        },
-        {
-          "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
-          "weightPct": 3.13167,
-          "isin": "CNE1000003G1"
-        },
-        {
           "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
-          "weightPct": 2.69304,
+          "weightPct": 2.92666,
           "isin": "KR7005931001"
         },
         {
+          "name": "CHINA CONSTRUCTION BANK CORP H",
+          "weightPct": 2.853,
+          "isin": "CNE1000002H1"
+        },
+        {
           "name": "HON HAI PRECISION INDUSTRY LTD",
-          "weightPct": 2.57209,
+          "weightPct": 2.66406,
           "isin": "TW0002317005"
         },
         {
-          "name": "AGRICULTURAL BANK OF CHINA H",
-          "weightPct": 2.15464,
-          "isin": "CNE100000Q43"
+          "name": "SK SQUARE",
+          "weightPct": 2.59617,
+          "isin": "KR7402340004"
+        },
+        {
+          "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
+          "weightPct": 2.46993,
+          "isin": "CNE1000003G1"
+        },
+        {
+          "name": "PETROLEO BRASILEIRO ADR REPTG  PRE",
+          "weightPct": 2.25691,
+          "isin": "US71654V1017"
         },
         {
           "name": "EMAAR PROPERTIES",
-          "weightPct": 2.11849,
+          "weightPct": 2.25269,
           "isin": "AEE000301011"
         }
       ]
@@ -22786,7 +22786,7 @@
       "currency": "USD",
       "symbol": "EMVL.L",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-12",
       "evidenceId": "IE00BG0SKF03-XLON-EMVL-USD"
     },
     "listings": [
@@ -22798,7 +22798,7 @@
         "currency": "USD",
         "symbol": "EMVL.L",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "evidenceId": "IE00BG0SKF03-XLON-EMVL-USD"
       },
       {
@@ -22809,189 +22809,174 @@
         "currency": "EUR",
         "symbol": "5MVL.DE",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "evidenceId": "IE00BG0SKF03-XETR-5MVL-EUR"
       }
     ],
     "metrics": {
       "numHoldings": {
-        "value": 151.0,
+        "value": 153.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-11-25",
-        "checkedAt": "2026-11-26",
+        "asOf": "2026-12-10",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
         "scope": "Fund portfolio"
       },
       "priceEarnings": {
-        "value": 10.60829,
+        "value": 10.82902,
         "label": "PER du portefeuille selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-11-25",
-        "checkedAt": "2026-11-26",
+        "asOf": "2026-12-10",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
         "scope": "Fund portfolio"
       },
       "priceBook": {
-        "value": 1.23729,
+        "value": 1.37195,
         "label": "Cours / actif net comptable selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-11-25",
-        "checkedAt": "2026-11-26",
+        "asOf": "2026-12-10",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
         "scope": "Fund portfolio"
       },
       "volatilitySourced3YrAnnualized": {
-        "value": 20.529286,
+        "value": 20.801669,
         "label": "Volatilité annualisée sur 3 ans",
         "unit": "%",
-        "asOf": "2026-10-31",
-        "checkedAt": "2026-11-26",
+        "asOf": "2026-11-30",
+        "checkedAt": "2026-12-12",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "Standard deviation measures how dispersed returns are around the average. A higher standard deviation indicates that returns are spread out over a larger range of values and thus, more volatile.",
         "scope": "Fund portfolio"
       }
     },
-    "checkedAt": "2026-11-26T18:04:05.805046+00:00",
-    "pageSha256": "019c8d24c1d5e7e49cbf437205003d946fe103733bb1692374325fcef7e0a748",
+    "checkedAt": "2026-12-12T15:42:12.669308+00:00",
+    "pageSha256": "a1374113a00f3e5c38a21f2d933b3bada0a8692aeaef8325015989fb77c090d2",
     "automatedRecord": {
       "currency": "USD",
       "productId": 297452,
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "provider": "iShares",
       "aum": {
-        "amount": 1513277043.09,
+        "amount": 1570220153.17,
         "currency": "USD",
         "scope": "share-class",
-        "asOf": "2026-11-25",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "asOf": "2026-12-10",
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "sectors": {
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "rows": [
           {
             "name": "Semiconductors",
-            "weightPct": 20.46,
+            "weightPct": 23.32,
             "label": "Semiconductors"
           },
           {
-            "name": "Diversified Banks",
-            "weightPct": 19.2,
-            "label": "Diversified Banks"
-          },
-          {
             "name": "Technology Hardware, Storage & Peripherals",
-            "weightPct": 15.27,
+            "weightPct": 15.69,
             "label": "Technology Hardware, Storage & Peripherals"
           },
           {
+            "name": "Diversified Banks",
+            "weightPct": 13.47,
+            "label": "Diversified Banks"
+          },
+          {
             "name": "Integrated Oil & Gas",
-            "weightPct": 6.43,
+            "weightPct": 5.33,
             "label": "Integrated Oil & Gas"
           },
           {
             "name": "Steel",
-            "weightPct": 3.08,
+            "weightPct": 4.3,
             "label": "Steel"
           },
           {
-            "name": "Electronic Manufacturing Services",
-            "weightPct": 3.05,
-            "label": "Electronic Manufacturing Services"
-          },
-          {
-            "name": "Automobile Manufacturers",
-            "weightPct": 2.8,
-            "label": "Automobile Manufacturers"
-          },
-          {
-            "name": "Electronic Components",
-            "weightPct": 2.68,
-            "label": "Electronic Components"
-          },
-          {
-            "name": "Real Estate Development",
-            "weightPct": 2.45,
-            "label": "Real Estate Development"
-          },
-          {
-            "name": "Pharmaceuticals",
-            "weightPct": 1.57,
-            "label": "Pharmaceuticals"
-          },
-          {
-            "name": "Packaged Foods & Meats",
-            "weightPct": 1.48,
-            "label": "Packaged Foods & Meats"
-          },
-          {
-            "name": "Automotive Parts & Equipment",
-            "weightPct": 1.39,
-            "label": "Automotive Parts & Equipment"
-          },
-          {
             "name": "Industrial Conglomerates",
-            "weightPct": 1.29,
+            "weightPct": 4.07,
             "label": "Industrial Conglomerates"
           },
           {
-            "name": "Marine Transportation",
-            "weightPct": 1.13,
-            "label": "Marine Transportation"
+            "name": "Electronic Manufacturing Services",
+            "weightPct": 3.11,
+            "label": "Electronic Manufacturing Services"
           },
           {
             "name": "Aluminum",
-            "weightPct": 1.12,
+            "weightPct": 2.85,
             "label": "Aluminum"
           },
           {
+            "name": "Automobile Manufacturers",
+            "weightPct": 2.82,
+            "label": "Automobile Manufacturers"
+          },
+          {
+            "name": "Real Estate Development",
+            "weightPct": 2.57,
+            "label": "Real Estate Development"
+          },
+          {
             "name": "Oil & Gas Refining & Marketing & Transportation",
-            "weightPct": 1.05,
+            "weightPct": 1.89,
             "label": "Oil & Gas Refining & Marketing & Transportation"
           },
           {
-            "name": "Interactive Media & Services",
-            "weightPct": 1.01,
-            "label": "Interactive Media & Services"
+            "name": "Pharmaceuticals",
+            "weightPct": 1.61,
+            "label": "Pharmaceuticals"
           },
           {
-            "name": "Property & Casualty Insurance",
-            "weightPct": 1.0,
-            "label": "Property & Casualty Insurance"
+            "name": "Precious Metals & Minerals",
+            "weightPct": 1.43,
+            "label": "Precious Metals & Minerals"
           },
           {
-            "name": "Specialized Finance",
-            "weightPct": 0.98,
-            "label": "Specialized Finance"
-          },
-          {
-            "name": "Regional Banks",
-            "weightPct": 0.82,
-            "label": "Regional Banks"
-          },
-          {
-            "name": "Copper",
-            "weightPct": 0.81,
-            "label": "Copper"
+            "name": "Packaged Foods & Meats",
+            "weightPct": 1.29,
+            "label": "Packaged Foods & Meats"
           },
           {
             "name": "Electric Utilities",
-            "weightPct": 0.73,
+            "weightPct": 0.86,
             "label": "Electric Utilities"
           },
           {
+            "name": "MULTI-LINE INSURANCE",
+            "weightPct": 0.85,
+            "label": "MULTI-LINE INSURANCE"
+          },
+          {
+            "name": "Marine Transportation",
+            "weightPct": 0.83,
+            "label": "Marine Transportation"
+          },
+          {
+            "name": "Interactive Media & Services",
+            "weightPct": 0.79,
+            "label": "Interactive Media & Services"
+          },
+          {
             "name": "Gold",
-            "weightPct": 0.72,
+            "weightPct": 0.78,
             "label": "Gold"
           },
           {
-            "name": "Broadline Retail",
-            "weightPct": 0.65,
-            "label": "Broadline Retail"
+            "name": "Brewers",
+            "weightPct": 0.77,
+            "label": "Brewers"
+          },
+          {
+            "name": "Specialized Finance",
+            "weightPct": 0.74,
+            "label": "Specialized Finance"
           },
           {
             "name": "Diversified Chemicals",
@@ -23000,52 +22985,67 @@
           },
           {
             "name": "Gas Utilities",
-            "weightPct": 0.6,
+            "weightPct": 0.62,
             "label": "Gas Utilities"
           },
           {
-            "name": "Paper Products",
-            "weightPct": 0.55,
-            "label": "Paper Products"
-          },
-          {
-            "name": "Construction & Engineering",
-            "weightPct": 0.52,
-            "label": "Construction & Engineering"
-          },
-          {
-            "name": "Precious Metals & Minerals",
-            "weightPct": 0.5,
-            "label": "Precious Metals & Minerals"
-          },
-          {
-            "name": "Independent Power Producers & Energy Traders",
-            "weightPct": 0.44,
-            "label": "Independent Power Producers & Energy Traders"
+            "name": "Investment Banking & Brokerage",
+            "weightPct": 0.62,
+            "label": "Investment Banking & Brokerage"
           },
           {
             "name": "Integrated Telecommunication Services",
-            "weightPct": 0.43,
+            "weightPct": 0.58,
             "label": "Integrated Telecommunication Services"
           },
           {
-            "name": "Construction Materials",
-            "weightPct": 0.42,
-            "label": "Construction Materials"
+            "name": "Communications Equip.",
+            "weightPct": 0.55,
+            "label": "Communications Equip."
+          },
+          {
+            "name": "Property & Casualty Insurance",
+            "weightPct": 0.52,
+            "label": "Property & Casualty Insurance"
+          },
+          {
+            "name": "Copper",
+            "weightPct": 0.5,
+            "label": "Copper"
+          },
+          {
+            "name": "Construction & Engineering",
+            "weightPct": 0.5,
+            "label": "Construction & Engineering"
           },
           {
             "name": "IT Consulting & Other Services",
-            "weightPct": 0.38,
+            "weightPct": 0.47,
             "label": "IT Consulting & Other Services"
           },
           {
-            "name": "Life Sciences Tools & Services",
-            "weightPct": 0.36,
-            "label": "Life Sciences Tools & Services"
+            "name": "Electronic Components",
+            "weightPct": 0.46,
+            "label": "Electronic Components"
+          },
+          {
+            "name": "Coal & Consumable Fuels",
+            "weightPct": 0.41,
+            "label": "Coal & Consumable Fuels"
+          },
+          {
+            "name": "Life & Health Insurance",
+            "weightPct": 0.41,
+            "label": "Life & Health Insurance"
+          },
+          {
+            "name": "Biotechnology",
+            "weightPct": 0.34,
+            "label": "Biotechnology"
           },
           {
             "name": "Passenger Airlines",
-            "weightPct": 0.33,
+            "weightPct": 0.32,
             "label": "Passenger Airlines"
           },
           {
@@ -23054,13 +23054,18 @@
             "label": "Health Care Distributors"
           },
           {
-            "name": "Tires & Rubber",
-            "weightPct": 0.31,
-            "label": "Tires & Rubber"
+            "name": "Construction Materials",
+            "weightPct": 0.3,
+            "label": "Construction Materials"
+          },
+          {
+            "name": "Broadline Retail",
+            "weightPct": 0.29,
+            "label": "Broadline Retail"
           },
           {
             "name": "Construction Machinery & Heavy Transportation Equipment",
-            "weightPct": 0.28,
+            "weightPct": 0.29,
             "label": "Construction Machinery & Heavy Transportation Equipment"
           },
           {
@@ -23069,9 +23074,9 @@
             "label": "Marine Ports & Services"
           },
           {
-            "name": "Investment Banking & Brokerage",
+            "name": "Regional Banks",
             "weightPct": 0.26,
-            "label": "Investment Banking & Brokerage"
+            "label": "Regional Banks"
           },
           {
             "name": "Automotive Retail",
@@ -23080,28 +23085,28 @@
           },
           {
             "name": "Consumer Staples Merchandise Retail",
-            "weightPct": 0.18,
+            "weightPct": 0.19,
             "label": "Consumer Staples Merchandise Retail"
           },
           {
-            "name": "Personal Care Products",
-            "weightPct": 0.17,
-            "label": "Personal Care Products"
-          },
-          {
-            "name": "Communications Equip.",
-            "weightPct": 0.16,
-            "label": "Communications Equip."
-          },
-          {
-            "name": "Coal & Consumable Fuels",
-            "weightPct": 0.15,
-            "label": "Coal & Consumable Fuels"
+            "name": "Air Freight & Logistics",
+            "weightPct": 0.18,
+            "label": "Air Freight & Logistics"
           },
           {
             "name": "Renewable Electricity",
-            "weightPct": 0.14,
+            "weightPct": 0.16,
             "label": "Renewable Electricity"
+          },
+          {
+            "name": "Wireless Telecommunication Services",
+            "weightPct": 0.16,
+            "label": "Wireless Telecommunication Services"
+          },
+          {
+            "name": "Oil & Gas Drilling",
+            "weightPct": 0.15,
+            "label": "Oil & Gas Drilling"
           },
           {
             "name": "Electronic Equipment & Instruments",
@@ -23109,144 +23114,138 @@
             "label": "Electronic Equipment & Instruments"
           },
           {
-            "name": "Oil & Gas Drilling",
-            "weightPct": 0.12,
-            "label": "Oil & Gas Drilling"
+            "name": "Oil & Gas Exploration & Production",
+            "weightPct": 0.13,
+            "label": "Oil & Gas Exploration & Production"
           },
           {
-            "name": "Wireless Telecommunication Services",
+            "name": "Automotive Parts & Equipment",
             "weightPct": 0.04,
-            "label": "Wireless Telecommunication Services"
-          },
-          {
-            "name": "Biotechnology",
-            "weightPct": 0.03,
-            "label": "Biotechnology"
-          },
-          {
-            "name": "MULTI-LINE INSURANCE",
-            "weightPct": 0.03,
-            "label": "MULTI-LINE INSURANCE"
+            "label": "Automotive Parts & Equipment"
           },
           {
             "name": "Cash and/or Derivatives",
-            "weightPct": 0.85,
+            "weightPct": 0.6,
             "label": "Cash and/or Derivatives"
           }
         ],
         "sourceComponent": "exposureBreakdowns.sector",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "countries": {
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "rows": [
           {
             "name": "China",
-            "weightPct": 30.3
-          },
-          {
-            "name": "Taiwan",
-            "weightPct": 23.85
+            "weightPct": 24.88
           },
           {
             "name": "Korea (South)",
-            "weightPct": 20.81
+            "weightPct": 23.95
           },
           {
-            "name": "Brazil",
-            "weightPct": 7.76
+            "name": "Taiwan",
+            "weightPct": 22.09
           },
           {
             "name": "India",
-            "weightPct": 7.11
+            "weightPct": 8.98
           },
           {
-            "name": "United Arab Emirates",
-            "weightPct": 2.45
+            "name": "Brazil",
+            "weightPct": 8.62
           },
           {
             "name": "South Africa",
-            "weightPct": 1.86
+            "weightPct": 2.85
+          },
+          {
+            "name": "United Arab Emirates",
+            "weightPct": 2.57
           },
           {
             "name": "Poland",
-            "weightPct": 1.28
+            "weightPct": 1.2
+          },
+          {
+            "name": "Hungary",
+            "weightPct": 1.02
           },
           {
             "name": "Turkey",
-            "weightPct": 1.16
-          },
-          {
-            "name": "Other",
-            "weightPct": 2.5900000000000003
+            "weightPct": 0.94
           },
           {
             "name": "Cash and/or Derivatives",
-            "weightPct": 0.85
+            "weightPct": 0.6
+          },
+          {
+            "name": "Other",
+            "weightPct": 2.28
           }
         ],
         "sourceComponent": "exposureBreakdowns.geography.countries",
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "holdings": {
-        "asOf": "2026-11-25",
+        "asOf": "2026-12-10",
         "basis": "fund",
         "rows": [
           {
             "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
-            "weightPct": 13.38124,
+            "weightPct": 12.75587,
             "isin": "TW0002330008"
           },
           {
             "name": "SAMSUNG ELECTRONICS LTD",
-            "weightPct": 7.35903,
+            "weightPct": 8.10855,
             "isin": "KR7005930003"
           },
           {
             "name": "SK HYNIX",
-            "weightPct": 5.62452,
+            "weightPct": 7.30267,
             "isin": "KR7000660001"
           },
           {
-            "name": "CHINA CONSTRUCTION BANK CORP H",
-            "weightPct": 3.6892,
-            "isin": "CNE1000002H1"
-          },
-          {
-            "name": "BANK OF CHINA LTD H",
-            "weightPct": 3.17474,
-            "isin": "CNE1000001Z5"
-          },
-          {
-            "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
-            "weightPct": 3.13167,
-            "isin": "CNE1000003G1"
-          },
-          {
             "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
-            "weightPct": 2.69304,
+            "weightPct": 2.92666,
             "isin": "KR7005931001"
           },
           {
+            "name": "CHINA CONSTRUCTION BANK CORP H",
+            "weightPct": 2.853,
+            "isin": "CNE1000002H1"
+          },
+          {
             "name": "HON HAI PRECISION INDUSTRY LTD",
-            "weightPct": 2.57209,
+            "weightPct": 2.66406,
             "isin": "TW0002317005"
           },
           {
-            "name": "AGRICULTURAL BANK OF CHINA H",
-            "weightPct": 2.15464,
-            "isin": "CNE100000Q43"
+            "name": "SK SQUARE",
+            "weightPct": 2.59617,
+            "isin": "KR7402340004"
+          },
+          {
+            "name": "INDUSTRIAL AND COMMERCIAL BANK OF",
+            "weightPct": 2.46993,
+            "isin": "CNE1000003G1"
+          },
+          {
+            "name": "PETROLEO BRASILEIRO ADR REPTG  PRE",
+            "weightPct": 2.25691,
+            "isin": "US71654V1017"
           },
           {
             "name": "EMAAR PROPERTIES",
-            "weightPct": 2.11849,
+            "weightPct": 2.25269,
             "isin": "AEE000301011"
           }
         ],
-        "checkedAt": "2026-11-26",
-        "modifiedAt": "2026-11-26"
+        "checkedAt": "2026-12-12",
+        "modifiedAt": "2026-12-12"
       },
       "characteristics": {
         "terPct": 0.4,
@@ -23260,7 +23259,7 @@
           "fundMethodologyTypeCode": "Replicated"
         },
         "productStructure": "Physical",
-        "checkedAt": "2026-11-26",
+        "checkedAt": "2026-12-12",
         "modifiedAt": "2026-10-23"
       },
       "performance": {
@@ -23281,90 +23280,90 @@
       },
       "characteristicChecks": {
         "terPct": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "index": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "distribution": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "domicile": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "replicationMethod": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "inceptionDate": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "replicationMethodRaw": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         },
         "productStructure": {
-          "checkedAt": "2026-11-26",
+          "checkedAt": "2026-12-12",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "asOf": null
         }
       },
       "metrics": {
         "numHoldings": {
-          "value": 151.0,
+          "value": 153.0,
           "label": "Nombre de positions hors liquidités et dérivés",
           "unit": "positions",
-          "asOf": "2026-11-25",
+          "asOf": "2026-12-10",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
           "scope": "Fund portfolio",
-          "checkedAt": "2026-11-26",
-          "modifiedAt": "2026-11-26"
+          "checkedAt": "2026-12-12",
+          "modifiedAt": "2026-12-12"
         },
         "priceEarnings": {
-          "value": 10.60829,
+          "value": 10.82902,
           "label": "PER du portefeuille selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-11-25",
+          "asOf": "2026-12-10",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
           "scope": "Fund portfolio",
-          "checkedAt": "2026-11-26",
-          "modifiedAt": "2026-11-26"
+          "checkedAt": "2026-12-12",
+          "modifiedAt": "2026-12-12"
         },
         "priceBook": {
-          "value": 1.23729,
+          "value": 1.37195,
           "label": "Cours / actif net comptable selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-11-25",
+          "asOf": "2026-12-10",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
           "scope": "Fund portfolio",
-          "checkedAt": "2026-11-26",
-          "modifiedAt": "2026-11-26"
+          "checkedAt": "2026-12-12",
+          "modifiedAt": "2026-12-12"
         },
         "volatilitySourced3YrAnnualized": {
-          "value": 20.529286,
+          "value": 20.801669,
           "label": "Volatilité annualisée sur 3 ans",
           "unit": "%",
-          "asOf": "2026-10-31",
+          "asOf": "2026-11-30",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "Standard deviation measures how dispersed returns are around the average. A higher standard deviation indicates that returns are spread out over a larger range of values and thus, more volatile.",
           "scope": "Fund portfolio",
-          "checkedAt": "2026-11-26",
-          "modifiedAt": "2026-11-07"
+          "checkedAt": "2026-12-12",
+          "modifiedAt": "2026-12-12"
         }
       }
     }
