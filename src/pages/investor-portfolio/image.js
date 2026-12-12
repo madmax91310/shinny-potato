@@ -1,3 +1,4 @@
+import {publicationIssue} from './eligibility.js'
 import {pngCredits} from './png-credits.js'
 import { modelNatureLabel } from '../../data/investor-models.js'
 import { holdingName, percentage } from './data.js'
@@ -64,6 +65,7 @@ const lightness=color=>{const v=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/2
 
 // One code-generated PNG is used unchanged by the preview and every download.
 export async function renderPortfolioImage(portfolio) {
+  const issue=publicationIssue(portfolio); if(issue)throw Error(issue)
   if(portfolio?.kind==='model')return renderModelImage(portfolio)
   if(!portfolio)throw Error('Charge un portefeuille avant de créer le visuel.')
   const plan = publicationPlan(portfolio)
