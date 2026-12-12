@@ -11,7 +11,30 @@ const publication = 'update-publication-observations'
 const families = ['anniversary-levels','non-bond-levels']
 const workflows = [publication,'update-non-bond-expansion','collect-etf-pilot','update-market-monthly',
   'update-instrument-metadata','update-lifestrategy','update-qualified-exposures','refresh-automated-index-sheets',
-  'update-insurance','update-scpi','update-investor-13f','update-etf-flows']
+  'update-insurance','update-scpi','update-investor-13f','update-etf-flows','update-exposure-expansion']
+const producers=new Map()
+for(const [workflow,configs] of [
+  ['collect-etf-pilot',['etf-pilot','additional-etf-sources','amundi-etf','ssga-etf']],
+  ['update-non-bond-expansion',['non-bond-expansion-sources']],
+  ['update-exposure-expansion',['exposure-etf-expansion']]
+]){
+  for(const name of configs){
+    for(const {isin} of JSON.parse(readFileSync('scripts/'+name+'.json')).instruments){
+      producers.set(isin,producers.has(isin)?undefined:workflow)
+    }
+  }
+}
+for(const id of Object.keys(read('lifestrategy')))producers.set(id,'update-lifestrategy')
+export function producer(row){
+  if(row.type==='instrument'){
+    if(row.field==='completeHoldings')return 'update-qualified-exposures'
+    if(['performance','countries','sectors','holdings','aum','ter'].includes(row.field))return producers.get(row.id)
+  }
+  if(row.sourceRegistry==='src/data/non-bond-monthly-records.json')return 'update-non-bond-expansion'
+  if(row.sourceRegistry==='src/data/bitcoin-yahoo-monthly.json')return undefined
+  return ({scpi:'update-scpi',insurance:'update-insurance',series:'update-market-monthly',
+    equity:'update-market-monthly'})[row.type]
+}
 export function windowOf(hours) {
   if(!Number.isFinite(hours))return 'indéterminée'
   return ['expiré','24 h','48 h','7 j','14 j'][[0,24,48,168,336].findIndex(x=>hours<=x)] ?? 'au-delà'
@@ -33,7 +56,7 @@ export function deadline(row) {
 }
 // Only assign an exact next slot to daily jobs with an unambiguous UTC schedule.
 export function nextSlot(yaml,now){
-  if(/timezone:/.test(yaml))return null
+  if(/timezone:/.test(yaml)||(yaml.match(/cron:/g)??[]).length!==1)return null
   const match=yaml.match(/cron:\s*['"](\d+) (\d+) \* \* \*['"]/)
   if(!match)return null
   const slot=Math.floor(now/day)*day+(+match[2]*60 + +match[1])*60000
@@ -51,9 +74,7 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
       deadline:Number.isFinite(end)?new Date(end).toISOString():null,window:windowOf(hours)})
   }
   for(const row of rows){
-    const workflow=({scpi:'update-scpi',insurance:'update-insurance',series:'update-market-monthly',
-      equity:'update-market-monthly'})[row.type]
-    add(row,deadline(row),workflow)
+    add(row,deadline(row),producer(row))
   }
   for(const [i,name] of families.entries()){
     const data=read(name)
@@ -112,12 +133,14 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const rows=inventory(Date.now(),report.rows)
   const problems=rows.filter(r=>r.hard&&(r.state!=='current'||r.schedule==='trop tard'))
   const conflicts=report.rows.filter(r=>/contradic|conflict|disagree|divergen/i.test(JSON.stringify([r.reason,r.diagnostic])))
+  const late=rows.filter(r=>!r.hard&&r.schedule==='trop tard'&&r.window!=='expiré')
   const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals():['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)
   writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts}))
   console.log(['## Surveillance financière UTC',counts.join(' | '),
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),
+    'Créneau théorique tardif hors niveaux prioritaires • '+late.length,
     'Signaux de contradiction dans les diagnostics • '+conflicts.length,
     ...alerts.map(a=>'- '+a),'Détail dans financial-watch.json. Les autres échéances ne prouvent pas un blocage global.'].join('\n\n'))
 }

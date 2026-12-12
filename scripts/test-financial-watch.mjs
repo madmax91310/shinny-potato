@@ -16,3 +16,8 @@ assert.deepEqual(pending({a:{observation:row}},{a:{...row,checkedAt:'2026-12-11'
 const levels=inventory(Date.parse('2026-12-12'),[]).filter(r=>r.hard)
 assert.equal(levels.length,187)
 assert(levels.every(r=>r.deadline))
+const {producer}=await import('./financial-watch.mjs')
+assert.equal(producer({...row,id:'IE00BZ048462'}),'collect-etf-pilot')
+assert.equal(producer({...row,id:'IE00BMVB5P51'}),'update-lifestrategy')
+assert.equal(producer({...row,id:'IE00BKLF1R75'}),'update-exposure-expansion')
+assert.equal(nextSlot("cron: '40 7 * * *'\ncron: '30 5 * * 1'",0),null)
