@@ -414,6 +414,18 @@ try {
   await page.reload()
   await page.getByText('★ Favori').waitFor()
   await page.getByText(/^Publié le /).waitFor()
+  await page.locator('.hh-scope input[type=file]').setInputFiles({
+    name: 'pea-v1.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, id: 'pea', tweet: 'Sauvegarde PEA de test' })),
+  })
+  await page.getByText('J’ai vérifié mon texte').waitFor()
+  assert.equal(await editor.inputValue(), 'Sauvegarde PEA de test')
+  assert(await copy.isDisabled())
+  await page.getByText('J’ai vérifié mon texte').click()
+  await page.locator('[download$="pea-illustrated.png"]').waitFor()
+  await page.getByText('★ Favori').waitFor()
+  await page.getByText(/^Publié le /).waitFor()
   await page.goto(url + '?sujet=N05')
   await page.locator('[download*="N05"]').waitFor()
   for (const width of [320, 360, 390, 430, 540, 1080]) {
