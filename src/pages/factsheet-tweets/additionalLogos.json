@@ -12,7 +12,9 @@
     "sp500-equal-weight": {
       "PTC INC": "ptc",
       "IDEXX LABORATORIES INC": "idexx",
-      "ACCENTURE PLC -A": "accenture"
+      "ACCENTURE PLC -A": "accenture",
+      "BIOGEN INC": "biogen",
+      "APPLOVIN CORP-CLASS A": "applovin"
     },
     "russell-2000": {
       "GLAUKOS CORP": "glaukos",
@@ -120,6 +122,27 @@
       "support": "light",
       "source": "https://www.brighthorizonenergy.com/images/default-source/logos/bright-horizon-energy_rgb_full-color.png",
       "sha256": "ded9a15c128d379a35e9f2a6a5659bda16efee49d42a56a72dff93eef54c1326"
+    },
+    "biogen": {
+      "file": "coulisses/biogen.svg",
+      "support": "light",
+      "source": "https://www.biogen.com/content/dam/corporate/international/global/en-US/global/logos/biogen-logo-colour-2025.svg",
+      "sha256": "a61fa082faf7c3be4be6aea5d677e451a9e34c5d082569019f56fad3134e386a"
+    },
+    "applovin": {
+      "file": "investor-logos/applovin.svg",
+      "support": "light",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Applovin_Logo_2012.svg",
+      "sha256": "bcf003cf0b7f377fd823cf7718d9eb2d6c33b87fe71d6bb0d89e007c100e582e"
+    },
+    "deutsche-boerse": {
+      "file": "official-logos/deutsche-boerse.svg",
+      "support": "light",
+      "source": "https://www.deutsche-boerse.com/resource/crblob/115604/77ffb464a75872f98166baddef9913d3/data/svg-logo.svg",
+      "sha256": "91f03c75c4aa918195501d9d2fd8241deb35baaabe095a289eaef2c947cc3bbc"
     }
+  },
+  "bySecurity": {
+    "DE0005810055": "deutsche-boerse"
   }
 }

@@ -179,6 +179,23 @@ class AmundiNativeIndex(unittest.TestCase):
                 expected=sorted([[r['aggregationName'],round(r['adjustedWeight']*100,6)] for r in native['breakDownData']])
                 self.assertEqual(sorted(result[field]),expected)  # no normalization, raw weight is not adjustedWeight
 
+    def test_replacement_for_unavailable_monthly_documents(self):
+        from refresh_index_sources import validate_composition
+        root = Path(__file__).parent
+        configs = CONFIG + json.loads((root / 'index-company-sources.json').read_text())['additionalIndices']
+        products = json.loads((root / 'fixtures/amundi-native-index/2026-12-13.json').read_text())['products']
+        now = dt.datetime(2026, 12, 13, tzinfo=UTC)
+        for id in ['sp500-equal-weight', 'cac40', 'dow-jones', 'dax']:
+            config = next(c for c in configs if c['id'] == id)
+            product = next(p for p in products if p['productId'] == config['compositionIsin'])
+            with self.subTest(id=id), patch('collect_amundi_etf.fetch_api', return_value={'products':[product]}):
+                result = collect_amundi_composition(config, now, lambda url: self.fail('PDF used'))
+                validate_composition(result, config, now)
+                self.assertEqual(result['asOf'], '2026-12-09')
+                self.assertEqual(len(result['holdings']), 10)
+                with self.assertRaisesRegex(ValueError, 'identity'):
+                    collect_amundi_composition({**config, 'compositionApiIndex':'Other index'}, now)
+
     def test_wrong_identity_count_dates_and_partial_fields_rejected(self):
         from collect_index_extensions import amundi_api_composition
         mutations=[lambda p:p.update(productId='WRONG'),

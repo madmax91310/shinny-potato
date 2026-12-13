@@ -41,6 +41,7 @@ export const sectorMethodLabel = name => SECTOR_METHOD_LABELS[name] ?? name
 
 export function companyLabel(name) {
   const labels = [
+    [/^BIOGEN INC$/, 'Biogen'], [/^APPLOVIN CORP-CLASS A$/, 'AppLovin (classe A)'],
     [/^TESLA(?: INC| ORD)?$/i, 'Tesla'], [/^ELI LILLY ORD$/, 'Eli Lilly'],
     [/^MITSUBISHI UFJ FIN/, 'MUFG'], [/^SONY GROUP CORP/, 'Sony'],
     [/^ROCHE HOLDING (AG - GENUSSS CHF|PART)$/, 'Roche'], [/^ASTRAZENECA GBP$/, 'AstraZeneca'],
