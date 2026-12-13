@@ -16,6 +16,65 @@ LEVELS = fc.load(ROOT/fc.LEVELS)
 
 
 class CandidateTest(unittest.TestCase):
+    def test_embedded_provider_response_is_digest_only(self):
+        self.assertFalse(fc.public_payload(b'{"share":{"underlyingHoldings":{"sourceResponse":{"data":[1]}}}}'))
+        self.assertTrue(fc.public_payload(b'{"sourceResponseHash":"abc"}'))
+        with self.assertRaises(ValueError):
+            fc.public_payload(b'{"sourceResponse":{"authorization":"forbidden"}}')
+
+    def test_error_paths_do_not_copy_encoded_signatures_or_nested_secrets(self):
+        for error in ('https://example.test/a?%73ig=example',
+                      'https%253A%252F%252Fexample.test%252Fa%253Ftoken%253Dexample',
+                      'https://example.test/?X-Amz-Signature=example',
+                      {'token':'example'}, {'raw_body':'example'},
+                      json.dumps({'refresh_token':'example'})):
+            with self.subTest(kind=type(error)), self.assertRaisesRegex(ValueError, '^Unpublishable content$'):
+                fc.public_payload(fc.encode({'error':error}))
+        self.assertFalse(fc.public_payload(fc.encode({'error':{'source_response':{'data':[1]}}})))
+        for key in ('responseGzipBase64','response','error','collectionErrors','exception','message'):
+            self.assertFalse(fc.public_payload(fc.encode({key:'opaque provider data'})))
+        self.assertTrue(fc.public_payload(fc.encode({'responseSha256':'abc','errors':[]})))
+
+    def test_reject_ambiguous_register_and_nested_diagnostics(self):
+        widget = 'https://www-api.coinshares.com/api/v2/Widgets?ApiKey=' + 'A'*36
+        with self.assertRaisesRegex(ValueError, 'Unverified public widget'):
+            fc.public_payload(fc.encode({'url':widget+'&names=ISIN_GRAPH_GB00BLD4ZL17%40%25,ISIN_KEYSTATS_GB00BLD4ZL17'}))
+        for data in (b'{"v":"https://example.org/?sig=test","v":"ok"}',
+                     fc.encode({'error': {'token': 'test'}}),
+                     fc.encode({'error': '{"response_body":"test"}'}),
+                     fc.encode({'url':'https://example.org/?%2573ig=test'}),
+                     fc.encode({'url':'https://example.org/?ApiKey=test'})):
+            with self.assertRaises(ValueError):
+                fc.public_payload(data)
+        self.assertFalse(fc.public_payload(fc.encode({'error':'{"sourceResponse":[1]}'})))
+
+    def test_failed_register_leaves_only_a_digest_and_an_error(self):
+        env = dict(GITHUB_REF='refs/heads/master', GITHUB_EVENT_NAME='schedule',
+                   GITHUB_REPOSITORY='madmax91310/shinny-potato', GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
+                   FINANCIAL_CANDIDATES='true')
+        raw = b'{"error":{"token":"test"}}'
+        with patch.dict(os.environ,env), patch('sys.argv',['capture','scpi']), \
+                patch.object(fc,'git',return_value='changed'), patch.object(fc,'registry',return_value={}), \
+                patch.object(Path,'read_bytes',return_value=raw), patch.object(fc,'persist',return_value=('oid',{})) as save:
+            with self.assertRaisesRegex(ValueError,'Incomplete capture'):
+                fc.main()
+        path = 'src/data/automated-scpi.json'
+        self.assertEqual(save.call_args.args[1], {'withheld.json':fc.encode({path:fc.hashlib.sha256(raw).hexdigest()})})
+        self.assertEqual(save.call_args.args[5]['invalidRegisters'],[path])
+
+    def test_staggered_producers_keep_daily_lock_and_archive(self):
+        slots = []
+        for name in ('scpi','insurance','presentation-actors','lifestrategy'):
+            body = (ROOT / f'.github/workflows/update-{name}.yml').read_text()
+            minute, hour, *days = body.split("cron: '")[1].split("'")[0].split()
+            self.assertEqual(days, ['*'] * 3)
+            slots.append(int(hour)*60 + int(minute))
+            for marker in ('active-market-data-', 'queue: max', 'cancel-in-progress: false',
+                           "FINANCIAL_CANDIDATES: 'true'", "RECOVER_EQUITY_CLOSES: 'false'"):
+                self.assertIn(marker, body)
+            self.assertLess(body.index('run: python3 scripts/financial_candidates.py'), body.rindex('npm run build'))
+        self.assertTrue(all(b-a >= 15 for a,b in zip(slots,slots[1:])))
+
     def setUp(self):
         # Use the actual registered identities and observations, independent of today's clock.
         self.levels = {k:copy.deepcopy(LEVELS[k]) for k in IDS}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {captureWorkflows,producer,windowOf,deadline,stalled,pending,nextSlot,inventory} from './financial-watch.mjs'
+import {publicationChecks,captureWorkflows,producer,windowOf,deadline,stalled,pending,nextSlot,inventory} from './financial-watch.mjs'
 assert.deepEqual([-1,0,24,48,150,336,337,null].map(windowOf),
   ['expiré','expiré','24 h','48 h','7 j','14 j','au-delà','indéterminée'])
 const row={type:'instrument',field:'performance',checkedAt:'2026-12-12',asOf:'2025',state:'current'}
@@ -26,3 +26,29 @@ for(const name of ['update-publication-observations','update-bitcoin-monthly','u
   'update-practical-sheets','update-economic-data','update-regulatory-data','update-instrument-metadata'])
   assert(captureWorkflows.includes(name),name)
 assert.equal(producer({type:'instrument',field:'listings'}),undefined)
+
+const required=publicationChecks([])
+assert.equal(required.length,189)
+assert(required.every(r=>r.status==='absent'))
+const certificates=required.map(({id,field})=>({id,field,type:field==='niveau'?'anniversary-levels':'instrument',
+  state:'current',deadline:'2026-12-20T00:00:00Z',schedule:'prévu avant',window:'7 j'}))
+const blocked=rows=>publicationChecks(rows).filter(r=>r.status!=='valide').map(r=>r.id)
+assert.deepEqual(blocked(certificates),[])
+for(const days of [1,2,7]){
+  const now=Date.parse('2026-12-13T07:30:00Z')+days*86400000
+  const outage=certificates.map(r=>({...r,window:windowOf((Date.parse(r.deadline)-now)/3600000)}))
+  assert.equal(blocked(outage).length,days===7?189:0)
+}
+const extra=certificates.slice(-2)
+assert.deepEqual(blocked(certificates.slice(0,-2)),['nasdaq100','IE00BZ048462'])
+assert.deepEqual(blocked([...certificates.slice(0,-2),extra[0]]),['IE00BZ048462'])
+assert.deepEqual(blocked([...certificates.slice(0,-2),extra[1]]),['nasdaq100'])
+assert.deepEqual(blocked(certificates.map(r=>r.id==='nasdaq100'?{...r,schedule:'trop tard'}:r)),['nasdaq100'])
+for(const {id} of extra){
+  for(const change of [{state:'unqualified'},{window:'expiré'},{deadline:null}]){
+    assert.deepEqual(blocked(certificates.map(r=>r.id===id?{...r,...change}:r)),[id])
+  }
+}
+const diagnostic=inventory(Date.parse('2026-12-13'),[{...row,sourceUrl:'https://example.org/?sig=test'}])
+assert(!JSON.stringify(diagnostic).includes('sig=test'))
+assert.equal(deadline({...row,checkedAt:null}),null)

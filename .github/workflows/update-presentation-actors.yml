@@ -1,7 +1,7 @@
 name: Update actor presentations
 on:
   schedule:
-    - cron: '30 7 * * *'
+    - cron: '12 5 * * *'
   workflow_dispatch:
   pull_request:
     paths: ['.github/workflows/update-presentation-actors.yml', 'scripts/*presentation_actors*', 'scripts/observation_rebase_guard.py', 'scripts/test_observation_rebase.py', 'scripts/validate-producer-publication.sh', 'scripts/fixtures/presentation-actors/**', 'src/data/*presentation-actors*', 'src/pages/presentations/**']

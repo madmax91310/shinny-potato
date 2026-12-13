@@ -199,6 +199,8 @@ def persist(family, files, batch, identities, rules, source, now):
             payload = dict(files)
             if family == 'publication':
                 payload['equities.json'] = encode(selected)
+                if selected and not public_payload(payload['equities.json']):
+                    raise ValueError('Restricted equity evidence')
             manifest = dict(schema=1, family=family, source=source, rules=rules,
                             status='quarantined', hashes={k: hashlib.sha256(v).hexdigest()
                                                          for k,v in payload.items()})
@@ -224,19 +226,58 @@ def persist(family, files, batch, identities, rules, source, now):
 PRIVATE = re.compile(
     r'(?i)bearer\s+|-----BEGIN [^"]*PRIVATE KEY|github_pat_|gh[pousr]_|'
     r'(?i:password|authorization|access[_-]?token|api[_-]?key|client[_-]?secret|cookie)"\s*:|'
-    r'[?&](?:token|key|auth|signature|sig|x-amz-signature|x-goog-signature|access_token|api_key)='
-    r'|https?://[^/\s"]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,}|"(?:rawResponse|requestHeaders|responseHeaders)"\s*:')
-RESTRICTED = re.compile(r'(?i)downloadconstituentsweights|trackinsight|etfexpress')
+    r'[?&](?:token|key|auth|signature|sig|x-amz-signature|x-goog-signature|access[_-]?token|api[_-]?key)\s*='
+    r'|"(?:token|secret|clientSecret|private[_-]?key|session[_-]?(?:token|id)|refresh[_-]?token|'
+    r'auth[_-]?token|x-api-key|set-cookie|credential|raw[_-]?body|raw[_-]?responses?|response[_-]?body|(?:request|response)[_-]?headers)"\s*:'
+    r'|[?&](?:awsaccesskeyid|x-amz-security-token|x-amz-credential|x-goog-credential|key-pair-id|jwt)='
+    r'|https?://[^/\s"]+@|(?<![\w.+-])[\w.+-]+@[\w.-]+\.[a-z]{2,}')
+# Compressed responses are opaque. Free-form diagnostics can carry private
+# transport details even when they do not contain a recognizable credential.
+RESTRICTED = re.compile(
+    r'(?i)downloadconstituentsweights|trackinsight|etfexpress|'
+    r'"(?:(?:source[_-]?)?responses?(?:[_-]?gzip)?(?:[_-]?base64)?|(?:collection[_-]?)?errors?|'
+    r'failures?|exceptions?|messages?|warnings?|diagnostics?)"\s*:\s*(?!null\b|\[\]|\{\}|"")')
+
+
+# Public widget identifier published in CoinShares' client scripts (see
+# collect_coinshares_aum). Match only the registered read-only product URLs.
+PUBLIC_WIDGET = re.compile(
+    r'"https://www-api\.coinshares\.com/api/v2/Widgets\?ApiKey=(?P<widget>[A-Z0-9-]{36})&names='
+    r'ISIN_(?:GRAPH|DYNKEYSTATISTICS)_(GB00BLD4Z(?:L17|M24))(?:%40%25)?,'
+    r'ISIN_(?:KEYSTATS|STATMETADATA)_\2"')
+
+
+def public_widget_match(match):
+    # A new identifier requires verification before archival.
+    if hashlib.sha256(match['widget'].encode()).hexdigest() != '002465c25c31d7963fff1285c32f45351f98bf073ad10078df0c62d81828667a':
+        raise ValueError('Unverified public widget')
+    return '"public-widget"'
+
+
+def unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('Ambiguous data register')
+    return result
 
 
 def public_payload(data):
-    parsed = json.loads(data)
+    parsed = json.loads(data, object_pairs_hook=unique_object)
     if not isinstance(parsed, (list, dict)) or not parsed:
         raise ValueError('Empty or invalid data register')
-    normalized = encode(parsed).decode()
-    if PRIVATE.search(normalized):
-        raise ValueError('Unpublishable content')
-    return not RESTRICTED.search(normalized)
+    normalized = PUBLIC_WIDGET.sub(public_widget_match, encode(parsed).decode())
+    # Diagnostics can embed an encoded URL or a serialized error object.
+    # Inspect decoded copies only. Never log the input or alter the digest.
+    restricted = False
+    for _ in range(4):
+        if PRIVATE.search(normalized):
+            raise ValueError('Unpublishable content')
+        restricted = restricted or bool(RESTRICTED.search(normalized))
+        decoded = unquote(normalized).replace(r'\"', '"')
+        if decoded == normalized:
+            return not restricted
+        normalized = decoded
+    raise ValueError('Excessively encoded content')
 
 
 def main():
@@ -279,7 +320,8 @@ def main():
             if path.startswith('scripts/source-snapshots/') or not public_payload(data):
                 withheld[path] = hashlib.sha256(data).hexdigest()
                 continue
-        except ValueError:
+        except (ValueError, RecursionError):
+            withheld[path] = hashlib.sha256(data).hexdigest()
             rejected.append(path)
             continue
         files[path] = data

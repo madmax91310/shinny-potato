@@ -51,7 +51,7 @@ function rule({type,field}) {
   return ['annual','euroFunds'].includes(field)?'product.annual':'product.default'
 }
 export function deadline(row) {
-  if(!['current','publication-old','check-overdue'].includes(row.state))return null
+  if(!['current','publication-old','check-overdue'].includes(row.state)||typeof row.checkedAt!=='string')return null
   const {checkDays,dataDays}=freshness(rule(row))
   const check=Date.parse(row.checkedAt.slice(0,10))+day*(checkDays+1)
   if(!row.asOf || row.field==='price')return check
@@ -74,8 +74,8 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
     const hours=Number.isFinite(end)?(end-now)/3600000:null
     const slot=slots[workflow]
     const schedule=!slot||hours===null?'à confirmer':slot>=end?'trop tard':'prévu avant'
-    const {id,field,checkedAt,asOf,state,sourceUrl,type}=row
-    result.push({id,field,type,state,asOf,checkedAt,sourceUrl,workflow,hard,schedule,
+    const {id,field,checkedAt,asOf,state,type}=row
+    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,
       deadline:Number.isFinite(end)?new Date(end).toISOString():null,window:windowOf(hours)})
   }
   for(const row of rows){
@@ -91,6 +91,19 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
     }
   }
   return result
+}
+// Permanent Pages requirements. Unlike the other levels, these cannot
+// disappear from a fresh build when a provider stops publishing.
+export function publicationChecks(rows){
+  const required=[...[...critical].map(id=>[id,'niveau','anniversary-levels']),
+    ['nasdaq100','niveau','anniversary-levels'],['IE00BZ048462','performance','instrument']]
+  const lookup=new Map(rows.map(row=>[[row.id,row.field,row.type].join('|'),row]))
+  return required.map(([id,field,type])=>{
+    const row=lookup.get([id,field,type].join('|'))
+    const status=!row?'absent':row.state!=='current'||row.window==='expiré'?'bloquant':
+      !row.deadline?'échéance inconnue':row.schedule==='trop tard'?'créneau tardif':'valide'
+    return {id,field,status,deadline:row?.deadline??null,priority:critical.has(id)}
+  })
 }
 export function stalled(runs){
   const completed=runs.filter(r=>r.status==='completed').slice(0,3)
@@ -141,15 +154,18 @@ async function signals(){
 if(fileURLToPath(import.meta.url)===process.argv[1]){
   const report=buildAssetFieldReport()
   const rows=inventory(Date.now(),report.rows)
-  const problems=rows.filter(r=>r.hard&&(r.state!=='current'||r.schedule==='trop tard'))
+  const publication=publicationChecks(rows)
+  const problems=publication.filter(r=>r.priority&&r.status!=='valide')
   const conflicts=report.rows.filter(r=>/contradic|conflict|disagree|divergen/i.test(JSON.stringify([r.reason,r.diagnostic])))
+    .map(({id,type,field,state})=>({id,type,field,state}))
   const late=rows.filter(r=>!r.hard&&r.schedule==='trop tard'&&r.window!=='expiré')
   const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals():['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)
-  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts}))
+  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),
+    ...publication.filter(r=>!r.priority).map(r=>r.id+' • '+r.field+' • '+r.status+' • '+(r.deadline??'date inconnue')),
     'Créneau théorique tardif hors niveaux prioritaires • '+late.length,
     'Signaux de contradiction dans les diagnostics • '+conflicts.length,
     ...alerts.map(a=>'- '+a),'Détail dans financial-watch.json. Les autres échéances ne prouvent pas un blocage global.'].join('\n\n'))
