@@ -53,6 +53,14 @@ def read(i,p,raw):
             return rows[0].get_text(strip=True)
         require(cell('isin')==i)
         status=cell('peaFlag')
+        # A dash in the table is not a negative answer. The current share's
+        # investment objective can explicitly confirm an existing status.
+        evidence="Le fonds a l'intention de conserver en permanence son statut de fonds éligible au Plan d’Épargne en Actions (PEA)."
+        if evidence in ' '.join(soup.stripped_strings):
+            if status=='Non':
+                return {'eligible':None,'reason':'Mentions contradictoires','effectiveDate':None}
+            if status=='-':
+                return {'eligible':True,'reason':evidence,'effectiveDate':None}
         field='Éligibilité au PEA'
         value=status=='Oui' if status in ('Oui','Non') else None
     else:

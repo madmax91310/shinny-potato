@@ -19,7 +19,7 @@ export function recent(day, now, limit) {
 }
 
 export function ranking(h, structure, now, sourced) {
-  if (!sourced || !structure || !recent(h?.asOf,now,62) || !Array.isArray(h.rows)) return
+  if (!sourced || !['index','fund'].includes(h?.basis) || !structure || !recent(h?.asOf,now,62) || !Array.isArray(h.rows)) return
   if (h.basis==='fund' && /swap|synth|indirect|hybrid/i.test(structure)) return
   if (h.complete===false && !h.topCompaniesCertified || h.partial || h.ranked===false) return
   if (h.rows.length<8 && !h.complete && !h.ranked) return
@@ -33,18 +33,29 @@ export function ranking(h, structure, now, sourced) {
   return {...valid,rows,companies:h.topCompaniesCertified===true}
 }
 
-function story(item,rank,d,now) {
+function story(item,rank,d,now,years,currency) {
+  if (item.lens==='allocation' && currency==='EUR') {
+    const loss=years.find(x=>x.label==='2022')
+    if (loss?.value<0) return `En ${loss.label}, cette part a perdu ${pct(-loss.value)} en euros. Pourtant, Vanguard vise environ 80 % d’obligations. Comment l’expliquer ?`
+  }
+  if (item.lens==='income' && rank?.basis==='fund' && rank.rows.some(x=>/^XYLEM (INC|CORP)/i.test(x.name)))
+    return `Quand une ville remplace ses canalisations, qui fournit les pompes et les compteurs ? Parmi les entreprises du fonds au ${date(rank.asOf)}, on trouve Xylem, qui fabrique ces équipements.`
   if (item.lens==='stress' && rank?.basis==='index') {
     const first=rank.rows[0]
-    return `Que changerait une baisse de 10 % de ${first.label} ? Avec ${pct(first.weightPct)} de l’indice au ${date(rank.asOf)}, cette ligne lui ferait perdre environ ${number(first.weightPct/10)} point, toutes choses égales par ailleurs.`
+    return `Sur 100 € d’exposition à cet indice asiatique, ${number(first.weightPct)} € correspondent à une seule entreprise, ${first.label}, au ${date(rank.asOf)}.\n\nSi son action perdait 10 %, l’indice reculerait d’environ ${number(first.weightPct/10)} point${first.weightPct>=20?'s':''} à poids initial constant, les autres titres et le change restant inchangés.`
   }
   if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
-    const matches=rank.rows.slice(0,3).filter(r=>r.isin && d.peer.rows.some(x=>x.isin===r.isin))
-    if (matches.length===3) return `Vous avez déjà un MSCI World ? Ajouter le Nasdaq-100 renforce ${matches[0].label}, ${matches[1].label} et ${matches[2].label}. Au ${date(rank.asOf)}, ces trois titres pèsent ${pct(rank.weight)} du World. Les émergents en restent absents.`
+    const matches=rank.rows.slice(0,3).filter(r=>r.isin && Array.isArray(d.peer.rows) && d.peer.rows.some(x=>x.isin===r.isin))
+    if (matches.length===3 && d.peer.rows.every(x=>Number.isFinite(x.weightPct) && x.weightPct>0)) return [
+      '🌍 Vous avez déjà un ETF MSCI World dans votre PEA et vous hésitez à y ajouter du Nasdaq-100 ?',
+      `Au ${date(rank.asOf)}, trois entreprises représentaient à elles seules ${pct(rank.weight)} du MSCI World.`,
+      matches.map(r=>(r.isin.startsWith('US')?'🇺🇸 ':'')+r.label+' → '+pct(r.weightPct)).join('\n'),
+      'Ces trois entreprises figurent aussi dans le Nasdaq-100. En ajoutant cet indice, vous augmentez leur poids dans votre portefeuille.',
+    ].join('\n\n')
   }
   if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
-    const [a,b]=d.sectors.rows
-    if (a && b) return `Que recouvre l’autonomie européenne ? Au ${date(d.sectors.asOf)}, le fonds consacre ${pct(a.weightPct)} au secteur « ${frenchCharacteristic(a.name)} » et ${pct(b.weightPct)} au secteur « ${frenchCharacteristic(b.name)} ». Une commande publique ne garantit pas une marge.`
+    const [a,b]=d.sectors.rows || []
+    if ([a,b].every(x=>x?.name && Number.isFinite(x.weightPct) && x.weightPct>=0 && x.weightPct<=100)) return `Que recouvre l’autonomie européenne ? Au ${date(d.sectors.asOf)}, le fonds consacre ${pct(a.weightPct)} au secteur « ${frenchCharacteristic(a.name)} » et ${pct(b.weightPct)} au secteur « ${frenchCharacteristic(b.name)} ». Une commande publique ne garantit pas une marge.`
   }
   return item.angle
 }
@@ -57,6 +68,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     : !recent(d.checkedAt,now,93) ? 'Actualisez les caractéristiques auprès de l’émetteur.'
     : !place?.sourced || !recent(place.checkedAt,now,93) ? 'Choisissez une cotation vérifiée depuis moins de 94 jours.' : ''
   if (blocked) return {blocked}
+  if (Number(e.ter.replace(/[%\s]/g,'').replace(',','.'))!==d.fee || d.fee<0)
+    return {blocked:'Les frais ne concordent pas avec la preuve de la part.'}
   const rank=ranking(d.holdings,d.structure,now,d.sourced)
   const scope=rank?.basis==='index'?'de l’indice':'du fonds'
   const type=rank?.companies?'entreprises':e.category==='Multi-actifs'?'fonds sous-jacents':e.category==='Obligataires'?'lignes obligataires':'lignes'
@@ -77,13 +90,13 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const payment=item.dividend
   const paidYear=payment?.date.slice(0,4)
   const paidReturn=payment && entries.find(x=>x.label===paidYear)
-  const intro=payment && paidReturn && series.currency===payment.currency && /income reinvested/.test(series.method)
-    ? `Le ${date(payment.date)}, cet ETF consacré à l’eau a versé ${number(payment.perShare)} € par part. Les ${signed(paidReturn.value)} de ${paidYear} incluent déjà le réinvestissement de ce dividende. L’ajouter une seconde fois gonflerait la performance.`
-    : story(item,rank,d,now)
+  const dividend=payment && paidReturn && series.currency===payment.currency && /income reinvested/.test(series.method)
+    ? `Le ${date(payment.date)}, la part a versé ${number(payment.perShare)} €. Le rendement de ${paidYear} (${signed(paidReturn.value)}) inclut déjà ce dividende réinvesti.` : ''
   const positions=rank?.rows.map(r=>r.label+' '+pct(r.weightPct)).join(' · ')
   const composition=rank && `Les trois premières ${type==='fonds sous-jacents'?'positions':type} ${scope} pèsent ${pct(rank.weight)} au ${date(rank.asOf)}. Poids avant arrondi, sans renormalisation.\n${positions}`
   const domicile=frenchCharacteristic(e.domicile || '')
-  const distribution=d.incomePolicy==='No Income' || e.category.includes('premières') && !e.name.includes('ETF') ?'Aucun revenu distribué':e.distribution
+  const distribution=d.incomePolicy==='No Income' || e.category.includes('premières') && !e.name.includes('ETF') ?'Aucun revenu distribué':
+    e.distribution==='Capitalisation et/ou distribution'?'Distribution possible, sans garantie':e.distribution
   const structure=[method,distribution,e.currencyHedge].filter(Boolean).join(' · ')
   function modelDateNote() {
     if (item.lens==='sectors' && launch) return 'Part créée le '+date(launch)+'.'
@@ -95,9 +108,16 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const insight=item.lens==='overlap'?'Les pays émergents restent hors du MSCI World.':modelDateNote() || (method==='Synthétique'?'Le panier détenu peut différer de l’indice.':e.currencyHedge==='Couverture de change'?'La couverture laisse le risque de marché.':e.category==='Multi-actifs'?'Les lignes sont des fonds, pas leurs actions.':e.category==='Obligataires'?'Les cours varient avec les taux et le risque de crédit.':e.distribution==='Distribuant'?'Le montant distribué peut varier.':item.lens==='income'?'Le dividende fait partie du rendement total.':rank?'Ces poids évoluent avec les cours.':'Le prix de la part peut baisser.')
   const history=entries.length ? heading+'\n'+entries.map(r=>r.label+' '+signed(r.value)).join(' · ') : [heading,launch && 'Lancement de la part le '+date(launch)].filter(Boolean).join(' · ')
   const currency=series?.currency || e.shareCurrency
-  const period=d.periods?.[currency]
-  if (!period?.values.some(Number.isFinite) || !recent(period.asOf,now,62) || !recent(period.checkedAt,now,62))
+  let period=d.periods?.[currency]
+  if (!period?.method || !Array.isArray(period.values) || period.values.length!==3 || !period.values.some(Number.isFinite) || period.values.some(v=>v!=null && (!Number.isFinite(v) || v < -100)) || period.currency!==currency || period.checkedAt<period.asOf || !recent(period.asOf,now,62) || !recent(period.checkedAt,now,62))
     return {blocked:'Rendements de la part indisponibles ou périmés en '+currency+'. Vérifiez la source avant publication.'}
+  const unavailable=period.values.map((value,i)=>{
+    const end=new Date(period.asOf)
+    const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1-[1,3,12][i],0))
+    return !Number.isFinite(value) || Boolean(launch && Date.parse(launch)>start.getTime())
+  })
+  if(unavailable.every(Boolean)) return {blocked:'Aucune durée vérifiable depuis la création de cette part.'}
+  period={...period,values:period.values.map((value,i)=>unavailable[i]?null:value)}
   const missing=['1 mois','3 mois','1 an'].flatMap((label,i)=>{
     if (Number.isFinite(period.values[i])) return []
     const end=new Date(period.asOf)
@@ -112,24 +132,43 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     series.currencyMethod==='ecb' && 'Conversion aux taux de fin d’année de la BCE.'].filter(Boolean).join('\n')
   const issuer=d.issuer || e.name.split(' ')[0]
   const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
-  const example=rank && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
+  const intro=story(item,rank,d,now,years,currency)
+  const example=rank && !intro.includes('→') && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
     ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
-  const reference='📊 Performances du visuel en '+currency+' au '+date(period.asOf)+'.'+
-    (/cours ajustés/.test(period.method)?' Calcul sur les cours de marché ajustés des distributions et divisions ('+
-      period.method.split(' · ')[1].replace('cours ajustés ','')+', Yahoo Finance). Ces cours peuvent différer de la valeur liquidative.':'')+
-    (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')
+  const adjusted=period.method.includes('cours ajustés')
+  const listingSource=adjusted && period.method.split(' · ')[1].replace('cours ajustés ','')
+  const sourceCurrency=period.method.split('conversion BCE depuis ')[1] || currency
+  const reference='📊 Performances cumulées en '+currency+' au '+date(period.asOf)+' sur le visuel.'+
+    (adjusted?' Cours ajustés des distributions et divisions ('+listingSource+', '+sourceCurrency+', Yahoo Finance). Ils peuvent différer de la valeur liquidative.':'')+
+    (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')+
+    (['NL0011683594','NL0009690239'].includes(e.isin) && !adjusted?' Distributions brutes avant retenue néerlandaise.':'')
   const basket=recent(d.commodityAllocation?.asOf,now,62) && commodityAllocationLines(e.isin).join('\n')
-  const adapt=value=>value.replaceAll('{ticker}',place.ticker)
+  const adapt=value=>{
+    const text=value.replaceAll('{ticker}',place.ticker)
+    return pea==='PEA éligible' ? text : text
+      .replaceAll('dans votre PEA','dans votre portefeuille').replaceAll('Dans votre PEA','Dans votre portefeuille')
+      .replaceAll('dans le PEA','en Bourse').replaceAll('en PEA','en portefeuille')
+      .replaceAll('dans un PEA','dans un portefeuille').replaceAll('Dans un PEA','Dans un portefeuille')
+      .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent')
+  }
+  const reservations=[
+    pea==='PEA à vérifier' && (d.pea?.conflict?'PEA à vérifier, preuves contradictoires.':
+      d.pea?'PEA à vérifier, preuve expirée ou à revoir.':'PEA à vérifier, aucune déclaration explicite de l’émetteur pour cette part.'),
+    adjusted && 'Cours de marché ajustés, distincts de la valeur liquidative. Série '+listingSource+' en '+sourceCurrency+'.',
+    series?.sourceKind==='adjusted-market-price' && 'Historique annuel calculé sur cours ajustés.',
+    missing.length && 'Historique incomplet.',
+    distribution.startsWith('Distribution possible') && 'L’émetteur prévoit le réinvestissement ou le versement des revenus.',
+    !assets && 'Encours non vérifiable.',
+  ].filter(Boolean)
   const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
-    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 Frais annuels : '+fee,
-      e.swapFee && 'Frais de swap distincts : '+e.swapFee,'🔄 '+distribution,'🏦 '+pea+' · Disponibilité en CTO à confirmer auprès de votre courtier.'].filter(Boolean).join('\n'),
-    '🔍 Ce que vous achetez',adapt(item.what),
-    method==='Synthétique' && 'Un contrat d’échange, ou swap, transmet le rendement de l’indice. Les titres détenus par le fonds peuvent donc différer de ceux de l’indice.',
-    e.currencyHedge==='Couverture de change' && 'La couverture cherche à limiter les effets du change. Elle ne les élimine pas entièrement.',
-    example,basket,reference,annual,'✅ Pourquoi s’y intéresser ?',adapt(item.why),
-    distribution==='Capitalisation et/ou distribution' && 'Le gérant peut conserver ou verser les revenus. Aucun versement futur n’est acquis.',
-    distribution==='Capitalisant' && !e.category.includes('premières') && !/réinvest|capitalis/i.test(item.why+item.what) &&
-      (e.category==='Obligataires'?'Les intérêts perçus sont réinvestis dans le fonds.':'Cette part réinvestit les revenus au lieu de vous les verser.'),
-    '⚠️ Le point de vigilance',adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
-  return {period,note,peaEvidence:pea!=='PEA à vérifier' && issuer+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
+    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+' de frais annuels',
+      e.swapFee && 'Frais de swap distincts : '+e.swapFee,
+      '🔄 '+distribution+(method==='Synthétique'?' · Réplication synthétique':''),
+      pea!=='PEA à vérifier' && (pea==='PEA éligible'?'🏦 Éligible au PEA ✅':'🏦 Hors PEA')].filter(Boolean).join('\n'),
+    adapt(item.what),example,basket,dividend,
+    e.currencyHedge==='Couverture de change' && 'La couverture limite une partie du risque de change.',
+    reference,annual,
+    '⚠️ '+adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
+  return {period,note,reservations,dividend,basket,factsDate:date(d.checkedAt),
+    peaUrl:pea!=='PEA à vérifier' && d.pea.source,peaEvidence:pea!=='PEA à vérifier' && issuer+' · '+d.pea.reason+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }

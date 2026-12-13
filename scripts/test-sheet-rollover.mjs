@@ -24,3 +24,35 @@ console.log('Changement de mois et d’année, zéro, conversion partielle, nouv
 for(const change of [{conflict:true},{checkedAt:'2000-01-01'},{eligible:null}]) {
   assert.equal(publication(etf,etf.listing,now,{...d,pea:{...d.pea,...change}}).pea,'PEA à vérifier')
 }
+
+// Advance the validated inputs, never the timestamps in the real registry.
+for(let step=0;step<6;step++){
+  const today=new Date(Date.UTC(2026,11+step,10,12))
+  const checkedAt=today.toISOString().slice(0,10)
+  const asOf=new Date(Date.UTC(2026,11+step,0)).toISOString().slice(0,10)
+  const fresh={...d,checkedAt,listings:d.listings.map(l=>({...l,checkedAt})),
+    pea:{...d.pea,checkedAt},periods:{EUR:{...d.periods.EUR,checkedAt,asOf,values:[step,-step,step+1]}}}
+  const run=(diff={})=>publication(etf,etf.listing,today,{...fresh,...diff})
+  const m=run()
+  assert(!m.blocked && m.long.includes(asOf.split('-').reverse().join('/')))
+  assert.deepEqual(run(),m)
+  assert(run({fee:fresh.fee+1}).blocked)
+  assert(run({periods:{EUR:{...fresh.periods.EUR,values:'changed schema'}}}).blocked)
+  assert(run({periods:{EUR:{...fresh.periods.EUR,values:[1,Infinity,3]}}}).blocked)
+  assert(run({periods:{EUR:{...fresh.periods.EUR,currency:'USD'}}}).blocked)
+  assert(run({inception:checkedAt}).blocked)
+  const ago=n=>new Date(today.getTime()-86400000*n).toISOString().slice(0,10)
+  for(const n of [93,94]){
+    assert.equal(Boolean(run({checkedAt:ago(n)}).blocked),n>93)
+    assert.equal(Boolean(run({listings:fresh.listings.map(l=>({...l,checkedAt:ago(n)}))}).blocked),n>93)
+    const result=run({pea:{...fresh.pea,checkedAt:ago(n)}})
+    assert.equal(result.long.includes('🏦'),n<=93)
+  }
+  for(const n of [62,63]){
+    assert.equal(Boolean(run({aum:{...d.aum,asOf:ago(n)}}).assets),n<=62)
+    assert.equal(Boolean(run({holdings:{...d.holdings,asOf:ago(n)}}).rank),n<=62)
+    assert.equal(Boolean(run({periods:{EUR:{...fresh.periods.EUR,asOf:ago(n)}}}).blocked),n>62)
+  }
+  assert.deepEqual(run(),m)
+}
+console.log('Six clôtures de novembre à avril, limites par champ, conflits et reprise OK')

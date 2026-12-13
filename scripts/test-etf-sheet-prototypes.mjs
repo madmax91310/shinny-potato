@@ -22,7 +22,7 @@ const data={...ETF_PUBLICATION_DATA[e.isin],holdings:h,checkedAt:h.asOf,listings
 const make=(diff,when=now)=>publication(e,e.listing,when,{...data,...diff})
 assert.match(make({}).long,/0,6 point/)
 assert.match(make({holdings:{...h,rows:[{...rows[0],weightPct:25},...rows.slice(1)]}}).long,/2,5 point/)
-assert(!make({holdings:null}).long.startsWith("Que changerait"))
+assert(!make({holdings:null}).long.includes('à poids initial constant'))
 assert(make({sourced:false}).blocked)
 assert(make({checkedAt:'2026-01-01'}).blocked)
 assert.equal(make({aum:{...data.aum,asOf:'2025-11-30'}}).assets,null)
@@ -39,6 +39,9 @@ for (const source of ETFS) {
     for(const l of d.listings) {
       const m=publication(etf,l)
       assert(!m.blocked,source.isin+' '+m.blocked)
+      assert(!m.long.includes('Disponibilité en CTO'))
+      assert.equal(m.long.includes('🏦'),m.pea!=='PEA à vérifier')
+      assert(m.long.includes(m.period.asOf.split('-').reverse().join('/')))
       assert(twitter.parseTweet(m.long).weightedLength > 280 && m.long.includes("💬"),m.long)
       assert(m.long.includes(source.isin)&&m.long.includes(l.exchange)&&m.long.includes(l.ticker))
       assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|toi|tes|ta)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)

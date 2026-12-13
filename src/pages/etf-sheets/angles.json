@@ -396,13 +396,13 @@
     "question": "Qu’apporte le MSCI Europe à votre portefeuille si vous avez déjà un World ?"
   },
   "IE00B3XXRP09": {
-    "angle": "Que faire des dividendes de votre S&P 500 ? Cette part vous laisse choisir. Si vous les dépensez, votre résultat s’écartera d’un indice qui les réinvestit.",
+    "angle": "Vous préférez recevoir les dividendes du S&P 500 sur votre compte ou les laisser se réinvestir automatiquement ?",
     "title": "S&P 500",
     "family": "city",
-    "what": "Vous suivez de grands groupes cotés aux États-Unis, dans plusieurs secteurs. Pour entrer dans le S&P 500, une entreprise doit notamment remplir des critères de taille, de facilité d’échange de ses actions et de bénéfices. Les plus grandes capitalisations disponibles en Bourse occupent le plus de place.",
+    "what": "Avec cette part, vous recevez les dividendes en espèces. Pour les réinvestir, vous devrez passer un ordre. Les performances affichées supposent que vous les réinvestissez déjà. Inutile de les ajouter une deuxième fois.",
     "why": "Vous pouvez suivre les grandes entreprises américaines avec une seule ligne et recevoir les dividendes en espèces. Si vous les réinvestissez vous-même, les frais de vos ordres comptent aussi.",
-    "risk": "Quelques géants de la cote pèsent lourd dans l’indice. Un recul de leurs bénéfices ou du prix que les investisseurs acceptent de payer peut peser sur le fonds. Pour une épargne en euros, le dollar ajoute un autre mouvement lorsque le change n’est pas couvert.",
-    "question": "Quelle place les grandes entreprises américaines occupent-elles déjà dans vos autres fonds ?"
+    "risk": "La devise de cotation ne protège pas des variations du dollar. Quelques grandes entreprises américaines pèsent lourd dans le S&P 500.",
+    "question": "Si vous touchez des dividendes, vous les réinvestissez à chaque versement ou vous attendez pour limiter les frais ?"
   },
   "IE00BFMXXD54": {
     "angle": "Avec {ticker}, les dividendes restent investis. Pour dégager des espèces, vous devez vendre des parts, parfois pendant une baisse.",
@@ -655,10 +655,10 @@
     "digest": "96383f4cbcdf0bc10af8529982aae9b53b600db7fed565db6bfab4cd8e16376c",
     "title": "Asie émergente",
     "family": "asia",
-    "what": "Le MSCI EM Asia Screened Select ex Thermal Coal retient des entreprises des marchés émergents asiatiques avec des exclusions, dont le charbon thermique. Le Japon n’appartient pas à ce périmètre émergent.",
+    "what": "Vous suivez les marchés émergents d’Asie, avec des exclusions liées notamment au charbon thermique. Le Japon reste en dehors de l’indice.",
     "why": "Si vous détenez surtout des actions des pays développés, cette ligne ouvre votre portefeuille à des marchés asiatiques absents du MSCI World. Les exclusions modifient aussi la place de certaines industries.",
-    "risk": "Plusieurs des principales entreprises de l’indice dépendent du marché des semi-conducteurs. Les chaînes de production technologiques partagent des risques commerciaux et géopolitiques. Les exclusions ne suppriment pas les variations des monnaies locales.",
-    "question": "Pour l’Asie, vous préférez une sélection émergente ou un panier qui inclut aussi les marchés développés ?"
+    "risk": "Une baisse de la demande de semi-conducteurs peut toucher plusieurs entreprises de l’indice à la fois.",
+    "question": "Quelle place les fabricants de puces occupent-ils déjà dans vos autres ETF ?"
   },
   "LU1834983634": {
     "angle": "Quand le bâtiment ralentit, les commandes de matériaux peuvent fléchir. Les coûts énergétiques ajoutent une seconde pression sur les marges.",
@@ -1358,10 +1358,11 @@
     "angle": "Sur 100 € investis, Vanguard vise environ 80 € en obligations. Que se passe-t-il si les taux remontent ? Les obligations déjà émises à des taux plus bas perdent généralement de la valeur.",
     "title": "LifeStrategy 20 %",
     "family": "basket",
-    "what": "Vous détenez plusieurs ETF Vanguard, avec une cible d’environ 20 % d’actions et 80 % d’obligations. Les actions couvrent les pays développés et émergents. Les obligations regroupent des emprunts d’État et d’entreprises.",
+    "what": "Quand les taux montent, les nouvelles obligations rapportent davantage. Pour trouver preneur, les anciennes doivent souvent se vendre moins cher. Et les actions peuvent reculer au même moment.",
     "why": "Après une forte hausse des actions, leur poids peut dépasser 20 %. Vanguard peut alors vendre une partie des actions pour revenir vers la répartition cible.",
-    "risk": "Les obligations peuvent baisser quand les taux montent. La poche actions peut reculer en même temps.",
-    "question": "Vous préféreriez cette allocation dans un seul ETF ou gérer vous-même plusieurs lignes ?"
+    "risk": "Vanguard rééquilibre ce portefeuille autour de 20 % d’actions et 80 % d’obligations. Cette répartition ne garantit pas votre capital.",
+    "question": "Pour cette répartition, vous préférez un seul ETF ou deux lignes que vous rééquilibrez vous-même ?",
+    "lens": "allocation"
   },
   "IE00BMVB5M21": {
     "angle": "Pourquoi 40 % d’actions ne signifient-ils pas 40 % du risque ? Les actions fluctuent souvent plus que les obligations et peuvent dominer les pertes.",
@@ -1793,10 +1794,10 @@
     "digest": "bc522a78fa24a91ad1445f15a356be11f94db1a7a15ea942ec72aba4ee900240",
     "title": "MSCI World",
     "family": "world",
-    "what": "Le MSCI World réunit les grandes et moyennes entreprises des marchés développés, notamment aux États-Unis, au Japon et en Europe. Le poids de chacune dépend de la valeur en Bourse des actions disponibles à la négociation.",
+    "what": "Le MSCI World suit les grandes et moyennes entreprises des pays développés. Cette part réinvestit les dividendes.",
     "why": "Une seule ligne dans votre PEA suffit pour suivre ces marchés. Quand une entreprise grandit ou sort de l’indice, vous n’avez aucun arbitrage à faire pour reproduire ce changement.",
-    "risk": "Le mot « World » a ses limites. La Chine, l’Inde et le Brésil restent à l’écart, tout comme les petites entreprises. Et si vous ajoutez le S&P 500, vous renforcez le poids des grandes sociétés américaines déjà présentes.",
-    "question": "Dans votre PEA, vous gardez le MSCI World seul ou vous lui ajoutez une part de marchés émergents ?"
+    "risk": "La Chine, l’Inde et le Brésil restent en dehors de l’indice, tout comme les petites entreprises.",
+    "question": "Dans votre PEA, vous gardez le World seul ou vous lui avez ajouté un ETF émergents ?"
   },
   "FR0011871128": {
     "angle": "Payer une part de S&P 500 en euros ne neutralise pas les variations du dollar. Regardez séparément la monnaie de cotation et la couverture.",
@@ -1917,10 +1918,10 @@
     },
     "title": "Eau",
     "family": "water",
-    "what": "Le fonds suit des entreprises liées au traitement, à la distribution et à la gestion de l’eau. La sélection applique des exclusions et des critères ESG. On y retrouve des services et des équipements industriels. Vous investissez donc dans les activités de ces sociétés, dont les bénéfices dépendent de leurs contrats, de leurs coûts et de leurs investissements.",
+    "what": "Vous investissez aussi dans des sociétés qui traitent ou distribuent l’eau. Leurs revenus dépendent notamment des contrats signés avec les collectivités.",
     "why": "Quand une ville rénove son réseau, elle peut commander des pompes et des compteurs. Les fabricants de ces équipements peuvent ainsi profiter des travaux, même sans exploiter eux-mêmes le réseau.",
-    "risk": "Les contrats et les tarifs peuvent être encadrés par les pouvoirs publics, alors que les réseaux et équipements demandent des investissements. Une hausse des coûts peut réduire les marges. Le caractère indispensable de l’eau ne garantit pas la rentabilité des sociétés retenues.",
-    "question": "Dans un ETF eau, vous cherchez surtout les services publics ou les technologies de traitement ?"
+    "risk": "Les coûts des travaux peuvent augmenter plus vite que les tarifs autorisés. Les marges des exploitants peuvent alors diminuer.",
+    "question": "Quand vous pensez à un ETF sur l’eau, vous pensez plutôt aux exploitants des réseaux ou aux fabricants de matériel ?"
   },
   "LU1681048630": {
     "angle": "Les ventes de luxe dépendent aussi du tourisme. Une variation des devises peut déplacer les achats d’un pays à l’autre sans accroître la demande.",

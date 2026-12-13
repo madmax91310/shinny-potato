@@ -58,3 +58,21 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert 'concurrente' in str(error)
                 assert mod.OUT.read_bytes()==recovered
 print('403, 429, 503, empty, stale, conflict, recovery and replay OK')
+
+# Missing French table flag, explicit statement and contradiction on the same share.
+spec = importlib.util.spec_from_file_location('pea', Path(__file__).with_name('refresh-sheet-pea.py'))
+pea = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pea)
+statement = "Le fonds a l'intention de conserver en permanence son statut de fonds éligible au Plan d’Épargne en Actions (PEA)."
+def blackrock(flag, objective=''):
+    return ('<meta charset="utf-8"><div class="col-isin"><span class="data">'+isin+
+            '</span></div><div class="col-peaFlag"><span class="data">'+flag+'</span></div>'+objective).encode()
+assert pea.read(isin,'iShares',blackrock('-')) is None
+assert pea.read(isin,'iShares',blackrock('-',statement))['eligible'] is True
+assert pea.read(isin,'iShares',blackrock('Non',statement))['eligible'] is None
+assert pea.read(isin,'iShares',blackrock('Non'))['eligible'] is False
+try:
+    pea.read('TEST00000002','iShares',blackrock('-',statement))
+    raise AssertionError('Another share accepted')
+except ValueError:
+    pass

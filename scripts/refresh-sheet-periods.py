@@ -35,7 +35,22 @@ def accumulated_nav(i,c,raw,stamp):
     return [(last/start-1)*100 if (start:=close(k)) else None for k in [1,3,12]]
 
 def extract(i, provider, currency, raw):
-    if provider=='Global X':
+    if provider=='L&G':
+        from collect_lg_api import decode
+        doc=json.loads(raw)
+        meta=doc['metadata']
+        matches=[]
+        for fund in doc['funds']:
+            for share in fund['share_classes']:
+                row=decode(meta['share_class_fields'],share['data'])
+                if row['shareclassISIN']==i:
+                    matches.append((decode(meta['fund_fields'],fund['data']),row))
+        check(len(matches)==1)
+        fund,row=matches[0]
+        check(fund['baseCurrency']==row['shareclassCurrency']==currency=='USD' and row['shortName']=='USD Acc')
+        stamp=dt.date.fromisoformat(meta['performance_end_date'])
+        vals=[float(row[k]) for k in ('cum1m','cum3m','cum1y')]
+    elif provider=='Global X':
         t=raw.decode().replace(r'\"','"')
         ticker=re.search(r'"primaryTicker":"([A-Z0-9]+)","isin":"'+i+'"',t)[1]
         check('gross income reinvested' in t and re.search(currency+r' (?:Accumulating|Distributing)<!-- --> <span [^>]+>\(ISIN: <!-- -->'+i,t))
@@ -95,7 +110,27 @@ def extract(i, provider, currency, raw):
     else:
         text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,stdout=subprocess.PIPE,check=True).stdout.decode()
         check(i in text)
-        if provider=='Amundi':
+        if provider=='VanEck':
+            check(re.search(r'Base Currency\s+'+currency+r'\b',text))
+            flat=' '.join(text.split())
+            check('with net income reinvested, net of fees' in flat or
+                  'performance includes income distributions gross of Dutch withholding tax' in flat)
+            table=re.findall(r'Month End as of (\d+ \w+ \d{4})\s+1 MO\*?\s+3 MO\*?\s+YTD\*?\s+1 YR\s+3 YR[^\n]*\n[^\n]*?\bETF\s+([^\n]+)',text)
+            check(len(table)==1)
+            stamp=dt.datetime.strptime(table[0][0],'%d %b %Y').date()
+            cells=table[0][1].split()
+            check(len(cells)==8)
+            vals=[float(cells[n]) for n in (0,1,3)]
+        elif provider=='BNP Paribas':
+            check(re.search(r'Fund Factsheet\s+'+currency+r' C, Capitalisation',text))
+            check('PERFORMANCE (CUMULATIVE OVER 5 YEARS) ('+currency+') (NET)' in text)
+            table=re.findall(r'Cumulative performance at ([\d.]+) \(%\)\s+YTD\s+1 Month\s+3 Months\s+6 Months\s+1 Year\s+2 Years[^\n]*\s+FUND\s+([^\n]+)',text)
+            check(len(table)==1)
+            stamp=dt.datetime.strptime(table[0][0],'%d.%m.%Y').date()
+            cells=table[0][1].split()
+            check(len(cells)==9)
+            vals=[float(cells[n]) for n in (1,2,4)]
+        elif provider=='Amundi':
             check(re.search('Devise de référence de la classe\\s+'+currency+r'\b',text))
             stamp=dt.datetime.strptime(re.search(r'\b\d\d/\d\d/20\d\d\b',text)[0],'%d/%m/%Y').date()
             part=text.split('Performances glissantes')[1].split('Performances calendaires')[0]
@@ -110,6 +145,7 @@ def extract(i, provider, currency, raw):
             section=text[m.end():].split('Calendar year')[0]
             check(re.search(r'1Y\s+3Y\s+5Y',section))
             vals=[None,None,float(re.search(r'\bETF\s+(-?[\d.]+)',section)[1])]
+    check(stamp.day==calendar.monthrange(stamp.year,stamp.month)[1])
     check(any(v is not None for v in vals))
     check(all(v is None or math.isfinite(v) and -100<v<1000 for v in vals))
     return stamp,vals
@@ -133,7 +169,7 @@ def main():
     today=dt.datetime.now(dt.timezone.utc).date()
     def one(args):
         i,p,c,u,*other=args
-        if p not in ['Amundi','iShares','DWS','State Street','Invesco','Global X']:return
+        if p not in ['Amundi','iShares','DWS','State Street','Invesco','Global X','VanEck','BNP Paribas','L&G']:return
         try:
             if p=='Amundi':
                 prefix='https://www.amundietf.fr/pdfDocuments/monthly-factsheet/'+i+'/FRA/FRA/'
