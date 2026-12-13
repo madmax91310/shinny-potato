@@ -47,6 +47,8 @@ export function processPass(previous,input,signal){
   for(const row of done.next.pending)health[row.source]=false
   if(signal?.aborted)return {...previous,state:{...previous.state,stopped:true}}
   next.state=step(next.state,{command:'continue',now:clock.qualified,claims,health})
+  next.checks??={}
+  next.checks[now]={at:clock.qualified,health}
   next.lastPass=now
   if(deny.attempts.length)throw Error('Livraison interdite')
   // La disponibilité est celle du modèle exportable. L'ouverture de l'écran

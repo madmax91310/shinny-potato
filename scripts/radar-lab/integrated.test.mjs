@@ -119,3 +119,12 @@ for(const [slug,scope] of [['titre','groupe'],['nouveau-titre','groupe'],['nouve
 assert.equal(new Set(reports.state.journal.map(r=>r.material)).size,2)
 assert.equal(selection(reports.state.journal,pressAt).cards.length,0)
 assert.equal(selection(reports.state.journal,reports.state.last).watch.length,1)
+import {coverage} from './coverage.mjs'
+const plan=Array.from({length:42},(_,i)=>({source:'status',now:tick(i).now,until:new Date(Date.parse(tick(i).now)+900000).toISOString()}))
+const absent=structuredClone(a)
+delete absent.checks[plan[2].now]
+const week=coverage(plan,absent)[0]
+assert.deepEqual(week.sources.status,{success:4,expected:7})
+assert.equal(week.covered,4)
+assert.equal(week.missed[1].reason,'passage absent')
+assert.throws(()=>coverage([...plan,plan[0]],a))
