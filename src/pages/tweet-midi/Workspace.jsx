@@ -224,6 +224,14 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const niveauActuelValide = !!observationA;
   const niveauActuelBValide = !!observationB;
   const records = useSelectedRecords(isAnniversaire ? [current.assetId, current.assetIdA, current.assetIdB] : [], runtime.records);
+  // Le tirage historique du créneau midi peut proposer un ETF. Toute publication
+  // passe désormais par la route dédiée, y compris depuis ce tirage aléatoire.
+  if (current.format === FORMATS.COMPARATIF_ETF) {
+    return <div><PageHeader title="Comparatif ETF" />
+      <Link className="workspace-button workspace-button--primary" to={'/comparatif-etf?subject=' + encodeURIComponent(current.themeId)}>Ouvrir ce comparatif ETF</Link>
+      <Button onClick={() => { handleSelectFormat(FORMATS.DILEMME); setCurrent(pickForSelection({ format: FORMATS.DILEMME, history: [] }).item) }}>Autre format</Button>
+    </div>
+  }
   const copyDisabled = !records.ready ||
     (isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide)));
 
@@ -314,7 +322,8 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                {SELECTOR_OPTIONS.map((opt) => (
+                {SELECTOR_OPTIONS.map((opt) => opt === FORMATS.COMPARATIF_ETF
+                  ? <Link key={opt} className="workspace-button workspace-button--secondary" to="/comparatif-etf">{FORMAT_LABELS[opt]}</Link> : (
                   <Button
                     key={opt}
                     type="button"

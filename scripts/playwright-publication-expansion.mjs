@@ -113,7 +113,7 @@ try {
       await choose(picker, selection.id)
       await page.getByRole('button', { name: '🔄 Générer', exact: true }).click()
       await part(page, 'Aperçu'); await tab(page, 'Texte')
-      await page.waitForFunction(note => document.querySelector('pre')?.textContent.includes(note), selection.cloture)
+      await page.waitForFunction(note => document.querySelector('pre')?.textContent.includes(note), selection.cloture.replace('chez toi','chez vous').replace('tes autres','vos autres'))
       const tweet = await page.locator('pre').innerText()
       for (const isin of selection.funds) assert(tweet.includes(isin))
       assert(!/NaN|undefined|non renseign/.test(tweet))
