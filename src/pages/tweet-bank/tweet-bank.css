@@ -159,3 +159,5 @@
 
 .tb-review input[type="date"], .tb-date-input { min-height: 44px; font-size: 16px; }
 .tb-review input[type="checkbox"] { width: 20px; height: 20px; }
+.tb-flags {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0}
+.tb-flags select {max-width:100%;border:1px solid currentColor;border-radius:.6rem;padding:.6rem;background:Canvas;color:CanvasText;font:inherit}

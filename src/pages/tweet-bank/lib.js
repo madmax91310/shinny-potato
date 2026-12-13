@@ -1,4 +1,4 @@
-import { matchesTweet } from '../../lib/tweet-discovery.js'
+import { matchesTweet, tweetThemes } from '../../lib/tweet-discovery.js'
 import { contentValidity, bankToday } from './validity.js'
 // Logique pure de la Banque de tweets — filtre/tri/cooldown, testable sans React. La persistance
 // (localStorage) vit dans App.jsx, pas ici : lire/écrire le navigateur n'est pas une fonction pure.
@@ -70,3 +70,35 @@ export function randomAvailableQuestion(questions, lastPub, random = Math.random
   const candidates = questions.filter(t => t.category === 'Question dimanche' && !isInCooldown(lastPub[t.id], today))
   return candidates.length ? candidates[Math.floor(random() * candidates.length)] : null
 }
+
+// Keep the full family's publication date even when a sibling is filtered out.
+// Evaluate all version predicates on the same text, including its current draft.
+export function selectBank(groups, drafts, filters, today) {
+  return groups.flatMap(group => {
+    const date = group.latestPublication
+    const resting = isInCooldown(date, today)
+    if ((filters.hideCooldown && resting) || (filters.unpublished && date)) return []
+    if (filters.state === 'rest' && !resting) return []
+    if (filters.state === 'reuse' && !date) return []
+    if (filters.archiveView === 'versions' && group.variants.length < 2 &&
+        !group.variants.some(v => v.xHistory?.length > 1)) return []
+    const variants = group.variants.filter(v => {
+      const ready = v.copyReady && !resting
+      if (['ready', 'reuse'].includes(filters.state) && !ready) return false
+      if (filters.state === 'review' && v.copyReady) return false
+      if (filters.outside && v.category === 'Question dimanche') return false
+      if (filters.topic && !tweetThemes(v).includes(filters.topic)) return false
+      if (filters.favorite && !drafts[v.id]?.favorite) return false
+      if (filters.first && (!drafts[v.id]?.first || v.last_published || v.xHistory?.length)) return false
+      return filterAndSortTweets([v], {}, {
+        ...filters, archiveView: filters.archiveView === 'versions' ? '' : filters.archiveView,
+        hideCooldown: false, unpublished: false, sortByAge: false,
+      }).length > 0
+    })
+    return variants.length ? [{...group, variants}] : []
+  }).sort((a,b) => filters.sortByAge ? a.latestPublication.localeCompare(b.latestPublication)
+    || String(a.id).localeCompare(String(b.id), 'fr', {numeric:true}) : 0)
+}
+
+// Preserve the stored category and existing calendar links; rename its visible label.
+export const categoryLabel = category => category === 'Guide ETF' ? 'Guides pratiques' : category === 'Storytelling' ? 'Récit personnel' : category
