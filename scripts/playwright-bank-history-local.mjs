@@ -38,7 +38,8 @@ for (const width of [375,390,1366]) {
     await panel.getByText('Sauvegarder et charger (2)').click()
     const backup=await save
     assert.equal(await backup.failure(),null)
-    await page.getByLabel('Origine',{exact:true}).selectOption('recovered')
+    await page.locator('summary').filter({hasText:/^Origine ·/}).click()
+    await page.getByRole('group',{name:'Origine',exact:true}).locator('[data-option][data-value="recovered"]').click()
     await page.getByLabel('Meilleures performances').check()
     assert.deepEqual(await ids(),['recovered:100000000000000002','recovered:100000000000000001'])
     await cards.last().getByRole('button',{name:/Copier l’original/}).click()

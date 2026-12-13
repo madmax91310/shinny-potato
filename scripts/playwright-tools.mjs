@@ -73,6 +73,7 @@ const latestMonth = id => {
 };
 import { fmtEUR as fmtHistoryPrice, fmtPct as fmtHistoryPct } from '../src/pages/investment-calculator/lib.js';
 import { TWEETS } from '../src/pages/tweet-bank/data.js';
+import { contentValidity } from '../src/pages/tweet-bank/validity.js';
 import { EDITORIAL_CASES as CASES } from "../src/data/editorial-cases.js";
 
 const PORT = Number(process.env.PLAYWRIGHT_TOOLS_PORT ?? 4310);
@@ -841,6 +842,8 @@ async function testTweetBank(page) {
   await page.waitForTimeout(150);
   const cooldownCount = (await page.locator(".tb-summary-num").allInnerTexts())[1];
   const badge = await page.locator(`[data-tweet-id="${markedId}"] .tb-pub-badge.cooldown`).count();
+  // Restore the date before checking copy eligibility across the other filters.
+  await page.locator(`[data-tweet-id="${markedId}"]`).getByRole("button", {name:"Effacer la date", exact:true}).click();
   let ok = Number(totalBefore) === TWEETS.length && Number(cooldownCount) === before + 1 && badge === 1;
   const datedCard = page.locator('[data-tweet-id="43"]');
   const copyButton = datedCard.getByRole('button', {name:'📋 Copier', exact:true});
@@ -872,7 +875,13 @@ async function testTweetBank(page) {
     const actual=await card.locator('.tb-tweet-text').inputValue();
     const item=pedagogy.find(item=>item.text===actual);
     ok &&= Boolean(item?.sources?.length) && (await card.locator('.tb-sources a').count()) === item.sources.length;
-    await card.locator('.tb-tweet-actions button').first().click();
+    const copy = card.getByRole('button', {name:'📋 Copier', exact:true});
+    // A personal account may be classified as educational and still require an update.
+    if (!contentValidity(item, undefined, referenceDate).ready) {
+      ok &&= await copy.isDisabled() && await card.locator('.tb-review').isVisible();
+      continue;
+    }
+    await copy.click();
     ok &&= (await page.evaluate(()=>window.__pedagogyCopied)) === actual;
   }
   await page.setViewportSize({width:390,height:844});

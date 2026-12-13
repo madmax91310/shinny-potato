@@ -1,3 +1,4 @@
+import BankChoice from './BankChoice.jsx'
 import { metrics,metric,relevant } from './selection.js'
 import LocalHistory from './LocalHistory.jsx'
 import { score, uniquePosts } from './history.js'
@@ -38,25 +39,25 @@ export default function BankFilters({ profile, sunday, filters, set, archives, t
       <div className="tb-controls">
         {!sunday && <>
           <div className="tb-flags">
-            <select aria-label="Origine" value={filters.origin} onChange={e=>set({origin:e.target.value,subtopic:''})}>
+            <BankChoice aria-label="Origine" value={filters.origin} onChange={e=>set({origin:e.target.value,subtopic:''})}>
               <option value="initial">Banque initiale</option><option value="recovered">Anciens tweets récupérés</option><option value="all">Toutes les origines</option>
-            </select>
-            {winners ? <label>Classer par <select aria-label="Indicateur" value={filters.metric} onChange={e=>set({metric:e.target.value})}>
+            </BankChoice>
+            {winners ? <BankChoice aria-label="Indicateur" value={filters.metric} onChange={e=>set({metric:e.target.value})}>
               {Object.entries(metrics).map(([key,label])=><option key={key} value={key}>{label} ({candidates.filter(p=>metric(p,key)!=null).length})</option>)}
-            </select></label> : <label><input type="checkbox" checked={!!filters.best} onChange={e=>set({best:e.target.checked})}/> Meilleures performances</label>}
+            </BankChoice> : <label><input type="checkbox" checked={!!filters.best} onChange={e=>set({best:e.target.checked})}/> Meilleures performances</label>}
           </div>
           {winners && <p>Vues et réponses reçues sont distinctes. Les chiffres inconnus sont exclus du tri. Taux = 100 × (J’aime + reposts + réponses) / vues. Prudence sous 100 vues.</p>}
           <details className="tb-history">
             <summary>Publication, période et sous-thèmes</summary>
             <div className="tb-flags">
               <label><input type="checkbox" checked={!!filters.once} onChange={e=>set({once:e.target.checked})}/> Une publication X connue</label>
-              <select aria-label="Dernière publication" value={filters.age || ''} onChange={e=>set({age:e.target.value})}>
+              <BankChoice aria-label="Dernière publication" value={filters.age || ''} onChange={e=>set({age:e.target.value})}>
                 <option value="">Toute ancienneté</option>{[3,6,12].map(m=><option key={m} value={m}>Au moins {m} mois</option>)}
-              </select>
+              </BankChoice>
               <label>Mois sur X <input type="month" value={filters.period || ''} onChange={e=>set({period:e.target.value})}/></label>
-              <select aria-label="Sous-thème" value={filters.subtopic || ''} onChange={e=>set({subtopic:e.target.value})}>
-                <option value="">Tous les sous-thèmes</option>{subs.sort().map(t=><option key={t}>{t}</option>)}
-              </select>
+              <BankChoice aria-label="Sous-thème" value={filters.subtopic || ''} onChange={e=>set({subtopic:e.target.value})}>
+                <option value="">Tous les sous-thèmes</option>{subs.sort().map(t=><option key={t} value={t}>{t}</option>)}
+              </BankChoice>
             </div>
           </details>
           <LocalHistory profile={profile} items={items} archives={archives} replace={replace}/>
@@ -72,13 +73,13 @@ export default function BankFilters({ profile, sunday, filters, set, archives, t
         />
         {!sunday && <div className="tb-flags">
           <button type="button" className="tb-chip" onClick={() => set({best:false,once:false,age:'',subtopic:'',period:'',state:'ready',outside:true,category:null,month:null,format:null,theme:null,topic:'',favorite:false,first:false,search:'',archiveView:'',unpublished:false,hideCooldown:false})}>Prêts hors dimanche</button>
-          <select aria-label="Disponibilité" value={filters.state || ''} onChange={e => set({state:e.target.value})}>
+          <BankChoice aria-label="Disponibilité" value={filters.state || ''} onChange={e => set({state:e.target.value})}>
             <option value="">Tous les états</option><option value="ready">Prêts</option><option value="rest">En repos</option>
             <option value="selected">Sélectionnés</option><option value="update">À actualiser</option><option value="confirm">À confirmer</option><option value="review">À revoir</option><option value="reuse">Réutilisables après publication</option>
-          </select>
-          <select aria-label="Sujet" value={filters.topic || ''} onChange={e => set({topic:e.target.value})}>
-            <option value="">Tous les thèmes</option>{Object.keys(THEMES).map(t => <option key={t}>{t}</option>)}
-          </select>
+          </BankChoice>
+          <BankChoice aria-label="Sujet" value={filters.topic || ''} onChange={e => set({topic:e.target.value})}>
+            <option value="">Tous les thèmes</option>{Object.keys(THEMES).map(t => <option key={t} value={t}>{t}</option>)}
+          </BankChoice>
           {Object.entries({outside:'Hors dimanche',favorite:'Favoris locaux',first:'Inédits confirmés'}).map(([key,label]) =>
             <label key={key}><input type="checkbox" checked={!!filters[key]} onChange={e => set({[key]:e.target.checked})} /> {label}</label>)}
         </div>}

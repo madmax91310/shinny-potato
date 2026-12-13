@@ -1,3 +1,4 @@
+import BankChoice from './BankChoice.jsx'
 import { forwardRef, lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { notifyPublication } from '../../design-system/publicationActions.js'
 import { contentValidity, renderBankCopy, bankToday, reviewPolicy } from './validity.js'
@@ -275,9 +276,9 @@ function Classification({tweet,draft,save}) {
     <summary>{current || suggested || 'Thème à préciser'}{sub ? ' · '+sub : ''} · classement</summary>
     <p>Suggestion · {suggested || 'à préciser'} {tweet.proposedDetail} · {categoryLabel(tweet.category)}. Les formats et la catégorie d’origine sont conservés.</p>
     <div className="tb-flags">
-      <select aria-label="Thème principal" value={topic} onChange={e=>setTopic(e.target.value)}>
-        <option value="">À préciser</option>{Object.keys(THEMES).map(t=><option key={t}>{t}</option>)}
-      </select>
+      <BankChoice aria-label="Thème principal" value={topic} onChange={e=>setTopic(e.target.value)}>
+        <option value="">À préciser</option>{Object.keys(THEMES).map(t=><option key={t} value={t}>{t}</option>)}
+      </BankChoice>
       <input aria-label="Sous-thème" placeholder="Sous-thème" maxLength={70} value={detail} onChange={e=>setDetail(e.target.value)}/>
       <button className="tb-chip" onClick={()=>save({topic,subtopic:detail.trim()})}>Appliquer le classement</button>
       <button className="tb-chip" onClick={()=>{

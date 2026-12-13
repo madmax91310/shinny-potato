@@ -1,3 +1,4 @@
+import BankChoice from './BankChoice.jsx'
 import { useState } from 'react'
 import { normalizeText } from '../../lib/tweet-discovery.js'
 import { applyHistory, previewHistory, score } from './history.js'
@@ -67,10 +68,10 @@ export default function LocalHistory({profile,items, replace, archives}) {
       <div className="tb-flags">
         <input aria-label="Recherche dans le lot" placeholder="Rechercher dans le lot" value={query} onChange={e=>search(e.target.value)}/>
         <input aria-label="Période du lot" type="month" value={month} onChange={e=>period(e.target.value)}/>
-        <select aria-label="Format du lot" value={format} onChange={e=>chooseFormat(e.target.value)}>
+        <BankChoice aria-label="Format du lot" value={format} onChange={e=>chooseFormat(e.target.value)}>
           <option value="">Tous les formats du lot</option>
-          {[...new Set(preview.map(p=>p.row.format))].map(f=><option key={f}>{f}</option>)}
-        </select>
+          {[...new Set(preview.map(p=>p.row.format))].map(f=><option key={f} value={f}>{f}</option>)}
+        </BankChoice>
       </div>
       <div className="tb-flags"><button className={'tb-chip'+(tab==='all'?' active':'')} onClick={()=>setTab('all')}>Tout parcourir ({preview.length})</button>{Object.entries(labels).map(([k,label])=><button key={k} className={'tb-chip'+(tab===k?' active':'')} onClick={()=>{setTab(k);more(20)}}>{label} ({preview.filter(p=>p.kind===k).length})</button>)}</div>
       <p>{rows.length} résultats · {selected.size} retenus au total</p>
