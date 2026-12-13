@@ -240,7 +240,7 @@ try {
   const subject = page.getByLabel('Sujet', { exact: true })
   const copy = page.getByRole('button', { name: 'Copier le tweet', exact: true })
   const editor = page.getByLabel('Texte modifiable')
-  const year = page.getByLabel(/Année de départ/)
+  const year = page.getByRole('group', { name: 'Année de départ', exact: true })
   const dir = process.env.FRANCE_OUT
   if (dir) await mkdir(dir, { recursive: true })
   const samples = process.env.FRANCE_FAST
@@ -322,14 +322,14 @@ try {
     }
   }
   await choose(subject, 'N05')
-  await page.getByLabel('Indicateur', { exact: true }).selectOption('Médiane brute')
+  await choose(page.getByLabel('Indicateur', { exact: true }), 'Médiane brute')
   await variant(scenario('N05', { mode: 'Médiane brute' }), 'N05-brut')
-  await page.getByLabel('Indicateur', { exact: true }).selectOption('Médiane nette')
+  await choose(page.getByLabel('Indicateur', { exact: true }), 'Médiane nette')
   await choose(subject, 'N08')
-  await year.selectOption('2004')
-  await page.getByLabel('Année de fin').selectOption('2018')
+  await choose(year, '2004')
+  await choose(page.getByRole('group', { name: 'Année de fin', exact: true }), '2018')
   await variant(edition(get('N08'), 2004, 2018), 'N08-2004-2018')
-  await page.getByLabel('Année de fin').selectOption('2024')
+  await choose(page.getByRole('group', { name: 'Année de fin', exact: true }), '2024')
   for (const [code, defs] of Object.entries(scenarios)) {
     await choose(subject, code)
     await page.getByText('Modifier la simulation').click()
@@ -350,7 +350,7 @@ try {
   }
   await choose(subject, get('E06').id)
   await page.getByText('Comparer deux années').click()
-  await year.selectOption('2015')
+  await choose(year, '2015')
   await variant(edition(get('E06'), 2015, 2024, { history: true }), 'E06-2015-2024')
   await page.getByText('Revenir à la fiche').click()
   await page.goto(url + '?sujet=bills-on-time&design=illustrated')
@@ -383,7 +383,7 @@ try {
     await choose(subject, code)
     const item = get(code)
     for (const start of [item.years.at(-2), item.years[0], item.years[2]]) {
-      await year.selectOption(String(start))
+      await choose(year, String(start))
     }
     const final = edition(item, item.years[2])
     await page.locator('.hh-scope a[download$="-' + final.period.replace('–', '-') + '.png"]').waitFor()
@@ -391,7 +391,7 @@ try {
     assert((await page.evaluate(() => window.art)).includes(final.period))
   }
   await editor.fill('Mon brouillon')
-  await year.selectOption('2015')
+  await choose(year, '2015')
   await page.reload()
   await editor.waitFor()
   assert.equal(await editor.inputValue(), 'Mon brouillon')

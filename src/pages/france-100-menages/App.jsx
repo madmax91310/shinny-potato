@@ -289,26 +289,35 @@ export default function HouseholdApp() {
         }
       >
         <div className="hh-controls tool-settings">
-          <div className="hh-filters">
-            <label>
-              Catégorie
-              <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="">Toutes</option>
+          <SettingsDetails
+            title="Catégorie et suivi"
+            summary={
+              (category || 'Toutes') +
+              ' · ' +
+              ({ new: 'Non publiés', stars: 'Favoris', done: 'Publiés' }[filter] ?? 'Tous')
+            }
+          >
+            <div className="hh-filters">
+              <ChoicePicker
+                aria-label="Catégorie"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">Toutes les catégories</option>
                 {categories.map((c) => (
-                  <option key={c}>{c}</option>
+                  <option value={c} key={c}>
+                    {c}
+                  </option>
                 ))}
-              </select>
-            </label>
-            <label>
-              Suivi
-              <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                <option value="">Tous</option>
+              </ChoicePicker>
+              <ChoicePicker aria-label="Suivi" value={filter} onChange={(e) => setFilter(e.target.value)}>
+                <option value="">Tous les sujets</option>
                 <option value="new">Non publiés</option>
                 <option value="stars">Favoris</option>
                 <option value="done">Publiés</option>
-              </select>
-            </label>
-          </div>
+              </ChoicePicker>
+            </div>
+          </SettingsDetails>
           <div className="hh-subject">
             Sujet
             <ChoicePicker
@@ -334,23 +343,24 @@ export default function HouseholdApp() {
                     onChange: (e) => change({ ...config, [k]: e.target.value }),
                   }
                   return (
-                    <label key={k}>
+                    <div key={k}>
                       {field.label}
                       {field.choices ? (
-                        <select {...props}>
+                        <ChoicePicker aria-label={field.label} {...props}>
                           {Object.entries(field.choices).map(([id, label]) => (
                             <option key={id} value={id}>
                               {label}
                             </option>
                           ))}
-                        </select>
+                        </ChoicePicker>
                       ) : (
                         <input
+                          aria-label={field.label}
                           inputMode={field.min < 0 ? 'text' : field.integer ? 'numeric' : 'decimal'}
                           {...props}
                         />
                       )}
-                    </label>
+                    </div>
                   )
                 })}
               </div>
@@ -358,18 +368,20 @@ export default function HouseholdApp() {
             </details>
           )}
           {metrics[code] && (
-            <label>
+            <div className="hh-choice">
               Indicateur
-              <select
+              <ChoicePicker
                 aria-label="Indicateur"
                 value={config.mode ?? metrics[code][0]}
                 onChange={(e) => change({ ...config, mode: e.target.value })}
               >
                 {metrics[code].map((m) => (
-                  <option key={m}>{m}</option>
+                  <option value={m} key={m}>
+                    {m}
+                  </option>
                 ))}
-              </select>
-            </label>
+              </ChoicePicker>
+            </div>
           )}
           {comparisons[code] && (
             <button
@@ -387,9 +399,11 @@ export default function HouseholdApp() {
           ) : (
             years && (
               <>
-                <label>
+                <div className="hh-choice">
                   Année de départ
-                  <select
+                  <ChoicePicker
+                    aria-label="Année de départ"
+                    key={code + '-start'}
                     value={start}
                     onChange={(e) => {
                       const start = Number(e.target.value),
@@ -399,13 +413,17 @@ export default function HouseholdApp() {
                     }}
                   >
                     {years.slice(0, -1).map((y) => (
-                      <option key={y}>{y}</option>
+                      <option value={y} key={y}>
+                        {y}
+                      </option>
                     ))}
-                  </select>
-                </label>
-                <label>
+                  </ChoicePicker>
+                </div>
+                <div className="hh-choice">
                   Année de fin
-                  <select
+                  <ChoicePicker
+                    aria-label="Année de fin"
+                    key={code + '-finish-' + start}
                     value={finish}
                     onChange={(e) => {
                       change(config, { start, finish: Number(e.target.value) })
@@ -415,10 +433,12 @@ export default function HouseholdApp() {
                     {years
                       .filter((y) => y > start)
                       .map((y) => (
-                        <option key={y}>{y}</option>
+                        <option value={y} key={y}>
+                          {y}
+                        </option>
                       ))}
-                  </select>
-                </label>
+                  </ChoicePicker>
+                </div>
               </>
             )
           )}

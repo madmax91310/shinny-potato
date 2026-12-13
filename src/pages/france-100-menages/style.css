@@ -15,7 +15,6 @@
   font-weight: 600;
   font-size: 14px;
 }
-.hh-scope select,
 .hh-scope textarea {
   display: block;
   width: 100%;
@@ -238,8 +237,7 @@
   gap: 12px;
   margin: 12px 0;
 }
-.hh-scope .hh-tune input,
-.hh-scope .hh-tune select {
+.hh-scope .hh-tune input {
   width: 100%;
   display: block;
   min-height: 44px;
@@ -250,6 +248,22 @@
   color: inherit;
   background: transparent;
 }
-.hh-scope .hh-tune label {
+.hh-scope .hh-tune > div > div,
+.hh-choice {
   min-width: 0;
+}
+
+.hh-choice {
+  width: 100%;
+}
+.hh-choice .choice-picker-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+  max-height: 172px;
+}
+.hh-filters {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hh-scope .hh-filters .choice-picker-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+  max-height: none;
 }
