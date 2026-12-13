@@ -1,6 +1,6 @@
 # Coulisses des indices · recette du 13 décembre 2026
 
-Base master `d1788ac`, route `/tweets-factsheets`. La pièce jointe reçue contenait le cahier des charges seul. La comparaison des couleurs, de la police et des proportions avec l’image A reste à faire. Le comparatif porte sur les exports réels avant et après modification, en convention et devise d’origine.
+Base master `d1788ac`, route `/tweets-factsheets`. La maquette A reçue après la première proposition a été comparée visuellement au téléchargement du MSCI World en euros. Le titre, les deux lignes du sous-titre, le badge horizontal, les dimensions des cartes, la palette et les marques sur fond menthe ont été repris. La famille Outfit locale est une approximation typographique, la police d’origine n’étant pas identifiée. Les pictogrammes sont dessinés par le canevas. Seules les marques inversées conservent un support pour le contraste. Le comparatif porte sur les exports réels avant et après modification, en convention et devise d’origine.
 
 ## Résultats
 
@@ -8,9 +8,9 @@ Base master `d1788ac`, route `/tweets-factsheets`. La pièce jointe reçue conte
 - Les 52 séries sont celles des indices. Aucune série de performance propre à un ETF ni performance annualisée à 5 ou 10 ans renseignée dans ces fiches. Ces branches sont testées sur des exemples synthétiques. Le FTSE China 50 fournit cinq positions. Les 51 autres fiches fournissent dix lignes, parfois plusieurs pour la même société.
 - Pour le classement indépendant par émetteur, sept indices disposent d’une composition directe exploitable, datée séparément. 26 classements proviennent d’approximations par des fonds et 19 sont indisponibles. L’outil conserve ces restrictions. Les totaux des lignes publiées restent distincts des classements agrégés.
 - Les quatre sujets sans tweet ni historique sont CAC 40, Dow Jones Industrial Average, DAX et MSCI Korea. Le graphique de composition, ses sources et ses contrôles sont conservés.
-- 208 emplacements de logos pour 109 ressources distinctes. Neuf nouveaux fichiers avec URL et empreinte dans additionalLogos.json. Les alias sont limités à chaque fiche. Les tests simulent aussi des fichiers absents, corrompus ou lents.
+- 208 emplacements de logos pour 109 ressources distinctes. Neuf PNG avec URL et empreinte dans additionalLogos.json et quatre variantes SVG pour Amazon, Nvidia, Toyota et Alphabet documentées dans public/asset-art/coulisses/sources.md. Les alias sont limités à chaque fiche. Les tests simulent aussi des fichiers absents, corrompus ou lents.
 - Vérification Chromium à 1 280 px sur toutes les combinaisons, puis changements rapides, zoom et nouvelle copie et export du World net EUR à 375 px. Contrôles de dimensions, de chevauchement, de poids et d’années dans le canevas, y compris les exemples synthétiques à historique court et long. Inspection visuelle par échantillon, dont le World en pleine définition et les noms longs. La galerie est testée à 375 px pour les 174 choix en mémoire sans ressource externe. L’ouverture directe par file:// est bloquée dans ce Chromium.
-- Comparaison de six exports de master avec les nouveaux téléchargements pour MSCI World, Nasdaq-100, MSCI World Health Care, FTSE EPRA Nareit Developed Dividend+, FTSE China 50 et S&P 500 Equal Weight.
+- Comparaison de six exports de master avec les nouveaux téléchargements pour MSCI World, Nasdaq-100, MSCI World Health Care, FTSE EPRA Nareit Developed Dividend+, FTSE China 50 et S&P 500 Equal Weight. Une paire supplémentaire compare la première proposition à la révision du MSCI World en EUR.
 
 ## Contrôles de sources
 
@@ -25,7 +25,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium INDEX_TEST_BASE_URL=http:/
 node scripts/gallery-coulisses.mjs chemin/vers/anciens-png
 ```
 
-Le second script lit les captures et les copies dans test-artifacts/coulisses. Le dossier facultatif contient les PNG de référence nommés par identifiant de fiche. Les livrables autonomes sont fournis avec la demande de revue.
+Le second script lit les captures et les copies dans test-artifacts/coulisses. Le dossier facultatif contient les PNG de référence nommés par identifiant de fiche. Le fichier facultatif world-EUR.png ajoute le rendu en euros de la première proposition. Les livrables autonomes sont fournis dans la conversation.
 
 ## Inventaire vérifié
 

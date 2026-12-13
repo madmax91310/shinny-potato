@@ -41,7 +41,7 @@ export async function verifyReliefLogos(browser, base) {
           for(const b of boxes){
             if(b.l<0||b.r>canvas.width||b.t<0||b.b>canvas.height)throw new Error('Clipped '+s.id+' '+b.text)
             for(const image of imageBoxes)if(Math.min(b.r,image.r)-Math.max(b.l,image.l)>1&&Math.min(b.b,image.b)-Math.max(b.t,image.t)>1)throw new Error('Logo overlaps text '+s.id+' '+b.text)
-            if(b.text.startsWith('−')&&b.color!=='#b52237')throw new Error('Negative return colour')
+            if(b.text.startsWith('−')&&b.color!=='#d52e32')throw new Error('Negative return colour')
           }
           for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(Math.min(a.r,b.r)-Math.max(a.l,b.l)>1&&Math.min(a.b,b.b)-Math.max(a.t,b.t)>1)throw new Error('Overlap '+s.id+' '+a.text+' / '+b.text)}
           count++

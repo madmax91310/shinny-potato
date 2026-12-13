@@ -37,7 +37,18 @@ for (const base of SHEETS.filter(s => !s.compositionOnly)) {
     }
   }
 }
-if (comparisons.length) writeFileSync(dir+'/comparatif.html',html('Avant et après',`<p>Exports de l’application à données et options d’origine identiques. La maquette externe n’était pas jointe.</p>${comparisons.sort((a,b)=>Number(b.includes('MSCI World ·'))-Number(a.includes('MSCI World ·'))).join('')}`))
+const previousWorld = `${process.argv[2]}/world-EUR.png`
+if (comparisons.length) {
+  comparisons.sort((a,b) => Number(b.includes('MSCI World ·')) - Number(a.includes('MSCI World ·')))
+  if (existsSync(previousWorld)) {
+    const world = records.find(r => r.key === 'world_native_EUR')
+    comparisons.unshift(`<h2>MSCI World · EUR</h2><section>
+      <figure><figcaption>Première proposition</figcaption><img src="data:image/png;base64,${readFileSync(previousWorld, 'base64')}"></figure>
+      <figure><figcaption>Après réception de la maquette A</figcaption><img src="data:image/png;base64,${images[world.digest]}"></figure>
+      </section>`)
+  }
+  writeFileSync(dir+'/comparatif.html',html('Avant et après',`<p>Chaque paire présente les exports réels à données et options identiques. La version révisée suit la maquette A fournie pour le MSCI World.</p>${comparisons.join('')}`))
+}
 const count = new Set(records.map(r=>r.id)).size
 writeFileSync(dir+'/galerie.html',html('Coulisses des indices',`
 <p>${count} fiches · ${records.length} combinaisons testées · ${Object.keys(images).length} PNG distincts. Certaines options reprennent la devise ou les dividendes d’origine.</p>

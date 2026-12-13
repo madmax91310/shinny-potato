@@ -1,0 +1,6 @@
+- Outfit variable latin, @fontsource-variable/outfit 5.3.1, SIL OFL 1.1 (Outfit-OFL.txt).
+- Nvidia horizontal, symbole n24-nvidia-logo de https://www.nvidia.com/en-us/ extrait le 13 décembre 2026.
+- Amazon, https://commons.wikimedia.org/wiki/File:Amazon_logo.svg (version noire et orange).
+- Fichiers PNG et empreintes dans src/pages/factsheet-tweets/additionalLogos.json.
+- Alphabet, https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg
+- Toyota, https://commons.wikimedia.org/wiki/File:Toyota_EU.svg

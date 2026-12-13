@@ -11,6 +11,9 @@ export function companyLogoIdentity(sheet, name, securities) {
     return {id:ids[0], ...registry.companies[ids[0]]}
   }
   const id = registry.bySheet[sheet.id]?.[name] ?? extra.bySheet[sheet.id]?.[name]
+  // Horizontal marks are specific to the mint panel. The ISIN lookup above
+  // keeps the original assets for the composition chart.
+  if (['amazon', 'nvidia', 'alphabet', 'toyota'].includes(id)) return { id, file: `coulisses/${id}.svg`, support: 'light' }
   return id ? {id, ...(registry.companies[id] ?? extra.companies[id])} : null
 }
 export async function companyLogo(sheet, name, securities) {

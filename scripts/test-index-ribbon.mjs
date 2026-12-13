@@ -53,7 +53,7 @@ try {
       if (labels.filter(t => t === 'Épargnant Libre').length !== 1) throw new Error('Signature')
       if (/COULISSES|ISIN|…|Pas un conseil|Source\s*:/i.test(annotation)) throw new Error(`Unwanted copy ${id}`)
       if (!normalized.includes(normalize(sheet.index ?? sheet.title))) throw new Error(`Missing title ${id}`)
-      if (sheet.constituents != null && (!labels.some(label => normalize(label) === normalize(sheet.constituents.toLocaleString('fr-FR'))) || !labels.includes('titres'))) throw new Error(`Wrong count ${id}`)
+      if (sheet.constituents != null && !labels.some(label => normalize(label) === normalize(sheet.constituents.toLocaleString('fr-FR') + ' titres'))) throw new Error(`Wrong count ${id}`)
       for (const [year, value] of sheet.returns) if (!labels.includes(String(year)) || !labels.includes(fmt(value, true))) throw new Error(`Changed return ${id}: ${year} / ${fmt(value, true)}; ${labels.join(" | ")}`)
       for (const heading of [...(sheet.countries.length ? ['PAYS'] : []), ...(sheet.sectors.length ? ['SECTEURS'] : []), ...(sheet.holdings.length ? ['ENTREPRISES'] : []), ...(sheet.returns.length ? ['PERFORMANCES ANNUELLES'] : [])]) if (!labels.some(label => label === heading || (heading === 'PERFORMANCES ANNUELLES' && label.startsWith(heading)))) throw new Error(`Missing block ${id}`)
       for (const rows of [sortedRows(sheet.countries).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4), sortedRows(sheet.sectors).slice(0, 4), sortedRows(sheet.holdings).slice(0, 4)]) {
@@ -63,6 +63,15 @@ try {
       const background = canvas.getContext('2d').getImageData(0, 0, 1, 1).data
       if (background[0] < 240 || background[1] < 230 || background[2] < 200 || background[2] > background[0]) throw new Error('Missing ivory background')
       if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error(`Wrong dimensions ${id}: ${canvas.height}`)
+      if (id === 'world') {
+        const ctx = canvas.getContext('2d')
+        for (const [x, y, expected] of [[35, 360, '#ffe6d9'], [35, 640, '#ecdefd'], [35, 910, '#ddf8e4'], [35, 1170, '#ffe8db']]) {
+          const rgb = ctx.getImageData(x, y, 1, 1).data.slice(0, 3)
+          if ('#' + Array.from(rgb, v => v.toString(16).padStart(2, '0')).join('') !== expected) throw new Error('Palette A ' + y)
+        }
+        if (!ctx.font.includes('Coulisses') || !document.fonts.check('800 40px Coulisses')) throw new Error('Police indisponible')
+        if (!labels.includes('Grandes et moyennes entreprises') || !labels.includes('de 23 pays développés')) throw new Error('Sous-titre World')
+      }
       await window.saveIndex({ id, png: canvas.toDataURL(), labels })
       count++
     }

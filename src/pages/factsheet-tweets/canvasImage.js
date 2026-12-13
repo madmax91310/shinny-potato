@@ -122,26 +122,75 @@ export function logoSupport(ctx, image, name, x, y, size) {
   }
   ctx.restore()
 }
-const plum = '#2c142b'
-function card(ctx, x, y, w, h, color) {
+const plum = '#2b0d3d'
+let typeface
+function loadTypeface() {
+  if (!typeface) {
+    const url = `${import.meta.env.BASE_URL}asset-art/coulisses/outfit.woff2`
+    const face = new FontFace('Coulisses', `url("${url}")`, { weight: '100 900' })
+    typeface = face.load().then(font => document.fonts.add(font)).catch(() => {
+      typeface = null
+      // Keep exports usable if the local font cannot be decoded.
+    })
+  }
+  return typeface
+}
+
+function card(ctx, x, y, w, h, color, radius = 30) {
   ctx.save()
-  ctx.shadowColor = '#511f361c'
-  ctx.shadowBlur = 12
+  ctx.shadowColor = '#47263022'
+  ctx.shadowBlur = 10
   ctx.shadowOffsetY = 5
   ctx.fillStyle = color
   ctx.beginPath()
-  ctx.roundRect(x, y, w, h, 32)
+  ctx.roundRect(x, y, w, h, radius)
   ctx.fill()
   ctx.restore()
 }
 
-// Prefer intact words. Wrap unusually long identifiers only as a last resort.
-function label(ctx, text, width, maxSize, height) {
+// Positions are optical centres of capital letters. Accents and descenders
+// can extend beyond them without changing the baseline of adjacent cells.
+function caption(ctx, text, x, y, width, maxSize, weight, options = {}) {
+  const { align = 'center', color = plum, rows = 1, height = Infinity } = options
   for (let size = maxSize; size >= 12; size--) {
-    const b = block(ctx, text, width, size, 700)
-    if (b.height <= height && (size <= 23 || text.split(/\s/).every(word => ctx.measureText(word).width <= width))) return b
+    ctx.font = `${weight} ${size}px Coulisses, Arial, sans-serif`
+    const words = text.split(/\s+/)
+    if (words.some(word => ctx.measureText(word).width > width) && size > 22) continue
+    const parts = rows === 1 ? [text] : lines(ctx, text, width)
+    ctx.textBaseline = 'alphabetic'
+    const metrics = parts.map(line => ctx.measureText(line))
+    const step = Math.max(size * 1.08, ...metrics.slice(1).map((m, i) =>
+      m.actualBoundingBoxAscent + metrics[i].actualBoundingBoxDescent + 2))
+    if (parts.length > rows || metrics.some(m => m.width > width) ||
+        (parts.length - 1) * step + size > height) continue
+    ctx.textAlign = align
+    ctx.fillStyle = color
+    const baseline = y + ctx.measureText('H').actualBoundingBoxAscent / 2 - (parts.length - 1) * step / 2
+    parts.forEach((line, i) => ctx.fillText(line, x, baseline + i * step))
+    return
   }
   throw new Error(`Libellé trop long : ${text}`)
+}
+
+function brand(ctx, image, name, x, y) {
+  if (!image) {
+    caption(ctx, companyInitials(name), x, y, 150, 44, 800)
+    return
+  }
+  const dark = image.dataset.support === 'dark'
+  const limit = image.src.endsWith('.svg') ? Infinity : 1
+  const factor = Math.min(limit, (image.src.endsWith('/amazon.svg') ? 168 : 186) / image.width, (dark ? 60 : 74) / image.height)
+  const w = image.width * factor, h = image.height * factor
+  // Only reversed marks need a contrasting background.
+  if (dark) {
+    ctx.fillStyle = '#202442'
+    ctx.beginPath()
+    ctx.roundRect(x - w/2 - 9, y - h/2 - 7, w + 18, h + 14, 12)
+    ctx.fill()
+  }
+  // The single-colour Apple mark uses the same purple as the pictograms.
+  if (image.src.endsWith('/apple.svg')) ctx.filter = 'brightness(0) invert(14%) sepia(45%) saturate(3550%) hue-rotate(258deg)'
+  ctx.drawImage(image, x - w/2, y - h/2, w, h)
 }
 
 export function yearGrid(returns) {
@@ -163,77 +212,75 @@ export async function renderFactsheetImage(sheet) {
   const [flags, logos] = await Promise.all([
     Promise.all(countries.map(([name]) => countryFlag(name))),
     Promise.all(holdings.map(([name]) => companyLogo(sheet, name))),
+    loadTypeface(),
   ])
   const bands = [
-    ['PAYS', '#ffd6bd', countries, countryName, (i,x,y) => drawFlag(ctx, flags[i], x-48, y-38, 96, 76)],
-    ['SECTEURS', '#e7dcfa', sectors, name => displayLabel(sectorLabel(name)), (i,x,y) => drawSector(ctx, sectorLabel(sectors[i][0]), x-41, y-41, 82)],
-    ['ENTREPRISES', '#ccf1e2', holdings, sheet.compositionOnly ? compositionCompanyLabel : imageCompanyLabel, (i,x,y) => logoSupport(ctx, logos[i], holdings[i][0], x-42, y-42, 84)],
+    ['PAYS', '#ffe6d9', countries, countryName, (i,x,y) => drawFlag(ctx, flags[i], x-60, y-43, 120, 86)],
+    ['SECTEURS', '#ecdefd', sectors, name => displayLabel(sectorLabel(name)), (i,x,y) => drawSector(ctx, sectorLabel(sectors[i][0]), x-48, y-48, 96)],
+    ['ENTREPRISES', '#ddf8e4', holdings, sheet.compositionOnly ? compositionCompanyLabel : imageCompanyLabel, (i,x,y) => brand(ctx, logos[i], holdings[i][0], x, y)],
   ].filter(([, , rows]) => rows.length)
-  ctx.fillStyle = '#fffbf2'
+  ctx.fillStyle = '#fcf8f1'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
-  function center(text, x, y, width, size, color = plum) {
-    const b = fit(ctx, text, width, size, 14, false)
-    draw(ctx, b, x, y - b.height / 2 + b.size * .09, 'center', color)
-  }
   const count = sheet.constituents ?? sheet.indexFacts?.targetConstituents
-  const width = Number.isFinite(count) ? 765 : 1000
-  const title = label(ctx, sheet.index ?? sheet.title, width, 87, 124)
-  draw(ctx, title, 42, 22, 'left', plum)
+  const width = Number.isFinite(count) ? 675 : 1000
+  caption(ctx, sheet.index ?? sheet.title, 36, 61, width, 105, 860, {align:'left', rows:2, height:105})
   const subtitle = INDEX_RIBBON_ART[sheet.id]?.[1] ?? sheet.description ?? sheet.title
-  draw(ctx, label(ctx, subtitle, width, 34, 196 - title.height), 44, 24 + title.height, 'left', plum)
+  caption(ctx, subtitle, 39, 164, width - 43, 40, 500, {align:'left', rows:2, height:86})
   if (Number.isFinite(count)) {
-    card(ctx, 826, 40, 214, 137, '#ffc4a0')
-    center(count.toLocaleString('fr-FR'), 933, 88, 192, 61)
-    center(sheet.constituents == null ? 'sociétés visées' : 'titres', 933, 140, 190, 33)
+    card(ctx, 736, 104, 313, 88, '#ffcfb7', 23)
+    const unit = sheet.constituents == null ? 'sociétés visées' : 'titres'
+    caption(ctx, `${count.toLocaleString('fr-FR').replaceAll('\u202f', ' ')} ${unit}`, 892, 148, 278, 51, 760)
   }
 
   const grid = yearGrid(sheet.returns ?? [])
-  const gap = 18
-  const perfHeight = grid.length ? 72 + 113 * grid.length : 0
-  let y = 223
-  const bandHeight = (1280 - y - perfHeight - gap * (bands.length - Number(!grid.length))) / Math.max(1, bands.length)
+  const gap = 17
+  const perfHeight = grid.length ? 76 + 114 * grid.length : 0
+  let y = 238
+  const averageHeight = (1281 - y - perfHeight - gap * (bands.length - Number(!grid.length))) / Math.max(1, bands.length)
   function section(title, color, height) {
-    card(ctx, 36, y, 1008, height, color)
-    draw(ctx, fit(ctx, title, 950, 35, 24, false), 64, y + 17, 'left', plum)
+    card(ctx, 21, y, 1038, height, color)
+    caption(ctx, title, 49, y + 34, 980, 44, 815, {align:'left'})
   }
   function columns(rows, top, bottom, paint) {
-    const w = 984 / rows.length
+    const w = 996 / rows.length
     rows.forEach(([name, value], i) => {
-      const left = 48 + i * w
-      ctx.fillStyle = '#34103525'
+      const left = 42 + i * w
+      ctx.fillStyle = '#5a26673b'
       if (i) ctx.fillRect(left, top, 2, bottom - top)
       paint(name, value, left + w / 2, w - 14, i)
     })
   }
   for (const [title, color, rows, format, icon] of bands) {
+    const adjustment = bands.length === 3 ? { PAYS: 6, SECTEURS: 3, ENTREPRISES: -9 }[title] : 0
+    const bandHeight = averageHeight + adjustment
     section(title, color, bandHeight)
-    const h = bandHeight - 60
-    columns(rows, y+64, y+bandHeight-22, (name, value, x, w, i) => {
+    const h = bandHeight - 63
+    columns(rows, y+66, y+bandHeight-22, (name, value, x, w, i) => {
       const scale = Math.min(1, h / 201)
       ctx.save()
-      ctx.translate(x, y + 58 + h * .21)
+      ctx.translate(x, y + 63 + h * .21)
       ctx.scale(scale, scale)
       icon(i, 0, 0)
       ctx.restore()
-      const b = label(ctx, format(name), w, 33, h * .34)
-      draw(ctx, b, x, y + 61 + h * .58 - b.height / 2, 'center', plum)
-      center(value > 0 && value < .005 ? '< 0,01 %' : percent(value), x, y+58+h*.85, w, Math.round(54*scale))
+      caption(ctx, format(name), x, y + 63 + h * .54, w, 33, 500, {rows: 2, height: h * .31})
+      caption(ctx, value > 0 && value < .005 ? '< 0,01 %' : percent(value), x, y + 63 + h * .81, w, Math.round(46*scale), 755)
     })
     y += bandHeight + gap
   }
   if (grid.length) {
     const currency = factsheetCurrency(sheet)
-    section(`PERFORMANCES ANNUELLES${sheet.performance.kind === 'ETF' ? ' DE L’ETF' : ''}${currency ? ' EN ' + currency : ''}`, '#ffe5ce', perfHeight)
-    y += 63
+    section(`PERFORMANCES ANNUELLES${sheet.performance.kind === 'ETF' ? ' DE L’ETF' : ''}${currency ? ' EN ' + currency : ''}`, '#ffe8db', perfHeight)
+    y += 68
     for (const row of grid) {
-      columns(row, y+3, y+96, (year, value, x, w) => {
-        center(String(year), x, y+21, w, 35)
-        center(Number.isFinite(value) ? percent(value, true) : 'Indisponible', x, y+72, w, 44, value > 0 ? '#006545' : value < 0 ? '#b52237' : plum)
+      columns(row, y+3, y+99, (year, value, x, w) => {
+        caption(ctx, String(year), x, y+21, w, 34, 750)
+        caption(ctx, Number.isFinite(value) ? percent(value, true) : 'Indisponible', x, y+70, w, 39, 750,
+          {color: value > 0 ? '#167314' : value < 0 ? '#d52e32' : plum})
       })
-      y += 113
+      y += 114
     }
   }
-  center('Épargnant Libre', 540, 1316, 800, 35)
+  caption(ctx, 'Épargnant Libre', 540, 1314, 800, 42, 755)
   return canvas
 }
 
