@@ -203,13 +203,34 @@ try {
       if (this.canvas.width === 1080 && this.canvas.height === 1350) window.points?.push([x, y])
       return arc.call(this, x, y, ...args)
     }
+    const fill = CanvasRenderingContext2D.prototype.fillRect
+    CanvasRenderingContext2D.prototype.fillRect = function (x, y, w, h) {
+      if (
+        this.canvas.width === 1080 &&
+        this.canvas.height === 1350 &&
+        x === 64 &&
+        w === 952 &&
+        h >= 10 &&
+        h <= 30
+      )
+        window.bars?.push([y, y + h])
+      return fill.call(this, x, y, w, h)
+    }
     const draw = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
       if (this.canvas.width === 1080 && this.canvas.height === 1350) {
         if (text === 'LA FRANCE EN CHIFFRES') {
+          window.bars = []
+          window.ink = []
           window.art = []
           window.points = []
         }
+        const bounds = this.measureText(text)
+        window.ink?.push([
+          args[1] - bounds.actualBoundingBoxAscent,
+          args[1] + bounds.actualBoundingBoxDescent,
+          String(text),
+        ])
         window.art?.push(String(text))
       }
       return draw.call(this, text, ...args)
@@ -223,7 +244,7 @@ try {
   const dir = process.env.FRANCE_OUT
   if (dir) await mkdir(dir, { recursive: true })
   const samples = process.env.FRANCE_FAST
-    ? ['N01', 'N05', 'P64', 'P04', 'N08', 'P07', 'E04', 'X01'].map(get)
+    ? ['N01', 'N05', 'P29', 'P64', 'P04', 'N08', 'P07', 'E04', 'X01'].map(get)
     : catalog
   for (const item of samples) {
     const data = edition(item)
@@ -235,6 +256,10 @@ try {
     await copy.click()
     assert.equal(await page.evaluate(() => window.copied), data.text)
     const art = await page.evaluate(() => window.art.join(' '))
+    const collisions = await page.evaluate(() =>
+      window.ink.filter(([t, b]) => window.bars.some(([a, z]) => b > a && t < z)),
+    )
+    assert.deepEqual(collisions, [], item.code + ' • barre et texte')
     if (data.years) {
       const points = await page.evaluate(() => window.points)
       const low = Math.floor(Math.min(...data.values.flat())),

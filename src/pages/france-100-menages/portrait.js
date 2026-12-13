@@ -158,6 +158,7 @@ export function renderPortrait(item) {
     center(amount(values[0]), 683, 211, accent)
     split(labels[0], 36).forEach((s, j) => center(s, 877 + j * 70, 55))
   } else {
+    const compact = values.length >= 8
     const row = 679 / values.length
     const max = Math.max(...values)
     values.forEach((v, i) => {
@@ -168,16 +169,18 @@ export function renderPortrait(item) {
         write(
           s,
           64,
-          y - (lines.length === 2 ? 31 : 24) + (j - (lines.length - 1) / 2) * 43,
+          y - (compact ? 15 : lines.length === 2 ? 31 : 24) + (j - (lines.length - 1) / 2) * 43,
           values.length > 4 || lines.length === 2 ? 40 : 49,
           ink,
           592,
         ),
       )
-      right(amount(v), y - 23, values.length > 4 ? 54 : 67, color, 343)
+      right(amount(v), y - (compact ? 15 : 23), compact ? 47 : values.length > 4 ? 54 : 67, color, 343)
       if (!values.some((n) => n < 0) && !['P42', 'P52', 'P28'].includes(code)) {
-        rect(64, y + 27, 952, values.length > 4 ? 17 : 30)
-        rect(64, y + 27, (952 * v) / (max || 1), values.length > 4 ? 17 : 30, color)
+        const baseline = y + (compact ? 18 : 27),
+          height = compact ? 11 : values.length > 4 ? 17 : 30
+        rect(64, baseline, 952, height)
+        rect(64, baseline, (952 * v) / (max || 1), height, color)
       } else rect(64, y + 32, 952, 2)
     })
   }

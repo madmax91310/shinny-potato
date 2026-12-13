@@ -46,4 +46,4 @@ Pour les exports réels, lancer Vite preview en local sur le port 4377 puis, dan
 
     FRANCE_BASE=http://localhost:4377/shinny-potato FRANCE_OUT=/tmp/editions node scripts/test-france-editions.mjs
 
-Le test intercepte le presse-papiers et enregistre uniquement des données de catalogue. `BROWSER=firefox` ou `BROWSER=webkit` sélectionne le navigateur. `FRANCE_FAST=1` limite le parcours à huit fiches, avant les tests de restauration et de largeur. Aucun compte de réseau social nécessaire.
+Le test intercepte le presse-papiers et enregistre uniquement des données de catalogue. `BROWSER=firefox` ou `BROWSER=webkit` sélectionne le navigateur. `FRANCE_FAST=1` limite le parcours à neuf fiches, avant les tests de restauration et de largeur. Aucun compte de réseau social nécessaire.
