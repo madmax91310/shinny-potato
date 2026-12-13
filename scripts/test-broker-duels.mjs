@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { BROKER_TARIFFS as rates } from '../src/data/broker-tariffs.js'
+import { BROKERS, DUELS, buildTweet } from '../src/pages/broker-comparator/data.js'
+import { brokerDuel } from '../src/pages/broker-comparator/duelText.js'
+
+const pairs = DUELS.map(({a,b}) => [a,b].sort().join('/'))
+assert.equal(new Set(pairs).size,28)
+assert.equal(pairs.length,28)
+assert.deepEqual(DUELS.filter(d=>d.done).map(d=>d.a+'/'+d.b),['tr/bourso','tr/xtb','tr/fortuneo','tr/ibkr','bourso/ibkr'])
+const names = {tr:'Trade Republic', ibkr:'Interactive Brokers', bourso:'BoursoBank', caidf:'Crédit Agricole Île-de-France', saxo:'Saxo', fortuneo:'Fortuneo', xtb:'XTB', bd:'Bourse Direct'}
+for (const {id:a} of BROKERS) for (const {id:b} of BROKERS) {
+  const post=buildTweet([a,b])
+  if(a===b){assert.equal(post,'');continue}
+  const title=id=>id==='saxo'?'SAXO BANQUE':names[id].toUpperCase()
+  assert.equal(post.split('\n')[0], '🥊 '+title(a)+' VS '+title(b))
+  assert(!/undefined|NaN|❌|\[|\]|VERDICT|POINTS FAIBLES|gratuit|\btu\b|\bton\b|visuel|https?:|\*\*/i.test(post))
+  assert(post.endsWith('?') && post.includes('0,5 %'))
+  assert.match(post, /🇫🇷 Actions (françaises sur PEA|sur Euronext Paris · PEA)/)
+  assert(!post.includes('VIP') && !post.includes('Amundi'))
+  const sections=post.split('\n\n').filter(s=>s.includes('\n'))
+  assert(sections.length>=2 || brokerDuel([a,b]).blocks.some(reason=>reason.includes('accès au PEA')))
+  for(const section of sections){
+    const lines=section.split('\n')
+    assert.equal(lines.length,3)
+    assert(lines[1].startsWith('🟢 '+names[a]+' ') && lines[2].startsWith('🔵 '+names[b]+' '))
+    assert(lines.slice(1).every(l=>l.includes(' — ')))
+  }
+  assert.equal(post.includes('Je suis affilié à XTB'),[a,b].includes('xtb'))
+}
+const day='2026-12-13'
+const sample=(ids,change)=>{const copy=simulated(day,true);change(copy);return brokerDuel(ids,copy,day)}
+const pair=['fortuneo','saxo']
+const once=sample(pair,r=>{
+  r.fortuneo.profile.dca.available=null
+})
+assert.equal(once.blocks.length,0)
+assert.match(once.text,/0,20 % avec un minimum de 20 €, plus 30 €/)
+assert.match(once.text,/Nasdaq et NYSE, 0,08 % avec un minimum de 1 USD/)
+assert(!once.text.includes('📅'))
+const partial=sample(['tr','ibkr'],r=>{r.tr.profile.pme.available=null;delete r.tr.fields.directPrice})
+assert(partial.blocks.length && !partial.text.includes('PEA-PME'))
+const inactive=sample(['bd','saxo'],r=>{r.bd.checkedAt='2026-11-29'})
+assert(inactive.blocks.some(message=>message.includes('Bourse Direct')))
+const check=sample(pair,r=>{
+  r.fortuneo.checkedAt=r.saxo.checkedAt=day
+  r.fortuneo.values.threshold=650
+  r.fortuneo.values.rate=0.37
+  delete r.fortuneo.fields.change
+})
+assert.match(check.text,/650 €.*0,37 %/)
+assert(!check.text.includes('💱') && !check.text.includes('🇺🇸'))
+assert(sample(pair,r=>delete r.saxo.values.minimum).blocks.length)
+assert(sample(pair,r=>delete r.fortuneo.sourceUrl).blocks.length)
+assert(sample(pair,r=>r.saxo.checkedAt='2026-12-05').blocks.length)
+assert(sample(pair,r=>delete r.saxo).blocks.length)
+assert(!sample(pair,r=>delete r.saxo.profile.ifu).text.includes('📝'))
+assert(brokerDuel(pair,simulated(day,true),'2026-12-21').blocks.length)
+for(const ids of [[],['tr'],['tr','tr'],['tr','bd','saxo'],['tr','other']])assert(brokerDuel(ids).blocks.length)
+console.log('28 duels, 56 ordres, historique, conditions, omissions et blocages vérifiés.')
+
+// Dates synthétiques uniquement, sans écriture dans le registre.
+function simulated(date, includeBd) {
+  const snapshot = structuredClone(rates)
+  for(const [id,o] of Object.entries(snapshot)){
+    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile),...Object.values(o.duel)]) {
+      entry.checkedAt=date
+      delete entry.suspended
+      if(entry.asOf>date) entry.asOf=null
+    }
+    if(id==='bd' && !includeBd) o.checkedAt='2026-11-29'
+  }
+  return snapshot
+}
+const count=(snapshot,date)=>DUELS.filter(({a,b})=>!brokerDuel([a,b],snapshot,date).blocks.length).length
+const frozen=simulated(day,false)
+for(const days of [7,8,30,90]){
+  const date=new Date(Date.parse(day)+days*86400000).toISOString().slice(0,10)
+  for(const {a,b} of DUELS) {
+    const result=brokerDuel([a,b],simulated(date,true),date)
+    assert(result.text.includes('📁') && result.text.includes('🇫🇷'))
+  }
+  const totals=[count(frozen,date),count(simulated(date,false),date),count(simulated(date,true),date)]
+  assert.deepEqual(totals,[days===7?21:0,21,28])
+  console.log(date,'sans collecte / renouvelé sauf BD / renouvelé intégralement',totals)
+}
+const conflict=simulated(day,true)
+conflict.xtb.duel.inactivity.suspended='contradiction'
+assert.equal(count(conflict,day),21)
+const isolated=simulated(day,true)
+isolated.xtb.duel.inactivity.checkedAt='2026-12-05'
+assert.equal(count(isolated,day),21)
+isolated.bourso.duel.minimum.values.pea=50
+assert.equal(count(isolated,day),15)
+delete isolated.saxo.duel.us
+const optional=brokerDuel(pair,isolated,day)
+assert.equal(optional.blocks.length,0)
+assert(!optional.text.includes('🇺🇸'))
+assert(optional.omitted.some(r=>r.field==='us' && r.missing.join()==='saxo'))

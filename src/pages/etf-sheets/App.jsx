@@ -154,15 +154,19 @@ function EtfWorkspace({ search }) {
   const currencies = annualPerformanceCurrencies(getAnnualPerformance(sourceEtf))
   const effectiveCurrency = currencies.includes(currency) ? currency : 'native'
   const [selectedPlace,setPlace] = useState(null)
-  const [long,setLong] = useState(false)
   const places = ETF_PUBLICATION_DATA[sourceEtf.isin].listings
   const currentEtf = useMemo(()=>getPresentationCopy({...sourceEtf,performanceCurrency:effectiveCurrency}),[sourceEtf,effectiveCurrency])
   const listing = selectedPlace?.id===currentId ? places[selectedPlace.index] : sourceEtf.listing
   const model = useMemo(()=>publication(currentEtf,listing),[currentEtf,listing])
   const blocked = Boolean(model.blocked)
-  const postText = long ? model.long : model.short
+  const postText = model.long
   const exportKey = JSON.stringify([currentId,effectiveCurrency,listing?.mic,listing?.ticker,listing?.currency])
-  const render = useMemo(()=>()=>renderETFImage(model),[model])
+  const render = useMemo(()=>{
+    // Share the exact encoded pixels between preview and download for this selection only.
+    let pending
+    return () => pending ??= renderETFImage(model).then(canvas=>canvas.toDataURL('image/png'))
+      .catch(error=>{pending=null;throw error})
+  },[model])
   useLayoutEffect(() => {
     selectedRef.current = exportKey
     setImageError('')
@@ -210,10 +214,10 @@ function EtfWorkspace({ search }) {
     setImageBusy(true)
     setImageError('')
     try {
-      const canvas = await render()
+      const png = await render()
       if (selectedRef.current !== exportKey) return
-      if (directDownload) downloadImage(canvas, `${currentEtf.id}-fiche-etf.png`)
-      else setLightbox({ exportKey, dataUrl: canvas.toDataURL('image/png'), filename: currentEtf.id + '-fiche-etf.png', title: currentEtf.name })
+      if (directDownload) downloadImage(png, `${currentEtf.id}-fiche-etf.png`)
+      else setLightbox({ exportKey, dataUrl: png, filename: currentEtf.id + '-fiche-etf.png', title: currentEtf.name })
     } catch (error) {
       if (selectedRef.current !== exportKey) return
       setImageError(error.message || 'L’image n’a pas pu être créée. Réessaie.'); notifyPublication('Impossible de préparer l’image. Réessaie.', 'error')
@@ -253,17 +257,18 @@ function EtfWorkspace({ search }) {
             <AssetToolLinks isin={currentEtf.isin} exclude="sheet" />
             {performanceHref && <Button as={Link} to={performanceHref} variant="secondary">Voir sa performance</Button>}
           </div>
+          {!blocked && <p className="es-date">{model.note}</p>}
           <SupportAlternatives key={currentId} etf={currentEtf} onSelect={selectETF} />
           {imageError && <p role="alert" className="es-disclaimer">{imageError}</p>}
         </section>
         <section className="tool-preview" aria-label="Publication ETF">
           <div className="es-preview-heading"><h2>Aperçu de la publication</h2></div>
           {blocked ? <p role="alert">{model.blocked}</p> : <article className="es-card" data-isin={currentEtf.isin} data-currency={effectiveCurrency}>
-            <div className="es-modes">{[false,true].map(value=><button type="button" key={String(value)} aria-pressed={long===value} onClick={()=>{setCopied(false);setLong(value)}}>{value?'Texte long':'Tweet court'}</button>)}</div>
+            <p className="es-date">{model.note}</p>
             <div className="es-post-text">{postText}</div>
             <EtfDetails key={exportKey} model={model} />
           </article>}
-          <p className="es-disclaimer" style={{ marginTop: 16 }}>Données actualisées automatiquement, sans cotation en temps réel.</p>
+          <p className="es-disclaimer" style={{ marginTop: 16 }}>Vérifiez les sources et la date d’arrêté avant de publier.</p>
         </section>
       </ToolWorkspace>
 

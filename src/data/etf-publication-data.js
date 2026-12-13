@@ -1,3 +1,4 @@
+import { sheetPeriods } from './sheet-periods.js'
 import { AUTOMATED_ETF } from './automated-etf.js'
 import { getInstrumentAnnualPerformance } from './instrument-returns.js'
 import { INSTRUMENT_AUM_BY_ISIN } from './instrument-aum.js'
@@ -34,6 +35,7 @@ export const ETF_PUBLICATION_DATA = Object.fromEntries(ETFS.map(etf => {
   const listings = getInstrumentListings(etf.isin).map(({ticker,mic,exchange,currency,checkedAt,sourceUrl}) =>
     ({ticker,mic,exchange,currency,checkedAt,sourced:Boolean(sourceUrl)}))
   return [etf.isin, {
+    issuer:r?.provider, periods:sheetPeriods(etf.isin,r?.provider,getInstrumentAnnualPerformance(etf.isin)),
     holdings:publicationHoldings(etf.isin,r?.holdings), commodityAllocation:r?.commodityAllocation,
     sourced:Boolean(r?.sourceUrl), listings, checkedAt:c?.checkedAt, fee:c?.terPct,
     incomePolicy:c?.distribution, inception:c?.inceptionDate, benchmark:c?.index || facts.benchmark, structure:c?.replicationMethod,

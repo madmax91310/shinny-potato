@@ -118,33 +118,9 @@ for (const broker of BROKERS) {
   }
   if (evidence.pme.status === 'corroboré') assert.equal(broker.pea.pme, false, `${broker.id}: PEA-PME selon source externe`)
 }
-// Every ordered pair uses the requested publication format. The evidence
-// assertions above still enforce source scope and keep unknown facts unknown.
-const headings = ['💰 FRAIS DE COURTAGE PEA', '🏦 ENVELOPPES', '📄 IFU', '💶 LIQUIDITÉS RÉMUNÉRÉES', '🔄 TRANSFERT DU PEA', '⚠️ POINTS FAIBLES', '🎯 VERDICT'];
-const section = (post, heading) => post.split(heading + '\n\n')[1]?.split('\n\n')[0];
-for (const a of BROKERS) for (const b of BROKERS) {
-  if (a.id === b.id) continue;
-  const ids = [a.id, b.id], post = buildTweet(ids);
-  assert(post.startsWith(`${a.emoji} ${a.nom} 🆚 ${b.emoji} ${b.nom}`));
-  assert(!/undefined|\bNaN\b|à confirmer|non confirm|non établi|analyses consultées|documents publics|sources officielles|pas un conseil|https?:/i.test(post), `${ids}: research leaked into tweet`);
-  for (const heading of headings) {
-    const lines = section(post, heading)?.split('\n');
-    assert.equal(lines?.length, 2, `${ids}: one line per broker for ${heading}`);
-    for (const broker of [a,b]) assert(lines.some(line => line.startsWith(`${broker.emoji} ${broker.nom} → `)));
-  }
-  assert.equal(post.includes('Je suis affilié à XTB'), ids.includes('xtb'));
-  for (const broker of [a,b]) {
-    for (const [field,label] of [['pme','PEA-PME'],['jeune','PEA Jeune']]) {
-      if (broker.pea[field] == null) assert(!section(post,'🏦 ENVELOPPES').split('\n').find(line=>line.includes(broker.nom)).includes(label), `${ids}: unknown envelope converted into a claim`);
-    }
-    if ((BROKER_EVIDENCE[broker.id].dca.reviewedEvidence ?? BROKER_EVIDENCE[broker.id].dca.automatedEvidence)?.available == null) assert(!section(post,'📈 DCA AUTOMATIQUE')?.includes(`${broker.emoji} ${broker.nom} →`));
-  }
-  if (ids.includes('saxo')) {
-    assert(post.includes('VIP') && post.includes('31/12/2026') && post.includes('ouverts ou transférés éligibles'));
-    assert(post.includes('PEPS hors PEA') && post.includes('ventes payantes'));
-    assert.match(post, /à partir de 2 € et l’accès au PEA-PME/);
-  }
-}
+// Les conditions tarifaires et le statut des pièces sont vérifiés ci-dessus.
+// La publication longue omet les rubriques incomplètes des deux côtés.
+await import('./test-broker-duels.mjs')
 assert.equal(buildTweet([]), '');
 assert.equal(buildTweet(['tr']), '');
 assert(buildTweet(['tr', 'xtb', 'bd']).includes('2 courtiers'));

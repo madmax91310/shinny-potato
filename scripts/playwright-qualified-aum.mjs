@@ -36,7 +36,7 @@ try{
    await page.locator('.es-details summary').click()
    assert((await page.locator('.es-details').innerText()).includes(publication(copy).assets.value))
    await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
-   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).short)
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).long)
    let png=false
    if(['IE00BYZK4776','IE00B1XNHC34'].includes(isin)){
     await page.evaluate(()=>{window.__drawn=[]})
@@ -45,7 +45,10 @@ try{
     const drawn=await page.evaluate(()=>window.__drawn.join('\n'))
     await fs.writeFile(`${out}/${isin}-${width}-drawn.json`,JSON.stringify({aum:copy.aum,drawn}))
     const amount=AUTOMATED_ETF[isin].aum,expected=(amount.amount/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M '+amount.currency;
-    assert(drawn.includes(isin));assert(drawn.replace(/\s/gu,'').includes(expected.replace(/\s/gu,'')),'Current numeric AUM, with the existing image rounding');assert(drawn.includes(amount.asOf.split('-').reverse().join('/')),'Observation date stays visible')
+    const details=await page.locator('.es-details').innerText()
+    assert(drawn.includes(isin) && !drawn.includes('Encours'))
+    assert(details.replace(/\s/gu,'').includes(expected.replace(/\s/gu,'')))
+    assert(details.includes(amount.asOf.split('-').reverse().join('/')))
     png=true
    }
    results.push({isin,id:etf.id,width,aum:copy.aum,png})

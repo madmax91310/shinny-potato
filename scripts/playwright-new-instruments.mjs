@@ -38,7 +38,7 @@ try{
    const etf=ETFS.find(e=>e.isin===identity.isin),picker=page.locator('#es-etf-select');await part(page,'Réglages')
    for(const query of [etf.name,etf.isin,...new Set(getInstrumentListings(etf.isin).map(l=>l.ticker))]){await search(picker,query);assert(await picker.locator(`[data-option][data-value="${etf.id}"]`).count(),query)}
    await choose(picker,etf.id);await part(page,'Aperçu');await tab(page,'Texte');assert((await page.locator('.es-card').innerText()).includes(etf.isin))
-   await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).short)
+   await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).long)
    const image=await preview(page);await tab(page,'Texte');await png(page,page.getByRole('button',{name:'Télécharger l’image',exact:true}),`${etf.isin}-sheet-${width}`,image)
    await layout(page,etf.isin+' sheet '+width)
    if(['IE00BSKRJX20','IE00BZ6V7883'].includes(etf.isin))await page.screenshot({path:`${out}/${etf.isin}-${width}-page.png`,fullPage:true})

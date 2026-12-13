@@ -4,17 +4,10 @@ import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { ETFS } from '../src/data/etf-cards.js'
-import { ETF_ART } from '../src/pages/etf-sheets/visualIdentity.js'
-
-assert.deepEqual(Object.keys(ETF_ART).sort(), ETFS.map(e => e.id).sort(), 'All fiches must have an explicit visual identity')
-for (const art of Object.values(ETF_ART)) for (const file of [art.scene, art.mark].filter(Boolean)) await readFile(`public/asset-art/${file}`)
-for (const [id, theme] of Object.entries({ sp500: 'america', 'msci-world': 'world', eurostoxx50: 'europe', 'topix-pea-hedged': 'asia', or: 'gold', 'support-argent': 'silver', bitcoin: 'bitcoin', 'support-ethereum': 'ethereum', semiconducteurs: 'chip', cybersecurite: 'security' })) assert.equal(ETF_ART[id].theme, theme, `Wrong exposure illustration: ${id}`)
-assert.equal(ETF_ART.bitcoin.mark, 'bitcoin.svg')
-assert.equal(ETF_ART['support-ethereum'].mark, 'ethereum.svg')
-for (const art of Object.values(ETF_ART)) {
-  if (art.kind === 'illustration') assert.equal(art.scene, `etf-night/${art.theme}.webp`)
-  else assert.equal(art.kind, 'asset-symbol')
-}
+import angles from '../src/pages/etf-sheets/angles.json' with {type:'json'}
+assert.deepEqual(Object.keys(angles).sort(),ETFS.map(e=>e.isin).sort())
+for(const family of new Set(Object.values(angles).map(x=>x.family))) await readFile('public/asset-art/etf-ivoire/'+family+'.webp')
+assert.equal(angles.FR001400U5Q4.family,'world')
 const port = 4315, base = `http://127.0.0.1:${port}/shinny-potato/`
 const server = spawn('node', ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' })
 let browser
@@ -28,21 +21,19 @@ try {
   await mockRadarChrome(page)
   const requests = []; page.on('request', r => {if(!isRadarChromeRequest(r))requests.push(r.url())})
   await page.goto(base)
-  await mkdir('test-artifacts/etf-titanium', { recursive: true })
+  await mkdir('test-artifacts/etf-ivoire', { recursive: true })
   const samples = new Set()
   for (const etf of ETFS) {
-    const keep = etf.id === 'sp500' || !samples.has(ETF_ART[etf.id].theme); samples.add(ETF_ART[etf.id].theme)
+    const keep = etf.id === 'sp500' || !samples.has(angles[etf.isin].family); samples.add(angles[etf.isin].family)
     const result = await page.evaluate(async ({ id, keep }) => {
       const { loadSheetRecord } = await import('/shinny-potato/src/pages/etf-sheets/records.js')
       const { publication } = await import('/shinny-potato/src/pages/etf-sheets/publication.js')
       const { renderETFImage } = await import('/shinny-potato/src/pages/etf-sheets/canvasImage.js')
-      const { getAnnualPerformance, performanceEntries } = await import('/shinny-potato/src/pages/etf-sheets/annualPerformance.js')
       const { getPresentationCopy } = await import('/shinny-potato/src/pages/etf-sheets/editorial.js')
       const record = await loadSheetRecord(id)
       const etf = getPresentationCopy(record.etf)
-      const distribution = record.publication.incomePolicy === 'No Income' ? 'Aucun revenu distribué' : etf.distribution
       const model = publication(etf)
-      const labels = [], bounds = [], performanceText = [], identifiers = [], aumText = []
+      const labels = [], bounds = [], performanceText = []
       const original = CanvasRenderingContext2D.prototype.fillText
       CanvasRenderingContext2D.prototype.fillText = function(value, x, y, ...rest) {
         const m = this.measureText(value)
@@ -50,36 +41,34 @@ try {
         if (box.l < 0 || box.r > this.canvas.width || box.t < 0 || box.b > this.canvas.height) throw new Error(`Clipped ${id}: ${value}`)
         for (const p of bounds) if (Math.min(box.r, p.r) - Math.max(box.l, p.l) > 1 && Math.min(box.b, p.b) - Math.max(box.t, p.t) > 1) throw new Error(`Overlap ${id}: ${p.text} / ${value}`)
         bounds.push(box); labels.push(String(value));
-        if (x >= 450 && y >= 740 && y < 805) aumText.push(String(value))
-        if (String(value).includes(etf.isin)) identifiers.push({ text: String(value), x, y });
         if (y >= 1044 && y < 1224) performanceText.push({ text: String(value), font: this.font, color: this.fillStyle })
         return original.call(this, value, x, y, ...rest)
       }
       try {
         const canvas = await renderETFImage(model)
-        const annual = getAnnualPerformance(etf)
-        if (annual) {
-          performanceEntries(annual).filter(r=>r.asOf || !model.launch || model.launch<=r.label+"-01-01").slice(-6).forEach(({ value, label }) => {
-            const expected = `${value > 0 ? '+' : ''}${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %`
-            const number = performanceText.find(item => item.text === expected)
-            if (!performanceText.some(item => item.text === label) || !number || Number(number.font.match(/(\d+)px/)?.[1]) /1080 < 58/1600) throw new Error(`Unreadable annual cell ${id}: ${expected}`)
-            if (number.color !== (value < 0 ? '#98382b' : '#092f38')) throw new Error(`Wrong annual sign color ${id}`)
-          })
+        if(canvas.width!==1080 || canvas.height!==1350) throw new Error('Dimensions')
+        const text=labels.join(' ').replace(/\s/g,'')
+        for(const v of [etf.name.replace(' ('+model.title+')',''),model.title,etf.isin,model.fee,etf.listing.ticker,model.issuer.toUpperCase()])
+          if (!text.includes(v.replace(/\s/g,''))) throw new Error('Identité '+id+' '+v)
+        if (/\d\d\/\d\d\/\d{4}|\d{4}-\d\d-\d\d|Encours/.test(text)) throw new Error('Date ou encours '+id)
+        if (labels.filter(s=>s==='Épargnant Libre').length!==1) throw new Error('Signature')
+        if (!document.fonts.check('700 48px SheetOutfit') || !document.fonts.check('500 57px ExportEditorial')) throw new Error('Police')
+        for(const [k,v] of model.period.values.entries()) {
+          const label=['1 mois','3 mois','1 an'][k]
+          if(!Number.isFinite(v)) {
+            if(labels.includes(label)) throw new Error('Durée inventée')
+            continue
+          }
+          const n=Number(v.toFixed(2))
+          const t=performanceText[performanceText.findIndex(r=>r.text===label)+1]
+          if(t?.text!==(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:2})+'\u00a0%' ||
+            t.color!==(n>0?'#005443':n<0?'#be202b':'#041831')) throw new Error('Valeur ou couleur '+id)
         }
-        if (identifiers.length !== 1 || identifiers.some(item => item.y > 981)) throw new Error(`Misplaced identity ${id}`)
-        if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error('Incorrect X aspect ratio')
-        const text = labels.join(' '), normalize = s => s.replace(/\s+/g, ' ').trim()
-        if (record.publication.incomePolicy === 'No Income' && text.includes('Capitalisant')) throw new Error('Contradictory income policy '+id)
-        for (const value of [etf.name.replace('UCITS ETF','').trim().replace(/^(State Street SPDR|BNP Paribas Easy|Global X|[^ ]+) /,''),etf.isin,model.fee,distribution,etf.listing.ticker,etf.listing.exchange,model.pea,model.method,model.benchmark].filter(Boolean)) if (!normalize(text).includes(normalize(value))) throw new Error('Lost fact '+id+': '+value)
-        if (model.assets && (!normalize(aumText.join(' ')).includes(normalize(model.assets.value)) || !text.includes(model.assets.label))) throw new Error('Encours '+id)
-        if (labels.filter(s => s === 'Épargnant Libre').length !== 1 || !text.includes('Pas un conseil financier')) throw new Error('Signature/disclaimer missing')
-        if (model.rank && !text.includes(model.rank.weight.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %')) throw new Error('Top 3 '+id)
-        if (text.includes('PEA éligible') && etf.pea!==true) throw new Error('PEA '+id)
         return { labels, png: keep ? canvas.toDataURL() : null }
       } finally { CanvasRenderingContext2D.prototype.fillText = original }
     }, { id: etf.id, keep })
-    await writeFile(`test-artifacts/etf-titanium/${etf.id}.txt`, result.labels.join('\n'))
-    if (result.png) await writeFile(`test-artifacts/etf-titanium/${etf.id}.png`, Buffer.from(result.png.split(',')[1], 'base64'))
+    await writeFile(`test-artifacts/etf-ivoire/${etf.id}.txt`, result.labels.join('\n'))
+    if (result.png) await writeFile(`test-artifacts/etf-ivoire/${etf.id}.png`, Buffer.from(result.png.split(',')[1], 'base64'))
   }
   assert.ok(requests.every(url => url.startsWith(`http://127.0.0.1:${port}`)), 'Exports must use local resources')
   // Retry after a failed local asset fetch, then exercise the actual download controls.

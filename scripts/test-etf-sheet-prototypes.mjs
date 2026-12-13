@@ -20,9 +20,9 @@ assert.equal(ranking(h,'Physical',now,false),undefined)
 const e=getPresentationCopy(ETFS.find(x=>x.isin==='FR0013412012'))
 const data={...ETF_PUBLICATION_DATA[e.isin],holdings:h,checkedAt:h.asOf,listings:[{...e.listing,checkedAt:h.asOf,sourced:true}]}
 const make=(diff,when=now)=>publication(e,e.listing,when,{...data,...diff})
-assert.match(make({}).short,/0,6 point/)
-assert.match(make({holdings:{...h,rows:[{...rows[0],weightPct:25},...rows.slice(1)]}}).short,/2,5 point/)
-assert(!make({holdings:null}).short.includes('10 %'))
+assert.match(make({}).long,/0,6 point/)
+assert.match(make({holdings:{...h,rows:[{...rows[0],weightPct:25},...rows.slice(1)]}}).long,/2,5 point/)
+assert(!make({holdings:null}).long.startsWith("Que changerait"))
 assert(make({sourced:false}).blocked)
 assert(make({checkedAt:'2026-01-01'}).blocked)
 assert.equal(make({aum:{...data.aum,asOf:'2025-11-30'}}).assets,null)
@@ -31,7 +31,7 @@ assert.equal(make({inception:'2026-05-01'},new Date('2027-01-01')).entries.lengt
 assert.equal(make({structure:'Physical'}).method,'Physique')
 assert.match(make({incomePolicy:'No Income'}).structure,/Aucun revenu distribué/)
 let variants=0
-const intros=new Set()
+const intros=new Set(),ends=new Set()
 for (const source of ETFS) {
   const d=ETF_PUBLICATION_DATA[source.isin]
   for(const performanceCurrency of ['native',...annualPerformanceCurrencies(d.performance)]) {
@@ -39,14 +39,15 @@ for (const source of ETFS) {
     for(const l of d.listings) {
       const m=publication(etf,l)
       assert(!m.blocked,source.isin+' '+m.blocked)
-      assert(twitter.parseTweet(m.short).valid,m.short)
-      assert(m.short.includes(source.isin)&&m.long.includes(l.exchange)&&m.long.includes(l.ticker))
+      assert(twitter.parseTweet(m.long).weightedLength > 280 && m.long.includes("💬"),m.long)
+      assert(m.long.includes(source.isin)&&m.long.includes(l.exchange)&&m.long.includes(l.ticker))
       assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|toi|tes|ta)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
       if(performanceCurrency!=='native' && m.entries.length)assert(m.heading.includes(performanceCurrency))
-      if (performanceCurrency==='native') intros.add(m.short.split('\n')[0])
+      if (performanceCurrency==='native' && l===d.listings[0]) { intros.add(m.long.split('\n')[0]); ends.add(m.long.split('💬 ')[1]) }
       variants++
     }
   }
 }
 assert.equal(intros.size,ETFS.length)
+assert.equal(ends.size,ETFS.length)
 console.log(ETFS.length,'angles distincts,',variants,'variantes, contrôles de publication et simulations validés')

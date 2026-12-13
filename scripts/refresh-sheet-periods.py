@@ -1,0 +1,119 @@
+"""Relecture locale des rendements glissants émetteur. Aucun envoi vers GitHub."""
+import calendar, datetime as dt, hashlib, html, json, math, os, re, subprocess, sys
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'src/pages/etf-sheets/periods.json'
+MONTHS = ['1 mois','3 mois','1 an']
+
+def check(condition):
+    if not condition:
+        raise ValueError('Identité, devise, date ou convention non qualifiée')
+
+def extract(i, provider, currency, raw):
+    if provider == 'iShares':
+        doc = json.loads(raw)
+        maps = doc['componentsByNameMap']
+        check(i in json.dumps(maps['keyFundFacts']))
+        q = maps['performance']['containersByNameMap']['returns']['subContainersByNameMap']['cumulative']['dataPointsByNameMap']
+        pos = q['returnTypes']['value'].index('navSourced')
+        check(q['returnsByCurrency']['value']['navSourced']==currency)
+        stamp = dt.datetime.strptime(str(q['asOfDate']['value']),'%Y%m%d').date()
+        vals=[]
+        for k in ['oneMonth','threeMonth','oneYear']:
+            x=q[k]
+            check(x['active'] and x['asOfDate'] in (None,q['asOfDate']['value']))
+            vals.append(float(x['value'][pos]))
+    elif provider=='State Street':
+        text=raw.decode()
+        check(i in text and currency in text)
+        field=text.split('id="data-point-cum-mon" value="')[1].split('"')[0]
+        q=json.loads(html.unescape(field))['fund-perf-cum-net-total-mon']
+        stamp=dt.datetime.strptime(q['asOfDateSimple'],'%d %b %Y').date()
+        vals=[float(q['attrs'][k]['originalValue']) for k in ['mo1','mo3','yr1']]
+    elif provider=='DWS':
+        doc=json.loads(raw)['pdpResult']['pageSections']
+        check(i in str(doc['keyFacts']) and 'last business day of the relevant reporting month' in str(doc))
+        tables={x['header']:x['table'] for x in doc['performanceSection']['performanceTables']['tabs']}
+        disc=tables['Discrete']
+        col=disc['columns'][-1]
+        m=dt.datetime.strptime(col['value'].split(' to ')[1],'%b %Y')
+        stamp=m.date().replace(day=calendar.monthrange(m.year,m.month)[1])
+        def row(t):
+            return next(x for x in t['values'] if x['column_0']['value']=='Total return ('+currency+')')
+        t=tables['Cumulative']
+        c={re.sub('<[^>]+>','',x['value']):x['key'] for x in t['columns']}
+        vals=[row(t)[c[k]]['sortValue'] for k in ['1M','3M','1Y']]
+        check(row(disc)[col['key']]['sortValue']==vals[-1])
+    else:
+        text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,stdout=subprocess.PIPE,check=True).stdout.decode()
+        check(i in text)
+        if provider=='Amundi':
+            check(re.search('Devise de référence de la classe\\s+'+currency+r'\b',text))
+            stamp=dt.datetime.strptime(re.search(r'\b\d\d/\d\d/20\d\d\b',text)[0],'%d/%m/%Y').date()
+            part=text.split('Performances glissantes')[1].split('Performances calendaires')[0]
+            check(re.search(r'1 mois\s+3 mois\s+1 an\s+3 ans\s+5 ans',part))
+            cells=re.search(r'^\s*Portefeuille\s+(.+)$',part,re.M)[1].split()
+            check(len(cells)==7)
+            vals=[float(x.rstrip('%').replace(',','.')) for x in cells[1:4]]
+        else:
+            check(provider=='Invesco' and currency in text and 'Accumulating' in text)
+            m=re.search(r'Cumulative performance as at (\d+ \w+ 20\d\d) \(%\)',text)
+            stamp=dt.datetime.strptime(m[1],'%d %B %Y').date()
+            section=text[m.end():].split('Calendar year')[0]
+            check(re.search(r'1Y\s+3Y\s+5Y',section))
+            vals=[None,None,float(re.search(r'\bETF\s+(-?[\d.]+)',section)[1])]
+    check(all(v is None or math.isfinite(v) and -100<v<1000 for v in vals))
+    return stamp,vals
+
+def retain(old,new):
+    if not new:return old
+    if old:
+        check(old['currency']==new['currency'] and old['asOf']<=new['asOf'])
+        check(all(x is None or y is not None for x,y in zip(old['values'],new['values'],strict=True)))
+    if old and old['asOf']==new['asOf']:
+        check(old['currency']==new['currency'] and old['values']==new['values'])
+        return old
+    return new
+
+def main():
+    code="""import {ETFS} from './src/data/etf-cards.js';import {AUTOMATED_ETF as D} from './src/data/automated-etf.js';import {getPresentationCopy as copy} from './src/pages/etf-sheets/editorial.js'; console.log(JSON.stringify(ETFS.map(e=>[e.isin,D[e.isin]?.provider,copy(e).shareCurrency,D[e.isin]?.sourceUrl])))"""
+    items=json.loads(subprocess.check_output(['node','--input-type=module','-e',code],cwd=ROOT))
+    old=json.loads(OUT.read_text()) if OUT.exists() else {}
+    if '--tracked' in sys.argv:
+        items=[row for row in items if row[0] in old]
+    today=dt.datetime.now(dt.timezone.utc).date()
+    def one(args):
+        i,p,c,u=args
+        if p not in ['Amundi','iShares','DWS','State Street','Invesco']:return
+        try:
+            if p=='Amundi':
+                prefix='https://www.amundietf.fr/pdfDocuments/monthly-factsheet/'+i+'/FRA/FRA/'
+                u=old.get(i,{}).get('source',prefix+'RETAIL/ETF')
+                check(u in [prefix+'RETAIL/ETF',prefix+'INSTITUTIONNEL/ETF'])
+            if '--cache' in sys.argv:
+                path=Path(sys.argv[sys.argv.index('--cache')+1])/i
+                if p=='Amundi':u=Path(str(path)+'.url').read_text()
+                raw=path.read_bytes()
+                retrieved=dt.datetime.fromtimestamp(path.stat().st_mtime,dt.timezone.utc).date()
+            else:
+                check(u and u.startswith('https://'))
+                raw=subprocess.check_output(['curl','-fsSL','--proto','=https','--retry','1','--retry-max-time','40','--max-time','30',u],stderr=subprocess.DEVNULL)
+                retrieved=today
+            stamp,vals=extract(i,p,c,raw)
+            check(0<=(retrieved-stamp).days<=62 and retrieved<=today)
+            return i,retain(old.get(i),dict(currency=c,asOf=str(stamp),values=vals,checkedAt=str(retrieved),sha256=hashlib.sha256(raw).hexdigest(),source=u if p=='Amundi' else p))
+        except (ValueError,TypeError,KeyError,IndexError,AttributeError,StopIteration,subprocess.CalledProcessError,OSError) as exc:
+            print(i,p,type(exc).__name__,'• source indisponible ou à qualifier, conservation de la preuve existante',file=sys.stderr)
+    with ThreadPoolExecutor(5) as pool:
+        changes=dict(x for x in pool.map(one,items) if x)
+    result={**old,**changes}
+    print(len(changes),'lectures recevables,',len(result),'observations conservées')
+    if '--apply' in sys.argv and changes and result!=old:
+        tmp=OUT.with_suffix('.tmp')
+        tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+        os.replace(tmp,OUT)
+    if '--tracked' in sys.argv and set(changes)!=set(old):
+        raise SystemExit('Collecte partielle. Vérifier les sources signalées avant réutilisation.')
+if __name__=='__main__':main()

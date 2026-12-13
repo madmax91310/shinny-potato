@@ -1,3 +1,4 @@
+import { commodityAllocationLines } from '../../data/commodity-allocation.js'
 import angles from './angles.json' with {type:'json'}
 import { ETF_PUBLICATION_DATA } from './records.js'
 import { getAnnualPerformance, performanceEntries } from './annualPerformance.js'
@@ -79,11 +80,10 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const intro=payment && paidReturn && series.currency===payment.currency && /income reinvested/.test(series.method)
     ? `Faut-il ajouter les ${number(payment.perShare)} € versés par part le ${date(payment.date)} aux ${signed(paidReturn.value)} de ${paidYear} ? Le calcul réinvestit déjà le dividende. Vous achetez des sociétés liées à l’eau. Le prochain versement peut changer.`
     : story(item,rank,d,now)
-  const short=intro+'\n\n'+place.ticker+' · '+e.isin+'\nPas un conseil financier.'
   const positions=rank?.rows.map(r=>r.label+' '+pct(r.weightPct)).join(' · ')
   const composition=rank && `Les trois premières ${type==='fonds sous-jacents'?'positions':type} ${scope} pèsent ${pct(rank.weight)} au ${date(rank.asOf)}. Poids avant arrondi, sans renormalisation.\n${positions}`
   const domicile=frenchCharacteristic(e.domicile || '')
-  const distribution=d.incomePolicy==='No Income'?'Aucun revenu distribué':e.distribution
+  const distribution=d.incomePolicy==='No Income' || e.category.includes('premières') && !e.name.includes('ETF') ?'Aucun revenu distribué':e.distribution
   const structure=[method,distribution,e.currencyHedge].filter(Boolean).join(' · ')
   function modelDateNote() {
     if (item.lens==='sectors' && launch) return 'Part créée le '+date(launch)+'.'
@@ -94,14 +94,35 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   }
   const insight=item.lens==='overlap'?'Les pays émergents restent hors du MSCI World.':modelDateNote() || (method==='Synthétique'?'Le panier détenu peut différer de l’indice.':e.currencyHedge==='Couverture de change'?'La couverture laisse le risque de marché.':e.category==='Multi-actifs'?'Les lignes sont des fonds, pas leurs actions.':e.category==='Obligataires'?'Les cours varient avec les taux et le risque de crédit.':e.distribution==='Distribuant'?'Le montant distribué peut varier.':item.lens==='income'?'Le dividende fait partie du rendement total.':rank?'Ces poids évoluent avec les cours.':'Le prix de la part peut baisser.')
   const history=entries.length ? heading+'\n'+entries.map(r=>r.label+' '+signed(r.value)).join(' · ') : [heading,launch && 'Lancement de la part le '+date(launch)].filter(Boolean).join(' · ')
-  const long=[intro,e.name+' · '+e.isin,place.ticker+' · '+place.exchange+' · '+place.currency+'\n'+pea+' · Accès en CTO à vérifier chez votre courtier.',
-    benchmark,[domicile,e.shareCurrency && 'Devise de la part : '+e.shareCurrency,launch && 'Lancement : '+date(launch)].filter(Boolean).join(' · '),
-    structure,e.distribution==='Capitalisation et/ou distribution' && 'Le gérant peut conserver ou verser les revenus. Aucun versement futur n’est acquis.',
-    method==='Synthétique' && 'Le contrat d’échange transmet la performance de la référence. Les titres détenus en contrepartie peuvent être différents.',
-    e.feeLabel+' : '+fee+(e.swapFee?'\nFrais de swap : '+e.swapFee:''),assets && 'Encours · '+assets.label+' · '+assets.value,
-    composition,history,entries.length && (series.sourceKind==='adjusted-market-price'?'Cours de marché ajustés des distributions et divisions.':'Les frais du produit sont déjà pris en compte.'),
-    series?.currencyMethod==='ecb' && 'Conversion aux deux fins d’année avec les taux BCE. Elle ne constitue pas une couverture.',
-    entries.some(r=>Math.abs(r.value)>=60) && 'Cette variation porte sur une période isolée. Elle ne correspond pas à un rythme annuel attendu.',
-    'Risque de perte en capital. Pas un conseil financier.'].filter(Boolean).join('\n\n')
-  return {distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,short,long,insight,composition,launch,blocked}
+  const currency=series?.currency || e.shareCurrency
+  const period=d.periods?.[currency]
+  if (!period?.values.some(Number.isFinite) || !recent(period.asOf,now,62) || !recent(period.checkedAt,now,62))
+    return {blocked:'Rendements de la part indisponibles ou périmés en '+currency+'. Vérifiez la source avant publication.'}
+  const missing=['1 mois','3 mois','1 an'].flatMap((label,i)=>{
+    if (Number.isFinite(period.values[i])) return []
+    const end=new Date(period.asOf)
+    const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1-[1,3,12][i],0))
+    return [label+(launch && Date.parse(launch)>start.getTime()?' (part trop récente)':' (historique non fourni par la source)')]
+  })
+  const note='Arrêté au '+date(period.asOf)+' · '+currency+' · '+period.method+(missing.length?' · Durées absentes : '+missing.join(', '):'')
+  const years=entries.filter(x=>/^\d{4}$/.test(x.label))
+  const annual=years.length && ['📈 Performances annuelles en '+currency,
+    ...years.map(x=>x.label+' : '+signed(x.value)),
+    series.sourceKind==='adjusted-market-price' && 'Cours ajustés des distributions et divisions.',
+    series.currencyMethod==='ecb' && 'Conversion aux taux de fin d’année de la BCE.'].filter(Boolean).join('\n')
+  const issuer=d.issuer || e.name.split(' ')[0]
+  const example=rank && 'Parmi les positions '+scope+' au '+date(rank.asOf)+'…\n'+rank.rows.slice(0,3).map(r=>r.label+' ('+pct(r.weightPct)+')').join(', ')+'.'
+  const basket=recent(d.commodityAllocation?.asOf,now,62) && commodityAllocationLines(e.isin).join('\n')
+  const adapt=value=>value.replaceAll('{ticker}',place.ticker)
+  const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
+    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 Frais annuels : '+fee,
+      e.swapFee && 'Frais de swap distincts : '+e.swapFee,'🔄 '+distribution,'🏦 '+pea+' · CTO à vérifier auprès de votre courtier.'].filter(Boolean).join('\n'),
+    '🔍 Ce que vous achetez',adapt(item.what),
+    method==='Synthétique' && 'Un contrat d’échange, ou swap, transmet le rendement de l’indice. Les titres détenus par le fonds peuvent donc différer de ceux de l’indice.',
+    e.currencyHedge==='Couverture de change' && 'La couverture cherche à limiter les effets du change. Elle ne les élimine pas entièrement.',
+    example,basket,annual,'✅ Pourquoi s’y intéresser ?',adapt(item.why),
+    distribution==='Capitalisation et/ou distribution' && 'Le gérant peut conserver ou verser les revenus. Aucun versement futur n’est acquis.',
+    distribution==='Capitalisant' && !e.category.includes('premières') && 'Les revenus éventuels sont réinvestis dans le fonds.',
+    '⚠️ Le point de vigilance',adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
+  return {period,note,issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }

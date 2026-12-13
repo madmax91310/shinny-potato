@@ -564,16 +564,14 @@ async function testEtfSheets(page) {
     const selectedId = await select.getAttribute('data-value');
     const card = getPresentationCopy(ETFS.find(item => item.id === selectedId));
     const model = publication(card)
-    if (!text.includes(card.isin) || text!==model.short || !(await details.textContent()).includes(model.pea)) badCount++
+    if (!text.includes(card.isin) || text!==model.long || !(await details.textContent()).includes(model.pea)) badCount++
     if (!(await details.textContent()).includes('Cotation : '+card.listing.exchange+' · '+card.listing.currency)) badCount++
-    for(const [mode,expected] of [['Tweet court',model.short],['Texte long',model.long]]) {
-      await page.getByRole('button',{name:mode,exact:true}).click()
+    { const expected=model.long
       await page.getByRole('button',{name:/📋 Copier le texte|✅ Copié !/}).click()
       const copied=await page.evaluate(()=>window.__etfCopiedText)
       if(copied!==expected || copied!==await page.locator('.es-post-text').textContent() || !copied.endsWith('Pas un conseil financier.')) badCount++
     }
-    await page.getByRole('button',{name:'Tweet court',exact:true}).click()
-    if(!model.long.includes(card.name)||!model.long.includes(model.fee)||!model.long.includes(model.history))badCount++
+    if(!model.long.includes(card.name)||!model.long.includes(model.fee)||!(await details.textContent()).includes(model.history))badCount++
     if (card.lastVerified === '15/10/2026' || card.lastVerified === '01/10/2026' || card.id.startsWith('lifestrategy')) {
       for (const buttonName of ['🖼️ Image récapitulative']) {
         await page.locator('.workspace-action-menu summary').click();
@@ -621,9 +619,9 @@ async function testBrokerComparator(page) {
   await page.locator('.bc-duel-chip').filter({ hasText: 'XTB vs SX' }).click();
   const post = await page.locator('.bc-tweet-textarea').inputValue();
   valid &&= post === buildBrokerPost(['xtb', 'saxo'])
-    && post.includes('💰 FRAIS DE COURTAGE PEA')
-    && post.includes('🎯 VERDICT')
-    && post.includes('VIP')
+    && post.includes('🇫🇷 Actions françaises sur PEA')
+    && !post.includes('🎯 VERDICT')
+    && post.includes('Saxo (Classic)')
     && post.includes('PEPS hors PEA')
     && !/à confirmer|non confirmé|sources officielles/.test(post);
   await page.locator('.bc-evidence-broker').last().locator('summary').click();
@@ -632,7 +630,7 @@ async function testBrokerComparator(page) {
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true, value: { writeText: async text => { window.__brokerCopied = text; } },
   }));
-  const edited = post.replace('Tu choisirais lequel', 'Tu préfères lequel');
+  const edited = post.replace('Vous êtes chez', 'Avez-vous un compte chez');
   await page.locator('.bc-tweet-textarea').fill(edited);
   await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
   valid &&= await page.evaluate(expected => window.__brokerCopied === expected, edited);
@@ -641,7 +639,7 @@ async function testBrokerComparator(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   await page.setViewportSize({ width: 1280, height: 720 });
-  record('Comparatif courtiers', valid, '28 duels : texte court, réserves, sources, copie après modification et image PNG');
+  record('Comparatif courtiers', valid, '28 duels : texte long, réserves, sources, copie après modification et image PNG');
 }
 
 async function testLexicon(page) {
