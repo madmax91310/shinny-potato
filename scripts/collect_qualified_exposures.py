@@ -98,6 +98,20 @@ def _collect_one(config,now,audit):
    if not isinstance(point,dict):raise ValueError('Malformed issuer metric')
    if point.get('value') is None:continue
    if field=='yieldToWorst' and config.get('isolateMissingYieldToWorst'):
+    # Legacy issuer documents omit unit metadata. Never override an explicit
+    # contradiction with the unit implied by the field name.
+    if point.get('unit') not in (None, '%') or point.get('prefix') not in (None, ''):
+     raise ValueError('Issuer yield unit changed')
+    if point.get('formattedValue') is not None:
+     from decimal import Decimal
+     display=str(point['formattedValue']).strip()
+     if not re.fullmatch(r'[+-]?[0-9]+(?:[.][0-9]+)?%', display):
+      raise ValueError('Issuer yield display is not a percentage')
+     shown=Decimal(display[:-1])
+     if type(point['value']) not in (int,float) or not low<=point['value']<=high:
+      raise ValueError('Invalid yield')
+     if abs(shown-Decimal(str(point['value']))) > Decimal('0.5').scaleb(shown.as_tuple().exponent):
+      raise ValueError('Issuer yield display disagrees with value')
     definition=point.get('infoBubble') or ''
     if (point.get('active') is False or not isinstance(definition,str)
         or not all(term in definition.lower() for term in ('yield-to-worst','net asset value','does not include fees'))):

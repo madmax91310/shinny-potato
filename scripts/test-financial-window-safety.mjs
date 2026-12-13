@@ -103,7 +103,7 @@ assert(qualifiedMonthlyWindows(members).some(w=>w.start===safeDates.start&&w.end
     UNAVAILABLE_YIELDS.pop()
     delete QUALIFIED_METRICS[id].modelOad
     assert.equal(metricCopy(id, new Date('2026-12-21T00:00Z')), '')
-    for (const change of [{unit:'ans'},{asOf:'2026-12-14'},{asOf:'2026-10-28'},{checkedAt:'2026-12-14'},{sourceUrl:''}]) {
+    for (const change of [{unit:'ans'},{asOf:'2026-12-14'},{asOf:'2026-10-28'},{checkedAt:'2026-12-14'},{sourceUrl:''},{sourceUrl:{}},{sourceUrl:'https://'},{sourceUrl:'https://user@issuer.test'}]) {
       QUALIFIED_METRICS[id].yieldToWorst = {...yieldPoint,...change}
       assert.equal(metricCopy(id,stamp),'')
     }

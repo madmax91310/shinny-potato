@@ -92,8 +92,8 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
   }
   return result
 }
-// Permanent Pages requirements. Unlike the other levels, these cannot
-// disappear from a fresh build when a provider stops publishing.
+// A missing record still blocks Pages. A dated, intact but expired level blocks
+// its consumer. Only the final artifact gate can certify runtime isolation.
 export function publicationChecks(rows){
   const required=[...[...critical].map(id=>[id,'niveau','anniversary-levels']),
     ['nasdaq100','niveau','anniversary-levels'],['IE00BZ048462','performance','instrument']]
@@ -102,7 +102,8 @@ export function publicationChecks(rows){
     const row=lookup.get([id,field,type].join('|'))
     const status=!row?'absent':row.state!=='current'||row.window==='expiré'?'bloquant':
       !row.deadline?'échéance inconnue':row.schedule==='trop tard'?'créneau tardif':'valide'
-    return {id,field,status,deadline:row?.deadline??null,priority:critical.has(id)}
+    const scope=field==='niveau'&&row?.window==='expiré'?'anniversaire si isolation certifiée, sinon Pages':'Pages'
+    return {id,field,status,scope,deadline:row?.deadline??null,priority:critical.has(id)}
   })
 }
 export function stalled(runs){
@@ -164,6 +165,7 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
+    'Une expiration de niveau bloque son anniversaire. Seul un artefact avec isolation vérifiée peut encore être admis.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),
     ...publication.filter(r=>!r.priority).map(r=>r.id+' • '+r.field+' • '+r.status+' • '+(r.deadline??'date inconnue')),
     'Créneau théorique tardif hors niveaux prioritaires • '+late.length,

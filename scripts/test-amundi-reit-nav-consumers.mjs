@@ -1,3 +1,4 @@
+import {checkDatedLevel} from './check-dated-level.mjs'
 import assert from'node:assert/strict'
 import fs from'node:fs'
 import{ASSETS,ASSET_ORDER}from'../src/data/market-history.js'
@@ -24,7 +25,7 @@ for(const mode of ['lump','dca']){
  const oracle=(mode==='lump'?1000/points[0].price:points.reduce((s,p)=>s+1000/p.price,0))*points.at(-1).price
  assert(Math.abs(d.result.finalValue-oracle)<1e-7);assert.match(buildTweetText(input,d),/VL/)
 }
-assert(ANNIVERSAIRE_ELIGIBLE_ASSETS.some(a=>a.id===id));assert.equal(resolveAnniversaryLevel(id,'').valuationBasis,'fund-nav-price')
+assert(ANNIVERSAIRE_ELIGIBLE_ASSETS.some(a=>a.id===id));assert.equal(checkDatedLevel(id).valuationBasis,'fund-nav-price')
 console.log('Exact distributing Amundi REIT: one reinvestment, 2024 annual/monthly consumers, price-only anniversary, no pre-2019 window and original quote refusal verified.')
 
 // Frozen consumer boundary. An intervening weekend or holiday never rebases the NAV.

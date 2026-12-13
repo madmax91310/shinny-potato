@@ -70,6 +70,38 @@ class FinalGate(unittest.TestCase):
                 self.assertIn('archive="$RUNNER_TEMP/artifact.tar"',block[0])
                 self.assertIn('archive="$RUNNER_TEMP/financial-artifact/artifact.tar"',block[0])
 
+    def test_isolated_static_build_and_corrupt_bundle(self):
+        import hashlib
+        encode = lambda x: json.dumps(x).encode()
+        levels = json.loads(Path('src/data/anniversary-levels.json').read_bytes())
+        key = 'etfLU1737652823Nav'
+        # A rebuilt site with a historical NAV, never a new NAV observation.
+        now = max(dt.datetime.fromisoformat(r['checkedAt']) for r in levels.values()
+                  if r.get('checkedAt') and '+' in r['checkedAt']) + 10*gate.DAY
+        self.record['checkedAt'] = now.date().isoformat()
+        self.info['builtAt'] = now.isoformat()
+        raw = encode(self.record)
+        paths = ['global-equities','freshness-policy','anniversary-levels','non-bond-levels']
+        src = {'src/data/'+k+'.json': Path('src/data/'+k+'.json').read_bytes() for k in paths}
+        hashes = {k:gate.blob(v) for k,v in src.items()}
+        hashes['public/data/asset-field-coverage.json'] = gate.blob(raw)
+        bundle = {'index.html':'a'*64, 'assets/code.js':'b'*64}
+        files = {'build-info.json':encode(self.info), 'data/asset-field-coverage.json':raw,
+                 'data/publication-manifest.json':encode({'files':hashes}), 'bundle':bundle}
+        def verify():
+            return gate.validate(files, 'a'*40, 'b'*40, now, src.__getitem__)
+        with self.assertRaisesRegex(ValueError, 'expired'):
+            verify()
+        files['anniversary-clock.json'] = encode(dict(version=1, files=bundle,
+            levels=hashlib.sha256(src['src/data/anniversary-levels.json']).hexdigest()))
+        self.assertIn(key, verify())
+        bundle['assets/code.js'] = 'c'*64
+        with self.assertRaisesRegex(ValueError, 'runtime seal'):
+            verify()
+        bundle['assets/code.js'] = 'b'*64
+        with self.assertRaisesRegex(ValueError, 'Wrong NAV'):
+            gate.check_identity(key, dict(levels[key], currency='USD'), {}, now)
+
     def test_every_production_lane(self):
         for workflow,count in [('deploy-pages',2),('publish-validated-data',1)]:
             text=Path('.github/workflows/'+workflow+'.yml').read_text()

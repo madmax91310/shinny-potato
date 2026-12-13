@@ -55,12 +55,19 @@ try{
  }
  unavailable=true;badCoverage=true;await page.goto(base+'/donnees-a-revoir',{waitUntil:'networkidle'});const inbox=page.getByRole('region',{name:'Tous les problèmes de données'});await inbox.getByRole('alert').first().waitFor();await inbox.getByRole('searchbox').fill('asset-field-coverage.json');await inbox.locator('article').first().waitFor()
  await inbox.getByRole('alert').filter({hasText:'asset-field-coverage.json'}).waitFor()
- unavailable=false;badCoverage=false;snapshot={schemaVersion:1,workflows,monitoring:{schemaVersion:1,checkedAt:fresh(),active:{},resolved:[]}};await page.goto(base+'/donnees-a-revoir',{waitUntil:'networkidle'});await page.getByRole('region',{name:'Écarts financiers à expliquer'}).waitFor();assert.equal(await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('alert').count(),0)
+ unavailable=false;badCoverage=false;snapshot={schemaVersion:1,workflows,monitoring:{schemaVersion:1,checkedAt:fresh(),active:{},resolved:[]}};await page.goto(base+'/donnees-a-revoir',{waitUntil:'networkidle'});await page.getByRole('region',{name:'Écarts financiers à expliquer'}).waitFor();
+ // The financial review and the monitor load independently.
+ await inbox.getByRole('alert').first().waitFor({state:'detached',timeout:10000})
+ await inbox.getByText(/Chargement des preuves/).waitFor({state:'detached'})
+ assert.equal(await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('alert').count(),0)
  badProjection=true;await page.goto(base+'/donnees-a-revoir',{waitUntil:'networkidle'});await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('alert').filter({hasText:'Projection des incidents différente'}).waitFor();await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('searchbox',{name:'Recherche globale des problèmes'}).fill('Projection des incidents différente');await page.getByRole('region',{name:'Tous les problèmes de données'}).locator('article').first().waitFor()
  badProjection=false;await page.goto(base+'/donnees-a-revoir',{waitUntil:'networkidle'});await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('searchbox',{name:'Recherche globale des problèmes'}).fill('Projection des incidents différente');assert.equal(await page.getByRole('region',{name:'Tous les problèmes de données'}).locator('article').count(),0)
  monitorConclusion='failure';await page.reload({waitUntil:'networkidle'})
  await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('alert').filter({hasText:'Dernière exécution de la surveillance en échec'}).waitFor()
  monitorConclusion='success';await page.reload({waitUntil:'networkidle'})
+ // The financial review and the monitor load independently.
+ await inbox.getByRole('alert').first().waitFor({state:'detached',timeout:10000})
+ await inbox.getByText(/Chargement des preuves/).waitFor({state:'detached'})
  assert.equal(await page.getByRole('region',{name:'Tous les problèmes de données'}).getByRole('alert').count(),0)
  assert(monitorPages.includes('2'),'Read past a full page of skipped workflow events')
  assert.deepEqual(errors,[])
