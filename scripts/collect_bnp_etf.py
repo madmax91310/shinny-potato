@@ -147,7 +147,7 @@ def parse(text, share, now, expected_date):
         if unique(r'Share type\s+(\w+)', text) != 'Accumulation': reject('Wrong BNP II share distribution')
         fee = unique(r'^Ongoing charges\s+([\d.]+)%', text)
         fees_as_of = None  # The PDF does not publish a separate fee observation date.
-        aum = float(unique(r'Assets Under Management \(M\)\n[^\n]*\n[^\n]*\b' + currency + r'\n[^\n]*?\s{2,}([\d ]+\.\d+)\s{2,}', text).replace(' ', '')) * 1e6
+        aum = float(unique(r'Assets Under Management \(M\)\n[^\n]*\n[^\n]*\b' + currency + r'\n[^\n]*?[ \t]{2,}((?:\d{1,3}(?: \d{3})+|\d+)\.\d{2})[ \t]{2,}Port\.[ \t]+Bench\.', text).replace(' ', '')) * 1e6
         if text.count('Annual Calendar Performance (%)') != 1: reject('Missing or ambiguous BNP II calendar table')
         block = text.split('Annual Calendar Performance (%)', 1)[1].split('Past performance', 1)[0]
         row_label = r'Portfolio\*'

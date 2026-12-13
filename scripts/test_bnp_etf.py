@@ -66,6 +66,11 @@ class BnpDocuments(unittest.TestCase):
                            'reference_date': product_date,
                            'publications': {'ENG': {'documents': docs}}}).encode()
 
+    def test_easy_ii_invalid_grouping_or_incomplete_amount(self):
+        for amount in ('3 13.76', '3 134,76', '3 134.7', '3 134.760', ''):
+            with self.subTest(amount=amount), self.assertRaises(ValueError):
+                parse(self.text(2).replace('3 134.76',amount), SHARES[2], NOW, '2026-08-31')
+
     def test_exact_fund_rows_not_benchmark_or_rolling(self):
         expected = [(0.14, 8377540000, 3.3), (0.19, 1366990000, 20.48), (0.14, 3134760000, 20.72)]
         for i, (fee, aum, value) in enumerate(expected):

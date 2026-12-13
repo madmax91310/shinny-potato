@@ -24,6 +24,24 @@ CONFIG=json.loads((Path(__file__).parent/'additional-etf-sources.json').read_tex
 def share(isin):return next(s for s in CONFIG['instruments']if s['isin']==isin)
 
 class IssuerSources(unittest.TestCase):
+    def test_ubs_older_pdf_never_replaces_calendar_on_later_poll(self):
+        s = share('IE00BD4TXV59')
+        text = (FIX/'ubs.txt').read_text()
+        incoming = ubs(text, s, NOW, 'a'*64)
+        current = copy.deepcopy(incoming)
+        current['performance'].update(asOf='2026-09-30', checkedAt='2026-10-05', sha256='b'*64)
+        old = copy.deepcopy(current['performance'])
+        result = merge_collection({'checkedAt':NOW.isoformat(), 'shares':[incoming]},
+                                  {s['isin']:current}, {s['isin']:{'currency':'USD'}})[s['isin']]
+        self.assertEqual(result['performance'], old)
+        self.assertEqual(result['aum']['checkedAt'], '2026-10-06')
+        from refresh_additional_etf import refresh
+        _, report = refresh({'instruments':[s]}, {s['isin']:current}, {}, NOW,
+                            collect=lambda *_: copy.deepcopy(incoming))
+        self.assertEqual(report['shares'][0]['collectionErrors'][0]['field'], 'performance')
+        with self.assertRaises(ValueError):
+            ubs(text.replace('17 446.66','17 44.66'),s,NOW,'a'*64)
+
     def test_ubs_direct_transport_and_scope(self):
         from collect_remaining_documents import UBS_DIRECT
         s=share('IE00BD4TXV59')

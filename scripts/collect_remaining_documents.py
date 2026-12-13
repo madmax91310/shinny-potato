@@ -72,7 +72,7 @@ def ubs(text,share,now,digest,performance_text=None):
     stamp=document_date(dt.date(year,month,calendar.monthrange(year,month)[1]).isoformat(),now)
     ter=float(match(r'TER \(flat fee\)\s+([\d.]+)%',text))
     if not 0<=ter<=5:reject('Invalid UBS expenses')
-    amount=number(float(match(r'Total fund assets \('+share['currency']+r' m\)\s+([\d .]+)',text).replace(' ',''))*1e6)
+    amount=number(float(match(r'Total fund assets \('+share['currency']+r' m\)[ \t]+((?:\d{1,3}(?: \d{3})+|\d+)\.\d{2})(?=\s{2,}|$)',text).replace(' ',''))*1e6)
     if amount<=0:reject('Invalid UBS assets')
     result={**share,'productId':share['isin'],'characteristics':{'terPct':ter,'asOf':stamp,'sourceUrl':share['sourceUrl'],'sha256':digest},
             'aum':{'amount':amount,'currency':share['currency'],'scope':'fund','asOf':stamp,'sourceUrl':share['sourceUrl'],'sha256':digest},
@@ -86,7 +86,7 @@ def ubs(text,share,now,digest,performance_text=None):
     block = (performance_text or text).split('Performance in % (net of fees)', 1)[1].split('Index3', 1)[0]
     columns = match(r'in %\s+((?:20\d{2}\s+)+)', block).split()
     values = match(r'Fund \('+share['currency']+r'\)\s+([-\d. ]+)\n', block).split()
-    if (columns != sorted(set(columns)) or any(int(y)>now.year for y in columns) or len(values) != len(columns)+3
+    if (columns != [str(y) for y in range(int(columns[0]), now.year + 1)] or any(int(y)>now.year for y in columns) or len(values) != len(columns)+3
             or int(columns[-1]) != now.year or 'YTD2' not in block or 'Ø p.a.' not in block):
         reject('Invalid UBS calendar/YTD/rolling table layout')
     history = {y: bounded_return(float(v)) for y,v in zip(columns,values) if int(y)<now.year}
