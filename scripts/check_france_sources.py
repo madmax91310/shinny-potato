@@ -172,7 +172,7 @@ if __name__ == "__main__":
     discover(result)
     print(json.dumps({'checked':today.isoformat(),'documents':result}, ensure_ascii=False, indent=2))
     if args.quarantine:
-        path = MODULE / "review.json"
+        path = MODULE.parents[1] / "data/france-edition-review.json"
         updated = holds(result, json.loads(path.read_text()))
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n")

@@ -1,6 +1,6 @@
 import bank from './editions.json' with { type: 'json' }
 import sources from './references.json' with { type: 'json' }
-import review from './review.json' with { type: 'json' }
+import review from '../../data/france-edition-review.json' with { type: 'json' }
 import { HOUSEHOLD_STATISTICS } from '../../data/household-statistics.js'
 
 export const format = (n, digits) =>
