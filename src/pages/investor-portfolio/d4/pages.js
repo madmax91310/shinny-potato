@@ -11,7 +11,7 @@ export async function detail(d, list, index, total, signal) {
     ink = '#112d26'
   c.fillStyle = '#fbfcf9'
   c.fillRect(0, 0, 1080, 1350)
-  header(c, d, null, index + ' / ' + total)
+  header(c, d, index + ' / ' + total)
   const pitch = Math.min(1030 / list.length, 153),
     top = 735 - (pitch * list.length) / 2
   for (const [i, e] of list.entries()) {
