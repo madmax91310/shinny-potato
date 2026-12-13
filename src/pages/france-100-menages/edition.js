@@ -214,10 +214,9 @@ Voici comment lire les chiffres de l’Insee 👇
 
 ${v.map((x, j) => (j + 1) * 10 + ' % gagnent moins de ' + format(x) + ' €').join('\n')}
 
-Pour vous situer, prenez votre salaire net avant impôt sur le revenu, en équivalent temps plein. À 80 %, divisez votre net par 0,8 pour avoir un ordre de grandeur.
-
-L’Insee inclut les alternants, les stagiaires et les contrats aidés. L’agriculture et les salariés des particuliers employeurs sont hors champ.`
-      result.method = 'Comparaison stricte avec les neuf seuils publiés, sans interpolation de rang.'
+Pour vous situer, prenez votre salaire net avant impôt sur le revenu, en équivalent temps plein. À 80 %, divisez votre net par 0,8 pour avoir un ordre de grandeur.`
+      result.method =
+        'Comparaison stricte avec les neuf seuils publiés, sans interpolation de rang. L’Insee inclut les alternants, les stagiaires et les contrats aidés. L’agriculture et les salariés des particuliers employeurs sont hors champ.'
     }
   }
   if (!result.values.length || result.values.flat().some((v) => typeof v !== 'string' && !Number.isFinite(v)))

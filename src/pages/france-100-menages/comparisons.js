@@ -295,13 +295,18 @@ export function indicator(item, mode, f) {
     }
     if (k === 'N05') {
       const [median, mean] = [grid[1][col % 2], grid[1][(col % 2) + 2]]
-      const text = `💰 Chez les 30-39 ans, ${avg ? 'les ménages possédaient en moyenne ' + euro(mean) : 'un ménage sur deux possédait moins de ' + euro(median)} de patrimoine ${qualifier}.
+      const opening = avg
+        ? `Le patrimoine ${qualifier} moyen atteignait ${euro(mean)} chez les ménages dont la personne de référence avait entre 30 et 39 ans.
 
-${avg ? 'Pourtant, la moitié de ces ménages avaient moins de ' + euro(median) + '.' : 'La moyenne, elle, atteignait ' + euro(mean) + '.'} Les gros patrimoines la tirent vers le haut.
+Pourtant, un ménage sur deux possédait moins de ${euro(median)}.`
+        : `Chez les ménages dont la personne de référence avait entre 30 et 39 ans, la moitié possédait moins de ${euro(median)} de patrimoine ${qualifier}.
+
+La moyenne, elle, atteignait ${euro(mean)}.`
+      const text = `💰 ${opening}
 
 ${definition}
 
-L’Insee retient ici les ménages dont la personne qui gagnait le plus avait entre 30 et 39 ans début 2024, en France hors Mayotte.`
+L’Insee retient l’âge de la personne qui apporte le plus de revenus au ménage. Ces chiffres concernent la France hors Mayotte début 2024.`
       return { ...common, caption: 'Par ménage • âge de la personne qui gagne le plus', text }
     }
     if (k === 'N26')

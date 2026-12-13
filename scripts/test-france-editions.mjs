@@ -162,6 +162,26 @@ assert(needsReview(get('N01'), []))
 assert(needsReview(get('P04'), HOUSEHOLD_STATISTICS, { S: 'révision' }))
 assert.deepEqual(get('N01').values, [1519, 1702, 1861, 2034, 2238, 2497, 2850, 3386, 4441])
 assert.equal(loan(12000, 0, 1).payment, 1000)
+const defaultLoan = scenario('N06')
+assert.match(defaultLoan.text, /238 €.*près de 33 000 € d’intérêts supplémentaires/)
+assert.match(defaultLoan.method, /32 990,22 € de plus/)
+assert.match(scenario('N06', { principal: 250000, nominal: '4,25' }).method, /34 762,89 € de plus/)
+assert.match(scenario('N06', { years: 25, otherYears: 20 }).text, /238 € de plus.*32 990 € de moins/)
+assert.match(scenario('N06', { principal: 100 }).text, /0,08 €/)
+assert.match(scenario('N06', { pricing: 'different', otherRate: 2 }).text, /de moins par mois.*de moins/)
+const insured = scenario('N06', { pricing: 'different', otherRate: 3.6, cover: 0.3, fees: 120 })
+assert.match(insured.text, /300 000 €/)
+assert.doesNotMatch(insured.text, /d’intérêts supplémentaires/)
+assert.match(insured.method, /assurance 18 000 €, frais 120 €/)
+assert.match(scenario('P31', { deposit: 19999.99 }).text, /Il manque 0,01 €/)
+assert.throws(() => scenario('P31', { price: 1, deposit: 0, change: -0.01 }), /centime/)
+assert.match(scenario('P65', { advance: 0.01 }).text, /sans gagner de mois/)
+for (const mode of metrics.N05) {
+  const d = scenario('N05', { mode })
+  assert(d.text.split('\n')[0].includes(format(d.values[1])))
+  assert(d.heading.includes(mode.includes('brute') ? 'brut' : 'net'))
+  assert(d.heading.includes(mode.includes('Moyenne') ? 'moyen' : 'médian'))
+}
 for (const [rate, years] of [
   [3.5, 20],
   [3.5, 25],

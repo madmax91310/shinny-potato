@@ -160,11 +160,16 @@ export function loan(capital, rate, years, insurance = 0, base = 'initial', fees
     cost: interest + premiums + fees,
   }
 }
-const diff = (a, b, unit = '€') => {
-  const d = Math.round((b - a) * 100) / 100
-  return d === 0 ? 'autant' : fmt(Math.abs(d)) + ' ' + unit + (d > 0 ? ' de plus' : ' de moins')
-}
-const round = (v) => Math.round((v + Number.EPSILON) * 100) / 100
+const yearsLabel = (n) => n + (n === 1 ? ' an' : ' ans')
+const same = (v) => Math.abs(v) < 1e-8
+const precise = (v) => (!same(v) && Math.abs(v) < 0.005 ? 'moins de 0,01 €' : euro(Math.abs(v)))
+// Keep small gaps visible, even when both payments round to the same euro.
+const readable = (v, gap = v) =>
+  Math.abs(v) < 10 || (!same(gap) && Math.abs(gap) < 10) ? precise(v) : euro(Math.round(v))
+const difference = (gap) =>
+  same(gap) ? 'autant' : readable(Math.abs(gap)) + (gap > 0 ? ' de plus' : ' de moins')
+const differenceExact = (gap) => (same(gap) ? 'autant' : precise(gap) + (gap > 0 ? ' de plus' : ' de moins'))
+const round = (v) => (same(v) ? 0 : (Math.sign(v) * Math.round((Math.abs(v) + Number.EPSILON) * 100)) / 100)
 
 function credit(code, p) {
   const { principal: c, years: y, nominal: r, cover: q, base, fees } = p
@@ -198,9 +203,9 @@ function credit(code, p) {
       (p.debts ? 'Avec ' + euro(p.debts) + ' d’autres mensualités' : 'Sans autre crédit') +
       ' et avec un taux d’effort de ' +
       percent(p.effort)
-    const text = `🏠 Quel revenu faut-il pour emprunter ${euro(c)} sur ${z} ans à ${percent(s)} ?
+    const text = `🏠 Quel revenu faut-il pour emprunter ${euro(c)} sur ${yearsLabel(z)} à ${percent(s)} ?
 
-${detail}, il faudrait ${euro(required(b))} nets par mois avant impôt pour le foyer. Sur ${y} ans à ${percent(r)}, comptez ${euro(required(a))}.
+${detail}, il faudrait ${euro(required(b))} nets par mois avant impôt pour le foyer. Sur ${yearsLabel(y)} à ${percent(r)}, comptez ${euro(required(a))}.
 
 On retient ici des taux fixes, ${costs}. Le calcul se fait sur la première mensualité. Même avec ce revenu, la banque peut refuser le prêt.`
     return {
@@ -220,53 +225,89 @@ On retient ici des taux fixes, ${costs}. Le calcul se fait sur la première mens
   const monthly = base === 'balance' ? '1er mois' : 'Par mois'
   const cost = q || fees ? 'Coût total' : 'Intérêts'
   const rows = [a, b].map((x, i) => [labels[i], round(x.first), round(x.cost)])
-  const comparison =
-    round(a.first) === round(b.first)
-      ? 'La première mensualité est la même au centime près.'
-      : 'Avec la seconde offre, vous payez ' +
-        diff(a.first, b.first) +
-        (base === 'balance' ? ' le premier mois.' : ' par mois.')
-  const tradeoff =
-    code === 'N06' && z > y && b.first < a.first - 0.01 && b.cost > a.cost + 0.01 && base !== 'balance'
+  const monthlyGap = b.first - a.first
+  const gap = b.cost - a.cost
+  const costOnly = !q && !fees
+  const comparison = same(monthlyGap)
+    ? 'La première mensualité est la même dans les deux cas.'
+    : 'Avec la seconde offre, vous payez ' +
+      difference(monthlyGap) +
+      (base === 'balance' ? ' le premier mois.' : ' par mois.')
+  const tradeoff = code === 'N06' && z > y && monthlyGap <= -0.01 && gap >= 0.01 && base !== 'balance'
+  const extra = Math.round(gap / 1000) * 1000
+  const amount =
+    gap >= 10000 && extra !== round(gap) && Math.abs(extra - gap) < gap * 0.01
+      ? 'près de ' + euro(extra)
+      : readable(gap)
   const hook = tradeoff
-    ? `🏠 Pour emprunter ${euro(c)}, accepteriez-vous de payer ${euro(b.cost - a.cost)} de plus au total pour alléger vos mensualités de ${euro(a.first - b.first)} ?`
+    ? `🏠 Pour alléger vos mensualités de ${readable(-monthlyGap)}, accepteriez-vous de payer ${amount}${costOnly ? ' d’intérêts supplémentaires' : ' de plus au total'} ?`
     : code === 'N06'
-      ? `🏠 Emprunter ${euro(c)} sur ${y === z ? labels[0] + ' ou ' + labels[1] : y + ' ou ' + z + ' ans'} ? ${comparison}`
-      : `Pour ${euro(c)} empruntés sur ${y} ans, combien coûte le passage de ${percent(r)} à ${percent(s)} ?`
+      ? `🏠 Vous empruntez ${euro(c)}. Que changent ces deux offres pour votre budget ?`
+      : r === s
+        ? `Pour ${euro(c)} empruntés sur ${yearsLabel(y)}, que remboursez-vous à ${percent(r)} ?`
+        : `Pour ${euro(c)} empruntés sur ${yearsLabel(y)}, que change le passage de ${percent(r)} à ${percent(s)} ?`
+  const intro =
+    tradeoff && r === s
+      ? `Pour un emprunt de ${euro(c)} à ${percent(r)} fixe, voilà ce que changent ${z - y === 5 ? 'cinq ans' : yearsLabel(z - y)} de plus${costOnly ? ', hors assurance et frais' : ' (' + costs + ')'} 👇`
+      : (tradeoff ? 'Pour emprunter ' + euro(c) + ', comparons' : 'Comparons') +
+        ' deux prêts à taux fixe, ' +
+        costs +
+        '.'
   const text = [
     hook,
-    'Comparons deux prêts à taux fixe, ' + costs + '.',
-    rows
+    intro,
+    [a, b]
       .map(
-        ([label, m, total]) =>
-          label +
+        (x, i) =>
+          'Sur ' +
+          (tradeoff && r === s ? yearsLabel(i ? z : y) : labels[i]) +
           '\n• ' +
-          euro(m) +
+          readable(x.first, monthlyGap) +
           (base === 'balance' ? ' le premier mois' : ' par mois') +
           '\n• ' +
-          euro(total) +
-          (cost === 'Intérêts' ? ' d’intérêts' : ' de coût total, hors capital'),
+          readable(x.cost, gap) +
+          (costOnly ? ' d’intérêts' : ' de coût total, hors capital'),
       )
       .join('\n\n'),
     tradeoff
-      ? `Le jour où vous auriez fini de rembourser le premier prêt, il vous resterait encore ${(z - y) * 12} mensualités avec le second. Les écarts sont calculés avant arrondi.`
-      : (code === 'N21' ? comparison + ' ' : '') +
-        (round(a.cost) === round(b.cost)
+      ? `Au bout de ${yearsLabel(y)}, dans le premier cas, vous avez fini de rembourser. Dans le second, il vous reste encore ${(z - y) * 12} mensualités.`
+      : comparison +
+        ' ' +
+        (same(gap)
           ? 'Au bout du compte, les deux crédits coûtent autant.'
-          : 'Au total, vous payez ' +
-            diff(a.cost, b.cost) +
-            ' avec la seconde offre, avant arrondi des mensualités.'),
+          : 'Sur toute la durée du prêt, cela représente ' + difference(gap) + '.'),
   ].join('\n\n')
+  const detail = [a, b]
+    .map(
+      (x, i) =>
+        labels[i] +
+        ' • première mensualité ' +
+        precise(x.first) +
+        ', intérêts ' +
+        precise(x.interest) +
+        ', assurance ' +
+        precise(x.premiums) +
+        ', frais ' +
+        euro(fees) +
+        ', coût total hors capital ' +
+        precise(x.cost),
+    )
+    .join('. ')
   return {
     heading: code === 'N06' ? 'Deux offres de crédit' : 'Le poids du taux',
     caption,
     note,
-    method,
+    method:
+      method +
+      ' ' +
+      detail +
+      '. Écarts calculés avant arrondi, mensualité initiale ' +
+      differenceExact(monthlyGap) +
+      ', coût total ' +
+      differenceExact(gap) +
+      '.',
     text,
-    delta:
-      round(a.cost) === round(b.cost)
-        ? 'Même coût total'
-        : '2ᵉ offre • ' + diff(a.cost, b.cost) + ' au total',
+    delta: same(gap) ? 'Même coût total' : '2ᵉ offre • ' + differenceExact(gap) + ' au total',
     columns: ['Durée et taux', monthly, cost],
     labels,
     values: rows,
@@ -332,11 +373,16 @@ function pension(p) {
   if (n < 1 - 1e-9) throw Error('Capital insuffisant pour un premier retrait complet.')
   const duration = Number.isFinite(n) ? Math.ceil(n - 1e-9) : null
   const payment = (y) => c / annuity(12 * y, i)
+  const monthly = (y) => {
+    const value = payment(y)
+    const display = readable(value, payment(b) - payment(a))
+    return (display === euro(value) ? '' : 'environ ') + display
+  }
   const text = `Avec ${euro(c)} à la retraite, combien de temps pouvez-vous retirer ${euro(w)} par mois ?
 
-${duration ? 'Vous tenez ' + fmt(duration) + ' mois' + (duration >= 12 ? ' (' + Math.floor(duration / 12) + ' ans' + (duration % 12 ? ' et ' + (duration % 12) + ' mois' : '') + ')' : '') + '. Le dernier retrait est limité au solde disponible.' : 'Dans ce scénario, les intérêts couvrent les retraits et le capital ne s’épuise pas.'}
+${duration ? 'Vous tenez ' + fmt(duration) + ' mois' + (duration >= 12 ? ' (' + Math.floor(duration / 12) + (duration < 24 ? ' an' : ' ans') + (duration % 12 ? ' et ' + (duration % 12) + ' mois' : '') + ')' : '') + '. Le dernier retrait est limité au solde disponible.' : 'Dans ce scénario, les intérêts couvrent les retraits et le capital ne s’épuise pas.'}
 
-Pour épuiser la même somme en ${a} ans, le retrait mensuel serait d’environ ${euro(payment(a))}.${a === b ? '' : ' Sur ' + b + ' ans, comptez ' + euro(payment(b)) + '.'}
+Pour étaler les retraits sur ${yearsLabel(a)}, comptez ${monthly(a)} par mois.${a === b ? '' : ' Sur ' + yearsLabel(b) + ', vous pourriez retirer ' + monthly(b) + ' par mois.'}
 
 On suppose un rendement annuel constant de ${percent(g)}, net de frais et d’impôts, avec des retraits en fin de mois en euros courants. Ce rendement reste hypothétique.`
   const terms = [...new Set([a, b])]
@@ -346,7 +392,7 @@ On suppose un rendement annuel constant de ${percent(g)}, net de frais et d’im
     text,
     heading: euro(c) + ' pour la retraite',
     caption: 'Retrait mensuel selon la durée • taux net ' + percent(g),
-    labels: [duration ? fmt(duration) + ' mois¹' : 'Capital préservé', ...terms.map((t) => t + ' ans')],
+    labels: [duration ? fmt(duration) + ' mois¹' : 'Capital préservé', ...terms.map(yearsLabel)],
     values: [w, ...terms.map((t) => round(payment(t)))],
     unit: '€',
     note: duration
@@ -368,18 +414,22 @@ function advance(p) {
     months = Math.ceil((i ? -Math.log1p((-(d - v) * i) / m) / Math.log1p(i) : (d - v) / m) - 1e-8)
   return {
     heading: 'Rembourser ' + euro(v) + ' en avance',
-    caption: euro(c) + ' sur ' + y + ' ans à ' + percent(r) + ' • après ' + k + ' mois',
+    caption: euro(c) + ' sur ' + yearsLabel(y) + ' à ' + percent(r) + ' • après ' + k + ' mois',
     labels: ['Avant', 'Même durée'],
     values: [round(m), round(next)],
     unit: '€/mois',
     note: 'Hors assurance • frais à part ' + euro(fees),
     method:
-      'Capital restant = mensualité × facteur d’annuité restant. Retirer le versement, puis recalculer la mensualité ou le nombre de mois, dernière échéance ajustée.',
-    text: `🏠 Avec ${euro(v)} de remboursement anticipé, vous préférez alléger la mensualité de ${euro(m - next)} ou gagner ${n - months} mois ?
+      'Capital restant = mensualité × facteur d’annuité restant. Retirer le versement, puis recalculer la mensualité ou le nombre de mois, dernière échéance ajustée. Capital restant dû ' +
+      euro(d) +
+      ', baisse mensuelle ' +
+      precise(m - next) +
+      '.',
+    text: `${months === n ? '🏠 Un remboursement anticipé de ' + euro(v) + ' suffit-il à gagner un mois sur votre prêt ?' : `🏠 Avec ${euro(v)} de remboursement anticipé, vous préférez alléger la mensualité de ${readable(m - next)} ou gagner ${n - months} mois ?`}
 
-Prenons ${euro(c)} empruntés sur ${y} ans à ${percent(r)} fixe, sans assurance. Après ${k} mensualités, il reste ${euro(d)} à rembourser.
+Prenons ${euro(c)} empruntés sur ${yearsLabel(y)} à ${percent(r)} fixe, sans assurance. Après ${k} mensualités, il reste ${readable(d)} à rembourser.
 
-En gardant la date de fin, vous passez de ${euro(m)} à ${euro(next)} par mois. En gardant la mensualité, vous terminez en ${months} mois au lieu de ${n}, dernier paiement ajusté. Les frais de ${euro(fees)} sont payés à part.`,
+En gardant la date de fin, vous passez de ${readable(m, m - next)} à ${readable(next, m - next)} par mois. En gardant la mensualité, ${months === n ? 'vous réduisez la dernière échéance sans gagner de mois.' : 'vous terminez en ' + months + ' mois au lieu de ' + n + ', avec un dernier paiement ajusté.'} ${fees ? 'Les frais de ' + euro(fees) + ' sont payés à part.' : 'Ici, la banque ne facture pas de frais.'}`,
   }
 }
 function others(code, p) {
@@ -401,9 +451,10 @@ function others(code, p) {
   } = p
   if (code === 'P31') {
     if (deposit > price) throw Error('L’apport dépasse le prix du bien.')
-    const sale = price * (1 + change / 100),
+    const gain = (price * change) / 100,
+      sale = price + gain,
       owed = price - deposit,
-      left = sale - owed - fees
+      left = deposit + gain - fees
     return {
       heading: 'Revendre juste après l’achat',
       caption: 'Prix ' + euro(price) + ' • emprunt ' + euro(owed),
@@ -416,7 +467,7 @@ function others(code, p) {
 
 Avec une variation de ${percent(change)}, il faut encore rembourser ${euro(owed)} à la banque et régler ${euro(fees)} de frais de vente.
 
-${left < 0 ? 'Il manque ' + euro(-left) + ' pour tout régler.' : 'Il vous reste ' + euro(left) + '.'} On suppose que le crédit n’a pas encore commencé à être remboursé, hors frais d’achat et intérêts.`,
+${!same(left) && left < 0 ? 'Il manque ' + precise(left) + ' pour tout régler.' : 'Il vous reste ' + precise(left) + '.'} On suppose que le crédit n’a pas encore commencé à être remboursé, hors frais d’achat et intérêts.`,
     }
   }
   if (code === 'P66') {
@@ -424,17 +475,17 @@ ${left < 0 ? 'Il manque ' + euro(-left) + ' pour tout régler.' : 'Il vous reste
       owner = annual * years + fees - (price * change) / 100
     return {
       heading: 'Louer ou acheter comptant ?',
-      caption: 'Coût net • achat à ' + euro(price) + ' • revente après ' + years + ' ans',
+      caption: 'Coût net • achat à ' + euro(price) + ' • revente après ' + yearsLabel(years),
       labels: ['Location', 'Achat puis revente'],
       values: [round(tenant), round(owner)],
       unit: '€',
       note: euro(rent) + '/mois • variation du prix ' + percent(change),
       method: 'Coût net = frais + dépenses annuelles cumulées − plus-value. Un coût négatif indique un gain.',
-      text: `Si vous déménagez dans ${years} ans, que coûte un achat comptant à ${euro(price)} face à un loyer de ${euro(rent)} ?
+      text: `Si vous déménagez dans ${yearsLabel(years)}, que coûte un achat comptant à ${euro(price)} face à un loyer de ${euro(rent)} ?
 
 Sur ${years * 12} mois, vous versez ${euro(tenant)} de loyer. Pour l’achat, supposons ${euro(fees)} de frais à l’entrée, ${euro(annual)} par an de dépenses propres au propriétaire et une variation de prix de ${percent(change)} à la revente.
 
-${owner < 0 ? 'L’achat dégage un gain net de ' + euro(-owner) : 'L’achat coûte ' + euro(owner) + ', soit ' + diff(tenant, owner) + ' que la location'}. On écarte les dépenses communes, les frais de sortie et le rendement du capital du locataire.`,
+${!same(owner) && owner < 0 ? 'L’achat dégage un gain net de ' + precise(owner) : 'L’achat coûte ' + precise(owner) + ', soit ' + differenceExact(owner - tenant) + ' que la location'}. On écarte les dépenses communes, les frais de sortie et le rendement du capital du locataire.`,
     }
   }
   if (code === 'P77') {
@@ -477,7 +528,7 @@ On suppose des montants fixes, sans rendement ni imprévu. Reste à vérifier ce
 
 Sur ${euro(cash)} au départ, sans retrait, le résultat est identique. Retirez maintenant ${euro(w)} à chaque fin d’année après la performance.
 
-Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. L’écart atteint ${euro(Math.abs(a - b))} avec ces deux rendements fictifs nets de frais et d’impôts.`,
+Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. L’écart atteint ${precise(a - b)} avec ces deux rendements fictifs nets de frais et d’impôts.`,
     }
   }
   const budgets = [p.low, p.mid, p.high],
@@ -508,5 +559,7 @@ export function simulate(code, raw = {}) {
         : code === 'P65'
           ? advance(p)
           : others(code, p)
+  if (result.values.flat().some((v) => Object.is(v, -0)))
+    throw Error('Déficit inférieur au centime. Modifiez le scénario pour afficher un montant représentable.')
   return { ...result, parameters: p, table: result.heading }
 }
