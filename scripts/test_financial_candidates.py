@@ -16,6 +16,25 @@ LEVELS = fc.load(ROOT/fc.LEVELS)
 
 
 class CandidateTest(unittest.TestCase):
+    def test_embedded_provider_response_is_digest_only(self):
+        self.assertFalse(fc.public_payload(b'{"share":{"underlyingHoldings":{"sourceResponse":{"data":[1]}}}}'))
+        self.assertTrue(fc.public_payload(b'{"sourceResponseHash":"abc"}'))
+        with self.assertRaises(ValueError):
+            fc.public_payload(b'{"sourceResponse":{"authorization":"forbidden"}}')
+
+    def test_staggered_producers_keep_daily_lock_and_archive(self):
+        slots = []
+        for name in ('scpi','insurance','presentation-actors','lifestrategy'):
+            body = (ROOT / f'.github/workflows/update-{name}.yml').read_text()
+            minute, hour, *days = body.split("cron: '")[1].split("'")[0].split()
+            self.assertEqual(days, ['*'] * 3)
+            slots.append(int(hour)*60 + int(minute))
+            for marker in ('active-market-data-', 'queue: max', 'cancel-in-progress: false',
+                           "FINANCIAL_CANDIDATES: 'true'", "RECOVER_EQUITY_CLOSES: 'false'"):
+                self.assertIn(marker, body)
+            self.assertLess(body.index('run: python3 scripts/financial_candidates.py'), body.rindex('npm run build'))
+        self.assertTrue(all(b-a >= 15 for a,b in zip(slots,slots[1:])))
+
     def setUp(self):
         # Use the actual registered identities and observations, independent of today's clock.
         self.levels = {k:copy.deepcopy(LEVELS[k]) for k in IDS}

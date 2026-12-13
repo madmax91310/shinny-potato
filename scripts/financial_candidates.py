@@ -226,7 +226,7 @@ PRIVATE = re.compile(
     r'(?i:password|authorization|access[_-]?token|api[_-]?key|client[_-]?secret|cookie)"\s*:|'
     r'[?&](?:token|key|auth|signature|sig|x-amz-signature|x-goog-signature|access_token|api_key)='
     r'|https?://[^/\s"]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,}|"(?:rawResponse|requestHeaders|responseHeaders)"\s*:')
-RESTRICTED = re.compile(r'(?i)downloadconstituentsweights|trackinsight|etfexpress')
+RESTRICTED = re.compile(r'(?i)downloadconstituentsweights|trackinsight|etfexpress|"sourceResponse"\s*:')
 
 
 def public_payload(data):

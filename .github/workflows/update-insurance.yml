@@ -1,7 +1,7 @@
 name: Update insurance presentations
 on:
   schedule:
-    - cron: '25 7 * * *'
+    - cron: '53 4 * * *'
   workflow_dispatch:
   pull_request:
     paths: ['scripts/accepted-source-wording.json', 'scripts/accepted_wording.py', '.github/workflows/update-insurance.yml', 'scripts/*insurance*', 'scripts/collect_scpi.py', 'scripts/test_scpi.py', 'scripts/fixtures/linxea-vie-essential.txt', 'scripts/fixtures/insurance/**', 'scripts/publication_periods.py', 'scripts/test_publication_periods.py', 'scripts/test_presentation_expansion.py', 'scripts/fixtures/presentation-expansion/**', 'src/data/*insurance*', 'src/pages/insurance-presentation/**']
