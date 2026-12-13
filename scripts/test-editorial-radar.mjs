@@ -405,7 +405,7 @@ await import('./test-radar-lot1.mjs')
 {
   const {execFileSync}=await import('node:child_process')
   const {fileURLToPath}=await import('node:url')
-  for(const name of ['discovery','simulation']){
+  for(const name of ['discovery','simulation','integrated']){
     execFileSync(process.execPath,[fileURLToPath(new URL('./radar-lab/'+name+'.test.mjs',import.meta.url))],{
       env:{},cwd:new URL('../',import.meta.url),stdio:'inherit'
     })

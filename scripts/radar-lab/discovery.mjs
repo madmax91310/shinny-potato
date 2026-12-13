@@ -39,11 +39,15 @@ export function incidents(html) {
   const services = data.props.pageProps.widgetData['system-status-widget']
   if (!services?.some(s=>s.key==='CARD_PAYMENTS')) throw Error('Couverture inconnue')
   return services.flatMap(({key,events})=>events.filter(e=>e.type==='Incident').flatMap(e=>{
-    if (!Array.isArray(e.affectedCountries)||!Number.isSafeInteger(e.identifiedAt)) throw Error('Incident incomplet')
+    if (!key||!Array.isArray(e.affectedCountries)||!Number.isSafeInteger(e.identifiedAt)) throw Error('Incident incomplet')
     if (!e.affectedCountries.includes('FR')) return []
-    return [{fact:'Revolut/'+key+'/'+e.identifiedAt,identified:new Date(e.identifiedAt).toISOString(),
-      start:null,published:null,resolvedAt:null,url:sources.status,
-      stage:e.status==='RESOLVED'?'resolved':'unknown'}] // Un statut inconnu ne confirme jamais une panne.
+    const stamp=value=>Number.isSafeInteger(value)&&value>=0?new Date(value).toISOString():null
+    // Seul RESOLVED a été observé. ACTIVE et les horodatages optionnels
+    // relèvent du contrat synthétique, jamais d'une inférence à partir du texte.
+    const active=e.status==='ACTIVE' && e.synthetic===true && stamp(e.publishedAt)
+    return [{service:key,updated:stamp(e.updatedAt),fact:'Revolut/'+key+'/'+e.identifiedAt,identified:new Date(e.identifiedAt).toISOString(),
+      start:stamp(e.startedAt),published:stamp(e.publishedAt),resolvedAt:stamp(e.resolvedAt),url:sources.status,
+      stage:e.status==='RESOLVED'||stamp(e.resolvedAt)?'resolved':active?'active':'unknown'}] // Un statut inconnu ne confirme jamais une panne.
   }))
 }
 
@@ -73,7 +77,7 @@ export function batch(q,now,{capacity=12,recovering=false}={}) {
       return !hosts.has(host) && !(Date.parse(q.backoff[host])>Date.parse(now)) &&
         Date.parse(row.queued)<=Date.parse(now)
     }
-    const fast=q.turn%3!==2
+    const fast=q.turn%3!==2 && !(taken.length===0 && (q.passes??0)%3===2 && q.pending.some(r=>!r.sensitive && eligible(r) && Date.parse(now)-Date.parse(r.queued)>=3*3600000))
     let i=q.pending.findIndex(r=>eligible(r)&&Boolean(r.sensitive)===fast)
     if(i<0) i=q.pending.findIndex(eligible)
     if(i<0) break
@@ -82,6 +86,7 @@ export function batch(q,now,{capacity=12,recovering=false}={}) {
     taken.push({...row,started:now})
     q.turn++
   }
+  q.passes=(q.passes??0)+1
   return taken
 }
 
@@ -137,7 +142,7 @@ export function articleTime(html) {
 // de l'extraction. Ne jamais enregistrer un état partiellement traité.
 export function cycle(previous,inputs,now,extract,options) {
   const next=structuredClone(previous)
-  const rejected=enqueue(next,inputs,now)
+  const rejected=enqueue(next,inputs,options?.queued??now)
   const results=[]
   for(const row of batch(next,now,options)) {
     const outcome=extract(row)
