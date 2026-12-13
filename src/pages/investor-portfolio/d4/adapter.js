@@ -1,5 +1,6 @@
 import profiles from './profiles.json' with { type: 'json' }
 import securities from './securities.json' with { type: 'json' }
+import issuerMarks from './issuer-marks.json' with { type: 'json' }
 import marks from './brands.json' with { type: 'json' }
 import evidence from './proof.json' with { type: 'json' }
 import { portfolioOwner } from '../publication.js'
@@ -82,6 +83,9 @@ export function adapt(p, byTitle = false) {
             ? 'obligation'
             : ''
       const title = label || issuer
+      const entry = issuerMarks[cusip]
+      const issuerArt = entry && (entry.issuer === issuer || entry.aliases?.includes(issuer))
+        ? marks[entry.id] : null
       return {
         issuer,
         cusip,
@@ -94,7 +98,8 @@ export function adapt(p, byTitle = false) {
         proof: evidence[tk],
         value,
         w: value / t,
-        art: /BOND|CONVERTIBLE|NOTE|W EXP|WARRANT/.test(cls) ? null : marks[mark],
+        issuerArt,
+        art: /BOND|CONVERTIBLE|NOTE|W EXP|WARRANT/.test(cls) ? null : marks[mark] || issuerArt,
       }
     })
     .sort(descending)
