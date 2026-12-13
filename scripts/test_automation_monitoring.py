@@ -16,6 +16,19 @@ def evaluate(state, context=CONTEXT, now=NOW, radar=None):
     return evaluate_monitoring(state, context, REGISTRY, now, {'errors': []} if radar is None else radar)
 
 class MonitoringTests(unittest.TestCase):
+    def test_digest_dates_the_failed_job_without_resolving_or_redating_it(self):
+        row = dict(id='checks:onboard-assets.yml', kind='checks', name='Intégration',
+                   runId=47279675556, completedAt='2026-12-04T07:29:41+01:00',
+                   cause='deploy / publish-code / build | test-investment-history-units.mjs')
+        monitor = dict(revision=1350, checkedAt='2026-12-13T17:05:07Z', active={row['id']: row})
+        before = copy.deepcopy(monitor)
+        body = issue_body(monitor, 'test/repo')
+        self.assertIn('47279675556 du 2026-12-04 06:29 UTC', body)
+        self.assertIn('test-investment-history-units.mjs', body)
+        self.assertEqual(monitor, before)
+        row['completedAt'] = None
+        self.assertNotIn('2026-12-13', issue_body(monitor, 'test/repo'))
+
     def test_recorded_composite_scope_closes_only_recording_and_verified_publication(self):
         state=copy.deepcopy(STATE);workflow=state['workflows']['x.yml']
         step={'job':'refresh','step':'Commit validated observations'}
