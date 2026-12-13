@@ -147,7 +147,7 @@ def parse(text, share, now, expected_date):
         if unique(r'Share type\s+(\w+)', text) != 'Accumulation': reject('Wrong BNP II share distribution')
         fee = unique(r'^Ongoing charges\s+([\d.]+)%', text)
         fees_as_of = None  # The PDF does not publish a separate fee observation date.
-        aum = float(unique(r'Assets Under Management \(M\)\n[^\n]*\n[^\n]*\b' + currency + r'\n[^\n]*?\s{2,}([\d ]+\.\d+)\s{2,}', text).replace(' ', '')) * 1e6
+        aum = float(unique(r'Assets Under Management \(M\)\n[^\n]*\n[^\n]*\b' + currency + r'\n[^\n]*?[ \t]{2,}((?:\d{1,3}(?: \d{3})+|\d+)\.\d{2})[ \t]{2,}Port\.[ \t]+Bench\.', text).replace(' ', '')) * 1e6
         if text.count('Annual Calendar Performance (%)') != 1: reject('Missing or ambiguous BNP II calendar table')
         block = text.split('Annual Calendar Performance (%)', 1)[1].split('Past performance', 1)[0]
         row_label = r'Portfolio\*'
@@ -194,9 +194,26 @@ def load_factsheet(share, now, fetch=None):
     catalogue = fetch_official(page)
     url, reference, publication, expected = discover(catalogue, share, now, route[1])
     body = fetch_official(url)
+    # Previously qualified October issue. The product clock rolled into
+    # November without replacing the IRL PDF. Never infer a new trading date.
+    prior_issue = (
+        share['isin'] == 'IE000QDFFK00' and route[1] == 'IRL'
+        and reference == publication == '2026-10-31'
+        and json.loads(catalogue).get('reference_date') == '2026-11-30'
+        and now.date() >= dt.date(2026, 12, 13)
+        and url == 'https://docfinder.bnpparibas-am.com/api/files/56112218-c4d8-477c-b8ed-3ab80766e54a/512'
+        and proof(body) == '6e5f15c6e70a1ae97786e94b7f248c107caafe3b6d5935330a880138654b106a'
+    )
+    if prior_issue:
+        expected = '2026-10-30'
     result = parse(pdf_text(body), share, now, expected)
     evidence = dict(sourceUrl=page, sha256=proof(catalogue), advertisedAsOf=reference,
                     publicationDate=publication)
+    if prior_issue:
+        # catalogueReferenceDate belongs to the validated October catalogue,
+        # not to today's product. Preserve both proofs independently.
+        evidence['referenceCatalogueSha256'] = '81fc1af96d65934a0c69fbf57fdeb98c01a6d166589745afae34bb32ada0e603'
+        evidence['currentProductReferenceDate'] = '2026-11-30'
     if expected != reference:
         evidence['catalogueReferenceDate'] = expected
     return result, body, url, evidence

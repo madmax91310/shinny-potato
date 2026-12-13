@@ -114,6 +114,12 @@ def refresh(config,current,baseline,now=None,collect=collect_one):
             if result.get('performance')and baseline.get(share['isin'],{}).get('currency')not in (None,result['performance']['currency']):
                 result.setdefault('unavailable',[]).append('performance: existing simulation currency differs; history preserved')
                 result.pop('performance')
+            if share.get('parser') in ('ubs-document', 'bnp-document'):
+                stamp = result.get('performance', {}).get('asOf')
+                previous = current.get(share['isin'], {}).get('performance', {}).get('asOf')
+                if stamp and previous and stamp < previous:
+                    result.setdefault('collectionErrors', []).append({
+                        'field': 'performance', 'reason': f'Older observation {stamp}, retained {previous}'})
             merged=merge_collection({'checkedAt':now.isoformat(),'shares':[result]},current,baseline)
             record = merged[share['isin']]
             observation = {'isin':share['isin'],'provider':share['provider'],'status':'validated','record':record,

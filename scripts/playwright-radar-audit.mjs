@@ -42,6 +42,9 @@ try{
   await page.locator('.radar-group').filter({has:page.getByRole('heading',{name:/Salaire médian du privé :/})}).first().getByRole('button',{name:'Lu',exact:true}).waitFor()
   await page.locator('input[type="search"]').fill('')
   await page.getByRole('button',{name:'Autres sujets exploitables',exact:true}).click()
+  assert.equal(await page.getByRole('heading',{name:/New ETF and ETP Listings on October 21/}).count(),0,
+    'Xetra listings without a demonstrated French impact must only appear in the archive')
+  await page.getByRole('button',{name:'Historique complet',exact:true}).click()
   const card=page.locator('.radar-card').filter({has:page.getByRole('heading',{name:/New ETF and ETP Listings on October 21/})}).first()
   await card.waitFor();await card.locator('.radar-proof > summary').click();await card.locator('.radar-related > summary').first().click();await card.locator('.radar-products > details').first().waitFor();assert.equal(await card.locator('.radar-products > details').count(),6)
   await card.getByText('Fidelity Global Equity Dynamic Buffer UCITS ETF - Acc',{exact:true}).click()

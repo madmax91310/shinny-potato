@@ -137,11 +137,11 @@ def qualify_subject_document(raw,isin,now,url):
 def qualify_subject(isin,now,fetch=download,*,attempts=None):
     share,_=contracts(isin)
     if share.get('shareDocumentKind')=='ubs-index-factsheet':
-        from collect_remaining_documents import ubs_urls,ubs
+        from collect_remaining_documents import ubs_routes,ubs_headers,ubs
         errors=[]
-        for primary in ubs_urls(now):
-            for url in (primary,primary.replace('https://swissfunddata.ch/','https://www.swissfunddata.ch/')):
-                try:raw=fetch(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/pdf'})
+        for routes in ubs_routes(now):
+            for url in routes:
+                try:raw=fetch(url,**ubs_headers(url))
                 except (urllib.error.URLError,TimeoutError,ConnectionError)as error:
                     errors.append(f'{url}: {error}')
                     if attempts is not None:attempts.append({'sourceUrl':url,'status':'failed','error':str(error)})
@@ -291,5 +291,8 @@ def collect(share,now,fetch=download,capture=None):
                           ('shareCatalogueReferenceDate','catalogueReferenceDate')):
             if key in discovery:
                 record[field]=discovery[key]
+        if 'referenceCatalogueSha256' in discovery:
+            record['coverageProof']['referenceCatalogueSha256'] = discovery['referenceCatalogueSha256']
+            record['coverageProof']['currentProductReferenceDate'] = discovery['currentProductReferenceDate']
         record['sourceUrls'].append(discovery['sourceUrl'])
     return record
