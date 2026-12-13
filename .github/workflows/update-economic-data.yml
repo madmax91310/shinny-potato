@@ -79,7 +79,12 @@ jobs:
         name: Collect INSEE household indicators
         if: steps.cadence.outputs.full == 'true'
         continue-on-error: true
-        run: python scripts/collect_economic_data.py --family households --apply --output "$RUNNER_TEMP/households-observation.json"
+        run: python scripts/collect_economic_data.py --family households --france-cache "$RUNNER_TEMP/france" --apply --output "$RUNNER_TEMP/households-observation.json"
+      - name: Check France en chiffres evidence
+        if: github.event_name == 'schedule' && steps.cadence.outputs.full == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/check_france_sources.py --scheduled --cache "$RUNNER_TEMP/france" --quarantine > "$RUNNER_TEMP/france-observation.json"
       - id: scpi
         name: Collect ASPIM annual real estate return
         if: steps.cadence.outputs.full == 'true'
@@ -128,7 +133,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          bash scripts/commit-validated-data.sh 'Refresh validated official economic observations' src/data/automated-economic.json
+          bash scripts/commit-validated-data.sh 'Refresh validated official economic observations' src/data/automated-economic.json src/data/france-edition-review.json
   deploy:
     needs: refresh
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'

@@ -1049,11 +1049,12 @@ async function testDataSearch(page) {
 }
 
 async function testHouseholds(page) {
-  await page.goto(`${BASE}/france-100-menages`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/france-100-menages?design=illustrated&sujet=wealth-share`, { waitUntil: 'networkidle' });
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true, value: { writeText: async text => { window.__householdCopied = text; } },
   }));
   const { HOUSEHOLD_STATISTICS, buildHouseholdTweet } = await import('../src/data/household-statistics.js');
+  const { catalog, edition } = await import('../src/pages/france-100-menages/edition.js');
   const waitImage = async (id, design) => {
     await page.waitForFunction(({id, design}) => document.querySelector(`.hh-scope a[download="france-100-menages-${id}-${design}.png"]`)?.href.startsWith('data:image/png'), {id, design});
   };
@@ -1062,16 +1063,23 @@ async function testHouseholds(page) {
     const { id, referencePeriod, source } = record;
     await choose(page.getByLabel('Sujet', { exact: true }), id);
     await page.waitForURL(`**sujet=${id}`);
+    if (id === 'bills-on-time') {
+      ok &&= await page.getByText(/E27 suspendu/).count() === 1 && await page.locator('.hh-scope a[download]').count() === 0;
+      ok &&= await page.getByRole('button', { name: 'Copier le tweet', exact: true }).isDisabled();
+      continue;
+    }
     await waitImage(id, 'illustrated');
     ok &&= await page.getByRole('link', { name: 'Télécharger le PNG' }).evaluate(async link => { const img = new Image(); img.src = link.href; await img.decode(); return img.naturalWidth === 2400 && img.naturalHeight === 1350; });
     const text = await page.getByLabel('Texte modifiable').inputValue();
-    ok &&= text === buildHouseholdTweet(record);
+    ok &&= text === edition(catalog.find(card => card.id === id)).text && !!buildHouseholdTweet(record);
     await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
     ok &&= await page.evaluate(() => window.__householdCopied) === text;
+    await page.locator('.hh-source summary').click();
     const sourceURL = (await import('../src/data/household-statistics.js')).HOUSEHOLD_SOURCES[source].url;
     ok &&= !/https?:\/\/|Source\s*:/i.test(text)
-      && (await page.locator('.hh-source a[target="_blank"]').getAttribute('href')) === sourceURL
+      && (await page.locator('.hh-source a[target="_blank"]').first().getAttribute('href')) === sourceURL
       && (await page.locator('.hh-source').innerText()).includes(referencePeriod);
+    await page.locator('.hh-source summary').click();
   }
   for (const { id: design } of (await import('../src/pages/france-100-menages/image.js')).HOUSEHOLD_DESIGNS) {
     const styles = page.locator('.settings-details').filter({ has: page.getByLabel('Design', { exact: true }) });

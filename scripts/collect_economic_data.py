@@ -537,6 +537,7 @@ def main():
     parser.add_argument('--apply',action='store_true')
     parser.add_argument('--output',type=pathlib.Path,required=True)
     parser.add_argument('--family',choices=['households','savings','scpi','fonds_euros'])
+    parser.add_argument('--france-cache',type=pathlib.Path)
     args=parser.parse_args()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     state=json.loads(DEST.read_text()) if DEST.exists() else {'schemaVersion':1,'households':{},'savings':{},'benchmarks':{}}
@@ -546,7 +547,15 @@ def main():
         for key in SOURCES:
             def collect(key=key):
                 url=discover_insee(key)
-                return 'households',parse_households(key,download(url),url,today)
+                body=download(url)
+                if args.france_cache:
+                    try:
+                        args.france_cache.mkdir(parents=True,exist_ok=True)
+                        (args.france_cache/key).write_bytes(body)
+                        (args.france_cache/(key+'.url')).write_text(url)
+                    except OSError:
+                        pass  # Optional documentary cache, never a financial dependency.
+                return 'households',parse_households(key,body,url,today)
             jobs.append(('insee-'+key,collect))
     if args.family in (None,'savings'):
         jobs.append(('livret-a',lambda:('savings',{'livret_a':collect_savings(today)})))

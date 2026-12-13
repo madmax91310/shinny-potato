@@ -68,7 +68,15 @@ try {
    assert(bytes.readUInt32BE(16)>300 && bytes.readUInt32BE(20)>300)
   } else {
    const data=JSON.parse(bytes.toString())
-   assert.equal(data.schemaVersion,1);assert.equal(typeof data.id,'string')
+   assert.equal(typeof data.id,'string')
+   if(entry.kind==='household'){
+    assert.equal(data.schemaVersion,2)
+    assert.equal(data.edition.id,data.id)
+    assert.equal(data.design,'edition')
+    assert.deepEqual(data.options,{})
+    assert.equal(data.tweet,data.edition.text)
+    assert.equal(data.tweet,await page.getByLabel('Texte modifiable').inputValue())
+   }else assert.equal(data.schemaVersion,1)
   }
  }
  assert.deepEqual(errors,[])
