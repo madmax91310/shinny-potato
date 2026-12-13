@@ -6,10 +6,11 @@ import { CALENDAR_FX_SOURCE, convertCalendarReturn } from '../../data/calendar-f
 // Same official EUR observations as Performance depuis for these exact indices.
 const officialIds = { world: 'msciWorld', acwi: 'msciAcwi', 'em-standard': 'msciEmerging' }
 export function factsheetCurrency(sheet) {
-  return /USD|dollars/i.test(sheet.performance.detail) ? 'USD'
-    : /EUR|euros/i.test(sheet.performance.detail) ? 'EUR'
-      : /JPY|yens/i.test(sheet.performance.detail) ? 'JPY'
-        : /HKD/i.test(sheet.performance.detail) ? 'HKD' : null
+  const detail = sheet.performance.detail.replace(sheet.index, '')
+  return /\b(?:USD|dollars)\b/i.test(detail) ? 'USD'
+    : /\b(?:EUR|euros)\b/i.test(detail) ? 'EUR'
+      : /\b(?:JPY|yens)\b/i.test(detail) ? 'JPY'
+        : /\bHKD\b/i.test(detail) ? 'HKD' : null
 }
 function officialReturn(sheet, currency) {
   const record = official[officialIds[sheet.id]]?.[currency]
@@ -31,11 +32,11 @@ export function factsheetInCurrency(sheet, currency = 'native') {
   const performance = { ...sheet.performance }
   delete performance.tenYear
   delete performance.annualizedFiveYear
-  const currencyWords = /USD|dollars|EUR|euros|JPY|yens|HKD/gi
+  const currencyWords = /\b(?:USD|dollars|EUR|euros|JPY|yens|HKD)\b/gi
   return { ...sheet,
     returns: sheet.returns.map(([year, value]) => [year, record ? record.annualReturns[year] : convertCalendarReturn(value, year, sourceCurrency, currency)]),
     performance: { ...performance,
-      detail: record ? `${sheet.index}, en ${currency}, dividendes bruts réinvestis, hors frais ETF` : performance.detail.replace(currencyWords, currency),
+      detail: record ? `${sheet.index}, en ${currency}, dividendes ${record.variant === 'NETR' ? 'nets' : 'bruts'} réinvestis, hors frais ETF` : performance.detail.split(sheet.index).map(part => part.replace(currencyWords, currency)).join(sheet.index),
       date: record ? new Date(`${record.asOf}T00:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : performance.date,
       currencyNote: record ? `Série officielle MSCI en ${currency}.` : `Conversion en ${currency} aux taux de référence BCE de fin d’année, sans couverture de change.`,
     },

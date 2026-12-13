@@ -16,6 +16,7 @@ import { buildTweetText as buildMarketStory } from '../src/pages/market-facts/li
 import { buildText } from '../src/pages/etf-sheets/lib.js';
 import { getAnnualPerformance, formatTweetPerformance } from '../src/pages/etf-sheets/annualPerformance.js';
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js';
+import { getIndexConcentration } from '../src/data/index-company-compositions.js';
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js';
 import { sortedRows, sectorLabel } from '../src/pages/factsheet-tweets/editorial.js';
 import { TOOLS, HOME_TOOLS } from '../src/tools.js';
@@ -900,19 +901,25 @@ async function testFactsheetTweets(page) {
       continue;
     }
     const tweet = await draft.inputValue();
+    const sectors = sortedRows(SHEETS[index].sectors).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4);
+    const sectorLines = sectors.map(([name, value]) => {
+      const digits = Number.isInteger(value) ? 0 : 2;
+      const weight = value > 0 && value < .005 ? '< 0,01' : value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      return `${sectorLabel(name)} : ${weight} %`;
+    });
     const checks = {
       constituents: tweet.includes((SHEETS[index].constituents ?? SHEETS[index].indexFacts.targetConstituents).toLocaleString('fr-FR')),
       annualReturns: tweet.includes(latestSheetYear(SHEETS[index])),
-      sectors: SHEETS[index].sectors.length === 0 || (tweet.includes('🧩 Les principaux secteurs') && sortedRows(SHEETS[index].sectors).slice(0, 3).every(([name, value]) => tweet.includes(`${sectorLabel(name)} : ${value.toLocaleString('fr-FR', { minimumFractionDigits: value % 1 === 0 ? 0 : 2, maximumFractionDigits: value % 1 === 0 ? 0 : 2 })} %`))),
+      sectors: !sectors.length || tweet.includes([sectors.length === 1 ? '🏢 Secteur' : '🏢 Les principaux secteurs', ...sectorLines].join('\n')),
       validText: !/undefined|NaN/.test(tweet),
       sources: (await page.locator('.fs-sources a').count()) >= 1,
-      exactStory: tweet === buildFactsheetTweet(SHEETS[index]),
+      exactStory: tweet === buildFactsheetTweet(SHEETS[index], getIndexConcentration(SHEETS[index].id)),
       noOldDateInTweet: !tweet.includes('31 août 2026'),
       currentSnapshot: (await page.locator('.fs-meta').innerText()).includes(SHEETS[index].snapshot),
     };
     if (Object.values(checks).some(value => !value)) console.log(`    Fiche ${SHEETS[index].id}: ${JSON.stringify(checks)}`);
     ok &&= Object.values(checks).every(Boolean);
-    if (!ok && !failedStep) failedStep = 'texte d’une fiche';
+    if (!ok && !failedStep) failedStep = `texte de ${SHEETS[index].id} (${Object.keys(checks).filter(key => !checks[key]).join(', ')})`;
     await page.getByRole('button', { name: /📋 Copier le texte|✅ Copié/ }).click();
     ok &&= (await page.evaluate(() => window.__factsheetCopied)) === tweet;
     if (!ok && !failedStep) failedStep = 'copie du texte';
@@ -934,7 +941,7 @@ async function testFactsheetTweets(page) {
     await img.decode();
     return [img.naturalWidth, img.naturalHeight];
   });
-  ok &&= dimensions[0] === 1600 && dimensions[1] >= 1600 && dimensions[1] <= 2560;
+  ok &&= dimensions[0] === 1080 && dimensions[1] === 1350;
   if (!ok && !failedStep) failedStep = 'dimensions du PNG';
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -950,7 +957,7 @@ async function testFactsheetTweets(page) {
     const current = page.getByRole('dialog', { name: 'Aperçu de la fiche PNG' });
     ok &&= await current.locator('img').evaluate(async (img) => {
       await img.decode();
-      return img.naturalWidth === 1600 && img.naturalHeight >= 1600 && img.naturalHeight <= 2560;
+      return img.naturalWidth === 1080 && img.naturalHeight === 1350;
     });
     if (['sp500-equal-weight', 'russell-2000'].includes(id)) {
       await mkdir('test-artifacts', { recursive: true });
