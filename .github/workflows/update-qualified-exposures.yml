@@ -97,6 +97,7 @@ on:
   pull_request:
     paths:
       - 'scripts/check-coulisses-holdings.mjs'
+      - 'scripts/lib/dws-equal-weight.mjs'
       - 'scripts/native_source_evidence.py'
       - 'scripts/test_native_source_evidence.py'
       - 'scripts/collect_qualified_exposures.py'
@@ -197,6 +198,9 @@ on:
       - '.github/workflows/update-qualified-exposures.yml'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   uranium-known-source-control:
     if: github.event_name == 'pull_request'
@@ -278,6 +282,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       collection_failed: ${{ steps.collect.outcome == 'failure' || steps.equities.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.sleeves.outcome == 'failure' || steps.underliers.outcome == 'failure' || steps.identifiers.outcome == 'failure' }}
     steps:
@@ -348,6 +353,14 @@ jobs:
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: python scripts/collect_vanguard_sleeves.py --apply --output "$RUNNER_TEMP/vanguard-sleeves.json"
       - run: python -m unittest discover -s scripts -p "test_exposure_sleeves.py"
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/financial_candidates.py qualified-exposures
       - name: Validate complete DWS parser
         run: python -m unittest discover -s scripts -p "test_dca*py"
       - name: Validate issuer economic index books
@@ -423,4 +436,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte partielle : dernières valeurs fiables conservées ; données validées publiées si les contrôles réussissent.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

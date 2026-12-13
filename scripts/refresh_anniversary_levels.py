@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import hashlib
+import math
 import json
 import pathlib
 import re
@@ -269,6 +270,31 @@ def xndx_source_upgrade(identifier,old,record):
             and all(re.fullmatch(r'[a-f0-9]{64}',v or '')for v in sources.values()))
 
 
+def validate_amundi_level(source, record, now):
+    """Reject incomplete adapter output inside the per-series failure boundary."""
+    if not isinstance(record, dict):
+        reject('Missing Amundi NAV record')
+    expected = ('fund-nav-price' if source.get('anniversaryNavKind') == 'official-price-excluding-distributions'
+                else source['valuationBasis'])
+    if (record.get('isin') != source['isin'] or record.get('currency') != source['currency']
+            or record.get('nativeCurrency') != source['navCurrency'] or record.get('valuationBasis') != expected
+            or record.get('parser') != 'official-nav' or record.get('sourceUrl') != source['sourceUrl']
+            or not re.fullmatch(r'[0-9a-f]{64}', record.get('sha256') or '')):
+        reject('Amundi NAV identity, convention or evidence mismatch')
+    for key in ('value', 'nativeValue', 'fxFactor'):
+        value = record.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            reject('Invalid Amundi NAV ' + key)
+    if (record['currency'] == record['nativeCurrency'] and record['fxFactor'] != 1
+            or not math.isclose(record['value'], record['nativeValue'] * record['fxFactor'], rel_tol=1e-12)):
+        reject('Inconsistent Amundi NAV conversion')
+    policy = json.loads((ROOT/'src/data/freshness-policy.json').read_text())['fields']['series.dailyNav']
+    date = dt.date.fromisoformat(record['asOf'])
+    if (record['asOf'] != date.isoformat() or record.get('maxAgeDays') != policy['dataDays']
+            or not 0 <= (now.date() - date).days <= policy['dataDays']):
+        reject('Invalid Amundi NAV valuation date or lifetime')
+
+
 def refresh(current, now, collect=collect_one, selected=None, date_fetch=xndx_fred_date_bytes):
     merged=current.copy();successes=[];errors=[];waiting=[];derived=[];outcomes=[]
     requested=configurations() if selected is None else selected
@@ -281,7 +307,11 @@ def refresh(current, now, collect=collect_one, selected=None, date_fetch=xndx_fr
         failed=[{**r,'status':'failed','sourceAttempted':r['id']!='anniversary-or'}for r in errors]
         return {'checkedAt':now.isoformat(),'scope':{'requestedIds':['anniversary-'+c['id']for c in requested]+(['anniversary-or']if selected is None else[]),'expectedIds':['anniversary-'+c['id']for c in requested]+(['anniversary-or']if selected is None else[]),'networkRequestedIds':['anniversary-'+c['id']for c in requested],'derivedIds':['anniversary-or']if selected is None else[]},'successes':successes,'errors':errors,'waiting':waiting,'derived':derived,'outcomes':outcomes+pending+failed}
     def one(config):
-        try:return config['id'],collect(config,now),None
+        try:
+            record = collect(config,now)
+            if config.get('parser') == 'official-nav' and config.get('navProvider') == 'amundi':
+                validate_amundi_level(config, record, now)
+            return config['id'],record,None
         except (PublicationPending,OfficialPublicationPending) as e:return config['id'],None,e
         except Exception as e:
             # Keep the actual failed public endpoint. A generic410 otherwise

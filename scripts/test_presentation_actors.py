@@ -8,6 +8,20 @@ ROOT=pathlib.Path(__file__).parent
 TODAY=dt.date(2026,10,9)
 class ActorTermsTests(unittest.TestCase):
  def fixtures(self):return json.loads((ROOT/'fixtures/presentation-actors/public-terms.json').read_text())
+ def test_enerfip_effective_version(self):
+  old=self.fixtures()['enerfip'][0]
+  heading='Convention Investisseur Version en vigueur au 30/11/2026.'
+  current=heading+' '+old.replace('Convention du 22/05/2026.', '')
+  day=dt.date(2026,12,12)
+  record=parse('enerfip',[current],day)
+  self.assertEqual({f['effectiveAt'] for f in record['offers'][0]['fields'].values()},{'2026-11-30'})
+  for invalid in [current+heading,old+heading,current.replace('30/11','31/11'),
+                  current.replace('30/11','31/12'),current.replace(heading,'30/11/2026')]:
+   with self.subTest(document=invalid[:45]), self.assertRaises(ValueError):
+    parse('enerfip',[invalid],day)
+  data,report=refresh({'enerfip':record},{'enerfip':lambda now:parse('enerfip',[old],now)},day)
+  self.assertEqual(data['enerfip'],record)
+  self.assertEqual(report['observations'][0]['status'],'failure')
  def test_scoped_terms_and_fee_exceptions(self):
   parsed={id_:parse(id_,['<article>'+t+'</article>' for t in docs],TODAY) for id_,docs in self.fixtures().items()}
   self.assertEqual(set(parsed),set(SOURCES))

@@ -239,4 +239,27 @@ class PublishedCurrencies(unittest.TestCase):
 
 
 
+
+class DisputedSingleRoute(unittest.TestCase):
+    def test_one_route_cannot_recertify_disputed_day(self):
+        for isin, amount in [('IE00BDVPNG13',1154683008), ('IE00BKLF1R75',131854264)]:
+            share = dict(isin=isin,currency='USD')
+            now = dt.datetime(2026,12,12,tzinfo=dt.timezone.utc)
+            value = dict(asOf='2026-12-10',scope='fund',currency='USD',amount=amount)
+            identity = dict(asOf='2026-10-30',sourceUrl='https://example.test/issuer',sha256='a'*64)
+            for prior in (None, value):
+                result = dict(productId=isin,currency='USD',characteristics=identity)
+                if prior:
+                    result['aum'] = prior
+                with patch.object(module,'acquire',return_value=([], 'directory','b'*64,[])), \
+                     patch.object(module,'parse',return_value=value):
+                    out = augment_aum(result,share,now)
+                self.assertNotIn('aum',out)
+                self.assertIn('quarantined',out['collectionErrors'][-1]['reason'])
+            with patch.object(module,'acquire',return_value=([], 'directory','b'*64,[])), \
+                 patch.object(module,'parse',return_value={**value,'asOf':'2026-12-11'}):
+                fresh = augment_aum(dict(productId=isin,currency='USD',characteristics=identity),share,now)
+            self.assertEqual(fresh['aum']['asOf'],'2026-12-11')
+
+
 if __name__=='__main__':unittest.main()

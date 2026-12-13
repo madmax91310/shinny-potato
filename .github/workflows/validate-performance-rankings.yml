@@ -14,6 +14,7 @@ on:
       - 'scripts/ranking-sources.json'
       - 'src/tools.js'
       - 'scripts/*performance-rankings.mjs'
+      - 'scripts/test-new-instruments*.mjs'
       - 'scripts/test-weekly-publications.mjs'
       - 'scripts/*ai-tool*'
       - 'docs/ai-tools-before.json'
@@ -38,6 +39,7 @@ jobs:
       - run: python -m unittest discover -s scripts -p 'test_ranking_sources.py'
       - run: node scripts/build-ranking-annual.mjs && node scripts/test-performance-rankings.mjs
       - run: node scripts/test-annual-ranking.mjs
+      - run: node scripts/test-new-instruments-expiry.mjs
       - run: npm run build
       - run: node scripts/test-ai-tool-reuse.mjs
       - run: node scripts/test-verified-connections.mjs

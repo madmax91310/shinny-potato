@@ -142,7 +142,10 @@ def parse(id_, documents, today):
   wallet=val(r'un euro \(([\d,.]+) €\) par virement effectué.*?inférieur à cent euros \(100 €\)')
   required(r'1 €\) par Bulletin de souscription.*?2 500 €\).*?fonds n’ont pas été libérés',t)
   required(r'supportés soit par le Porteur de Projet soit par la Société interposée',t)
-  stamp=required(r'22/05/2026',t);effective='2026-05-22'
+  versions = re.findall(r'Convention Investisseur Version en vigueur au (\d{2}/\d{2}/\d{4})\b|Convention du (22/05/2026)\b', t)
+  if len(versions) != 1:
+   raise ValueError('Missing or ambiguous Enerfip investor agreement date')
+  effective = dt.datetime.strptime(''.join(versions[0]), '%d/%m/%Y').date().isoformat()
   offers=[offer('projets','Projets Enerfip — convention investisseur','Règles de la plateforme ; taux, émetteur et échéance restent propres à chaque opération.',{'access':f'Minimum fixé par chaque levée, plancher de {fmt(ticket)} € dans la convention.','fees':f'Pas de frais directs ordinaires annoncés, avec exceptions contractuelles : {fmt(wallet)} € possible par virement entrant inférieur à 100 € ; 1 € possible pour un bulletin signé d’au moins 2 500 € non libéré en fin de levée. Frais indirects possibles si une société interposée les supporte ; détail sur demande.','duration':'Échéance du titre indiquée dans les termes et conditions de la levée ; aucune durée commune qualifiée.','income':'Intérêts ou résultat des titres souscrits ; taux et échéancier à lire dans la fiche de l’opération.','exit':'Remboursement dépendant de l’émetteur ; présence d’Enerdeal ne garantit ni acquéreur ni prix de revente.'},['Projet précis : FICI, émetteur, taux, échéance et frais indirects'],[['Plancher plateforme',f'{fmt(ticket)} €'],['Instrument','Selon projet'],['Durée','Selon titre']])]
  elif id_=='hectarea':
   ticket=val(r'Vous pouvez investir à partir de ([\d ]+)€ avec Hectarea',texts[2])

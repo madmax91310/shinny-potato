@@ -100,6 +100,11 @@ def msci_returns(text, config, now):
         # MSCI publishes these two exact NET USD series side by side in the
         # ACWI factsheet. A changed header must stop the extraction.
         columns = ('MSCI ACWI', 'MSCI World')
+        # In the November layout a tick from the chart on the left shares
+        # the Markets line. Only remove an isolated integer left of Year.
+        header = re.search(r'(?m)^([ ]*)Year +MSCI ACWI +MSCI World +Emerging *\n( *\d{1,4}) {8,}Markets *$', block)
+        if header and header.end(2) - header.start(2) < len(header[1]):
+            block = block[:header.start(2)] + block[header.end(2):]
         if column not in columns or column != config['name'] or not re.search(
             r'\bYear\s+MSCI ACWI\s+MSCI World\s+Emerging\s+Markets\b', block
         ):

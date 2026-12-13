@@ -2,14 +2,14 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_RELIABLE_PROFILES, BUDGET_ORIGINAL_PROFILES, BUDGET_EDITORIAL_CREATIONS, BUDGET_RELIABLE_PUBLICATION_CONTEXT, BUDGET_REFERENCE_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetPublicPresentation, budgetImageExpenses, publicationContextFor, refreshBudgetDraft, budgetPublicIncomeRows } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, budgetPublicPresentation, budgetImageExpenses, publicationContextFor, refreshBudgetDraft, budgetPublicIncomeRows } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 import { budgetQualification } from '../src/pages/budget-profiles/presentation.js'
 import { budgetBeforePelCorrection } from './budget-audit-history.mjs'
 const expected=JSON.parse(readFileSync(new URL('./fixtures/budget-editorial-lives-2026-11-06.json',import.meta.url))).profiles
 const forbidden=/exemple|ficti[fv]|version éditoriale|scénario|simulation|hypothèse|modèle|préparé le|vérifié le/i
 for(const [i,p]of BUDGET_PROFILES.entries()){
- const old=BUDGET_RELIABLE_PROFILES[i],r=BUDGET_EDITORIAL_CREATIONS[p.id],c=BUDGET_REFERENCE_PUBLICATION_CONTEXT[p.id],text=buildBudgetText(p)
+ const old=BUDGET_RELIABLE_PROFILES[i],r=BUDGET_EDITORIAL_CREATIONS[p.id],c=BUDGET_REFERENCE_PUBLICATION_CONTEXT[p.id],text=buildBudgetLedger(p)
  assert.deepEqual(p.expenses,[...old.expenses.flatMap(row=>(r.expenseExpansions||[]).find(e=>e.label===row.label)?.rows||[row]),...(r.expenseAdditions||[])],p.id+' projection agrees with expense provenance');
  assert.equal(p.context,r.paragraphs.join('\n\n'));assert.equal(p.question,r.questions.join('\n'));
  assert.deepEqual(p.editorialCreation.finance,r.created.filter(e=>['financial-stock','project'].includes(e.type)));

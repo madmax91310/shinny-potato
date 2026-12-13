@@ -1,3 +1,5 @@
+import { budgetExpenseLabel, restoreExpenseLabel } from './imageLabel.js'
+import publications from './publications-x.json' with { type: 'json' }
 import { budgetScenarioText } from './closure-scenarios.js'
 import { budgetRowSymbol, budgetPublicBasis, budgetSalaryLabel, budgetIntroduction, budgetTransfers, budgetGeneralQuestion, budgetPublicContext, budgetQualification } from './presentation.js'
 import { budgetFinancialReference } from './completion.js'
@@ -59,8 +61,7 @@ export function analyzeBudget(profile) {
 export const editorialFor = profile => profile.kind === 'participant' ? null : BUDGET_EDITORIAL[profile.id]
 export const publicationContextFor = profile => profile.kind === 'participant' ? null : BUDGET_PUBLICATION_CONTEXT[profile.id]
 export function budgetBalanceText(profile, balance) {
-  const approximate = publicationContextFor(profile)?.budget?.approximateBalance
-  if (approximate && Math.abs(balance) < 5) return `≈ ${euro(0, profile.currency)}`
+  // Une estimation de revenu ne change pas le solde calculé au centime.
   return euro(balance, profile.currency)
 }
 export const budgetDisplayName = profile => editorialFor(profile)?.alias || profile.name
@@ -149,7 +150,8 @@ export function budgetRemainingLabel(balance, planned) {
 
 export function budgetPublicPresentation(profile) {
   const e = editorialFor(profile)
-  const copy = publicationContextFor(profile)?.budget
+  const context = publicationContextFor(profile)
+  const copy = context?.budget
   return {
     name: budgetDisplayName(profile),
     averageBeforeInvestments: !!copy?.averageBeforeInvestments,
@@ -159,9 +161,9 @@ export function budgetPublicPresentation(profile) {
     household: budgetPublicContext(copy?.household ?? e?.publicHousehold ?? (profile.household === 'Situation familiale non précisée' ? '' : profile.household)),
     incomeNote: budgetPublicContext(copy?.incomeNote ?? e?.publicIncomeNote ?? profile.incomeNote),
     location: copy?.location ?? profile.location,
-    story: e?.publicStory ?? profile.context,
+    story: context ? context.paragraphs.map(entry => entry.text).join('\n\n') : profile.context,
     basis: copy?.basis ?? (profile.kind === 'prepared' ? (e?.publicBasis || 'Montants mensuels') : profile.incomeBasis),
-    question: e?.question ?? profile.question,
+    question: context ? context.questions.map(entry => entry.text).join('\n') : profile.question,
   }
 }
 
@@ -178,7 +180,9 @@ export function budgetPublicIncomeRows(profile) {
   }))
 }
 export function budgetPublicExpenseRows(profile) {
-  return publicBudgetRows(profile, 'expenses').map(row => ({ ...row, label: provisionLabel(row) }))
+  return publicBudgetRows(profile, 'expenses').map((row, i) => ({
+    ...row, label: budgetExpenseLabel(profile.expenses[i].label, provisionLabel(row)),
+  }))
 }
 export function budgetPublicSavingsRows(profile) {
   return publicBudgetRows(profile, 'savings')
@@ -202,7 +206,22 @@ export function budgetCashIncome(profile) {
   return { cash, salary, netSalary: salary && /\bnets?\b/i.test(salary.label) ? salary : null }
 }
 
+// Catalogue copy is reviewed as a whole. Never apply it to a participant,
+// an older snapshot or a budget whose lines have changed.
 export function buildBudgetText(profile) {
+  if (profile.kind !== 'participant' && Object.hasOwn(publications, profile.id)) {
+    const current = BUDGET_PROFILES.find(p => p.id === profile.id)
+    if (current && current.kind === profile.kind && current.name === profile.name &&
+        current.age === profile.age && current.period === profile.period &&
+        current.household === profile.household && current.job === profile.job &&
+        budgetFinancialReference(current) === budgetFinancialReference(profile))
+      return publications[profile.id]
+  }
+  return buildBudgetLedger(profile)
+}
+
+// Detailed reconstruction for financial reviews, manual records and new profiles.
+export function buildBudgetLedger(profile) {
   const a = analyzeBudget(profile)
   if (a.errors.length) return ''
   const e = editorialFor(profile), p = budgetPublicPresentation(profile), context = publicationContextFor(profile)
@@ -330,7 +349,7 @@ function reviseNoemieDraft(record, profile, textFinance) {
 // Generated drafts are refreshed. Personal prose is retained and only proven
 // ledger changes for the specific reference migration are applied in place.
 export function refreshBudgetDraft(record) {
-  const profile = record.profile.kind === 'participant' ? record.profile : BUDGET_PROFILES.find(p => p.id === record.profile.id) || record.profile
+  const profile = record.profile.kind === 'participant' ? restoreExpenseLabel(record.profile) : BUDGET_PROFILES.find(p => p.id === record.profile.id) || record.profile
   const currentFinance = budgetFinancialReference(profile)
   if (!record.edited) return { ...record, profile, text: buildBudgetText(profile), textFinance: currentFinance, textCorrections: undefined }
   const corrections = Array.isArray(record.textCorrections) ? record.textCorrections.filter(change =>

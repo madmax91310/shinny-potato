@@ -50,11 +50,12 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   // An adapted contribution keeps its own ID/amounts, never the bank revision.
   await page.getByRole('button',{name:'Adapter ce budget',exact:true}).click();await expect(page.getByLabel('Prénom ou pseudonyme')).toBeVisible();await text.fill('Ma participation personnalisée')
-  const amount=page.getByLabel('Dépenses · montant 1',{exact:true});await amount.fill('1060');await expect(warning).toBeVisible();await expect(text).toHaveValue('Ma participation personnalisée')
+  const adapted=page.getByLabel('Brouillon à relire'), storyReview=page.getByRole('alert').filter({hasText:'Le récit est conservé'})
+  const amount=page.getByLabel('Dépenses · montant 1',{exact:true});await amount.fill('1060');await expect(storyReview).toBeVisible();await expect(adapted).toHaveValue('Ma participation personnalisée')
   const contribution=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).activeId,WORKSPACE_KEY);assert(contribution.startsWith('participation-'))
-  await page.reload();assert.equal(await amount.inputValue(),'1060');await expect(text).toHaveValue('Ma participation personnalisée');await expect(warning).toBeVisible()
+  await page.reload();assert.equal(await amount.inputValue(),'1060');await expect(adapted).toHaveValue('Ma participation personnalisée');await expect(storyReview).toBeVisible()
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).activeId,WORKSPACE_KEY),contribution)
-  await expect(page.getByLabel('La personne a validé les informations à publier.',{exact:true})).not.toBeChecked();await expect(page.getByLabel('Profil publié',{exact:true})).not.toBeChecked()
+  await expect(page.getByLabel('J’ai validé les informations de ce cas adapté.',{exact:true})).not.toBeChecked();await expect(page.getByLabel('Profil publié',{exact:true})).not.toBeChecked()
   assert.deepEqual(errors,[]);await context.close()
   console.log(`Completeness browser ${width}: v3 migration, stale custom warning, exact copy, explicit review, export/import conflicts, immutable source photo, voluntary regeneration, dates/statuses and contribution preserved.`)
  }

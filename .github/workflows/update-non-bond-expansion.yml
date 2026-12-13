@@ -35,6 +35,9 @@ on:
       - 'scripts/issuer-access-routes.json'
 permissions:
   contents: read
+env:
+  FINANCIAL_CANDIDATES: 'true'
+  RECOVER_EQUITY_CLOSES: 'false'
 jobs:
   refresh:
     runs-on: ubuntu-24.04
@@ -48,6 +51,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       collection_failed: ${{ steps.collect.outcome == 'failure' }}
     steps:
@@ -86,6 +90,14 @@ jobs:
         run: node scripts/test-etf-tool-connections.mjs
       - name: "Validate observations: npm run audit:instrument-catalog"
         run: npm run audit:instrument-catalog
+      - name: Preserve financial candidates outside Pages
+        id: candidates
+        continue-on-error: true
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/master' &&
+          github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
+          (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/financial_candidates.py non-bond-expansion
       - name: "Validate observations: npm run build"
         run: npm run build
       - uses: actions/upload-artifact@v7.0.1
@@ -129,4 +141,14 @@ jobs:
     steps:
       - run: |
           echo 'Collecte partielle : dernières valeurs fiables conservées ; données validées publiées si les contrôles réussissent.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  candidate-failure:
+    if: always() && needs.refresh.outputs.candidate_status == 'failure'
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Financial archive unavailable. Check the candidate step and retained artifacts.'
           exit 1

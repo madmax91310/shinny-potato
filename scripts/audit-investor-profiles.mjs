@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import { publicationIssue } from '../src/pages/investor-portfolio/eligibility.js'
 import { readFileSync } from 'node:fs'
 import { INVESTOR_PROFILES, investorIntroduction } from '../src/data/investor-profiles.js'
-import { INVESTORS, buildTweet, normalizePortfolio } from '../src/pages/investor-portfolio/data.js'
+import { INVESTORS, buildTweet, normalizePortfolio, dateFR } from '../src/pages/investor-portfolio/data.js'
 import { editorialCopy, draftBasis } from '../src/pages/investor-portfolio/editorial.js'
 import { publicationPlan } from '../src/pages/investor-portfolio/publication.js'
 assert.deepEqual(Object.keys(INVESTOR_PROFILES).sort(), INVESTORS.map(([id])=>id).sort())
@@ -32,6 +33,18 @@ assert.equal(editorialCopy(missing).status, 'review', 'Le CUSIP et sa classe ne 
 const gav = reviewedPortfolio('gavin-baker')
 changePosition(gav, '84615Q103', 2200000000)
 assert.equal(editorialCopy(gav).status, 'review', 'Les quatre suivantes dépassent la première sans lui prendre son rang')
+// A position outside the top ten is named in the Tepper story. Replacing
+// it without changing either the total or the ranking must invalidate it.
+const tepper = reviewedPortfolio('tepper')
+if (tepper.snapshot.periodEnd === '2026-09-30' && editorialCopy(tepper).status === 'reviewed') {
+  const story = buildTweet(tepper)
+  assert.match(story, /24 positions.*55,9 %/)
+  assert.match(story, /Micron.*TSMC.*Nvidia.*33,2 %.*39,0 %/)
+  for (const name of ['Amazon', 'SpaceX', 'Corée', 'NRG Energy', 'American Airlines']) assert(story.includes(name))
+  const airline = tepper.holdings.find(h => h.cusip === '02376R102')
+  airline.shareClass = 'unknown'
+  assert.equal(editorialCopy(tepper).status, 'review')
+}
 const endings = new Set()
 for (const [slug] of INVESTORS) {
   const profile=INVESTOR_PROFILES[slug]
@@ -43,6 +56,18 @@ for (const [slug] of INVESTORS) {
   if (editorial.text) {
     assert(editorial.text.length >= 500 && editorial.short.trim().length > 0, slug)
     assert(editorial.weights.length >= 3)
+    if (!publicationIssue(portfolio) && editorial.status === 'reviewed') {
+      assert(tweet.includes(dateFR(portfolio.snapshot.periodEnd)), slug)
+      assert(tweet.includes(portfolio.holdings.length.toLocaleString('fr-FR') + ' '), slug)
+      for (const text of [tweet, editorial.short]) {
+        assert(text.includes('hors options') && text.includes('Pas un conseil financier.'), slug)
+        assert(!/je me suis arrêté|je garderais|j.irais|\{[^}]+\}/i.test(text), slug)
+      }
+      // The browser suite checks the weighted X limit with twitter-text.
+      assert.notEqual(editorial.short, tweet, slug)
+      const credit = tweet.split('\n\n').find(line => line.startsWith('Portrait détouré'))
+      if (credit) assert(editorial.short.includes(credit), slug)
+    }
     const end = editorial.text.split('\n\n').at(-1)
     assert(end.includes('?') && !endings.has(end))
     endings.add(end)

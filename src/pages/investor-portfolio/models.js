@@ -1,3 +1,4 @@
+import stories from './model-stories.json' with { type: 'json' }
 import { modelAllocationRows } from '../../data/investor-model-classes.js'
 import { MODEL_ASSET_CLASSES, investorModel, modelNatureLabel } from '../../data/investor-models.js'
 
@@ -32,15 +33,14 @@ export function normalizeModel(model) {
 
 export function buildModelTweet(portfolio, intro, percentage) {
   const { model, holdings } = portfolio
-  return [model.hook,
-    '👤 La méthode\n' + (intro?.trim() || model.intro),
-    '🧭 ' + modelNatureLabel(model) + '\n' + model.publication,
-    '⚖️ Répartition cible\n' + holdings.map(row => '• ' + row.issuerName + ' : ' + percentage(row.weight)).join('\n'),
-    model.denominator === 12 ? 'Chaque composante vaut exactement 1/12 ; les pourcentages affichés sont arrondis.' : '',
-    '🔍 Comment elle fonctionne\n' + model.method,
-    model.scope,
-    'À garder en tête : ' + model.caution,
-    '💬 ' + model.question,
+  const [story, question] = stories[model.id] || [model.method, model.question]
+  return [
+    model.hook,
+    intro?.trim() || story,
+    holdings.map(row => '• ' + row.issuerName + ' : ' + percentage(row.weight)).join('\n'),
+    model.caution,
+    modelNatureLabel(model) + ' · ' + model.publication + '\n' + model.scope,
     'Pas un conseil financier.',
+    question + ' 👇',
   ].filter(Boolean).join('\n\n')
 }

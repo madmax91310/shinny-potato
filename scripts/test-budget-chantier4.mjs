@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import audit from '../docs/budget-chantier4-2026-11-15/matrice.json' with { type: 'json' }
 import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_BEFORE_COHERENCE, BUDGET_REFERENCE_PROFILES, BUDGET_ORIGINAL_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetPublicIncomeRows, budgetPublicPresentation, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, budgetPublicIncomeRows, budgetPublicPresentation, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetPublicBasis, budgetSalaryLabel } from '../src/pages/budget-profiles/presentation.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 import { budgetBeforeChantier4 } from './budget-audit-history.mjs'
@@ -14,7 +14,7 @@ const auditedIds = new Set(audit.profiles.map(p=>p.id))
 const auditedProfiles = BUDGET_PROFILES.filter(p=>auditedIds.has(p.id))
 assert.deepEqual(auditedProfiles.map(p=>p.id),audit.profiles.map(p=>p.id))
 for (const [i,p] of auditedProfiles.entries()) {
- const expected=audit.profiles[i],text=buildBudgetText(p),context=publicationContextFor(p),view=budgetPublicPresentation(p)
+ const expected=audit.profiles[i],text=buildBudgetLedger(p),context=publicationContextFor(p),view=budgetPublicPresentation(p)
  const historical = p.id === BUDGET_NOEMIE_PREVIOUS.id ? BUDGET_NOEMIE_PREVIOUS : BUDGET_BEFORE_COHERENCE.find(profile => profile.id === p.id)
  const cents=k=>historical[k].reduce((s,r)=>s+Math.round(r.amount*100),0)
  const [income,expenses,savings]=['income','expenses','savings'].map(cents)
@@ -39,12 +39,12 @@ for (const [i,p] of auditedProfiles.entries()) {
  const refreshed=refreshBudgetDraft(custom)
  assert.equal(refreshed.text,custom.text)
  assert.equal(staleBudgetText(refreshed),budgetFinancialReference(old)!==budgetFinancialReference(p))
- assert.equal(refreshBudgetDraft({...custom,edited:false}).text,text)
+ assert.equal(refreshBudgetDraft({...custom,edited:false}).text,buildBudgetText(p))
 }
 const marc=BUDGET_PROFILES.find(p=>p.name==='Marc')
 assert.deepEqual(marc.savings,[])
 assert.equal(analyzeBudget(marc).balance,16167)
-assert(!/Épargne et investissements :/.test(buildBudgetText(marc)))
+assert(!/Épargne et investissements :/.test(buildBudgetLedger(marc)))
 assert(BUDGET_ORIGINAL_PROFILES.find(p=>p.id===marc.id).provenance.original.notes.some(n=>n.includes('pas un montant de versements')))
 assert.equal(budgetSalaryLabel('Salaire','Salaire net'), 'Salaire · net')
 assert.equal(budgetSalaryLabel('Salaire','Salaire'), 'Salaire')

@@ -8,6 +8,23 @@ URL = 'https://query2.finance.yahoo.com/v8/finance/chart/TEST?interval=1d'
 
 
 class MarketTransport(unittest.TestCase):
+    def test_throttle_covers_both_hosts_and_never_renews_a_skipped_price(self):
+        from unittest.mock import patch
+        from data_automation import get_json
+        calls = []
+        def limited(request, timeout):
+            calls.append(request.full_url)
+            raise urllib.error.HTTPError(URL, 429, 'limited', {'Retry-After':'120'}, None)
+        with patch('market_transport._resume_at', 0), patch('market_transport.time.monotonic') as clock:
+            for stamp in (10, 30, 129):
+                clock.return_value = stamp
+                with self.assertRaises(urllib.error.HTTPError) as err:
+                    chart_response(URL, lambda url:get_json(url, opener=limited))
+                self.assertEqual(err.exception.code, 429)
+            self.assertEqual(calls, [URL])
+            clock.return_value = 130
+            self.assertEqual(chart_response(URL, lambda url: 'ok'), ('ok', URL))
+
     def test_fallback_keeps_request_and_financial_checks(self):
         calls = []
         def fetch(url):

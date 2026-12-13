@@ -90,7 +90,7 @@ export const BUDGET_BEFORE_SCOPE = BUDGET_BEFORE_COHERENCE.map(profile => {
 })
 
 export const BUDGET_SCOPE_REVIEW = scopeReview
-export const BUDGET_PROFILES = BUDGET_BEFORE_SCOPE.map(profile => {
+function applyScopeReview(profile) {
   const review = scopeReview[profile.id]
   if (!review) return profile
   const { incomeExclude, housing, additionalExpenses, rows } = review
@@ -101,8 +101,15 @@ export const BUDGET_PROFILES = BUDGET_BEFORE_SCOPE.map(profile => {
     result[key] = profile[key].map(row => Object.hasOwn(changes, row.label) ? { ...row, ...changes[row.label] } : row)
   }
   if (additionalExpenses) result.expenses = [...result.expenses, ...additionalExpenses]
+  // Keep the editable fields in step with the final publication, not an earlier
+  // preparation. Do not mutate historical profiles or participant records.
+  const context = BUDGET_PUBLICATION_CONTEXT[profile.id]
+  if (review.household) result.household = review.household
+  if (review.hook) result.hook = review.hook
+  if (review.paragraphs) result.context = context.paragraphs.map(entry => entry.text).join('\n\n')
+  if (review.questions) result.question = context.questions.map(entry => entry.text).join('\n')
   return result
-})
+}
 
 export const EXPENSE_CATEGORIES = [
   { id: 'housing', label: 'Logement', emoji: '🏠' },
@@ -213,3 +220,5 @@ for (const [id, { budget, paragraphs, questions, projected, household, assumptio
       expenseLabels: { ...base.budget.expenseLabels, ...budget?.expenseLabels } },
   }
 }
+
+export const BUDGET_PROFILES = BUDGET_BEFORE_SCOPE.map(applyScopeReview)

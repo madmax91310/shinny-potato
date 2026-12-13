@@ -1,7 +1,7 @@
 # Portefeuille et DCA
 
-- `data.js` : 100 scénarios éditoriaux. Aucun témoignage, contribution reçue ou citation n'est inventé. Les exports utilisent une narration neutre.
-- `engine.js` : poids actuels indépendants du DCA, sommes des poids à 100 %, flux >= 0, maximum 8 positions, pas de capital inféré. Les poids préparés sont des choix éditoriaux, pas des observations de personnes.
+- `data.js` : 170 scénarios éditoriaux. Aucun témoignage, contribution reçue ou citation n'est inventé. Les exports utilisent une narration neutre.
+- `engine.js` : poids actuels indépendants du DCA, sommes des poids à 100 %, flux >= 0, pas de capital inféré. Les poids préparés sont des choix éditoriaux, pas des observations de personnes.
 - `exposures.json` : extrait généré, jamais édité à la main. `scripts/build-dca-exposures.mjs` réutilise les registres communs et s'exécute avant dev/build. Les noms de supports restent ceux du registre d'instruments.
 - Expositions : 24 références ETF disposent de pays/secteurs. Les quatre LifeStrategy sont identifiés mais n'ont pas de ventilation géographique/sectorielle qualifiée dans le registre. Les 37 actions sont classées par ISIN à partir des positions officielles iShares World (pays de risque et secteurs publiés). Les métaux et cryptos apparaissent hors classification, sans leur inventer de pays ou de secteur. Couverture et détail des sources sont visibles.
 - Une participation commence sans ISIN confirmé. Le choix du support est explicite, jamais déduit d'un libellé générique. Pour un autre support, laisser l'absence de confirmation : il n'est pas remplacé silencieusement par un proxy.
@@ -21,7 +21,7 @@ Image 1600 × 1067 : montant mensuel dominant, versements à gauche et donut gé
 
 ## Révision validée : 50/50 et grand donut
 
-100 profils : 50 classiques, 50 convictions plus marquées (classification interne uniquement). Tous conservent un ETF socle et 2 à 4 lignes ; les petits budgets ont deux lignes. À deux lignes, le complément est une conviction (thème, facteur, action, métal ou crypto), pas un second indice régional. Budgets et identités conservés. Poids détenus explicites et stables dans `holdings`, indépendants des flux mensuels. Les allocations ne sont pas déduites du métier ni copiées de témoignages.
+100 profils : 50 classiques, 50 convictions plus marquées (classification interne uniquement). Tous conservent un ETF socle et 2 à 5 lignes ; les petits budgets ont deux lignes. À deux lignes, le complément est une conviction (thème, facteur, action, métal ou crypto), pas un second indice régional. Budgets et identités conservés. Poids détenus explicites et stables dans `holdings`, indépendants des flux mensuels. Les allocations ne sont pas déduites du métier ni copiées de témoignages.
 
 Pistes éditoriales consultées : discussions Finary « Création portefeuille ETF PEA » (https://community.finary.com/t/creation-portefeuille-etf-pea/32907) et « Meilleure sélection d’ETFs » (https://community.finary.com/t/meilleure-selection-detfs/39439), Reddit « Allocation portefeuille CTOQ » (https://www.reddit.com/r/vosfinances/comments/18zoy6c). Ces discussions ne valident pas les scénarios ; les scénarios restent éditoriaux.
 
@@ -46,9 +46,9 @@ Option « Expositions uniquement » : aucun pseudonyme, âge, activité, revenu 
 ## Sélections de préparation (25 octobre 2026)
 
 Les 100 scénarios historiques (`PROFILES`, y compris les 50 anciens groupes internes
-« conviction ») restent inchangés dans « Profils classiques ». Les 50 scénarios ajoutés
+« conviction ») restent disponibles dans « Profils classiques ». Les 50 scénarios ajoutés
 sont définis dans `controversial-profiles.js`, exposés par `CONTROVERSIAL_PROFILES` et
-exclusivement accessibles via « Profils polémiques ». `ALL_PROFILES` réunit les deux
+exclusivement accessibles via « Profils polémiques ». `ALL_PROFILES` réunit les trois
 banques pour l’interface ; `filterProfiles` applique la sélection avant les autres
 critères et retourne une liste vide sans repli. Effacer les filtres conserve la sélection.
 
@@ -60,7 +60,7 @@ Les supports sont ceux du catalogue existant, confirmés par ISIN dans `prepareP
 
 Les tweets conservent identité, salaire, DCA, poids détenus, versements, question et
 disclaimer ; les paragraphes automatiques de commentaire de l’allocation sont retirés.
-Aucune catégorie n’est transmise aux libellés publics. Le moteur de rendu PNG est inchangé.
+Aucune catégorie n’est transmise aux libellés publics.
 
 Contrôles supplémentaires : `node scripts/test-dca-selections.mjs` (également inclus dans
 `npm run test:dca`) et `CHROMIUM_PATH=/usr/bin/chromium node scripts/playwright-dca-selections.mjs`.
@@ -176,3 +176,9 @@ l’ajout d’une 201e ligne, les sauvegardes, les textes longs, les deux parcou
 le mobile à 1440/390/320 px et le PNG à 1 000 libellés. Les tests de rendu rouvrent les PNG des quatre volumes, y compris la vue complète, les versements et le panneau entreprises. La sérialisation se fait image par image pour libérer les canevas avant le rendu suivant.
 
 Une image unique de milliers de positions peut devenir illisible malgré la conservation de ses lignes ; aucune garantie de lisibilité mobile n’est déduite du seul comptage des libellés.
+
+## Versements décalés et relecture
+
+La sélection « Versements décalés » contient 20 exemples. Les lignes détenues sans versement figurent dans la répartition des actifs et sont signalées séparément dans le texte. Les codes btc et eth représentent des ETP. Les codes crypto-btc et crypto-eth désignent les cryptos en direct.
+
+Les questions correspondent aux montants et aux supports du scénario. Une modification de la composition rétablit une question générale pour les textes automatiques. Un texte personnalisé reste intact. Le bouton de copie attend une relecture si les informations publiées ont changé ou si un ancien texte personnel sans référence a été restauré. La confirmation ne vaut pas accord du participant. Les modifications purement graphiques ne déclenchent pas cette alerte.

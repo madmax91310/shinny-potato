@@ -36,4 +36,35 @@ class XetraReferenceTests(unittest.TestCase):
   self.assertEqual(next(r for r in merged['value']if r['mic']=='XETR')['referenceDate'],'2026-11-06')
  def test_other_factsheet_does_not_change_existing_generic_parser(self):
   self.assertEqual(self.parse(url=self.URL.replace('iues-ishares','other-ishares')),[])
+
+class IemsTradingMatrix(unittest.TestCase):
+    def test_calendar_and_three_currencies(self):
+        from collect_instrument_metadata import iems_listings
+        text = """ISIN : IE00B3F81G20
+All other data as at 03-Dec-2026.
+TRADING INFORMATION
+Exchange  London Stock  Deutsche Boerse SIX Swiss
+          Exchange      Xetra           Exchange
+Ticker    IEMS EUNI IEMS
+Bloomberg IEMS LN EUNI GY IEMS SW
+Ticker
+RIC IEMS.L EUNI.DE IEMS.S
+SEDOL B3F81G2 BVFZHT4 B55CLK2
+Listing USD EUR USD
+Currency"""
+        def read(source):
+            return iems_listings(source, 'IE00B3F81G20', '2026-12-12')
+        rows = read(text)
+        self.assertEqual([(r['mic'], r['currency'], r['symbol']) for r in rows],
+                         [('XLON','USD','IEMS.L'), ('XETR','EUR','EUNI.DE'), ('XSWX','USD','IEMS.S')])
+        self.assertEqual({r['referenceDate'] for r in rows}, {'2026-12-03'})
+        for original, altered in [('IE00B3F81G20','IE00B3F81G21'), ('USD EUR USD','USD USD EUR'),
+                                  ('EUNI.DE','EUNI.S'), ('B55CLK2',''), ('03-Dec','01-Aug'),
+                                  ('03-Dec','20-Dec'), ('TRADING INFORMATION','')]:
+            with self.subTest(original=original), self.assertRaises(ValueError):
+                read(text.replace(original, altered))
+        with self.assertRaises(ValueError):
+            read(text + text)
+
+
 if __name__=='__main__':unittest.main()

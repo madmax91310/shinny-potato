@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import textwrap
+from shutil import copytree
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -32,6 +33,8 @@ def main():
     sheets = {width: [] for width in widths[1:]}
     for width in widths:
         (args.artifacts / str(width)).mkdir(parents=True, exist_ok=True)
+    if (args.captures / 'd4').is_dir():
+        copytree(args.captures / 'd4', args.artifacts / 'd4', dirs_exist_ok=True)
     for row in report['results']:
         if row['width'] != 1440 or row['status'] != 'ready':
             continue
@@ -72,7 +75,9 @@ def main():
     counts = {status: sum(row['width'] == 1440 and row['status'] == status for row in report['results'])
               for status in ('ready', 'incomplete')}
     (args.artifacts / 'LISEZ-MOI.md').write_text(textwrap.dedent(f"""\
-        # Audit visuel 13F
+        # Audit visuel D4 et rendu de secours
+
+        Les téléchargements du rendu principal sont dans d4. Les planches ci-dessous contrôlent le rendu de secours.
 
         {counts['ready']} téléchargements éditoriaux 1 080 × 1 350 vérifiés. {counts['incomplete']} profils sans PNG.
         Les dossiers 390 et 320 contiennent les réductions des mêmes fichiers. Les planches sont à taille réelle.

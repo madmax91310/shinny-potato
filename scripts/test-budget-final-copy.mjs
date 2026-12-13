@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_ORIGINAL_PROFILES, BUDGET_EDITORIAL_CREATIONS } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, budgetImageExpenses, budgetPublicIncomeRows, budgetPublicPresentation, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, budgetImageExpenses, budgetPublicIncomeRows, budgetPublicPresentation, buildBudgetLedger, buildBudgetText, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference, staleBudgetText } from '../src/pages/budget-profiles/completion.js'
 import { budgetPublicBasis, budgetQualification } from '../src/pages/budget-profiles/presentation.js'
 import { budgetBeforePelCorrection } from './budget-audit-history.mjs'
@@ -15,7 +15,7 @@ assert.deepEqual(BUDGET_PROFILES.map(p => p.id).sort(), Object.keys(audit.profil
 const forbidden = /exemple de budget|profil fictif|version éditoriale|scénario|simulation|hypothèse|préparé le|vérifié le|impôt non précisé|traitement de l’impôt n’est pas précisé|dépenses moyennes d’une autre période/i
 for (const p of BUDGET_PROFILES) {
   const expected = audit.profiles[p.id], review = BUDGET_EDITORIAL_CREATIONS[p.id].polishReview
-  const text = buildBudgetText(p), context = publicationContextFor(p), view = budgetPublicPresentation(p)
+  const text = buildBudgetLedger(p), context = publicationContextFor(p), view = budgetPublicPresentation(p)
   assert.equal(review.baseline, audit.baseline)
   assert.equal(review.sourceConsultedAgain, false)
   assert.equal(review.monthlyAmountsChanged, false)
@@ -49,14 +49,14 @@ const hadrien = profile('Hadrien')
 assert.equal(budgetQualification(hadrien), 'Budget prévu')
 assert.equal(BUDGET_EDITORIAL_CREATIONS[hadrien.id].polishReview.chronology.expensesReobserved, false)
 assert.equal(hadrien.period, 'Salaire 2026 · dépenses moyennes 2025')
-assert(/moyenne de 2025/.test(buildBudgetText(hadrien)))
+assert(/moyenne de 2025/.test(buildBudgetLedger(hadrien)))
 assert(/avait/.test(story('Simon')) && /réfléchissait/.test(story('Simon')))
 assert(/avant l’arrivée/i.test(story('Adrien et Léa')) && /gardait/.test(story('Adrien et Léa')))
-assert(/préparait la fin/.test(story('Élodie')) && !/septembre 2026/.test(buildBudgetText(profile('Élodie'))))
+assert(/préparait la fin/.test(story('Élodie')) && !/septembre 2026/.test(buildBudgetLedger(profile('Élodie'))))
 assert(/30 000 €/.test(story('Florian')) && /15 000 €/.test(story('Florian')))
 assert(!/ne peuvent pas être réservés|ne s’ajoutent pas/.test(story('Florian') + story('Émilien')))
 // Necessary fiscal conditions and explicit tax expenses remain public.
 for (const name of ['Mathieu', 'Samuel', 'Adrien et Léa']) { const p=profile(name); assert(p.expenses.some(row => /imp[oô]ts?/i.test(row.label)), 'Taxes remain in the expense ledger'); assert(/avant imp[oô]t/i.test(p.income.map(row=>row.label).join(' ')), 'The private fiscal basis remains available') }
-assert(/régulariser/.test(buildBudgetText(profile('Lucie'))))
-assert(/revenus locatifs sont nets de charges, de crédits et d’impôt/.test(buildBudgetText(profile('Vincent et Sarah'))))
+assert(/régulariser/.test(buildBudgetLedger(profile('Lucie'))))
+assert(/revenus locatifs sont nets de charges, de crédits et d’impôt/.test(buildBudgetLedger(profile('Vincent et Sarah'))))
 console.log(`Budget final copy: ${BUDGET_PROFILES.length} independent cent ledgers, unchanged financial references, fiscal scope, chronology and customized drafts verified.`)

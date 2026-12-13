@@ -6,7 +6,7 @@ import preserved from '../docs/budget-complementary-bank-2026-11-16/existing-pro
 import candidates from '../docs/budget-complementary-bank-2026-11-16/candidates.json' with { type: 'json' }
 import priorAuthors from '../docs/budget-qualified-bank-2026-11-15/source-author-check.json' with { type: 'json' }
 import { BUDGET_PROFILES, BUDGET_NEW_EDITORIAL_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_REFERENCE_PROFILES, BUDGET_PUBLICATION_CONTEXT, BUDGET_COMPLEMENTARY_EDITORIAL_PROFILES, BUDGET_ROADMAP_EDITORIAL_PROFILES, BUDGET_STUDIO_EDITORIAL_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetImageExpenses, validBudget, refreshBudgetDraft, matchesBudgetFilters } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, budgetImageExpenses, validBudget, refreshBudgetDraft, matchesBudgetFilters } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
 import { parseBudgetBackup, validWorkspace, loadWorkspace, previewBudgetImport, restoreBudgetBackup, WORKSPACE_KEY, budgetStorageSnapshot } from '../src/pages/budget-profiles/storage.js'
 const stable = v => Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, stable(v[k])])) : v
@@ -38,7 +38,7 @@ for(const [index,e] of entries.entries()){
     assert.equal(row.origin,'editorial-created')
     assert.equal(Math.round(row.amount*100),Math.round(row.sourceAmount*100)+Math.round(row.createdProvision*100))
   }
-  const text=buildBudgetText(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
+  const text=buildBudgetLedger(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
   assert(!/exemple|ficti[fv]|reconstitu|scénario|simulation|hypothèse|version éditoriale|préparé le|vérifié le|budget personnel|abonné|m’a confié|nous a envoyé|\.json|PR #/i.test(text))
   assert(!/20\d\d/.test(text.split('\n')[0]));assert.equal(c.budgetQuestion,'');assert(c.questions.length>=1&&c.questions.length<=2)
   assert.equal((text.match(/\?/g)||[]).length,c.questions.length)

@@ -11,6 +11,14 @@ def fixture():
 def identities():
  return {'aaData':[[str(i),'Name '+str(i),'Machinery','Equity',{}, {'raw':20}, {}, {}, '-', 'JP'+str(i).zfill(9)+'0','-',{},'Japan','Tokyo Stock Exchange','JPY','1.00','JPY']for i in range(1000,2000)]}
 class Topix(unittest.TestCase):
+ def test_jpx_weekend_close_preserves_original_friday(self):
+  for day in ('20261030','20260227','20260529','20260130','20260831'):
+   now=dt.datetime.strptime(day,'%Y%m%d').replace(tzinfo=dt.timezone.utc)+dt.timedelta(days=20)
+   rows,stamp=jpx_rows(fixture().replace(b'20260831',day.encode()),now)
+   self.assertEqual(stamp,dt.datetime.strptime(day,'%Y%m%d').date().isoformat())
+  for day in ('20261029','20261023','20260828','20260530','20261230'):
+   now=dt.datetime.strptime(day,'%Y%m%d').replace(tzinfo=dt.timezone.utc)+dt.timedelta(days=20)
+   with self.assertRaises(ValueError):jpx_rows(fixture().replace(b'20260831',day.encode()),now)
  def test_index_weights_never_come_from_identity_fund(self):
   rows,stamp=jpx_rows(fixture(),NOW);data=identities();ids=identity_rows(json.dumps(data).encode());a=combine(rows,ids,stamp)
   for row in data['aaData']:row[5]['raw']=0.001

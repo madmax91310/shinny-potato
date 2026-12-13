@@ -24,6 +24,8 @@ def exposures(text, share, stamp):
         if text.count('HOLDINGS BENCHMARK:') != 1: reject('Ambiguous BNP benchmark exposure section')
         block = text.split('HOLDINGS BENCHMARK:', 1)[1].split('Source of data:', 1)[0].split('\f', 1)[0]
         if share['isin'] == 'FR0011550185':
+            # November 2026 places another Cash row in a separate table.
+            block = re.split(r'(?m)^[ \t]*by Market Cap \(EUR - %\)[ \t]*$', block, maxsplit=1)[0]
             result['holdings'] = table(block, top=True, basis='index')
             # Two-column rows; the last three sector rows have no left column.
             sectors = []

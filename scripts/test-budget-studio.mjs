@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import presets from '../src/pages/budget-profiles/manual-presets.json' with { type:'json' }
 import { EXPENSE_CATEGORIES } from '../src/pages/budget-profiles/data.js'
 import { BUDGET_PROFILES, BUDGET_STUDIO_EDITORIAL_PROFILES } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, validBudget, blankBudget, refreshBudgetDraft, budgetImageExpenses } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, validBudget, blankBudget, refreshBudgetDraft, budgetImageExpenses } from '../src/pages/budget-profiles/lib.js'
 import { duplicateBudget } from '../src/pages/budget-profiles/manual.js'
 import { annualRow, monthlyRow, monthlyProvision, moveBudgetRow } from '../src/pages/budget-profiles/row-input.js'
 import { suggestBudgetPublications, moveQueuedProfile, scheduledLabel, plannedBudgetDate } from '../src/pages/budget-profiles/queue.js'
@@ -74,7 +74,7 @@ const old=BUDGET_PROFILES.filter(p=>!BUDGET_STUDIO_EDITORIAL_PROFILES.some(n=>n.
 for(const entry of entries){const p=entry.profile,a=analyzeBudget(p);assert(validBudget(p));assert.deepEqual(a.errors,[]);assert(!old.some(q=>canonical(q.source.url)===canonical(p.source.url)));assert(!old.some(q=>q.income.map(r=>r.amount).join()===p.income.map(r=>r.amount).join()&&q.expenses.map(r=>r.amount).join()===p.expenses.map(r=>r.amount).join()))
  for(const key of ['income','expenses','savings','available','balance'])assert.equal(Math.round(a[key]*100),entry.expectedCents[key])
  for(const mode of ['detailed','summary'])assert.equal(budgetImageExpenses(p,mode).reduce((n,r)=>n+Math.round(r.amount*100),0),entry.expectedCents.expenses)
- assert(!/exemple|fictif|reconstitu|simulation|scénario|hypothèse|préparé le|après impôt/i.test(buildBudgetText(p)));assert(entry.publication.questions.length<=2);assert(!entry.publication.budgetQuestion)
+ assert(!/exemple|fictif|reconstitu|simulation|scénario|hypothèse|préparé le|après impôt/i.test(buildBudgetLedger(p)));assert(entry.publication.questions.length<=2);assert(!entry.publication.budgetQuestion)
  assert(p.provenance.createdFields.length);assert.equal(p.provenance.sourceSnapshot.transport,'public-web-reader');assert.equal(refreshBudgetDraft({...custom,profile:p}).text,custom.text)
 }
 assert.equal(175000-(119000+25000)-30000,1000)

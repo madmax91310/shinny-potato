@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from collect_bnp_etf import discover, parse, collect_one
+from collect_bnp_etf import discover, parse, collect_one, exposures
 from apply_etf_collection import merge_collection
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +15,19 @@ FILES = ['easy-sp500', 'easy-stoxx', 'easy-ii-nasdaq']
 class BnpDocuments(unittest.TestCase):
     def text(self, i=0):
         return (ROOT / f'scripts/fixtures/official-documents/bnp-{FILES[i]}.txt').read_text()
+
+    def test_market_cap_cash_is_not_a_second_sector(self):
+        share = next(x for x in SHARES if x['isin'] == 'FR0011550185')
+        block = self.text().split('HOLDINGS BENCHMARK:')[1].split('Source of data:')[0].split('\f')[0]
+        main = 'HOLDINGS BENCHMARK:' + block
+        extra = '\n   by Market Cap (EUR - %)\nMore Than 250bn  56.39\nCash  0.01\n'
+        result = exposures(main + extra, share, '2026-09-30')
+        self.assertEqual(len(result['holdings']['rows']), 10)
+        self.assertEqual(len(result['sectors']['rows']), 12)
+        with self.assertRaises(ValueError):
+            exposures(main + '\nCash  0.01' + extra, share, '2026-09-30')
+        with self.assertRaises(ValueError):
+            exposures(main.replace('8.09', 'missing') + extra, share, '2026-09-30')
 
     def country(self, share):
         return share['discoveryUrl'].split('/')[-2]

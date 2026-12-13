@@ -26,3 +26,13 @@ for(const mode of ['lump','dca']){
 }
 assert(ANNIVERSAIRE_ELIGIBLE_ASSETS.some(a=>a.id===id));assert.equal(resolveAnniversaryLevel(id,'').valuationBasis,'fund-nav-price')
 console.log('Exact distributing Amundi REIT: one reinvestment, 2024 annual/monthly consumers, price-only anniversary, no pre-2019 window and original quote refusal verified.')
+
+// Frozen consumer boundary. An intervening weekend or holiday never rebases the NAV.
+const sample={value:58.7254,asOf:'2026-12-04',checkedAt:'2026-12-08',maxAgeDays:7,valuationBasis:'fund-nav-price'}
+const read=(date,level=sample)=>resolveAnniversaryLevel(id,'',new Date(date),{[id]:level})
+for(const date of ['2026-12-04','2026-12-06','2026-12-11T00:00:00Z'])assert.equal(read(date).value,sample.value)
+for(const date of ['2026-12-11T00:00:01Z','2026-12-12','2026-12-15'])assert.equal(read(date),null)
+const holiday={...sample,asOf:'2026-12-24',checkedAt:'2026-12-28'}
+assert.equal(read('2026-12-25',holiday).value,holiday.value)
+assert.equal(read('2026-12-31',holiday).value,holiday.value)
+assert.equal(read('2027-01-02',holiday),null)

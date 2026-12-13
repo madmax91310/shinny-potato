@@ -25,17 +25,21 @@ async function addRow(page, title, label, amount, category) {
   await page.getByLabel(`${title} · montant ${index}`, { exact: true }).fill(String(amount))
   if (category) await group.locator('.budget-category select').nth(index - 1).selectOption(category)
 }
-async function capture(page, id) {
+async function capture(page, id, model) {
   const p = (await active(page)).profile
   const cents = key => p[key].reduce((sum, row) => sum + Math.round(row.amount * 100), 0)
   const balance = cents('income') - cents('expenses') - cents('savings')
-  await expect(page.getByLabel('Texte prêt à publier')).toHaveValue(buildBudgetText(p))
+  await expect(page.getByLabel('Texte prêt à publier')).toHaveValue(buildBudgetText(model || p))
   const text = await page.getByLabel('Texte prêt à publier').inputValue()
-  assert(text.includes(euro(Math.abs(balance) / 100, p.currency)))
+  if (model) {
+    await page.getByText('Détail financier actualisé', { exact: true }).click()
+    await expect(page.locator('.dca-text-card pre')).toHaveText(buildBudgetText(p))
+  }
+  assert((model ? buildBudgetText(p) : text).includes(euro(Math.abs(balance) / 100, p.currency)))
   const bytes = await verifyBudgetPng(page, p)
   writeFileSync(`${output}/${id}.png`, bytes)
   const drawn = await page.evaluate(() => window.budgetCanvasText)
-  if (balance < 0) assert(drawn.some(line => ['Reste négatif', 'Déficit prévu'].includes(line.text)))
+  if (balance < 0) assert(drawn.some(line => line.text.includes('Déficit')))
   assert(!drawn.some(line => line.text.includes('Quelle priorité choisiriez-vous')), 'Les questions restent dans le texte')
   await page.getByRole('button', { name: 'Copier le texte', exact: true }).click()
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text)
@@ -151,7 +155,7 @@ try {
     assert.notEqual((await active(page)).profile.id, bankProfile.id)
     assert.equal((await active(page)).profile.source, null)
     assert.equal(bankProfile.expenses.find(r => r.label === 'Autres charges communes').amount, 70, 'The bank photograph is not edited by adaptation')
-    await capture(page, `${width}-adapted-emilie`)
+    await capture(page, `${width}-adapted-emilie`, bankProfile)
     assert.deepEqual(errors, []); await c.close()
 
     const long = { ...blankBudget(), id: 'participation-long-test', currency: 'CHF', name: 'Anaëlle-Charlotte et Jean-Baptiste de la longue famille Martin', question: 'Quelle priorité choisiriez-vous pour réduire les versements ?',
@@ -173,5 +177,5 @@ try {
   assert.equal(await page.evaluate(key => localStorage.getItem(key), WORKSPACE_KEY), '{damaged-subscriber-storage')
   await expect(page.getByRole('status').filter({ hasText: 'Brouillon en mémoire' })).toBeVisible(); await broken.close()
   writeFileSync(`${output}/browser-results.json`, JSON.stringify(results, null, 2))
-  console.log('Subscriber browser: creation, multiple saved profiles, manual questions, add/remove lines, EUR/CHF, 72 rows/deficits, single PNG, exact copy, custom preservation, dated statuses, backup conflicts and corrupt storage passed at 1440/390/320 px.')
+  console.log('Subscriber browser: creation, multiple saved profiles, manual questions, add/remove lines, EUR/CHF, 72 rows/deficits, paginated PNG and ZIP, exact copy, custom preservation, dated statuses, backup conflicts and corrupt storage passed at 1440/390/320 px.')
 } finally { await browser.close(); server?.kill() }

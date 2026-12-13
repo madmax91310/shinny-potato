@@ -55,7 +55,7 @@ export async function positionLogo(row) {
   return {image,identity}
 }
 const mediaCache = new Map()
-export async function portfolioPortrait(identity, supplied) {
+export async function portfolioPortrait(identity, supplied, revision) {
   const fallback = { image: null, reason: 'Photo vérifiée et réutilisable indisponible.', person: identity.displayName }
   let source
   try {source=investorPortrait(identity.slug)} catch {return fallback}
@@ -79,7 +79,7 @@ export async function portfolioPortrait(identity, supplied) {
     const image = await new Promise(resolve => {
       const img = new Image(); const timer = setTimeout(() => resolve(null), 5000)
       img.onload = () => { clearTimeout(timer); resolve(img) }; img.onerror = () => { clearTimeout(timer); resolve(null) }
-      img.src = `${import.meta.env.BASE_URL}${metadata.file}`
+      img.src = `${import.meta.env.BASE_URL}${metadata.file}` + (revision ? '?v=' + encodeURIComponent(revision) : '')
     })
     if (!image) { mediaCache.delete(identity.slug); return fallback }
     return { image, ...metadata, person: source.person }

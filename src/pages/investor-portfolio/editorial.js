@@ -2,6 +2,10 @@ import COPY from './editorial-copy.json' with { type: 'json' }
 import reviewedFacts from './editorial-facts.json' with { type: 'json' }
 import { portfolioOwner, weightLabel } from './publication.js'
 
+export function dateFR(iso) {
+  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
+}
+
 export function quarterLabel(period) {
   return `T${Math.ceil(Number(period.slice(5, 7)) / 3)} ${period.slice(0, 4)}`
 }
@@ -9,7 +13,9 @@ export function quarterLabel(period) {
 export function financialFacts(portfolio) {
   if (!portfolio || portfolio.problem || !portfolio.total || portfolio.kind === 'model') return null
   const { holdings, total, snapshot } = portfolio
-  const top = [...holdings].sort((a, b) => b.value - a.value).slice(0, 10)
+  // Stories can mention names well beyond the largest ten positions.
+  const limit = Math.max(10, reviewedFacts[portfolio.identity.slug]?.rows.length || 0)
+  const top = [...holdings].sort((a, b) => b.value - a.value).slice(0, limit)
   return {
     period: snapshot.periodEnd,
     filing: snapshot.filingUrl,
@@ -31,7 +37,7 @@ export function draftBasis(portfolio) {
 
 function totalInWords(total) {
   const scale = total >= 1e9 ? 1e9 : 1e6
-  const amount = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: scale === 1e9 ? 1 : 0 }).format(total / scale)
+  const amount = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: scale === 1e9 ? 2 : 1 }).format(total / scale)
   return `${amount} ${scale === 1e9 ? 'milliard' : 'million'}${total / scale >= 2 ? 's' : ''} de dollars`
 }
 
@@ -60,7 +66,9 @@ function matchesVariant(variant, groups, facts) {
 }
 
 function renderCopy(copy, facts, weights) {
-  const render = template => template.replace(/\{(total|quarter|(?:amount)?\d+)\}/g, (_, token) => {
+  const render = template => template.replace(/\{(total|quarter|count|date|(?:amount)?\d+)\}/g, (_, token) => {
+    if (token === 'date') return dateFR(facts.period)
+    if (token === 'count') return facts.count.toLocaleString('fr-FR')
     if (token === 'total') return totalInWords(facts.total)
     if (token === 'quarter') return quarterLabel(facts.period)
     if (token.startsWith('amount')) return totalInWords(weights[Number(token.slice(6)) - 1] * facts.total)
@@ -89,6 +97,8 @@ export function editorialCopy(portfolio) {
   const compatible = facts.period >= review.period && (sameFiling || facts.filing !== review.filing)
     && snapshot.primaryVerified === true && snapshot.valueUnit === 1 && snapshot.currency === 'USD'
     && !snapshot.reconciliationWarning && identity.declaringCik === review.cik && identity.entityName === review.entity
+    && portfolioOwner(portfolio) === identity.displayName
+    && review.rows.every(([id, cls], i) => facts.rows[i]?.[0] === id && facts.rows[i][1] === cls)
     && groups.every(Boolean)
   const variant = compatible && copy.variants?.find(candidate => matchesVariant(candidate, groups, facts))
   if (variant) return {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_ORIGINAL_PROFILES, BUDGET_ORIGINAL_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { buildBudgetText, budgetHeading, budgetPublicPresentation, budgetPublicIncomeRows, budgetPublicExpenseRows, publicationContextFor, analyzeBudget, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { buildBudgetLedger, budgetHeading, budgetPublicPresentation, budgetPublicIncomeRows, budgetPublicExpenseRows, publicationContextFor, analyzeBudget, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetQualification, budgetRowSymbol, budgetPublicBasis, budgetTransfers } from '../src/pages/budget-profiles/presentation.js'
 const baseline = JSON.parse(readFileSync(new URL('./fixtures/budget-editorial/presentation-2026-11-02.json', import.meta.url)))
 const hash = v => createHash('sha256').update(JSON.stringify(v)).digest('hex')
@@ -11,7 +11,7 @@ assert.equal(BUDGET_PROFILES.length, baseline.count)
 assert.equal(hash(BUDGET_ORIGINAL_PROFILES), baseline.profilesHash, 'No profile, amount, date, source, hypothesis or filter field changes')
 assert.equal(hash(BUDGET_ORIGINAL_PROFILES.map(p=>BUDGET_ORIGINAL_PUBLICATION_CONTEXT[p.id])), baseline.contextsHash, 'Private qualifications, narratives, questions and evidence stay intact')
 for (const p of BUDGET_PROFILES) {
-  const text = buildBudgetText(p), c = publicationContextFor(p)
+  const text = buildBudgetLedger(p), c = publicationContextFor(p)
   assert.equal(text.split('\n')[0], `💰 ${budgetHeading(p)}`)
   assert(!/Exemple de budget| — |20\d{2}/i.test(text.split('\n')[0]))
   assert(!text.includes('cet exemple de budget'))
@@ -26,23 +26,23 @@ for (const p of BUDGET_PROFILES) {
   assert(!/20\d{2}/.test(budgetPublicBasis(p, budgetPublicPresentation(p).basis)), 'Calendar references leave the image basis, not the private metadata')
   assert.equal(refreshBudgetDraft({profile:p,text:'Mon texte choisi',edited:true}).text,'Mon texte choisi')
 }
-const aicha = BUDGET_PROFILES.find(p => p.name === 'Aïcha'), a = buildBudgetText(aicha)
+const aicha = BUDGET_PROFILES.find(p => p.name === 'Aïcha'), a = buildBudgetLedger(aicha)
 assert(a.startsWith('💰 Budget d’Aïcha, 41 ans\n'))
 for (const line of ['💼 Cheffe de service', '👩‍👧 Mère célibataire, un enfant de 11 ans', '📍 Région parisienne', '• ⚡ Énergie et eau', '• 📚 École et cours particuliers', '• 🎨 Activités de son enfant', '• 🩺 Assurances et santé', '• 👕 Vêtements et hygiène', '👉 Capacité d’épargne', '💳 Reste après versements']) assert(a.includes(line),line)
 assert(a.includes('Réserves pour projets et imprévus : 800'))
 assert.equal(analyzeBudget(aicha).savings,800)
 const business = BUDGET_PROFILES.find(p => p.name === 'Inès')
-assert(buildBudgetText(business).includes('Financement de son entreprise : 645'))
-assert(!buildBudgetText(business).includes('Reste avant épargne'))
-assert(buildBudgetText(business).includes('Mariée, deux enfants'))
+assert(buildBudgetLedger(business).includes('Financement de son entreprise : 645'))
+assert(!buildBudgetLedger(business).includes('Reste avant épargne'))
+assert(buildBudgetLedger(business).includes('Mariée, deux enfants'))
 const lucie = BUDGET_PROFILES.find(p => p.name === 'Lucie')
-assert(buildBudgetText(lucie).includes('Participation du conjoint : 600'))
-assert(/participation (?:du|de son) conjoint/i.test(buildBudgetText(lucie)))
+assert(buildBudgetLedger(lucie).includes('Participation du conjoint : 600'))
+assert(/participation (?:du|de son) conjoint/i.test(buildBudgetLedger(lucie)))
 assert.equal(analyzeBudget(lucie).income, lucie.income.reduce((sum,row)=>sum+row.amount,0))
 const hadrien = BUDGET_PROFILES.find(p => p.name === 'Hadrien')
 assert.equal(budgetQualification(hadrien), 'Budget prévu', 'A salary compared with earlier average expenses is a plan, not a newly observed month')
-assert(!/20\d{2}/.test(buildBudgetText(hadrien).split('\n')[0]), 'No period in the title')
-assert(/dépenses.*moyenne de 2025/.test(buildBudgetText(hadrien)), 'The earlier expense base remains explicit without a production note')
+assert(!/20\d{2}/.test(buildBudgetLedger(hadrien).split('\n')[0]), 'No period in the title')
+assert(/dépenses.*moyenne de 2025/.test(buildBudgetLedger(hadrien)), 'The earlier expense base remains explicit without a production note')
 assert.equal(hadrien.period, 'Salaire 2026 · dépenses moyennes 2025', 'The evidence retains both exact periods')
 for (const [label,kind] of [['Énergie et eau','energy'],['École et cours particuliers','education'],['Assurances et santé','health'],['Vêtements et hygiène','clothing'],['Crédit automobile','transport'],['Assurance automobile','transport'],['Téléphone, santé et assurances personnelles','other']]) assert.equal(budgetRowSymbol({label,category:'other'}).kind,kind)
 assert.equal(budgetTransfers({...aicha,savings:[{label:'PEA',amount:100}]},'Investissements').single,false,'A single named instrument supplies useful detail')

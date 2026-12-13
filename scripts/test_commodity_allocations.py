@@ -11,6 +11,27 @@ TEXT = (pathlib.Path(__file__).parent/'fixtures/official-documents/commodity-all
 NOW = dt.datetime(2026, 10, 7, tzinfo=UTC)
 
 class CommodityAllocations(unittest.TestCase):
+    def test_reviewed_october_table_is_bound_to_the_pdf(self):
+        digest = '9ba79402a1dee1d139140b53eba94b36df2fd75dd57c2f5ccc5f360614288e71'
+        now = dt.datetime(2026, 12, 12, tzinfo=UTC)
+        text = TEXT.split('■')[0] + """■ Energy  42.40
+■ Grains  19.70
+■ Industrial metals  13.50
+■ Precious metals  12.70
+■ Softs  7.80
+■ Livestock  4.00
+■ Others  -0.11
+Source: Invesco, as at 31 Oct 2026
+Top exposures (%)"""
+        rows = parse_allocation(text, now, digest)['rows']
+        self.assertAlmostEqual(sum(row['weightPct'] for row in rows), 99.99)
+        self.assertEqual(rows[-1]['weightPct'], -.11)
+        for t, d, url in [(text, 'f'*64, SOURCE_URL), (text, digest, 'other'),
+                          (text.replace('42.40', '42.41'), digest, SOURCE_URL),
+                          (text.replace('31 Oct', '30 Sep'), digest, SOURCE_URL)]:
+            with self.assertRaises(ValueError):
+                parse_allocation(t, now, d, url)
+
     def test_exact_index_and_signed_rounding(self):
         r = parse_allocation(TEXT, NOW, 'a'*64)
         self.assertEqual(r['basis'], 'index')

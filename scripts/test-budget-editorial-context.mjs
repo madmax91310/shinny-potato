@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { BUDGET_REFERENCE_PROFILES as BUDGET_PROFILES, BUDGET_REFERENCE_PUBLICATION_CONTEXT as BUDGET_PUBLICATION_CONTEXT, BUDGET_ORIGINAL_PROFILES, BUDGET_ORIGINAL_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, budgetPublicIncomeRows, buildBudgetText, euro, hasSeparateBudgetCapacity, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, budgetPublicIncomeRows, buildBudgetLedger, buildBudgetText, euro, hasSeparateBudgetCapacity, publicationContextFor, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 const before = JSON.parse(readFileSync(new URL('./fixtures/budget-editorial/before-2026-11-02.json', import.meta.url)))
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const original = before.profiles.map(({ id }) => BUDGET_ORIGINAL_PROFILES.find(p => p.id === id))
@@ -17,7 +17,7 @@ const proofs = BUDGET_ORIGINAL_PROFILES.map(p => {
 assert.equal(hash(proofs), before.provenanceHash, 'Copy editing preserves every source, qualification and question origin')
 assert.deepEqual(Object.keys(BUDGET_PUBLICATION_CONTEXT).sort(), BUDGET_PROFILES.map(p => p.id).sort(), 'Every bank profile has a reviewed narrative, no orphan record')
 for (const profile of BUDGET_PROFILES) {
-  const c = publicationContextFor(profile), text = buildBudgetText(profile)
+  const c = publicationContextFor(profile), text = buildBudgetLedger(profile)
   assert(['consulted', 'inaccessible'].includes(c.review.access), profile.id)
   assert(c.paragraphs.length <= 3, 'A budget that already says everything needs no repetitive narrative')
   assert(c.questions.length >= 1 && c.questions.length <= 2)
@@ -26,7 +26,7 @@ for (const profile of BUDGET_PROFILES) {
   if (/budget personnel/i.test([profile.household, profile.incomeNote, BUDGET_PUBLICATION_CONTEXT[profile.id].review.limit].join(' '))) {
     assert(!c.budgetQuestion.includes('budget de ce foyer'), 'Living with a partner does not make a personal ledger a household budget')
   }
-  assert.equal(text, buildBudgetText(structuredClone(profile)), 'Copy is reproducible')
+  assert.equal(text, buildBudgetLedger(structuredClone(profile)), 'Copy is reproducible')
   assert(!/du scénario|retenu pour l’exemple|dimensionneriez|sur quels critères de disponibilité|l’enjeu/i.test(text), profile.id)
   assert(!/prévu|exemple|20\d{2}/i.test(text.split('\n')[0]), 'Public headings stay neutral and undated')
   const a = analyzeBudget(profile)
@@ -69,8 +69,8 @@ assert.deepEqual(budgetPublicIncomeRows(participant).map(({label:_label,...row})
 assert.equal(budgetPublicIncomeRows(participant)[0].label, participant.income[0].label)
 const customLabel = { ...participant, income: [{ label: 'constructor', amount: 1000 }] }
 assert.deepEqual(budgetPublicIncomeRows(customLabel), customLabel.income)
-assert(buildBudgetText(participant).includes('Mon propre récit'))
-assert(buildBudgetText(participant).includes('Ma propre question ?'))
+assert(buildBudgetLedger(participant).includes('Mon propre récit'))
+assert(buildBudgetLedger(participant).includes('Ma propre question ?'))
 for (const id of BUDGET_PROFILES.filter(p => p.source.publisher.includes('Budget')).map(p => p.id)) {
   assert(BUDGET_PUBLICATION_CONTEXT[id].questions.every(q => q.origin === 'editorial'), 'Reference budgets have no invented personal interrogations')
 }

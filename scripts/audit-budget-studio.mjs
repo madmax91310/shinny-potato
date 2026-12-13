@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_BEFORE_COHERENCE, BUDGET_COHERENCE_REVIEW, BUDGET_PUBLICATION_REVIEW, BUDGET_REFERENCE_PROFILES, BUDGET_EDITORIAL_CREATIONS } from '../src/pages/budget-profiles/data.js'
+import { BUDGET_PROFILES, BUDGET_NOEMIE_PREVIOUS, BUDGET_BEFORE_COHERENCE, BUDGET_COHERENCE_REVIEW, BUDGET_REFERENCE_PROFILES, BUDGET_EDITORIAL_CREATIONS } from '../src/pages/budget-profiles/data.js'
 import { budgetCompletions } from '../src/pages/budget-profiles/budget-completions.js'
-import { analyzeBudget, buildBudgetText, publicationContextFor, budgetDisplayName, budgetExpenseColumns, euro } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, buildBudgetText, publicationContextFor, budgetDisplayName, budgetExpenseColumns, euro } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
 import { planSocialBudget } from '../src/pages/budget-profiles/socialImage.js'
 import { reviewBudget } from '../src/pages/budget-profiles/review.js'
@@ -24,7 +24,7 @@ for (const entry of before) {
  }
 }
 const records=BUDGET_PROFILES.map(p=>{
- const a=analyzeBudget(p),r=reviewBudget(p),text=buildBudgetText(p),context=publicationContextFor(p)
+ const a=analyzeBudget(p),r=reviewBudget(p),text=buildBudgetLedger(p),context=publicationContextFor(p)
  const rowCents=rows=>rows.reduce((sum,row)=>{ const [whole, fraction='']=String(row.amount).split('.'); assert(!/[eE]/.test(String(row.amount))); const decimals=fraction.padEnd(3,'0'); return sum+BigInt(whole)*100n+BigInt(decimals.slice(0,2))+(Number(decimals[2])>=5?1n:0n) },0n)
  const income=rowCents(p.income.filter(row=>!row.inKind)),expenses=rowCents(p.expenses),savings=rowCents(p.savings)
  assert.deepEqual(a.errors,[]);assert.equal(BigInt(Math.round(a.balance*100)),income-expenses-savings)
@@ -41,7 +41,7 @@ const records=BUDGET_PROFILES.map(p=>{
  assert.equal(rowCents(image.expenses.flatMap(column=>column.flatMap(group=>group.rows))),expenses)
  assert(!/exemple de budget|profil fictif|version éditoriale|simulation|scénario|hypothèse|préparé le|vérifié le/i.test(text),p.id)
  assert(!/20\d\d/.test(text.split('\n')[0]));assert(context.questions.length>=1&&context.questions.length<=2);assert.equal(context.budgetQuestion,'')
- return {id:p.id,name:budgetDisplayName(p),country:p.country||null,currency:p.currency||'EUR',income:Number(income),expenses:Number(expenses),savings:Number(savings),available:Number(income-expenses),balance:Number(income-expenses-savings),expenseSections:groups.map(group=>({type:group.id,cents:Number(rowCents(group.rows)),percent:percentage(rowCents(group.rows))})),family:p.family||null,children:p.children||null,housing:p.housing||null,job:p.job,period:p.budgetAsOf||p.period,source:p.source,sourceConsultedAgain:!!BUDGET_EDITORIAL_CREATIONS[p.id]?.baseline?.startsWith('studio-'),financialChange:!!BUDGET_COHERENCE_REVIEW[p.id]?.amounts||p.id===BUDGET_NOEMIE_PREVIOUS.id||!!budgetCompletions[p.id],newProfile:!before.some(e=>e.id===p.id),coverage:r.coverage,projects:r.projects,questionOrigins:context.questions.map(q=>({text:q.text,origin:q.origin,evidence:q.evidence})),questionsChanged:p.id===BUDGET_NOEMIE_PREVIOUS.id||!!BUDGET_PUBLICATION_REVIEW[p.id]?.some(change=>change.field==='questions'),publicationSha256:createHash('sha256').update(text).digest('hex'),review:'Récit et questions relus ; patrimoine et flux séparés. Les enveloppes, provisions et inconnues restent visibles dans la vérification interne.',limits:'Revue des preuves conservées ; pas de nouvelle consultation de la source sauf les deux admissions du lot studio. Absence de ligne ne prouve pas une dépense gratuite.'}
+ return {id:p.id,name:budgetDisplayName(p),country:p.country||null,currency:p.currency||'EUR',income:Number(income),expenses:Number(expenses),savings:Number(savings),available:Number(income-expenses),balance:Number(income-expenses-savings),expenseSections:groups.map(group=>({type:group.id,cents:Number(rowCents(group.rows)),percent:percentage(rowCents(group.rows))})),family:p.family||null,children:p.children||null,housing:p.housing||null,job:p.job,period:p.budgetAsOf||p.period,source:p.source,sourceConsultedAgain:!!BUDGET_EDITORIAL_CREATIONS[p.id]?.baseline?.startsWith('studio-'),financialChange:!!BUDGET_COHERENCE_REVIEW[p.id]?.amounts||p.id===BUDGET_NOEMIE_PREVIOUS.id||!!budgetCompletions[p.id],newProfile:!before.some(e=>e.id===p.id),coverage:r.coverage,projects:r.projects,questionOrigins:r.questions.map(text=>({text,origin:'editorial'})),questionsChanged:true,publicationSha256:createHash('sha256').update(buildBudgetText(p)).digest('hex'),review:'Récit et questions relus ; patrimoine et flux séparés. Les enveloppes, provisions et inconnues restent visibles dans la vérification interne.',limits:'Revue des preuves conservées ; pas de nouvelle consultation de la source sauf les deux admissions du lot studio. Absence de ligne ne prouve pas une dépense gratuite.'}
 })
 writeFileSync(`${output}/profiles.json`,JSON.stringify(records,null,2)+'\n')
 writeFileSync(`${output}/publications.txt`,BUDGET_PROFILES.map(p=>`${p.id}\n${buildBudgetText(p)}`).join('\n\n\n')+'\n')

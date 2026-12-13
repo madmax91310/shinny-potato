@@ -44,7 +44,12 @@ def jpx_rows(raw, now):
     if not end_marker:raise ValueError('TOPIX complete-file end marker missing')
     if not INDEX['minimumMembers']<=len(rows)<=INDEX['maximumMembers'] or len({r['memberCode']for r in rows})!=len(rows) or len(dates)!=1:raise ValueError('Truncated, duplicate or mixed-date TOPIX')
     stamp=dates.pop()
-    if (dt.date.fromisoformat(stamp)+dt.timedelta(days=1)).day!=1:raise ValueError('TOPIX weights must describe a month end')
+    # JPX stamps the Friday close when the calendar month ends at the weekend.
+    # Do not infer holiday closures or move the economic date to the weekend.
+    day = dt.date.fromisoformat(stamp)
+    next_weekday = day + dt.timedelta(days=3 if day.weekday()==4 else 1)
+    if (day+dt.timedelta(days=1)).day != 1 and not (day.weekday()==4 and next_weekday.month != day.month):
+        raise ValueError('TOPIX weights must describe a month end')
     # Four published decimals per position: allow their cumulative rounding only.
     if abs(sum(r['weightPct']for r in rows)-100)>len(rows)*0.00005+1e-8:raise ValueError('Incomplete TOPIX weights')
     return rows,stamp

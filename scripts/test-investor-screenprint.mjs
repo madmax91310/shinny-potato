@@ -3,7 +3,17 @@ import { chromium } from 'playwright'
 import { spawn, execFileSync } from 'node:child_process'
 import { mkdir, writeFile, readFile, unlink } from 'node:fs/promises'
 import { choose } from './card-selection.mjs'
-import { sample } from './test-investor-publication.mjs'
+import { sample as rawSample } from './test-investor-publication.mjs'
+// Keep synthetic drawings subject to the same reconciliation as a real filing.
+function sample(...args){
+ const payload=rawSample(...args),s=payload.data.snapshot
+ payload.data.identity.declaringCik='0000000001'
+ s.sourceDocuments=s.sourceDocuments.map(u=>u.replace('/test/','/data/1/'))
+ s.originalRowCount=s.holdings.length
+ s.reportedCoverTotal=s.declaredTotal
+ for(const h of s.holdings)h.sourceRows=[{value:h.value,shares:'1',amountType:'SH'}]
+ return payload
+}
 const port=4329,base=`http://127.0.0.1:${port}/shinny-potato/`,out='test-artifacts/investor-screenprint'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',String(port)],{stdio:'ignore'})
 let browser
@@ -11,7 +21,7 @@ try {
   for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})})
   const context=await browser.newContext({acceptDownloads:true,permissions:['clipboard-read','clipboard-write']})
-  const page=await context.newPage();await page.goto(base+'portefeuilles-investisseurs')
+  const page=await context.newPage();await page.goto(base+'portefeuilles-investisseurs?investorRender=legacy')
   await page.waitForFunction(()=>Boolean(document.querySelector('#ip-draft')?.value))
   await mkdir(out,{recursive:true})
   const results=[]
@@ -23,7 +33,8 @@ try {
       const {publicationPlan}=await import('/shinny-potato/src/pages/investor-portfolio/publication.js')
       const {renderPortfolioImage}=await import('/shinny-potato/src/pages/investor-portfolio/image.js')
       const portfolio=normalizePortfolio(payload)
-      if(portfolio.problem){let refused=false;try{await renderPortfolioImage(portfolio)}catch{refused=true}if(!refused)throw Error('Incomplete filing rendered');return {id,status:'incomplete',reason:portfolio.problem}}
+      const {publicationIssue}=await import('/shinny-potato/src/pages/investor-portfolio/eligibility.js')
+      if(publicationIssue(portfolio)){let refused=false;try{await renderPortfolioImage(portfolio)}catch{refused=true}if(!refused)throw Error('Incomplete filing rendered');return {id,status:'incomplete',reason:publicationIssue(portfolio)}}
       const boxes=[], original=CanvasRenderingContext2D.prototype.fillText
       CanvasRenderingContext2D.prototype.fillText=function(value,x,y,...args){
         const m=this.measureText(value),align=this.textAlign==='center'?m.width/2:this.textAlign==='right'?m.width:0
@@ -96,7 +107,7 @@ try {
   const fixture=sample([900000,99999,1]);Object.assign(fixture.data.snapshot.holdings[0],{issuerName:'Apple Inc.',ticker:'AAPL',cusip:'037833100'});fixture.data.identity.personVerified=true;fixture.data.identity.personSource='https://foliofact.com/api/v1/funds/appaloosa';fixture.data.identity.personPeriod='2026-06-30'
   await page.route('**/data/investors/tepper.json',route=>route.fulfill({json:fixture}))
   for(const width of [1440,390,320]){
-    await page.setViewportSize({width,height:1000});await page.goto(`${base}portefeuilles-investisseurs`)
+    await page.setViewportSize({width,height:1000});await page.goto(`${base}portefeuilles-investisseurs?investorRender=legacy`)
     if(width<700)await page.getByRole('button',{name:'Aperçu',exact:true}).click()
     // The synthetic filing has no approved draft. Explicitly review a manual
     // draft before using the copy control on this synthetic fixture.
@@ -154,16 +165,13 @@ try {
   await page.unroute('**/data/investors/tepper.json');await page.route('**/data/investors/tepper.json',route=>route.fulfill({json:incomplete}));await page.reload()
   await page.getByRole('button',{name:'Aperçu',exact:true}).click()
   await page.getByText(/Données incomplètes : Montants/).first().waitFor();assert(await page.getByRole('button',{name:'⬇️ Télécharger le PNG',exact:true}).isDisabled())
-  const incompleteDetail=await page.evaluate(async payload=>{
+  await page.evaluate(async payload=>{
     const {normalizePortfolio}=await import('/shinny-potato/src/pages/investor-portfolio/data.js')
     const {renderDetailedPages,detailedCSV,detailedExport}=await import('/shinny-potato/src/pages/investor-portfolio/exports.js')
-    const portfolio=normalizePortfolio(payload),labels=[],original=CanvasRenderingContext2D.prototype.fillText
-    CanvasRenderingContext2D.prototype.fillText=function(value,...args){labels.push(value);return original.call(this,value,...args)}
-    let pages;try{pages=await renderDetailedPages(portfolio)}finally{CanvasRenderingContext2D.prototype.fillText=original}
-    if(!labels.includes('DONNÉES INCOMPLÈTES')||!detailedCSV(portfolio).includes('INCOMPLET')||detailedExport(portfolio).status!=='incomplete')throw Error('Unqualified detailed export')
-    return pages[0]
+    const portfolio=normalizePortfolio(payload)
+    const refused=await renderDetailedPages(portfolio).then(()=>false,()=>true)
+    if(!refused||!detailedCSV(portfolio).includes('INCOMPLET')||detailedExport(portfolio).status!=='incomplete')throw Error('Unqualified detailed export')
   },incomplete)
-  await writeFile(`${out}/incomplete-detail.png`,Buffer.from(incompleteDetail.split(',')[1],'base64'))
   // Exercise the full real broad portfolio, not only the grouped main image.
   await page.getByRole('button',{name:'Réglages',exact:true}).click()
   await choose(page.getByLabel('Choisir un investisseur'),'renaissance')

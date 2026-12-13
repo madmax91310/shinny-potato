@@ -17,7 +17,8 @@ for (const profile of PROFILES) {
   assert(!tweet.includes('(profil fictif)'))
   const ending = /^(?:[aàâäeéèêëiîïoôöuùûüyœ]|h(?:ugo|élène)(?:\s|$))/i.test(profile.name) ? `d’${profile.name}` : `de ${profile.name}`
   assert(tweet.endsWith('Pas un conseil financier'))
-  assert(tweet.includes(`Que pensez-vous du DCA ${ending} ? 👇`))
+  assert(tweet.includes("? 👇"))
+  assert(buildTweetText({...profile,mode:"participant",lines:profile.lines.map((l,i)=>({...l,weight:profile.holdings[i]})),scope:"Portefeuille investi"}).includes(`Que pensez-vous du DCA ${ending} ? 👇`))
   assert(!/Les versements suivent|Ses versements suivent|photographie|L’évolution réelle/.test(tweet))
   assert(!tweet.includes('undefined'))
 }
@@ -71,7 +72,7 @@ for(const p of PROFILES){
  if(p.editorialGroup==='classic')assert(p.holdings[0]>=68,p.id)
 }
 
-// Les exports gardent uniquement la structure chiffrée et la question habituelle.
+// Les exports gardent uniquement la structure chiffrée et la question du profil.
 for(const id of ['ines','manon','sophie']) {
  const p=PROFILES.find(p=>p.id===id)
  assert(!buildTweetText(p).includes('actions détenues en direct'),id)

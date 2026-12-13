@@ -48,4 +48,47 @@ class AmundiDistributingNav(unittest.TestCase):
   nav,years,proof=parse(self.body,self.source,NOW)
   self.assertIn('2026-12-20',proof['anniversaryDeferredCashDates'])
   self.assertEqual(len(proof['incomeReinvestmentQualification']['cashChecks']),7)
-if __name__=='__main__':unittest.main()
+
+
+class AmundiAnniversaryRefresh(unittest.TestCase):
+    def test_isolated_failures_and_real_recheck_contract(self):
+        from refresh_anniversary_levels import configurations, refresh
+        sources = {c['id']: c for c in configurations()}
+        key = 'etfLU1737652823Nav'
+        other = 'etfFR0007054358Nav'
+        # Synthetic transport, independent of the current production dates.
+        now = dt.datetime(2026, 12, 12, 14, tzinfo=dt.timezone.utc)
+        levels = json.loads((ROOT/'src/data/anniversary-levels.json').read_text())
+        old = {k: dict(levels[k], asOf='2026-12-04', checkedAt='2026-12-08') for k in (key, other)}
+        newer = {k: dict(old[k], asOf='2026-12-09') for k in old}
+        selected = [sources[k] for k in old]
+
+        for defect in (TimeoutError(), ValueError('HTTP 503'), {}, None,
+                       {**newer[key], 'asOf': '2026-12-13'},
+                       {**newer[key], 'asOf': '2026-12-03'},
+                       {k:v for k,v in newer[key].items() if k != 'asOf'},
+                       *({**newer[key], name: bad} for name,bad in (
+                           ('currency','USD'), ('isin',old[other]['isin']), ('value',None),
+                           ('nativeValue',float('nan')), ('fxFactor',2), ('sha256',''),
+                           ('valuationBasis','fund-nav-total-return'), ('maxAgeDays',30)))):
+            def collect(source, stamp):
+                if source['id'] == other:
+                    return newer[other]
+                if isinstance(defect, Exception):
+                    raise defect
+                return defect
+            with self.subTest(defect=str(defect)[:80]):
+                merged, report = refresh(old, now, collect, selected)
+                self.assertEqual(merged[key], old[key])
+                self.assertEqual(merged[other]['asOf'], '2026-12-09')
+                self.assertEqual([e['id'] for e in report['errors']], ['anniversary-'+key])
+                self.assertEqual(report['errors'][0]['lastSuccessAt'], '2026-12-08')
+
+        merged, report = refresh(newer, now, lambda c,t: newer[c['id']], selected)
+        self.assertEqual(merged[key]['checkedAt'], now.isoformat())
+        self.assertEqual(merged[key]['asOf'], '2026-12-09')
+        self.assertEqual(report['outcomes'][0]['status'], 'unchanged-verified')
+
+
+if __name__ == '__main__':
+    unittest.main()

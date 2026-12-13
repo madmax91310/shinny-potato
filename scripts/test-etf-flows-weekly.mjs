@@ -76,3 +76,13 @@ for (const edition of registry.editions) {
   assert.match(post, /🌍 Par pays et par zone[\s\S]*🏭 Par secteur[\s\S]*💸 Top 5 des ETF cotés aux États-Unis[\s\S]*Sources · ETFIQ/)
 }
 console.log('Calendrier, tri et registre des éditions ETF vérifiés.')
+
+// Live NYSE layout in December 2026. A footnote follows the closing date.
+const notes = html.replace('November 26***', 'November 26<sup><span>6</span></sup>')
+  .replace('December 25', 'December 25<sup>7</sup>')
+assert.deepEqual(tradingWeek('2026-11-23', notes), tradingWeek('2026-11-23', html))
+assert.equal(tradingWeek('2026-12-21', notes).sessions.at(-1), '2026-12-24')
+for (const invalid of ['November 266', 'November 31', 'November 25']) {
+  assert.throws(() => tradingWeek('2026-11-23', html.replace('November 26***', invalid)), /NYSE/)
+}
+assert.throws(() => tradingWeek('2027-01-04', notes), /2027/)

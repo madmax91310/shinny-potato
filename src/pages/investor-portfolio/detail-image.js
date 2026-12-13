@@ -1,9 +1,11 @@
+import {publicationIssue} from './eligibility.js'
 import {labelLines} from './detail-labels.js'
 import { dateFR } from './data.js'
 import { portfolioOwner } from './publication.js'
 import { loadPortfolioFont, posterFont } from './type.js'
 import { detailBlocks, paginateDetailBlocks } from './detail-pagination.js'
 export async function renderDetailedPages(portfolio) {
+  const issue=publicationIssue(portfolio); if(issue)throw Error(issue)
   await loadPortfolioFont()
   const note=labelLines(portfolio.lastError || portfolio.problem || portfolio.snapshot.reconciliationWarning || 'Positions hors options ; options séparées en fin de détail.',60).slice(0,3)
   const contentTop=220+note.length*30

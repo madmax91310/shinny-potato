@@ -4,7 +4,7 @@ import candidates from '../docs/budget-qualified-bank-2026-11-15/candidates.json
 import authors from '../docs/budget-qualified-bank-2026-11-15/source-author-check.json' with { type: 'json' }
 import browserCommands from './ci-browser-checks.json' with { type: 'json' }
 import { BUDGET_PROFILES, BUDGET_NEW_EDITORIAL_PROFILES, BUDGET_QUALIFIED_EDITORIAL_PROFILES, BUDGET_COMPLEMENTARY_EDITORIAL_PROFILES, BUDGET_ROADMAP_EDITORIAL_PROFILES, BUDGET_STUDIO_EDITORIAL_PROFILES, BUDGET_EDITORIAL, BUDGET_PUBLICATION_CONTEXT } from '../src/pages/budget-profiles/data.js'
-import { analyzeBudget, buildBudgetText, budgetImageExpenses, validBudget, matchesBudgetFilters, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { analyzeBudget, buildBudgetLedger, budgetImageExpenses, validBudget, matchesBudgetFilters, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
 
 // Independent ledgers, including the source tax rounded from 4,000/year.
@@ -43,7 +43,7 @@ for(const entry of entries) {
   assert(p.income.every(row=>['source','source-calculated'].includes(row.origin)))
   for(const row of p.income.filter(row=>row.sourceAmounts))assert.equal(row.sourceAmounts.reduce((sum,value)=>sum+Math.round(value*100),0),Math.round(row.amount*100))
   for(const row of p.expenses.filter(row=>row.sourceAnnualAmount))assert.equal(Math.round(row.sourceAnnualAmount*100/12),Math.round(row.amount*100))
-  const text=buildBudgetText(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
+  const text=buildBudgetLedger(p),c=BUDGET_PUBLICATION_CONTEXT[p.id]
   assert(!/exemple|ficti[fv]|reconstitu|version éditoriale|scénario|simulation|hypothèse|préparé le|vérifié le|abonné|m’a confié|nous a envoyé|\.json|PR #/i.test(text),p.name)
   assert(!/20\d\d/.test(text.split('\n')[0]))
   assert(c.questions.length>=1&&c.questions.length<=2)

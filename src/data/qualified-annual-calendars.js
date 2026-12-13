@@ -10,17 +10,17 @@ export function closedCalendarYears(values, now = new Date()) {
   return Object.fromEntries(Object.entries(values ?? {}).filter(([year, value]) => /^\d{4}$/.test(year)
     && Number(year) >= 1900 && Number(year) < now.getUTCFullYear() && Number.isFinite(value) && value > -100))
 }
-export function qualifyFundCalendar(isin, record, identity, now = new Date(), {nativeCurrencies = ['EUR', 'USD']} = {}) {
+export function fundCalendarObservation(isin, record, identity, now = new Date(), {nativeCurrencies = ['EUR', 'USD']} = {}) {
   const performance = record?.performance, source = performance?.sourceUrl ?? record?.sourceUrl
   const years = closedCalendarYears(performance?.years, now)
   const asOf = performance?.asOf ?? (Object.keys(years).length ? `${Math.max(...Object.keys(years).map(Number))}-12-31` : null)
-  if (!identity || typeof identity.name !== 'string' || !identity.name.trim() || identity.isin !== isin || /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(record.productId ?? '') && record.productId !== isin
+  if (!identity || typeof identity.name !== 'string' || !identity.name.trim() || identity.isin !== isin || /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(record?.productId ?? '') && record.productId !== isin
     || performance?.basis !== 'fund' || performance.portfolioHistoryBasis === 'proxy'
     || !/^calendar-year /i.test(performance.method ?? '')
     || !(/reinvest|réinvest|total return/i.test(performance.method) || /accumula|capitalisa|no income/i.test(record.characteristics?.distribution ?? ''))
     || /proxy/i.test(performance.method)
     || !Array.isArray(nativeCurrencies) || !nativeCurrencies.includes(performance.currency) || typeof source !== 'string' || !source.startsWith('https://')
-    || !Object.keys(years).length || !currentAnnualEvidence(performance.checkedAt, asOf, 'etf.performance', now)) return null
+    || !Object.keys(years).length) return null
   return { id: `annual-${isin}`, isin, label: identity.name, shortLabel: identity.name, instrumentType: identity.instrumentType ?? INSTRUMENTS_BY_ISIN[isin]?.instrumentType ?? (identity.name.match(/\bET[CNP]\b/)?.[0] ?? 'ETF'),
     frequency: 'annual', basis: 'fund-nav', currency: performance.currency, years, pea: identity.pea === true,
     group: `Calendriers annuels · ${identity.category ?? 'ETF'}`, sourceUrls: [source], checkedAt: performance.checkedAt, asOf, method: performance.method,
@@ -28,6 +28,10 @@ export function qualifyFundCalendar(isin, record, identity, now = new Date(), {n
       catalogueUrl: performance.discoveryUrl, sha256: performance.sha256,
       referenceDate: performance.documentAdvertisedAsOf, publicationDate: performance.documentPublicationDate,
     } } : {}) }
+}
+export function qualifyFundCalendar(isin, record, identity, now = new Date(), options) {
+  const calendar = fundCalendarObservation(isin, record, identity, now, options)
+  return calendar && currentAnnualEvidence(calendar.checkedAt, calendar.asOf, 'etf.performance', now) ? calendar : null
 }
 export function qualifyIndexCalendar(id, record, now = new Date()) {
   const series = record?.returns, source = series?.source

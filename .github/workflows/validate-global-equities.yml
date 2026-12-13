@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'src/data/global-equities.json'
+      - 'src/data/anniversary-levels.json'
       - 'src/data/portfolio-equities.js'
       - 'src/data/calendar-fx*'
       - 'src/data/automated-equity-history.js'

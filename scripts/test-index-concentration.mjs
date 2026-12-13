@@ -1,3 +1,4 @@
+import companySources from './index-company-sources.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { aggregateCompanies, calculateConcentration, roundedComposition, retainQualifiedComposition } from '../src/data/index-concentration-core.js'
 import { getIndexConcentration, compositionImageSheet, retainedCompositionDate } from '../src/data/index-company-compositions.js'
@@ -27,6 +28,12 @@ assert.equal(records['msci-korea'].top.find(r=>r.name==='Samsung Electronics').s
 assert.match(records['dow-jones'].method, /prix/)
 assert.equal(records['dow-jones'].approximation, false)
 // A failed refresh may retain an older qualified snapshot, including its visual facts.
+// Dow Jones, Amundi FR0007056841, 2026-11-30. Identity corroborated by
+// Amundi IE0003XJA0J9 and IE0009HF1MK9 holdings dated 2026-12-04.
+const homeDepot = name => aggregateCompanies([{name, weightPct:4.24,
+  isin:companySources.reviewedSecurityLabels[name]}],identities)
+assert.deepEqual(homeDepot('HOME DEPOT INC')[0].securities,['US4370761029'])
+assert.throws(()=>homeDepot('HOME DEPOT INC UNREVIEWED'), /Identifiant/)
 const dow = records['dow-jones']
 assert.equal(dow.asOf, dow.visualFacts.asOf)
 assert.equal(dow.topWeight, dow.top.reduce((sum, row) => sum + row.weightPct, 0))
@@ -125,6 +132,36 @@ function emBook(securities = emRows, placeholder = dummy) {
   }
 }
 const em = emBook()
+// December BlackRock EM IMI and EM ex-China. Bound the total unresolved
+// weight, even if each individual line would pass the rank-gap test.
+function decemberEm(weight = 0.00081) {
+  const accton = { isin: 'TW0002345006', name: 'ACCTON TECHNOLOGY', weightPct: 0.1 }
+  const starlux = { isin: 'TW0002646007', name: 'STARLUX AIRLINES LTD', weightPct: 0.01 }
+  const rows = [
+    { ...dummy, name: 'ACCTON TECHNOLOGY CORP DUMMY', weightPct: weight },
+    { ...dummy, name: 'STARLUX AIRLINES CO LTD DUMMY', weightPct: weight },
+  ]
+  const book = emBook([...emRows, accton, starlux, ...rows])
+  const entries = book.navReconciliation.unidentifiedPositions
+  for (const { name, weightPct } of rows) entries.push({ ...entries[0], name, weightPct })
+  return book
+}
+const decEm = decemberEm()
+const projectedEm = emImiCompanyConcentration(decEm, identities)
+assert.equal(projectedEm.available, true)
+assert.equal(projectedEm.unidentifiedHolding.positions.length, 3)
+assert.equal(projectedEm.unidentifiedHolding.weightPct, 0.00081 * 2 + dummy.weightPct)
+assert.equal(emImiCompanyConcentration(decEm, identities, true).available, false)
+assert.equal(emImiCompanyConcentration(decemberEm(0.006), identities).available, false)
+for (const change of [{currency:'USD'}, {exchange:'TSE'}, {ticker:'X'}, {name:'Unknown'}]) {
+  const altered = decemberEm()
+  Object.assign(altered.navReconciliation.unidentifiedPositions[1], change)
+  assert.equal(emImiCompanyConcentration(altered, identities).available, false)
+}
+const exChina = emBook([...emRows, { isin: 'TW0002345006', name: 'ACCTON TECHNOLOGY', weightPct: 0.1 }],
+  { ...dummy, name: 'ACCTON TECHNOLOGY CORP DUMMY', weightPct: 0.00115 })
+assert.equal(emImiCompanyConcentration(exChina, identities, true).available, true)
+
 const originalEm = structuredClone(em)
 assert.equal(calculateConcentration(em, identities).available, false)
 const emTop = emImiCompanyConcentration(em, identities)
@@ -159,4 +196,26 @@ await import('./test-dow-concentration-refresh.mjs')
  assert.equal(b[0].weightPct,a[0].weightPct)
  assert.deepEqual(new Set(a[0].securities),new Set(rows.map(r=>r.isin)))
  assert.equal(JSON.stringify(rows),before)
+}
+
+const {dwsEqualWeight} = await import('./lib/dws-equal-weight.mjs')
+const dws = full.IE00BLNMYC90
+if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
+  const accepted = dwsEqualWeight(dws, identities)
+  assert(accepted.available)
+  assert(!calculateConcentration(dws, identities).available)
+  assert.deepEqual(accepted.top, aggregateCompanies(dws.rows, identities).slice(0,10))
+  assert.equal(accepted.topWeight + accepted.otherWeight, 100)
+  for (const corrupt of [
+    b => {b.navReconciliation.normalizationApplied = true},
+    b => {b.navReconciliation.excludedWeightPctByType.Cash = 0},
+    b => {b.navReconciliation.qualifiedExcludedPositions[0].isin = 'IE00BLNMYC90'},
+    b => {b.navReconciliation.asOf = '1900-01-01'},
+    b => {b.rows[0].isin = b.rows[1].isin},
+    b => {b.sourceUrl += '/other'},
+  ]) {
+    const changed = structuredClone(dws)
+    corrupt(changed)
+    assert.equal(dwsEqualWeight(changed, identities).available,false)
+  }
 }

@@ -77,3 +77,8 @@ for(const [venue,valid]of [['Euronext PAR',true],['Euronext AMS',false],['Eurone
  const bitwise=structuredClone(fixture);bitwise.evidence.a.excerpt=`${venue} EUR DCAM FP`;
  assert.equal(validateListingEvidence(bitwise).length===0,valid);
 }
+
+// E161 has distinct EUR listings. A newly observed VALL must not replace VGLA.
+const allCap = getPreferredInstrumentListing('IE000VAHT5T0');
+assert.equal(allCap.evidenceId, 'IE000VAHT5T0-XETR-VGLA-EUR');
+assert.equal(validatePublishedListingSelection([{isin:'IE000VAHT5T0',listing:allCap}]).length,0);

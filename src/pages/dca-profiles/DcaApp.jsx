@@ -1,3 +1,4 @@
+import { publicationBasis, changedFields } from './review.js'
 import { newSubscriberProfile, subscriberId, subscriberSignature, saveSubscriberProfile } from './subscriber-profiles.js'
 import { validManualIdentity } from './placements.js'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
@@ -40,7 +41,13 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
  const [libraryProfileOpen,setLibraryProfileOpen]=useState(false),[saveFeedback,setSaveFeedback]=useState('')
  const [feedback,setFeedback]=useState(''),[showAnalysis,setShowAnalysis]=useState(false),[portfolioReset,setPortfolioReset]=useState(0)
  const [baseline,setBaseline]=useState(null),[draftError,setDraftError]=useState(initial.error)
- const draftEdited=useRef(initial.draftEdited ?? initial.draft!==buildTweetText(initial.profile)),archivedDraft=useRef(false)
+ const draftEdited=useRef(initial.draftEdited || initial.draft!==buildTweetText(initial.profile)),archivedDraft=useRef(false)
+ const [reviewed,setReviewed]=useState(initial.reviewed??null)
+ const basis=publicationBasis(profile)
+ const changes=draftEdited.current && draft!==buildTweetText(profile)?changedFields(basis,reviewed):[]
+ const [expanded,setExpanded]=useState(true)
+ const preview=useRef(null),composer=useRef(null)
+ function jump(ref){ref.current?.focus({preventScroll:true});ref.current?.scrollIntoView({block:'start'})}
  const [filters,setFilters]=useState({selection:profileSelection(initial.profile),budget:'',lines:'',kind:'',unused:false})
  const [usage,setUsage]=useState(()=>readUsageHistory())
  const used=usage.ids
@@ -53,10 +60,10 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
     if(initial.damagedDraft===null||localStorage.getItem(draftKey)!==initial.damagedDraft)throw Error('Brouillon inaccessible ou modifié ailleurs')
     preserveLocalRecord(localStorage,draftKey,initial.damagedDraft);archivedDraft.current=true
    }
-   localStorage.setItem(draftKey,JSON.stringify({profile,draft,field,draftEdited:draftEdited.current,subscriberSession}))
+   localStorage.setItem(draftKey,JSON.stringify({profile,draft,field,draftEdited:draftEdited.current,reviewed:draftEdited.current?reviewed:null,subscriberSession}))
    if(initial.error)setDraftError('L’ancien brouillon est conservé à part. Le nouveau brouillon est enregistré automatiquement.')
   }catch{setFeedback('Le brouillon ne peut pas être enregistré sur cet appareil.')}
- },[profile,draft,field,initial.error,subscriberSession])
+ },[profile,draft,field,initial.error,subscriberSession,reviewed])
  const records=useSelectedRecords(profile.lines.map(line=>line.asset),exposureRecords)
  const a=analyzeProfile(profile)
  const total=profile.lines.reduce((sum,line)=>sum+(Number.isFinite(line.weight)?line.weight:0),0)
@@ -83,7 +90,7 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
   setUsage(next);return !next.error
  }
  function loadPortfolio(item){
-  setLibraryProfileOpen(true)
+  setLibraryProfileOpen(true);setReviewed(null);setFeedback('');setExpanded(true)
   draftEdited.current=item.draft!==buildTweetText(item.profile)
   setFilters(current=>({...current,selection:profileSelection(item.profile)}))
   const restored=restoreSavedProfile(item.profile)
@@ -95,7 +102,7 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
   setSubscriberSession(!next.imageOnly&&stored?{id:item.id,source:JSON.stringify(stored),baseline:subscriberSignature({profile:next,draft:item.draft,field:item.field})}:null)
  }
  function createSubscriber(){
-  setProfile(newSubscriberProfile());setDraft('');setField('all');setSubscriberSession(null);setBaseline(null);setPortfolioReset(n=>n+1);draftEdited.current=false
+  setExpanded(true);setProfile(newSubscriberProfile());setDraft('');setField('all');setSubscriberSession(null);setBaseline(null);setPortfolioReset(n=>n+1);draftEdited.current=false
  }
  function subscriberSaved(item){
   setProfile(current=>({...current,id:item.profile.id}))
@@ -109,21 +116,21 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
    subscriberSaved(record);setSaveFeedback('Profil sauvegardé. Retrouve-le dans « Profils sauvegardés ».')
   }catch(error){setSaveFeedback(error.message||'Sauvegarde impossible. Ton profil reste ouvert.')}
  }
- async function copy(){try{await copyPublicationText(draft);setFeedback('Texte copié.')}catch{setFeedback('Copie impossible. Sélectionne le texte.')}}
+ async function copy(){if(changes.length||a.errors.length)return;try{await copyPublicationText(draft);setFeedback('Texte copié.')}catch{setFeedback('Copie impossible. Sélectionne le texte.')}}
  return <div className="dca-profiles-scope dca-simple">
  <PageHeader title={subscriberMode?"Profils sauvegardés":"Le DCA d’un abonné"} subtitle={subscriberMode?"Enregistre les profils reçus et retrouve-les pour préparer leur publication.":"Choisis un profil ou saisis une participation, puis récupère le texte et l’image."}/>
  {draftError&&<p role="alert">{draftError}</p>}
  {usage.error&&<p role="alert">{usage.error}</p>}
  {subscriberMode&&<Suspense fallback={<p role="status">Chargement des profils enregistrés…</p>}><SubscriberProfiles profile={profile} draft={draft} field={field} session={subscriberSession} dirty={subscriberDirty} onNew={createSubscriber} onOpen={loadPortfolio} onSaved={subscriberSaved} onRemoved={id=>{if(subscriberSession?.id===id)setSubscriberSession(null)}} usage={usage} onPublish={markPublished}/></Suspense>}
  {showComposer&&<><div className="dca-simple-grid">
-  <section className="dca-simple-card" id="dca-compose" aria-label="Composer le DCA">
+  <section className="dca-simple-card" id="dca-compose" ref={composer} tabIndex={-1} aria-label="Composer le DCA">
    {!subscriberMode&&profile.mode==='participant'&&!profile.imageOnly&&<div className="dca-profile-save" role="group" aria-label="Sauvegarder le profil DCA">
     <div className="dca-buttons"><Button disabled={!validDraftProfile(profile)} onClick={saveProfile}>{subscriberSession?'Mettre à jour le profil':'Sauvegarder le profil'}</Button><Button variant="secondary" onClick={onShowSaved}>Voir mes profils sauvegardés</Button></div>
     <p className="dca-note">Même incomplet, ton profil peut être sauvegardé dans ce navigateur, sur cet appareil.</p>
     {saveFeedback&&<p role="status" aria-live="polite">{saveFeedback}</p>}
    </div>}
    {!subscriberMode&&<div className="dca-mode"><button aria-pressed={profile.mode==='prepared'} onClick={()=>{const next=filterProfiles(profiles,filters,used)[0];if(next)select(next);else setFeedback('Aucun profil ne correspond dans cette sélection. Modifie les filtres.')}}>Profils préparés</button><button aria-pressed={profile.mode==='participant'} onClick={participate}>Créer une participation</button></div>}
-   {profile.mode==='prepared'&&<label>Sélection de profils<ChoicePicker aria-label="Sélection de profils" value={filters.selection} onChange={e=>changeSelection(e.target.value)}><option value="classic">Profils classiques</option><option value="controversial">Profils polémiques</option></ChoicePicker></label>}
+   {profile.mode==='prepared'&&<label>Sélection de profils<ChoicePicker aria-label="Sélection de profils" value={filters.selection} onChange={e=>changeSelection(e.target.value)}><option value="classic">Profils classiques</option><option value="controversial">Profils polémiques</option><option value="flows">Versements décalés</option></ChoicePicker></label>}
    {profile.mode==='prepared'&&!filtered.length&&<p role="status">Aucun résultat dans cette sélection avec les filtres actuels. Le profil de {profile.name} reste ouvert ; modifie les filtres pour choisir un autre profil.</p>}
    {profile.mode==='prepared'&&<details ref={preparedPicker} className="dca-prepared"><summary>Choisir un profil préparé · {profile.name}</summary>
  <details className="dca-filters"><summary>Filtrer les profils · {filtered.length} résultat{filtered.length>1?'s':''}</summary>
@@ -137,6 +144,11 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
  {!filtered.some(p=>p.id===profile.id)&&<p className="dca-note">Le profil affiché reste ouvert, mais ne fait pas partie des résultats filtrés.</p>}
    </details>}
    <ProfilePublication key={profile.id} lockName={USED_KEY} disabled={!usage.readable} published={used.includes(profile.id)} date={publishedDate} onSave={(published,date)=>markPublished(profile.id,published,date)}/>
+   <div className="dca-buttons dca-jump">
+    <Button onClick={()=>jump(preview)}>Voir l’image et le texte</Button>
+    <Button variant="secondary" aria-expanded={expanded} aria-controls="dca-editor" onClick={()=>setExpanded(!expanded)}>{expanded?'Replier la saisie':'Modifier le profil'}</Button>
+   </div>
+   <div id="dca-editor" className={expanded?'':'dca-collapsed'}>
    <label>Pseudonyme<input maxLength={45} value={profile.name} onChange={e=>edit({name:e.target.value})}/></label>
    <details><summary>Présentation facultative</summary><div className="dca-fields">
     <label>Âge<input type="number" min="18" max="100" value={profile.age||''} onChange={e=>edit({age:Math.min(100,Math.max(0,Number(e.target.value)))})}/></label>
@@ -152,16 +164,22 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
     <label><input type="checkbox" checked={!!profile.imageOnly} onChange={e=>{edit({imageOnly:e.target.checked});if(e.target.checked)setField('all')}}/>Répartition uniquement — sans nom ni montants</label>
     {profile.scope==='PEA'&&profile.lines.some(l=>references[l.asset]?.pea!==true)&&<p className="dca-note">L’éligibilité PEA de certains supports n’est pas établie. Vérifie le périmètre choisi.</p>}
    </details>
+   </div>
    {!subscriberMode&&<Portfolios resetSignal={portfolioReset} profile={profile} draft={draft} field={field} onLoad={loadPortfolio} activeRecordId={subscriberSession?.id} onSaved={item=>{if(item.profile.mode==='participant'&&!item.profile.imageOnly)subscriberSaved(item)}} onRemoved={id=>{if(subscriberSession?.id===id)setSubscriberSession(null)}}/>}
   </section>
-  <div className="dca-publication-column">
+  <div className="dca-publication-column" ref={preview} tabIndex={-1}>
+   <div className="dca-buttons dca-jump"><Button variant="secondary" onClick={()=>{setExpanded(true);jump(composer)}}>Retour à la saisie</Button></div>
    <ImageExport image={image} reason={reason} filename={`dca-${profile.id}.png`} alt={profile.imageOnly?'Expositions du portefeuille':`Portefeuille et versements de ${profile.name}`}>
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
    <section className="dca-simple-card dca-text-card">
-    <label htmlFor="dca-draft">Texte prêt à publier</label><textarea id="dca-draft" value={draft} onChange={e=>{draftEdited.current=true;setDraft(e.target.value);setProfile({...profile,approved:false})}}/>
-    <div className="dca-buttons"><Button onClick={copy} disabled={!draft.trim()||profile.lines.length>profilePositionLimit(profile)}>Copier le texte</Button><Button variant="secondary" disabled={profile.lines.length>profilePositionLimit(profile)} onClick={()=>{draftEdited.current=false;setDraft(buildTweetText(profile));setProfile({...profile,approved:false})}}>Rétablir le texte</Button></div>
-    {profile.mode==='participant'&&<label className="dca-consent"><input type="checkbox" disabled={!!a.errors.length} checked={!!profile.approved} onChange={e=>setProfile({...profile,approved:e.target.checked})}/>La personne a validé le texte, le visuel et les informations à publier.</label>}
+    <label htmlFor="dca-draft">Texte prêt à publier</label><textarea id="dca-draft" value={draft} onChange={e=>{if(!draftEdited.current)setReviewed(basis);draftEdited.current=e.target.value!==buildTweetText(profile);setFeedback('');setDraft(e.target.value);setProfile({...profile,approved:false})}}/>
+    {changes.length>0&&<div className="dca-review" role="alert">
+     <p>Ton texte est conservé. À vérifier avant copie : {changes.join(', ')}.</p>
+     <Button variant="secondary" disabled={!!a.errors.length||!draft.trim()} onClick={()=>{setReviewed(basis);setFeedback('Relecture confirmée.')}}>J’ai vérifié le texte</Button>
+    </div>}
+    <div className="dca-buttons"><Button onClick={copy} disabled={!!changes.length||!!a.errors.length||!draft.trim()||profile.lines.length>profilePositionLimit(profile)}>Copier le texte</Button><Button variant="secondary" disabled={profile.lines.length>profilePositionLimit(profile)} onClick={()=>{draftEdited.current=false;setDraft(buildTweetText(profile));setProfile({...profile,approved:false})}}>Rétablir le texte</Button></div>
+    {profile.mode==='participant'&&<label className="dca-consent"><input type="checkbox" disabled={!!a.errors.length||!!changes.length} checked={!!profile.approved} onChange={e=>setProfile({...profile,approved:e.target.checked})}/>La personne a validé le texte, le visuel et les informations à publier.</label>}
     {profile.mode==='participant'&&!profile.approved&&<p className="dca-note">Brouillon à faire valider avant publication. Le téléchargement reste disponible.</p>}
     <p role="status" aria-live="polite">{feedback}</p>
    </section>

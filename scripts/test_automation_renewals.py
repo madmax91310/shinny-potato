@@ -63,6 +63,21 @@ class Renewals(unittest.TestCase):
         rows=metadata.parse_listings(json.dumps(doc).encode(),{'isin':isin},'https://www.blackrock.com/data','2026-10-19')
         self.assertEqual(rows[0]['mic'],'XMEX');self.assertNotIn('symbol',rows[0])
 
+    def test_six_currency_suffix_preserves_the_next_venue_and_exact_tickers(self):
+        isin = 'IE000VAHT5T0'
+        text = (isin + '\nKey ETF facts  Exchange ticker  SEDOL  Reuters  Bloomberg\n'
+                'SIX Swiss Exchange\nSIX Swiss Exchange\n'
+                'CHF VALL(CHF) BSKQ8K9 VALLCHF.S VALLCHF SW\n'
+                'USD VALL BW9MHM1 VALL.S VALL SW\n'
+                'NYSE Euronext\nEUR VALL BW9L7Y0 VALL.AS VALL NA\nBase currency USD')
+        rows = metadata.vanguard_listing_rows(text, isin)
+        self.assertEqual([(r['mic'], r['ticker'], r['currency']) for r in rows],
+                         [('XSWX','VALL(CHF)','CHF'), ('XSWX','VALL','USD'), ('XAMS','VALL','EUR')])
+        for before, after in [('(CHF)','(USD)'), ('VALLCHF.S','VALL.S'),
+                              ('VALLCHF.S','VALLCHF.DE'), ('VALL.AS','VALL.S')]:
+            with self.subTest(after=after), self.assertRaises(ValueError):
+                metadata.vanguard_listing_rows(text.replace(before, after), isin)
+
     def test_vanguard_discovers_listings_without_seed_tickers(self):
         text=('IE00BK5BQX27\nKey ETF facts   Exchange ticker   SEDOL   Reuters   Bloomberg\n'
               'London Stock Exchange\nGBP  VEUA  BJSBDC0  VEUA.L  VEUA LN\n'

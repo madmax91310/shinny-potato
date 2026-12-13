@@ -12,7 +12,7 @@ from data_automation import UTC, write_json_atomic
 from apply_etf_collection import merge_collection
 from refresh_additional_etf import collect_one as existing_collect
 from issuer_documents import validated_rows
-from validate_exposure_publication import qualified_publication_fallback
+from validate_exposure_publication import prefer_precise_rankings, qualified_publication_fallback
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/exposure-etf-expansion.json'
@@ -179,6 +179,7 @@ def main():
                    'collectionErrors': errors, 'sourceAttempts': result.get('sourceAttempts', [])}
             candidate = {**row, 'record': merged[isin]}
             if errors:
+                prefer_precise_rankings(candidate, current.get(isin, {}))
                 # Preflight only. The publication guard checks the actual contract outcome.
                 failure = {'status': 'failed', 'operationAttempted': True, 'sourceAttempted': None,
                            'field': ', '.join(sorted({e.get('field', 'Collecte') for e in errors}))}

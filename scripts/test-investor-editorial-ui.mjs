@@ -47,6 +47,10 @@ try {
   filing.data.identity.personPeriod = snapshot.periodEnd
   await page.route(getTepper, route => route.fulfill({ json: filing }))
   await refresh.click()
+  await page.getByText(/Relevé antérieur reçu/).waitFor()
+  assert(await copy.isDisabled())
+  await page.reload()
+  await opening()
   await page.getByText('À réviser', { exact: true }).waitFor()
   assert.equal(await draft.inputValue(), edit)
   const comparisons = page.getByRole('list', { name: 'Comparaisons recalculées à relire' })
