@@ -12,7 +12,13 @@ const CalendarDetails = lazy(() => import('./CalendarDetails.jsx'))
 const PurchasingNews = lazy(() => import('./PurchasingNews.jsx'))
 const RadarFilters = lazy(() => import('./RadarFilters.jsx'))
 const date=value=>value?new Intl.DateTimeFormat('fr-FR',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Paris'}).format(new Date(value)):'Non documenté'
+const Daily = import.meta.env.DEV ? lazy(() => import('./Daily.jsx')) : null
 export default function App() {
+  const [params]=useSearchParams()
+  if (Daily && params.get('simulation')==='locale') return <Suspense fallback="Chargement…"><Daily /></Suspense>
+  return <StoredRadar />
+}
+function StoredRadar() {
   const [treatments,setTreatments]=useState(editorialTreatments)
   const [params]=useSearchParams()
   const subject=params.get('subject')
