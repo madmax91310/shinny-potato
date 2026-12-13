@@ -22,7 +22,7 @@ try {
     })
     await page.addInitScript(()=>{window.Notification=class {constructor(){throw Error('Notification interdite')}}})
     page.on('pageerror',e=>errors.push(e.message))
-    await page.goto('http://127.0.0.1:4418/shinny-potato/radar-editorial?simulation=locale')
+    await page.goto('http://127.0.0.1:4418/shinny-potato/radar-editorial?simulation=locale',{timeout:120000})
     const root=page.locator('.daily-preview')
     await root.waitFor({timeout:60000})
     const scenario=root.locator('select')

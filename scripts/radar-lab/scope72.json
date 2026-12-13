@@ -1,0 +1,20 @@
+{
+  "version": "72.1",
+  "durationHours": 72,
+  "live": ["dila"],
+  "critical": ["direct", "status", "revolut", "dila"],
+  "sources": {
+    "dila": ["Service Public · DILA", 60, "https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss"],
+    "direct": ["Bourse Direct", 60, "https://groupe.boursedirect.fr/feed", "https://groupe.boursedirect.fr/feed?paged=2"],
+    "status": ["Revolut", 15, "https://www.revolut.com/fr-FR/system-status/"],
+    "revolut": ["Revolut", 30, "https://www.revolut.com/fr-FR/news/"],
+    "bourso": ["BoursoBank", 60, "https://www.boursobank-group.com/sitemap.press.xml"],
+    "ecb": ["BCE", 60, "https://www.ecb.europa.eu/rss/press.html"]
+  },
+  "budget": {"requests": 216, "responseBytes": 1000000, "privateBytes": 8000000, "spacingSeconds": 10, "timeoutSeconds": 12},
+  "minutes": {"incident":30,"bank":60,"investment":120,"education":720},
+  "major": "Incident FR actif daté et attesté, changement explicite de taux ou frais, accès PEA confirmé. Autres cas en revue.",
+  "match": "Acteur + produit + action + occurrence. Corrections liées. Double lecture indépendante et arbitrage avant comptage.",
+  "exclude": "Stock, publicité, hors France, lecture incertaine, archives, mesure courante, statut non confirmé.",
+  "gates": {"minimumSlots":70,"minimumUsable":68,"maximumConsecutiveLoss":2,"privacyIncidents":0,"minimumIndependentMajorForDescription":1}
+}
