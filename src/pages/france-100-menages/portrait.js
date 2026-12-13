@@ -6,18 +6,6 @@ const ink = '#072f2b',
   soft = '#dbe6d9',
   paper = '#fff9ec',
   rust = '#ab4829'
-const notes = {
-  N06: 'Taux nominal annuel • hors frais et assurance',
-  N21: 'Mensualités constantes • hors frais et assurance',
-  N22: 'Prime annuelle du couple en fin décembre • sans intérêts',
-  P64: '3,5 % fixe + assurance 0,30 % du capital initial • hors frais',
-  P65: 'Mensualité hors frais, pénalités et assurance',
-  P66: '36 × 900 € ou 19 000 € de frais + 4 000 €/an • sans rendement',
-  P31: 'Revente immédiate, sans frais • montant net de dette',
-  P78: 'Performances fictives nettes • capital restant après deux ans',
-  P77: 'Revenus constants • pas de rendement',
-  N28: 'Rendement, frais et impôts nuls • euros courants',
-}
 export function renderPortrait(item) {
   const canvas = document.createElement('canvas')
   canvas.width = 1080
@@ -43,6 +31,7 @@ export function renderPortrait(item) {
       .filter((m) => !(/\d/.test(text[m.index - 1]) && /[0-9€%]/.test(text[m.index + 1])))
       .map((m) => m.index)
     const mid = positions.sort((a, b) => Math.abs(a - text.length / 2) - Math.abs(b - text.length / 2))[0]
+    if (!mid) return [text]
     return [text.slice(0, mid), text.slice(mid + 1)]
   }
   const { code, heading, caption, labels, values, years, unit } = item
@@ -53,14 +42,7 @@ export function renderPortrait(item) {
   ;[20, 34, 48].forEach((h, i) => rect(64 + i * 20, 94 - h, 13, h, accent))
   write('LA FRANCE EN CHIFFRES', 145, 74, 34, accent)
   right(item.source === 'M' ? 'SIMULATION' : item.period, 74, 34, accent, 420)
-  const lines =
-    code === 'N22'
-      ? ['40 000 €', 'd’apport à deux']
-      : code === 'P65'
-        ? ['20 000 € de', 'remboursement anticipé']
-        : code === 'N03'
-          ? ['Même niveau de vie,', 'deux budgets']
-          : split(heading, 21)
+  const lines = split(heading, 0)
   lines.forEach((s, i) => write(s, 64, lines.length === 1 ? 230 : 184 + i * 89, 85, i ? accent : ink))
   write(caption, 64, 380, 39, muted, 952, 'left', 400)
   rect(64, 426, 952, 3)
@@ -84,8 +66,18 @@ export function renderPortrait(item) {
       })
     })
   }
-  if (code === 'N01' || code === 'P18') {
-    write(code === 'N01' ? 'Part des salaires' : 'Part des ménages', 64, 473, 33, muted)
+  if (code === 'N01') {
+    values.forEach((v, i) => {
+      const y = 485 + 73 * i
+      if (i === 4) rect(48, y - 35, 984, 70)
+      write((i + 1) * 10 + ' % gagnent moins de', 64, y, 46, i === 4 ? accent : ink, 515)
+      if (i === 4) write('MÉDIANE', 583, y, 29, accent, 145)
+      right(f(v) + ' €', y, 53, i === 4 ? accent : ink, 280)
+    })
+    write('Les 10 % les mieux payés', 64, 1140, 37, muted)
+    right('à partir de ' + f(values[8]) + ' €', 1140, 38, accent)
+  } else if (code === 'P18') {
+    write('Part des ménages', 64, 473, 33, muted)
     right('Tranche en euros', 473, 33, muted)
     for (let i = 0; i < 10; i++) {
       const y = 542 + i * 64
@@ -99,20 +91,10 @@ export function renderPortrait(item) {
       write(i * 10 + ' – ' + (i + 1) * 10 + ' %', 64, y, 41)
       right(band, y, 45, i === 4 ? accent : ink)
     }
-  } else if (code === 'N05') {
+  } else if (item.columns) {
     table(
-      ['Âge', 'Méd. brute', 'Méd. nette', 'Moy. brute', 'Moy. nette'],
-      values.map((row, i) => [labels[i], ...row.map((v) => f(v))]),
-    )
-  } else if (code === 'P64') {
-    table(
-      ['Emprunt', 'Sur 20 ans', 'Sur 25 ans'],
-      values.map((row, i) => [labels[i], ...row.map(amount)]),
-    )
-  } else if (['N06', 'N21'].includes(code)) {
-    table(
-      [code === 'N06' ? 'Durée' : 'Taux fixe', 'Par mois', 'Intérêts'],
-      values.map(([label, m, c]) => [label, amount(m), amount(c)]),
+      item.columns,
+      values.map((row, i) => [labels[i], ...row.filter((x) => typeof x === 'number').map(amount)]),
     )
   } else if (years) {
     const min = Math.floor(Math.min(...values.flat())),
@@ -160,16 +142,16 @@ export function renderPortrait(item) {
     const row = 679 / values.length
     const max = Math.max(...values)
     values.forEach((v, i) => {
-      const color = i === 0 ? accent : ink
+      const color = i === (item.focus ?? 0) ? accent : ink
       const y = 455 + row * (i + 0.5)
       const lines = split(labels[i], 31)
       lines.forEach((s, j) =>
         write(s, 64, y - 24 + (j - (lines.length - 1) / 2) * 41, values.length > 4 ? 41 : 49, ink, 592),
       )
-      right(amount(v), y - 23, values.length > 4 ? 50 : 64, color, 343)
+      right(amount(v), y - 23, values.length > 4 ? 54 : 67, color, 343)
       if (!values.some((n) => n < 0) && !['P42', 'P52', 'P28'].includes(code)) {
         rect(64, y + 27, 952, values.length > 4 ? 17 : 30)
-        rect(64, y + 27, (952 * v) / max, values.length > 4 ? 17 : 30, color)
+        rect(64, y + 27, (952 * v) / (max || 1), values.length > 4 ? 17 : 30, color)
       } else rect(64, y + 32, 952, 2)
     })
   }
@@ -179,7 +161,7 @@ export function renderPortrait(item) {
     ' · ' +
     item.area +
     (item.status.startsWith('Provisoire') ? ' · provisoire' : '')
-  center(notes[code] ?? source, 1226, 34, muted)
-  center('Épargnant Libre', 1296, 44, ink)
+  center(item.note ?? source, 1226, 34, muted)
+  center('Épargnant Libre', 1296, 53, ink)
   return canvas.toDataURL('image/png')
 }

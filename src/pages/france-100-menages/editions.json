@@ -144,7 +144,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Le Livret A et l’assurance-vie ont beau être deux grands classiques de l’épargne, ils sont loin d’être aussi répandus l’un que l’autre.\n\nDébut 2024, {v0} % des ménages en France hors Mayotte avaient un Livret A ou Bleu, contre {v1} % pour l’assurance-vie, selon l’Insee.\n\nSi vous avez les deux, pour quelle dépense iriez-vous piocher dans votre assurance-vie ?",
+    "text": "Le Livret A ou Bleu est-il deux fois plus répandu que l’assurance-vie ?\n\nDébut 2024, {v0} % des ménages en France hors Mayotte avaient un Livret A ou Bleu, contre {v1} % pour l’assurance-vie, selon l’Insee.\n\nSi vous avez les deux, pour quelle dépense iriez-vous piocher dans votre assurance-vie ?",
     "heading": "Livret A et assurance-vie",
     "caption": "Part des ménages",
     "unit": "%",
@@ -345,7 +345,7 @@
     "period": "Début 2025",
     "area": "France métropolitaine",
     "status": "Provisoire ou révisable",
-    "text": "Une semaine de vacances, ça commence parfois par un calcul assez décourageant. Combien reste-t-il pour le séjour une fois les billets payés ?\n\nDébut 2025, {v0} % des personnes en France métropolitaine disaient ne pas pouvoir financer une semaine de vacances par an hors de chez elles, selon l’Insee.\n\nQuand vous préparez un départ, vous fixez d’abord le budget ou la destination ?",
+    "text": "Une fois les billets de train payés, combien vous reste-t-il pour les vacances ?\n\nDébut 2025, {v0} % des personnes en France métropolitaine disaient ne pas pouvoir financer une semaine de vacances par an hors de chez elles, selon l’Insee.\n\nQuand vous préparez un départ, vous fixez d’abord le budget ou la destination ?",
     "heading": "Partir une semaine en vacances",
     "caption": "Personnes vivant en logement ordinaire",
     "unit": "%",
@@ -485,7 +485,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Chez les 30-39 ans, le seuil des 10 % les mieux dotés dépasse quatre fois le patrimoine médian de la tranche.\n\nDébut 2024, en France hors Mayotte, l’Insee relevait {v0} € contre 146 200 € par ménage.\n\nOn prend l’âge de la personne qui gagne le plus dans le foyer. Et on compte les biens avant de déduire les emprunts, y compris si l’achat de la maison remonte à la semaine dernière.",
+    "text": "💰 Entre 30 et 39 ans, quel patrimoine brut faut-il pour faire partie des 10 % de ménages les mieux dotés de sa tranche d’âge ?\n\nDébut 2024, en France hors Mayotte, l’Insee relevait {v0} € pour entrer dans ce groupe, contre 146 200 € à la médiane.\n\nOn prend l’âge de la personne qui gagne le plus dans le foyer. Et on compte les biens avant de déduire les emprunts, y compris si l’achat de la maison remonte à la semaine dernière.",
     "heading": "Les 10 % les mieux dotés à 30–39 ans",
     "caption": "Patrimoine par ménage",
     "unit": "€",
@@ -854,7 +854,7 @@
     "period": "Début 2025",
     "area": "France métropolitaine",
     "status": "Provisoire ou révisable",
-    "text": "Baisser le chauffage pour économiser et ne pas avoir les moyens de chauffer suffisamment son logement, ce sont deux situations différentes.\n\nDébut 2025, en France métropolitaine, {v0} % des personnes déclaraient être dans la seconde, selon l’Insee. C’est un peu plus d’une personne sur dix.",
+    "text": "🌡️ Vous baissez le chauffage d’un degré pour réduire la facture. Jusqu’où faudrait-il aller si votre budget ne suffisait plus ?\n\nDébut 2025, en France métropolitaine, {v0} % des personnes déclaraient manquer d’argent pour chauffer suffisamment leur logement, selon l’Insee. Un peu plus d’une personne sur dix.",
     "heading": "Chauffer suffisamment son logement",
     "caption": "Personnes vivant en logement ordinaire",
     "unit": "%",
@@ -953,9 +953,9 @@
     "period": "2025",
     "area": "France",
     "status": "Édition citée",
-    "text": "💶 Avec 3 000 € nets par mois, où vous situez-vous dans le privé en France ?\n\nEn 2025, vous étiez entre le 7ᵉ et le 8ᵉ décile. Vous dépassiez le seuil des 30 % les mieux payés de 150 €. Pour atteindre celui des 20 %, il vous manquait 386 € par mois.\n\nVoici les neuf seuils publiés par l’Insee 👇\n\n10 % gagnent moins de {v0} €\n20 % → {v1} €\n30 % → {v2} €\n40 % → {v3} €\n50 % → {v4} €\n60 % → {v5} €\n70 % → {v6} €\n80 % → {v7} €\n90 % → {v8} €\n\nPour vous situer, prenez votre salaire net avant impôt sur le revenu, en équivalent temps plein. Si vous travaillez à 80 %, divisez votre net par 0,8 pour avoir un ordre de grandeur.",
+    "text": "",
     "heading": "Où se situe votre salaire ?",
-    "caption": "Salaires nets mensuels avant impôt • privé en EQTP",
+    "caption": "Privé • net avant impôt par mois en équivalent temps plein",
     "values": [
       1519,
       1702,
@@ -1063,7 +1063,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "💰 À la trentaine, combien possède un ménage une fois ses dettes déduites ?\n\nDébut 2024, en France hors Mayotte, la moitié des ménages dont le principal apporteur de revenus avait entre 30 et 39 ans possédaient moins de {v5} € de patrimoine net.\n\nLa moyenne atteignait pourtant {v7} €. Quelques très gros patrimoines peuvent la tirer loin au-dessus de ce que possède la moitié des ménages.\n\nPour vous situer, prenez la valeur de vos biens et de vos placements, puis déduisez le capital qu’il vous reste à rembourser.",
+    "text": "",
     "heading": "Le patrimoine par âge",
     "caption": "Par ménage, en euros • âge du principal apporteur de revenus",
     "values": [
@@ -1117,7 +1117,7 @@
   {
     "code": "N06",
     "id": "N06",
-    "title": "Emprunter 300 000 € sur 20 ou 25 ans",
+    "title": "Comparer deux durées de crédit",
     "category": "Immobilier",
     "source": "M",
     "table": "annuités constantes",
@@ -1125,7 +1125,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "🏠 Pour emprunter 300 000 €, accepteriez-vous de payer près de 33 000 € d’intérêts en plus pour alléger vos mensualités de 238 € ?\n\nPrenons un taux fixe hypothétique de 3,5 % dans les deux cas, hors assurance et frais.\n\nSur 20 ans\n• {v0} € par mois\n• {v1} € d’intérêts\n\nSur 25 ans\n• {v2} € par mois\n• {v3} € d’intérêts\n\nLes 238 € de marge, vous en profitez dès le premier mois. En revanche, le jour où vous auriez fini de rembourser le prêt sur 20 ans, il vous reste encore 60 mensualités à payer.",
+    "text": "",
     "heading": "Emprunter sur 20 ou 25 ans ?",
     "caption": "300 000 € • mensualités constantes à 3,5 % fixe",
     "values": [
@@ -1295,7 +1295,7 @@
   {
     "code": "N12",
     "id": "N12",
-    "title": "Le million net",
+    "title": "Un million de patrimoine",
     "category": "Patrimoine",
     "source": "W",
     "table": "1 • D9, P95, P99",
@@ -1527,7 +1527,7 @@
   {
     "code": "N21",
     "id": "N21",
-    "title": "Un demi-point de taux",
+    "title": "Comparer deux taux immobiliers",
     "category": "Immobilier",
     "source": "M",
     "table": "sensibilité à taux fixe",
@@ -1535,7 +1535,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "Emprunter 300 000 € sur 25 ans avec un demi-point de taux en plus, ça coûte combien par mois ?\n\nPrenons deux taux fixes fictifs, hors assurance et frais, avec exactement la même durée et le même montant emprunté.\n\nÀ 3,5 %, la mensualité est de {v0} €.\nÀ 4 %, elle passe à {v2} €.\n\nL’écart tourne autour de 82 € par mois. Sur les 300 mensualités, cela représente environ 24 492 € d’intérêts supplémentaires si vous allez au bout du prêt.\n\nQu’avez-vous réussi à négocier en priorité, le taux, les frais ou l’assurance ?",
+    "text": "",
     "heading": "Le prix d’un demi-point de taux",
     "caption": "300 000 € sur 25 ans • taux nominal annuel",
     "values": [
@@ -1564,7 +1564,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "💰 Pour réunir 40 000 € d’apport à deux, combien de temps peut-on gagner en mettant aussi ses primes de côté ?\n\nAu 1ᵉʳ janvier, vous avez déjà 10 000 € à deux et chacun met 300 € de côté par mois. Sans intérêts, il vous faut {v0} mois pour réunir les 30 000 € manquants, soit 4 ans et 2 mois.\n\nAvec 2 000 € de primes pour le couple chaque fin décembre, vous passez le cap à la fin du {v1}ᵉ mois. Vous gagnez dix mois.\n\nSi vous avez acheté à deux, vous mettiez autant de côté l’un que l’autre ou chacun en fonction de son salaire ?",
+    "text": "",
     "heading": "40 000 € d’apport à deux",
     "caption": "10 000 € au 1ᵉʳ janvier • 600 € par mois en tout",
     "values": [
@@ -1610,7 +1610,7 @@
     "period": "2024",
     "area": "France métropolitaine",
     "status": "Édition citée",
-    "text": "Comment peut-on vivre sous le seuil de pauvreté avec 2 300 € par mois ?\n\nEn 2024, en France métropolitaine, le seuil était de {v0} € par mois pour une personne seule, selon l’Insee. Pour un couple, il passait à {v1} €. Ajoutez 401 € pour un enfant de moins de 14 ans.\n\nAvec 2 300 € de revenu disponible pour ces trois personnes, prestations comprises et impôts directs déduits, la famille se trouvait donc sous le seuil d’environ {v2} €.",
+    "text": "Comment peut-on vivre sous le seuil de pauvreté avec 2 300 € par mois ?\n\nEn 2024, en France métropolitaine, le seuil était de {v0} € par mois pour une personne seule, selon l’Insee. Pour un couple, il passait à {v1} €. Ajoutez 401 € pour un enfant de moins de 14 ans.\n\nAvec 2 300 € de revenu disponible pour ces trois personnes, prestations comprises et impôts directs déduits, la famille était donc à 106 € du seuil de {v2} €.",
     "heading": "Le seuil mensuel de pauvreté",
     "caption": "Revenu disponible du foyer • enfant de moins de 14 ans",
     "values": [
@@ -1656,13 +1656,13 @@
     "id": "N26",
     "title": "Le patrimoine des agriculteurs",
     "category": "Patrimoine",
-    "source": "W",
+    "source": "AGE",
     "table": "3c • profession",
     "method": "Médiane brute de catégorie, aucune estimation du revenu ni des dettes. Inclut actifs possédés, pas loués à un tiers par l’exploitant en tant que preneur.",
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Le patrimoine brut médian des ménages d’agriculteurs dépasse 900 000 €. Qu’est-ce que l’Insee met dans ce chiffre ?\n\nLes terres et le matériel agricole que le ménage possède pour son activité comptent, tout comme le logement et les placements. Les emprunts, eux, n’ont pas encore été retirés.\n\nDébut 2024, en France hors Mayotte, la médiane atteignait {v0} € pour les ménages dont la personne qui apporte le plus de revenus était agricultrice.\n\nCombien restait-il sur le compte à la fin du mois ? Ce tableau ne le dit pas.",
+    "text": "",
     "heading": "Le patrimoine des ménages agricoles",
     "caption": "Médiane brute • personne de référence agricultrice",
     "values": [
@@ -1708,7 +1708,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "Avec 100 000 € à la retraite, combien de temps pouvez-vous vous verser {v0} € par mois ?\n\nSi le capital ne rapporte rien, vous pouvez faire 200 retraits de {v0} €. Ça tient 16 ans et 8 mois.\n\nPour étaler la même somme sur 20 ans, le complément tombe à environ {v1} € par mois. Sur 25 ans, à {v2} €.\n\nCe calcul suppose qu’on dépense tout le capital, sans frais ni impôts. Les retraits restent fixes en euros, même si les prix montent.\n\nVous préféreriez profiter davantage des premières années ou garder une réserve plus longtemps ?",
+    "text": "",
     "heading": "100 000 € pour la retraite",
     "caption": "Retrait mensuel pour épuiser le capital • sans rendement",
     "values": [
@@ -1898,7 +1898,7 @@
   {
     "code": "P04",
     "id": "P04",
-    "title": "Salaire médian du privé depuis 1996",
+    "title": "Évolution des salaires du privé",
     "category": "Salaires",
     "source": "S",
     "table": "5 • ligne Médiane, indice 100 en 1996",
@@ -2015,7 +2015,7 @@
     "period": "2023",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "200 € nets par mois séparent deux groupes de jeunes qui ont tenté un diplôme.\n\nL’Insee a suivi des élèves entrés en sixième en 2007 en France hors Mayotte. Parmi ceux qui avaient un emploi salarié en 2023, ceux qui avaient décroché le diplôme le plus élevé qu’ils avaient tenté gagnaient en moyenne {v0} € par mois. Ceux qui avaient abandonné en dernière année touchaient {v1} €.\n\nUne fois prises en compte les différences de profil étudiées, l’écart estimé passe de 11 % à 3 %.",
+    "text": "Que gagne-t-on à aller jusqu’au bout de son diplôme ? Dans une génération suivie par l’Insee, l’écart atteint 200 € nets par mois.\n\nCes jeunes sont entrés en sixième en 2007 en France hors Mayotte. En 2023, parmi les salariés, les diplômés du cursus le plus élevé qu’ils avaient tenté gagnaient en moyenne {v0} € par mois. Ceux qui avaient abandonné en dernière année touchaient {v1} €.\n\nUne fois prises en compte les différences de profil étudiées, l’écart estimé passe de 11 % à 3 %.",
     "heading": "Aller au bout du diplôme",
     "caption": "Salaire net mensuel moyen en 2023 • cohorte de 6ᵉ de 2007",
     "labels": [
@@ -2244,7 +2244,7 @@
     "period": "2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Chez les fonctionnaires d’État de catégorie A, on passe presque du simple au double entre les deux extrémités de l’échelle des salaires.\n\nEn 2024, les 10 % les moins payés gagnaient moins de 2 430 € nets par mois. Les 10 % les mieux payés dépassaient 4 900 €.\n\nLe rapport entre ces seuils tombe à {v2} en catégorie C, selon l’Insee. France hors Mayotte, en équivalent temps plein avant impôt.",
+    "text": "Chez les fonctionnaires d’État de catégorie A, il y a plus de 2 400 € nets par mois d’écart entre le haut des 10 % les moins payés et le seuil des 10 % les mieux payés.\n\nEn 2024, les 10 % les moins payés gagnaient moins de 2 430 € nets par mois. Les 10 % les mieux payés dépassaient 4 900 €.\n\nLe rapport entre ces seuils tombe à {v2} en catégorie C, selon l’Insee. France hors Mayotte, en équivalent temps plein avant impôt.",
     "heading": "L’éventail des salaires",
     "caption": "Fonctionnaires d’État • rapport D9/D1 du salaire net EQTP",
     "labels": [
@@ -2360,7 +2360,7 @@
   {
     "code": "P18",
     "id": "P18",
-    "title": "Les neuf seuils du patrimoine net",
+    "title": "Les neuf seuils du patrimoine",
     "category": "Patrimoine",
     "source": "W",
     "table": "1 • D1 à D9 nets",
@@ -2432,7 +2432,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "À quel endroit du classement des patrimoines l’immobilier prend-il plus de la moitié de la place ?\n\nDès le cinquième groupe quand on classe les ménages en dix groupes égaux, du moins au plus fortuné. Entre 112 100 € et 205 100 € de patrimoine brut, la pierre pèse {v2} % du total, contre {v1} % dans la tranche juste en dessous.\n\nL’Insee compte ici les biens avant de déduire les crédits, en France hors Mayotte début 2024.",
+    "text": "À partir de quel patrimoine brut la pierre pèse-t-elle plus lourd que tous les autres biens réunis ?\n\nDès le cinquième groupe quand on classe les ménages en dix groupes égaux, du moins au plus fortuné. Entre 112 100 € et 205 100 € de patrimoine brut, la pierre pèse {v2} % du total, contre {v1} % dans la tranche juste en dessous.\n\nL’Insee compte ici les biens avant de déduire les crédits, en France hors Mayotte début 2024.",
     "heading": "Quand la pierre domine",
     "caption": "Part immobilière par dixième de patrimoine brut",
     "labels": [
@@ -2508,7 +2508,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Quand la personne qui gagnait le plus dans le ménage avait 35 ans, le foyer détenait en moyenne {v1} € de patrimoine financier début 2024. Quelle part pouvaient-ils retirer dès le lendemain ?\n\nImpossible de le savoir avec ce chiffre. L’Insee y inclut aussi des placements de long terme comme l’assurance-vie.\n\nIl s’agit de moyennes lissées pour la France hors Mayotte. Les gros portefeuilles pèsent aussi dans la moyenne.",
+    "text": "À 35 ans, {v1} € de patrimoine financier en moyenne. Combien pourriez-vous récupérer dès demain ?\n\nImpossible de le savoir avec ce chiffre. L’Insee y inclut aussi des placements de long terme comme l’assurance-vie.\n\nLe chiffre porte sur tout le ménage. L’Insee retient l’âge de la personne qui gagne le plus et lisse les moyennes par âge, début 2024 en France hors Mayotte.",
     "heading": "Le patrimoine financier moyen",
     "caption": "Ménages • âge de la personne de référence, courbe lissée",
     "labels": [
@@ -2564,7 +2564,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Même parmi les 10 % de ménages les mieux dotés en patrimoine brut, près de la moitié n’avaient pas de titres en direct dans la catégorie « valeurs mobilières » de l’Insee.\n\nDébut 2024, en France hors Mayotte, {v2} % en détenaient. On y trouve notamment des actions, des obligations et des parts de fonds.\n\nUn ménage peut aussi être exposé aux marchés à travers une assurance-vie.",
+    "text": "Les 10 % de ménages les plus fortunés détiennent-ils tous des actions ou des obligations en direct ?\n\nDébut 2024, en France hors Mayotte, {v2} % de ces ménages détenaient des valeurs mobilières, d’après l’Insee. Le classement repose sur le patrimoine brut, avant déduction des dettes. Parmi ces titres, on trouve notamment des actions, des obligations et des parts de fonds.\n\nUn ménage peut aussi être exposé aux marchés à travers une assurance-vie.",
     "heading": "Qui détient des titres ?",
     "caption": "Valeurs mobilières par tranche de patrimoine brut",
     "labels": [
@@ -2708,7 +2708,7 @@
   {
     "code": "P31",
     "id": "P31",
-    "title": "Bilan après une baisse du prix du logement",
+    "title": "Que reste-t-il à la revente ?",
     "category": "Patrimoine",
     "source": "M",
     "table": "Valeur du bien moins capital dû, hors frais et remboursements",
@@ -2716,7 +2716,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "🏠 Votre appartement perd 10 % de sa valeur. Votre apport peut avoir fondu de moitié.\n\nSupposons que vous achetiez à 200 000 € avec {v0} € d’apport et 160 000 € de crédit. Si vous devez revendre tout de suite à 180 000 €, il vous reste {v1} € après remboursement.\n\nOn suppose ici que vous n’avez pas encore remboursé de capital et on laisse les frais de côté.",
+    "text": "",
     "heading": "L’effet du crédit sur l’apport",
     "caption": "Bien de 200 000 € en baisse de 10 % • dette de 160 000 €",
     "labels": [
@@ -2886,7 +2886,7 @@
     "period": "S1 2026",
     "area": "France et UE • champ AMF",
     "status": "Édition citée",
-    "text": "📈 Sur les 282 000 particuliers français que l’AMF identifie comme nouveaux acheteurs d’actions au premier semestre 2026, plus de la moitié sont passés par un prestataire installé ailleurs dans l’Union européenne.\n\nL’AMF en recense environ {v1}, alors que chez ces prestataires étrangers, elle ne voit que les transactions sur les titres qui relèvent de sa compétence.\n\nEt un investisseur qui revient après dix ans d’absence peut lui aussi apparaître comme nouveau. Le suivi commence en 2018.",
+    "text": "📈 Pour acheter leurs premières actions, plus de la moitié des nouveaux investisseurs repérés par l’AMF sont passés par un intermédiaire installé dans un autre pays de l’Union européenne.\n\nSur 282 000 particuliers français au premier semestre 2026, cela représente environ {v1} personnes. Chez ces prestataires, l’AMF ne voit que les transactions sur les titres qui relèvent de sa compétence.\n\nEt un investisseur qui revient après dix ans d’absence peut lui aussi apparaître comme nouveau. Le suivi commence en 2018.",
     "heading": "Les nouveaux acheteurs d’actions",
     "caption": "Achats depuis 2018 • suivi partiel hors France",
     "labels": [
@@ -2986,7 +2986,7 @@
     "status": "Édition citée",
     "text": "{v0} milliards d’euros sur les comptes à vue et en espèces fin juin 2026. Combien dorment vraiment ?\n\nLa Banque de France additionne les billets, les pièces et les dépôts à vue des ménages. L’argent qui servira à régler le loyer le lendemain y figure lui aussi.\n\nQuelle marge gardez-vous sur le compte courant une fois toutes les factures passées ?",
     "heading": "Billets, pièces et dépôts à vue",
-    "caption": "Ménages • flux net corrigé des variations saisonnières",
+    "caption": "Ménages • encours et flux net désaisonnalisé",
     "labels": [
       "Encours fin juin",
       "Flux net du trimestre CVS"
@@ -3114,7 +3114,7 @@
     "period": "2025",
     "area": "France",
     "status": "Édition citée",
-    "text": "💰 La moitié de l’argent déposé sur les Livrets A des particuliers se trouve sur {v0} % des livrets.\n\nLeur point commun fin 2025 ? Un solde supérieur à 22 950 €, selon la Banque de France.\n\nSi vous avez déjà rempli votre livret, vous avez peut-être déjà vu votre solde dépasser le plafond. Les intérêts s’ajoutent au solde même quand vous ne pouvez plus verser un euro.",
+    "text": "💰 La moitié de l’argent déposé sur les Livrets A des particuliers se trouve sur {v0} % des livrets.\n\nLeur point commun fin 2025 ? Un solde supérieur à 22 950 €, selon la Banque de France.\n\nComment peut-on dépasser le plafond de versement ? Les intérêts s’ajoutent au solde même quand vous ne pouvez plus verser un euro.",
     "heading": "Au-delà du plafond du Livret A",
     "caption": "Particuliers • solde strictement supérieur au plafond",
     "labels": [
@@ -3490,7 +3490,7 @@
   {
     "code": "P64",
     "id": "P64",
-    "title": "Emprunter de 100 000 à 400 000 €",
+    "title": "Revenu nécessaire pour emprunter",
     "category": "Immobilier",
     "source": "M",
     "table": "Mensualités constantes, assurance sur le capital initial",
@@ -3526,7 +3526,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "🏠 Vous pouvez rembourser 20 000 € d’un coup. Vous préférez récupérer 143 € par mois ou finir de payer plus de deux ans plus tôt ?\n\nPrenons un prêt de 200 000 € sur 20 ans à un taux fixe hypothétique de 3,5 %, sans assurance, frais ni pénalités. Après cinq ans de mensualités constantes, il reste environ 162 253 € à rembourser.\n\nVersez 20 000 € à ce moment-là. Sur les quinze années restantes, la mensualité passe de {v0} à {v1} €. En gardant la mensualité initiale, vous terminez 27 mois plus tôt, avec un tout dernier prélèvement de moins de 10 €.",
+    "text": "",
     "heading": "20 000 € de remboursement anticipé",
     "caption": "Prêt de 200 000 € à 3,5 % fixe sur 20 ans • après 5 ans",
     "labels": [
@@ -3550,7 +3550,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "Vous déménagez dans trois ans. Acheter pour éviter de « jeter 900 € par mois par les fenêtres », ça vaut le coup ?\n\nSupposons un achat comptant à 250 000 €, avec 19 000 € de frais à l’entrée et 4 000 € par an de taxe foncière, travaux et charges propres au propriétaire. À la revente au même prix, sans frais de sortie, vous aurez dépensé {v1} €.\n\nEn face, 36 loyers de 900 € font {v0} €. Une baisse de prix de 1 % suffit à inverser le résultat, même sans rémunérer le capital du locataire. Les dépenses communes aux deux options sont exclues.",
+    "text": "",
     "heading": "Déménager au bout de trois ans",
     "caption": "Achat comptant 250 000 € • revente au même prix",
     "labels": [
@@ -3672,7 +3672,7 @@
     "period": "Fin 2020",
     "area": "Provence-Alpes-Côte d’Azur",
     "status": "Édition citée",
-    "text": "Huit ans de différence sur un relevé de carrière, ça paraît énorme. C’est pourtant l’écart moyen entre les trimestres cotisés et validés chez les retraitées de droit direct en Provence-Alpes-Côte d’Azur fin 2020.\n\nElles avaient cotisé {v0} trimestres en moyenne et en avaient validé {v1}. Des périodes de chômage ou des droits liés aux enfants peuvent notamment entrer dans le second total.\n\nAvez-vous déjà eu à faire corriger une période manquante sur votre relevé ?",
+    "text": "Sur votre relevé de carrière, combien de trimestres avez-vous validés sans avoir cotisé ?\n\nFin 2020, en Provence-Alpes-Côte d’Azur, les retraitées de droit direct avaient cotisé {v0} trimestres en moyenne et en avaient validé {v1}. Des périodes de chômage ou des droits liés aux enfants peuvent notamment entrer dans le second total.\n\nAvez-vous déjà eu à faire corriger une période manquante sur votre relevé ?",
     "heading": "Trimestres des retraitées en PACA",
     "caption": "Moyennes • bénéficiaires d’un droit direct",
     "labels": [
@@ -3746,15 +3746,15 @@
   {
     "code": "P74",
     "id": "P74",
-    "title": "Patrimoine net des retraités selon l’ancien métier",
+    "title": "Patrimoine des retraités selon l’ancien métier",
     "category": "Retraite",
     "source": "AGE",
-    "table": "PCS H12:H15 • ménages classés par ancienne profession de la personne de référence",
+    "table": "PCS • I12:I15",
     "method": "PCS H12:H15 • ménages classés par ancienne profession de la personne de référence",
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Combien possèdent les ménages de retraités une fois les dettes déduites ?\n\nDébut 2024 en France hors Mayotte, la médiane atteignait {v0} € chez les anciens cadres et professions libérales, contre {v3} € chez les anciens employés et ouvriers.\n\nL’Insee classe tout le ménage selon l’ancien métier de la personne de référence. Si vous êtes deux à la retraite, le logement et les placements des deux conjoints entrent donc dans le bilan.",
+    "text": "",
     "heading": "Patrimoine net médian à la retraite",
     "caption": "Ancienne profession de la personne de référence",
     "labels": [
@@ -3832,7 +3832,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "Vous quittez votre emploi 18 mois avant de toucher votre première pension. Avec 1 800 € de dépenses par mois, de combien avez-vous besoin ?\n\nSans autre revenu, il faut {v0} €. Si vous percevez 600 € nets de loyer chaque mois, le besoin tombe à {v2} €.\n\nCe calcul suppose des montants fixes, sans rendement ni imprévu. Avant de fixer une date, il reste à vérifier ce que ces 18 mois sans cotiser changeraient pour votre retraite.",
+    "text": "",
     "heading": "Financer 18 mois sans salaire",
     "caption": "1 800 € de dépenses et 600 € de revenus nets par mois",
     "labels": [
@@ -3858,7 +3858,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "📉 Votre placement perd 20 % puis gagne 25 %. Si vous inversez les deux années, est-ce que ça change quelque chose ?\n\nAvec 100 000 € au départ et sans retrait, vous retrouvez vos 100 000 € dans les deux cas.\n\nÀ la retraite, supposons que vous retiriez 10 000 € à chaque fin d’année, après la performance. En commençant par la baisse, il vous reste {v0} €. En commençant par la hausse, {v1} €.\n\nMême budget, mêmes rendements fictifs nets de frais et d’impôts, mais 4 500 € d’écart après seulement deux ans.",
+    "text": "",
     "heading": "Deux retraits à la retraite",
     "caption": "100 000 € • −20 % et +25 % • retrait annuel final de 10 000 €",
     "labels": [
@@ -4014,7 +4014,7 @@
     "period": "2024",
     "area": "France métropolitaine",
     "status": "Édition citée",
-    "text": "À quelle distance du seuil de pauvreté vivent ceux qui sont en dessous ?\n\nEn 2024 en France métropolitaine, la moitié d’entre eux avaient un niveau de vie inférieur d’au moins 19,7 % à ce seuil.\n\nPour une personne seule, avec un seuil mensuel de 1 337 €, cela donne un point de repère d’environ 1 074 € de revenu disponible par mois, soit 263 € de moins.",
+    "text": "Avec 1 100 € par mois, une personne seule peut vivre sous le seuil de pauvreté et avoir pourtant plus de ressources que la moitié des personnes pauvres.\n\nEn France métropolitaine en 2024, le seuil était de 1 337 € par mois pour une personne seule. Parmi les personnes en dessous, le niveau de vie médian s’établissait à 1 074 € par mois.\n\nC’est cet écart de 263 €, soit 19,7 % du seuil, que l’Insee appelle l’intensité de la pauvreté.",
     "heading": "Pour un seuil ramené à 100 €",
     "caption": "Personnes sous le seuil de pauvreté • niveau de vie",
     "labels": [
@@ -4076,7 +4076,7 @@
   {
     "code": "P90",
     "id": "P90",
-    "title": "Un mois sans revenu",
+    "title": "Combien de mois sans revenu ?",
     "category": "Quotidien",
     "source": "M",
     "table": "Réserve initiale 3 000 €, dépenses mensuelles constantes, sans revenu, frais ni rendement",
@@ -4084,7 +4084,7 @@
     "period": "Simulation",
     "area": "Simulation",
     "status": "Simulation",
-    "text": "Avec 3 000 € de côté, vous tenez combien de temps sans rentrée d’argent ?\n\nÀ 1 500 € de dépenses par mois, votre réserve couvre deux mois. Si vous pouvez ramener vos sorties à 1 200 €, vous gagnez un demi-mois.\n\nCe calcul suppose des dépenses régulières et une épargne disponible sans frais ni intérêts. Pour faire le vôtre, quelle dépense annuelle risquez-vous d’oublier en regardant seulement votre dernier relevé ?",
+    "text": "",
     "heading": "Combien de temps avec 3 000 € ?",
     "caption": "Réserve sans rendement ni rentrée d’argent",
     "labels": [

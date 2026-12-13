@@ -10,7 +10,9 @@ import SettingsDetails from '../../design-system/SettingsDetails'
 import PageHeader from '../../design-system/PageHeader'
 import { HOUSEHOLD_STATISTICS, HOUSEHOLD_SOURCES } from '../../data/household-statistics.js'
 import { renderHouseholdImage, HOUSEHOLD_DESIGNS } from './image.js'
-import { archive, catalog, edition, needsReview } from './edition.js'
+import { fields, scenarios } from './scenarios.js'
+import { comparisons, metrics } from './comparisons.js'
+import { filename, archive, catalog, edition, needsReview } from './edition.js'
 import { renderPortrait } from './portrait.js'
 import './style.css'
 
@@ -86,11 +88,16 @@ export default function HouseholdApp() {
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('')
   const [category, setCategory] = useState('')
-  const { id, years } = item
+  const { id, code } = item
   const state = saved?.[id] ?? {}
+  const config = state.options ?? {}
+  const years = item.years ?? (config.history ? comparisons[code]?.years : null)
+  function change(options, extra = {}) {
+    update({ options, reviewed: null, ...extra })
+  }
   function update(fields) {
     const current = read()
-    const next = { ...(current ?? saved), [id]: { ...state, ...fields } }
+    const next = { ...(current ?? saved), [id]: { ...current?.[id], ...state, ...fields } }
     setSaved(next)
     try {
       if (current === null) throw Error()
@@ -108,19 +115,29 @@ export default function HouseholdApp() {
     setParams(next)
   }
   const old = HOUSEHOLD_STATISTICS.find((r) => r.id === id)
-  const design = old && designs.some((d) => d.id === params.get('design')) ? params.get('design') : 'edition'
+  const design =
+    old && !config.history && designs.some((d) => d.id === params.get('design'))
+      ? params.get('design')
+      : 'edition'
   const start =
     years?.slice(0, -1).find((y) => y === Number(params.get('debut') ?? state.start)) ?? years?.[0]
+  const finish =
+    years?.find((y) => y > start && y === Number(params.get('fin') ?? state.finish)) ?? years?.at(-1)
   const { data, issue } = useMemo(() => {
     if (item === archiveEntry) return {}
     try {
-      return { data: edition(item, start) }
+      return { data: edition(item, start, finish, state.options) }
     } catch (e) {
       return { issue: e.message }
     }
-  }, [item, start])
-  const revision = issue || (data && needsReview(item))
+  }, [item, start, finish, state.options])
+  const revision = issue || (data && needsReview(data))
   const key = JSON.stringify([
+    data?.parameters,
+    data?.mode,
+    data?.caption,
+    data?.labels,
+    data?.unit,
     data?.text,
     data?.values,
     data?.period,
@@ -132,10 +149,7 @@ export default function HouseholdApp() {
   const tweet = state.draft ?? data?.text ?? ''
   const verify = state.draft != null && state.reviewed !== key
   const locked = !data || !!revision || verify || !tweet.trim()
-  const name =
-    design === 'edition'
-      ? 'france-en-chiffres-' + item.code + '-' + data?.period.replaceAll(/[^0-9A-Za-z]+/g, '-')
-      : 'france-100-menages-' + id + '-' + design
+  const name = design === 'edition' ? data && filename(data) : 'france-100-menages-' + id + '-' + design
   const [rendered, setRendered] = useState({})
   const image = rendered.owner === data && rendered.design === design && !revision ? rendered : {}
   useEffect(() => {
@@ -164,7 +178,7 @@ export default function HouseholdApp() {
             : saved?.[x.id]?.published)),
   )
   function select(value) {
-    navigate({ debut: null, sujet: value })
+    navigate({ debut: null, fin: null, sujet: value })
   }
   async function copy() {
     try {
@@ -183,6 +197,8 @@ export default function HouseholdApp() {
       tweet,
       design,
       start,
+      finish,
+      options: config,
       favorite: state.favorite,
       published: state.published,
     }
@@ -194,15 +210,38 @@ export default function HouseholdApp() {
   async function restore(e) {
     const file = e.target.files[0]
     e.target.value = ''
-    if (!file) return
+    if (!file || item === archiveEntry) return
+    const before = location.href,
+      snapshot = localStorage.getItem(storageKey)
     try {
       const input = JSON.parse(await file.text())
       if (input.id !== id || ![1, 2].includes(input.schemaVersion) || typeof input.tweet !== 'string')
         throw Error()
+      if (location.href !== before || snapshot !== localStorage.getItem(storageKey)) throw Error()
+      const restored = input.options ?? {}
+      if (
+        !restored ||
+        typeof restored !== 'object' ||
+        Array.isArray(restored) ||
+        Object.entries(restored).some(
+          ([k, v]) =>
+            !['boolean', 'string', 'number'].includes(typeof v) ||
+            !(
+              Object.hasOwn(scenarios[code] ?? {}, k) ||
+              (k === 'history' && comparisons[code]) ||
+              (k === 'mode' && metrics[code])
+            ),
+        )
+      )
+        throw Error()
+      edition(item, input.start, input.finish, restored)
       update({
+        options: restored,
+        start: input.start,
+        finish: input.finish,
         draft: input.tweet,
         reviewed: null,
-        previous: state.draft,
+        previous: state.draft ?? state.previous,
         favorite: typeof input.favorite === 'boolean' ? input.favorite : state.favorite,
         published:
           typeof input.published === 'string' && Number.isFinite(Date.parse(input.published))
@@ -212,7 +251,8 @@ export default function HouseholdApp() {
       if (input.schemaVersion === 2)
         navigate({
           design: old && designs.some((d) => d.id === input.design) ? input.design : null,
-          debut: years?.slice(0, -1).includes(input.start) ? input.start : null,
+          debut: input.start,
+          fin: input.finish,
         })
     } catch {
       setError('Import impossible. Vérifiez le sujet et le format du fichier JSON.')
@@ -235,7 +275,7 @@ export default function HouseholdApp() {
         }
         actions={
           <>
-            <Button disabled={locked} onClick={copy}>
+            <Button disabled={locked || !image.url} onClick={copy}>
               Copier le tweet
             </Button>
             {!locked && image.url && (
@@ -282,24 +322,105 @@ export default function HouseholdApp() {
               ))}
             </ChoicePicker>
           </div>
-          {years && (
+          {scenarios[code] && (
+            <details className="hh-tune" key={code}>
+              <summary>Modifier la simulation</summary>
+              <div>
+                {fields(code, config).map(([k, field]) => {
+                  const props = {
+                    value: config[k] ?? field.value,
+                    onChange: (e) => change({ ...config, [k]: e.target.value }),
+                  }
+                  return (
+                    <label key={k}>
+                      {field.label}
+                      {field.choices ? (
+                        <select {...props}>
+                          {Object.entries(field.choices).map(([id, label]) => (
+                            <option key={id} value={id}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          inputMode={field.min < 0 ? 'text' : field.integer ? 'numeric' : 'decimal'}
+                          {...props}
+                        />
+                      )}
+                    </label>
+                  )
+                })}
+              </div>
+              <button onClick={() => change({})}>Réinitialiser la simulation</button>
+            </details>
+          )}
+          {metrics[code] && (
             <label>
-              Année de départ
+              Indicateur
               <select
-                value={start}
-                onChange={(e) => {
-                  update({ start: Number(e.target.value) })
-                  navigate({ debut: e.target.value })
-                }}
+                aria-label="Indicateur"
+                value={config.mode ?? metrics[code][0]}
+                onChange={(e) => change({ ...config, mode: e.target.value })}
               >
-                {years.slice(0, -1).map((y) => (
-                  <option key={y}>{y}</option>
+                {metrics[code].map((m) => (
+                  <option key={m}>{m}</option>
                 ))}
               </select>
-              Dernière observation • {years.at(-1)}
             </label>
           )}
-          {old && data && (
+          {comparisons[code] && (
+            <button
+              aria-pressed={!!config.history}
+              onClick={() => {
+                change({ history: !config.history }, { start: null, finish: null })
+                navigate({ design: null, debut: null, fin: null })
+              }}
+            >
+              {config.history ? 'Revenir à la fiche' : 'Comparer deux années'}
+            </button>
+          )}
+          {years?.length === 2 ? (
+            <span>{years.join(' – ')}</span>
+          ) : (
+            years && (
+              <>
+                <label>
+                  Année de départ
+                  <select
+                    value={start}
+                    onChange={(e) => {
+                      const start = Number(e.target.value),
+                        end = finish > start ? finish : years.at(-1)
+                      change(config, { start, finish: end })
+                      navigate({ debut: start, fin: end })
+                    }}
+                  >
+                    {years.slice(0, -1).map((y) => (
+                      <option key={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Année de fin
+                  <select
+                    value={finish}
+                    onChange={(e) => {
+                      change(config, { start, finish: Number(e.target.value) })
+                      navigate({ debut: start, fin: e.target.value })
+                    }}
+                  >
+                    {years
+                      .filter((y) => y > start)
+                      .map((y) => (
+                        <option key={y}>{y}</option>
+                      ))}
+                  </select>
+                </label>
+              </>
+            )
+          )}
+          {old && data && !config.history && (
             <SettingsDetails title="Style du visuel" summary={designs.find((d) => d.id === design).label}>
               <ChoicePicker
                 aria-label="Design"
@@ -349,7 +470,11 @@ export default function HouseholdApp() {
                 </div>
                 {verify && data && (
                   <div role="alert">
-                    Vérifiez les dates et les montants de votre texte pour {data.period}.
+                    Vérifiez les dates et les montants de votre texte pour {data.period}. {data.heading} •{' '}
+                    {data.caption} • {data.note}
+                    <button onClick={() => update({ draft: null, previous: state.draft })}>
+                      Adopter la proposition
+                    </button>
                     <details open>
                       <summary>Comparer avec la version proposée</summary>
                       <p style={{ whiteSpace: 'pre-line' }}>{data.text}</p>
@@ -368,13 +493,19 @@ export default function HouseholdApp() {
                 </label>
                 <div className="hh-actions">
                   {data && (
-                    <button onClick={() => update({ draft: null, previous: state.draft })}>
+                    <button onClick={() => update({ draft: null, previous: state.draft ?? state.previous })}>
                       Réinitialiser le texte
                     </button>
                   )}
                   {state.previous != null && (
                     <button
-                      onClick={() => update({ draft: state.previous, previous: state.draft, reviewed: null })}
+                      onClick={() =>
+                        update({
+                          draft: state.previous,
+                          previous: state.draft ?? state.previous,
+                          reviewed: null,
+                        })
+                      }
                     >
                       Reprendre le brouillon précédent
                     </button>

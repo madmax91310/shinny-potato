@@ -32,3 +32,27 @@ class SourceChanges(unittest.TestCase):
         self.assertNotEqual(html('ménages'), html('personnes'))
         with self.assertRaises(ValueError):
             fingerprint('data.pdf', b'error page')
+
+    def test_scheduled_triage(self):
+        from check_france_sources import holds, inspect_documents
+        from france_proofs import signature, classify
+        def body(word='ménages', value='14,2', year='2025'):
+            return ('<main>'+'Observations '*40+word+' '+value+' % en '+year+'</main>').encode()
+        def sign(raw):
+            return signature('sheet', raw, {'E01':[14.2], 'E02':[30]})
+        old = sign(body())
+        self.assertEqual(classify(old, sign(body().replace(b'main', b'article'))), ('présentation', []))
+        self.assertEqual(classify(old, sign(body('personnes')))[0], 'définition à vérifier')
+        self.assertEqual(classify(old, sign(body(year='2026')))[1], [])
+        report = inspect_documents({'K':{'url':'sheet'}}, {'K':['sheet','old']}, {'K':old},
+            [dict(code=k, source='K', values=[n]) for k,n in [('E01',14.2),('E02',30)]],
+            loader=lambda url:body(value='14,3'))
+        self.assertEqual(set(holds(report, {'older':'keep'})), {'older','E01'})
+        for url in ['new','missing']:
+            def read(address):
+                if address=='missing':
+                    raise TimeoutError()
+                return body()
+            report=inspect_documents({'K':{'url':url}}, {'K':['sheet','old']},{'K':old},[], loader=read)
+            self.assertEqual(report['K']['status'],'indisponible' if url=='missing' else 'nouvelle adresse à qualifier')
+            self.assertFalse(holds(report, {}))

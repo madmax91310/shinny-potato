@@ -228,3 +228,28 @@
   align-content: stretch;
   flex-wrap: nowrap;
 }
+.hh-scope .hh-tune {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.hh-scope .hh-tune > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.hh-scope .hh-tune input,
+.hh-scope .hh-tune select {
+  width: 100%;
+  display: block;
+  min-height: 44px;
+  font-size: 16px;
+  border: 1px solid #81978e;
+  border-radius: 8px;
+  padding: 8px;
+  color: inherit;
+  background: transparent;
+}
+.hh-scope .hh-tune label {
+  min-width: 0;
+}

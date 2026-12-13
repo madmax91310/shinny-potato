@@ -37,10 +37,110 @@ for (const card of catalog) {
   }
 }
 assert.throws(() => edition({ ...get('P04'), values: [get('P04').years.map(() => 0)] }))
-assert.throws(
-  () => edition({ ...get('N08'), values: get('N08').values.map((row) => [...row].reverse()) }),
-  /Tendance/,
+import { comparisons, metrics } from '../src/pages/france-100-menages/comparisons.js'
+import { scenarios } from '../src/pages/france-100-menages/scenarios.js'
+import { filename } from '../src/pages/france-100-menages/edition.js'
+const scenario = (k, o = {}) => edition(get(k), undefined, undefined, o)
+let pairs = 0
+for (const item of catalog) {
+  const modeList = metrics[item.code] ?? [undefined]
+  for (const mode of modeList) {
+    const opts = comparisons[item.code] ? { history: true } : { mode }
+    const full = scenario(item.code, opts)
+    if (!full.years) continue
+    for (const [i, start] of full.years.entries()) {
+      for (const end of full.years.slice(i + 1)) {
+        const result = edition(item, start, end, opts)
+        assert.equal(result.period, start + '–' + end)
+        assert(
+          result.text.includes(String(start)) &&
+            result.text.includes(String(end)) &&
+            !/NaN|undefined/.test(result.text),
+        )
+        assert.deepEqual(
+          result.values,
+          full.values.map((row) => row.slice(i, full.years.indexOf(end) + 1)),
+        )
+        pairs++
+      }
+    }
+  }
+}
+console.log(pairs, 'périodes et indicateurs')
+assert.deepEqual(scenario('N05').values, [23100, 65700, 130800, 205900, 229300, 245600])
+assert.equal(scenario('N05', { mode: 'Médiane brute' }).values[1], 146200)
+assert.match(
+  edition({ ...get('N08'), values: get('N08').values.map((row) => row.toReversed()) }).text,
+  /−13,1 points/,
 )
+assert.equal(Object.keys(scenarios).length, 11)
+for (const j of [1, 2, 3]) {
+  const c = (12000035 * j) / 100
+  const near = (a, b) => assert(Math.abs(a - b) < 0.0051, a + ' ≠ ' + b)
+  for (const code of ['N06', 'N21', 'P64']) {
+    const data = scenario(code, {
+      principal: c,
+      nominal: '2,75',
+      cover: 0.31,
+      base: 'balance',
+      fees: 40,
+      otherRate: j,
+      pricing: 'different',
+    })
+    const { years, otherYears = years } = data.parameters
+    for (const [idx, y] of [years, otherYears].entries()) {
+      const i = (idx ? j : 2.75) / 1200
+      const m = c / Array.from({ length: 12 * y }, (_, n) => (1 + i) ** (-1 - n)).reduce((a, b) => a + b)
+      let balance = c,
+        cost = 40
+      for (let n = 0; n < 12 * y; n++) {
+        cost += balance * (i + 0.31 / 1200)
+        balance += balance * i - m
+      }
+      near(balance, 0)
+      if (code === 'P64') assert.equal(data.values[2][idx], Math.ceil((m + (c * 0.31) / 1200) / 0.35))
+      else {
+        near(data.values[idx][1], m + (c * 0.31) / 1200)
+        near(data.values[idx][2], cost)
+      }
+    }
+    assert.notEqual(filename(data), filename(scenario(code)))
+  }
+  const total = 300 * j
+  const save = scenario('N22', { first: total, second: 0, frequency: 4, date: 3 })
+  let balance = 10000,
+    t = 0
+  while (balance < 40000) {
+    t++
+    balance += total + (t % 4 === 3 ? 2000 : 0)
+  }
+  assert.equal(t, save.values.at(-1))
+  const pension = scenario('N28', { growth: j, cash: c })
+  let b = c
+  for (let m = 0; m < 240; m++) b = b * (1 + j / 100) ** (1 / 12) - pension.values[1]
+  assert(Math.abs(b) < 2)
+  near(scenario('P31', { fees: j, change: j }).values[1], 40000 + 1999 * j)
+  near(scenario('P65', { nominal: 0, advance: 1000 * j }).values[1], (150000 - 1000 * j) / 180)
+  near(scenario('P66', { years: j, change: j }).values[1], 19000 + 1500 * j)
+  near(scenario('P77', { months: j }).values[2], 1200 * j)
+  near(scenario('P78', { cash: c }).values[0], c - 22500)
+  near(scenario('P90', { cash: c }).values[0], c / 1200)
+}
+assert.match(scenario('N21', { otherRate: 2 }).text, /de moins/)
+assert.match(scenario('N06', { otherYears: 20 }).text, /autant/)
+assert.equal(scenario('N06', { nominal: 0 }).values[0][2], 0)
+assert.match(scenario('N28', { growth: 12 }).text, /ne s’épuise pas/)
+for (const invalid of [
+  { cash: 40000 },
+  { first: 0, second: 0, bonus: 0 },
+  { first: 0.01, second: 0, bonus: 0 },
+  { bonus: '' },
+  { first: '12,345' },
+])
+  assert.throws(() => scenario('N22', invalid))
+assert.equal(scenario('N22', { cash: 39999.99, first: '0,01', second: 0 }).values[1], 1)
+assert(needsReview(get('E01'), HOUSEHOLD_STATISTICS, { E01: 'corrigé' }))
+assert(!needsReview(get('E02'), HOUSEHOLD_STATISTICS, { E01: 'corrigé' }))
 assert.throws(() => edition({ ...get('N01'), values: [] }), /manquant/)
 assert.match(edition(get('P04'), 2020).text, /−1,8|-1,8/)
 assert.match(edition(get('P04'), 2023).text, /\+2,1/)
@@ -161,6 +261,7 @@ try {
     }
     const [file] = await Promise.all([page.waitForEvent('download'), png.click()])
     const bytes = await readFile(await file.path())
+    assert.equal(file.suggestedFilename(), filename(data) + '.png')
     assert.equal(bytes.readUInt32BE(16), 1080)
     assert.equal(bytes.readUInt32BE(20), 1350)
     assert.equal(
@@ -173,6 +274,60 @@ try {
     }
   }
   console.log(engine, samples.length + ' copies, légendes et PNG téléchargés')
+  const variant = async (data, suffix) => {
+    const link = page.locator('.hh-scope a[download="' + filename(data) + '.png"]')
+    await link.waitFor()
+    assert.equal(await editor.inputValue(), data.text)
+    await copy.click()
+    assert.equal(await page.evaluate(() => window.copied), data.text)
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
+    const file = await readFile(await download.path())
+    assert.equal(
+      file.toString('base64'),
+      (await page.locator('.hh-scope .publication-image-stage img').getAttribute('src')).split(',')[1],
+    )
+    if (dir) {
+      const path = dir + '-variants/' + suffix
+      await mkdir(dir + '-variants', { recursive: true })
+      await download.saveAs(path + '.png')
+      await writeFile(
+        path + '.json',
+        JSON.stringify({ ...data, art: await page.evaluate(() => window.art.join(' ')) }),
+      )
+    }
+  }
+  await choose(subject, 'N05')
+  await page.getByLabel('Indicateur', { exact: true }).selectOption('Médiane brute')
+  await variant(scenario('N05', { mode: 'Médiane brute' }), 'N05-brut')
+  await page.getByLabel('Indicateur', { exact: true }).selectOption('Médiane nette')
+  await choose(subject, 'N08')
+  await year.selectOption('2004')
+  await page.getByLabel('Année de fin').selectOption('2018')
+  await variant(edition(get('N08'), 2004, 2018), 'N08-2004-2018')
+  await page.getByLabel('Année de fin').selectOption('2024')
+  for (const [code, defs] of Object.entries(scenarios)) {
+    await choose(subject, code)
+    await page.getByText('Modifier la simulation').click()
+    const first = Object.keys(defs)[0]
+    const input = page.locator('.hh-tune input').first()
+    await input.fill('')
+    assert(await copy.isDisabled())
+    const value = code === 'N06' ? '250000' : String(Number(defs[first].value) + 1)
+    await input.fill(value)
+    const o = { [first]: value }
+    if (code === 'N06') {
+      await page.getByLabel('Taux nominal annuel').fill('4,25')
+      o.nominal = '4,25'
+    }
+    await variant(scenario(code, o), code + '-bis')
+    await page.getByText('Réinitialiser la simulation').click()
+    assert.equal(await editor.inputValue(), scenario(code).text)
+  }
+  await choose(subject, get('E06').id)
+  await page.getByText('Comparer deux années').click()
+  await year.selectOption('2015')
+  await variant(edition(get('E06'), 2015, 2024, { history: true }), 'E06-2015-2024')
+  await page.getByText('Revenir à la fiche').click()
   await page.goto(url + '?sujet=bills-on-time&design=illustrated')
   await page.getByText(/E27 suspendu/).waitFor()
   assert(await copy.isDisabled())
