@@ -91,7 +91,7 @@ export function selectBank(groups, drafts, filters, today) {
       if (filters.state === 'review' && v.copyReady) return false
       if (filters.outside && v.category === 'Question dimanche') return false
       if (filters.topic && (v.topic ? v.topic !== filters.topic : !tweetThemes(v).includes(filters.topic))) return false
-      if (filters.favorite && !(v.recovered ? v.favorite : drafts[v.id]?.favorite)) return false
+      if ((filters.favorite || filters.view==='favorites') && !(v.recovered ? v.favorite : drafts[v.id]?.favorite)) return false
       if (filters.first && (!drafts[v.id]?.first || v.last_published || v.xHistory?.length)) return false
       return filterAndSortTweets([v], {}, {
         ...filters, archiveView: filters.archiveView === 'versions' ? '' : filters.archiveView,
@@ -100,8 +100,9 @@ export function selectBank(groups, drafts, filters, today) {
     })
     return variants.length ? [{...group, variants}] : []
   }).sort((a,b) => {
-    if (filters.best) {
-      const diff = bestScore(b,filters.period) - bestScore(a,filters.period)
+    if (filters.best || filters.view==='winners') {
+      const args=[filters.period,filters.view,filters.view==='winners'?filters.metric:'score']
+      const diff = bestScore(b,...args) - bestScore(a,...args)
       if (diff) return diff
     }
     return filters.sortByAge ? a.latestPublication.localeCompare(b.latestPublication)

@@ -3,16 +3,16 @@ import { normalizeText } from '../../lib/tweet-discovery.js'
 import { applyHistory, previewHistory, score } from './history.js'
 
 const labels = {add:'Ajouts',link:'Rattachements',conflict:'Conflits',skip:'Ignorés'}
-function download(items) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({schema:'local-x-1',items})], {type:'application/json'}))
+function download(items,profile) {
+  const url = URL.createObjectURL(new Blob([profile ? profile.exportRaw() : JSON.stringify({schema:'local-x-1',items})], {type:'application/json'}))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'historique-local-' + Date.now() + '.json'
+  a.download = (profile ? 'profil-local-' : 'historique-local-') + Date.now() + '.json'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(url), 30000)
 }
 
-export default function LocalHistory({items, replace, archives}) {
+export default function LocalHistory({profile,items, replace, archives}) {
   const [preview,setPreview] = useState([])
   const [previous,setPrevious] = useState(null)
   const [selected,select] = useState(new Set())
@@ -45,7 +45,7 @@ export default function LocalHistory({items, replace, archives}) {
     finally { setBusy(false) }
   }
   function apply() {
-    download(items)
+    download(items,profile)
     setPrevious(items)
     const next = applyHistory(items,preview,selected)
     replace(next)
@@ -54,12 +54,12 @@ export default function LocalHistory({items, replace, archives}) {
   }
   return <details className="tb-history">
     <summary>Historique X local · {items.length} événements chargés</summary>
-    <p>Lecture en mémoire dans cet onglet. Aucun envoi. Enregistrez le lot avant de quitter pour le rouvrir. Chaque chargement télécharge d’abord une sauvegarde de l’historique précédent.</p>
+    <p>{profile ? 'Profil local actif. Attendez la confirmation de sauvegarde avant de quitter.' : 'Sans profil, lecture en mémoire dans cet onglet. Pour conserver le lot, créez un profil avant de charger.'} Aucun envoi. « Enregistrer le lot » exporte les événements en clair. Gardez ce fichier privé. Pour restaurer un lot, prévisualisez sa sauvegarde dans une sélection vide et validez les sections voulues. Avant import, une sauvegarde est proposée au téléchargement (dernier profil chiffré enregistré ou lot précédent en clair sans profil).</p>
     <label>Prévisualiser un lot JSON <input type="file" accept=".json" onChange={inspect} disabled={busy}/></label>
     <div className="tb-flags">
       <button type="button" className="tb-chip" onClick={()=>download(items)}>Enregistrer le lot</button>
       {previous && <button className="tb-chip" disabled={busy} onClick={()=>{replace(previous,true);setPrevious(null);reset();setMessage('Historique précédent restauré.')}}>Annuler le dernier chargement</button>}
-      {!!items.length && <button className="tb-chip" disabled={busy} onClick={()=>{replace([]);setPrevious(null);reset();setMessage('Historique fermé.')}}>Fermer le lot</button>}
+      {!!items.length && !profile && <button className="tb-chip" disabled={busy} onClick={()=>{replace([]);setPrevious(null);reset();setMessage('Historique fermé.')}}>Fermer le lot</button>}
     </div>
     <p role="status">{message}</p>
     {!!preview.length && <>
@@ -87,7 +87,7 @@ export default function LocalHistory({items, replace, archives}) {
           if(e.target.checked) next.add(row.status); else next.delete(row.status)
           select(next)
         }}/> Retenir cet événement</label>}
-        <p>{labels[kind]} · {row.category} · {row.subtopic} · <a target="_blank" rel="noreferrer" href={'https://x.com/epargnantlibre/status/'+row.status}>X · {row.time} Paris</a></p>
+        <p>{row.winner && "Meilleurs · "}{row.guide && "Guide · "}{labels[kind]} · {row.category} · {row.subtopic} · <a target="_blank" rel="noreferrer" href={'https://x.com/epargnantlibre/status/'+row.status}>X · {row.time} Paris</a></p>
         <p>{row.likes ?? '—'} J’aime · {row.reposts ?? '—'} reposts · {row.replies ?? '—'} réponses · {row.impressions ?? '—'} impressions · relevé {row.measured || 'non daté'}</p>
         <p>{kind==='conflict' ? 'Divergence avec la banque ou le lot. Version locale conservée.' : row.reason}</p>
         <p className="tb-original">{row.text}</p>

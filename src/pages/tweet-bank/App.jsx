@@ -20,21 +20,40 @@ const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
 const ARCHIVES = ARCHIVED_TWEETS.map(curateTweet)
 
+import Profile from './Profile.jsx'
+
 export default function App() {
+  const [profile,change]=useState(null)
+  return <Bank key={profile?.id || 'guest'} profile={profile} change={change}/>
+}
+
+function Bank({profile,change}) {
   const [searchParams] = useSearchParams()
   const requestedCategory = searchParams.get('category')
   const [today, setToday] = useState(bankToday)
   useEffect(() => { const timer = setInterval(() => setToday(bankToday()), 60_000); return () => clearInterval(timer) }, [])
-  const [overrides, setLastPub, datesError] = useBankRecord(LAST_PUBLICATION_KEY)
-  const [drafts, setDrafts, draftsError] = useBankRecord(DRAFTS_KEY)
+  const [overrides, setLastPub, datesError] = useBankRecord(LAST_PUBLICATION_KEY,profile?.value.dates)
+  const [drafts, setDrafts, draftsError] = useBankRecord(DRAFTS_KEY,profile?.value.drafts)
   function changeDraft(id, value) { setDrafts(previous => { const next = { ...previous }; if (value) next[id] = value; else delete next[id]; return next }) }
-  const [items,setItems] = useState([])
+  const [items,setItems] = useState(profile?.value.items || [])
+  const [status,report]=useState('Profil local ouvert')
+  useEffect(()=>{
+    if (!profile || (items===profile.value.items && drafts===profile.value.drafts && overrides===profile.value.dates)) return
+    let active=true
+    report('Enregistrement…')
+    profile.save({items,drafts,dates:overrides}).then(()=>{
+      if(active) report('Profil enregistré sur cet appareil')
+    },error=>{
+      if(active) report(error.name==='Error' ? error.message : 'Échec de sauvegarde. Exportez avant de quitter.')
+    })
+    return ()=>{active=false}
+  },[profile,items,drafts,overrides])
   const [savedFilters,saveFilters] = useState(null)
   const initial = useMemo(() => [...ARCHIVES, ...Object.values(drafts).filter(d => d.question).map(d => d.question)], [drafts])
 
   const [randomId, setRandomId] = useState(null)
   const [filters, setFilters] = useState({
-    origin:'initial',
+    view:'bank', origin:'initial',
     theme: null,
     unpublished: false,
     archiveView: "",
@@ -51,7 +70,7 @@ export default function App() {
   const lastPub = useMemo(() => publicationDates(TWEETS, overrides), [TWEETS, overrides])
   const set = (patch) => { setRandomId(null); setFilters((f) => ({ ...f, ...patch })) }
   useEffect(() => {
-    setFilters(previous => ({ ...previous, origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', category: CATEGORIES.includes(requestedCategory) ? requestedCategory : null }))
+    setFilters(previous => ({ ...previous, view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', category: CATEGORIES.includes(requestedCategory) ? requestedCategory : null }))
   }, [requestedCategory])
 
   const groups = useMemo(() => groupTweetVariants(TWEETS.map(tweet => ({...tweet, topic:drafts[tweet.id]?.topic || tweet.topic, subtopic:drafts[tweet.id]?.subtopic || tweet.subtopic, copyReady:contentValidity(tweet,drafts[tweet.id],today).ready, text:drafts[tweet.id]?.text ?? tweet.text, last_published:lastPub[tweet.id] || ''}))), [TWEETS,lastPub,drafts,today])
@@ -86,9 +105,15 @@ export default function App() {
         subtitle={`${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
       />
 
-      <nav className="tb-sunday-access" aria-label="Espaces de la banque">
-        <Button type="button" variant={sunday ? 'secondary' : 'primary'} onClick={() => set({ origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: null, month: null, format: null, theme: null, search: '', hideCooldown: false })}>Toute la banque</Button>
-        <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
+      <Profile profile={profile} change={change} status={status}/>
+      <nav className="tb-flags" aria-label="Vues de la banque">
+        {Object.entries({bank:'Ma banque',winners:'Mes meilleurs tweets',guides:'Guides et classements',favorites:'Favoris'}).map(([view,label])=>
+          <button key={view} className={'tb-chip'+(!sunday && filters.view===view?' active':'')} aria-pressed={!sunday && filters.view===view}
+            onClick={()=>set({view,origin:view==='bank'?'initial':'all',metric:'likes',best:false,once:false,period:'',age:'',subtopic:'',state:'',outside:false,topic:'',favorite:false,first:false,unpublished:false,archiveView:'',category:null,month:null,format:null,theme:null,hideCooldown:false})}>{label}</button>)}
+      </nav>
+      <nav className="tb-sunday-access"  aria-label="Espaces de la banque">
+        <Button type="button" variant={sunday ? 'secondary' : 'primary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: null, month: null, format: null, theme: null, search: '', hideCooldown: false })}>Toute la banque</Button>
+        <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
       {!sunday && <section className="tb-cloud" aria-label="Mes tweets">
@@ -121,14 +146,14 @@ export default function App() {
       {draftsError && <p role="alert">La sauvegarde des brouillons est indisponible sur ce navigateur. {draftsError}</p>}
       {datesError && <p role="alert">Le suivi des dates de publication ne peut pas être enregistré. {datesError}</p>}
       <Suspense fallback={<p>Chargement des filtres…</p>}>
-        <BankFilters sunday={sunday} filters={filters} set={set} items={items} drafts={drafts} list={list} archives={initial} tweets={TWEETS} replace={(next,restore)=>{
+        <BankFilters profile={profile} sunday={sunday} filters={filters} set={set} items={items} drafts={drafts} list={list} archives={initial} tweets={TWEETS} replace={(next,restore)=>{
           setItems(next)
           if (restore && savedFilters) {
             setFilters(savedFilters)
             saveFilters(null)
           } else {
             saveFilters(filters)
-            set({origin:'initial', period:'', best:false, once:false, age:'', subtopic:''})
+            set({view:'bank', origin:'initial', period:'', best:false, once:false, age:'', subtopic:''})
           }
         }} />
       </Suspense>

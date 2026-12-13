@@ -3,6 +3,7 @@ import { notifyPublication } from '../../design-system/publicationActions.js'
 import { contentValidity, renderBankCopy, bankToday, reviewPolicy } from './validity.js'
 import { GOLD_CATEGORIES, COOLDOWN_DAYS } from './data.js'
 import { categoryLabel, publicationBadge, todayStr, isInCooldown } from './lib.js'
+import { tools,metric,matchesView } from './selection.js'
 import { score } from './history.js'
 import { THEMES, tweetThemes } from '../../lib/tweet-discovery.js'
 import Button from '../../design-system/Button'
@@ -129,9 +130,9 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
 
       {resting && <p>Disponible le {new Date(Date.parse(familyDate) + COOLDOWN_DAYS * 86400000).toLocaleDateString('fr-FR', { timeZone:'UTC' })} · repos commun aux versions</p>}
       {[20, 28].includes(tweet.id) && <p>À relire avant copie · {tweet.id === 20 ? 'satire sur la retraite' : 'opinion sur le risque immobilier'}</p>}
-      {!isQuestion && <div className="tb-flags">
+      {<div className="tb-flags">
         <label><input type="checkbox" checked={!!(tweet.recovered ? tweet.favorite : draft?.favorite)} onChange={e => changeMeta({favorite:e.target.checked})} /> Favori local</label>
-        {!lastPublished && !tweet.xHistory?.length && <label><input type="checkbox" checked={!!draft?.first} onChange={e => onDraftChange(tweet.id, {...draft, first:e.target.checked})} /> Je confirme ce texte inédit</label>}
+        {!isQuestion && !lastPublished && !tweet.xHistory?.length && <label><input type="checkbox" checked={!!draft?.first} onChange={e => onDraftChange(tweet.id, {...draft, first:e.target.checked})} /> Je confirme ce texte inédit</label>}
       </div>}
       {!isQuestion && <Classification key={tweet.id} tweet={tweet} draft={draft} save={changeMeta} />}
       {tweet.xHistory?.map(post => <p key={post.status}>
@@ -140,7 +141,16 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
         </a>
         {post.time && <span className="tb-metrics">
           {post.likes ?? '—'} J’aime · {post.reposts ?? '—'} reposts · {post.replies ?? '—'} réponses · {post.impressions ?? '—'} impressions
+           · {post.bookmarks ?? '—'} signets
+          {metric(post,'engagement')!=null && <> · {metric(post,'engagement').toFixed(2)} % {post.impressions<100 && '(faible audience)'}</>}
           <br/>Score {score(post) ?? '—'} · relevé {post.measured ? frenchDate(post.measured) : 'non daté'}
+        </span>}
+        {(post.winner || matchesView(post,'guides')) && <span className="tb-selection">
+          <strong>Sélectionné · {post.winner && 'Succès historique '}{matchesView(post,'guides') && 'Guide complémentaire'}{tweet.recovered ? ' · À confirmer' : ' · Rattaché'}</strong>
+          <br/>{post.reason}
+          {post.checked && <><br/>Dernier contrôle le {frenchDate(post.checked)} · Mise à jour non validée</>}
+          {post.update && <><br/>À actualiser · {post.update}</>}
+          {Object.hasOwn(tools,post.tool) && <><br/><a href={import.meta.env.BASE_URL+tools[post.tool][1]}>{tools[post.tool][0]} ↗</a></>}
         </span>}
       </p>)}
       {tweet.xHistory?.filter(post=>post.archivedText && post.archivedText!==tweet.text).map(post=>

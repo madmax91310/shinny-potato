@@ -1,7 +1,8 @@
+import { relevant,metric } from './selection.js'
 // The file is a local overlay. No archive, draft, preference or date is overwritten.
 const validDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)) &&
   new Date(d).toISOString().slice(0,10) === d
-const counts = ['likes','reposts','replies','impressions']
+const counts = ['likes','reposts','replies','impressions','bookmarks']
 export const score = e => e?.likes == null || e.reposts == null ? null : e.likes + e.reposts
 export const uniquePosts = rows => [...new Map(rows.map(e => [e.status,e])).values()]
 
@@ -25,8 +26,9 @@ export function previewHistory(file, current, archives) {
       (row.measured != null && !validDay(row.measured)) ||
       counts.some(k => row[k] != null && (!Number.isSafeInteger(row[k]) || row[k]<0)) ||
       ['text','reason','category','topic','format','subtopic'].some(k => typeof row[k] !== 'string') ||
-      ['suggested','initialDetail'].some(k=>row[k]!=null && typeof row[k]!=='string') ||
-      (row.favorite != null && typeof row.favorite !== 'boolean') ||
+      ['suggested','initialDetail','tool','coverage','update','criterion','interest'].some(k=>row[k]!=null && typeof row[k]!=='string') ||
+      ['winner','guide','favorite'].some(k=>row[k]!=null && typeof row[k]!=='boolean') ||
+      (row.checked!=null && !validDay(row.checked)) ||
       !row.text.trim() || row.text.length > 32000 || !['add','link','skip'].includes(row.action) ||
       !Array.isArray(row.targets) || !row.targets.every(k => typeof k === 'string') ||
       [row.family,row.series].some(id=>id!=null && (typeof id!=='string' || !/^\d{18,20}$/.test(id))))
@@ -60,8 +62,8 @@ export function enrichBank(archives, items, origin) {
   const initial = archives.map(a => !a.xHistory ? a : ({...a, xHistory:a.xHistory.map(p => {
     const post = stats.get(p.status)
     if (!post?.targets.includes(String(a.id))) return p
-    const {time,likes,reposts,replies,impressions,measured,text} = post
-    return {...p,time,likes,reposts,replies,impressions,measured,archivedText:text}
+    const {time,likes,reposts,replies,impressions,measured,text,bookmarks,winner,guide,reason,tool,coverage,checked,update,format} = post
+    return {...p,time,likes,reposts,replies,impressions,measured,bookmarks,winner,guide,reason,tool,coverage,checked,update,format,archivedText:text}
   })}))
   if (origin === 'initial') return initial
   const byVersion = new Map()
@@ -87,16 +89,17 @@ export function enrichBank(archives, items, origin) {
 
 export function historyMatch(v, filters) {
   const posts = uniquePosts(v.xHistory || [])
+  if (filters.state==='confirm' && !v.recovered) return false
   if (filters.once && posts.length !== 1) return false
   if (filters.subtopic && v.subtopic !== filters.subtopic) return false
-  if (filters.period || filters.best) {
-    return posts.some(p => (!filters.period || p.date.startsWith(filters.period)) &&
-      (!filters.best || score(p) !== null))
+  if (filters.period || filters.best || ['guides','winners'].includes(filters.view) || ['update','confirm','selected'].includes(filters.state)) {
+    return relevant(posts,filters).some(p => filters.view==='winners' ? metric(p,filters.metric)!==null :
+      !filters.best || score(p)!==null)
   }
   return true
 }
 
-export function bestScore(g, period) {
-  return Math.max(-1,...g.variants.flatMap(v => (v.xHistory || [])
-    .filter(p=>!period || p.date.startsWith(period)).map(p=>score(p) ?? -1)))
+export function bestScore(g, period, view, key) {
+  return Math.max(-1,...g.variants.flatMap(v => relevant(v.xHistory || [],{period,view})
+    .map(p=>metric(p,key) ?? -1)))
 }
