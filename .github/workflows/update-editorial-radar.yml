@@ -18,6 +18,7 @@ on:
       - 'scripts/test-radar-safety.mjs'
       - 'scripts/test-radar-lot1.mjs'
       - 'scripts/fixtures/radar-lot1/**'
+      - 'scripts/radar-lot2/**'
       - 'src/lib/radar-output.js'
       - 'scripts/lib/radar-state-codec.mjs'
       - 'scripts/test-radar-state-codec.mjs'
@@ -110,6 +111,7 @@ jobs:
       - run: python -m unittest discover -s scripts -p 'test_dws_reconciliation.py'
       - run: node scripts/test-dws-reconciliation.mjs
       - run: node scripts/test-editorial-radar.mjs
+      - run: node scripts/radar-lot2/test.mjs
       - run: node scripts/test-radar-state-codec.mjs
       - run: node scripts/test-radar-editorial.mjs
       - run: node scripts/test-radar-publications.mjs
