@@ -2035,6 +2035,12 @@
     "question": "Vous regardez d’abord le dividende versé ou la performance totale de votre placement ?"
   },
   "IE00BM8R0J59": {
+    "swapReview": {
+      "source": "https://globalxetfs.eu/funds/qyld/",
+      "checkedAt": "2026-12-13",
+      "sha256": "8a5cab60ffeec1e68fb2928b21c2e213156faae994b9e4be5eeb6f76d5f3b78f",
+      "warning": "Global X indique un taux de swap négatif. Vérifiez sa convention avant de le rapprocher des frais courants."
+    },
     "angle": "Que cédez-vous en échange des primes de {ticker} ? La vente d’options limite la hausse que vous pouvez capter sur le Nasdaq-100. Une forte baisse reste possible.",
     "title": "Nasdaq-100 et options",
     "family": "chip",
@@ -2262,6 +2268,13 @@
     "question": "Vous envisageriez une place pour l’argent à côté de l’or ?"
   },
   "IE00BD6FTQ80": {
+    "swapReview": {
+      "asOf": "2026-10-31",
+      "annualPct": 0.15,
+      "source": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE00BD6FTQ80_factsheet_en.pdf",
+      "checkedAt": "2026-12-13",
+      "sha256": "9ba79402a1dee1d139140b53eba94b36df2fd75dd57c2f5ccc5f360614288e71"
+    },
     "angle": "Dans un panier de matières premières, chaque contrat arrive à échéance. Le coût de son remplacement peut varier fortement entre énergie et agriculture.",
     "title": "Matières premières",
     "family": "basket",

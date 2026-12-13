@@ -180,6 +180,10 @@ function EtfWorkspace({ search }) {
     return false
   }
   const model = useMemo(()=>publication(currentEtf,listing,new Date(day)),[currentEtf,listing,day])
+  const reviewNote = model.reservations?.length>0 && <p className="es-disclaimer" role="note">
+    {model.reservations.join(' ')}
+    {model.swapSource && <> <a href={model.swapSource} target="_blank" rel="noreferrer">Source du swap</a></>}
+  </p>
   const blocked = Boolean(model.blocked)
   const postText = model.long
   const exportKey = JSON.stringify([day,currentId,effectiveCurrency,listing?.mic,listing?.ticker,listing?.currency])
@@ -283,7 +287,7 @@ function EtfWorkspace({ search }) {
             {performanceHref && <Button as={Link} to={performanceHref} variant="secondary">Voir sa performance</Button>}
           </div>
           {!blocked && <p className="es-date">{model.note}</p>}
-          {!blocked && model.reservations.length>0 && <p className="es-disclaimer">{model.reservations.join(' ')}</p>}
+          {reviewNote}
           <SupportAlternatives key={currentId} etf={currentEtf} onSelect={selectETF} />
           {imageError && <p role="alert" className="es-disclaimer">{imageError}</p>}
         </section>
@@ -291,7 +295,7 @@ function EtfWorkspace({ search }) {
           <div className="es-preview-heading"><h2>Aperçu de la publication</h2></div>
           {blocked ? <p role="alert">{model.blocked}</p> : <article className="es-card" data-isin={currentEtf.isin} data-currency={effectiveCurrency}>
             <p className="es-date">{model.note}</p>
-            {model.reservations.length>0 && <p className="es-disclaimer" role="note">{model.reservations.join(' ')}</p>}
+            {reviewNote}
             <div className="es-post-text">{postText}</div>
             <p>{Array.from(postText).length.toLocaleString('fr-FR')} caractères · Publication longue</p>
             <EtfDetails key={exportKey} model={model} />

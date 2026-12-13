@@ -56,3 +56,12 @@ for(let step=0;step<6;step++){
   assert.deepEqual(run(),m)
 }
 console.log('Six clôtures de novembre à avril, limites par champ, conflits et reprise OK')
+for(const isin of ['IE00BD6FTQ80','IE00BM8R0J59']){
+  const share=getPresentationCopy(ETFS.find(x=>x.isin===isin))
+  const model=publication(share,share.listing,new Date('2026-12-13T12:00Z'))
+  if(!model.blocked && !share.swapFee){
+    assert.equal(model.long.includes('0,15 % par an pour le swap'),isin==='IE00BD6FTQ80')
+    assert.ok(model.reservations.some(r=>r.includes('swap')))
+    assert.ok(!model.long.includes('-0,02 % par an'))
+  }
+}

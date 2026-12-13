@@ -151,7 +151,12 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
       .replaceAll('dans un PEA','dans un portefeuille').replaceAll('Dans un PEA','Dans un portefeuille')
       .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent')
   }
+  const review=!e.swapFee && item.swapReview
+  const swapDetail=review && review.source.startsWith('https://') && review.sha256 &&
+    recent(review.checkedAt,now,93) && recent(review.asOf,now,93) && Number.isFinite(review.annualPct)
+      ? 'Le fonds paie aussi '+pct(review.annualPct)+' par an pour le swap (fiche du '+date(review.asOf)+').' : ''
   const reservations=[
+    review && (swapDetail || (recent(review.checkedAt,now,93) && review.warning) || 'Frais de swap distincts à revérifier auprès de l’émetteur.'),
     pea==='PEA à vérifier' && (d.pea?.conflict?'PEA à vérifier, preuves contradictoires.':
       d.pea?'PEA à vérifier, preuve expirée ou à revoir.':'PEA à vérifier, aucune déclaration explicite de l’émetteur pour cette part.'),
     adjusted && 'Cours de marché ajustés, distincts de la valeur liquidative. Série '+listingSource+' en '+sourceCurrency+'.',
@@ -161,7 +166,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     !assets && 'Encours non vérifiable.',
   ].filter(Boolean)
   const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
-    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+' de frais annuels',
+    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+(review?' de frais courants annuels':' de frais annuels'),
+      swapDetail,
       e.swapFee && 'Frais de swap distincts : '+e.swapFee,
       '🔄 '+distribution+(method==='Synthétique'?' · Réplication synthétique':''),
       pea!=='PEA à vérifier' && (pea==='PEA éligible'?'🏦 Éligible au PEA ✅':'🏦 Hors PEA')].filter(Boolean).join('\n'),
@@ -169,6 +175,6 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     e.currencyHedge==='Couverture de change' && 'La couverture limite une partie du risque de change.',
     reference,annual,
     '⚠️ '+adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
-  return {period,note,reservations,dividend,basket,factsDate:date(d.checkedAt),
+  return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),
     peaUrl:pea!=='PEA à vérifier' && d.pea.source,peaEvidence:pea!=='PEA à vérifier' && issuer+' · '+d.pea.reason+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }
