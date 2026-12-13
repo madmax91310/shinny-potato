@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {choose} from './card-selection.mjs'
 import {getFicheLexiqueText} from '../src/pages/tweet-midi/data/ficheLexique.js'
 import {brokerTariffCopy, BROKER_TARIFFS} from '../src/data/broker-tariffs.js'
-import {brokerShortCopy} from '../src/pages/broker-comparator/shortCopy.js'
+import {brokerDuel} from '../src/pages/broker-comparator/duelText.js'
 const base='http://127.0.0.1:4311/shinny-potato'
 const server=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4311','--strictPort'],{stdio:'pipe'})
 let serverOutput=''
@@ -28,11 +28,20 @@ try {
   await page.waitForFunction(expected=>Array.from(document.querySelectorAll('pre')).some(e=>e.textContent.trim()===expected.trim()),expected)
  }
  await page.goto(base+'/comparatif-courtiers')
+ await page.locator('.bc-broker-select input:checked').first().waitFor({state:'attached'})
  for (const id of Object.keys(BROKER_TARIFFS)) {
   const selected=await page.locator('.bc-broker-select input:checked').evaluateAll(inputs=>inputs.map(input=>input.id))
   for(const checkbox of selected)await page.locator('#'+checkbox).uncheck()
-  await page.locator('#chk-'+id).check();await page.locator('#chk-'+(id==='tr'?'xtb':'tr')).check()
-  await page.waitForFunction(fees=>Array.from(document.querySelectorAll('textarea')).some(e=>e.value.includes(fees)),brokerShortCopy(id).frais)
+  const other=id==='tr'?'xtb':'tr'
+  await page.locator('#chk-'+id).check()
+  await page.locator('#chk-'+other).check()
+  const {text,blocks}=brokerDuel([id,other])
+  const tweet=page.locator('.bc-tweet-textarea')
+  assert.equal(await tweet.inputValue(),text)
+  const key={tr:'minimum',xtb:'threshold',fortuneo:'threshold',saxo:'minimum',caidf:'small',bd:'fee0',ibkr:'fixedMinimum',bourso:'minimum'}[id]
+  const price=BROKER_TARIFFS[id].values[key].toLocaleString('fr-FR').replaceAll('\u202f',' ')
+  assert((await tweet.inputValue()).split('🇫🇷 ')[1].split('\n')[1].includes(price))
+  assert.equal(await page.locator('.bc-scope .workspace-actions button').first().isDisabled(),blocks.length>0)
   assert(await page.locator('.bc-resume').filter({hasText:brokerTariffCopy(id).resume}).count())
  }
  await page.setViewportSize({width:390,height:844})
