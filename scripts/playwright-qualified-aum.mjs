@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import {spawn}from'node:child_process'
 import {chromium}from'playwright'
 import {ETFS}from'../src/data/etf-cards.js'
-import {buildText}from'../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import {getPresentationCopy}from'../src/pages/etf-sheets/editorial.js'
 import {AUTOMATED_ETF}from'../src/data/automated-etf.js'
 const ids=JSON.parse(await fs.readFile('scripts/fixtures/qualified-aum-retention.json','utf8')).pairs.map(r=>r.isin)
@@ -28,9 +28,9 @@ try{
    const copy=getPresentationCopy(etf)
    await page.waitForFunction(isin=>document.querySelector('.es-card .es-facts')?.textContent.includes(isin),isin)
    await page.locator('.es-details summary').click()
-   assert((await page.locator('.es-details').innerText()).includes(copy.aum))
+   assert((await page.locator('.es-details').innerText()).includes(publication(copy).assets.value))
    await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
-   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),buildText(etf))
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).short)
    let png=false
    if(['IE00BYZK4776','IE00B1XNHC34'].includes(isin)){
     await page.evaluate(()=>{window.__drawn=[]})
@@ -38,7 +38,7 @@ try{
     const body=await fs.readFile(`${out}/${isin}-${width}.png`);assert.equal(body.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert(body.length>10000)
     const drawn=await page.evaluate(()=>window.__drawn.join('\n'))
     await fs.writeFile(`${out}/${isin}-${width}-drawn.json`,JSON.stringify({aum:copy.aum,drawn}))
-    const amount=AUTOMATED_ETF[isin].aum,expected=Math.round(amount.amount/1e6).toLocaleString('fr-FR')+' M'+({USD:'$',EUR:'€'}[amount.currency]);
+    const amount=AUTOMATED_ETF[isin].aum,expected=(amount.amount/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M '+amount.currency;
     assert(drawn.includes(isin));assert(drawn.replace(/\s/gu,'').includes(expected.replace(/\s/gu,'')),'Current numeric AUM, with the existing image rounding');assert(drawn.includes(amount.asOf.split('-').reverse().join('/')),'Observation date stays visible')
     png=true
    }

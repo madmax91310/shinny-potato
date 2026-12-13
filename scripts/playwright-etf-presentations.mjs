@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { ETFS } from '../src/data/etf-cards.js'
-import { buildText } from '../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
 const base=process.env.ETF_REVIEW_URL ?? 'http://localhost:4173/shinny-potato'
 const artifacts=process.env.ETF_REVIEW_ARTIFACTS ?? '/tmp/etf-presentation-browser'
@@ -28,14 +28,17 @@ try {
   await page.waitForFunction(isin=>document.querySelector('.es-card .es-facts')?.textContent.includes(isin),etf.isin)
   const copy=getPresentationCopy(etf),card=page.locator('.es-card')
   const preview=await card.locator('.es-post-text').textContent()
-  assert.equal(preview,buildText(etf),etf.id+': aperçu égal au texte généré')
+  assert.equal(preview,publication(getPresentationCopy(etf)).short,etf.id+': aperçu égal au texte généré')
   await card.locator('summary').click()
   const content=await card.innerText()
-  assert(content.includes(copy.whatIs),etf.id+': composition réellement affichée')
-  assert(content.includes(copy.whatToKnow),etf.id+': vigilance affichée')
+  const model=publication(copy)
+  assert(content.includes(model.history),etf.id)
+  if(model.composition)assert(content.includes(model.composition),etf.id)
   assert(content.includes('Pas un conseil financier.'),etf.id)
-  if(copy.positions)assert(content.includes(copy.positions),etf.id)
-  assert(content.includes(copy.aum),etf.id)
+  if(model.assets)assert(content.includes(model.assets.value),etf.id)
+  await card.getByText('Texte long',{exact:true}).click()
+  assert.equal(await card.locator('.es-post-text').textContent(),model.long)
+  await card.getByText('Tweet court',{exact:true}).click()
   await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
   const copied=await page.evaluate(()=>navigator.clipboard.readText())
   assert.equal(copied,preview,etf.id+': copie égale à l’aperçu')
@@ -49,7 +52,7 @@ try {
    await download.saveAs(artifacts+'/'+download.suggestedFilename())
    const drawn=await page.evaluate(()=>window.__canvasText.join('\n'))
    assert(drawn.includes(etf.isin),etf.id+': identité PNG')
-   if(/^(Part|Fonds)\s*:/.test(copy.aum))assert(drawn.includes(copy.aum.startsWith('Part')?'Encours de la part':'Encours du fonds'),etf.id+': périmètre PNG')
+   if(/^(Part|Fonds)\s*:/.test(copy.aum))assert(drawn.includes(copy.aum.startsWith('Part')?'Encours · Part':'Encours · Fonds'),etf.id+': périmètre PNG')
    exports.push({id:etf.id,png:true})
    if(etf.id==='blockchain') await card.screenshot({path:artifacts+'/blockchain-desktop.png'})
   }
@@ -67,7 +70,7 @@ try {
   assert(!overflow,id+': débordement horizontal mobile')
   await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('.es-post-text').textContent())
-  assert.equal(await page.locator('.es-post-text').textContent(),buildText(etf))
+  assert.equal(await page.locator('.es-post-text').textContent(),publication(getPresentationCopy(etf)).short)
   const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Télécharger l’image',exact:true}).click();const download=await pending
   assert.equal(await download.failure(),null)
   exports.push({id,mobile:true,png:true})

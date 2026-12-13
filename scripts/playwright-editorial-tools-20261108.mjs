@@ -1,3 +1,4 @@
+import {getPresentationCopy} from '../src/pages/etf-sheets/editorial.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
@@ -6,7 +7,7 @@ import {TWEETS} from '../src/pages/tweet-bank/data.js'
 import {curateTweet,groupTweetVariants} from '../src/lib/tweet-discovery.js'
 import {contentValidity,bankToday} from '../src/pages/tweet-bank/validity.js'
 import {ETFS} from '../src/data/etf-cards.js'
-import {buildText} from '../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import {buildAnniversaireText} from '../src/pages/tweet-midi/engines/anniversaire.js'
 import {choose} from './card-selection.mjs'
 const base=process.env.TEST_BASE_URL ?? 'http://127.0.0.1:4449/shinny-potato'
@@ -83,7 +84,7 @@ try {
    await page.goto(base+'/fiches-etf?isin='+etf.isin,{waitUntil:'networkidle'})
    const preview=page.getByRole('button',{name:'Aperçu',exact:true});if(await preview.isVisible())await preview.click()
    await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
-   assert.equal(await page.evaluate(()=>window.__copy),buildText(etf))
+   assert.equal(await page.evaluate(()=>window.__copy),publication(getPresentationCopy(etf)).short)
    await page.getByRole('tab',{name:'Image',exact:true}).click()
    results.push(await download(page,page.getByRole('button',{name:'Télécharger l’image',exact:true}),page.locator('.studio-preview img'),`etf-${etf.id}-${width}`))
    await page.screenshot({path:`${out}/preview-etf-${etf.id}-${width}.png`})

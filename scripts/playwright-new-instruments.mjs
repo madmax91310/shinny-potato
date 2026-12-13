@@ -1,3 +1,4 @@
+import {getPresentationCopy} from '../src/pages/etf-sheets/editorial.js'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -9,7 +10,7 @@ import COMPARISONS from '../src/data/new-instrument-comparisons.json' with {type
 import {ASSETS as CALCULATOR_ASSETS} from '../src/data/calculator-history.js'
 import {ETFS} from '../src/data/etf-cards.js'
 import {getInstrumentListings} from '../src/data/instrument-listings.js'
-import {buildText} from '../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import {QUALIFIED_FUND_CALENDARS} from '../src/data/qualified-annual-calendars.js'
 import {ASSETS as PERFORMANCE,performanceBasis} from '../src/pages/tweet-midi/data/performanceHistory.js'
 const port=4401,base=`http://127.0.0.1:${port}/shinny-potato/`,out='test-artifacts/new-instruments'
@@ -37,7 +38,7 @@ try{
    const etf=ETFS.find(e=>e.isin===identity.isin),picker=page.locator('#es-etf-select');await part(page,'Réglages')
    for(const query of [etf.name,etf.isin,...new Set(getInstrumentListings(etf.isin).map(l=>l.ticker))]){await search(picker,query);assert(await picker.locator(`[data-option][data-value="${etf.id}"]`).count(),query)}
    await choose(picker,etf.id);await part(page,'Aperçu');await tab(page,'Texte');assert((await page.locator('.es-card').innerText()).includes(etf.isin))
-   await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),buildText(etf))
+   await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).short)
    const image=await preview(page);await tab(page,'Texte');await png(page,page.getByRole('button',{name:'Télécharger l’image',exact:true}),`${etf.isin}-sheet-${width}`,image)
    await layout(page,etf.isin+' sheet '+width)
    if(['IE00BSKRJX20','IE00BZ6V7883'].includes(etf.isin))await page.screenshot({path:`${out}/${etf.isin}-${width}-page.png`,fullPage:true})

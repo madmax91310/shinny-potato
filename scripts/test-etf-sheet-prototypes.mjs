@@ -1,29 +1,50 @@
 import assert from 'node:assert/strict'
 import twitter from 'twitter-text'
-import { prototype } from '../src/pages/etf-sheets/prototypes.js'
+import { ETFS, ETF_PUBLICATION_DATA } from '../src/pages/etf-sheets/records.js'
+import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
+import { publication,ranking,recent } from '../src/pages/etf-sheets/publication.js'
+import { annualPerformanceCurrencies } from '../src/data/annual-performance-currency.js'
 
-// Jeux synthétiques figés. Une prochaine collecte ne doit pas faire échouer la CI.
-const examples = [
-  ['FR001400U5Q4','index',['US0378331005','US5949181045','US67066G1040'],[5.979033,3.756546,3.537],'13,27 %'],
-  ['FR0013412012','index',['TW0002330008','KR7005930003','KR7000660001'],[19.202288,7.853377,6.405181],'33,46 %'],
-  ['FR0010527275','fund',['US26614N2018','FR0000124141','US0304201033'],[4.014743,4.008931,3.963],'11,99 %'],
-  ['LU3180074463','fund',['DE0007164600','NL0010273215','DE000BAY0017'],[8.370283,6.395453,4.07],'18,84 %'],
-]
-for (const [isin,basis,ids,weights,total] of examples) {
-  const rows = ids.map((id,i)=>({isin:id,weightPct:weights[i]}))
-  const h = {basis,sourceUrl:'https://example.org',asOf:'2026-12-09',rows}
-  const sample = prototype({isin},h,'B')
-  assert.equal(sample.total,total)
-  assert(twitter.parseTweet(sample.text).valid)
-  assert(sample.text.includes(isin))
-  assert.doesNotMatch(sample.text,/ci-dessous|undefined|NaN/)
-  assert.equal(Boolean(prototype({isin},h,'A')),isin==='FR001400U5Q4')
-  assert.equal(prototype({isin},h,'ref'),undefined)
-  assert.equal(prototype({isin,performanceCurrency:'USD'},h,'B'),undefined)
-  for(const diff of [{basis:basis==='fund'?'index':'fund'},{sourceUrl:''},{asOf:'2026-12-10'},
-    {rows:rows.slice(1)},{rows:rows.toReversed()},{rows:[rows[0],rows[0],rows[2]]},
-    ...[NaN,Infinity,-1,110].map(weightPct=>({rows:[{...rows[0],weightPct},...rows.slice(1)]}))]){
-    assert.equal(prototype({isin},{...h,...diff},'B'),undefined)
+const now=new Date('2026-12-13T23:59Z')
+const rows=[5.979033,3.756546,3.536549,2,1,.6,.4,.3].map((weightPct,i)=>({name:'Ligne '+i,weightPct,isin:'test'+i}))
+const h={rows,basis:'index',asOf:'2026-12-09'}
+const rank=diff=>ranking({...h,...diff},'Synthetic',now,true)
+assert.equal(rank({}).weight.toFixed(2),'13.27')
+assert.equal(rank({rows:[{...rows[0],name:'Ligne A'},...rows.slice(1)]}).rows[0].name,'Ligne A')
+for(const diff of [{partial:true},{ranked:false},{rows:rows.slice(0,3)},{rows:rows.toReversed()},{basis:'fund'},
+  {asOf:'2026-02-29'},{asOf:'2026-12-14'},{asOf:'2026-09-01'},{rows:[rows[0],rows[0],...rows.slice(2)]},
+  ...[NaN,Infinity,-1,110].map(weightPct=>({rows:[{...rows[0],weightPct},...rows.slice(1)]}))])assert.equal(rank(diff),undefined)
+assert.equal(recent(null,now,62),false)
+assert.equal(ranking(h,'Physical',now,false),undefined)
+const e=getPresentationCopy(ETFS.find(x=>x.isin==='FR0013412012'))
+const data={...ETF_PUBLICATION_DATA[e.isin],holdings:h,checkedAt:h.asOf,listings:[{...e.listing,checkedAt:h.asOf,sourced:true}]}
+const make=(diff,when=now)=>publication(e,e.listing,when,{...data,...diff})
+assert.match(make({}).short,/0,6 point/)
+assert.match(make({holdings:{...h,rows:[{...rows[0],weightPct:25},...rows.slice(1)]}}).short,/2,5 point/)
+assert(!make({holdings:null}).short.includes('10 %'))
+assert(make({sourced:false}).blocked)
+assert(make({checkedAt:'2026-01-01'}).blocked)
+assert.equal(make({aum:{...data.aum,asOf:'2025-11-30'}}).assets,null)
+assert.equal(make({inception:'2026-05-01'},new Date('2027-01-01')).heading,'Aucune année civile complète')
+assert.equal(make({inception:'2026-05-01'},new Date('2027-01-01')).entries.length,0)
+assert.equal(make({structure:'Physical'}).method,'Physique')
+let variants=0
+const intros=new Set()
+for (const source of ETFS) {
+  const d=ETF_PUBLICATION_DATA[source.isin]
+  for(const performanceCurrency of ['native',...annualPerformanceCurrencies(d.performance)]) {
+    const etf=getPresentationCopy({...source,performanceCurrency})
+    for(const l of d.listings) {
+      const m=publication(etf,l)
+      assert(!m.blocked,source.isin+' '+m.blocked)
+      assert(twitter.parseTweet(m.short).valid,m.short)
+      assert(m.short.includes(source.isin)&&m.long.includes(l.exchange)&&m.long.includes(l.ticker))
+      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|toi|tes|ta)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
+      if(performanceCurrency!=='native' && m.entries.length)assert(m.heading.includes(performanceCurrency))
+      if (performanceCurrency==='native') intros.add(m.short.split('\n')[0])
+      variants++
+    }
   }
 }
-console.log('4 jeux synthétiques : portée, dates, identités, sommes avant arrondi, devises et longueur X validées.')
+assert.equal(intros.size,ETFS.length)
+console.log(ETFS.length,'angles distincts,',variants,'variantes, contrôles de publication et simulations validés')

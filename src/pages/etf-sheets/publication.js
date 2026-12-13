@@ -1,0 +1,106 @@
+import angles from './angles.json' with {type:'json'}
+import { ETF_PUBLICATION_DATA } from './records.js'
+import { getAnnualPerformance, performanceEntries } from './annualPerformance.js'
+import { holdingName } from './presentationDetails.js'
+import { holdingConcentration } from '../../data/exposure-observations.js'
+import { frenchCharacteristic } from '../../data/french-characteristics.js'
+
+export const number = n => n.toLocaleString('fr-FR',{maximumFractionDigits:2})
+export const pct = n => number(n)+' %'
+const date = d => d.split('-').reverse().join('/')
+const iso = s => s?.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3').replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')
+const signed = n => (n>0?'+':'')+pct(n)
+
+export function recent(day, now, limit) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day))) return false
+  const age = Date.parse(now.toISOString().slice(0,10))-Date.parse(day)
+  return new Date(day).toISOString().startsWith(day) && age>=0 && age<=limit*86400000
+}
+
+export function ranking(h, structure, now, sourced) {
+  if (!sourced || !structure || !recent(h?.asOf,now,62) || !Array.isArray(h.rows)) return
+  if (h.basis==='fund' && /swap|synth|indirect|hybrid/i.test(structure)) return
+  if (h.complete===false && !h.topCompaniesCertified || h.partial || h.ranked===false) return
+  if (h.rows.length<8 && !h.complete && !h.ranked) return
+  const ids = h.rows.map(r => r.isin || r.name?.trim().toUpperCase())
+  if (new Set(ids).size!==ids.length || h.rows.some(r=>!r.name || r.weightPct<0)) return
+  if (h.rows.some((r,i)=>i && r.weightPct>h.rows[i-1].weightPct) && !h.complete) return
+  const valid = holdingConcentration({holdings:h})
+  if (!valid || valid.top.some(r=>/futur(e|s)|contract|swap|option|liquidit|^other|forward|collateral/i.test(r.name))) return
+  if (!h.complete && valid.top.some((r,i)=>r!==h.rows[i])) return
+  const rows = [...h.rows].sort((a,b)=>b.weightPct-a.weightPct).slice(0,5).map(r=>({...r,label:holdingName(r.name.replace(/^TAIWAN SEMICONDUCTOR MANUFAC$/i,'TAIWAN SEMICONDUCTOR MANUFACTURING'))}))
+  return {...valid,rows,companies:h.topCompaniesCertified===true}
+}
+
+function story(item,rank,d,now) {
+  if (item.lens==='stress' && rank?.basis==='index') {
+    const first=rank.rows[0]
+    return `Que changerait une baisse de 10 % de ${first.label} ? Avec ${pct(first.weightPct)} de l’indice au ${date(rank.asOf)}, cette ligne lui ferait perdre environ ${number(first.weightPct/10)} point, toutes choses égales par ailleurs.`
+  }
+  if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
+    const matches=rank.rows.slice(0,3).filter(r=>r.isin && d.peer.rows.some(x=>x.isin===r.isin))
+    if (matches.length===3) return `Vous avez déjà un MSCI World ? Ajouter le Nasdaq-100 renforce ${matches[0].label}, ${matches[1].label} et ${matches[2].label}. Au ${date(rank.asOf)}, ces trois titres pèsent ${pct(rank.weight)} du World. Les émergents en restent absents.`
+  }
+  if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
+    const [a,b]=d.sectors.rows
+    if (a && b) return `Que recouvre l’autonomie européenne ? Au ${date(d.sectors.asOf)}, le fonds consacre ${pct(a.weightPct)} au secteur « ${frenchCharacteristic(a.name)} » et ${pct(b.weightPct)} au secteur « ${frenchCharacteristic(b.name)} ». Une commande publique ne garantit pas une marge.`
+  }
+  return item.angle
+}
+
+export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION_DATA[e.isin]) {
+  const item=angles[e.isin]
+  const place=d?.listings?.find(x=>x.mic===listing?.mic && x.ticker===listing?.ticker && x.currency===listing?.currency)
+  const blocked = !item || !e.name || !d?.sourced || !d.structure || !e.ter || !e.isin || !e.replicationMethod || !e.distribution || !Number.isFinite(d.fee)
+    ? 'Identité, frais ou structure à confirmer auprès de l’émetteur.'
+    : !recent(d.checkedAt,now,93) ? 'Actualisez les caractéristiques auprès de l’émetteur.'
+    : !place?.sourced || !recent(place.checkedAt,now,93) ? 'Choisissez une cotation vérifiée depuis moins de 94 jours.' : ''
+  if (blocked) return {blocked}
+  const rank=ranking(d.holdings,d.structure,now,d.sourced)
+  const scope=rank?.basis==='index'?'de l’indice':'du fonds'
+  const type=rank?.companies?'entreprises':e.category==='Multi-actifs'?'fonds sous-jacents':e.category==='Obligataires'?'lignes obligataires':'lignes'
+  const benchmark=(d.benchmark || '').replace('LMBA Gold Price','LBMA Gold Price').replace(/<[^>]*>/g,'').trim()
+  const launch=iso(d.inception || item.launch)
+  const series=getAnnualPerformance(e)
+  const entries=series ? performanceEntries(series,now).filter(r=>r.asOf ? recent(r.asOf,now,62) : !launch || launch<=r.label+'-01-01') : []
+  const firstYear=launch && Number(launch.slice(0,4))+(launch.endsWith('01-01')?0:1)
+  const noHistory=firstYear && firstYear>=now.getUTCFullYear()?'Aucune année civile complète':'Historique annuel indisponible'
+  const income=/\b(ETP|ETC)\b/.test(e.name) || e.category.includes('premières') && !e.name.includes('ETF') ? 'Produit · variation nette de frais' : series?.sourceKind==='adjusted-market-price'?'Cours ajusté · revenus réinvestis':/income|reinvest|total return/i.test(series?.method)?'Part · revenus réinvestis':'Performance de la part'
+  const heading=entries.length ? [income,series.currency,series.currencyMethod==='ecb'?'conversion BCE':'',entries[0].asOf && 'au '+date(entries[0].asOf)].filter(Boolean).join(' · ') : noHistory
+  const a=d.aum
+  const assets=recent(a?.asOf,now,62) && Number.isFinite(a.amount) && a.amount>0 && ['share-class','fund'].includes(a.scope) && a.currency
+    ? {value:(a.amount<1e6?number(a.amount)+' ':number(a.amount/1e6)+' M ')+a.currency,label:(a.scope==='fund'?'Fonds':'Part')+' au '+date(a.asOf)} : null
+  const pea=recent(item.peaDate,now,62) && e.pea===true ? 'PEA éligible' : d.pea?.issuer && recent(d.pea.checkedAt,now,93) && typeof d.pea.eligible==='boolean' ? (d.pea.eligible?'PEA éligible':'Hors PEA') : 'PEA à vérifier'
+  const method=/gestion active/i.test(d.structure)?'Gestion active':/hybrid/i.test(d.structure)?'Hybride':/swap|synth|indirect/i.test(d.structure)?'Synthétique':/metal/i.test(d.structure)?'Métal physique':/phys/i.test(d.structure)?'Physique':frenchCharacteristic(d.structure)
+  const fee=e.ter.replace(/\s*%$/,' %')
+  const payment=item.dividend
+  const paidYear=payment?.date.slice(0,4)
+  const paidReturn=payment && entries.find(x=>x.label===paidYear)
+  const intro=payment && paidReturn && series.currency===payment.currency && /income reinvested/.test(series.method)
+    ? `Faut-il ajouter les ${number(payment.perShare)} € versés par part le ${date(payment.date)} aux ${signed(paidReturn.value)} de ${paidYear} ? Le calcul réinvestit déjà le dividende. Vous achetez des sociétés liées à l’eau. Le prochain versement peut changer.`
+    : story(item,rank,d,now)
+  const short=intro+'\n\n'+place.ticker+' · '+e.isin+'\nPas un conseil financier.'
+  const positions=rank?.rows.map(r=>r.label+' '+pct(r.weightPct)).join(' · ')
+  const composition=rank && `Les trois premières ${type==='fonds sous-jacents'?'positions':type} ${scope} pèsent ${pct(rank.weight)} au ${date(rank.asOf)}. Poids avant arrondi, sans renormalisation.\n${positions}`
+  const domicile=frenchCharacteristic(e.domicile || '')
+  const structure=[method,e.distribution,e.currencyHedge].filter(Boolean).join(' · ')
+  function modelDateNote() {
+    if (item.lens==='sectors' && launch) return 'Part créée le '+date(launch)+'.'
+    if (item.lens==='stress' && rank) return 'Un seul titre pèse '+pct(rank.rows[0].weightPct)+' de l’indice.'
+    if (item.lens==='income') return 'Les revenus réinvestis comptent déjà dans le total.'
+    if (rank && rank.weight>50) return 'Trois lignes représentent plus de la moitié du total.'
+    return ''
+  }
+  const insight=item.lens==='overlap'?'Les pays émergents restent hors du MSCI World.':modelDateNote() || (method==='Synthétique'?'Le panier détenu peut différer de l’indice.':e.currencyHedge==='Couverture de change'?'La couverture laisse le risque de marché.':e.category==='Multi-actifs'?'Les lignes sont des fonds, pas leurs actions.':e.category==='Obligataires'?'Les cours varient avec les taux et le risque de crédit.':e.distribution==='Distribuant'?'Le montant distribué peut varier.':item.lens==='income'?'Le dividende fait partie du rendement total.':rank?'Ces poids évoluent avec les cours.':'Le prix de la part peut baisser.')
+  const history=entries.length ? heading+'\n'+entries.map(r=>r.label+' '+signed(r.value)).join(' · ') : [heading,launch && 'Lancement de la part le '+date(launch)].filter(Boolean).join(' · ')
+  const long=[intro,e.name+' · '+e.isin,place.ticker+' · '+place.exchange+' · '+place.currency+'\n'+pea+' · Accès en CTO à vérifier chez votre courtier.',
+    benchmark,[domicile,e.shareCurrency && 'Devise de la part : '+e.shareCurrency,launch && 'Lancement : '+date(launch)].filter(Boolean).join(' · '),
+    structure,e.distribution==='Capitalisation et/ou distribution' && 'Le gérant peut conserver ou verser les revenus. Aucun versement futur n’est acquis.',
+    method==='Synthétique' && 'Le contrat d’échange transmet la performance de la référence. Les titres détenus en contrepartie peuvent être différents.',
+    e.feeLabel+' : '+fee+(e.swapFee?'\nFrais de swap : '+e.swapFee:''),assets && 'Encours · '+assets.label+' · '+assets.value,
+    composition,history,entries.length && (series.sourceKind==='adjusted-market-price'?'Cours de marché ajustés des distributions et divisions.':'Les frais du produit sont déjà pris en compte.'),
+    series?.currencyMethod==='ecb' && 'Conversion aux deux fins d’année avec les taux BCE. Elle ne constitue pas une couverture.',
+    entries.some(r=>Math.abs(r.value)>=60) && 'Cette variation porte sur une période isolée. Elle ne correspond pas à un rythme annuel attendu.',
+    'Risque de perte en capital. Pas un conseil financier.'].filter(Boolean).join('\n\n')
+  return {angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,short,long,insight,composition,launch,blocked}
+}

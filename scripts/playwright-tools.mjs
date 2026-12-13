@@ -13,8 +13,8 @@ import { TOPICS as PRACTICAL_TOPICS } from '../src/data/practical-sheet-topics.j
 import { buildSheet as buildPracticalSheet, buildTweet as buildPracticalTweet } from '../src/pages/practical-sheets/lib.js'
 import { FACTS as MARKET_FACTS } from '../src/pages/market-facts/data.js';
 import { buildTweetText as buildMarketStory } from '../src/pages/market-facts/lib.js';
-import { buildText } from '../src/pages/etf-sheets/lib.js';
-import { getAnnualPerformance, formatTweetPerformance } from '../src/pages/etf-sheets/annualPerformance.js';
+import {publication} from '../src/pages/etf-sheets/publication.js'
+
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js';
 import { getIndexConcentration } from '../src/data/index-company-compositions.js';
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js';
@@ -563,29 +563,17 @@ async function testEtfSheets(page) {
     if (/undefined|NaN/.test(text)) badCount++;
     const selectedId = await select.getAttribute('data-value');
     const card = getPresentationCopy(ETFS.find(item => item.id === selectedId));
-    if (!text.includes(card.hook)) badCount++;
-    const accounts = await page.locator('.es-facts li').filter({ hasText: 'CTO :' }).textContent();
-    if (accounts.includes('PEA') !== (typeof card.pea === 'boolean')) badCount++;
-    if (card.listing && !(await details.textContent()).includes(`Cotation : ${card.listing.exchange} · ${card.listing.currency}`)) badCount++;
-    const sectionLabels = ['🔍 Ce que tu achètes', '✅ Pourquoi s’y intéresser ?', '⚠️ Le point de vigilance'];
-    const explanations = [card.postWhatIs, card.whyInteresting, card.whatToKnow, ...(card.closing ? [card.closing] : [])];
-    if (!explanations.every(value => value && text.includes(value))
-      || !sectionLabels.every(label => text.includes(label))) badCount++;
-    await page.getByRole('button', { name: /📋 Copier le texte|✅ Copié !/ }).click();
-    const copied = await page.evaluate(() => window.__etfCopiedText);
-    const sectionPositions = sectionLabels.map(label => copied?.indexOf(label) ?? -1);
-    const annual = getAnnualPerformance(card);
-    const expectedAnnual = annual ? formatTweetPerformance(annual, { annualOnly: true }) : '';
-    const copiedAnnual = copied?.split('\n\n').find(section => section.startsWith('📈 Performances annuelles')) ?? '';
-    if (copied !== text || copied !== buildText(card) || !copied?.startsWith(card.hook + "\n\n") || !copied.includes(card.name)
-      || !copied.includes(card.isin) || !copied.replace(/\s/g, '').includes(card.ter.replace(/\s/g, '')) || !copied.includes(card.hook)
-      || (copied.includes('🏦 PEA : ✅') !== (card.pea === true))
-      || ![card.postWhatIs, card.whyInteresting, card.whatToKnow, ...(card.closing ? [card.closing] : [])].every(value => copied.includes(value))
-      || copiedAnnual !== expectedAnnual
-      || /\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2}|Cotation :|Devise de la part :/.test(copied)
-      || !sectionPositions.every((position, index) => position >= 0 && (index === 0 || position > sectionPositions[index - 1]))
-      || !copied.endsWith('💬 ' + card.question + '\n\nPas un conseil financier.')
-      || /undefined|NaN/.test(copied)) badCount++;
+    const model = publication(card)
+    if (!text.includes(card.isin) || text!==model.short || !(await details.textContent()).includes(model.pea)) badCount++
+    if (!(await details.textContent()).includes('Cotation : '+card.listing.exchange+' · '+card.listing.currency)) badCount++
+    for(const [mode,expected] of [['Tweet court',model.short],['Texte long',model.long]]) {
+      await page.getByRole('button',{name:mode,exact:true}).click()
+      await page.getByRole('button',{name:/📋 Copier le texte|✅ Copié !/}).click()
+      const copied=await page.evaluate(()=>window.__etfCopiedText)
+      if(copied!==expected || copied!==await page.locator('.es-post-text').textContent() || !copied.endsWith('Pas un conseil financier.')) badCount++
+    }
+    await page.getByRole('button',{name:'Tweet court',exact:true}).click()
+    if(!model.long.includes(card.name)||!model.long.includes(model.fee)||!model.long.includes(model.history))badCount++
     if (card.lastVerified === '15/10/2026' || card.lastVerified === '01/10/2026' || card.id.startsWith('lifestrategy')) {
       for (const buttonName of ['🖼️ Image récapitulative']) {
         await page.locator('.workspace-action-menu summary').click();

@@ -1,10 +1,11 @@
+import {getPresentationCopy} from '../src/pages/etf-sheets/editorial.js'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {staticBrowser,staticBase} from './static-browser.mjs'
 import {choose} from './card-selection.mjs'
 import {ETFS} from '../src/data/etf-cards.js'
-import {buildText} from '../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import {SHEETS} from '../src/pages/factsheet-tweets/data.js'
 import {DEFAULT_THEMES} from '../src/data/etf-themes.js'
 import {getComparisonComposition} from '../src/pages/etf-tweets/lib/comparisonComposition.js'
@@ -22,7 +23,7 @@ for(const width of [1440,390]){
   const etf=ETFS.find(e=>e.isin==='IE00B3FH7618')
   await part('Réglages');await choose(page.locator('#es-etf-select'),etf.id);await part('Aperçu')
   await page.getByRole('tab',{name:'Texte',exact:true}).click()
-  await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),buildText(etf));assert.doesNotMatch(buildText(etf),/104[,.]56.*rendement/i)
+  await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),publication(getPresentationCopy(etf)).short);assert.doesNotMatch(publication(getPresentationCopy(etf)).short,/104[,.]56.*rendement/i)
   await page.getByRole('tab',{name:'Image',exact:true}).click();const img=page.locator('.publication-image-stage img').first();await img.evaluate(i=>i.decode());const data=await page.evaluate(async src=>{const blob=await(await fetch(src)).blob();return await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(blob)})},await img.getAttribute('src'))
   await page.getByRole('tab',{name:'Texte',exact:true}).click();await download('treasury',Buffer.from(data.split(',')[1],'base64'))
   for(const id of ['euro-govt-maturities','monetaire-obligations-courtes']){
