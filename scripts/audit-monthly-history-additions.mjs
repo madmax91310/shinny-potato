@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MONTHLY_HISTORY_ADDITIONS, MONTHLY_HISTORY_ADDITIONS_REVIEW } from '../src/data/monthly-history-additions.js';
 import { ASSETS, BASELINE_ASSETS, ASSET_ORDER, getAssetMinDate, SPARSE_MONTHLY_DATA_IDS } from '../src/data/market-history.js';
-import { derive, buildTweetText } from '../src/pages/investment-calculator/lib.js';
+import { derive, buildTweetText, fmtEUR } from '../src/pages/investment-calculator/lib.js';
 import { monthlyHistoryMethod } from '../src/lib/performance-conventions.js';
 import { computeComparativeSeries } from '../src/pages/investment-calculator/videoExport.js';
 import { getAnnualReturns, MARKET_ASSETS, ANNIVERSAIRE_ELIGIBLE_ASSETS } from '../src/pages/tweet-midi/data/marketHistory.js';
@@ -50,7 +50,7 @@ for (const [id, asset] of Object.entries(MONTHLY_HISTORY_ADDITIONS)) {
     assert.equal(d.effectiveMode, mode); assert(Math.abs(d.result.finalValue - expected) < 1e-7);
     assert(Math.abs(computeComparativeSeries(id, '2020-01', prices.at(-1).date, 100, mode).finalValue - expected) < 1e-7);
     const tweet = buildTweetText(state, d); assert(!/NaN|undefined/.test(tweet));
-    assert(tweet.includes('Capital final :'));
+    assert(tweet.includes(fmtEUR(expected, d.currency)));
     if (id === 'cac40') assert(tweet.includes('dividendes non réinvestis'));
     else assert.equal(ASSETS[id].priceMethod, 'adjusted');
     assert(tweet.includes(monthlyHistoryMethod(ASSETS[id])));

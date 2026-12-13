@@ -103,7 +103,8 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
   const issue1 = compMode === 'comparative' && comparativeInputs
     ? getComparativeAssetIssue(asset1Id, comparativeInputs.startYm, mode1, comparativeInputs.endYm, comparativeInputs.currency)
     : null
-  const issue2 = compMode === 'comparative' && comparativeInputs
+  const mixed = comparativeInputs?.currency === 'native' && ASSETS[asset1Id]?.currency !== ASSETS[asset2Id]?.currency
+  const issue2 = mixed ? 'Choisissez EUR ou USD pour comparer ces deux actifs dans la même devise.' : compMode === 'comparative' && comparativeInputs
     ? getComparativeAssetIssue(asset2Id, comparativeInputs.startYm, mode2, comparativeInputs.endYm, comparativeInputs.currency)
     : null
   // Un même actif comparé à lui-même avec le même mode n'a rien à montrer (deux courbes identiques) —
@@ -137,26 +138,33 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
     }
   }
 
+  // Replace the canvas when inputs change so that an earlier recorder
+  // cannot paint into the next video or reinstate its download link.
+  const canvasKey = JSON.stringify([filenameBase, videoParams, compMode, comparisonText])
+
   async function handleGenerateSimple() {
+    const canvas = canvasRef.current
     setStatus('recording')
     setProgress(0)
     try {
-      const blob = await renderResultVideo({ canvas: canvasRef.current, ...videoParams }, setProgress)
+      const blob = await renderResultVideo({ canvas, ...videoParams }, value => { if (canvasRef.current === canvas) setProgress(value) })
+      if (canvasRef.current !== canvas) return
       setVideoUrl(URL.createObjectURL(blob))
       setStatus('done')
     } catch {
-      setStatus('error')
+      if (canvasRef.current === canvas) setStatus('error')
     }
   }
 
   async function handleGenerateComparative() {
+    const canvas = canvasRef.current
     const { startYm, endYm, sides } = comparison
     const [s1, s2] = sides.map(side => side.result)
     setStatus('recording')
     setProgress(0)
     try {
       const params = {
-        canvas: canvasRef.current,
+        canvas,
         series1: s1.series,
         series2: s2.series,
         invested1: s1.invested,
@@ -169,7 +177,7 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
         months2: s2.months,
         startYm,
         endYm,
-        sourceCredit: ASSETS[asset1Id].sourceCredit || ASSETS[asset2Id].sourceCredit,
+        sourceCredit: [...new Set(sides.map(side => side.asset.sourceCredit).filter(Boolean))].join(' · '),
         asset1Label: `${ASSETS[asset1Id].icon} ${ASSETS[asset1Id].label}`,
         asset2Label: `${ASSETS[asset2Id].icon} ${ASSETS[asset2Id].label}`,
         periodLabel: comparativeInputs.periodLabel,
@@ -182,11 +190,12 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
         currency1: comparison.sides[0].asset.currency,
         currency2: comparison.sides[1].asset.currency,
       }
-      const blob = await renderComparativeVideo(params, setProgress)
+      const blob = await renderComparativeVideo(params, value => { if (canvasRef.current === canvas) setProgress(value) })
+      if (canvasRef.current !== canvas) return
       setVideoUrl(URL.createObjectURL(blob))
       setStatus('done')
     } catch {
-      setStatus('error')
+      if (canvasRef.current === canvas) setStatus('error')
     }
   }
 
@@ -279,7 +288,7 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
         </div>
       )}
       {!supported && <p className="ic-hint">🎬 Génération vidéo indisponible sur ce navigateur. Le texte du comparatif reste disponible.</p>}
-      <canvas ref={canvasRef} className="ic-video-canvas" hidden={status === 'idle'} />
+      <canvas key={canvasKey} ref={canvasRef} className="ic-video-canvas" hidden={status === 'idle'} />
       {status === 'recording' && (
         <div className="ic-video-progress">
           <div className="ic-video-progress-track">
