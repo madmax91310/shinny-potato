@@ -281,7 +281,8 @@ class UbsMonthlyPublication(unittest.TestCase):
             raise ResponseFormatError('Expected official PDF at '+url+'; received Dokument nicht gefunden | Swiss Fund Data at '+url)
         with self.assertRaisesRegex(ConnectionError, 'UBS current benchmark proof unavailable'):
             qualify_subject('IE00BD4TXV59', dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc), missing, attempts=attempts)
-        self.assertEqual(len(attempts), 6)
+        self.assertEqual(len(attempts), 7)
+        self.assertEqual(attempts[-1]['sourceUrl'], 'https://www.ubs.com/2/e/files/RET/FS_RET_IE00BD4TXV59_CH_EN.pdf')
         self.assertTrue(all(r['status']=='waiting-publication' for r in attempts))
 
 

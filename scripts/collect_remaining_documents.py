@@ -63,6 +63,10 @@ def coinshares(text,share,now,digest):
 def ubs(text,share,now,digest,performance_text=None):
     if match(r'ISIN\s+([A-Z0-9]{12})',text)!=share['isin'] or match(r'Currency of fund / share\s+([A-Z]{3}/[A-Z]{3})',text)!=share['currency']+'/'+share['currency']:
         reject('Wrong UBS exact share/currency')
+    if share['sourceUrl'] == UBS_DIRECT:
+        if ('UBS Core MSCI World UCITS ETF USD acc' not in ' '.join(text.split())
+                or match(r'^ *Index name +(.+?) *$', text) != 'MSCI World Total Return Net'):
+            reject('Wrong UBS share or net benchmark')
     month,year=match(r'Data as at end-([A-Za-z]+) (20\d{2})',text)
     month=dt.datetime.strptime(month,'%B').month;year=int(year)
     stamp=document_date(dt.date(year,month,calendar.monthrange(year,month)[1]).isoformat(),now)
@@ -77,6 +81,8 @@ def ubs(text,share,now,digest,performance_text=None):
     # calendars, excluding the adjacent benchmark and the YTD/rolling columns.
     # UBS positions its YTD label between calendar headers in the PDF's visual
     # layout. Read this table in content order; retain layout for exposures.
+    if (performance_text or text).count('Performance in % (net of fees)') != 1:
+        reject('Missing or ambiguous UBS performance table')
     block = (performance_text or text).split('Performance in % (net of fees)', 1)[1].split('Index3', 1)[0]
     columns = match(r'in %\s+((?:20\d{2}\s+)+)', block).split()
     values = match(r'Fund \('+share['currency']+r'\)\s+([-\d. ]+)\n', block).split()
@@ -89,13 +95,17 @@ def ubs(text,share,now,digest,performance_text=None):
         'method':'calendar-year exact share NAV total return, net of fees','asOf':stamp,
         'sourceUrl':share['sourceUrl'],'sha256':digest,'years':history}
     # Exposure tables are explicitly the index, not the fund portfolio.
+    if text.count('Index 10 largest equity positions') != 1 or text.count('Index Market exposure (%)') != 1:
+        reject('Missing or ambiguous UBS index tables')
     block=text.split('Index Market exposure (%)',1)[1].split('Index 10 largest equity positions',1)[0]
     countries=[];sectors=[]
     for line in block.splitlines():
         cells=re.split(r' {2,}',line.strip())
         if len(cells)>=2 and re.fullmatch(r'\d+\.\d+',cells[1]):countries.append({'name':cells[0],'weightPct':float(cells[1])})
         if len(cells)>=4 and re.fullmatch(r'\d+\.\d+',cells[3]):sectors.append({'name':cells[2],'weightPct':float(cells[3])})
-        elif len(cells)==2 and cells[0]in ('Real Estate','Utilities'):
+        elif len(cells)==2 and (cells[0] in ('Real Estate','Utilities') or
+                                (cells[0]=='Others' and line.index('Others') >= 100
+                                 and sectors and sectors[-1]['name']=='Real Estate')):
             countries.pop();sectors.append({'name':cells[0],'weightPct':float(cells[1])})
     holdings=[]
     block=text.split('Index 10 largest equity positions',1)[1].split('Benefits',1)[0]
@@ -118,6 +128,23 @@ def ubs_urls(now):
         if month==0:year-=1;month=12
         stamp=f'{year}{month:02d}{calendar.monthrange(year,month)[1]}'
         yield f'https://swissfunddata.ch/sfdpub/docs/fsm-8522_03_03-{stamp}-en.pdf'
+
+
+UBS_DIRECT = 'https://www.ubs.com/2/e/files/RET/FS_RET_IE00BD4TXV59_CH_EN.pdf'
+
+
+def ubs_routes(now):
+    for url in ubs_urls(now):
+        yield (url, url.replace('https://swissfunddata.ch/', 'https://www.swissfunddata.ch/'))
+    # The publisher's rolling URL has no vintage. Date it only from the PDF.
+    yield (UBS_DIRECT,)
+
+
+def ubs_headers(url):
+    options = dict(headers={'User-Agent':'Mozilla/5.0', 'Accept':'application/pdf'})
+    if url == UBS_DIRECT:
+        options['url_validator'] = lambda target: target == UBS_DIRECT
+    return options
 
 
 def collect_one(share,now):
@@ -146,12 +173,12 @@ def collect_one(share,now):
             result.setdefault('collectionErrors', []).append({'field':'performance','url':share['aumPageUrl'],'reason':str(error)})
         return result
     errors = []
-    for url in ubs_urls(now):
+    for routes in ubs_routes(now):
         # Both official hostnames serve the same monthly exact-share PDF.
         # A host-specific transport outage must not hide the current publication.
-        for candidate in (url, url.replace('https://swissfunddata.ch/', 'https://www.swissfunddata.ch/')):
+        for candidate in routes:
             try:
-                body = download(candidate, headers={'User-Agent':'Mozilla/5.0', 'Accept':'application/pdf'})
+                body = download(candidate, **ubs_headers(candidate))
             except (urllib.error.URLError, TimeoutError) as e:
                 errors.append(f'{candidate}: {e}')
                 continue

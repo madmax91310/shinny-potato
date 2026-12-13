@@ -24,6 +24,29 @@ CONFIG=json.loads((Path(__file__).parent/'additional-etf-sources.json').read_tex
 def share(isin):return next(s for s in CONFIG['instruments']if s['isin']==isin)
 
 class IssuerSources(unittest.TestCase):
+    def test_ubs_direct_transport_and_scope(self):
+        from collect_remaining_documents import UBS_DIRECT
+        s=share('IE00BD4TXV59')
+        text=(FIX/'ubs.txt').read_text()
+        text='UBS Core MSCI World UCITS ETF USD acc\nIndex name   MSCI World Total Return Net\n'+text
+        text=text.replace('Index 10 largest', ' '*129+'Others   0.0\nIndex 10 largest')
+        def missing(url, **kwargs):
+            if url == UBS_DIRECT:
+                self.assertTrue(kwargs['url_validator'](url))
+                self.assertFalse(kwargs['url_validator'](url+'?other'))
+                return b'%PDF-direct'
+            raise urllib.error.HTTPError(url,404,'missing',{},None)
+        with patch('collect_remaining_documents.download',side_effect=missing),patch('collect_remaining_documents.pdf_text',return_value=text):
+            r=collect_one(s,NOW)
+            self.assertEqual(r['sourceUrl'],UBS_DIRECT)
+            self.assertNotIn('completeHoldings',r)
+            self.assertEqual(r['sectors']['rows'][-1],{'name':'Others','weightPct':0.0})
+            self.assertEqual(r['holdings']['basis'],'index')
+        for bad in [text.replace(s['isin'],'IE0000000000'),text.replace('USD/USD','USD/EUR'),
+                    text.replace('MSCI World Total Return Net','MSCI World Price'),text.split('Index 10 largest')[0]]:
+            with patch('collect_remaining_documents.download',side_effect=missing),patch('collect_remaining_documents.pdf_text',return_value=bad):
+                with self.assertRaises(ValueError):collect_one(s,NOW)
+
     def test_wisdomtree_identity_dates_and_allocations(self):
         text=(FIX/'wisdomtree.html').read_text();s=share('IE00BZ56SW52')
         result=wisdomtree(text,s,NOW)
