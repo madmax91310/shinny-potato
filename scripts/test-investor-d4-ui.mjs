@@ -105,6 +105,19 @@ try {
       assert(portrait.source && portrait.author && portrait.licenseUrl && portrait.adaptation)
     }
     const strings = await page.evaluate(() => window.posterText)
+    const header = strings.filter(([, x, y]) => x === 540 && y <= 205)
+    assert.equal(header.length, 2)
+    assert.equal(header[0][0], title)
+    if (model) assert(header[1][0].startsWith('Modèle · '))
+    if (meta.count) {
+      assert(meta.otherTitles >= meta.count)
+      assert(meta.mosaic.length <= meta.availableMarks)
+      assert.equal(meta.otherTitles, positions.at(-1).ids.length)
+    }
+    for (const [j, a] of meta.mosaic.entries()) {
+      for (const b of meta.mosaic.slice(j + 1))
+        assert(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2)
+    }
     const footer = strings.filter(([, x, y]) => y >= (model ? 1250 : 1210))
     const expected = ['Épargnant Libre']
     if (!model) {
@@ -118,12 +131,12 @@ try {
       )
       const quarter = 'T' + Number(periodEnd.slice(5, 7)) / 3 + ' ' + periodEnd.slice(0, 4)
       assert(strings.some(([t]) => t.endsWith(quarter)))
-      assert(strings.some(([text]) => text === meta.stat[2]))
-      if (slug === 'berkshire') {
-        assert(strings.some(([t]) => t === 'PORTEFEUILLE DÉCLARÉ DE'))
-        assert(strings.some(([t]) => t === quarter))
-        assert.equal(portrait, null)
+      assert(header[1][0].endsWith(quarter))
+      if (slug === 'marks' && periodEnd === '2026-06-30') {
+        assert.equal(meta.count, 128)
+        assert.equal(meta.mosaic.length, 117)
       }
+      if (slug === 'berkshire') assert.equal(portrait, null)
     }
     assert(
       strings.every(([t]) => !/(groupes?|repère historique|lignes?|hors options)/i.test(t)),
