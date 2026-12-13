@@ -65,7 +65,7 @@ try {
         const sheet=SHEETS.find(s=>s.id===id)
         return (await renderFactsheetImage(sheet)).toDataURL()
       },id)
-      assert.equal(digest(Buffer.from(originalData.split(',')[1],'base64')),digest(Buffer.from(expectedImage.split(',')[1],'base64')),'Primary preview renders the selected index in the glacier glass style')
+      assert.equal(digest(Buffer.from(originalData.split(',')[1],'base64')),digest(Buffer.from(expectedImage.split(',')[1],'base64')),'Primary preview renders the selected index in the approved 4:5 format')
     }
 
     const [main]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Télécharger l’image',exact:true}).click()])
@@ -108,8 +108,10 @@ try {
     // Exercise canvas geometry directly, including a very long name and tiny slices.
     const report=await page.evaluate(async()=>{
       const {SHEETS}=await import('/shinny-potato/src/pages/factsheet-tweets/data.js')
-      const {getIndexConcentration,compositionImageSheet}=await import('/shinny-potato/src/data/index-company-compositions.js')
+      const {getIndexConcentration}=await import('/shinny-potato/src/data/index-company-compositions.js')
       const {renderCompositionImage,renderFactsheetImage}=await import('/shinny-potato/src/pages/factsheet-tweets/canvasImage.js')
+      const {sortedRows}=await import('/shinny-potato/src/pages/factsheet-tweets/editorial.js')
+      const weight=value=>value.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'
       let text=[],boxes=[]
       const original=CanvasRenderingContext2D.prototype.fillText
       CanvasRenderingContext2D.prototype.fillText=function(value,x,y,...rest){
@@ -125,6 +127,10 @@ try {
         for(const sheet of SHEETS){
           const c=getIndexConcentration(sheet.id);if(!c.available)continue
           text=[];boxes=[];const canvas=await renderCompositionImage(sheet,c)
+          // The aggregate belongs to the dedicated chart. The primary export
+          // shows the four largest published lines from its own snapshot.
+          const top=text.indexOf('Top 10')
+          if(top<1||text[top-1]!==weight(c.topWeight))throw new Error(sheet.id+' wrong top-ten total')
           if(!text.includes('Autres entreprises')&&!text.some(t=>t.startsWith('Autres entreprises ·')))throw new Error(sheet.id+' missing remainder')
           if(text.some(t=>/source|2026|technique|approximation/i.test(t)))throw new Error(sheet.id+' unwanted metadata in PNG')
           if(text.filter(t=>t==='Épargnant Libre').length!==1)throw new Error('Signature')
@@ -133,8 +139,13 @@ try {
             const x=boxes[a],y=boxes[b]
             if(Math.min(x.x+x.w,y.x+y.w)-Math.max(x.x,y.x)>2&&Math.min(x.y+x.h,y.y+y.h)-Math.max(x.y,y.y)>2)throw new Error(sheet.id+' overlap '+x.value+' / '+y.value)
           }
-          text=[];boxes=[];await renderFactsheetImage(compositionImageSheet(sheet,c))
-          if(c.capabilities?.mainFactsheet!==false&&!text.includes('Poids des 10 premières entreprises'))throw new Error(sheet.id+' missing top-ten box')
+          text=[];boxes=[];const main=await renderFactsheetImage(sheet)
+          if(main.width!==1080||main.height!==1350)throw new Error(sheet.id+' main dimensions')
+          const start=text.indexOf('ENTREPRISES'),end=text.findIndex(t=>t.startsWith('PERFORMANCES ANNUELLES'))
+          const expected=sortedRows(sheet.holdings).slice(0,4).map(([,v])=>v>0&&v<.005?'< 0,01 %':weight(v))
+          const actual=start<0?[]:text.slice(start+1,end<0?text.length:end).filter(t=>t.endsWith(' %'))
+          if(JSON.stringify(actual)!==JSON.stringify(expected)||text.includes('Top 10')||text.includes('Poids des 10 premières entreprises'))
+            throw new Error(sheet.id+' incorrect main holdings '+JSON.stringify({actual,expected}))
           count++
         }
         const sheet=SHEETS.find(s=>s.id==='world'), c=getIndexConcentration('world')
