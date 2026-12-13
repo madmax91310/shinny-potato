@@ -36,7 +36,8 @@ export function convertPeriods(period,currency,rates=fx.months) {
 export function sheetPeriods(isin,provider,performance) {
   const options=[]
   const report=reports[isin]
-  if(report) options.push({...report,method:provider+' · rendement de la part'})
+  if(report) options.push({...report,method:provider+(report.source.startsWith('https://etf.deutsche-am.com/')?
+    ' · valeurs liquidatives de la part capitalisante':' · rendement de la part')})
   const rows=performance?.observations || []
   const labels=['1 mois','3 mois','1 an']
   const asOf=rows.find(x=>labels.includes(x.label))?.asOf
@@ -44,7 +45,9 @@ export function sheetPeriods(isin,provider,performance) {
     options.push({asOf,currency:performance.currency,checkedAt:performance.checkedAt,method:provider+' · rendement publié',
       values:labels.map(label=>rows.find(r=>r.asOf===asOf && r.label===label)?.value)})
   }
-  for(const row of Object.values(monthly).filter(r=>r.isin===isin && ['nav-total-return','adjclose'].includes(r.field))
+  for(const row of Object.values(monthly).filter(r=>r.isin===isin && (r.field==='nav-total-return' ||
+      (r.field==='adjclose' && r.consumerScope==='catalog' && r.listingEvidenceId && r.responseSha256 &&
+        r.ticker && r.mic && r.sourceUrls?.length && /division/i.test(r.method))))
     .sort((a,b)=>b.field.localeCompare(a.field))) options.push(fromLevels(row))
   const best=options.filter(p=>p.values.some(Number.isFinite)).sort((a,b)=>b.asOf.localeCompare(a.asOf))[0]
   if(!best) return {}

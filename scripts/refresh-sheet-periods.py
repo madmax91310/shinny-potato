@@ -1,5 +1,5 @@
 """Relecture locale des rendements glissants émetteur. Aucun envoi vers GitHub."""
-import calendar, datetime as dt, hashlib, html, json, math, os, re, subprocess, sys
+import tempfile, zipfile, calendar, datetime as dt, hashlib, html, json, math, os, re, subprocess, sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
@@ -11,8 +11,48 @@ def check(condition):
     if not condition:
         raise ValueError('Identité, devise, date ou convention non qualifiée')
 
+def french_date(value):
+    day,month,year=value.lower().replace('.','').replace('-',' ').split()
+    months=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc']
+    return dt.date(int(year),months.index(month)+1,int(day))
+
+def dws_url(i,stamp):
+    return (f'https://etf.deutsche-am.com/etfdata/export/GBR/ENG/excel/product/composite/{i}/'
+            f'{stamp.year-1}-{stamp.month:02}-01/{stamp}?aum=True&estg=False&index=False&interim=False&kstg=False&nav=True&monthlyperformance=False')
+
+def accumulated_nav(i,c,raw,stamp):
+    from issuer_nav_history import dws_nav
+    nav=dws_nav(raw,i,c,dt.datetime.now(dt.timezone.utc))
+    def close(offset):
+        yr,m=divmod(stamp.year*12+stamp.month-1-offset,12)
+        end=dt.date(yr,m+1,calendar.monthrange(yr,m+1)[1])
+        day=max((d for d in nav if d.startswith(str(end)[:7])),default=None)
+        if not day:return None
+        check((end-dt.date.fromisoformat(day)).days<=4)
+        return nav[day]
+    last=close(0)
+    check(last and max(nav)<=str(stamp))
+    return [(last/start-1)*100 if (start:=close(k)) else None for k in [1,3,12]]
+
 def extract(i, provider, currency, raw):
-    if provider == 'iShares':
+    if provider=='Global X':
+        t=raw.decode().replace(r'\"','"')
+        ticker=re.search(r'"primaryTicker":"([A-Z0-9]+)","isin":"'+i+'"',t)[1]
+        check('gross income reinvested' in t and re.search(currency+r' (?:Accumulating|Distributing)<!-- --> <span [^>]+>\(ISIN: <!-- -->'+i,t))
+        key='"ETF_TICKER":"'+ticker+'","PERFORMANCE_HISTORY":'
+        check(t.count(key)==1)
+        history=json.JSONDecoder().raw_decode(t.split(key)[1])[0]
+        stamp=dt.date.fromisoformat(history['month_end_date'])
+        data=history['cumulative']['month_end']['fund_nav']
+        vals=[data[k]*100 for k in ('ONE_MONTH','THREE_MONTH','ONE_YEAR')]
+    elif provider=='iShares' and raw.startswith(b'%PDF'):
+        text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,stdout=subprocess.PIPE,check=True).stdout.decode()
+        check(i in text and 'revenu brut réinvesti' in text and re.search(r"Devise de la Classe d'Actions\s*:\s*"+currency,text))
+        stamp=french_date(re.search(r"actif net au (\d\d-\S+-\d{4})",text)[1])
+        table=re.split(r'1 mois\s+3m\s+6 mois\s+DDA\s+1 An',text)[1]
+        cells=re.search(r'Classe d’Actions\s+(.+)',table)[1].split()
+        vals=[float(cells[n].replace(',','.')) for n in (0,1,4)]
+    elif provider == 'iShares':
         doc = json.loads(raw)
         maps = doc['componentsByNameMap']
         check(i in json.dumps(maps['keyFundFacts']))
@@ -23,6 +63,9 @@ def extract(i, provider, currency, raw):
         vals=[]
         for k in ['oneMonth','threeMonth','oneYear']:
             x=q[k]
+            if k=='oneYear' and x['value'][pos] is None:
+                vals.append(None)
+                continue
             check(x['active'] and x['asOfDate'] in (None,q['asOfDate']['value']))
             vals.append(float(x['value'][pos]))
     elif provider=='State Street':
@@ -30,7 +73,10 @@ def extract(i, provider, currency, raw):
         check(i in text and currency in text)
         field=text.split('id="data-point-cum-mon" value="')[1].split('"')[0]
         q=json.loads(html.unescape(field))['fund-perf-cum-net-total-mon']
-        stamp=dt.datetime.strptime(q['asOfDateSimple'],'%d %b %Y').date()
+        if q['label']=='Fonds Net':
+            stamp=french_date(q['asOfDateSimple'])
+        else:
+            stamp=dt.datetime.strptime(q['asOfDateSimple'],'%d %b %Y').date()
         vals=[float(q['attrs'][k]['originalValue']) for k in ['mo1','mo3','yr1']]
     elif provider=='DWS':
         doc=json.loads(raw)['pdpResult']['pageSections']
@@ -64,6 +110,7 @@ def extract(i, provider, currency, raw):
             section=text[m.end():].split('Calendar year')[0]
             check(re.search(r'1Y\s+3Y\s+5Y',section))
             vals=[None,None,float(re.search(r'\bETF\s+(-?[\d.]+)',section)[1])]
+    check(any(v is not None for v in vals))
     check(all(v is None or math.isfinite(v) and -100<v<1000 for v in vals))
     return stamp,vals
 
@@ -78,22 +125,29 @@ def retain(old,new):
     return new
 
 def main():
-    code="""import {ETFS} from './src/data/etf-cards.js';import {AUTOMATED_ETF as D} from './src/data/automated-etf.js';import {getPresentationCopy as copy} from './src/pages/etf-sheets/editorial.js'; console.log(JSON.stringify(ETFS.map(e=>[e.isin,D[e.isin]?.provider,copy(e).shareCurrency,D[e.isin]?.sourceUrl])))"""
+    code="""import {ETFS} from './src/data/etf-cards.js';import {AUTOMATED_ETF as D} from './src/data/automated-etf.js';import {getPresentationCopy as copy} from './src/pages/etf-sheets/editorial.js'; console.log(JSON.stringify(ETFS.map(e=>[e.isin,D[e.isin]?.provider,copy(e).shareCurrency,D[e.isin]?.sourceUrl,copy(e).distribution])))"""
     items=json.loads(subprocess.check_output(['node','--input-type=module','-e',code],cwd=ROOT))
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     if '--tracked' in sys.argv:
         items=[row for row in items if row[0] in old]
     today=dt.datetime.now(dt.timezone.utc).date()
     def one(args):
-        i,p,c,u=args
-        if p not in ['Amundi','iShares','DWS','State Street','Invesco']:return
+        i,p,c,u,*other=args
+        if p not in ['Amundi','iShares','DWS','State Street','Invesco','Global X']:return
         try:
             if p=='Amundi':
                 prefix='https://www.amundietf.fr/pdfDocuments/monthly-factsheet/'+i+'/FRA/FRA/'
                 u=old.get(i,{}).get('source',prefix+'RETAIL/ETF')
                 check(u in [prefix+'RETAIL/ETF',prefix+'INSTITUTIONNEL/ETF'])
+            nav=p=='DWS' and other==['Capitalisant'] and old.get(i,{}).get('source')!='DWS'
+            if nav:
+                stamp=today.replace(day=1)-dt.timedelta(days=1)
+                u=dws_url(i,stamp)
             if '--cache' in sys.argv:
                 path=Path(sys.argv[sys.argv.index('--cache')+1])/i
+                if nav:
+                    path=path.parent.parent/'nav'/i
+                    check(Path(str(path)+'.url').read_text()==u)
                 if p=='Amundi':u=Path(str(path)+'.url').read_text()
                 raw=path.read_bytes()
                 retrieved=dt.datetime.fromtimestamp(path.stat().st_mtime,dt.timezone.utc).date()
@@ -101,19 +155,22 @@ def main():
                 check(u and u.startswith('https://'))
                 raw=subprocess.check_output(['curl','-fsSL','--proto','=https','--retry','1','--retry-max-time','40','--max-time','30',u],stderr=subprocess.DEVNULL)
                 retrieved=today
-            stamp,vals=extract(i,p,c,raw)
+            if nav:
+                vals=accumulated_nav(i,c,raw,stamp)
+                check(any(v is not None for v in vals) and all(v is None or math.isfinite(v) and -100<v<1000 for v in vals))
+            else:
+                stamp,vals=extract(i,p,c,raw)
             check(0<=(retrieved-stamp).days<=62 and retrieved<=today)
-            return i,retain(old.get(i),dict(currency=c,asOf=str(stamp),values=vals,checkedAt=str(retrieved),sha256=hashlib.sha256(raw).hexdigest(),source=u if p=='Amundi' else p))
-        except (ValueError,TypeError,KeyError,IndexError,AttributeError,StopIteration,subprocess.CalledProcessError,OSError) as exc:
+            return i,retain(old.get(i),dict(currency=c,asOf=str(stamp),values=vals,checkedAt=str(retrieved),sha256=hashlib.sha256(raw).hexdigest(),source=u if p=='Amundi' or nav else p))
+        except (zipfile.BadZipFile,ValueError,TypeError,KeyError,IndexError,AttributeError,StopIteration,subprocess.CalledProcessError,OSError) as exc:
             print(i,p,type(exc).__name__,'• source indisponible ou à qualifier, conservation de la preuve existante',file=sys.stderr)
     with ThreadPoolExecutor(5) as pool:
         changes=dict(x for x in pool.map(one,items) if x)
     result={**old,**changes}
     print(len(changes),'lectures recevables,',len(result),'observations conservées')
     if '--apply' in sys.argv and changes and result!=old:
-        tmp=OUT.with_suffix('.tmp')
-        tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
-        os.replace(tmp,OUT)
+        from sheet_storage import replace_snapshot
+        replace_snapshot(OUT,old,result)
     if '--tracked' in sys.argv and set(changes)!=set(old):
         raise SystemExit('Collecte partielle. Vérifier les sources signalées avant réutilisation.')
 if __name__=='__main__':main()

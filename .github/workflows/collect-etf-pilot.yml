@@ -58,6 +58,7 @@ on:
       - 'scripts/collect_document_etf.py'
       - 'scripts/collect_presentation_performance.py'
       - 'scripts/refresh-sheet-periods.py'
+      - 'scripts/refresh-sheet-pea.py'
       - 'scripts/test-sheet-periods.py'
       - 'scripts/test_presentation_performance.py'
       - 'scripts/fixtures/presentation-performance/**'
@@ -162,6 +163,7 @@ on:
       - 'scripts/collect_document_etf.py'
       - 'scripts/collect_presentation_performance.py'
       - 'scripts/refresh-sheet-periods.py'
+      - 'scripts/refresh-sheet-pea.py'
       - 'scripts/test-sheet-periods.py'
       - 'scripts/test_presentation_performance.py'
       - 'scripts/fixtures/presentation-performance/**'
@@ -232,7 +234,7 @@ jobs:
     outputs:
       candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
-      collection_failed: ${{ steps.ishares.outcome == 'failure' || steps.amundi.outcome == 'failure' || steps.ssga.outcome == 'failure' || steps.additional.outcome == 'failure' || steps.presentation_performance.outcome == 'failure' || steps.sheet_periods.outcome == 'failure' || steps.indices.outcome == 'failure' || steps.fx.outcome == 'failure' || steps.performance_currency.outcome == 'failure' }}
+      collection_failed: ${{ steps.ishares.outcome == 'failure' || steps.amundi.outcome == 'failure' || steps.ssga.outcome == 'failure' || steps.additional.outcome == 'failure' || steps.presentation_performance.outcome == 'failure' || steps.sheet_pea.outcome == 'failure' || steps.sheet_periods.outcome == 'failure' || steps.indices.outcome == 'failure' || steps.fx.outcome == 'failure' || steps.performance_currency.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -328,6 +330,13 @@ jobs:
         run: python scripts/refresh_additional_etf.py --baseline "$RUNNER_TEMP/baseline.json" --output "$RUNNER_TEMP/additional-observation.json" --apply
       - name: Test exact-share rolling returns
         run: python scripts/test-sheet-periods.py
+      - name: Recheck explicit issuer PEA statements
+        id: sheet_pea
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python scripts/refresh-sheet-pea.py --tracked --apply
       - name: Refresh tracked ETF sheet returns
         id: sheet_periods
         if: github.event_name == 'schedule' && github.ref == 'refs/heads/master'
@@ -407,7 +416,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          bash scripts/commit-validated-data.sh 'Refresh validated active ETF issuer data' src/data/etf-sheet-periods.json src/data/annual-fx.json src/data/official-performance-currencies.json src/data/automated-etf.json src/data/automated-indices.json src/data/native-fund-details.json docs/automation-coverage.md docs/automation-gaps.md docs/automation-gaps.json docs/asset-field-coverage.md public/data/asset-field-coverage.json docs/app-inventory.md scripts/instrument-metadata-sources.json scripts/generated-holdings-sources.json
+          bash scripts/commit-validated-data.sh 'Refresh validated active ETF issuer data' src/data/etf-sheet-pea.json src/data/etf-sheet-periods.json src/data/annual-fx.json src/data/official-performance-currencies.json src/data/automated-etf.json src/data/automated-indices.json src/data/native-fund-details.json docs/automation-coverage.md docs/automation-gaps.md docs/automation-gaps.json docs/asset-field-coverage.md public/data/asset-field-coverage.json docs/app-inventory.md scripts/instrument-metadata-sources.json scripts/generated-holdings-sources.json
   deploy:
     needs: refresh
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'

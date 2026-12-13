@@ -43,7 +43,7 @@ function EtfDetails({ model }) {
     e.feeLabel+' : '+model.fee,
     e.swapFee && 'Frais de swap : '+e.swapFee,
     assets && 'Encours : '+assets.label+' · '+assets.value,
-    pea+' · CTO : accès à vérifier chez votre courtier',
+    pea+(model.peaEvidence?' · '+model.peaEvidence:'')+' · CTO : accès à vérifier chez votre courtier',
     model.domicile,structure,e.shareCurrency && 'Devise de la part : '+e.shareCurrency,
     benchmark,composition,history,...commodities,
   ]
@@ -266,6 +266,7 @@ function EtfWorkspace({ search }) {
           {blocked ? <p role="alert">{model.blocked}</p> : <article className="es-card" data-isin={currentEtf.isin} data-currency={effectiveCurrency}>
             <p className="es-date">{model.note}</p>
             <div className="es-post-text">{postText}</div>
+            <p>{Array.from(postText).length.toLocaleString('fr-FR')} caractères · Publication longue</p>
             <EtfDetails key={exportKey} model={model} />
           </article>}
           <p className="es-disclaimer" style={{ marginTop: 16 }}>Vérifiez les sources et la date d’arrêté avant de publier.</p>

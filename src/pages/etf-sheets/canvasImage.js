@@ -34,6 +34,7 @@ const currencies={EUR:'euros',USD:'dollars américains',JPY:'yens japonais'}
 export async function renderETFImage(model) {
   if(model.blocked) throw new Error(model.blocked)
   const {family,title,e,issuer,period,place}=model
+  if(!family || !title || !period || !issuer) throw new Error('Données de présentation incomplètes. Vérifiez la famille et la part.')
   const [image]=await Promise.all([loadArtImage('etf-ivoire/'+family+'.webp'),outfit(),loadEditorialFont()])
   await document.fonts.ready
   const canvas=document.createElement('canvas')

@@ -46,4 +46,15 @@ with tempfile.TemporaryDirectory() as tmp:
                     raise AssertionError('Unexpected replacement')
                 except SystemExit:
                     assert mod.OUT.read_bytes()==recovered
+        mod.OUT.write_text(json.dumps({isin:before}))
+        def concurrent(*args):
+            mod.OUT.write_bytes(recovered)
+            return stamp,[4,3,-2]
+        with patch.object(mod,'extract',side_effect=concurrent):
+            try:
+                mod.main()
+                raise AssertionError('Concurrent observation overwritten')
+            except RuntimeError as error:
+                assert 'concurrente' in str(error)
+                assert mod.OUT.read_bytes()==recovered
 print('403, 429, 503, empty, stale, conflict, recovery and replay OK')

@@ -72,12 +72,13 @@ try {
   }
   assert.ok(requests.every(url => url.startsWith(`http://127.0.0.1:${port}`)), 'Exports must use local resources')
   // Retry after a failed local asset fetch, then exercise the actual download controls.
+  for (const asset of ['**/asset-art/etf-ivoire/*.webp','**/asset-art/editorial.woff2']) {
   const retry = await browser.newPage(); await retry.goto(base)
-  await retry.route('**/asset-art/editorial.woff2', route => route.abort())
+  await retry.route(asset, route => route.abort())
   await retry.locator('a[href$="/fiches-etf"]:visible').first().click()
   await retry.getByRole('button', { name: 'Télécharger l’image', exact: true }).click()
   await retry.getByRole('alert').waitFor()
-  await retry.unroute('**/asset-art/editorial.woff2')
+  await retry.unroute(asset)
   const download = retry.waitForEvent('download')
   await retry.getByRole('button', { name: 'Télécharger l’image', exact: true }).click()
   const file = await download
@@ -85,5 +86,7 @@ try {
   await retry.getByRole('tab', { name: 'Image', exact: true }).click()
   await retry.getByRole('tabpanel').locator('img').waitFor()
   assert.equal(await retry.getByRole('tabpanel').locator('img').evaluate(img => img.naturalWidth), 1080)
+  await retry.close()
+  }
   console.log(`${ETFS.length} portrait ETF exports: identities, complete facts, no overlaps, X dimensions, local assets and download/retry verified.`)
 } finally { await browser?.close(); server.kill('SIGTERM') }

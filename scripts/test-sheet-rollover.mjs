@@ -21,3 +21,6 @@ assert(check({...d.periods.EUR,checkedAt:'2099-12-01'}).blocked)
 assert(publication({...etf,isin:'NEW000000001'},etf.listing,now,d).blocked)
 assert(!check(d.periods.EUR).blocked)
 console.log('Changement de mois et d’année, zéro, conversion partielle, nouvelle part, preuves vides, périmées, futures et retour à la normale vérifiés.')
+for(const change of [{conflict:true},{checkedAt:'2000-01-01'},{eligible:null}]) {
+  assert.equal(publication(etf,etf.listing,now,{...d,pea:{...d.pea,...change}}).pea,'PEA à vérifier')
+}

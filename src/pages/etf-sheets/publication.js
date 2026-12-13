@@ -71,14 +71,14 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const a=d.aum
   const assets=recent(a?.asOf,now,62) && Number.isFinite(a.amount) && a.amount>0 && ['share-class','fund'].includes(a.scope) && a.currency
     ? {value:(a.amount<1e6?number(a.amount)+' ':number(a.amount/1e6)+' M ')+a.currency,label:(a.scope==='fund'?'Fonds':'Part')+' au '+date(a.asOf)} : null
-  const pea=recent(item.peaDate,now,62) && e.pea===true ? 'PEA éligible' : d.pea?.issuer && recent(d.pea.checkedAt,now,93) && typeof d.pea.eligible==='boolean' ? (d.pea.eligible?'PEA éligible':'Hors PEA') : 'PEA à vérifier'
+  const pea=d.pea?.issuer && !d.pea.conflict && recent(d.pea.checkedAt,now,93) && typeof d.pea.eligible==='boolean' ? (d.pea.eligible?'PEA éligible':'Hors PEA') : 'PEA à vérifier'
   const method=/gestion active/i.test(d.structure)?'Gestion active':/hybrid/i.test(d.structure)?'Hybride':/swap|synth|indirect/i.test(d.structure)?'Synthétique':/metal/i.test(d.structure)?'Métal physique':/phys/i.test(d.structure)?'Physique':frenchCharacteristic(d.structure)
   const fee=e.ter.replace(/\s*%$/,' %')
   const payment=item.dividend
   const paidYear=payment?.date.slice(0,4)
   const paidReturn=payment && entries.find(x=>x.label===paidYear)
   const intro=payment && paidReturn && series.currency===payment.currency && /income reinvested/.test(series.method)
-    ? `Faut-il ajouter les ${number(payment.perShare)} € versés par part le ${date(payment.date)} aux ${signed(paidReturn.value)} de ${paidYear} ? Le calcul réinvestit déjà le dividende. Vous achetez des sociétés liées à l’eau. Le prochain versement peut changer.`
+    ? `Le ${date(payment.date)}, cet ETF consacré à l’eau a versé ${number(payment.perShare)} € par part. Les ${signed(paidReturn.value)} de ${paidYear} incluent déjà le réinvestissement de ce dividende. L’ajouter une seconde fois gonflerait la performance.`
     : story(item,rank,d,now)
   const positions=rank?.rows.map(r=>r.label+' '+pct(r.weightPct)).join(' · ')
   const composition=rank && `Les trois premières ${type==='fonds sous-jacents'?'positions':type} ${scope} pèsent ${pct(rank.weight)} au ${date(rank.asOf)}. Poids avant arrondi, sans renormalisation.\n${positions}`
@@ -108,21 +108,28 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const years=entries.filter(x=>/^\d{4}$/.test(x.label))
   const annual=years.length && ['📈 Performances annuelles en '+currency,
     ...years.map(x=>x.label+' : '+signed(x.value)),
-    series.sourceKind==='adjusted-market-price' && 'Cours ajustés des distributions et divisions.',
+    series.sourceKind==='adjusted-market-price' && 'Calcul annuel sur les cours de marché ajustés des distributions et divisions.',
     series.currencyMethod==='ecb' && 'Conversion aux taux de fin d’année de la BCE.'].filter(Boolean).join('\n')
   const issuer=d.issuer || e.name.split(' ')[0]
-  const example=rank && 'Parmi les positions '+scope+' au '+date(rank.asOf)+'…\n'+rank.rows.slice(0,3).map(r=>r.label+' ('+pct(r.weightPct)+')').join(', ')+'.'
+  const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
+  const example=rank && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
+    ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
+  const reference='📊 Performances du visuel en '+currency+' au '+date(period.asOf)+'.'+
+    (/cours ajustés/.test(period.method)?' Calcul sur les cours de marché ajustés des distributions et divisions ('+
+      period.method.split(' · ')[1].replace('cours ajustés ','')+', Yahoo Finance). Ces cours peuvent différer de la valeur liquidative.':'')+
+    (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')
   const basket=recent(d.commodityAllocation?.asOf,now,62) && commodityAllocationLines(e.isin).join('\n')
   const adapt=value=>value.replaceAll('{ticker}',place.ticker)
   const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
     ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 Frais annuels : '+fee,
-      e.swapFee && 'Frais de swap distincts : '+e.swapFee,'🔄 '+distribution,'🏦 '+pea+' · CTO à vérifier auprès de votre courtier.'].filter(Boolean).join('\n'),
+      e.swapFee && 'Frais de swap distincts : '+e.swapFee,'🔄 '+distribution,'🏦 '+pea+' · Disponibilité en CTO à confirmer auprès de votre courtier.'].filter(Boolean).join('\n'),
     '🔍 Ce que vous achetez',adapt(item.what),
     method==='Synthétique' && 'Un contrat d’échange, ou swap, transmet le rendement de l’indice. Les titres détenus par le fonds peuvent donc différer de ceux de l’indice.',
     e.currencyHedge==='Couverture de change' && 'La couverture cherche à limiter les effets du change. Elle ne les élimine pas entièrement.',
-    example,basket,annual,'✅ Pourquoi s’y intéresser ?',adapt(item.why),
+    example,basket,reference,annual,'✅ Pourquoi s’y intéresser ?',adapt(item.why),
     distribution==='Capitalisation et/ou distribution' && 'Le gérant peut conserver ou verser les revenus. Aucun versement futur n’est acquis.',
-    distribution==='Capitalisant' && !e.category.includes('premières') && 'Les revenus éventuels sont réinvestis dans le fonds.',
+    distribution==='Capitalisant' && !e.category.includes('premières') && !/réinvest|capitalis/i.test(item.why+item.what) &&
+      (e.category==='Obligataires'?'Les intérêts perçus sont réinvestis dans le fonds.':'Cette part réinvestit les revenus au lieu de vous les verser.'),
     '⚠️ Le point de vigilance',adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
-  return {period,note,issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
+  return {period,note,peaEvidence:pea!=='PEA à vérifier' && issuer+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }

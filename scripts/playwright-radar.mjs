@@ -110,12 +110,15 @@ try{
   await other.goto(url+`radar-editorial?subject=${fee.id}`)
   const feeCard=other.locator(`#subject-${fee.id}`);await feeCard.waitFor()
   await feeCard.locator('.radar-draft > summary').click()
+  // The radar fixture predates the ETF observations. Use real time for the live sheet only.
+  await other.clock.setFixedTime(new Date())
   await feeCard.getByRole('link',{name:/Consulter la fiche/}).click()
   assert.match(other.url(),/fiches-etf\?isin=IE00B14X4Q57/)
   await other.locator('.es-card').getByText('ISIN : IE00B14X4Q57',{exact:true}).waitFor({state:'attached'})
   const preview=other.getByRole('button',{name:'Aperçu',exact:true})
   if(await preview.isVisible())await preview.click()
   await other.locator('.es-post-text').filter({hasText:'ISIN : IE00B14X4Q57'}).waitFor()
+  await other.clock.setFixedTime(now)
   await other.goto(url+'radar-editorial')
   await other.getByRole('heading',{name:'Radar éditorial',exact:true}).waitFor()
   // Failure keeps the last loaded feed while badge no longer pretends zero.

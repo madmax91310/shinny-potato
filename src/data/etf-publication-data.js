@@ -4,6 +4,7 @@ import { getInstrumentAnnualPerformance } from './instrument-returns.js'
 import { INSTRUMENT_AUM_BY_ISIN } from './instrument-aum.js'
 import { ETFS } from './etf-cards.js'
 import { getInstrumentListings } from './instrument-listings.js'
+import peaReports from './etf-sheet-pea.json' with {type:'json'}
 import { PEA_REVIEWS_BY_ISIN } from './instrument-pea.js'
 import { getInstrumentFacts } from './instrument-facts.js'
 
@@ -30,7 +31,8 @@ const peer = AUTOMATED_ETF[nasdaq?.isin]
 export const ETF_PUBLICATION_DATA = Object.fromEntries(ETFS.map(etf => {
   const r = AUTOMATED_ETF[etf.isin]
   const c = r?.characteristics
-  const p = PEA_REVIEWS_BY_ISIN[etf.isin]
+  const p = peaReports[etf.isin]
+  const review = PEA_REVIEWS_BY_ISIN[etf.isin]
   const facts = getInstrumentFacts(etf.isin)
   const listings = getInstrumentListings(etf.isin).map(({ticker,mic,exchange,currency,checkedAt,sourceUrl}) =>
     ({ticker,mic,exchange,currency,checkedAt,sourced:Boolean(sourceUrl)}))
@@ -40,7 +42,9 @@ export const ETF_PUBLICATION_DATA = Object.fromEntries(ETFS.map(etf => {
     sourced:Boolean(r?.sourceUrl), listings, checkedAt:c?.checkedAt, fee:c?.terPct,
     incomePolicy:c?.distribution, inception:c?.inceptionDate, benchmark:c?.index || facts.benchmark, structure:c?.replicationMethod,
     aum:r?.aum && {amount:r.aum.amount,scope:r.aum.scope,currency:r.aum.currency,asOf:r.aum.asOf},
-    pea:p && {eligible:p.eligible,checkedAt:p.checkedAt,issuer:/^https:\/\/(www\.(amundietf|ssga|blackrock)\.|etf\.deutsche-am\.|dataspanapi\.wisdomtree\.|dng-api\.invesco\.|docfinder\.bnpparibas-am\.)/.test(p.sourceUrl)},
+    pea:p && {eligible:p.eligible,checkedAt:p.checkedAt,reason:p.reason,
+      issuer:Boolean(p.sha256 && p.source?.startsWith('https://')),
+      conflict:typeof review?.eligible==='boolean' && review.eligible!==p.eligible && review.checkedAt>=p.checkedAt},
     peer:/MSCI.*World/i.test(c?.index) && /Nasdaq.?100/i.test(peer?.characteristics?.index) ? peer.holdings : null,
     sectors:r?.sectors && {basis:r.sectors.basis,asOf:r.sectors.asOf,rows:r.sectors.rows.slice(0,3)},
     performance:getInstrumentAnnualPerformance(etf.isin),aumSource:INSTRUMENT_AUM_BY_ISIN[etf.isin]?.source,
