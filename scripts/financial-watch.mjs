@@ -51,7 +51,7 @@ function rule({type,field}) {
   return ['annual','euroFunds'].includes(field)?'product.annual':'product.default'
 }
 export function deadline(row) {
-  if(!['current','publication-old','check-overdue'].includes(row.state))return null
+  if(!['current','publication-old','check-overdue'].includes(row.state)||typeof row.checkedAt!=='string')return null
   const {checkDays,dataDays}=freshness(rule(row))
   const check=Date.parse(row.checkedAt.slice(0,10))+day*(checkDays+1)
   if(!row.asOf || row.field==='price')return check
@@ -74,8 +74,8 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
     const hours=Number.isFinite(end)?(end-now)/3600000:null
     const slot=slots[workflow]
     const schedule=!slot||hours===null?'à confirmer':slot>=end?'trop tard':'prévu avant'
-    const {id,field,checkedAt,asOf,state,sourceUrl,type}=row
-    result.push({id,field,type,state,asOf,checkedAt,sourceUrl,workflow,hard,schedule,
+    const {id,field,checkedAt,asOf,state,type}=row
+    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,
       deadline:Number.isFinite(end)?new Date(end).toISOString():null,window:windowOf(hours)})
   }
   for(const row of rows){
@@ -157,6 +157,7 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const publication=publicationChecks(rows)
   const problems=publication.filter(r=>r.priority&&r.status!=='valide')
   const conflicts=report.rows.filter(r=>/contradic|conflict|disagree|divergen/i.test(JSON.stringify([r.reason,r.diagnostic])))
+    .map(({id,type,field,state})=>({id,type,field,state}))
   const late=rows.filter(r=>!r.hard&&r.schedule==='trop tard'&&r.window!=='expiré')
   const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals():['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)

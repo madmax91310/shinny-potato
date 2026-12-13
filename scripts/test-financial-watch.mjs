@@ -49,3 +49,6 @@ for(const {id} of extra){
     assert.deepEqual(blocked(certificates.map(r=>r.id===id?{...r,...change}:r)),[id])
   }
 }
+const diagnostic=inventory(Date.parse('2026-12-13'),[{...row,sourceUrl:'https://example.org/?sig=test'}])
+assert(!JSON.stringify(diagnostic).includes('sig=test'))
+assert.equal(deadline({...row,checkedAt:null}),null)

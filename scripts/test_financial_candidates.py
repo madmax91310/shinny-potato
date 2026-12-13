@@ -35,6 +35,33 @@ class CandidateTest(unittest.TestCase):
             self.assertFalse(fc.public_payload(fc.encode({key:'opaque provider data'})))
         self.assertTrue(fc.public_payload(fc.encode({'responseSha256':'abc','errors':[]})))
 
+    def test_reject_ambiguous_register_and_nested_diagnostics(self):
+        widget = 'https://www-api.coinshares.com/api/v2/Widgets?ApiKey=' + 'A'*36
+        with self.assertRaisesRegex(ValueError, 'Unverified public widget'):
+            fc.public_payload(fc.encode({'url':widget+'&names=ISIN_GRAPH_GB00BLD4ZL17%40%25,ISIN_KEYSTATS_GB00BLD4ZL17'}))
+        for data in (b'{"v":"https://example.org/?sig=test","v":"ok"}',
+                     fc.encode({'error': {'token': 'test'}}),
+                     fc.encode({'error': '{"response_body":"test"}'}),
+                     fc.encode({'url':'https://example.org/?%2573ig=test'}),
+                     fc.encode({'url':'https://example.org/?ApiKey=test'})):
+            with self.assertRaises(ValueError):
+                fc.public_payload(data)
+        self.assertFalse(fc.public_payload(fc.encode({'error':'{"sourceResponse":[1]}'})))
+
+    def test_failed_register_leaves_only_a_digest_and_an_error(self):
+        env = dict(GITHUB_REF='refs/heads/master', GITHUB_EVENT_NAME='schedule',
+                   GITHUB_REPOSITORY='madmax91310/shinny-potato', GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
+                   FINANCIAL_CANDIDATES='true')
+        raw = b'{"error":{"token":"test"}}'
+        with patch.dict(os.environ,env), patch('sys.argv',['capture','scpi']), \
+                patch.object(fc,'git',return_value='changed'), patch.object(fc,'registry',return_value={}), \
+                patch.object(Path,'read_bytes',return_value=raw), patch.object(fc,'persist',return_value=('oid',{})) as save:
+            with self.assertRaisesRegex(ValueError,'Incomplete capture'):
+                fc.main()
+        path = 'src/data/automated-scpi.json'
+        self.assertEqual(save.call_args.args[1], {'withheld.json':fc.encode({path:fc.hashlib.sha256(raw).hexdigest()})})
+        self.assertEqual(save.call_args.args[5]['invalidRegisters'],[path])
+
     def test_staggered_producers_keep_daily_lock_and_archive(self):
         slots = []
         for name in ('scpi','insurance','presentation-actors','lifestrategy'):
