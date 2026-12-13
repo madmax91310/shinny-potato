@@ -1,6 +1,6 @@
 import monthly from './automated-etf-monthly.json' with {type:'json'}
 import fx from './monthly-fx.json' with {type:'json'}
-import reports from '../pages/etf-sheets/periods.json' with {type:'json'}
+import reports from './etf-sheet-periods.json' with {type:'json'}
 
 const offsets=[1,3,12]
 function end(month,offset=0) {

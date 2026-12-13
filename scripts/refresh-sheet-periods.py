@@ -4,7 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'src/pages/etf-sheets/periods.json'
+OUT = ROOT / 'src/data/etf-sheet-periods.json'
 MONTHS = ['1 mois','3 mois','1 an']
 
 def check(condition):
