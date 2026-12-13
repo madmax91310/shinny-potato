@@ -10,6 +10,7 @@ const rows=[5.979033,3.756546,3.536549,2,1,.6,.4,.3].map((weightPct,i)=>({name:'
 const h={rows,basis:'index',asOf:'2026-12-09'}
 const rank=diff=>ranking({...h,...diff},'Synthetic',now,true)
 assert.equal(rank({}).weight.toFixed(2),'13.27')
+assert.equal(rank({rows:[17.629,11.665,10.457,6,5,4,3,2,1,0.5].map((weightPct,i)=>({name:'Titre '+i,weightPct}))}).weight.toFixed(2),'39.75')
 assert.equal(rank({rows:[{...rows[0],name:'Ligne A'},...rows.slice(1)]}).rows[0].name,'Ligne A')
 for(const diff of [{partial:true},{ranked:false},{rows:rows.slice(0,3)},{rows:rows.toReversed()},{basis:'fund'},
   {asOf:'2026-02-29'},{asOf:'2026-12-14'},{asOf:'2026-09-01'},{rows:[rows[0],rows[0],...rows.slice(2)]},

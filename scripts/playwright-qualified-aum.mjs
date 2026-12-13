@@ -25,9 +25,14 @@ try{
    const settings=page.getByRole('button',{name:'Réglages',exact:true});if(await settings.isVisible())await settings.click()
    await page.getByRole('searchbox',{name:'Rechercher : Choisir un ETF'}).fill(isin)
    await page.locator(`[data-asset-id="${etf.id}"]`).click()
-   const preview=page.getByRole('button',{name:'Aperçu',exact:true});if(await preview.isVisible())await preview.click()
    const copy=getPresentationCopy(etf)
    await page.waitForFunction(isin=>document.querySelector('.es-card .es-facts')?.textContent.includes(isin),isin)
+   const preview=page.locator('.workspace-view-switch').getByRole('button',{name:'Aperçu',exact:true})
+   if(width===390){
+    await preview.waitFor()
+    await preview.press('Enter')
+    await page.locator('.workspace-tool-view[data-view="preview"]').waitFor()
+   }
    await page.locator('.es-details summary').click()
    assert((await page.locator('.es-details').innerText()).includes(publication(copy).assets.value))
    await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
