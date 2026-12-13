@@ -116,7 +116,7 @@ async function sweep(){
       const periods=comparison({subject,currency}).periods
       for(const period of periods.length?['auto',...periods.slice(1),'off']:['auto']){
         const keyBase=[subject,currency,period].join('_')
-        if(periods.length)await page.evaluate(period=>{const el=document.querySelector('.ce select');el.value=period;el.dispatchEvent(new Event('change',{bubbles:true}))},period)
+        if(periods.length)await fast('.ce [data-period="'+period+'"]')
         for(const version of ['short','long']){
           const key=keyBase+'_'+version
           if(completed.has(key))continue
@@ -158,7 +158,7 @@ async function smoke(){
   await act('Inverser')
   await verify({ids:[vuaa,vhve],version:'short'},'inverse')
   await act('Euros (EUR)')
-  await page.selectOption('.ce select','2023–2025')
+  await $('.ce [data-period="2023–2025"]').click()
   await verify({ids:[vuaa,vhve],currency:'EUR',period:'2023–2025',version:'short'},'conversion')
   await act('Repartir de zéro')
   assert(await $(copy).isDisabled())

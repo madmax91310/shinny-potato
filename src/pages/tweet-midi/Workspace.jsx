@@ -1,6 +1,7 @@
 import {anniversaryPriceComparisonIssue} from '../../data/anniversary-price-quality.js'
 import { useSelectedRecords } from '../../lib/use-selected-records.js'
 import { lazy, Suspense } from 'react'
+const ComparisonStudio = lazy(() => import('./formats/comparatif/App.jsx'))
 const HistoricalContext = lazy(() => import('../../design-system/HistoricalContext.jsx'))
 import { notifyPublication, copyPublicationText } from '../../design-system/publicationActions.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
@@ -10,7 +11,7 @@ import { exposureGroup } from '../../data/asset-labels.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { readPreference, writePreference } from "../../lib/publication-preferences.js";
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { getPerformanceAssetId } from '../../data/performance-links.js';
 import { getSimulationAssetId, getSimulationHref } from '../../data/simulation-links.js';
 import { FORMATS, FORMAT_LABELS, MODES, SUBJECT_ALEATOIRE } from './constants.js'
@@ -66,7 +67,7 @@ export default function App({ initialFormat = FORMATS.ALEATOIRE, title, descript
 }
 
 function TweetMidiWorkspace({ search, initialFormat, title, description, runtime }) {
-  const navigate = useNavigate()
+  const [studio, setStudio] = useState(false)
   const { pickForSelection, pickNext, getSubjectsForFormat, getSecondaryOptionsForFormat, buildTweetText, getMarketAsset } = runtime.engine;
   const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], ANNIVERSAIRE_EXCLUDED_ASSETS = [], resolveAnniversaryLevel = () => null,
     AMOUNT_PRESETS: PA_AMOUNT_PRESETS = [], YEAR_PRESETS: PA_YEAR_PRESETS = [], YEAR_MIN: PA_YEAR_MIN = 0, YEAR_MAX: PA_YEAR_MAX = -1,
@@ -225,13 +226,29 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const niveauActuelValide = !!observationA;
   const niveauActuelBValide = !!observationB;
   const records = useSelectedRecords(isAnniversaire ? [current.assetId, current.assetIdA, current.assetIdB] : [], runtime.records);
-  // Le tirage historique du créneau midi peut proposer un ETF. Toute publication
-  // passe désormais par la route dédiée, y compris depuis ce tirage aléatoire.
-  if (current.format === FORMATS.COMPARATIF_ETF) {
-    return <div><PageHeader title="Comparatif ETF" />
-      <Button onClick={() => navigate('/comparatif-etf?subject=' + encodeURIComponent(current.themeId))}>Comparatif ETF</Button>
-      <Button onClick={() => { handleSelectFormat(FORMATS.DILEMME); setCurrent(pickForSelection({ format: FORMATS.DILEMME, history: [] }).item) }}>Autre format</Button>
-    </div>
+  // Conserver le sélecteur de formats, même si le tirage initial propose un ETF.
+  // Aucun rendu papier historique ne doit pouvoir sortir de cet atelier.
+  if (studio || current.format === FORMATS.COMPARATIF_ETF) {
+    const search = !studio && current.themeId ? '?subject=' + encodeURIComponent(current.themeId) : ''
+    return <>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Format">
+        {SELECTOR_OPTIONS.map(opt => <Button key={opt}
+          variant={opt === FORMATS.COMPARATIF_ETF ? 'primary' : 'secondary'}
+          aria-pressed={opt === FORMATS.COMPARATIF_ETF}
+          onClick={() => {
+            if (opt === FORMATS.COMPARATIF_ETF) return
+            setStudio(false)
+            handleSelectFormat(opt)
+            setCurrent(pickForSelection({ format: opt, history,
+              pouvoirAchat: { amount: paAmount, startYear: paYear, paMode, posteId: paPoste, growthPct: paGrowth ?? undefined },
+            }).item)
+            setCopied(false)
+          }}>{FORMAT_LABELS[opt]}</Button>)}
+      </div>
+      <Suspense fallback={<p role="status">Chargement du comparatif…</p>}>
+        <ComparisonStudio search={search} title="Comparatif ETF" />
+      </Suspense>
+    </>
   }
   const copyDisabled = !records.ready ||
     (isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide)));
@@ -328,7 +345,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
                     key={opt}
                     type="button"
                     variant={format === opt ? "primary" : "secondary"}
-                    onClick={() => opt === FORMATS.COMPARATIF_ETF ? navigate('/comparatif-etf') : handleSelectFormat(opt)}
+                    onClick={() => opt === FORMATS.COMPARATIF_ETF ? setStudio(true) : handleSelectFormat(opt)}
                     aria-pressed={format === opt}
                   >
                     {FORMAT_LABELS[opt]}

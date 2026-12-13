@@ -122,13 +122,15 @@ function Studio({ search, title, description }) {
           <div className="ce-buttons" role="group" aria-label="Devise de présentation">
             {['native','EUR','USD'].map((key,i)=>toggle(['Automatique','Euros (EUR)','Dollars (USD)'][i],currency===key,()=>changeCurrency(key),!model.periods?.length))}
           </div>
-          <label>Période commune
-            <select value={period} disabled={!model.periods?.length} onChange={e=>update({period:e.target.value})}>
-              <option value="auto">{model.periods?.length?'Dernière année · '+model.periods[0]+' en '+model.currency:'Caractéristiques uniquement'}</option>
-              {model.periods?.map(key=><option key={key}>{key}</option>)}
-              <option value="off">Sans rendement</option>
-            </select>
-          </label>
+          {!!model.periods?.length && <div>Période commune
+            <div className="ce-buttons" role="group" aria-label="Période commune">
+              {['auto',...model.periods.slice(1),'off'].map(key =>
+                <Button key={key} data-period={key} variant={period===key?'primary':'secondary'}
+                  aria-pressed={period===key} onClick={()=>update({period:key})}>
+                  {key==='auto'?'Dernière année · '+model.periods[0]+' en '+model.currency:key==='off'?'Sans rendement':key}
+                </Button>)}
+            </div>
+          </div>}
           {model.reason && <p>{model.reason} Seules les caractéristiques vérifiées sont comparées.</p>}
           <div className="ce-buttons">
             {toggle('Court',version==='short',()=>update({version:'short'}))}
