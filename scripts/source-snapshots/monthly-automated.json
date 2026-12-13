@@ -569997,12 +569997,12 @@
       "qualifiedYear": 2020
     },
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-13",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular"
     ],
     "sourceCredit": "WisdomTree",
     "latestLevel": {
@@ -570169,7 +570169,7 @@
         "method": "Official exact-product NAV(TR) performance units anchored to independently qualified same-day per-share NAV; no raw historical price claim",
         "anchorIsFreshSourceCheck": false
       },
-      "actualNavTransport": "public-widget-http",
+      "actualNavTransport": "public-widget-http-canonical-alternative",
       "accessAttempts": [
         {
           "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
@@ -570179,18 +570179,38 @@
         {
           "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular",
           "transport": "public-widget-http",
+          "status": "unavailable",
+          "error": "HTTP403"
+        },
+        {
+          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
+          "transport": "public-widget-http",
+          "status": "received"
+        },
+        {
+          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular",
+          "transport": "public-widget-http",
           "status": "received"
         }
       ],
+      "configuredSourceUrls": [
+        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
+        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular"
+      ],
+      "resolvedSourceUrls": [
+        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
+        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular"
+      ],
+      "routeQualification": "Same official endpoint, exact entity and modes; canonical slash after HTTP403",
       "sourceRuntime": {
-        "runId": "49038371647",
+        "runId": "49160069806",
         "attempt": "1",
-        "event": "workflow_dispatch",
-        "codeRevision": "0ecd77ad4c94b04603c918decb9bfce799ee7d8e",
+        "event": "push",
+        "codeRevision": "eeb08b93c8dee45171802791d583584126bdb8b2",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "1b8ac86c87ea740b080be159fb82031abe5d594343cdbcd08de4e2782a139d85",
+      "calendarRegistryPerformanceHash": "81ad471471b40f1d892c8f683f9bf4730d6d0912eeccbc2df1855e61338e42ff",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
         "sha256": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
@@ -571044,11 +571064,11 @@
         "fxFactor": 1
       }
     ],
-    "responseSha256": "4f20849ff9422a597b3983472cceee1aeb4282f6805eb6bd732e7657cff28667",
+    "responseSha256": "d067151fbbef9d176bfb636c5242cf3fdbc55893a82264e2b340023730b70698",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k": "ad29e2acd81f16b67e5b0f3b3615246cddadfcde18f36ef9ce38f51caec47cd6",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular": "a3e54c2b426d16a9cfad60861b9b1344973da17a06cdf467401456c58c487aec"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k": "ad29e2acd81f16b67e5b0f3b3615246cddadfcde18f36ef9ce38f51caec47cd6",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular": "a3e54c2b426d16a9cfad60861b9b1344973da17a06cdf467401456c58c487aec"
     }
   },
   "etc_coffeeNav": {
@@ -579902,7 +579922,7 @@
     "wisdomInception": "2006-09-22",
     "factsheetUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-13",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
@@ -580070,14 +580090,14 @@
         }
       ],
       "sourceRuntime": {
-        "runId": "49038371647",
+        "runId": "49160069806",
         "attempt": "1",
-        "event": "workflow_dispatch",
-        "codeRevision": "0ecd77ad4c94b04603c918decb9bfce799ee7d8e",
+        "event": "push",
+        "codeRevision": "eeb08b93c8dee45171802791d583584126bdb8b2",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "d46d95b024ade42311b51972beeb626a30fbf1efe5d333a2103f7fa79b3bc5eb",
+      "calendarRegistryPerformanceHash": "ab213094c59daf063da0712c61049d8e8eae5657be83578548140186c3a12925",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
         "sha256": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
@@ -580693,7 +580713,7 @@
         "fxFactor": 1
       }
     ],
-    "responseSha256": "8138b6e27a91cca76440e474693a237b5e4a3f4bba32ebaf494bbd6d1cbff175",
+    "responseSha256": "caafd3fd1d2be04af141773268d7ba8d1d63fe089d91a01adb8afc04277b2965",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
       "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=gro10k": "0a2fc60c3e624c369de9ad65cea6d6e6c7d194ce4281d0c8ed77e359bdb5039c",
