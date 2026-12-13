@@ -1,4 +1,14 @@
 # Radar éditorial — lot 1, arrêté
+## Synchronisation du 13 décembre 2026
+
+La fusion locale de master d1788acb et de 2bad0d8 depuis f5b8c77 est sans conflit. Les deux tests financiers test-new-instruments et test-amundi-reit-nav-consumers repassent sans changement financier dans cette PR. Les échecs du 12 décembre décrits plus bas correspondent à l’ancienne base.
+
+La validation de PR reste en lecture seule. Ses diagnostics de sources publiques et la projection de fichiers temporaires ne publient rien. La compatibilité de l’ancien formulaire manuel est maintenue mais sa tâche de production est inconditionnellement bloquée, sans permission d’écriture ni jeton transmis au script. Le registre de retrait exclut le Radar des reprises. Le producteur s’arrête avant tout accès distant, même appelé directement avec un faux jeton. Les commentaires historiques sont testés sur une imitation locale. Aucun changement de reçus, de préférences, de radar-data ou de calendrier. Aucun changement de l’état GitHub du workflow. Ces protections de branche ne réécrivent pas les anciennes révisions de master. Ne pas relancer une ancienne exécution.
+
+Le chemin test-editorial-radar → test-radar-lot1 → test-radar-safety reste unique dans la validation. Les contrôles piègent fetch, HTTP, sockets, processus externes, notifications et écritures directes, y compris si une exception était interceptée. Scénarios de déclenchement manuel, reprise, migration, simulation, ancienne planification et PR sous environnement isolé. Les sondes vérifient que les pièges interrompent le processus.
+
+Deux exécutions séparées du rejeu complet sur state.json de 08a909b, dans l’ordre des détections, ont donné le même SHA-256 `8517fe83dcd77a367173c653a08962e5787d57e5da1ee0184b163918dee5a5f1`. Durées murales 41,880 et 133,326 secondes sur machine partagée. Ce rejeu relit une fenêtre de quinze jours à chaque lot. Il reste séparé des tests rapides. Les 1 007 lignes, 243 lots, 744 sujets, 140 candidats distincts et 276 techniques bloqués sur 316 envois rapprochés, dont 250 ETF, n’ont pas changé. Deux des 318 anciens envois sont absents de l’état final. Les 13 groupes de l’ancienne politique et les six groupes filtrés sont des calculs de planification, sans approbation ni livraison. Zéro envoi.
+
 
 ## Revue finale du 12 décembre 2026 — règles 1.2
 

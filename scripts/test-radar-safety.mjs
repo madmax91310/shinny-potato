@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {notifyRadar} from './lib/radar-notifications.mjs'
 import {fakeTransport, radarAccess, reserveDelivery, simulateDelivery} from './lib/radar-access.mjs'
@@ -15,15 +16,43 @@ for (const value of [undefined, null, {}, 'active', 'true', 'simulation', 'repla
 assert.equal(radarAccess(() => { throw Error('unreadable') }).deliver, false)
 assert.deepEqual(deny.attempts, [])
 
-// Even a manual dispatch carrying a token must stop before any API or filesystem work.
-const child = spawnSync(process.execPath, ['--input-type=module','-e', `
-  globalThis.fetch = () => {process.exit(51)}
-  globalThis.Notification = class {constructor() {process.exit(52)}}
-  await import('./scripts/publish-editorial-radar.mjs')
-`], {encoding:'utf8', env:{RADAR_MODE:'active', GITHUB_EVENT_NAME:'workflow_dispatch',
-  GH_TOKEN:'dummy', GITHUB_REPOSITORY:'example/test', RUNNER_TEMP:'/dev/null'}})
-assert.equal(child.status, 0, child.stderr)
-assert.match(child.stdout, /Radar arrêté/)
+// No ambient credentials, including git credentials. Trap before module evaluation,
+// including subprocess-based gh/git, raw sockets and writes. A caught error is not enough.
+const workflow = readFileSync(new URL('../.github/workflows/update-editorial-radar.yml', import.meta.url), 'utf8')
+assert.doesNotMatch(workflow, /:\s*write\s*$|^  schedule:|github\.token|secrets\./m)
+assert.match(workflow, /inputs\.collect == true && false$/m)
+assert.equal(workflow.split('  update:\n')[0].match(/run: node scripts\/test-editorial-radar\.mjs/g)?.length, 1)
+assert.doesNotMatch(workflow, /run: node scripts\/test-radar-(lot1|safety)\.mjs/)
+const trap = `
+  import {syncBuiltinESMExports,createRequire} from 'node:module'
+  const require=createRequire(import.meta.url)
+  const stop = () => process.exit(51)
+  globalThis.fetch = stop
+  globalThis.Notification = class {constructor() {stop()} static requestPermission=stop}
+  for (const [module,methods] of Object.entries({
+    http:['get','request'], https:['get','request'], tls:['connect'], http2:['connect'],
+    net:['connect','createConnection'], dns:['lookup','resolve'], dgram:['createSocket'],
+    child_process:['spawn','spawnSync','execFile','execFileSync','exec','execSync','fork'],
+    fs:['writeFile','writeFileSync','appendFile','appendFileSync','createWriteStream','mkdir','mkdirSync','rename','renameSync'],
+    'fs/promises':['writeFile','appendFile','mkdir','rename','open']
+  })) for(const method of methods) require('node:'+module)[method]=stop
+  require('node:net').Socket.prototype.connect=stop
+  syncBuiltinESMExports()
+`
+for (const [event,mode] of [['workflow_dispatch','active'],['workflow_run','resume'],['schedule','replay'],
+                            ['push','migration'],['workflow_dispatch','simulation'],['pull_request','']]) {
+  const child = spawnSync(process.execPath, ['--input-type=module','-e',
+    trap + "await import('./scripts/publish-editorial-radar.mjs')"],
+    {encoding:'utf8', timeout:15000, env:{RADAR_MODE:mode, GITHUB_EVENT_NAME:event,
+      GITHUB_RUN_ATTEMPT:'2', INPUT_COLLECT:'true', GH_TOKEN:'dummy', GITHUB_REPOSITORY:'example/test', RUNNER_TEMP:'/dev/null'}})
+  assert.equal(child.status, 0, child.stderr)
+  assert.match(child.stdout, /Radar arrêté/)
+}
+for (const attempt of ["fetch('https://invalid.invalid')", "require('node:child_process').execFile('git')",
+                       "new Notification()", "require('node:fs/promises').writeFile('/dev/null','')"]) {
+  const probe = spawnSync(process.execPath, ['--input-type=module','-e',trap+attempt], {env:{}})
+  assert.equal(probe.status,51)
+}
 
 const candidate = {category:'candidate',silent:false,delivery:'eligible',deliveryKey:'a',version:'1'}
 const receipts = Object.freeze({})
