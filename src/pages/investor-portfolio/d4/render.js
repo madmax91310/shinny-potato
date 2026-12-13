@@ -90,16 +90,26 @@ export async function render(d, signal) {
       labels: [],
       stat: null,
     }
-  // A mosaic cannot use more cells than the corresponding annular area.
-  const cells = Math.ceil((Math.PI * (R ** 2 - inner ** 2) * meta.rest) / d.t / (65 * 65))
-  const candidates = rest.filter((r) => r.art).slice(0, cells * 2)
+  // Issuer symbols belong only to the aggregate. Never assign a stock ticker
+  // or an equity logo to an individual convertible bond or warrant.
+  const seen = new Set()
+  const candidates = []
+  for (const r of rest) {
+    r.art = r.issuerArt || r.art
+    if (!r.art || seen.has(r.art.id)) continue
+    seen.add(r.art.id)
+    candidates.push(r)
+  }
+  meta.otherTitles = rest.reduce((total, row) => total + row.ids.length, 0)
+  meta.missingArt = rest.filter((r) => !r.art).length
+  meta.availableMarks = candidates.length
   const cache = await preload({ ...d, rows: [...rows.slice(0, n), ...candidates] }, signal)
   const { txt, line, dot, img } = tools(c, cache)
   for (const r of [...layout.rows, ...rest]) if (!cache[r.art?.id]) r.art = null
   c.fillStyle = paper
   c.fillRect(0, 0, 1080, 1350)
   meta.stat = stats(d)
-  header(c, d, meta.stat)
+  header(c, d)
   const pts = (a, r) => [X + cos(a) * r, Y + sin(a) * r]
   const path = (e) => {
     c.beginPath()
@@ -109,6 +119,7 @@ export async function render(d, signal) {
   }
   const bg = (e) => {
     if (e.other) return 'edf3ee'
+    if (e.art?.id === 'anglogold') return '394450'
     if (e.art?.id === 'american-express') return '006fcf'
     let h =
       colors[e.tk] ||
@@ -157,9 +168,7 @@ export async function render(d, signal) {
     bg,
     tint,
     meta,
-    rest,
-    rows,
-    n,
+    rest: candidates,
   })
   let external = []
   for (let e of layout.rows) {
@@ -308,7 +317,7 @@ export async function render(d, signal) {
     let fp = txt(p, x, y0 + sz / 2 + 1, ps, 850, green, 'center', w)
     if (e.other)
       txt(
-        rest.reduce((total, row) => total + row.ids.length, 0).toLocaleString('fr-FR') + ' titres',
+        meta.otherTitles.toLocaleString('fr-FR') + ' titres',
         x,
         y + h / 2 - 14,
         27,
