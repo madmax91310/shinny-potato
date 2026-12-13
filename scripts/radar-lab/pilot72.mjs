@@ -1,3 +1,4 @@
+import {bulletin,isBulletin,observe} from './bulletins.mjs'
 import scope from './scope72.json' with {type:'json'}
 import {paris} from '../../src/pages/editorial-radar/selection.js'
 import {sha,iso,index,documentClaim,link} from './indexes72.mjs'
@@ -17,17 +18,21 @@ export function guard(s,io){
   return t
 }
 async function request(s,io,source,url,parse){
+  io.authorize?.(source,url)
   const host=new URL(url).host
-  const h=s.ledger.hosts[host]??={fail:0,next:0}
+  const h=s.ledger.hosts[host]??={fail:0,next:0,reads:{}}
   const cache=s.cache[url]
   let now=guard(s,io)
+  if(isBulletin(source)&&now<h.reads[source]+scope.sources[source][1]*60000-60000)
+    throw Error('Passage précédent trop récent')
   if(now<h.block)throw Error('Temporisation')
   if(now<h.next)await io.wait(h.next-now)
   now=guard(s,io)
-  if(now<h.next||s.ledger.used>=limit.requests)throw Error('Budget ou cadence')
+  if(now<h.next||s.ledger.used>=(isBulletin(source)?limit.requests:216))throw Error('Budget ou cadence')
   const headers={}
   if(cache?.etag)headers['If-None-Match']=cache.etag
   if(cache?.modified)headers['If-Modified-Since']=cache.modified
+  if(isBulletin(source))h.reads[source]=now
   h.next=now+limit.spacingSeconds*1000
   s.ledger.used++
   s.ledger.last=now
@@ -41,6 +46,7 @@ async function request(s,io,source,url,parse){
     if(after)retry=/^\d+$/.test(after)?now+Number(after)*1000:Date.parse(after)
     if(!Number.isSafeInteger(retry))retry=s.end
     if(status===403||status===404)retry=Math.max(retry||0,now+86400000)
+    if(age!=null&&!/^\d+$/.test(age))throw Error('Âge HTTP invalide')
     if(Number(age)>scope.sources[source][1]*60)throw Error('Cache périmé')
     if(status===304&&cache&&(cache.etag||cache.modified)){
       h.fail=0
@@ -48,7 +54,7 @@ async function request(s,io,source,url,parse){
     }
     if(status!==200)throw Error('HTTP '+status)
     if(!body.trim()||Buffer.byteLength(body)>limit.responseBytes)throw Error('Réponse inutilisable')
-    const data=parse(body)
+    const data=parse(body,modified)
     s.cache[url]={etag,modified,data}
     h.fail=0
     return data
@@ -103,6 +109,16 @@ export async function passage(s,io){
     const [,minutes,...pages]=scope.sources[k]
     if(slot*s.period%(minutes*60000))continue
     try{
+      if(isBulletin(k)){
+        const url=pages[0]
+        const data=await request(s,io,k,url,(body,modified)=>({rows:bulletin(k,body),modified}))
+        const {claims:items,counts}=observe(s,k,data.rows,iso(guard(s,io)),data.modified)
+        claims.push(...items)
+        ;(log.notices??={})[k]=counts
+        log.checks[k]=true
+        if(!counts.changed&&!counts.stock)(log.empty??=[]).push(k)
+        continue
+      }
       const found=new Map()
       for(const url of pages){
         const list=await request(s,io,k,url,body=>index(k,body))
@@ -177,7 +193,7 @@ export function frame(s,t){
     const p=s.passes.findLast(p=>k in p.checks)
     return p?.checks[k]&&t-p.t<scope.sources[k][1]*60000
   })
-  return {now:iso(t),coverage:t>=s.end?'stale':ok&&!last.pending?'complete':'partial',rows:s.lab.journal.filter(r=>r.decision!=='Archiver')}
+  return {now:iso(t),coverage:t>=s.end?'stale':ok&&last&&!last.pending?'complete':'partial',rows:s.lab.journal.filter(r=>r.decision!=='Archiver')}
 }
 export function report(s,now){
   return [6,24,48,72].filter(h=>s.start+h*hour<=now).map(h=>{
@@ -190,6 +206,7 @@ export function report(s,now){
       const due=plan.filter(i=>i*s.period%(scope.sources[k][1]*60000)===0)
       const good=runs.filter(p=>due.includes(p.slot)&&p.checks[k])
       availability[k]={valid:good.length,expected:due.length,empty:good.filter(p=>p.empty?.includes(k)).length,
+        ambiguous:good.reduce((n,p)=>n+(p.notices?.[k]?.ambiguous??0),0),
         missing:due.filter(i=>!good.some(p=>p.slot===i))}
     }
     const last=runs.at(-1)
