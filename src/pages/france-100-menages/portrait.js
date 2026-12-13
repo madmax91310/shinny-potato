@@ -42,12 +42,12 @@ export function renderPortrait(item) {
   ;[20, 34, 48].forEach((h, i) => rect(64 + i * 20, 94 - h, 13, h, accent))
   write('LA FRANCE EN CHIFFRES', 145, 74, 34, accent)
   right(item.source === 'M' ? 'SIMULATION' : item.period, 74, 34, accent, 420)
-  const lines = split(heading, 0)
+  const lines = code === 'N03' ? ['Même niveau de vie,', 'deux budgets'] : split(heading, 0)
   lines.forEach((s, i) => write(s, 64, lines.length === 1 ? 230 : 184 + i * 89, 85, i ? accent : ink))
   write(caption, 64, 380, 39, muted, 952, 'left', 400)
   rect(64, 426, 952, 3)
   function table(head, rows) {
-    const space = 631 / rows.length
+    const space = (item.delta ? 465 : 631) / rows.length
     const width = rows[0].length === 5 ? 190 : 320
     ;[head, ...rows].forEach((row, j) => {
       const y = j ? 518 + space * (j - 0.5) : 478
@@ -71,7 +71,7 @@ export function renderPortrait(item) {
       const y = 485 + 73 * i
       if (i === 4) rect(48, y - 35, 984, 70)
       write((i + 1) * 10 + ' % gagnent moins de', 64, y, 46, i === 4 ? accent : ink, 515)
-      if (i === 4) write('MÉDIANE', 583, y, 29, accent, 145)
+      if (i === 4) write('MÉDIANE', 625, y, 30, accent, 158)
       right(f(v) + ' €', y, 53, i === 4 ? accent : ink, 280)
     })
     write('Les 10 % les mieux payés', 64, 1140, 37, muted)
@@ -92,13 +92,18 @@ export function renderPortrait(item) {
       right(band, y, 45, i === 4 ? accent : ink)
     }
   } else if (item.columns) {
+    if (item.delta) {
+      center(item.delta, 1072, 47, accent)
+    }
     table(
       item.columns,
       values.map((row, i) => [labels[i], ...row.filter((x) => typeof x === 'number').map(amount)]),
     )
   } else if (years) {
-    const min = Math.floor(Math.min(...values.flat())),
-      max = Math.ceil(Math.max(...values.flat()))
+    const low = Math.floor(Math.min(...values.flat())),
+      high = Math.ceil(Math.max(...values.flat()))
+    const min = low === high ? low - 1 : low,
+      max = low === high ? high + 1 : high
     const x = (i) => 198 + (767 * (years[i] - years[0])) / (years.at(-1) - years[0])
     const y = (n) => 1024 - (365 * (n - min)) / (max - min || 1)
     for (let i = 0; i <= 4; i++) {
@@ -130,8 +135,22 @@ export function renderPortrait(item) {
     })
     let last = -100
     years.forEach((year, i) => {
-      if ((x(i) - last > 137 && 965 - x(i) > 131) || i === years.length - 1) {
-        write(year, x(i), 1100, 36, ink, 125, 'center')
+      if (years.length <= 8 || (x(i) - last > 137 && 965 - x(i) > 131) || i === years.length - 1) {
+        write(
+          year,
+          x(i),
+          1100,
+          36,
+          ink,
+          years.length <= 8
+            ? Math.min(
+                125,
+                (767 / (years.at(-1) - years[0])) * Math.min(...years.slice(1).map((v, j) => v - years[j])) -
+                  6,
+              )
+            : 125,
+          'center',
+        )
         last = x(i)
       }
     })
@@ -146,7 +165,14 @@ export function renderPortrait(item) {
       const y = 455 + row * (i + 0.5)
       const lines = split(labels[i], 31)
       lines.forEach((s, j) =>
-        write(s, 64, y - 24 + (j - (lines.length - 1) / 2) * 41, values.length > 4 ? 41 : 49, ink, 592),
+        write(
+          s,
+          64,
+          y - (lines.length === 2 ? 31 : 24) + (j - (lines.length - 1) / 2) * 43,
+          values.length > 4 || lines.length === 2 ? 40 : 49,
+          ink,
+          592,
+        ),
       )
       right(amount(v), y - 23, values.length > 4 ? 54 : 67, color, 343)
       if (!values.some((n) => n < 0) && !['P42', 'P52', 'P28'].includes(code)) {

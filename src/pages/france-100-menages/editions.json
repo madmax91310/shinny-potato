@@ -719,7 +719,7 @@
     "period": "Début 2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Quand votre entreprise vous verse une prime d’intéressement, vous préférez la toucher tout de suite ou la placer ?\n\nDébut 2024, {v0} % des ménages en France hors Mayotte détenaient de l’épargne salariale, selon l’Insee.\n\nJ’aimerais bien connaître aussi la réponse parmi les seuls salariés qui ont eu ce choix. Le chiffre de l’Insee englobe même les ménages sans salarié.",
+    "text": "Quand votre entreprise vous verse une prime d’intéressement, vous préférez la toucher tout de suite ou la placer ?\n\nDébut 2024, {v0} % des ménages en France hors Mayotte détenaient de l’épargne salariale, selon l’Insee.\n\nLa proportion serait différente si on interrogeait seulement les salariés qui ont eu ce choix. L’Insee compte aussi les ménages sans salarié.",
     "heading": "Qui a de l’épargne salariale ?",
     "caption": "Tous les ménages, y compris sans salarié",
     "unit": "%",
@@ -1290,7 +1290,8 @@
       "Donation",
       "Héritage"
     ],
-    "unit": "ans"
+    "unit": "ans",
+    "focus": 2
   },
   {
     "code": "N12",
@@ -1390,7 +1391,8 @@
       "Consommation",
       "Épargne"
     ],
-    "unit": "€"
+    "unit": "€",
+    "focus": 1
   },
   {
     "code": "N16",
@@ -1610,7 +1612,7 @@
     "period": "2024",
     "area": "France métropolitaine",
     "status": "Édition citée",
-    "text": "Comment peut-on vivre sous le seuil de pauvreté avec 2 300 € par mois ?\n\nEn 2024, en France métropolitaine, le seuil était de {v0} € par mois pour une personne seule, selon l’Insee. Pour un couple, il passait à {v1} €. Ajoutez 401 € pour un enfant de moins de 14 ans.\n\nAvec 2 300 € de revenu disponible pour ces trois personnes, prestations comprises et impôts directs déduits, la famille était donc à 106 € du seuil de {v2} €.",
+    "text": "Comment peut-on vivre sous le seuil de pauvreté avec 2 300 € par mois ?\n\nEn 2024, en France métropolitaine, le seuil était de {v0} € par mois pour une personne seule, selon l’Insee. Pour un couple, il passait à {v1} €. Ajoutez 401 € pour un enfant de moins de 14 ans.\n\nAvec 2 300 € de revenu disponible pour ces trois personnes, prestations comprises et impôts directs déduits, la famille était donc environ 106 € sous le seuil de {v2} €.",
     "heading": "Le seuil mensuel de pauvreté",
     "caption": "Revenu disponible du foyer • enfant de moins de 14 ans",
     "values": [
@@ -1769,7 +1771,8 @@
       "À la médiane",
       "Seuil des 10 % les mieux payés"
     ],
-    "unit": "€"
+    "unit": "€",
+    "focus": 1
   },
   {
     "code": "N31",
@@ -1782,7 +1785,7 @@
     "period": "Fin 2025",
     "area": "Teneurs de comptes français",
     "status": "Édition citée",
-    "text": "📈 Combien y a-t-il en moyenne sur un PEA ? Fin 2025, la Banque de France comptait {v0} € de titres par plan.\n\nSi votre application affiche 18 000 € dont 2 000 € en espèces en attente d’investissement, le montant à comparer est de 16 000 €.\n\nAvec 16 000 € de titres, vous êtes sous la moyenne. Mais où vous situez-vous parmi les 7,3 millions de PEA recensés, hors PEA-PME ?\n\nPour savoir si vous êtes dans la moitié du haut ou celle du bas, il faudrait la médiane. Elle ne figure pas dans le tableau de la Banque de France.",
+    "text": "📈 Combien y a-t-il en moyenne sur un PEA ? Fin 2025, la Banque de France comptait {v0} € de titres par plan.\n\nVotre application affiche 18 000 €, dont 2 000 € en espèces en attente d’investissement ? Il faut comparer les 16 000 € placés.\n\nVous êtes donc sous la moyenne. Mais où vous situez-vous parmi les 7,3 millions de PEA recensés, hors PEA-PME ?\n\nPour savoir si vous êtes dans la moitié du haut ou celle du bas, il faudrait la médiane. Elle ne figure pas dans le tableau de la Banque de France.",
     "heading": "Quelle somme en titres par PEA ?",
     "caption": "Encours moyen par plan • hors espèces et PEA-PME",
     "values": [
@@ -1869,7 +1872,8 @@
       1141.0,
       1068.0
     ],
-    "unit": ""
+    "unit": "",
+    "focus": 2
   },
   {
     "code": "P03",
@@ -2244,7 +2248,7 @@
     "period": "2024",
     "area": "France hors Mayotte",
     "status": "Édition citée",
-    "text": "Chez les fonctionnaires d’État de catégorie A, il y a plus de 2 400 € nets par mois d’écart entre le haut des 10 % les moins payés et le seuil des 10 % les mieux payés.\n\nEn 2024, les 10 % les moins payés gagnaient moins de 2 430 € nets par mois. Les 10 % les mieux payés dépassaient 4 900 €.\n\nLe rapport entre ces seuils tombe à {v2} en catégorie C, selon l’Insee. France hors Mayotte, en équivalent temps plein avant impôt.",
+    "text": "Dans la fonction publique d’État, jusqu’où va l’écart de salaire au sein d’une même catégorie ?\n\nEn catégorie A en 2024, les 10 % les moins payés gagnaient moins de 2 430 € nets par mois. Les 10 % les mieux payés dépassaient 4 900 €.\n\nLe rapport entre ces seuils tombe à {v2} en catégorie C, selon l’Insee. France hors Mayotte, en équivalent temps plein avant impôt.",
     "heading": "L’éventail des salaires",
     "caption": "Fonctionnaires d’État • rapport D9/D1 du salaire net EQTP",
     "labels": [
@@ -2447,7 +2451,8 @@
       67.0,
       75.0
     ],
-    "unit": "%"
+    "unit": "%",
+    "focus": 2
   },
   {
     "code": "P21",
@@ -2664,20 +2669,26 @@
     "status": "Édition citée",
     "text": "🔑 À quel âge reçoit-on un logement en donation ? La moyenne de 48 ans laisse de côté une bonne partie de l’histoire.\n\nDans l’ancien, entre 2018 et 2023, {v0} % des donations étudiées par l’Insee concernaient un bénéficiaire de 30 ans ou moins. Un coup de pouce qui peut arriver avant même le premier achat.\n\nL’étude couvre la France hors Alsace, Moselle et Mayotte. L’âge seul ne permet pas de savoir si le logement venait des parents ou des grands-parents.",
     "heading": "Une donation avant 31 ans ?",
-    "caption": "Logements anciens • âge du bénéficiaire, sélection",
+    "caption": "Logements anciens • âge du bénéficiaire",
     "labels": [
       "30 ans ou moins",
       "31 à 40 ans",
       "41 à 50 ans",
       "51 à 60 ans",
-      "61 à 70 ans"
+      "61 à 70 ans",
+      "71 à 80 ans",
+      "81 à 90 ans",
+      "91 ans ou plus"
     ],
     "values": [
       18.9,
       22.8,
       24.1,
       17.0,
-      9.4
+      9.4,
+      4.5,
+      2.3,
+      1
     ],
     "unit": "%"
   },
@@ -2753,7 +2764,8 @@
       6690.0,
       3269.0
     ],
-    "unit": "M€"
+    "unit": "M€",
+    "focus": 2
   },
   {
     "code": "P33",
@@ -2945,7 +2957,8 @@
       881000,
       934000
     ],
-    "unit": ""
+    "unit": "",
+    "focus": 1
   },
   {
     "code": "P41",
@@ -3188,7 +3201,7 @@
     "status": "Provisoire ou révisable",
     "text": "{v0} milliards d’euros de prêts immobiliers à rembourser en France en octobre 2026.\n\nSur ce seul mois, la Banque de France relève aussi {v1} milliards de nouveaux crédits à l’habitat, hors renégociations et après correction des variations saisonnières.\n\nUn prêt signé il y a quinze ans peut encore compter dans les {v0} milliards. Seule la somme restant à rembourser y figure. Chiffres provisoires.",
     "heading": "Le crédit immobilier en octobre",
-    "caption": "Particuliers • production hors renégociations",
+    "caption": "Particuliers • encours et nouveaux prêts hors renégociations",
     "labels": [
       "Encours brut",
       "Nouveaux prêts du mois CVS"
@@ -3253,7 +3266,8 @@
       14500.0,
       4900.0
     ],
-    "unit": "€"
+    "unit": "€",
+    "focus": 1
   },
   {
     "code": "P55",
@@ -3363,7 +3377,8 @@
       60000.0,
       350000.0
     ],
-    "unit": "€"
+    "unit": "€",
+    "focus": 1
   },
   {
     "code": "P59",
@@ -3552,7 +3567,7 @@
     "status": "Simulation",
     "text": "",
     "heading": "Déménager au bout de trois ans",
-    "caption": "Achat comptant 250 000 € • revente au même prix",
+    "caption": "Coût net sur la durée",
     "labels": [
       "Location",
       "Achat puis revente"
@@ -3784,16 +3799,18 @@
     "status": "Édition citée",
     "text": "Qui rembourse encore un crédit à la retraite ?\n\nDébut 2024 en France hors Mayotte, l’Insee comptait {v0} % de ménages endettés parmi les anciens cadres et professions libérales, contre {v2} % chez les anciens employés et ouvriers. Le classement dépend de la personne de référence du foyer.\n\nUn petit prêt pour changer de voiture suffit pour être compté, même si la maison est payée depuis dix ans.",
     "heading": "Ménages de retraités avec un crédit",
-    "caption": "Ancienne profession de la personne de référence • sélection",
+    "caption": "Ancienne profession de la personne de référence",
     "labels": [
       "Cadres et professions libérales",
       "Professions intermédiaires",
-      "Employés et ouvriers"
+      "Employés et ouvriers",
+      "Agriculteurs, artisans, commerçants, dirigeants"
     ],
     "values": [
       27.8,
       27.2,
-      18.8
+      18.8,
+      17
     ],
     "unit": "%"
   },
@@ -3845,7 +3862,8 @@
       10800.0,
       21600.0
     ],
-    "unit": "€"
+    "unit": "€",
+    "focus": 2
   },
   {
     "code": "P78",
@@ -3901,7 +3919,8 @@
       21.1,
       14.4
     ],
-    "unit": "%"
+    "unit": "%",
+    "focus": 0
   },
   {
     "code": "P80",
@@ -3977,7 +3996,8 @@
       8.5,
       6.9
     ],
-    "unit": "%"
+    "unit": "%",
+    "focus": 0
   },
   {
     "code": "P83",
@@ -4001,7 +4021,8 @@
       15.4,
       22.4
     ],
-    "unit": "%"
+    "unit": "%",
+    "focus": 1
   },
   {
     "code": "P84",

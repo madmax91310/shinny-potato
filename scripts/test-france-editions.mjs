@@ -332,6 +332,28 @@ try {
   await page.getByText(/E27 suspendu/).waitFor()
   assert(await copy.isDisabled())
   assert.equal(await page.locator('.hh-scope a[download],.hh-scope img').count(), 0)
+  await page.locator('.hh-scope input[type=file]').setInputFiles({
+    name: 'ancienne.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, id: 'bills-on-time', tweet: 'Exemple E27' })),
+  })
+  assert(await copy.isDisabled())
+  assert.equal(await page.locator('.hh-scope a[download]').count(), 0)
+  await choose(subject, 'N06')
+  await editor.fill('Simulation à conserver')
+  await page.getByText('Modifier la simulation').click()
+  const capital = page.locator('.hh-tune input').first()
+  await capital.fill('270000')
+  await page.getByText('J’ai vérifié mon texte').click()
+  await capital.fill('280000')
+  assert(await copy.isDisabled())
+  await choose(subject, 'N05')
+  await choose(subject, 'N06')
+  assert.equal(await editor.inputValue(), 'Simulation à conserver')
+  await page.getByText('Adopter la proposition').click()
+  assert.equal(await editor.inputValue(), scenario('N06', { principal: 280000 }).text)
+  await page.getByText('Reprendre le brouillon précédent').click()
+  assert.equal(await editor.inputValue(), 'Simulation à conserver')
   for (const code of ['P04', 'P07', 'N08']) {
     await choose(subject, code)
     const item = get(code)

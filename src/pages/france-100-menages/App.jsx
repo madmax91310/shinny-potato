@@ -97,7 +97,7 @@ export default function HouseholdApp() {
   }
   function update(fields) {
     const current = read()
-    const next = { ...(current ?? saved), [id]: { ...current?.[id], ...state, ...fields } }
+    const next = { ...saved, ...current, [id]: { ...current?.[id], ...state, ...fields } }
     setSaved(next)
     try {
       if (current === null) throw Error()
@@ -133,6 +133,8 @@ export default function HouseholdApp() {
   }, [item, start, finish, state.options])
   const revision = issue || (data && needsReview(data))
   const key = JSON.stringify([
+    data?.columns,
+    data?.note,
     data?.parameters,
     data?.mode,
     data?.caption,
@@ -502,7 +504,7 @@ export default function HouseholdApp() {
                       onClick={() =>
                         update({
                           draft: state.previous,
-                          previous: state.draft ?? state.previous,
+                          previous: state.draft,
                           reviewed: null,
                         })
                       }
