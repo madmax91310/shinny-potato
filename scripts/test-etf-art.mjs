@@ -38,7 +38,9 @@ try {
       const { renderETFImage } = await import('/shinny-potato/src/pages/etf-sheets/canvasImage.js')
       const { getAnnualPerformance, performanceEntries } = await import('/shinny-potato/src/pages/etf-sheets/annualPerformance.js')
       const { getPresentationCopy } = await import('/shinny-potato/src/pages/etf-sheets/editorial.js')
-      const etf = getPresentationCopy((await loadSheetRecord(id)).etf)
+      const record = await loadSheetRecord(id)
+      const etf = getPresentationCopy(record.etf)
+      const distribution = record.publication.incomePolicy === 'No Income' ? 'Aucun revenu distribué' : etf.distribution
       const model = publication(etf)
       const labels = [], bounds = [], performanceText = [], identifiers = [], aumText = []
       const original = CanvasRenderingContext2D.prototype.fillText
@@ -67,7 +69,8 @@ try {
         if (identifiers.length !== 1 || identifiers.some(item => item.y > 981)) throw new Error(`Misplaced identity ${id}`)
         if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error('Incorrect X aspect ratio')
         const text = labels.join(' '), normalize = s => s.replace(/\s+/g, ' ').trim()
-        for (const value of [etf.name.replace('UCITS ETF','').trim().replace(/^(State Street SPDR|BNP Paribas Easy|Global X|[^ ]+) /,''),etf.isin,model.fee,etf.distribution,etf.listing.ticker,etf.listing.exchange,model.pea,model.method,model.benchmark].filter(Boolean)) if (!normalize(text).includes(normalize(value))) throw new Error('Lost fact '+id+': '+value)
+        if (record.publication.incomePolicy === 'No Income' && text.includes('Capitalisant')) throw new Error('Contradictory income policy '+id)
+        for (const value of [etf.name.replace('UCITS ETF','').trim().replace(/^(State Street SPDR|BNP Paribas Easy|Global X|[^ ]+) /,''),etf.isin,model.fee,distribution,etf.listing.ticker,etf.listing.exchange,model.pea,model.method,model.benchmark].filter(Boolean)) if (!normalize(text).includes(normalize(value))) throw new Error('Lost fact '+id+': '+value)
         if (model.assets && (!normalize(aumText.join(' ')).includes(normalize(model.assets.value)) || !text.includes(model.assets.label))) throw new Error('Encours '+id)
         if (labels.filter(s => s === 'Épargnant Libre').length !== 1 || !text.includes('Pas un conseil financier')) throw new Error('Signature/disclaimer missing')
         if (model.rank && !text.includes(model.rank.weight.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %')) throw new Error('Top 3 '+id)
