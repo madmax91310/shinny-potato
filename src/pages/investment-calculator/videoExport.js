@@ -11,7 +11,8 @@ import { requireHistoryWindow } from '../../data/history-window-quality.js'
 // vrais points adjacents à l'instant t écoulé (mode Comparatif, drawComparativeFrame/revealSide) —
 // jamais une troisième source de donnée inventée entre les deux.
 import { fmtEUR, fmtPct, computeAssetSeries, sparseAssetSeries, indexAnchorPoints, applyPriceOverride, ymIndex } from './lib.js'
-import { historyInCurrency, monthlyCurrencyFactor } from '../../data/history-currency.js'
+import { investmentHistory } from './currency.js'
+import { monthlyCurrencyFactor } from '../../data/history-currency.js'
 import { ASSETS, getAssetMinDate, SPARSE_MONTHLY_DATA_IDS, INCONSISTENT_MONTHLY_DATA_IDS, MONTHS_SHORT } from '../../data/calculator-history.js'
 
 const W = 1080
@@ -99,7 +100,7 @@ function pickMimeType() {
 // Retourne un message d'erreur précis (nommant l'actif) ou null si l'actif est utilisable tel quel.
 export function getComparativeAssetIssue(assetId, startYm, mode, endYm, currency = 'native') {
   const asset = ASSETS[assetId]
-  try { const converted = historyInCurrency(asset, currency, startYm, endYm); if (endYm && converted.points.at(-1).date < endYm) return 'Historique de change incomplet sur cette période.' } catch (error) { return error.message }
+  if (asset.historyPending) return null
   const minDate = getAssetMinDate(assetId)
   if (ymIndex(startYm) < ymIndex(minDate)) {
     const [y, m] = minDate.split('-')
@@ -116,6 +117,11 @@ export function getComparativeAssetIssue(assetId, startYm, mode, endYm, currency
   if (mode === 'dca' && SPARSE_MONTHLY_DATA_IDS.has(assetId)) {
     return `DCA non disponible pour ${asset.label} — données mensuelles insuffisantes sur cette période`
   }
+  try {
+    const end = endYm ?? asset.points.at(-1).date
+    requireHistoryWindow(asset, startYm, end, { contiguous: !SPARSE_MONTHLY_DATA_IDS.has(assetId) && !INCONSISTENT_MONTHLY_DATA_IDS.has(assetId) })
+    investmentHistory(asset, currency, startYm, end)
+  } catch (error) { return error.message }
   return null
 }
 
@@ -133,7 +139,7 @@ export function getComparativeAssetIssue(assetId, startYm, mode, endYm, currency
 export function computeComparativeSeries(assetId, startYm, endYm, amount, mode, overridePriceRaw = '', currency = 'native') {
   if(ASSETS[assetId]?.allowPriceOverride===false && overridePriceRaw) throw Error('Un prix de part ne peut pas revaloriser cette série en unités de performance.')
   requireHistoryWindow(ASSETS[assetId], startYm, endYm, { contiguous: !SPARSE_MONTHLY_DATA_IDS.has(assetId) && !INCONSISTENT_MONTHLY_DATA_IDS.has(assetId) })
-  const asset = historyInCurrency(ASSETS[assetId], currency, startYm, endYm)
+  const asset = investmentHistory(ASSETS[assetId], currency, startYm, endYm)
   const points = asset.points
   if (overridePriceRaw && asset.fxConverted) overridePriceRaw = String(Number(overridePriceRaw) * monthlyCurrencyFactor(endYm, ASSETS[assetId].currency, asset.currency))
   const result = INCONSISTENT_MONTHLY_DATA_IDS.has(assetId)

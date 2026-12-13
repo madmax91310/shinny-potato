@@ -201,6 +201,9 @@ function ResultCard({ state, d, copied, onCopy }) {
         {monthlyIndex ? ' Pour cet indice, la simulation part d’une clôture de décembre et relie uniquement les points annuels vérifiés ; elle ne représente pas la performance nette d’un ETF précis.' : ''}
       </p>
 
+      {exportMode === 'simple' && <details><summary>Lire le texte du post</summary>
+        <p style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}>{buildTweetText(state, d)}</p>
+      </details>}
       <div className="ic-card-footer">
         <p className="ic-disclaimer">
           Éducation financière, pas un conseil en investissement. Données historiques parfois approximatives, frais de courtage et fiscalité non pris en compte. Les performances passées ne préjugent pas des performances futures.
@@ -293,7 +296,7 @@ function InvestmentEditor({state,setState}){
   // une erreur : c'est l'état neutre avant saisie. Un montant réellement saisi à 0 ou en négatif,
   // en revanche, ne doit jamais atteindre le calcul de performance — pct() ne peut pas distinguer
   // "pas encore de montant" de "montant invalide saisi" si on la laisse recevoir cette valeur.
-  const amountInvalid = state.amountRaw !== '' && amount <= 0
+  const amountInvalid = state.amountRaw !== '' && amount < 1
   // Même logique pour l'actif "Autre" (saisie manuelle) : computeCustomSeries() (lib.js) fait
   // retomber son ratio à 1 dès que customStart <= 0, qu'il soit vide (pas encore saisi, état
   // neutre légitime) ou réellement invalide (0/négatif saisi) — indiscernable une fois dans
@@ -349,7 +352,7 @@ function InvestmentEditor({state,setState}){
   const lastPoint = !isCustom ? ASSETS[state.assetId].points[ASSETS[state.assetId].points.length - 1] : null
   const lastPointLabel = lastPoint ? `${MONTHS_FULL[parseInt(lastPoint.date.split('-')[1], 10) - 1]} ${lastPoint.date.split('-')[0]}` : null
 
-  const crisisComparison = useMemo(() => crisisMode && compareCrisis({ assetId: state.assetId, crisisId: state.crisisId, amount, mode: effectiveMode, currency: state.currency }), [crisisMode, state.assetId, state.crisisId, amount, effectiveMode, state.currency])
+  const crisisComparison = useMemo(() => crisisMode && compareCrisis({ assetId: state.assetId, crisisId: state.crisisId, amount: amountInvalid ? 0 : amount, mode: effectiveMode, currency: state.currency }), [crisisMode, state.assetId, state.crisisId, amount, amountInvalid, effectiveMode, state.currency])
 
   const set = (patch) => { setCopied('idle'); setState(s => ({ ...s, ...patch })) }
 
@@ -560,7 +563,7 @@ function InvestmentEditor({state,setState}){
                 />
                 <span className="ic-amount-suffix">{currencySymbol(currency)}</span>
               </div>
-              {amountInvalid && <p className="ic-field-error">Le montant doit être supérieur à 0.</p>}
+              {amountInvalid && <p className="ic-field-error">Le montant minimum est de 1.</p>}
               <div className="ic-chips">
                 {AMOUNT_PRESETS.map((v) => (
                   <button
@@ -610,7 +613,7 @@ function InvestmentEditor({state,setState}){
           <div className="ic-card ic-card-invalid">
             <p className="ic-invalid-message">
               {calculation.error ? calculation.error : !amount || amountInvalid
-                ? 'Indique un montant supérieur à 0 pour voir le résultat de la simulation.'
+                ? 'Indique un montant d’au moins 1 pour voir le résultat de la simulation.'
                   : startDateInvalid
                   ? startDateAfterLast
                     ? `Aucune donnée ${ASSETS[state.assetId].label} après ${lastPointLabel} — choisis une date de départ plus ancienne.`

@@ -4,7 +4,7 @@ const renderCrisisImage = async (...args) => (await import('./crisisImage.js')).
 import Button from '../../design-system/Button'
 import WorkspaceActions from '../../design-system/WorkspaceActions'
 import { fmtEUR, fmtPct, pct } from './lib.js'
-import { crisisDateLabel, crisisMethodNote } from './crisis.js'
+import { crisisDateLabel, crisisMethodNote, buildCrisisTweet } from './crisis.js'
 
 export default function CrisisResult({ comparison, copied, onCopy }) {
   const [imageError, setImageError] = useState('')
@@ -43,6 +43,9 @@ export default function CrisisResult({ comparison, copied, onCopy }) {
     {mode === 'dca' && <p className="ic-hint">Même versement mensuel, mais durées et sommes totales versées différentes. Les capitaux finaux ne mesurent donc pas seulement l’effet de la date de départ.</p>}
     <p className="ic-method-note">Les dates sont des repères fixes autour de la crise, pas les sommets ou creux exacts de cet actif. Un mois est compté en perte lorsque le capital est inférieur aux versements cumulés à sa clôture. Les pertes entre deux clôtures ne sont pas mesurées. {crisisMethodNote(asset)} {asset.sourceCredit}</p>
     <p className="ic-disclaimer">Les performances passées ne préjugent pas des performances futures. Pas un conseil financier.</p>
+    <details><summary>Lire le texte du post</summary>
+      <p style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}>{buildCrisisTweet(comparison)}</p>
+    </details>
     <WorkspaceActions><Button type="button" onClick={onCopy}>{copied === 'done' ? '✓ Copié' : copied === 'error' ? 'Copie impossible' : '𝕏 Copier le texte du post'}</Button><Button type="button" variant="secondary" onClick={saveImage}>Télécharger une image</Button></WorkspaceActions>
     {imageError && <p role="alert">{imageError}</p>}
   </div>

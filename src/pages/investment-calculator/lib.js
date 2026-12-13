@@ -7,7 +7,7 @@ import { monthlyHistoryMethod, currencyWord } from '../../lib/performance-conven
 export { fmtEUR, fmtPct } from '../../lib/format-currency.js'
 import { INFLATION_MONTHLY } from '../../data/inflation-monthly.js'
 // Logique de calcul partagée avec Tweet Midi.
-import { ASSETS, LATEST_YM, MONTHS_FULL, INCONSISTENT_MONTHLY_DATA_IDS, getAssetMinDate } from '../../data/calculator-history.js'
+import { ASSETS, LATEST_YM, MONTHS_FULL, SPARSE_MONTHLY_DATA_IDS, INCONSISTENT_MONTHLY_DATA_IDS, getAssetMinDate } from '../../data/calculator-history.js'
 
 import { ymIndex,monthsBetween,clampYm,computeAssetSeries,sparseAssetSeries,computeBenchmarkSeries,computeCustomSeries,pct,applyPriceOverride } from '../../lib/investment-series.js'
 export { ymIndex,indexToYm,monthsBetween,clampYm,interpolatePrice,computeAssetSeries,sparseAssetSeries,computeBenchmarkSeries,computeLivretSeries,computeCustomSeries,currencySymbol,pct,applyPriceOverride } from '../../lib/investment-series.js'
@@ -39,7 +39,7 @@ export function derive(state) {
   const endYm = clampYm(lastAssetYm, LATEST_YM)
   const safeStartYm = ymIndex(startYm) > ymIndex(endYm) ? endYm : startYm
 
-  if (!isCustom) requireHistoryWindow(ASSETS[state.assetId], safeStartYm, endYm, { contiguous: !INCONSISTENT_MONTHLY_DATA_IDS.has(state.assetId) && !ASSETS[state.assetId].priceUnit })
+  if (!isCustom) requireHistoryWindow(ASSETS[state.assetId], safeStartYm, endYm, { contiguous: !INCONSISTENT_MONTHLY_DATA_IDS.has(state.assetId) && !SPARSE_MONTHLY_DATA_IDS.has(state.assetId) })
 
   let result = isCustom
     ? computeCustomSeries(safeStartYm, endYm, amount, state.customStart, state.customEnd)
@@ -81,36 +81,51 @@ const month = ym => MONTHS_FULL[Number(ym.slice(5)) - 1] + ' ' + ym.slice(0, 4)
 
 export function publicationNote(asset, id) {
   const native = ASSETS[id] ?? asset
-  const credit = asset.sourceCredit
-  const method = asset.historyConvention === 'index-gross' ? 'Indice, dividendes bruts réinvestis, hors frais et fiscalité.'
-    : asset.historyConvention === 'index-net' ? 'Indice, dividendes nets réinvestis, hors frais et fiscalité.'
+  const credit = native.sourceCredit
+  const method = asset.historyConvention === 'index-gross' ? 'Indice avec dividendes bruts réinvestis, hors frais et fiscalité.'
+    : asset.historyConvention === 'index-net' || native.methodNote?.includes('dividendes nets réinvestis') ? 'Indice avec dividendes nets réinvestis, hors frais et fiscalité.'
+    : id === 'bitcoin' ? 'Bitcoin au comptant, clôtures mensuelles UTC, hors frais et fiscalité.'
     : id === 'silver' ? 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
-    : monthlyHistoryMethod(native) || native.methodNote || native.returnNote || 'Hors frais et fiscalité.'
+    : monthlyHistoryMethod(native) || asset.methodNote?.split(' · conversion')[0] || native.returnNote || 'Hors frais et fiscalité.'
   return [
     `Simulation en ${currencyWord(asset.currency)}.`,
     asset.historyConvention === 'monthly-average' && 'Calcul sur les moyennes mensuelles de prix.',
     method,
-    asset.fxConverted && 'Conversion aux taux de la BCE, sans couverture de change.',
+    asset.fxConverted && 'Change BCE, sans couverture.',
     'Capital non garanti.',
     credit && credit !== 'BCE' && (credit.startsWith('Source') ? credit : 'Source : ' + credit),
   ].filter(Boolean).join(' ')
 }
 
+export function subject(asset) {
+  return asset.label.replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
+    .replace(/^Or \(once, moyenne mensuelle\)$/, 'l’or')
+}
+
+// Subtract before rounding. Warn readers if rounded amounts differ by one unit.
+export function difference(a, b, currency) {
+  const raw = a - b
+  const approximate = Math.round(Math.abs(raw)) !== Math.abs(Math.round(a) - Math.round(b))
+  return (approximate ? 'environ ' : '') + fmtEUR(Math.abs(raw), currency)
+}
+
 export function buildTweetText(state, d) {
   const { result: r, startYm, endYm, livretA, isCustom } = d
   const asset = isCustom ? null : d.asset ?? ASSETS[state.assetId]
-  const label = asset?.label ?? (state.customLabel || 'Placement personnalisé')
-  const subject = label.replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
-  const since = (/^[ao]/.test(month(startYm)) ? 'd’' : 'de ') + month(startYm)
-  const money = n => fmtEUR(n, asset?.currency ?? 'EUR')
+  const currency = asset?.currency ?? 'EUR'
+  const money = n => fmtEUR(n, currency)
   const amount = money(d.amount), total = money(r.totalInvested), final = money(r.finalValue)
   const start = month(startYm), end = month(endYm)
+  const since = (/^[ao]/.test(start) ? 'd’' : 'de ') + start
+  if (isCustom) return `Avec les deux prix saisis, vos ${total} seraient devenus ${final}.\n\n${state.customLabel || 'Placement personnalisé'} · ${start} → ${end}\n\nSimulation sans historique de marché, hors frais et fiscalité.`
+
   const gain = r.finalValue - r.totalInvested
   const monthly = d.effectiveMode === 'dca'
-  const lines = []
-  if (isCustom) return `${label} · ${start} → ${end}\n\nAvec les deux prix saisis, vos ${total} seraient devenus ${final}.\n\nSimulation sans historique de marché, hors frais et fiscalité.`
   const average = asset.historyConvention === 'monthly-average'
-  const timing = average ? 'en' : 'fin'
+  const closing = average ? 'en' : 'fin'
+  const name = subject(asset)
+  const label = asset.label.replace(/^Indice /, '')
+  const lines = []
   const series = r.series ?? []
   const complete = r.months?.length === series.length && !state.overridePriceRaw && series.length > 1 &&
     asset.points.filter(p => p.date >= startYm && p.date <= endYm).length === series.length
@@ -118,32 +133,50 @@ export function buildTweetText(state, d) {
   const early = monthly && complete && !average && gain > 0
     ? series.slice(0, Math.min(12, series.length - 1)).reduce((low, v, i) =>
       v < r.invested[i] * 0.95 && (low < 0 || v / r.invested[i] < series[low] / r.invested[low]) ? i : low, -1) : -1
+  const count = r.months?.length
+  const deposit = `Un seul versement de ${amount} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
+  const payments = !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
+    : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} et ${total} au total.`
+  const loss = gain < 0 && money(r.finalValue) !== total
+  const gap = difference(r.finalValue, r.totalInvested, currency)
+  const endLabel = (average ? 'En ' : 'Fin ') + end
+  if (state.overridePriceRaw) {
+    lines.push(`Au prix final saisi, votre capital sur ${name} serait de ${final} en ${end}.`, monthly ? payments : deposit)
+  } else if (monthly) {
+    if (early >= 0) {
+      lines.push(`Fin ${month(r.months[early])}, vous aviez versé ${money(r.invested[early])} sur ${name}. Il vous restait ${money(series[early])}. 🫠`)
+      if (r.months[early] === '2020-03' && r.months[early + 1] === '2020-04') {
+        lines.push(`En plein confinement, vous auriez remis ${amount} en avril ?`)
+      }
+    } else if (loss) {
+      lines.push(`${total} versés sur ${name}.${livretA ? '' : ' ' + endLabel + ', il vous restait ' + final + '.'}`)
+    } else if (livretA && Math.abs(r.finalValue - livretA.finalValue) >= 1) {
+      lines.push(`Vous auriez choisi le Livret A ou ${name} pour placer ${amount} par mois ?`)
+    } else lines.push(`${amount} par mois sur ${name}, ça représente combien au bout de ${count ?? series.length} mois ?`)
+    lines.push(payments)
+    if (livretA) {
+      lines.push(`${endLabel} 👇\n\n${loss ? '📉' : '📈'} ${label} → ${final}\n🏦 Livret A → ${money(livretA.finalValue)}`)
+      if (final !== money(livretA.finalValue)) lines.push(`Soit ${difference(r.finalValue, livretA.finalValue, currency)} d’écart pour les mêmes versements.`)
+    } else if (!loss) lines.push(`${endLabel}, vous auriez eu ${final}.`)
+  } else if (loss) {
+    const duration = ymIndex(endYm) - ymIndex(startYm)
+    lines.push(`Un seul versement de ${amount} ${state.assetId === 'bitcoin' ? 'en bitcoin' : 'sur ' + name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`,
+      `${endLabel}, il vous restait ${final}.`,
+      `En ${duration} mois, vous auriez perdu ${gap}.`)
+  } else if (peak > 0 && series[peak] > r.finalValue * 1.1) {
+    lines.push(`Vos ${amount} sur ${name} valaient ${money(series[peak])} en ${month(r.months[peak])}.`,
+      `${endLabel}, il vous restait ${final}. Ça fait ${difference(series[peak], r.finalValue, currency)} de moins depuis le sommet mensuel de cette simulation.`,
+      `Vous auriez vendu à quel moment ?`)
+  } else if (total === final) {
+    lines.push(`Un seul versement de ${total} sur ${name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}. ${endLabel}, vous auriez eu ${final}, à l’unité près.`)
+  } else {
+    lines.push(`Un seul versement de ${total} sur ${name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.
 
-  if (state.overridePriceRaw) lines.push(`Au prix final saisi, votre capital sur ${subject} serait de ${final} en ${end}.`)
-  else if (early >= 0) {
-    lines.push(`En ${month(r.months[early])}, vous aviez versé ${money(r.invested[early])} sur ${subject}. Il vous restait ${money(series[early])}.`,
-      `Vous auriez continué à verser ${amount} le mois suivant ? 👀`)
-  } else if (gain < -0.005) {
-    lines.push(`${label} · Vous avez placé ${total}${monthly ? ' au fil des mois' : ' en une fois'}. Il vous restait ${final} ${timing} ${end}.`)
-  } else if (!monthly && peak > 0 && series[peak] > r.finalValue * 1.1) {
-    lines.push(`Sur ${subject}, vos ${amount} valaient ${money(series[peak])} en ${month(r.months[peak])}. ${average ? 'En' : 'Fin'} ${end}, il vous restait ${final}.`,
-      `Ça fait ${money(series[peak] - r.finalValue)} de moins depuis le sommet mensuel de cette simulation. Vous auriez vendu quand ?`)
-  } else if (livretA && monthly && Math.abs(r.finalValue - livretA.finalValue) >= 1) {
-    lines.push(`${money(Math.abs(r.finalValue - livretA.finalValue))} d’écart entre ${subject} et le Livret A, avec les mêmes versements 👇`)
-  } else lines.push(`J’ai fait le calcul pour ${subject}, ${since} à ${end}. Combien auriez-vous eu avec ${amount}${monthly ? ' par mois' : ' en une fois'} ?`)
-
-  if (monthly) {
-    const n = r.months?.length ?? Math.round(r.totalInvested / d.amount)
-    lines.push(!r.months && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.` : `${amount} par mois ${since} à ${end}, soit ${n} versement${n > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} et ${total} au total.`)
-  } else lines.push(`Un seul versement de ${amount} ${average ? 'au prix moyen' : 'à la clôture'} ${since}.`)
-  if (livretA && monthly) {
-    lines.push(`En ${end}, vous auriez eu ${final} sur ${subject}, contre ${money(livretA.finalValue)} sur un Livret A.`)
-    const gap = r.finalValue - livretA.finalValue
-    if (early >= 0 && Math.abs(gap) >= 1) lines.push(`Soit ${money(Math.abs(gap))} de ${gap > 0 ? 'plus' : 'moins'} que sur le livret.`)
-  } else if (gain >= -0.005 && !state.overridePriceRaw && !(peak > 0 && !monthly && series[peak] > r.finalValue * 1.1)) {
-    lines.push(`Vous auriez eu ${final} ${timing} ${end}.`)
+${endLabel}, vous auriez eu ${final}.`,
+      `Soit un gain de ${gap}.`)
   }
-  if (gain < -0.005) lines.push(`La perte représente ${fmtPct(pct(r.finalValue, r.totalInvested)).slice(1)} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)
-  lines.push([livretA && monthly && 'Livret A indicatif, intérêts courus inclus.', publicationNote(asset, state.assetId)].filter(Boolean).join(' '))
+  if (!monthly && !state.overridePriceRaw && peak > 0 && !loss && series[peak] > r.finalValue * 1.1) lines.push(deposit)
+  if (loss && (monthly || state.overridePriceRaw)) lines.push(`La perte représente ${fmtPct(pct(r.finalValue, r.totalInvested)).slice(1)} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)
+  lines.push([publicationNote(asset, state.assetId), livretA && monthly && 'Livret A indicatif, intérêts courus inclus.'].filter(Boolean).join(' '))
   return lines.join('\n\n')
 }
