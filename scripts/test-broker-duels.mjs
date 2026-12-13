@@ -33,7 +33,7 @@ const pair=['fortuneo','saxo']
 const once=sample(pair,r=>{
   for(const id of pair) {
     const o=r[id]
-    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile)]) entry.checkedAt=day
+    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile),...Object.values(o.duel)]) {entry.checkedAt=day;if(entry.asOf>day)entry.asOf=null}
   }
   r.fortuneo.profile.dca.available=null
 })
@@ -58,6 +58,37 @@ assert(sample(pair,r=>delete r.fortuneo.sourceUrl).blocks.length)
 assert(sample(pair,r=>r.saxo.checkedAt='2026-12-05').blocks.length)
 assert(sample(pair,r=>delete r.saxo).blocks.length)
 assert(!sample(pair,r=>delete r.saxo.profile.ifu).text.includes('📝'))
-assert(brokerDuel(pair,rates,'2026-12-21').blocks.length)
+assert(brokerDuel(pair,simulated(day,true),'2026-12-21').blocks.length)
 for(const ids of [[],['tr'],['tr','tr'],['tr','bd','saxo'],['tr','other']])assert(brokerDuel(ids).blocks.length)
 console.log('28 duels, 56 ordres, historique, conditions, omissions et blocages vérifiés.')
+
+// Dates synthétiques uniquement, sans écriture dans le registre.
+function simulated(date, includeBd) {
+  const snapshot = structuredClone(rates)
+  for(const [id,o] of Object.entries(snapshot)){
+    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile),...Object.values(o.duel)]) {
+      entry.checkedAt=date
+      if(entry.asOf>date) entry.asOf=null
+    }
+    if(id==='bd' && !includeBd) o.checkedAt='2026-11-29'
+  }
+  return snapshot
+}
+const count=(snapshot,date)=>DUELS.filter(({a,b})=>!brokerDuel([a,b],snapshot,date).blocks.length).length
+const frozen=simulated(day,false)
+for(const days of [7,8,30,90]){
+  const date=new Date(Date.parse(day)+days*86400000).toISOString().slice(0,10)
+  const totals=[count(frozen,date),count(simulated(date,false),date),count(simulated(date,true),date)]
+  assert.deepEqual(totals,[days===7?21:0,21,28])
+  console.log(date,'sans collecte / renouvelé sauf BD / renouvelé intégralement',totals)
+}
+const isolated=simulated(day,true)
+isolated.xtb.duel.inactivity.checkedAt='2026-12-05'
+assert.equal(count(isolated,day),21)
+isolated.bourso.duel.minimum.values.pea=50
+assert.equal(count(isolated,day),15)
+delete isolated.saxo.duel.us
+const optional=brokerDuel(pair,isolated,day)
+assert.equal(optional.blocks.length,0)
+assert(!optional.text.includes('🇺🇸'))
+assert(optional.omitted.some(r=>r.field==='us' && r.missing.join()==='saxo'))

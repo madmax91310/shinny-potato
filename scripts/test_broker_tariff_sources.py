@@ -64,7 +64,7 @@ class XtbDocumentTests(unittest.TestCase):
             self.assertTrue(guard(XTB_CDN))
             self.assertFalse(guard('https://example.com/table-des-frais-et-commissions-052026.pdf'))
             self.assertFalse(guard(XTB_CDN.replace('table-des-frais-et-commissions', 'other')))
-            return b'%PDF-proof', XTB_CDN
+            return b'%PDF-proof %%EOF', XTB_CDN
         with patch('collect_broker_tariffs.download', side_effect=download), patch('collect_broker_tariffs.pdf_text', return_value='proof'):
             self.assertEqual(fetch_content(XTB_TARIFF).source_url, XTB_CDN)
         with patch('collect_broker_tariffs.download', return_value=(b'<html></html>', XTB_CATALOGUE)) as fetch:
@@ -182,7 +182,7 @@ class DocumentSourcesTests(unittest.TestCase):
         from broker_profiles import SOURCES as profile_sources, clean
         url=profile_sources['caCtoContract']['url']
         clause='Pour les opérations donnant lieu à des règlements en devises'
-        with patch('collect_broker_tariffs.download',return_value=(b'%PDF-test',url)), patch('collect_broker_tariffs.pdf_text',side_effect=[
+        with patch('collect_broker_tariffs.download',return_value=(b'%PDF-test %%EOF',url)), patch('collect_broker_tariffs.pdf_text',side_effect=[
                 'Legacy contract, three columns',
                 'Page un colonne un\f'+clause+'\f',
                 'Page un colonne deux\f suite de la clause\f',
@@ -197,10 +197,10 @@ class DocumentSourcesTests(unittest.TestCase):
         from broker_profiles import SOURCES as profile_sources
         url=profile_sources['caCtoContract']['url']
         text='CONVENTION DE COMPTE-TITRES ORDINAIRE\f6.2 Les règlements en devises étrangères\nCurrent clause'
-        with patch('collect_broker_tariffs.download',return_value=(b'%PDF-test',url)), patch('collect_broker_tariffs.pdf_text',return_value=text) as extract:
+        with patch('collect_broker_tariffs.download',return_value=(b'%PDF-test %%EOF',url)), patch('collect_broker_tariffs.pdf_text',return_value=text) as extract:
             document=fetch_content(url)
         self.assertEqual(document,text)
-        extract.assert_called_once_with(b'%PDF-test')
+        extract.assert_called_once_with(b'%PDF-test %%EOF')
 
     def test_ibkr_retired_french_route_is_not_reused_as_us_market(self):
         import gzip

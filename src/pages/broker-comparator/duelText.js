@@ -1,8 +1,5 @@
 import { BROKER_TARIFFS } from '../../data/broker-tariffs.js'
 
-// Clauses complémentaires relues dans les documents indiqués dans DUELS.md.
-// Elles expirent indépendamment des collectes du registre partagé.
-const review = '2026-12-13'
 const names = {
   fortuneo: ['Fortuneo', 'FORTUNEO', 'Starter'],
   saxo: ['Saxo', 'SAXO BANQUE', 'Classic'],
@@ -27,7 +24,7 @@ const number = value => value.toLocaleString('fr-FR', { maximumFractionDigits: 5
 const euro = n => number(n) + ' €'
 const pct = n => number(n) + ' %'
 const valid = (values, ...keys) => keys.every(key => Number.isFinite(values?.[key]) && values[key] >= 0)
-const recent = (day, today) => day <= today && Date.parse(today) - Date.parse(day) <= 7 * 86400000
+const recent = (day, today) => /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today && Date.parse(today) - Date.parse(day) <= 7 * 86400000
 const fresh = (record, today) => !!record?.sourceUrl && recent(record.checkedAt, today)
 const rateKeys = {
   fortuneo: ['freeFee','threshold','rate'], saxo: ['rate','minimum'],
@@ -54,6 +51,16 @@ function details(id, o, today, blocks) {
   const p = o?.profile ?? {}, fields = o?.fields ?? {}, v = o?.values
   const current = r => fresh(r, today)
   const confirmed = r => current(r) && r.available === true
+  // The text templates apply only to the terms explicitly confirmed for this offer.
+  const proof = (key, values) => {
+    const record = o?.duel?.[key]
+    return current(record) && record.scope && (!record.asOf || record.asOf <= today)
+      && [record.sha256, record.clauseSha256].every(hash => /^[a-f0-9]{64}$/.test(hash))
+      && Object.entries(values).every(([k,v]) => record.values?.[k] === v)
+  }
+  if (!proof('cap',{rate:.5})) blocks.push(name + ' — plafond PEA et exécution dématérialisée non reconfirmés')
+  if (id === 'bourso' && !proof('minimum',{pea:100,cto:20})) blocks.push(name + ' — minimums d’achat PEA et CTO non reconfirmés')
+  if (id === 'xtb' && !proof('inactivity',{monthly:10,tradingDays:365,depositDays:90})) blocks.push(name + ' — frais et exceptions d’inactivité non reconfirmés')
   const row = {}
   if (!confirmed(p.pea)) blocks.push(name + ' — accès au PEA non documenté à jour')
   else row.accounts = ['CTO', 'PEA', confirmed(p.pme) && 'PEA-PME', confirmed(p.jeune) && 'PEA Jeune'].filter(Boolean).join(', ') + '.'
@@ -76,31 +83,37 @@ function details(id, o, today, blocks) {
     if (id === 'xtb' && valid(fx,'rate')) row.fx = `Majoration de ${pct(fx.rate)} du taux XTB si la devise du titre diffère de celle du compte.`
     if (id === 'ibkr' && valid(fx,'automaticRate','manualRate','minimumUsd')) row.fx = `En général ${pct(fx.automaticRate)} en conversion automatique. En manuel, premier palier à ${pct(fx.manualRate)}, minimum ${fx.minimumUsd} USD.`
   }
-  if (row.fx) row.us = ({
+  const terms = {
+    fortuneo: {rate:.2, minimum:20, thirdParty:30},
+    saxo: {rate:.08, minimumUsd:1},
+    bourso: {fee:6.95, threshold:6000, rate:.12, buyMinimum:20},
+    ibkr: {perShareUsd:.005, minimumUsd:1, cap:1},
+  }[id]
+  if (row.fx && terms && proof('us',terms)) row.us = ({
     fortuneo: 'Nasdaq et NYSE, 0,20 % avec un minimum de 20 €, plus 30 € de frais de courtier étranger.',
     saxo: 'Nasdaq et NYSE, 0,08 % avec un minimum de 1 USD.',
     bourso: 'Bourses américaines, 6,95 € jusqu’à 6 000 €, puis 0,12 %. Achat minimum de 20 €.',
     ibkr: 'Marché américain, 0,005 USD par action, minimum 1 USD, plafond de 1 % de l’ordre. Frais réglementaires éventuels en plus.',
   })[id]
   if (current(p.dca)) {
-    if (id === 'saxo' && p.dca.available === false && p.dca.programmed?.salePaid && valid(p.dca.programmed,'purchaseFee'))
+    if (id === 'saxo' && proof('whole',{whole:true}) && p.dca.available === false && p.dca.programmed?.salePaid && valid(p.dca.programmed,'purchaseFee'))
       row.plan = `PEPS hors PEA, achats mensuels sur une sélection d’ETF entiers. Courtage à l’achat de ${euro(p.dca.programmed.purchaseFee)}, ventes payantes.`
     if (id === 'tr' && p.dca.available === true) row.plan = 'Sur PEA, plans sans frais d’exécution sur les ETF éligibles. Les frais du fonds restent dus.'
     if (id === 'ibkr' && p.dca.available === false) row.plan = 'Sur PEA, les achats récurrents sont exclus car ils exigent les fractions.'
     if (id === 'xtb' && p.dca.available === false) row.plan = 'Sur PEA, les plans sont annoncés mais ne sont pas encore disponibles.'
     if (id === 'bd' && p.dca.available === true) row.plan = 'Sur PEA et CTO, pas de courtage sur les achats programmés d’ETF de la sélection.'
   }
-  if (id === 'tr') row.fractions = 'Sur CTO, copropriété des titres éligibles achetés en fractions.'
-  if (id === 'ibkr' && current(p.dca) && p.dca.available === false) row.fractions = 'Sur CTO, actions éligibles après activation du service. Fractions exclues du PEA.'
+  if (id === 'tr' && proof('fractions',{coOwnership:true})) row.fractions = 'Sur CTO, copropriété des titres éligibles achetés en fractions.'
+  if (id === 'ibkr' && proof('fractions',{eligible:true}) && current(p.dca) && p.dca.available === false) row.fractions = 'Sur CTO, actions éligibles après activation du service. Fractions exclues du PEA.'
   if (id === 'tr' && current(fields.gardeCto) && fields.gardeCto.values?.fee === 0)
     row.custody = 'Pas de droits de garde sur CTO.'
   if (id === 'bourso' && current(p.garde) && p.garde.status === 'confirmé') row.custody = 'Pas de droits de garde sur les titres cotés.'
   if (current(guard)) {
     if (id === 'saxo' && g?.fee === 0) row.custody = 'Aucun sur les titres cotés. Le non-coté en PEA fait exception.'
-    if (id === 'fortuneo' && g?.fee === 0) row.custody = 'Pas de droits de garde ni de frais de tenue de compte.'
+    if (id === 'fortuneo' && proof('account',{fee:0}) && g?.fee === 0) row.custody = 'Pas de droits de garde ni de frais de tenue de compte.'
     if (id === 'ibkr' && g?.fee === 0) row.custody = 'Pas de droits de garde ni de frais de tenue sur PEA.'
     if (id === 'caidf' && guard.copy?.full?.includes('Integral')) row.custody = 'Exonération avec Invest Store Intégral.'
-    if (id === 'xtb' && valid(g,'rate','threshold')) row.custody = `${pct(g.rate)} par an sur la part du portefeuille au-dessus de ${euro(g.threshold)}, selon la valeur quotidienne moyenne du mois.`
+    if (id === 'xtb' && proof('custody',{monthly:true}) && valid(g,'rate','threshold')) row.custody = `${pct(g.rate)} par an sur la part du portefeuille au-dessus de ${euro(g.threshold)}, selon la valeur quotidienne moyenne du mois.`
   }
   return row
 }
@@ -109,7 +122,6 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
   if (ids.length !== 2 || ids[0] === ids[1] || !ids.every(id => Object.hasOwn(names,id)))
     return {text:'', blocks:['Sélectionnez deux courtiers distincts.'], omitted:[]}
   const blocks = [], omitted = []
-  if (!recent(review, today)) blocks.push('Revoir les conditions complémentaires du ' + review)
   const rows = ids.map(id => details(id, observations[id], today, blocks))
   // TR ne documente ici que le CTO, IBKR uniquement le PEA.
   if (ids.includes('tr') && ids.includes('ibkr')) rows.forEach(row => delete row.custody)
