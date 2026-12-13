@@ -21299,109 +21299,116 @@
     },
     "facts": {
       "index": "Russell 2000",
-      "asOf": "2026-11-30",
-      "constituents": 1952,
+      "asOf": "2026-12-09",
+      "constituents": 1945,
       "countries": [
         [
-          "États-Unis",
+          "United States",
           100.0
         ]
       ],
       "sectors": [
         [
-          "Santé",
-          21.58
+          "Health Care",
+          21.740598
         ],
         [
-          "Finance",
-          19.5
+          "Financials",
+          18.588674
         ],
         [
-          "Industrie",
-          13.19
+          "Industrials",
+          13.445141
         ],
         [
-          "Technologies de l'info.",
-          12.33
+          "Information Technology",
+          12.757505
         ],
         [
-          "Conso Cyclique",
-          9.95
+          "Consumer Discretionary",
+          9.697988
         ],
         [
-          "Immobilier",
-          6.02
+          "Energy",
+          6.163672
         ],
         [
-          "Énergie",
-          6.0
+          "Real Estate",
+          6.025454
         ],
         [
-          "Matériaux",
-          3.82
+          "Others",
+          4.715967
         ],
         [
-          "Services publics",
-          2.82
+          "Materials",
+          3.858979
         ],
         [
-          "Services de communication",
-          2.38
-        ],
-        [
-          "Conso non Cyclique",
-          2.08
+          "Utilities",
+          3.006024
         ]
       ],
       "holdings": [
         [
           "GLAUKOS CORP",
-          0.53
+          0.503709
         ],
         [
           "JFROG LTD",
-          0.42
-        ],
-        [
-          "BRIGHT HORIZON ENERGY CORP",
-          0.39
-        ],
-        [
-          "KYMERA THERAPEUTICS INC",
-          0.38
+          0.413539
         ],
         [
           "BRIGHTSPRING HEALTH SERVICES",
-          0.38
+          0.397361
+        ],
+        [
+          "BRIGHT HORIZON ENERGY CORP",
+          0.380909
+        ],
+        [
+          "KYMERA THERAPEUTICS INC",
+          0.358734
         ],
         [
           "TG THERAPEUTICS INC",
-          0.35
+          0.353371
         ],
         [
           "MOOG INC-CL A",
-          0.33
+          0.341532
         ],
         [
-          "UMB FINANCIAL CORP",
-          0.33
+          "RYMAN HOSPITALITY PROP",
+          0.331357
         ],
         [
-          "RYMAN HOSPITALTY PROP",
-          0.32
+          "KRYSTAL BIOTECH INC",
+          0.32824
         ],
         [
-          "CARETRUST REIT INC",
-          0.32
+          "PRAXIS PRECISION MEDICINES I",
+          0.326863
         ]
       ],
       "source": {
-        "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1681038672/FRA/FRA/INSTITUTIONNEL/ETF",
+        "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-13",
-        "sha256": "1dd24a60134d89207886e308b70e664dc3a7205cfacb138fc4097039c4be3139",
-        "label": "Composition de l’indice publiée par Amundi"
+        "sha256": "0699e9884555bded27cc8904870602e722b0da11da6b446f6ea45665a8d4bb52",
+        "label": "Composition de l’indice publiée par Amundi",
+        "productId": "LU1681038672",
+        "controlledFields": [
+          "ISIN",
+          "BENCHMARK_NAME",
+          "FUND_REPLICATION_METHODOLOGY",
+          "INDEX_BREAKDOWNS_AS_OF_DATE",
+          "BENCHMARK_NUMBER_OF_COMPONENTS",
+          "INDEX_TOP10",
+          "INDEX_COUNTRIES",
+          "INDEX_SECTORS"
+        ]
       },
-      "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
     },
     "factsHistory": {
       "2026-08-31": {
@@ -21827,6 +21834,119 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-12-09": {
+        "index": "Russell 2000",
+        "asOf": "2026-12-09",
+        "constituents": 1945,
+        "countries": [
+          [
+            "United States",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Health Care",
+            21.740598
+          ],
+          [
+            "Financials",
+            18.588674
+          ],
+          [
+            "Industrials",
+            13.445141
+          ],
+          [
+            "Information Technology",
+            12.757505
+          ],
+          [
+            "Consumer Discretionary",
+            9.697988
+          ],
+          [
+            "Energy",
+            6.163672
+          ],
+          [
+            "Real Estate",
+            6.025454
+          ],
+          [
+            "Others",
+            4.715967
+          ],
+          [
+            "Materials",
+            3.858979
+          ],
+          [
+            "Utilities",
+            3.006024
+          ]
+        ],
+        "holdings": [
+          [
+            "GLAUKOS CORP",
+            0.503709
+          ],
+          [
+            "JFROG LTD",
+            0.413539
+          ],
+          [
+            "BRIGHTSPRING HEALTH SERVICES",
+            0.397361
+          ],
+          [
+            "BRIGHT HORIZON ENERGY CORP",
+            0.380909
+          ],
+          [
+            "KYMERA THERAPEUTICS INC",
+            0.358734
+          ],
+          [
+            "TG THERAPEUTICS INC",
+            0.353371
+          ],
+          [
+            "MOOG INC-CL A",
+            0.341532
+          ],
+          [
+            "RYMAN HOSPITALITY PROP",
+            0.331357
+          ],
+          [
+            "KRYSTAL BIOTECH INC",
+            0.32824
+          ],
+          [
+            "PRAXIS PRECISION MEDICINES I",
+            0.326863
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-13",
+          "sha256": "0699e9884555bded27cc8904870602e722b0da11da6b446f6ea45665a8d4bb52",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU1681038672",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     }
   },
@@ -24826,109 +24946,116 @@
     },
     "facts": {
       "index": "S&P 500",
-      "asOf": "2026-11-30",
-      "constituents": 503,
+      "asOf": "2026-12-09",
+      "constituents": 504,
       "countries": [
         [
-          "États-Unis",
+          "United States",
           100.0
         ]
       ],
       "sectors": [
         [
-          "Énergie",
-          3.55
+          "Information Technology",
+          34.594774
         ],
         [
-          "Matériaux",
-          1.79
+          "Financials",
+          12.642937
         ],
         [
-          "Industrie",
-          8.35
+          "Health Care",
+          10.59672
         ],
         [
-          "Conso Cyclique",
-          9.76
+          "Consumer Discretionary",
+          9.619634
         ],
         [
-          "Conso non Cyclique",
-          5.36
+          "Communication Services",
+          9.196115
         ],
         [
-          "Santé",
-          10.58
+          "Industrials",
+          8.54322
         ],
         [
-          "Finance",
-          12.77
+          "Consumer Staples",
+          5.301563
         ],
         [
-          "Technologies de l'info.",
-          34.86
+          "Others",
+          3.711105
         ],
         [
-          "Services de communication",
-          8.91
+          "Energy",
+          3.629515
         ],
         [
-          "Services publics",
-          2.17
-        ],
-        [
-          "Immobilier",
-          1.9
+          "Utilities",
+          2.164417
         ]
       ],
       "holdings": [
         [
           "APPLE INC",
-          8.32
+          8.217607
         ],
         [
           "MICROSOFT CORP",
-          5.82
+          5.43475
         ],
         [
           "NVIDIA CORP",
-          5.79
+          5.137702
         ],
         [
           "AMAZON.COM INC",
-          3.97
+          4.040788
         ],
         [
           "ALPHABET INC CL A",
-          2.57
+          2.650087
         ],
         [
           "BROADCOM INC",
-          2.36
+          2.405866
         ],
         [
           "META PLATFORMS INC-CLASS A",
-          2.21
+          2.295189
         ],
         [
           "ALPHABET INC CL C",
-          2.06
-        ],
-        [
-          "TESLA INC",
-          1.79
+          2.116623
         ],
         [
           "ELI LILLY & CO",
-          1.77
+          1.800406
+        ],
+        [
+          "BERKSHIRE HATHAWAY INC-CL B",
+          1.70128
         ]
       ],
       "source": {
-        "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU0496786574/FRA/FRA/INSTITUTIONNEL/ETF",
+        "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-13",
-        "sha256": "1f1c780a3be70ea7d27498e4c24f644b18b9fb8ca749c049096bc3379e544a15",
-        "label": "Composition de l’indice publiée par Amundi"
+        "sha256": "53bd3fa28126a0f8300c719a5fbefd6a49d49b226dd6d4d1eae3f98eced051e7",
+        "label": "Composition de l’indice publiée par Amundi",
+        "productId": "LU0496786574",
+        "controlledFields": [
+          "ISIN",
+          "BENCHMARK_NAME",
+          "FUND_REPLICATION_METHODOLOGY",
+          "INDEX_BREAKDOWNS_AS_OF_DATE",
+          "BENCHMARK_NUMBER_OF_COMPONENTS",
+          "INDEX_TOP10",
+          "INDEX_COUNTRIES",
+          "INDEX_SECTORS"
+        ]
       },
-      "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
     },
     "factsHistory": {
       "2026-08-31": {
@@ -25354,6 +25481,119 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-12-09": {
+        "index": "S&P 500",
+        "asOf": "2026-12-09",
+        "constituents": 504,
+        "countries": [
+          [
+            "United States",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Information Technology",
+            34.594774
+          ],
+          [
+            "Financials",
+            12.642937
+          ],
+          [
+            "Health Care",
+            10.59672
+          ],
+          [
+            "Consumer Discretionary",
+            9.619634
+          ],
+          [
+            "Communication Services",
+            9.196115
+          ],
+          [
+            "Industrials",
+            8.54322
+          ],
+          [
+            "Consumer Staples",
+            5.301563
+          ],
+          [
+            "Others",
+            3.711105
+          ],
+          [
+            "Energy",
+            3.629515
+          ],
+          [
+            "Utilities",
+            2.164417
+          ]
+        ],
+        "holdings": [
+          [
+            "APPLE INC",
+            8.217607
+          ],
+          [
+            "MICROSOFT CORP",
+            5.43475
+          ],
+          [
+            "NVIDIA CORP",
+            5.137702
+          ],
+          [
+            "AMAZON.COM INC",
+            4.040788
+          ],
+          [
+            "ALPHABET INC CL A",
+            2.650087
+          ],
+          [
+            "BROADCOM INC",
+            2.405866
+          ],
+          [
+            "META PLATFORMS INC-CLASS A",
+            2.295189
+          ],
+          [
+            "ALPHABET INC CL C",
+            2.116623
+          ],
+          [
+            "ELI LILLY & CO",
+            1.800406
+          ],
+          [
+            "BERKSHIRE HATHAWAY INC-CL B",
+            1.70128
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-13",
+          "sha256": "53bd3fa28126a0f8300c719a5fbefd6a49d49b226dd6d4d1eae3f98eced051e7",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU0496786574",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     }
   },
@@ -25836,7 +26076,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-13",
-        "sha256": "7a4df57d4bb8b395a68de0993dc4bbcd8a44e6fc16cf01622db21ef2cf40ac69",
+        "sha256": "fba2b2ffea420b4796cdf0cc2796c50aec869f97dd634eced0f9bf8c5b1e92cb",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -26143,7 +26383,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-13",
-        "sha256": "3d266ee8d3113731f2730b7ee3913c800ffa9099be8597006ba954e007910c6a",
+        "sha256": "15edab96d1f767f20d2459cba3399a49ee5e0bb20dd36bb11df59883d370c21f",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -26311,7 +26551,7 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-13",
-        "sha256": "d82af78021fc1a966fc10c94a723fd7e037635fcd214c9c7d12bb3ed8b22ef87",
+        "sha256": "bbe111adc3d86a43c6cc44da865d454d2e3cc5cfd94fdc28b27c35e02b883a99",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
@@ -31642,7 +31882,7 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-13",
-        "sha256": "9f780652994acacc1f17ef7c1dd42617d2e894377fe007e0b5d230bf26bb1add",
+        "sha256": "d50c12000afc70bf7af933205d3ec2bd20cc4afaf55b0915f7153595e6d3b922",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
@@ -33459,129 +33699,140 @@
     },
     "facts": {
       "index": "EURO STOXX 50",
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-09",
       "constituents": 50,
       "countries": [
         [
           "France",
-          33.16
+          33.282007
         ],
         [
-          "Allemagne",
-          29.14
+          "Germany",
+          29.175094
         ],
         [
-          "Pays-Bas",
-          12.47
+          "Netherlands",
+          12.257624
         ],
         [
-          "Espagne",
-          11.44
+          "Spain",
+          11.182567
         ],
         [
-          "Italie",
-          8.63
+          "Italy",
+          8.709281
         ],
         [
-          "Belgique",
-          3.03
+          "Belgium",
+          3.246308
         ],
         [
-          "Finlande",
-          2.13
+          "Finland",
+          2.147119
         ]
       ],
       "sectors": [
         [
-          "Finance",
-          27.6
+          "Financials",
+          27.420239
         ],
         [
-          "Industrie",
-          19.09
+          "Industrials",
+          19.571972
         ],
         [
-          "Technologies de l'info.",
-          15.07
+          "Information Technology",
+          14.865932
         ],
         [
-          "Conso Cyclique",
-          8.59
+          "Consumer Discretionary",
+          8.358652
         ],
         [
-          "Santé",
-          6.27
+          "Health Care",
+          6.500613
         ],
         [
-          "Services publics",
-          6.17
+          "Utilities",
+          6.163351
         ],
         [
-          "Conso non Cyclique",
-          5.91
+          "Consumer Staples",
+          5.890489
         ],
         [
-          "Énergie",
-          5.27
+          "Energy",
+          5.292445
         ],
         [
-          "Matériaux",
-          3.86
+          "Materials",
+          3.829266
         ],
         [
-          "Services de communication",
-          2.18
+          "Others",
+          2.107041
         ]
       ],
       "holdings": [
         [
           "ASML HOLDING NV",
-          8.37
-        ],
-        [
-          "SAP SE / XETRA",
-          4.53
+          8.218824
         ],
         [
           "SIEMENS AG-REG",
-          4.27
+          4.423359
+        ],
+        [
+          "SAP SE / XETRA",
+          4.388246
         ],
         [
           "TOTALENERGIES SE PARIS",
-          4.12
+          4.165023
         ],
         [
           "ALLIANZ SE-REG",
-          4.06
+          4.053782
         ],
         [
           "BANCO SANTANDER SA MADRID",
-          3.77
+          3.646277
         ],
         [
           "IBERDROLA SA",
-          3.31
+          3.238336
         ],
         [
           "SCHNEIDER ELECT SE",
-          2.93
+          3.001883
         ],
         [
           "BANCO BILBAO VIZCAYA ARGENTA",
-          2.86
+          2.798622
         ],
         [
           "AIR LIQUIDE SA",
-          2.82
+          2.778888
         ]
       ],
       "source": {
-        "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR001400ZGP1/FRA/FRA/INSTITUTIONNEL/ETF",
+        "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-13",
-        "sha256": "7f892545ffea43ba896fd77888aeac6cbc2c23ece7864cd40b87c087ea0c9689",
-        "label": "Composition de l’indice publiée par Amundi"
+        "sha256": "5b825e8a9793c4286bf136212916262ef36c900003a2c0d780ad5d3b686ac774",
+        "label": "Composition de l’indice publiée par Amundi",
+        "productId": "FR001400ZGP1",
+        "controlledFields": [
+          "ISIN",
+          "BENCHMARK_NAME",
+          "FUND_REPLICATION_METHODOLOGY",
+          "INDEX_BREAKDOWNS_AS_OF_DATE",
+          "BENCHMARK_NUMBER_OF_COMPONENTS",
+          "INDEX_TOP10",
+          "INDEX_COUNTRIES",
+          "INDEX_SECTORS"
+        ]
       },
-      "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
     },
     "factsHistory": {
       "2026-09-30": {
@@ -33961,6 +34212,143 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-12-09": {
+        "index": "EURO STOXX 50",
+        "asOf": "2026-12-09",
+        "constituents": 50,
+        "countries": [
+          [
+            "France",
+            33.282007
+          ],
+          [
+            "Germany",
+            29.175094
+          ],
+          [
+            "Netherlands",
+            12.257624
+          ],
+          [
+            "Spain",
+            11.182567
+          ],
+          [
+            "Italy",
+            8.709281
+          ],
+          [
+            "Belgium",
+            3.246308
+          ],
+          [
+            "Finland",
+            2.147119
+          ]
+        ],
+        "sectors": [
+          [
+            "Financials",
+            27.420239
+          ],
+          [
+            "Industrials",
+            19.571972
+          ],
+          [
+            "Information Technology",
+            14.865932
+          ],
+          [
+            "Consumer Discretionary",
+            8.358652
+          ],
+          [
+            "Health Care",
+            6.500613
+          ],
+          [
+            "Utilities",
+            6.163351
+          ],
+          [
+            "Consumer Staples",
+            5.890489
+          ],
+          [
+            "Energy",
+            5.292445
+          ],
+          [
+            "Materials",
+            3.829266
+          ],
+          [
+            "Others",
+            2.107041
+          ]
+        ],
+        "holdings": [
+          [
+            "ASML HOLDING NV",
+            8.218824
+          ],
+          [
+            "SIEMENS AG-REG",
+            4.423359
+          ],
+          [
+            "SAP SE / XETRA",
+            4.388246
+          ],
+          [
+            "TOTALENERGIES SE PARIS",
+            4.165023
+          ],
+          [
+            "ALLIANZ SE-REG",
+            4.053782
+          ],
+          [
+            "BANCO SANTANDER SA MADRID",
+            3.646277
+          ],
+          [
+            "IBERDROLA SA",
+            3.238336
+          ],
+          [
+            "SCHNEIDER ELECT SE",
+            3.001883
+          ],
+          [
+            "BANCO BILBAO VIZCAYA ARGENTA",
+            2.798622
+          ],
+          [
+            "AIR LIQUIDE SA",
+            2.778888
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-13",
+          "sha256": "5b825e8a9793c4286bf136212916262ef36c900003a2c0d780ad5d3b686ac774",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "FR001400ZGP1",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     },
     "priceReturnsHistory": {
@@ -34522,11 +34910,11 @@
         ]
       ],
       "source": {
-        "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-performance-data-for-datawidget-redesign.dot?indexId=92388578&language_id=1",
-        "checkedAt": "2026-12-02",
-        "sha256": "d4404682b56f576e81d2ff1b98a77c4bdcc8f7dc0011251840307bb8d971c29d",
+        "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=92388578",
+        "checkedAt": "2026-12-13",
+        "sha256": "9695ea460fdb2fc487db76f3d9bf8afba45ea34f378846a7c222d99c4a54ae28",
         "label": "Données publiques numériques S&P DJI",
-        "retrievedAt": "2026-12-02T07:35:06.898969+00:00",
+        "retrievedAt": "2026-12-13T08:45:47.507318+00:00",
         "transport": "official-response-handoff",
         "primaryAccessError": "HTTP Error 403: Forbidden"
       },
@@ -35347,11 +35735,11 @@
         ]
       ],
       "source": {
-        "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-performance-data-for-datawidget-redesign.dot?indexId=5475610&language_id=1",
-        "checkedAt": "2026-12-02",
-        "sha256": "2998f6585618d2fca286baff88fbb3f1f5c7f57c47cdc111db1ac6682be6b9ae",
+        "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=5475610",
+        "checkedAt": "2026-12-13",
+        "sha256": "4e1ebfe0f68a58428121066785952f07fb516c55d2fe06aeeae2bd24b7073f3d",
         "label": "Données publiques numériques S&P DJI",
-        "retrievedAt": "2026-12-02T07:35:06.898969+00:00",
+        "retrievedAt": "2026-12-13T08:45:47.773338+00:00",
         "transport": "official-response-handoff",
         "primaryAccessError": "HTTP Error 403: Forbidden"
       },
@@ -35764,7 +36152,7 @@
       "source": {
         "url": "https://www.blackrock.com/jp/individual-en/en/products/279438/ishares-core-topix-etf",
         "checkedAt": "2026-12-13",
-        "sha256": "741f973ca99e2e0895d48ff0547890ca650343d6af913bf7a1ae1488c9d2f9fb",
+        "sha256": "5559cd3784b05f9a5b389c0b815d8f6b93ac10c2561b34825ee449bee6c46b67",
         "label": "Rendements calendaires officiels automatisés · TOPIX"
       },
       "performance": {
@@ -39079,125 +39467,136 @@
   "nasdaq-pea": {
     "facts": {
       "index": "NASDAQ-100 Notional Net Total Return",
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-09",
       "constituents": 101,
       "countries": [
         [
-          "États-Unis",
-          95.02
+          "United States",
+          94.938016
         ],
         [
-          "Irlande",
-          1.72
+          "Ireland",
+          1.71791
         ],
         [
-          "Pays-Bas",
-          1.21
+          "Netherlands",
+          1.226182
         ],
         [
           "Canada",
-          1.02
+          1.084497
         ],
         [
-          "Royaume-Uni",
-          0.6
+          "United Kingdom",
+          0.585531
         ],
         [
-          "Autres pays",
-          0.43
+          "Cayman Island",
+          0.447864
         ]
       ],
       "sectors": [
         [
-          "Technologies de l'info.",
-          53.36
+          "Information Technology",
+          53.870282
         ],
         [
-          "Services de communication",
-          14.67
+          "Communication Services",
+          14.96661
         ],
         [
-          "Conso Cyclique",
-          12.08
+          "Consumer Discretionary",
+          11.599488
         ],
         [
-          "Conso non Cyclique",
-          7.64
+          "Consumer Staples",
+          7.364753
         ],
         [
-          "Santé",
-          5.27
+          "Health Care",
+          5.268615
         ],
         [
-          "Industrie",
-          3.88
+          "Industrials",
+          3.893617
         ],
         [
-          "Services publics",
-          1.21
+          "Utilities",
+          1.194828
         ],
         [
-          "Matériaux",
-          1.17
+          "Materials",
+          1.138714
         ],
         [
-          "Énergie",
-          0.47
+          "Energy",
+          0.472213
         ],
         [
-          "Finance",
-          0.24
+          "Others",
+          0.230881
         ]
       ],
       "holdings": [
         [
           "APPLE INC",
-          9.05
+          8.847088
         ],
         [
           "MICROSOFT CORP",
-          6.33
+          5.851059
         ],
         [
           "NVIDIA CORP",
-          6.27
+          5.508401
         ],
         [
           "AMAZON.COM INC",
-          4.74
-        ],
-        [
-          "TESLA INC",
-          3.63
+          4.780569
         ],
         [
           "MICRON TECHNOLOGY INC",
-          3.49
+          3.96551
         ],
         [
           "ADVANCED MICRO DEVICES",
-          3.31
+          3.39574
         ],
         [
           "META PLATFORMS INC-CLASS A",
-          3.23
+          3.332096
+        ],
+        [
+          "TESLA INC",
+          3.155189
         ],
         [
           "WALMART INC",
-          3.09
+          2.916209
         ],
         [
           "ALPHABET INC CL A",
-          2.79
+          2.853087
         ]
       ],
       "source": {
-        "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011871110/FRA/FRA/INSTITUTIONNEL/ETF",
+        "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-13",
-        "sha256": "e31a6100babeaa500d63db4b1eaed61cf04aaf9a2b4854c42bf4fccc258be0fc",
-        "label": "Composition de l’indice publiée par Amundi"
+        "sha256": "b0d1f06e1aadfb20c2873eb4b339796038e8d6691ea2b145cbb287729c9f1ee0",
+        "label": "Composition de l’indice publiée par Amundi",
+        "productId": "FR0011871110",
+        "controlledFields": [
+          "ISIN",
+          "BENCHMARK_NAME",
+          "FUND_REPLICATION_METHODOLOGY",
+          "INDEX_BREAKDOWNS_AS_OF_DATE",
+          "BENCHMARK_NUMBER_OF_COMPONENTS",
+          "INDEX_TOP10",
+          "INDEX_COUNTRIES",
+          "INDEX_SECTORS"
+        ]
       },
-      "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
     },
     "factsHistory": {
       "2026-08-31": {
@@ -39687,6 +40086,139 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-12-09": {
+        "index": "NASDAQ-100 Notional Net Total Return",
+        "asOf": "2026-12-09",
+        "constituents": 101,
+        "countries": [
+          [
+            "United States",
+            94.938016
+          ],
+          [
+            "Ireland",
+            1.71791
+          ],
+          [
+            "Netherlands",
+            1.226182
+          ],
+          [
+            "Canada",
+            1.084497
+          ],
+          [
+            "United Kingdom",
+            0.585531
+          ],
+          [
+            "Cayman Island",
+            0.447864
+          ]
+        ],
+        "sectors": [
+          [
+            "Information Technology",
+            53.870282
+          ],
+          [
+            "Communication Services",
+            14.96661
+          ],
+          [
+            "Consumer Discretionary",
+            11.599488
+          ],
+          [
+            "Consumer Staples",
+            7.364753
+          ],
+          [
+            "Health Care",
+            5.268615
+          ],
+          [
+            "Industrials",
+            3.893617
+          ],
+          [
+            "Utilities",
+            1.194828
+          ],
+          [
+            "Materials",
+            1.138714
+          ],
+          [
+            "Energy",
+            0.472213
+          ],
+          [
+            "Others",
+            0.230881
+          ]
+        ],
+        "holdings": [
+          [
+            "APPLE INC",
+            8.847088
+          ],
+          [
+            "MICROSOFT CORP",
+            5.851059
+          ],
+          [
+            "NVIDIA CORP",
+            5.508401
+          ],
+          [
+            "AMAZON.COM INC",
+            4.780569
+          ],
+          [
+            "MICRON TECHNOLOGY INC",
+            3.96551
+          ],
+          [
+            "ADVANCED MICRO DEVICES",
+            3.39574
+          ],
+          [
+            "META PLATFORMS INC-CLASS A",
+            3.332096
+          ],
+          [
+            "TESLA INC",
+            3.155189
+          ],
+          [
+            "WALMART INC",
+            2.916209
+          ],
+          [
+            "ALPHABET INC CL A",
+            2.853087
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-13",
+          "sha256": "b0d1f06e1aadfb20c2873eb4b339796038e8d6691ea2b145cbb287729c9f1ee0",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "FR0011871110",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     },
     "returns": {
@@ -39783,109 +40315,116 @@
   "sp500-equal-weight": {
     "facts": {
       "index": "S&P 500 Equal Weight",
-      "asOf": "2026-11-30",
-      "constituents": 503,
+      "asOf": "2026-12-09",
+      "constituents": 504,
       "countries": [
         [
-          "États-Unis",
+          "United States",
           100.0
         ]
       ],
       "sectors": [
         [
-          "Industrie",
-          16.73
+          "Industrials",
+          16.911363
         ],
         [
-          "Finance",
-          15.17
+          "Financials",
+          14.970132
         ],
         [
-          "Technologies de l'info.",
-          13.44
+          "Information Technology",
+          13.849708
         ],
         [
-          "Santé",
-          13.14
+          "Health Care",
+          12.9087
         ],
         [
-          "Conso Cyclique",
-          9.92
+          "Consumer Discretionary",
+          9.9499
         ],
         [
-          "Conso non Cyclique",
-          7.08
+          "Others",
+          7.741225
         ],
         [
-          "Services publics",
-          6.27
+          "Consumer Staples",
+          6.969251
         ],
         [
-          "Immobilier",
-          6.0
+          "Utilities",
+          6.06124
         ],
         [
-          "Matériaux",
-          4.75
+          "Real Estate",
+          5.956383
         ],
         [
-          "Énergie",
-          3.77
-        ],
-        [
-          "Services de communication",
-          3.73
+          "Materials",
+          4.682097
         ]
       ],
       "holdings": [
         [
           "MODERNA INC",
-          0.33
+          0.363469
         ],
         [
           "PTC INC",
-          0.3
+          0.300684
         ],
         [
-          "IDEXX LABORATORIES INC",
-          0.27
-        ],
-        [
-          "ACCENTURE PLC -A",
-          0.27
+          "BIOGEN INC",
+          0.282287
         ],
         [
           "APPLOVIN CORP-CLASS A",
-          0.26
+          0.282027
+        ],
+        [
+          "IDEXX LABORATORIES INC",
+          0.274963
+        ],
+        [
+          "ACCENTURE PLC -A",
+          0.272917
+        ],
+        [
+          "PALO ALTO NETWORKS INC",
+          0.267831
+        ],
+        [
+          "CHARTER COMMUNICATIONS INC A",
+          0.267722
+        ],
+        [
+          "HASBRO INC",
+          0.265984
         ],
         [
           "METTLER-TOLEDO INTERNATIONAL",
-          0.26
-        ],
-        [
-          "GE HEALTHCARE TECHNOLOGY",
-          0.26
-        ],
-        [
-          "PENTAIR PLC",
-          0.25
-        ],
-        [
-          "MARRIOTT INTL-A",
-          0.25
-        ],
-        [
-          "VERALTO CORP",
-          0.25
+          0.261315
         ]
       ],
       "source": {
-        "url": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU2991918421/FRA/FRA/INSTITUTIONNEL/ETF",
+        "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-13",
-        "sha256": "abdb3edebdff721def04cc8ac4fcd403a4d442b3b951272735db7a81a3ab1a4e",
-        "label": "Composition de l’indice publiée par Amundi"
+        "sha256": "0f7831c086e0856f8f85ae34aa113708f1beb24b52e031730a2d48314d90e941",
+        "label": "Composition de l’indice publiée par Amundi",
+        "productId": "LU2991918421",
+        "controlledFields": [
+          "ISIN",
+          "BENCHMARK_NAME",
+          "FUND_REPLICATION_METHODOLOGY",
+          "INDEX_BREAKDOWNS_AS_OF_DATE",
+          "BENCHMARK_NUMBER_OF_COMPONENTS",
+          "INDEX_TOP10",
+          "INDEX_COUNTRIES",
+          "INDEX_SECTORS"
+        ]
       },
-      "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
     },
     "factsHistory": {
       "2026-08-31": {
@@ -40311,6 +40850,119 @@
           "label": "Composition de l’indice publiée par Amundi"
         },
         "provenance": "Tables explicitement intitulées données de l’indice ; le portefeuille et le panier de substitution du fonds sont exclus."
+      },
+      "2026-12-09": {
+        "index": "S&P 500 Equal Weight",
+        "asOf": "2026-12-09",
+        "constituents": 504,
+        "countries": [
+          [
+            "United States",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrials",
+            16.911363
+          ],
+          [
+            "Financials",
+            14.970132
+          ],
+          [
+            "Information Technology",
+            13.849708
+          ],
+          [
+            "Health Care",
+            12.9087
+          ],
+          [
+            "Consumer Discretionary",
+            9.9499
+          ],
+          [
+            "Others",
+            7.741225
+          ],
+          [
+            "Consumer Staples",
+            6.969251
+          ],
+          [
+            "Utilities",
+            6.06124
+          ],
+          [
+            "Real Estate",
+            5.956383
+          ],
+          [
+            "Materials",
+            4.682097
+          ]
+        ],
+        "holdings": [
+          [
+            "MODERNA INC",
+            0.363469
+          ],
+          [
+            "PTC INC",
+            0.300684
+          ],
+          [
+            "BIOGEN INC",
+            0.282287
+          ],
+          [
+            "APPLOVIN CORP-CLASS A",
+            0.282027
+          ],
+          [
+            "IDEXX LABORATORIES INC",
+            0.274963
+          ],
+          [
+            "ACCENTURE PLC -A",
+            0.272917
+          ],
+          [
+            "PALO ALTO NETWORKS INC",
+            0.267831
+          ],
+          [
+            "CHARTER COMMUNICATIONS INC A",
+            0.267722
+          ],
+          [
+            "HASBRO INC",
+            0.265984
+          ],
+          [
+            "METTLER-TOLEDO INTERNATIONAL",
+            0.261315
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-13",
+          "sha256": "0f7831c086e0856f8f85ae34aa113708f1beb24b52e031730a2d48314d90e941",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU2991918421",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     },
     "returns": {
