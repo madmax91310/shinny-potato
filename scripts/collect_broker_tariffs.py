@@ -97,6 +97,8 @@ def fetch_content(url):
  # interleaving French clauses when Poppler's line wrapping differs by platform.
  # The normal 2 MB extraction limit still applies.
  if raw.startswith(b'%PDF'):
+  if b'%%EOF' not in raw[-1024:]:
+   raise ValueError('Document PDF incomplet')
   if url==SUPPLEMENT_SOURCES['tr_pea_transfer'][2]:
    text=pdf_text(raw,crop=(0,300))
   elif 'cr882/' in url and 'CGL_CTO_PDF.pdf' in url:
@@ -112,7 +114,7 @@ def fetch_content(url):
    text=pdf_text(raw)
  else:text=raw.decode('utf-8')
  return SourceDocument(text,actual_url)
-def collect(baseline,today,fetcher=fetch_content):
+def collect(baseline,today,fetcher=fetch_content, *, duels=False):
  failures={};validated=[];documents={}
  previous_sources={SOURCES[name]:o['sourceUrl'] for name,o in baseline['brokers'].items() if name in SOURCES and o.get('sourceUrl') and (name!='ibkr' or o['sourceUrl']==SOURCES['ibkr'])}
  from broker_profiles import SOURCES as PROFILE_SOURCES
@@ -142,6 +144,8 @@ def collect(baseline,today,fetcher=fetch_content):
    if name in ('bourso','fortuneo'):
     try:observation['fields'].update(base_supplements(name,content,observation))
     except Exception as exc:failures[name+':extras']=str(exc)
+   if 'duel' in baseline['brokers'].get(name,{}):
+    observation['duel']=baseline['brokers'][name]['duel']
    baseline['brokers'][name]=observation;validated.append(name)
   except Exception as exc:
    selected=getattr(documents.get(url),'source_url',url)
@@ -162,6 +166,22 @@ def collect(baseline,today,fetcher=fetch_content):
  profile_failures,profile_count=collect_profiles(baseline,today,fetch_once)
  failures.update(profile_failures)
  baseline['profileCollection']={'checkedAt':today,'validated':profile_count,'failures':profile_failures}
+ if duels:
+  from broker_tariff_duels import renew
+  issues=renew(baseline['brokers'],today,fetch_once,SOURCES,validated)
+  baseline['duelFailures']=issues
+  for key,reason in issues.items():
+   print(f'::warning title=Comparatif courtiers — {key}::{reason}')
+  for name,broker in baseline['brokers'].items():
+   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{})}
+   if name=='tr':records['directPrice']=broker.get('fields',{}).get('directPrice',{})
+   for key,proof in records.items():
+    checked=proof.get('checkedAt')
+    if not checked or (dt.date.fromisoformat(today)-dt.date.fromisoformat(checked)).days>=5:
+     print(f'::warning title=Comparatif courtiers — {name}.{key}::Dernier contrôle {checked}, limite 7 jours. Vérifier la source et relancer la collecte.')
+  renewed={name:sorted(key for key,r in o.get('duel',{}).items() if r['checkedAt']==today
+           and name+'.'+key not in issues and '*.'+key not in issues) for name,o in baseline['brokers'].items()}
+  print('Duel clauses:',json.dumps(renewed))
  baseline['sourceResolution']={'checkedAt':today,'documents':resolver.report}
  return baseline,failures,validated
 def build_report(baseline, failures, validated, today, checked_at, report_stem):
@@ -205,10 +225,10 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--apply',action='store_true');parser.add_argument('--output',type=pathlib.Path,required=True);args=parser.parse_args()
  baseline=json.loads(DEST.read_text()) if DEST.exists() else {'schemaVersion':1,'brokers':{}}
  today=dt.datetime.now(dt.timezone.utc).date().isoformat()
- baseline,failures,validated=collect(baseline,today)
+ baseline,failures,validated=collect(baseline,today,duels=True)
  report = build_report(baseline, failures, validated, today, dt.datetime.now(dt.timezone.utc), args.output.stem)
  args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  if args.apply:
   tmp=DEST.with_suffix('.tmp');tmp.write_text(json.dumps(baseline,ensure_ascii=False,indent=2)+'\n');tmp.replace(DEST)
- print(json.dumps({'validated':len(validated),'brokers':validated,'retained':len(baseline['brokers'])-len(validated),'failures':failures},ensure_ascii=False));return bool(failures)
+ print(json.dumps({'validated':len(validated),'brokers':validated,'retained':len(baseline['brokers'])-len(validated),'failures':failures},ensure_ascii=False));return bool(failures or baseline.get("duelFailures"))
 if __name__=='__main__':raise SystemExit(__import__('producer_report_contract').run('collect_broker_tariffs', main))
