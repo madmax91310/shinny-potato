@@ -9,6 +9,7 @@ let state={status:'loading',data:null,error:null,revision:0},flight=null
 const emit=()=>{for(const listener of listeners)listener()}
 const changed=()=>{state={...state,revision:state.revision+1};emit()}
 export async function refreshRadarOverview() {
+  if(import.meta.env?.DEV && location.pathname.endsWith('/radar-editorial') && new URLSearchParams(location.search).get('simulation')==='locale') return
   if(flight)return flight
   flight=(async()=>{
     try{
