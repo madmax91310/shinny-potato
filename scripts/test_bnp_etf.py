@@ -223,6 +223,10 @@ class BnpDocuments(unittest.TestCase):
             self.assertTrue(r[field]['sourceUrl'].startswith('https://docfinder.bnpparibas-am.com/'))
 
     def test_nasdaq_country_complement_keeps_fund_and_index_provenance_separate(self):
+        # Keep the August PDF integration case independent of today's transport.
+        config = json.loads((ROOT / 'scripts/index-automation.json').read_text())
+        nasdaq = next(c for c in config['indices'] if c['id'] == 'nasdaq-pea')
+        nasdaq.pop('compositionApiIndex', None)
         fixture = json.loads((ROOT / 'scripts/fixtures/official-documents/index-extensions/nasdaq-pea.json').read_text())
         share = SHARES[2]
         def fetch(url):
@@ -231,7 +235,9 @@ class BnpDocuments(unittest.TestCase):
             return fixture['left'] if crop == (0, 300) else fixture['right'] if crop == (300, 300) else fixture['full']
         with patch('collect_bnp_etf.pdf_text', return_value=self.text(2)), \
                 patch('collect_index_extensions.pdf_text', side_effect=extract), \
-                patch('collect_amundi_index_exposure.pdf_text', side_effect=extract):
+                patch('collect_amundi_index_exposure.pdf_text', side_effect=extract), \
+                patch('collect_tracked_exposure.CONFIG') as historical:
+            historical.read_text.return_value = json.dumps(config)
             r = collect_one(share, NOW.replace(month=9), fetch)
         self.assertEqual(r['countries']['basis'], 'index')
         self.assertEqual(r['countries']['indexId'], 'nasdaq-pea')
@@ -244,12 +250,29 @@ class BnpDocuments(unittest.TestCase):
         self.assertEqual(r['performance']['years']['2025'], 20.72)
         self.assertFalse(any(item.startswith('countries:') for item in r['unavailable']))
 
+    def test_nasdaq_api_complement_uses_index_countries(self):
+        from collect_tracked_exposure import collect_one as tracked
+        from collect_amundi_etf import API
+        products = json.loads((ROOT / 'scripts/fixtures/amundi-native-index/2026-12-13.json').read_text())['products']
+        product = next(p for p in products if p['productId'] == 'FR0011871110')
+        share = SHARES[2]
+        with patch('collect_amundi_etf.fetch_api', return_value={'products': [product]}) as request:
+            fields = tracked(share, NOW.replace(month=12, day=13), share['expectedIndex'], self.fail)
+        self.assertEqual(request.call_args.args[0]['productIds'], ['FR0011871110'])
+        countries = fields['countries']
+        self.assertEqual(countries['sourceUrl'], API)
+        self.assertEqual(countries['basis'], 'index')
+        self.assertEqual(countries['indexId'], 'nasdaq-pea')
+        self.assertEqual(countries['asOf'], '2026-12-09')
+        self.assertAlmostEqual(sum(r['weightPct'] for r in countries['rows']), 100, delta=.2)
+
     def test_failed_nasdaq_complement_preserves_previous_country_date(self):
         share = SHARES[2]
         def fetch(url):
             if 'amundietf.fr' in url: raise TimeoutError('official document unavailable')
             return self.page(share) if url == share['discoveryUrl'] else b'%PDF-proof'
-        with patch('collect_bnp_etf.pdf_text', return_value=self.text(2)):
+        with patch('collect_bnp_etf.pdf_text', return_value=self.text(2)), \
+                patch('collect_amundi_etf.fetch_api', side_effect=TimeoutError('issuer unavailable')):
             incoming = collect_one(share, NOW, fetch)
         self.assertNotIn('countries', incoming)
         self.assertEqual(incoming['collectionErrors'][0]['field'], 'countries')
