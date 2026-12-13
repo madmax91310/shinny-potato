@@ -1,12 +1,12 @@
 import registry from './companyLogoRegistry.json' with { type: 'json' }
 import extra from './additionalLogos.json' with { type: 'json' }
-const bySecurity = { ...extra.bySecurity, ...registry.bySecurity }
 const images = new Map()
 const failedLoads = new Map()
 // Source names are explicitly reviewed and scoped to an index. Top 10 uses ISINs;
 // neither fuzzy names nor ambiguous ticker symbols participate in resolution.
 export function companyLogoIdentity(sheet, name, securities) {
   if (securities?.length) {
+    const bySecurity = { ...extra.bySecurity, ...registry.bySecurity }
     const ids = [...new Set(securities.map(isin => bySecurity[isin]).filter(Boolean))]
     if (ids.length !== 1 || securities.some(isin => bySecurity[isin] !== ids[0])) return null
     return {id:ids[0], ...(registry.companies[ids[0]] ?? extra.companies[ids[0]])}

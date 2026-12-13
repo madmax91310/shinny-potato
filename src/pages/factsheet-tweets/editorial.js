@@ -27,6 +27,8 @@ const SECTOR_LABELS = {
   Materials: 'Matériaux',
   'Capital Goods/Others': 'Biens d’équipement et autres',
   Financials: 'Finance',
+  'Communication Services': 'Services de communication', Energy: 'Énergie',
+  Utilities: 'Services aux collectivités', 'Real Estate': 'Immobilier', Others: 'Autres',
   'Transportation and Utilities': 'Transports et services publics',
 }
 export const sectorLabel = name => SECTOR_LABELS[plainLabel(name)] ?? plainLabel(name)

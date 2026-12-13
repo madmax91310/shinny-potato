@@ -36,6 +36,7 @@
       "collectComposition": true,
       "compositionParser": "amundi-index-document",
       "compositionIsin": "LU1681038672",
+      "compositionApiIndex": "Russell 2000 Net 30% Total Ret",
       "compositionIdentityPattern": "Indice Russell 2000(?:\\s|\\.)[\\s\\S]+?\\(RU20N30U\\)"
     },
     {
@@ -647,6 +648,7 @@
       "enabled": true,
       "compositionParser": "amundi-index-document",
       "compositionIsin": "FR001400ZGP1",
+      "compositionApiIndex": "EURO STOXX 50 Net Return EUR",
       "compositionIdentityPattern": "L.indice EURO STOXX 50 Net Return EUR",
       "compositionReplication": "Physique"
     },
@@ -671,7 +673,7 @@
       "compositionTitle": "S&P GLOBAL DIVIDEND ARISTOCRATS QUALITY INCOME INDEX",
       "sourceUrl": "https://www.spglobal.com/spdji/en/idsenhancedfactsheet/file.pdf?calcFrequency=M&force_download=true&hostIdentifier=48190c8c-42c4-46af-8d1a-0cd5db894797&languageId=1&indexId=92388578",
       "compositionIndexId": 92388578,
-      "compositionDataUrl": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-performance-data-for-datawidget-redesign.dot?indexId=92388578&language_id=1",
+      "compositionDataUrl": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=92388578",
       "compositionDataName": "S&P Global Dividend Aristocrats Quality Income Index (USD)",
       "compositionPageUrl": "https://www.spglobal.com/spdji/en/indices/dividends-factors/sp-global-dividend-aristocrats-quality-income-index/"
     },
@@ -696,7 +698,7 @@
       "compositionTitle": "S&P EURO HIGH YIELD DIVIDEND ARISTOCRATS",
       "sourceUrl": "https://www.spglobal.com/spdji/en/idsenhancedfactsheet/file.pdf?calcFrequency=M&force_download=true&hostIdentifier=48190c8c-42c4-46af-8d1a-0cd5db894797&languageId=1&indexId=5475610",
       "compositionIndexId": 5475610,
-      "compositionDataUrl": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-performance-data-for-datawidget-redesign.dot?indexId=5475610&language_id=1",
+      "compositionDataUrl": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=5475610",
       "compositionDataName": "S&P Euro High Yield Dividend Aristocrats Index",
       "compositionPageUrl": "https://www.spglobal.com/spdji/en/indices/dividends-factors/sp-euro-high-yield-dividend-aristocrats/"
     },
@@ -761,6 +763,7 @@
       "enabled": true,
       "compositionParser": "amundi-index-document",
       "compositionIsin": "LU0496786574",
+      "compositionApiIndex": "S&P 500 Net Total Return Index",
       "compositionIdentityPattern": "L.indice S&P 500 Net Total Return Index"
     },
     {
@@ -846,6 +849,7 @@
       "collectComposition": true,
       "compositionParser": "amundi-index-document",
       "compositionIsin": "FR0011871110",
+      "compositionApiIndex": "NASDAQ-100 Notional Net Total Return Index",
       "compositionIdentityPattern": "100% NASDAQ 100 NOTIONAL NET TOTAL RETURN",
       "sourceUrl": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011871110/FRA/FRA/INSTITUTIONNEL/ETF",
       "requiredFields": [

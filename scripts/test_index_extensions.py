@@ -185,7 +185,7 @@ class AmundiNativeIndex(unittest.TestCase):
         configs = CONFIG + json.loads((root / 'index-company-sources.json').read_text())['additionalIndices']
         products = json.loads((root / 'fixtures/amundi-native-index/2026-12-13.json').read_text())['products']
         now = dt.datetime(2026, 12, 13, tzinfo=UTC)
-        for id in ['sp500-equal-weight', 'cac40', 'dow-jones', 'dax']:
+        for id in ['sp500-equal-weight', 'cac40', 'dow-jones', 'dax', 'russell-2000', 'eurostoxx50', 'sp500-pea', 'nasdaq-pea']:
             config = next(c for c in configs if c['id'] == id)
             product = next(p for p in products if p['productId'] == config['compositionIsin'])
             with self.subTest(id=id), patch('collect_amundi_etf.fetch_api', return_value={'products':[product]}):
