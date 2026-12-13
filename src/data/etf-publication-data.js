@@ -19,7 +19,7 @@ export const ETF_PUBLICATION_DATA = Object.fromEntries(ETFS.map(etf => {
   return [etf.isin, {
     holdings:r?.holdings, commodityAllocation:r?.commodityAllocation,
     sourced:Boolean(r?.sourceUrl), listings, checkedAt:c?.checkedAt, fee:c?.terPct,
-    inception:c?.inceptionDate, benchmark:c?.index || facts.benchmark, structure:c?.replicationMethod,
+    incomePolicy:c?.distribution, inception:c?.inceptionDate, benchmark:c?.index || facts.benchmark, structure:c?.replicationMethod,
     aum:r?.aum && {amount:r.aum.amount,scope:r.aum.scope,currency:r.aum.currency,asOf:r.aum.asOf},
     pea:p && {eligible:p.eligible,checkedAt:p.checkedAt,issuer:/^https:\/\/(www\.(amundietf|ssga|blackrock)\.|etf\.deutsche-am\.|dataspanapi\.wisdomtree\.|dng-api\.invesco\.|docfinder\.bnpparibas-am\.)/.test(p.sourceUrl)},
     peer:/MSCI.*World/i.test(c?.index) && /Nasdaq.?100/i.test(peer?.characteristics?.index) ? peer.holdings : null,

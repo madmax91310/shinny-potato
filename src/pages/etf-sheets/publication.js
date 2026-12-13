@@ -83,7 +83,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const positions=rank?.rows.map(r=>r.label+' '+pct(r.weightPct)).join(' · ')
   const composition=rank && `Les trois premières ${type==='fonds sous-jacents'?'positions':type} ${scope} pèsent ${pct(rank.weight)} au ${date(rank.asOf)}. Poids avant arrondi, sans renormalisation.\n${positions}`
   const domicile=frenchCharacteristic(e.domicile || '')
-  const structure=[method,e.distribution,e.currencyHedge].filter(Boolean).join(' · ')
+  const distribution=d.incomePolicy==='No Income'?'Aucun revenu distribué':e.distribution
+  const structure=[method,distribution,e.currencyHedge].filter(Boolean).join(' · ')
   function modelDateNote() {
     if (item.lens==='sectors' && launch) return 'Part créée le '+date(launch)+'.'
     if (item.lens==='stress' && rank) return 'Un seul titre pèse '+pct(rank.rows[0].weightPct)+' de l’indice.'
@@ -102,5 +103,5 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     series?.currencyMethod==='ecb' && 'Conversion aux deux fins d’année avec les taux BCE. Elle ne constitue pas une couverture.',
     entries.some(r=>Math.abs(r.value)>=60) && 'Cette variation porte sur une période isolée. Elle ne correspond pas à un rythme annuel attendu.',
     'Risque de perte en capital. Pas un conseil financier.'].filter(Boolean).join('\n\n')
-  return {angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,short,long,insight,composition,launch,blocked}
+  return {distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,short,long,insight,composition,launch,blocked}
 }

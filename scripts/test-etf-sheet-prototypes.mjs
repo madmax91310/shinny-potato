@@ -28,6 +28,7 @@ assert.equal(make({aum:{...data.aum,asOf:'2025-11-30'}}).assets,null)
 assert.equal(make({inception:'2026-05-01'},new Date('2027-01-01')).heading,'Aucune année civile complète')
 assert.equal(make({inception:'2026-05-01'},new Date('2027-01-01')).entries.length,0)
 assert.equal(make({structure:'Physical'}).method,'Physique')
+assert.match(make({incomePolicy:'No Income'}).structure,/Aucun revenu distribué/)
 let variants=0
 const intros=new Set()
 for (const source of ETFS) {

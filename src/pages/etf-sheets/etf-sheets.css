@@ -96,7 +96,6 @@
   .es-preparation .es-select-shell { flex: 0 1 auto; }
 }
 .es-listing { display:grid; gap:6px; min-width:0; width:100%; }
-.es-listing select { width:100%; min-width:0; padding:10px; background:white; border:1px solid #abbeba; border-radius:10px; font:inherit; }
 .es-modes {display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap}
 .es-modes button {padding:9px 13px; border:1px solid #c5d6d2; border-radius:10px; background:white; color:#092f38}
 .es-modes button[aria-pressed=true] {background:#095a51; color:white}

@@ -13,7 +13,7 @@ let browser
 try{
  await fs.mkdir(out,{recursive:true})
  if(!external)for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
- browser=await chromium.launch({headless:true,...(external?{proxy:{server:process.env.HTTPS_PROXY}}:{})})
+ browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,...(external?{proxy:{server:process.env.HTTPS_PROXY}}:{})})
  const results=[],errors=[]
  for(const width of [1280,390]){
   const context=await browser.newContext({viewport:{width,height:1000},acceptDownloads:true,ignoreHTTPSErrors:true,permissions:['clipboard-read','clipboard-write']})
@@ -25,6 +25,7 @@ try{
    const settings=page.getByRole('button',{name:'Réglages',exact:true});if(await settings.isVisible())await settings.click()
    await page.getByRole('searchbox',{name:'Rechercher : Choisir un ETF'}).fill(isin)
    await page.locator(`[data-asset-id="${etf.id}"]`).click()
+   const preview=page.getByRole('button',{name:'Aperçu',exact:true});if(await preview.isVisible())await preview.click()
    const copy=getPresentationCopy(etf)
    await page.waitForFunction(isin=>document.querySelector('.es-card .es-facts')?.textContent.includes(isin),isin)
    await page.locator('.es-details summary').click()

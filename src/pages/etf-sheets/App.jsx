@@ -243,10 +243,10 @@ function EtfWorkspace({ search }) {
               <AssetPicker id="es-etf-select" className="es-select" label="Choisir un ETF" items={options} value={currentId} onChange={selectETF} selectOnGroupChange />
             </div>
             <label className="es-listing">Cotation
-              <select aria-label="Cotation" value={places.findIndex(x=>x.ticker===listing?.ticker && x.mic===listing?.mic && x.currency===listing?.currency)}
-                onChange={event=>{ selectedRef.current=null; setPlace({id:currentId,index:Number(event.target.value)}) }}>
+              <ChoicePicker key={currentId} aria-label="Cotation" value={places.findIndex(x=>x.ticker===listing?.ticker && x.mic===listing?.mic && x.currency===listing?.currency)}
+                onChange={event=>{ setPlace({id:currentId,index:Number(event.target.value)}) }}>
                 {places.map((x,index)=><option key={index} value={index}>{x.ticker} · {x.exchange} · {x.currency}</option>)}
-              </select>
+              </ChoicePicker>
             </label>
             <label>Devise des performances <ChoicePicker aria-label="Devise des performances" value={effectiveCurrency} onChange={e => { if(e.target.value!==effectiveCurrency) selectedRef.current=null; setCurrency(e.target.value) }}><option value="native">Devise d’origine</option>{currencies.map(c => <option key={c} value={c}>{c === 'EUR' ? 'Euros (EUR)' : 'Dollars (USD)'}</option>)}</ChoicePicker></label>
             <Button type="button" variant="secondary" onClick={pickRandom}>🔄 ETF aléatoire</Button>
