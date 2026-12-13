@@ -93,11 +93,23 @@ def _collect_one(config,now,audit):
  metrics=components.get('fundamentalsAndRisk',{}).get('containersByNameMap',{}).get('default',{}).get('dataPointsByNameMap',{})
  result['metrics']={}
  for field,label,unit,low,high in [('modelOad','Duration effective','ans',0,100),('weightedAvgLife','Maturité moyenne pondérée','ans',0,100),('yieldToWorst','Rendement actuariel moyen (YTM/YTW)','%',-20,100),('twelveMonTrlYld','Rendement des distributions sur 12 mois','%',0,100),('numHoldings','Nombre de positions hors liquidités et dérivés','positions',1,100000),('priceEarnings','PER du portefeuille selon l’émetteur','fois',0,1000),('priceBook','Cours / actif net comptable selon l’émetteur','fois',0,1000),('volatilitySourced3YrAnnualized','Volatilité annualisée sur 3 ans','%',0,200)]:
-  point=metrics.get(field,{})
-  if point.get('value') is None:continue
-  value=point['value']
-  if isinstance(value,bool) or not isinstance(value,(int,float)) or not low<=value<=high or (field=='numHoldings' and value!=int(value)):raise ValueError('Invalid issuer metric: '+field)
-  result['metrics'][field]={'value':value,'label':label,'unit':unit,'asOf':source_date(point['asOfDate'],now),'checkedAt':now.date().isoformat(),'sourceUrl':url,'method':point.get('infoBubble',''),'scope':'Fund portfolio' if field!='twelveMonTrlYld' else 'Exact share, trailing 12 months'}
+  try:
+   point=metrics.get(field,{})
+   if not isinstance(point,dict):raise ValueError('Malformed issuer metric')
+   if point.get('value') is None:continue
+   if field=='yieldToWorst' and config.get('isolateMissingYieldToWorst'):
+    definition=point.get('infoBubble') or ''
+    if (point.get('active') is False or not isinstance(definition,str)
+        or not all(term in definition.lower() for term in ('yield-to-worst','net asset value','does not include fees'))):
+     raise ValueError('Unqualified issuer yield definition')
+   value=point['value']
+   if isinstance(value,bool) or not isinstance(value,(int,float)) or not low<=value<=high or (field=='numHoldings' and value!=int(value)):raise ValueError('Invalid issuer metric: '+field)
+   result['metrics'][field]={'value':value,'label':label,'unit':unit,'asOf':source_date(point['asOfDate'],now),'checkedAt':now.date().isoformat(),'sourceUrl':url,'method':point.get('infoBubble',''),'scope':'Fund portfolio' if field!='twelveMonTrlYld' else 'Exact share, trailing 12 months'}
+  except (KeyError,ValueError,TypeError):
+   if field!='yieldToWorst' or not config.get('isolateMissingYieldToWorst'):raise
+   result['yieldToWorstRefusal']='Invalid issuer yieldToWorst value, method or economic date'
+ if config.get('isolateMissingYieldToWorst') and 'yieldToWorst' not in result['metrics']:
+  result['yieldToWorstUnavailable']=True
  if config.get('currencyHedge') is True and 'Hedged' not in result['index']:raise ValueError('Hedge benchmark changed')
  result['checkedAt']=now.isoformat();result['pageSha256']=hashlib.sha256(raw.encode()).hexdigest();result.pop('rawComponents',None)
  if attempts:result['sourceAttempts']=attempts
@@ -109,12 +121,24 @@ def retain_omitted_yield(record, previous, config):
  before = (previous or {}).get('metrics', {})
  metrics = record.get('metrics', {})
  omitted = 'yieldToWorst' not in metrics
- if config.get('isolateMissingYieldToWorst') and omitted and 'yieldToWorst' in before:
-  record['metrics'] = {**metrics, 'yieldToWorst': copy.deepcopy(before['yieldToWorst'])}
+ if config.get('isolateMissingYieldToWorst') and omitted:
   record['yieldToWorstUnavailable'] = True
+  if 'yieldToWorst' in before:
+   record['metrics'] = {**metrics, 'yieldToWorst': copy.deepcopy(before['yieldToWorst'])}
  if any(key not in record.get('metrics', {}) or record['metrics'][key]['asOf'] < metric['asOf']
         for key, metric in before.items()):
   raise ValueError('Issuer metric missing or observation date regressed')
+
+
+def qualify_yield_update(record, previous, config):
+ # Compare only after the caller has checked share identity and currency.
+ old=(previous or {}).get('metrics',{}).get('yieldToWorst')
+ new=record.get('metrics',{}).get('yieldToWorst')
+ if config.get('isolateMissingYieldToWorst') and old and new:
+  if new['asOf'] < old['asOf'] or (new['asOf']==old['asOf'] and new['value']!=old['value']):
+   record['yieldToWorstRefusal']='Older or conflicting issuer yieldToWorst'
+   del record['metrics']['yieldToWorst']
+ retain_omitted_yield(record,previous,config)
 
 
 def retain_listing_evidence(archive, records, required_ids=None):
@@ -185,7 +209,7 @@ def main():
    try:
     config = next(c for c in configs if c['isin'] == r['isin'])
     merge_input = r
-    retain_omitted_yield(r, previous, config)
+    qualify_yield_update(r, previous, config)
     if r.get('yieldToWorstUnavailable'):
      # Never pass a retained observation to the merge's fresh-source path.
      merge_input = {**r, 'metrics': {k:v for k,v in r['metrics'].items() if k != 'yieldToWorst'}}

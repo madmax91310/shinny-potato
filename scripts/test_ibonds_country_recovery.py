@@ -84,6 +84,8 @@ class IBondsCountryRecovery(unittest.TestCase):
   self.assertAlmostEqual(sum(row['weightPct'] for row in result['countries']['rows']),
                          sum(points['holdingPercent']['value']),places=5)
   errors=contract_results([config],{'records':[result],'excluded':[]})['errors']
-  self.assertEqual([(row['id'],row['field'],row['qualifiedAlternativeAvailable']) for row in errors],
-                   [('IE000SNLFDR7','countries-primary',True)])
+  self.assertEqual([(row['id'],row['field'],row.get('qualifiedAlternativeAvailable')) for row in errors],
+                   [('IE000SNLFDR7','countries-primary',True),
+                    ('qualified-yield:IE000SNLFDR7','yieldToWorst',None)])
+  self.assertIn('No prior yield',errors[1]['error'])
 if __name__=='__main__':unittest.main()
