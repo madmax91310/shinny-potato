@@ -1,3 +1,4 @@
+import { bestScore, historyMatch, monthsAgo } from './history.js'
 import { matchesTweet, tweetThemes } from '../../lib/tweet-discovery.js'
 import { contentValidity, bankToday } from './validity.js'
 // Logique pure de la Banque de tweets — filtre/tri/cooldown, testable sans React. La persistance
@@ -77,18 +78,20 @@ export function selectBank(groups, drafts, filters, today) {
   return groups.flatMap(group => {
     const date = group.latestPublication
     const resting = isInCooldown(date, today)
+    if (filters.age && (!date || date > monthsAgo(today, Number(filters.age)))) return []
     if ((filters.hideCooldown && resting) || (filters.unpublished && date)) return []
     if (filters.state === 'rest' && !resting) return []
     if (filters.state === 'reuse' && !date) return []
     if (filters.archiveView === 'versions' && group.variants.length < 2 &&
         !group.variants.some(v => v.xHistory?.length > 1)) return []
     const variants = group.variants.filter(v => {
+      if (!historyMatch(v,filters)) return false
       const ready = v.copyReady && !resting
       if (['ready', 'reuse'].includes(filters.state) && !ready) return false
       if (filters.state === 'review' && v.copyReady) return false
       if (filters.outside && v.category === 'Question dimanche') return false
-      if (filters.topic && !tweetThemes(v).includes(filters.topic)) return false
-      if (filters.favorite && !drafts[v.id]?.favorite) return false
+      if (filters.topic && (v.topic ? v.topic !== filters.topic : !tweetThemes(v).includes(filters.topic))) return false
+      if (filters.favorite && !(v.recovered ? v.favorite : drafts[v.id]?.favorite)) return false
       if (filters.first && (!drafts[v.id]?.first || v.last_published || v.xHistory?.length)) return false
       return filterAndSortTweets([v], {}, {
         ...filters, archiveView: filters.archiveView === 'versions' ? '' : filters.archiveView,
@@ -96,8 +99,14 @@ export function selectBank(groups, drafts, filters, today) {
       }).length > 0
     })
     return variants.length ? [{...group, variants}] : []
-  }).sort((a,b) => filters.sortByAge ? a.latestPublication.localeCompare(b.latestPublication)
-    || String(a.id).localeCompare(String(b.id), 'fr', {numeric:true}) : 0)
+  }).sort((a,b) => {
+    if (filters.best) {
+      const diff = bestScore(b,filters.period) - bestScore(a,filters.period)
+      if (diff) return diff
+    }
+    return filters.sortByAge ? a.latestPublication.localeCompare(b.latestPublication)
+    || String(a.id).localeCompare(String(b.id), 'fr', {numeric:true}) : 0
+  })
 }
 
 // Preserve the stored category and existing calendar links; rename its visible label.
