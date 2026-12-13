@@ -94,7 +94,7 @@ export function trace(row) {
     const ms=Date.parse(b)-Date.parse(a)
     delays[chronology[i]]=a?.includes('T')&&b?.includes('T')&&ms>=0?ms:null
   }
-  return {source:row.source,...dates,delays}
+  return {source:row.source??null,...dates,delays}
 }
 export function stats(values) {
   const a=values.filter(Number.isFinite).sort((a,b)=>a-b)
@@ -120,4 +120,36 @@ export function evidenceIdentity(url,scope,consequence) {
   const id=u.hostname==='www.moneyvox.fr' && u.pathname.match(/\/actualites\/(\d+)\//)?.[1]
   const document=id?'moneyvox/'+id:u.href
   return {document,version:JSON.stringify([document,scope,consequence])}
+}
+
+export function newsroom(html) {
+  const links=[...html.matchAll(/href="(\/fr-FR\/news\/[a-z0-9_-]+\/)"/gi)]
+  if(!links.length)throw Error('Liste Revolut non reconnue')
+  return discover([links.map(([,path])=>({source:'revolut-fr',url:'https://www.revolut.com'+path,published:null}))])
+}
+export function articleTime(html) {
+  const dates=[...html.matchAll(/"datePublished"\s*:\s*"([^"]+)"/g)].map(m=>m[1])
+  if(new Set(dates).size!==1 || !/T.*(Z|[+-]\d\d:\d\d)$/.test(dates[0]) || !Number.isFinite(Date.parse(dates[0])))return null
+  return new Date(dates[0]).toISOString()
+}
+
+// File expérimentale uniquement. On ne valide la dépile qu'avec le résultat
+// de l'extraction. Ne jamais enregistrer un état partiellement traité.
+export function cycle(previous,inputs,now,extract,options) {
+  const next=structuredClone(previous)
+  const rejected=enqueue(next,inputs,now)
+  const results=[]
+  for(const row of batch(next,now,options)) {
+    const outcome=extract(row)
+    if(!outcome || typeof outcome.ok!=='boolean')throw Error('Extraction incomplète')
+    const host=new URL(row.url).host
+    const attempt=(row.attempt??0)+1
+    if(!outcome.ok){
+      const seconds=Math.max(Number(outcome.retryAfter)||0,Math.min(86400,900*2**Math.min(7,attempt-1)))
+      next.backoff[host]=new Date(Date.parse(now)+seconds*1000).toISOString()
+      next.pending.push({...row,attempt,sensitive:false})
+    }
+    results.push({...row,...outcome,attempt})
+  }
+  return {next,rejected,results}
 }
