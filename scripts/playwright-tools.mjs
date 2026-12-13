@@ -833,11 +833,14 @@ async function testMarketFacts(page) {
 async function testTweetBank(page) {
   await page.goto(`${BASE}/banque-tweets`, { waitUntil: "networkidle" });
   const totalBefore = await page.locator(".tb-summary-num").first().innerText();
-  await page.locator(".tb-tweet-actions button:not(:disabled)", { hasText: "Marquer publié aujourd" }).first().click();
+  const before = Number((await page.locator('.tb-summary-num').allInnerTexts())[1]);
+  const toMark = page.locator('.tb-tweet:not(.cooldown) .tb-tweet-actions button:not(:disabled)', {hasText:"Marquer publié aujourd"}).first();
+  const markedId = await toMark.evaluate(el=>el.closest('[data-tweet-id]').dataset.tweetId);
+  await toMark.click();
   await page.waitForTimeout(150);
   const cooldownCount = (await page.locator(".tb-summary-num").allInnerTexts())[1];
-  const badge = await page.locator(".tb-pub-badge.cooldown").first().count();
-  let ok = Number(totalBefore) === TWEETS.length && cooldownCount === "1" && badge === 1;
+  const badge = await page.locator(`[data-tweet-id="${markedId}"] .tb-pub-badge.cooldown`).count();
+  let ok = Number(totalBefore) === TWEETS.length && Number(cooldownCount) === before + 1 && badge === 1;
   const datedCard = page.locator('[data-tweet-id="43"]');
   const copyButton = datedCard.getByRole('button', {name:'📋 Copier', exact:true});
   ok &&= await copyButton.isDisabled();

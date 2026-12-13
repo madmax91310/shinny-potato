@@ -382,14 +382,14 @@ export default function App() {
         {!sunday && <ChipRow options={MONTHS} allLabel="Tous les mois" value={filters.month} onChange={(v) => set({ month: v })} />}
         {!sunday && <ChipRow options={CATEGORIES} allLabel="Toutes catégories" value={filters.category} onChange={(v) => set({ category: v, month: null, format: null })} gold />}
         {!sunday && <ChipRow options={FORMATS} allLabel="Tous les formats" value={filters.format} onChange={(v) => set({ format: v })} />}
-        <label>Historique X
-          <select value={filters.archiveView} onChange={e => set({ archiveView: e.target.value })}>
-            <option value="">Toutes les fiches</option>
-            <option value="dated">Retrouvées sur X</option>
-            <option value="versions">Plusieurs versions ou publications</option>
-            {!sunday && <option value="angles">Nouvelles versions</option>}
-          </select>
-        </label>
+        <div role="group" aria-label="Historique X" className="tb-chiprow">
+          {Object.entries({ '': 'Tout l’historique', dated: 'Retrouvées sur X',
+            versions: 'Plusieurs versions ou publications', ...(sunday ? {} : { angles: 'Nouvelles versions' })
+          }).map(([key, label]) => (
+            <button type="button" key={key} className={`tb-chip${filters.archiveView === key ? ' active' : ''}`}
+              aria-pressed={filters.archiveView === key} onClick={() => set({ archiveView: key })}>{label}</button>
+          ))}
+        </div>
         <label className="tb-toggle"><input type="checkbox" checked={filters.unpublished} onChange={e => set({ unpublished: e.target.checked })} /> Sans date de publication</label>
         <label className="tb-toggle">
           <input type="checkbox" checked={filters.hideCooldown} onChange={(e) => set({ hideCooldown: e.target.checked })} />
