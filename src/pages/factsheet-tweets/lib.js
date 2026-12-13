@@ -1,154 +1,83 @@
-import { indexHook, indexObservation, sortedRows, sumRows, sectorLabel, sectorMethodLabel, companyLabel } from './editorial.js'
+import { angles } from './angles.js'
+import { indexObservation, sortedRows, sumRows, sectorLabel, sectorMethodLabel, companyLabel, countryLabel } from './editorial.js'
 
 const number = (value, digits = 2) => value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits })
-const pct = (value, digits = 2) => `${value > 0 ? '+' : ''}${number(value, digits)} %`
-const weight = (value) => `${number(value, value % 1 === 0 ? 0 : 2)} %`
+const pct = value => `${value > 0 ? '+' : ''}${number(value)} %`
+const weight = value => value > 0 && value < .005 ? '< 0,01 %' : `${number(value, Number.isInteger(value) ? 0 : 2)} %`
+const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').reverse().join('/') : value
 
-const questions = {
-  'msci-world-health-care': 'Tu renforcerais la santé dans ton portefeuille ou tu garderais sa place dans le World ?',
-  'msci-world-financials': 'Tu savais que les réseaux de paiement figuraient aussi dans le secteur financier ?',
-  'msci-world-energy': 'Pour une poche énergie, tu choisirais les entreprises ou une exposition directe au pétrole ?',
- 'msci-world-materials':'Tu renforcerais les entreprises du secteur matériaux à côté de ton World ?',
- 'msci-world-utilities':'Tu choisirais une poche de services publics ou leur place dans le World ?',
-  'msci-world-industrials': 'Tu renforcerais l’industrie dans ton portefeuille ou tu garderais son poids dans le World ?',
-  'msci-world-consumer-staples': 'Tu choisirais une ligne sur la consommation de base ou sa place dans un ETF mondial ?',
-  'msci-em-imi': 'Tu inclurais les petites entreprises dans ton exposition aux émergents ?',
-  'ftse-all-world-high-dividend-yield': 'Tu choisirais cette sélection à dividendes ou un All-World classique ?',
-  'sp-global-dividend-aristocrats': 'Tu regardes aussi les critères de sélection quand tu choisis un ETF à dividendes ?',
-  'msci-world-growth': 'Tu choisirais le filtre Growth ou le World classique ?',
-  'ftse-epra-nareit-developed-dividend-plus': 'Tu préfèrerais l’immobilier coté ou une exposition plus large aux infrastructures ?',
-  'ftse-global-core-infrastructure': 'Tu connaissais la place des réseaux d’énergie et du transport dans cet indice ?',
-  'msci-world-momentum': 'Tu choisirais les tendances récentes ou le World classique ?',
-  'msci-world-minimum-volatility-usd': 'Tu accepterais une autre répartition pour viser moins de volatilité ?',
-  'msci-world-sector-neutral-quality': 'Tu choisirais le filtre Quality ou le World classique ?',
-  'msci-world-enhanced-value': 'Tu accepterais des résultats différents du World pour un filtre Value ?',
-  'msci-em-ex-china': 'Tu retirerais la Chine, même si cela renforce le poids d’autres pays ?',
-  'acwi-imi': 'Tu réunirais les émergents et les petites entreprises dans une seule ligne mondiale ?',
-  'sp500-equal-weight': 'Tu préfères un poids égal ou un poids lié à la taille des entreprises ?',
-  'russell-2000': 'Tu ferais une place aux petites entreprises américaines ?',
-  'em-standard': 'Tu imaginais Taïwan et la Corée aussi présents dans les émergents ?',
-  topix: 'Pour le Japon, tu choisirais le TOPIX ou le Nikkei 225 ?',
-  nikkei225: 'Tu connaissais le poids des trois premières valeurs du Nikkei 225 ?',
-  acwi: 'Tu imaginais les États-Unis aussi présents dans un indice qui inclut les émergents ?',
-  'ftse-all-world': 'Tu pensais que les États-Unis pesaient autant dans le FTSE All-World ?',
-  'world-small-cap': 'Tu ajouterais ces petites capitalisations à un ETF World classique ?',
-  'world-ex-usa': 'Tu envisagerais un indice World sans les États-Unis ?',
-  world: 'Cette répartition te convient comme base de portefeuille ou tu préfères donner davantage de place aux autres marchés ?',
-  stoxx600: 'Tu connaissais cette répartition du STOXX Europe 600 ?',
-  eurostoxx50: 'Tu connaissais le poids des premières entreprises de l’EURO STOXX 50 ?',
-  mscieurope: 'Tu imaginais que la finance prenait autant de place dans le MSCI Europe ?',
-  'em-esg': 'Tu connaissais la concentration de cet indice émergent ESG ?',
-  'sp500-pea': 'Tu connaissais le poids de la technologie dans le S&P 500 ?',
-  'nasdaq-pea': 'Tu pensais que le Nasdaq 100 était aussi concentré ?',
+// A ranking of securities cannot prove the tenth issuer after grouping share classes.
+// Keep a separately dated issuer ranking only when the index itself is documented.
+function verifiedCompanies(sheet, c) {
+  if (c?.status !== 'available' || c.approximation || c.top?.length !== 10 || !Number.isFinite(c.topWeight)
+    || !c.top.every(row => Number.isFinite(row.weightPct)) || sheet.holdings !== sheet.indexFacts?.holdings) return null
+  return c
 }
 
-export function buildFactsheetTweet(sheet) {
+function positions(lines, sheet, concentration) {
+  const rows = sortedRows(sheet.holdings).slice(0, 10)
+  if (!rows.length) return
+  const issuers = rows.map(([name]) => companyLabel(name).replace(/ \(classe [AC]\)| \(préférentielles\)| (PN|ON)$/g, ''))
+  const distinct = new Set(issuers).size === rows.length
+  const noun = distinct ? 'entreprises' : 'lignes'
+  lines.push('', rows.length === 1 ? '🏆 La première position' : `🏆 Les ${rows.length} premières ${noun}`)
+  rows.forEach(([name, value], i) => lines.push(`${i + 1}. ${companyLabel(name)} : ${weight(value)}`))
+  lines.push('', rows.length === 1 ? `Cette première ligne représente ${weight(rows[0][1])} de l’indice.`
+    : `Ces ${rows.length} ${noun} représentent ${weight(sumRows(rows))} de l’indice.`)
+  if (!distinct) lines.push('Plusieurs catégories d’actions d’une même entreprise figurent dans ce classement.')
+  const c = verifiedCompanies(sheet, concentration)
+  if (c && (!distinct || rows.length < 10 || c.asOf !== sheet.indexFacts.asOf)) {
+    lines.push('', `Par entreprise au ${date(c.asOf)}, toutes catégories d’actions regroupées, les dix premières pèsent ${weight(c.topWeight)}.`)
+    for (const row of c.top) lines.push(`• ${companyLabel(row.name)} : ${weight(row.weightPct)}`)
+  }
+}
+
+export function buildFactsheetTweet(sheet, concentration) {
+  const angle = angles[sheet.id]
+  const article = /^(EURO|iShares)/i.test(sheet.index) ? 'de l’' : 'du '
+  const lines = [`🔎 Dans les coulisses ${article}${sheet.index}`, '',
+    angle?.hook ?? `Que contient votre ETF quand il suit ${sheet.index} ?`, '']
   const count = sheet.constituents ?? sheet.indexFacts?.targetConstituents
-  const countText = Number.isFinite(count) ? `${count.toLocaleString('fr-FR')} ${sheet.constituents === null ? 'sociétés visées' : 'titres'}` : 'les titres de son univers'
-  const scopes = {
-    'msci-world-health-care': 'Il suit les grandes et moyennes entreprises du secteur santé des pays développés.',
-    'msci-world-financials': 'Il suit les grandes et moyennes entreprises du secteur financier des pays développés.',
-    'msci-world-energy': 'Il suit les grandes et moyennes entreprises du secteur énergie des pays développés.',
-    'msci-world-materials':'Il suit les grandes et moyennes entreprises du secteur matériaux des pays développés.',
-    'msci-world-utilities':'Il suit les grandes et moyennes entreprises du secteur services publics des pays développés.',
-    'msci-world-industrials': 'Il suit le secteur industriel des pays développés.',
-    'msci-world-consumer-staples': 'Il suit le secteur de la consommation de base des pays développés.',
-    'msci-em-imi': 'Il couvre les grandes, moyennes et petites entreprises des marchés émergents.',
-    'ftse-all-world-high-dividend-yield': 'Il sélectionne des entreprises des pays développés et émergents selon leur rendement en dividendes anticipé.',
-    'sp-global-dividend-aristocrats': 'Il sélectionne des entreprises à dividendes avec des critères de régularité et de qualité financière.',
-    'msci-world-growth': 'Il sélectionne des grandes et moyennes entreprises des pays développés selon leurs caractéristiques de croissance.',
-    'msci-usa': 'Il couvre les grandes et moyennes entreprises américaines.',
-    'msci-india': 'Il couvre les grandes et moyennes entreprises indiennes.',
-    world: 'Il couvre les grandes et moyennes entreprises des pays développés.',
-    acwi: 'Il couvre 23 pays développés et 24 marchés émergents.',
-    'ftse-all-world': 'Il couvre les grandes et moyennes entreprises des pays développés et émergents.',
-    'acwi-imi': 'Il couvre les grandes, moyennes et petites entreprises des pays développés et émergents.',
-    'world-small-cap': 'Il couvre les petites entreprises des pays développés.',
-    'world-ex-usa': 'Il couvre les grandes et moyennes entreprises des pays développés, hors États-Unis.',
-    'em-standard': 'Il couvre les grandes et moyennes entreprises des marchés émergents.',
-    'em-esg': 'Il couvre les marchés émergents hors Égypte, avec des filtres ESG et climatiques.',
-    'msci-em-ex-china': 'Il couvre les grandes et moyennes entreprises des marchés émergents, hors Chine.',
-    stoxx600: 'Il couvre les grandes, moyennes et petites entreprises de plusieurs pays européens.',
-    mscieurope: 'Il couvre les grandes et moyennes entreprises des pays développés européens.',
-    topix: 'Il couvre un large ensemble d’entreprises japonaises.',
-    nikkei225: 'Il couvre une sélection d’entreprises cotées à Tokyo.',
-    'sp500-pea': 'Il couvre de grandes entreprises américaines.',
-    'nasdaq-pea': 'Il couvre de grandes entreprises non financières cotées au Nasdaq.',
-    'sp500-equal-weight': 'Il reprend les entreprises du S&P 500, avec un poids égal à chaque rééquilibrage.',
-    'russell-2000': 'Il couvre les petites entreprises américaines.',
-    'msci-world-momentum': 'Il sélectionne des entreprises du World selon les tendances récentes de leurs cours.',
-    'msci-world-minimum-volatility-usd': 'Il sélectionne des entreprises du World pour chercher à réduire les variations de l’ensemble.',
-    'msci-world-sector-neutral-quality': 'Il sélectionne des entreprises du World selon leur rentabilité, leur dette et la stabilité de leurs bénéfices.',
-    'msci-world-enhanced-value': 'Il sélectionne des entreprises du World selon leur prix rapporté à leurs données financières.',
-    'ftse-epra-nareit-developed-dividend-plus': 'Il sélectionne des sociétés immobilières des pays développés hors Grèce, avec un critère de dividendes.',
-    'ftse-global-core-infrastructure': 'Il sélectionne des entreprises d’infrastructures des pays développés et émergents.',
-  }
-  const universe = sheet.id === 'eurostoxx50'
-    ? 'Cet indice regroupe 50 grandes entreprises de la zone euro. Le Royaume-Uni et la Suisse n’en font donc pas partie.'
-    : `Le ${sheet.index} regroupe ${countText}. ${scopes[sheet.id] ?? ''} Voici sa répartition 👇`
-  const lines = [indexHook(sheet), '', universe, ...(sheet.snapshot ? [`Composition : ${sheet.snapshot}.`] : [])]
-
-
+  const badge = Number.isFinite(count) ? ` · ${number(count, 0)} ${sheet.constituents == null ? 'sociétés visées' : 'titres'}` : ''
   const countries = sortedRows(sheet.countries)
-  const named = countries.filter(([name]) => !/autres|others/i.test(name))
-  const shownCountries = named.slice(0, 5)
-  const rest = sumRows(countries) - sumRows(shownCountries)
-  if (shownCountries.length) {
-    lines.push('', '🌍 Les principaux pays')
-    for (const [name, value] of shownCountries) lines.push(`${countryLabel(name)} : ${weight(value)}`)
-    if (rest > 0.005) lines.push(`🌍 Autres pays : ${weight(rest)}`)
-    if (sheet.id === 'eurostoxx50') {
-      const franceGermany = named.filter(([name]) => /France|Allemagne|Germany/i.test(name))
-      if (franceGermany.length === 2) lines.push('', `La France et l’Allemagne représentent ensemble ${weight(sumRows(franceGermany))} de l’indice.`)
-    }
+  const named = countries.filter(([name]) => !/autres|others/i.test(name)).slice(0, 5)
+  const sectors = sortedRows(sheet.sectors).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4)
+  const transition = sheet.id === 'world' ? 'Voyons ensemble ce qu’il contient'
+    : named.length === 1 ? 'Regardons quelles activités dominent ce marché'
+    : sectors.length === 1 ? 'Où sont établies les entreprises du secteur ?'
+    : sheet.methodologyPanels?.length ? 'Voici ce que donne la sélection' : 'Regardons les poids dans le détail'
+  lines.push(`${transition} 👇`, '', `Composition de l’indice${sheet.snapshot ? ' au ' + date(sheet.snapshot) : ''}${badge}`)
+  if (named.length) {
+    lines.push('', named.length === 1 ? '🌍 Pays' : '🌍 Les principaux pays')
+    for (const [name, value] of named) lines.push(`${countryLabel(name)} : ${weight(value)}`)
+    const rest = sumRows(countries) - sumRows(named)
+    if (rest > .005) lines.push(`Autres pays publiés : ${weight(rest)}`)
   }
-
-  const sectors = sortedRows(sheet.sectors).slice(0, 3)
   if (sectors.length) {
-    lines.push('', '🧩 Les principaux secteurs')
+    lines.push('', sectors.length === 1 ? '🏢 Secteur' : '🏢 Les principaux secteurs')
     for (const [name, value] of sectors) lines.push(`${sectorLabel(name)} : ${weight(value)}`)
-    if (sheet.indexFacts?.sectorMethod) lines.push(`La classification utilisée est celle de la fiche : ${sectorMethodLabel(sheet.indexFacts.sectorMethod)}.`)
+    if (sheet.indexFacts?.sectorMethod) lines.push(`Classification de la fiche : ${sectorMethodLabel(sheet.indexFacts.sectorMethod)}.`)
   }
+  positions(lines, sheet, concentration)
+  lines.push('', '💡 Ce qu’il faut savoir', indexObservation(sheet))
+  const first = sortedRows(sheet.holdings)[0]
+  if (sheet.id === 'world' && first) lines.push('', `Sur 100 € qui suivent l’indice, ${number(first[1])} € correspondent ainsi à ${companyLabel(first[0])}.`)
   for (const [title, text] of sheet.methodologyPanels ?? []) lines.push('', `🔎 ${title.charAt(0) + title.slice(1).toLowerCase()}`, text)
 
-  const holdings = sortedRows(sheet.holdings).slice(0, 4)
-  if (holdings.length) {
-    lines.push('', 'Voici les entreprises qui pèsent le plus :')
-    for (const [i, [name, value]] of holdings.entries()) lines.push(`${['🥇', '🥈', '🥉', '📍'][i]} ${companyLabel(name)} : ${weight(value)}`)
-    // Catégories d’actions : on parle de lignes pour ne pas compter deux fois une entreprise.
-    const names = holdings.map(([name]) => companyLabel(name).replace(/ \(classe [AC]\)$/, ''))
-    const noun = new Set(names).size === holdings.length ? 'entreprises' : 'lignes'
-    const words = ['zéro', 'une', 'deux', 'trois', 'quatre'][holdings.length]
-    lines.push('', holdings.length === 1
-      ? `Cette première ligne représente ${weight(sumRows(holdings))} de l’indice.`
-      : `À elles seules, ces ${words} ${noun} représentent ${weight(sumRows(holdings))} de l’indice.`)
+  const p = sheet.performance
+  const target = p.kind === 'ETF' ? `de l’ETF ${sheet.isin}` : 'de l’indice'
+  const years = [...(sheet.returns ?? [])].filter(([, value]) => Number.isFinite(value)).sort(([a],[b]) => a-b)
+  if (years.length) {
+    lines.push('', `📊 Les performances ${target} par année`, `${p.detail.replace(/\.$/, '')}.`)
+    if (p.currencyNote) lines.push(p.currencyNote)
+    for (const [year, value] of years) lines.push(`${year} : ${pct(value)}`)
   }
-  lines.push('', indexObservation(sheet))
-  // Conserver les réserves spécifiques ; les anciennes phrases de top 10 sont remplacées
-  // par la somme des lignes réellement présentées ci-dessus.
-  if (sheet.takeaway && !/Les principales lignes publiées représentent/.test(sheet.takeaway)) lines.push('', sheet.takeaway)
-
-  lines.push('', `📈 Les performances ${sheet.performance.kind === 'ETF' ? `de l’ETF ${sheet.isin}` : `de l’indice ${sheet.index}`} :`)
-  lines.push(`${sheet.performance.detail.replace(/\.$/, '')}.`)
-  for (const [year, value] of sheet.returns ?? []) lines.push(`${value >= 0 ? '📈' : '📉'} ${year} : ${pct(value)}`)
-  if (sheet.performance.tenYear != null) lines.push(`Sur dix ans : ${pct(sheet.performance.tenYear)} par an pour l’indice.`)
-  if (sheet.performance.annualizedFiveYear != null) lines.push(`Sur cinq ans : ${pct(sheet.performance.annualizedFiveYear)} par an pour l’indice.`)
-  if (sheet.performance.historyNote) lines.push('', `⚠️ ${sheet.performance.historyNote.replace('Les poids sont ceux de l’indice au 31 août 2026 ; les rendements', 'Les rendements')}`)
-  const question = ['em-standard', 'em-esg', 'msci-em-ex-china'].includes(sheet.id)
-    ? 'Cette répartition correspond à ce que tu recherches dans les marchés émergents ?'
-    : ['acwi', 'ftse-all-world'].includes(sheet.id)
-      ? 'Tu garderais ces poids entre les pays ou tu choisirais une autre répartition ?'
-    : sheet.id === 'mscieurope' ? 'Quels pays ou secteurs renforcerais-tu dans cette répartition européenne ?'
-    : questions[sheet.id] ?? 'Quel détail de cette composition retient ton attention ?'
-  const firstHolding = sortedRows(sheet.holdings)[0]
-  const closing = sheet.id === 'eurostoxx50' && firstHolding?.[1] >= 10
-    ? `Tu savais que ${companyLabel(firstHolding[0])} prenait autant de place dans l’EURO STOXX 50 ?` : question
-  lines.push('', `💬 ${closing}`)
+  const annualized = [[5, p.annualizedFiveYear], [10, p.tenYear]].filter(([, value]) => Number.isFinite(value))
+  if (annualized.length) {
+    lines.push('', `📈 Performances annualisées ${target} au ${date(p.date)}`)
+    for (const [period, value] of annualized) lines.push(`Sur ${period} ans : ${pct(value)} par an`)
+  }
+  if (p.historyNote) lines.push('', `⚠️ ${p.historyNote.replace('Les poids sont ceux de l’indice au 31 août 2026 ; les rendements', 'Les rendements')}`)
+  lines.push('', `💬 ${angle?.question ?? `Quelle place réserveriez-vous à ${sheet.index} dans votre portefeuille ?`}`)
   return lines.join('\n')
-}
-
-function countryLabel(name) {
-  if (/^[^\p{L}\p{N}]/u.test(name)) return name
-  const flags = { 'États-Unis': '🇺🇸', Japon: '🇯🇵', 'Royaume-Uni': '🇬🇧', France: '🇫🇷', Suisse: '🇨🇭', Allemagne: '🇩🇪', 'Pays-Bas': '🇳🇱', Espagne: '🇪🇸', Italie: '🇮🇹', Canada: '🇨🇦' }
-  return flags[name] ? `${flags[name]} ${name}` : name
 }

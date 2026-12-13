@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-12T23:44:28.743Z",
+  "checkedAt": "2026-12-13T11:56:14.150Z",
   "summary": {
     "instruments": 698,
     "sheets": 282,
     "comparisons": 278,
     "practical": 39,
-    "duels": 661,
+    "duels": 662,
     "generatorAutomatic": 138,
     "dca": 697,
     "fullExposure": 610,
@@ -19,7 +19,7 @@
       "qualification-failed": 0,
       "qualification-pending": 0,
       "collection-pending": 0,
-      "history-short": 32
+      "history-short": 31
     }
   },
   "errors": [],
@@ -4840,7 +4840,7 @@
         "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-11-30"
+        "date": "2026-12-09"
       },
       "sectors": {
         "status": "available",
@@ -7141,7 +7141,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-12T23:18:40.293660+00:00"
+        "checkedAt": "2026-12-13T09:31:21.920493+00:00"
       },
       "dca": true,
       "countries": {
@@ -7655,7 +7655,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-12T23:18:40.293660+00:00"
+        "checkedAt": "2026-12-13T09:31:21.920493+00:00"
       },
       "dca": true,
       "countries": {
@@ -7834,17 +7834,17 @@
         "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-11-30"
+        "date": "2026-12-09"
       },
       "sectors": {
         "status": "available",
         "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-11-30"
+        "date": "2026-12-09"
       },
       "holdings": {
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-09",
         "complete": false,
         "identifiedCoverage": 0,
         "automatic": false
@@ -7942,7 +7942,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-12T23:18:40.293660+00:00"
+        "checkedAt": "2026-12-13T09:31:21.920493+00:00"
       },
       "dca": true,
       "countries": {
@@ -8174,10 +8174,10 @@
       "dca": true,
       "countries": {
         "status": "available",
-        "coverage": 99.97999999999998,
+        "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-10-31"
+        "date": "2026-12-09"
       },
       "sectors": {
         "status": "available",
@@ -8187,9 +8187,9 @@
         "date": "2026-10-30"
       },
       "holdings": {
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-10",
         "complete": false,
-        "identifiedCoverage": 100.00019999999999,
+        "identifiedCoverage": 99.99980000000004,
         "automatic": true
       },
       "monthly": [
@@ -8328,7 +8328,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-12T23:18:40.293660+00:00"
+        "checkedAt": "2026-12-13T09:31:21.920493+00:00"
       },
       "dca": true,
       "countries": {
@@ -8452,10 +8452,10 @@
       },
       "sectors": {
         "status": "available",
-        "coverage": 99.85,
+        "coverage": 99.83000000000001,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-12-09"
+        "date": "2026-12-10"
       },
       "holdings": {
         "asOf": "2026-12-10",
@@ -12803,41 +12803,33 @@
       "name": "UBS Core MSCI World UCITS ETF",
       "kind": "etf",
       "practical": [],
-      "duel": false,
+      "duel": true,
       "qualification": null,
       "sheet": true,
       "comparison": true,
-      "generator": "missing",
+      "generator": "manual",
       "annualPerformance": true,
       "compositionOnly": false,
-      "blocker": {
-        "code": "history-short",
-        "detail": "1 année(s) complète(s) ; 6 requises en génération automatique",
-        "field": "monthly",
-        "tools": [
-          "portfolio-generator"
-        ],
-        "checkedAt": "2026-10-20T02:50:32.732659+00:00"
-      },
+      "blocker": null,
       "dca": true,
       "countries": {
         "status": "available",
-        "coverage": 99.9,
+        "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-10-31"
+        "date": "2026-11-30"
       },
       "sectors": {
         "status": "available",
         "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-10-31"
+        "date": "2026-11-30"
       },
       "holdings": {
-        "asOf": "2026-10-12",
+        "asOf": "2026-10-28",
         "complete": false,
-        "identifiedCoverage": 100.00020000000004,
+        "identifiedCoverage": 100.00089999999997,
         "automatic": true
       },
       "monthly": [
@@ -15536,17 +15528,17 @@
       "dca": true,
       "countries": {
         "status": "available",
-        "coverage": 99.99999999999999,
+        "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-11-30"
+        "date": "2026-12-09"
       },
       "sectors": {
         "status": "available",
-        "coverage": 99.98999999999998,
+        "coverage": 100,
         "outside": 0,
         "reason": "Disponible",
-        "date": "2026-11-30"
+        "date": "2026-12-09"
       },
       "holdings": null,
       "monthly": [

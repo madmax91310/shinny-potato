@@ -40,9 +40,9 @@ export const TOOLS = [
     description: `${INVESTORS.length} profils 13F : tweet, répartition et export PNG issus des déclarations SEC, via FolioFact et Tracefour.`, status: 'disponible',
   },
   {
-    to: '/france-100-menages', title: 'France en 100 ménages',
+    to: '/france-100-menages', title: 'La France en chiffres',
     publicationDay: 'Publication ponctuelle',
-    icon: '🇫🇷', accent: '#e7c97c', description: '29 sujets Insee sur le patrimoine, les salaires et le niveau de vie. Repères documentés, tweets prêts à copier et export PNG.', status: 'disponible',
+    icon: '🇫🇷', accent: '#e7c97c', description: 'Salaires, patrimoine, placements et crédit. Repères documentés, tweets prêts à copier et export PNG.', status: 'disponible',
   },
   {
     to: '/donnees-a-revoir', title: 'Données à revoir',

@@ -35,12 +35,12 @@ export default function App() {
   const effectiveCurrency = currencies.includes(currency) ? currency : 'native'
   const draftKey = `${selected}:${effectiveCurrency}:${effectiveVariant}`
   const selectedRef = useRef(draftKey)
-  selectedRef.current = draftKey
+  selectedRef.current = section === 'coulisses' ? draftKey : null
   useEffect(() => { setImage(null) }, [draftKey])
   const sheet = factsheetInCurrency(original, effectiveCurrency)
   const imageFilename = `${sheet.id}-${factsheetCurrency(sheet) ?? 'native'}-dans-les-coulisses.png`
-  const text = base.compositionOnly ? '' : drafts[draftKey] ?? buildFactsheetTweet(sheet)
   const concentration = useMemo(() => getIndexConcentration(selected), [selected])
+  const text = base.compositionOnly ? '' : drafts[draftKey] ?? buildFactsheetTweet(sheet, concentration)
   // One immutable canvas per selection: preview, overlay and both download paths
   // share the exact pixels, including when an official logo had to fall back.
   const renderMainImage = useMemo(() => {
@@ -75,6 +75,7 @@ export default function App() {
   async function copy() {
     try {
       await copyPublicationText(text)
+      if (selectedRef.current !== draftKey) return
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     } catch {
@@ -111,7 +112,7 @@ export default function App() {
       </div>
     </div>
     <section id="fs-coulisses-panel" role="tabpanel" aria-labelledby="fs-coulisses-tab" hidden={section !== 'coulisses'}>
-    <ToolWorkspace renderImage={renderMainImage} imageAlt={`Coulisses ${sheet.title}`}>
+    <ToolWorkspace imageFilename={imageFilename} renderImage={renderMainImage} imageAlt={`Coulisses ${sheet.title}`}>
     <div className="fs-panel tool-settings">
       {variants.length > 1 && <label className="fs-label">Dividendes réinvestis <ChoicePicker aria-label="Dividendes réinvestis" value={effectiveVariant} onChange={e => { setVariant(e.target.value); setCopied(false) }}><option value="native">Convention d’origine</option>{variants.map(v => <option key={v} value={v}>{v === 'NETR' ? 'Nets' : 'Bruts'}</option>)}</ChoicePicker></label>}
       {!base.compositionOnly && <><label className="fs-label" htmlFor="factsheet-currency">Devise des performances</label>

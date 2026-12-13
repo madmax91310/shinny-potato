@@ -30,7 +30,7 @@ try{
   return results
  })
  await mkdir('test-artifacts/household-editorial',{recursive:true});for(const s of samples){await writeFile(`test-artifacts/household-editorial/${s.id}.png`,Buffer.from(s.png.split(',')[1],'base64'));await writeFile(`test-artifacts/household-editorial/${s.id}.txt`,s.labels.join('\n'))}
- await page.setViewportSize({width:390,height:844});await page.goto(`${base}france-100-menages?sujet=pea`)
+ await page.setViewportSize({width:390,height:844});await page.goto(`${base}france-100-menages?sujet=pea&design=illustrated`)
  const link=page.getByRole('link',{name:'Télécharger le PNG',exact:true});await link.waitFor()
  await page.getByRole('button',{name:'Aperçu',exact:true}).click();await page.getByRole('tab',{name:'Image',exact:true}).click();const img=page.locator('.hh-scope img').first();await img.evaluate(i=>i.decode());const before=await img.getAttribute('src')
  await page.getByRole('button',{name:'Réglages',exact:true}).click();await choose(page.getByLabel('Sujet',{exact:true}), 'protein-meals');

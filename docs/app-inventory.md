@@ -18,7 +18,7 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | Radar éditorial | /radar-editorial |
 | Présentations | /presentations |
 | Présentation d’un investisseur connu | /portefeuilles-investisseurs |
-| France en 100 ménages | /france-100-menages |
+| La France en chiffres | /france-100-menages |
 | Données à revoir | /donnees-a-revoir |
 | Bibliothèque de données | /bibliotheque-donnees |
 | Et si tu avais investi ? | /calculateur-investissement |

@@ -16,6 +16,7 @@ import { buildTweetText as buildMarketStory } from '../src/pages/market-facts/li
 import { buildText } from '../src/pages/etf-sheets/lib.js';
 import { getAnnualPerformance, formatTweetPerformance } from '../src/pages/etf-sheets/annualPerformance.js';
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js';
+import { getIndexConcentration } from '../src/data/index-company-compositions.js';
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js';
 import { sortedRows, sectorLabel } from '../src/pages/factsheet-tweets/editorial.js';
 import { TOOLS, HOME_TOOLS } from '../src/tools.js';
@@ -833,11 +834,14 @@ async function testMarketFacts(page) {
 async function testTweetBank(page) {
   await page.goto(`${BASE}/banque-tweets`, { waitUntil: "networkidle" });
   const totalBefore = await page.locator(".tb-summary-num").first().innerText();
-  await page.locator(".tb-tweet-actions button:not(:disabled)", { hasText: "Marquer publié aujourd" }).first().click();
+  const before = Number((await page.locator('.tb-summary-num').allInnerTexts())[1]);
+  const toMark = page.locator('.tb-tweet:not(.cooldown) .tb-tweet-actions button:not(:disabled)', {hasText:"Marquer publié aujourd"}).first();
+  const markedId = await toMark.evaluate(el=>el.closest('[data-tweet-id]').dataset.tweetId);
+  await toMark.click();
   await page.waitForTimeout(150);
   const cooldownCount = (await page.locator(".tb-summary-num").allInnerTexts())[1];
-  const badge = await page.locator(".tb-pub-badge.cooldown").first().count();
-  let ok = Number(totalBefore) === TWEETS.length && cooldownCount === "1" && badge === 1;
+  const badge = await page.locator(`[data-tweet-id="${markedId}"] .tb-pub-badge.cooldown`).count();
+  let ok = Number(totalBefore) === TWEETS.length && Number(cooldownCount) === before + 1 && badge === 1;
   const datedCard = page.locator('[data-tweet-id="43"]');
   const copyButton = datedCard.getByRole('button', {name:'📋 Copier', exact:true});
   ok &&= await copyButton.isDisabled();
@@ -900,19 +904,25 @@ async function testFactsheetTweets(page) {
       continue;
     }
     const tweet = await draft.inputValue();
+    const sectors = sortedRows(SHEETS[index].sectors).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4);
+    const sectorLines = sectors.map(([name, value]) => {
+      const digits = Number.isInteger(value) ? 0 : 2;
+      const weight = value > 0 && value < .005 ? '< 0,01' : value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      return `${sectorLabel(name)} : ${weight} %`;
+    });
     const checks = {
       constituents: tweet.includes((SHEETS[index].constituents ?? SHEETS[index].indexFacts.targetConstituents).toLocaleString('fr-FR')),
       annualReturns: tweet.includes(latestSheetYear(SHEETS[index])),
-      sectors: SHEETS[index].sectors.length === 0 || (tweet.includes('🧩 Les principaux secteurs') && sortedRows(SHEETS[index].sectors).slice(0, 3).every(([name, value]) => tweet.includes(`${sectorLabel(name)} : ${value.toLocaleString('fr-FR', { minimumFractionDigits: value % 1 === 0 ? 0 : 2, maximumFractionDigits: value % 1 === 0 ? 0 : 2 })} %`))),
+      sectors: !sectors.length || tweet.includes([sectors.length === 1 ? '🏢 Secteur' : '🏢 Les principaux secteurs', ...sectorLines].join('\n')),
       validText: !/undefined|NaN/.test(tweet),
       sources: (await page.locator('.fs-sources a').count()) >= 1,
-      exactStory: tweet === buildFactsheetTweet(SHEETS[index]),
+      exactStory: tweet === buildFactsheetTweet(SHEETS[index], getIndexConcentration(SHEETS[index].id)),
       noOldDateInTweet: !tweet.includes('31 août 2026'),
       currentSnapshot: (await page.locator('.fs-meta').innerText()).includes(SHEETS[index].snapshot),
     };
     if (Object.values(checks).some(value => !value)) console.log(`    Fiche ${SHEETS[index].id}: ${JSON.stringify(checks)}`);
     ok &&= Object.values(checks).every(Boolean);
-    if (!ok && !failedStep) failedStep = 'texte d’une fiche';
+    if (!ok && !failedStep) failedStep = `texte de ${SHEETS[index].id} (${Object.keys(checks).filter(key => !checks[key]).join(', ')})`;
     await page.getByRole('button', { name: /📋 Copier le texte|✅ Copié/ }).click();
     ok &&= (await page.evaluate(() => window.__factsheetCopied)) === tweet;
     if (!ok && !failedStep) failedStep = 'copie du texte';
@@ -934,7 +944,7 @@ async function testFactsheetTweets(page) {
     await img.decode();
     return [img.naturalWidth, img.naturalHeight];
   });
-  ok &&= dimensions[0] === 1600 && dimensions[1] >= 1600 && dimensions[1] <= 2560;
+  ok &&= dimensions[0] === 1080 && dimensions[1] === 1350;
   if (!ok && !failedStep) failedStep = 'dimensions du PNG';
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -950,7 +960,7 @@ async function testFactsheetTweets(page) {
     const current = page.getByRole('dialog', { name: 'Aperçu de la fiche PNG' });
     ok &&= await current.locator('img').evaluate(async (img) => {
       await img.decode();
-      return img.naturalWidth === 1600 && img.naturalHeight >= 1600 && img.naturalHeight <= 2560;
+      return img.naturalWidth === 1080 && img.naturalHeight === 1350;
     });
     if (['sp500-equal-weight', 'russell-2000'].includes(id)) {
       await mkdir('test-artifacts', { recursive: true });
@@ -1039,11 +1049,12 @@ async function testDataSearch(page) {
 }
 
 async function testHouseholds(page) {
-  await page.goto(`${BASE}/france-100-menages`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/france-100-menages?design=illustrated&sujet=wealth-share`, { waitUntil: 'networkidle' });
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true, value: { writeText: async text => { window.__householdCopied = text; } },
   }));
   const { HOUSEHOLD_STATISTICS, buildHouseholdTweet } = await import('../src/data/household-statistics.js');
+  const { catalog, edition } = await import('../src/pages/france-100-menages/edition.js');
   const waitImage = async (id, design) => {
     await page.waitForFunction(({id, design}) => document.querySelector(`.hh-scope a[download="france-100-menages-${id}-${design}.png"]`)?.href.startsWith('data:image/png'), {id, design});
   };
@@ -1052,16 +1063,23 @@ async function testHouseholds(page) {
     const { id, referencePeriod, source } = record;
     await choose(page.getByLabel('Sujet', { exact: true }), id);
     await page.waitForURL(`**sujet=${id}`);
+    if (id === 'bills-on-time') {
+      ok &&= await page.getByText(/E27 suspendu/).count() === 1 && await page.locator('.hh-scope a[download]').count() === 0;
+      ok &&= await page.getByRole('button', { name: 'Copier le tweet', exact: true }).isDisabled();
+      continue;
+    }
     await waitImage(id, 'illustrated');
     ok &&= await page.getByRole('link', { name: 'Télécharger le PNG' }).evaluate(async link => { const img = new Image(); img.src = link.href; await img.decode(); return img.naturalWidth === 2400 && img.naturalHeight === 1350; });
     const text = await page.getByLabel('Texte modifiable').inputValue();
-    ok &&= text === buildHouseholdTweet(record);
+    ok &&= text === edition(catalog.find(card => card.id === id)).text && !!buildHouseholdTweet(record);
     await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
     ok &&= await page.evaluate(() => window.__householdCopied) === text;
+    await page.locator('.hh-source summary').click();
     const sourceURL = (await import('../src/data/household-statistics.js')).HOUSEHOLD_SOURCES[source].url;
     ok &&= !/https?:\/\/|Source\s*:/i.test(text)
-      && (await page.locator('.hh-source a[target="_blank"]').getAttribute('href')) === sourceURL
+      && (await page.locator('.hh-source a[target="_blank"]').first().getAttribute('href')) === sourceURL
       && (await page.locator('.hh-source').innerText()).includes(referencePeriod);
+    await page.locator('.hh-source summary').click();
   }
   for (const { id: design } of (await import('../src/pages/france-100-menages/image.js')).HOUSEHOLD_DESIGNS) {
     const styles = page.locator('.settings-details').filter({ has: page.getByLabel('Design', { exact: true }) });

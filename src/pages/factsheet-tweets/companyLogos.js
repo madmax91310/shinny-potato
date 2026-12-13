@@ -1,16 +1,21 @@
 import registry from './companyLogoRegistry.json' with { type: 'json' }
+import extra from './additionalLogos.json' with { type: 'json' }
 const images = new Map()
 const failedLoads = new Map()
 // Source names are explicitly reviewed and scoped to an index. Top 10 uses ISINs;
 // neither fuzzy names nor ambiguous ticker symbols participate in resolution.
 export function companyLogoIdentity(sheet, name, securities) {
   if (securities?.length) {
-    const ids = [...new Set(securities.map(isin => registry.bySecurity[isin]).filter(Boolean))]
-    if (ids.length !== 1 || securities.some(isin => registry.bySecurity[isin] !== ids[0])) return null
-    return {id:ids[0], ...registry.companies[ids[0]]}
+    const bySecurity = { ...extra.bySecurity, ...registry.bySecurity }
+    const ids = [...new Set(securities.map(isin => bySecurity[isin]).filter(Boolean))]
+    if (ids.length !== 1 || securities.some(isin => bySecurity[isin] !== ids[0])) return null
+    return {id:ids[0], ...(registry.companies[ids[0]] ?? extra.companies[ids[0]])}
   }
-  const id = registry.bySheet[sheet.id]?.[name]
-  return id ? {id, ...registry.companies[id]} : null
+  const id = registry.bySheet[sheet.id]?.[name] ?? extra.bySheet[sheet.id]?.[name]
+  // Horizontal marks are specific to the mint panel. The ISIN lookup above
+  // keeps the original assets for the composition chart.
+  if (['amazon', 'nvidia', 'alphabet', 'toyota'].includes(id)) return { id, file: `coulisses/${id}.svg`, support: 'light' }
+  return id ? {id, ...(registry.companies[id] ?? extra.companies[id])} : null
 }
 export async function companyLogo(sheet, name, securities) {
   const identity = companyLogoIdentity(sheet, name, securities)

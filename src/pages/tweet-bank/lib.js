@@ -31,7 +31,11 @@ export function publicationBadge(lastPublished, today = bankToday()) {
 // "Toutes"/"" = pas de filtre actif). lastPub: { [id]: "AAAA-MM-JJ" }.
 export function filterAndSortTweets(tweets, lastPub, filters) {
   let list = tweets.filter((t) => {
-    if (filters.month && filters.month !== "Tous" && t.month !== filters.month) return false
+    const versions = t.variants || [t]
+    if (filters.archiveView === 'dated' && !versions.some(v => v.xHistory?.length)) return false
+    if (filters.archiveView === 'angles' && !versions.some(v => v.writtenAt)) return false
+    if (filters.archiveView === 'versions' && versions.length < 2 && !versions.some(v => v.xHistory?.length > 1)) return false
+    if (filters.month && filters.month !== "Tous" && !versions.some(v => v.month === filters.month)) return false
     if (filters.category && filters.category !== "Toutes" && t.category !== filters.category) return false
     if (filters.format && filters.format !== "Tous" && !(t.formats || []).includes(filters.format)) return false
     if (filters.theme && t.theme !== filters.theme) return false
