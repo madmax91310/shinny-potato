@@ -79,7 +79,7 @@ function StoredRadar() {
   return <div className="radar-page">
     <PageHeader title="Radar éditorial" subtitle="Les changements concrets qui méritent un post." />
 
-    <div className="radar-status"><p>Dernier contrôle : {date(feed?.checkedAt)}. Veille automatique arrêtée. Les signaux enregistrés restent consultables ; une nouvelle collecte nécessite un lancement manuel.</p><Button onClick={() => refresh()}>Recharger les signaux enregistrés</Button></div>
+    <div className="radar-status"><p>Dernier contrôle : {date(feed?.checkedAt)}. Veille automatique arrêtée. Les signaux enregistrés restent consultables. Collecte et notifications désactivées.</p><Button onClick={() => refresh()}>Recharger les signaux enregistrés</Button></div>
     {loading && <p role="status">Chargement des derniers signaux…</p>}
     {error && <p role="alert" className="radar-warning">{error}{feed ? ' Les derniers signaux chargés restent affichés.' : ''}</p>}
     {feed && staleFeed(feed) && <p role="status" className="radar-warning">Le dernier contrôle date de plus de 36 heures. Le radar ne peut pas confirmer l’absence de nouveautés.</p>}

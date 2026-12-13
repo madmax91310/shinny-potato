@@ -1,5 +1,7 @@
 # Radar local · lots 3 à 5
 
+Pour la chaîne intégrée et les conditions actualisées, lire [la recette et le plan de mesure](radar-evaluation.md). La sélection locale accepte désormais un export de rejeu en plus de la démo.
+
 Le producteur reste interdit. Ce brouillon n’ajoute aucun workflow. Les contrôles de sources du 13 décembre 2026 sont des lectures ponctuelles. Les adaptateurs prennent du texte en mémoire et ne disposent d’aucun client réseau. Les écrans, entrées et points de reprise sont expérimentaux. La sélection ne part ni sur X ni vers GitHub.
 
 ## Ce que les retards permettent de conclure

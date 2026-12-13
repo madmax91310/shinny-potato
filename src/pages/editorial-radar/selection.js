@@ -10,7 +10,7 @@ export function selection(rows, now, actions={}, coverage='complete') {
     const old=dossiers.get(row.fact)
     const key=version(row)
     const confirmed=['Veille','Alerte théorique'].includes(row.decision)
-    if(!confirmed && old?.confirmed && !row.conflict) continue
+    if(!confirmed && old?.confirmed && !row.conflict && row.stage!=='resolved') continue
     const history=old?.history??[]
     if(old && old.key!==key) history.push({change:old.change,date:old.detected,action:actions[old.key]})
     const published=row.firstPublication??row.published
