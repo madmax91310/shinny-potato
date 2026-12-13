@@ -95,3 +95,11 @@ try {
   assert(derive({...base,mode:'lump',amountRaw:'22950'}).livretA)
   assert(!derive({...base,mode:'lump',amountRaw:'22951'}).livretA)
 } finally { [world.points,bitcoin.points]=originals }
+
+for (const assetId of ['or', 'ethereum']) {
+  const state = { ...base, assetId, mode: 'lump' }
+  const text = buildTweetText(state, derive(state))
+  assert.equal(text.match(/BCE/g)?.length, 1)
+  assert.match(text, /Hors frais et fiscalité\. Change BCE, sans couverture\./)
+  if (assetId === 'or') assert.match(text, /au cours moyen de janvier 2020/)
+}

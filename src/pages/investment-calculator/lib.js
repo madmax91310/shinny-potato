@@ -79,20 +79,21 @@ export function derive(state) {
 
 const month = ym => MONTHS_FULL[Number(ym.slice(5)) - 1] + ' ' + ym.slice(0, 4)
 
-export function publicationNote(asset, id) {
+export function publicationNote(asset, id, withLivret = false) {
   const native = ASSETS[id] ?? asset
   const credit = native.sourceCredit
   const method = asset.historyConvention === 'index-gross' ? 'Indice avec dividendes bruts réinvestis, hors frais et fiscalité.'
     : asset.historyConvention === 'index-net' || native.methodNote?.includes('dividendes nets réinvestis') ? 'Indice avec dividendes nets réinvestis, hors frais et fiscalité.'
     : id === 'bitcoin' ? 'Bitcoin au comptant, clôtures mensuelles UTC, hors frais et fiscalité.'
     : id === 'silver' ? 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
-    : monthlyHistoryMethod(native) || asset.methodNote?.split(' · conversion')[0] || native.returnNote || 'Hors frais et fiscalité.'
+    : monthlyHistoryMethod(native) || (native.methodNote && asset.methodNote?.split(' · conversion')[0]) || native.returnNote || 'Hors frais et fiscalité.'
   return [
     `Simulation en ${currencyWord(asset.currency)}.`,
     asset.historyConvention === 'monthly-average' && 'Calcul sur les moyennes mensuelles de prix.',
     method,
     asset.fxConverted && 'Change BCE, sans couverture.',
     'Capital non garanti.',
+    withLivret && 'Livret A indicatif, intérêts courus inclus.',
     credit && credit !== 'BCE' && (credit.startsWith('Source') ? credit : 'Source : ' + credit),
   ].filter(Boolean).join(' ')
 }
@@ -177,6 +178,6 @@ ${endLabel}, vous auriez eu ${final}.`,
   }
   if (!monthly && !state.overridePriceRaw && peak > 0 && !loss && series[peak] > r.finalValue * 1.1) lines.push(deposit)
   if (loss && (monthly || state.overridePriceRaw)) lines.push(`La perte représente ${fmtPct(pct(r.finalValue, r.totalInvested)).slice(1)} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)
-  lines.push([publicationNote(asset, state.assetId), livretA && monthly && 'Livret A indicatif, intérêts courus inclus.'].filter(Boolean).join(' '))
+  lines.push(publicationNote(asset, state.assetId, livretA && monthly))
   return lines.join('\n\n')
 }
