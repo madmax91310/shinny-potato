@@ -145,6 +145,11 @@ def collect(baseline,today,fetcher=fetch_content):
    baseline['brokers'][name]=observation;validated.append(name)
   except Exception as exc:
    selected=getattr(documents.get(url),'source_url',url)
+   if name == 'bd' and isinstance(documents.get(url), str):
+    # Limit diagnostics to the public tariff table, never log responses or headers.
+    rows = [line.strip()[:190] for line in documents[url].splitlines()
+            if re.match(r"^\s*(?:MONTANT DE|Jusqu|Entre [0-9]|Supérieur|Applicables à|BOURSES ETRANG)",line)]
+    print('Bourse Direct — lignes de contrôle',json.dumps(rows[:12],ensure_ascii=False))
    failures[name]=f'{selected}: {exc}'
  for key,(broker,field,url) in SUPPLEMENT_SOURCES.items():
   try:
