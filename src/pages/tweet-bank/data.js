@@ -1,3 +1,4 @@
+import { additions, withHistory } from './x-history.js'
 import { reviewLegacyGuide } from './guideReview.js'
 import { reviseProductGuide } from './guideProducts.js'
 import { SUNDAY_QUESTIONS } from './sunday-questions.js'
@@ -299,10 +300,10 @@ Il baisse ? J'accumule, sans regarder le prix.
 ]
 
 // Stable ids retain publication tracking when the catalogue order changes.
-export const TWEETS = [...ARCHIVED_TWEETS, ...SUNDAY_QUESTIONS, ...MARKET_STORIES, ...EDITORIAL_CASES.map(item => ({
+export const TWEETS = [...ARCHIVED_TWEETS, ...additions, ...SUNDAY_QUESTIONS, ...MARKET_STORIES, ...EDITORIAL_CASES.map(item => ({
   ...item, id: `pedagogy:${item.id}`, month: 'Intemporel', category: 'Pédagogie',
   formats: ['Explication pédagogique'],
-}))].map(tweet=>{const resolved=resolveGuideFees(reviewLegacyGuide(reviseProductGuide(tweet)),AUTOMATED_ETF);return {...resolved,dataContract:reusableContract(resolved)}})
+}))].map(tweet=>{const resolved=resolveGuideFees(reviewLegacyGuide(reviseProductGuide(tweet)),AUTOMATED_ETF);return {...resolved,dataContract:reusableContract(resolved)}}).map(withHistory)
 
 export function getTweet(id) {
   return TWEETS.find((t) => t.id === id)

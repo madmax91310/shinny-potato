@@ -76,6 +76,7 @@ export function reviewPolicy(tweet) {
   // https://www.ishares.com/uk/individual/en/products/251908/ishares-gold-producers-ucits-etf
   // https://www.gold.org/goldhub/how-to-invest
   if (tweet.id === 'guide:gold-ways') return reviewed(tweet, '2026-10-12')
+  if (String(tweet.id).startsWith('x:')) return { kind: 'personal', maxAge: 0 }
   if (generalIds.has(tweet.id)) return { kind: 'general', maxAge: null }
   if (reviewedPedagogyIds.has(tweet.id)) return reviewed(tweet, '2026-10-04', 180)
   if (personalIds.has(tweet.id)) return { kind: 'personal', maxAge: 0 }
