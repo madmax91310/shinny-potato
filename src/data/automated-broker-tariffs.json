@@ -362,6 +362,45 @@
             }
           ]
         }
+      },
+      "duel": {
+        "minimum": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-11-18",
+          "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+          "scope": "Découverte · achats actions Euronext hors BoursoMarkets, PEA et CTO",
+          "values": {
+            "pea": 100,
+            "cto": 20
+          },
+          "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+          "clauseSha256": "ebdc03e0596fd7a617b5ab7ed869cbff90cfa610df851cc1988667c645535603"
+        },
+        "us": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-11-18",
+          "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+          "scope": "Découverte · CTO particulier, Bourses américaines",
+          "values": {
+            "fee": 6.95,
+            "threshold": 6000,
+            "rate": 0.12,
+            "buyMinimum": 20
+          },
+          "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+          "clauseSha256": "0a2d9ac33f0034359dc08dd080345979ea9690306483bf5d30010e9115460435"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
+        }
       }
     },
     "fortuneo": {
@@ -740,6 +779,43 @@
             }
           ]
         }
+      },
+      "duel": {
+        "us": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-08-06",
+          "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+          "scope": "Starter · NYSE/Nasdaq, colonne 1 et courtier étranger",
+          "values": {
+            "rate": 0.2,
+            "minimum": 20,
+            "thirdParty": 30
+          },
+          "sha256": "318cdaeee9f376843038f8a618ddc68a9fc0d1cbab40c1f61a4e2be09dbbbd34",
+          "clauseSha256": "1a29804fdab69709d647c50f51b296bc3480572fd6bb05b3493ad6d88b93c72d"
+        },
+        "account": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-08-06",
+          "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+          "scope": "Starter · tenue de compte et garde",
+          "values": {
+            "fee": 0
+          },
+          "sha256": "318cdaeee9f376843038f8a618ddc68a9fc0d1cbab40c1f61a4e2be09dbbbd34",
+          "clauseSha256": "ed977cca90312e657e6e13dff6cf2db876edec1eba6807a056918d62a536a246"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
+        }
       }
     },
     "xtb": {
@@ -1048,6 +1124,43 @@
               "sha256": "9e4e2c3052599ded265573f8f6685c5ac711f5bf33b02749b132bf73d529e6d8"
             }
           ]
+        }
+      },
+      "duel": {
+        "inactivity": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "scope": "CTO · absence de position, activité et dépôt, exception PEA et compte lié",
+          "values": {
+            "monthly": 10,
+            "tradingDays": 365,
+            "depositDays": 90
+          },
+          "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
+          "clauseSha256": "63d74076421fb80135047855acfd607af6f73078b6751116a1bf370496e3a881"
+        },
+        "custody": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-09-30",
+          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "scope": "OMI · moyenne quotidienne, prélèvement mensuel",
+          "values": {
+            "monthly": true
+          },
+          "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
+          "clauseSha256": "66d909fb5b8c6c47603008932161d547af8005680eb8264fe4866bfdb0e24e76"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
         }
       }
     },
@@ -1407,6 +1520,42 @@
               "sha256": "3e47b21655bb6da33f40e409614b3f8eae3d94da22e7b0d1f6a6b332d5d5d24d"
             }
           ]
+        }
+      },
+      "duel": {
+        "us": {
+          "checkedAt": "2026-12-13",
+          "asOf": "2026-05-05",
+          "sourceUrl": "https://www.home.saxo/-/media/documents/regional/fr-fr/manuals/brochure-tarifaire-generale-2026.pdf?revision=2996f32d-c87a-4efc-9596-658f98c61848",
+          "scope": "Classic · Nasdaq et NYSE en USD",
+          "values": {
+            "rate": 0.08,
+            "minimumUsd": 1
+          },
+          "sha256": "af163a76c9432ec5f1b4fb786e6dba7ead11001f12acb927044d94ec94a34080",
+          "clauseSha256": "a65e0bfdd606432a27b59f61c4e2a5cff8855909fa2e3230e7ef0b3f269ac75a"
+        },
+        "whole": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/7392487859357-Le-Plan-Epargne-Programm%C3%A9-de-Saxo",
+          "scope": "PEPS · parts entières uniquement",
+          "values": {
+            "whole": true
+          },
+          "sha256": "f96737848b1f7dc9d710490c39de42f2b143bca8cf091e9801f810ebd27e72de",
+          "clauseSha256": "d432e4628b4dabbe68569dab6ad137e363ae87e238cac469a210aec18aa3021e"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
         }
       }
     },
@@ -1798,6 +1947,19 @@
               "sha256": "4bde40dac1c0b215ef8faea2692dc83f8ae5d50318a0ee0c32fd34b9d01c74d4"
             }
           ]
+        }
+      },
+      "duel": {
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
         }
       }
     },
@@ -2253,6 +2415,43 @@
               "sha256": "99036c3af833b77f93d53b6221322b58232c0cc37796eeef104bad27c2fbcf94"
             }
           ]
+        }
+      },
+      "duel": {
+        "us": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.interactivebrokers.ie/en/pricing/commissions-stocks.php?re=amer",
+          "scope": "United States · Fixed SmartRouting, actions entières, frais réglementaires",
+          "values": {
+            "perShareUsd": 0.005,
+            "minimumUsd": 1,
+            "cap": 1
+          },
+          "sha256": "5e15ed9ef736bd32abd813f09c32f10b74e2db53d99d6f403253828d9ab25bc3",
+          "clauseSha256": "df0fba003c38471faa73a8b0b6f0c358045eff336c578984a3f48b2a0d50aa14"
+        },
+        "fractions": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.interactivebrokers.ie/en/trading/fractional-trading.php",
+          "scope": "CTO · Fractional trading, eligible stocks",
+          "values": {
+            "eligible": true
+          },
+          "sha256": "d135e80f60e59632f0ca9aa1b83cbc9185a8ae98e559c00aa1a02c9f62c1a29b",
+          "clauseSha256": "130d138844a1d30cafd018049f4169cdf20495328bccd1c34c7bf9b6f8b65ebf"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
         }
       }
     },
@@ -2722,6 +2921,30 @@
             }
           ]
         }
+      },
+      "duel": {
+        "fractions": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://assets.traderepublic.com/assets/files/CA_FR-en-fr.pdf",
+          "scope": "Contrat France X · copropriété sur CTO",
+          "values": {
+            "coOwnership": true
+          },
+          "sha256": "1fe8636419de77c175b99d8358aca430ff98b660902d423bf7d52425ee077731",
+          "clauseSha256": "a87cf7f4e88e02030e7399eebc08d527dc103ff7b6a2fbd58b502db6d6b2902e"
+        },
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
+        }
       }
     },
     "bd": {
@@ -3052,6 +3275,19 @@
               "sha256": "150a744ab402cc9675ed279b9775a030e84fb159b155bb2c42ac162cf707b857"
             }
           ]
+        }
+      },
+      "duel": {
+        "cap": {
+          "checkedAt": "2026-12-13",
+          "asOf": null,
+          "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+          "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+          "values": {
+            "rate": 0.5
+          },
+          "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+          "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
         }
       }
     }

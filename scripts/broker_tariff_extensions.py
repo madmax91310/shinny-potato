@@ -93,7 +93,7 @@ def parse(name,s,today,previous=None):
   if len(dates)!=1:raise ValueError('Date XTB absente ou ambiguë')
   day,month,year=dates[0]
   date=dt.date(int(year),int(month),int(day)).isoformat()
-  block=s.split('2. Instruments des marchés organisés (OMI)')[1].split('3.')[0];require(block,'Actions, ETF','mois calendaire','tous les comptes','minimum 0 EUR5)','minimum 0 EUR','minimum 10 EUR')
+  block=s.split('2. Instruments des marchés organisés (OMI)')[1].split('3.')[0];require(block,'0%, minimum 0 EUR','Actions, ETF','mois calendaire','tous les comptes','minimum 0 EUR5)','minimum 0 EUR','minimum 10 EUR')
   threshold=get(r'dépassement de ([\d ]+) EUR',block)
   rate=get(r'([\d.]+)%, minimum 10 EUR, minimum 0 EUR5\)',block)
   require(s,"La commission minimale pour les transactions sur OMI n'est pas facturée pour le PEA")
@@ -142,9 +142,19 @@ def parse(name,s,today,previous=None):
   if not d:raise ValueError('Date Bourse Direct absente')
   months={'janvier':1,'février':2,'mars':3,'avril':4,'mai':5,'juin':6,'juillet':7,'août':8,'septembre':9,'octobre':10,'novembre':11,'décembre':12}
   date=dt.date(int(d[3]),months[d[2]],int(d[1])).isoformat()
-  block=s.split('MONTANT DE L’ORDRE')[1].split('Droits de garde')[0]
+  # Poppler can separate the heading and the PEA column on different lines.
+  matches=list(re.finditer(r"Jusqu[’']à 500 € inclus",s))
+  if len(matches)!=1:raise ValueError('Table standard Bourse Direct absente ou ambiguë')
+  start=matches[0].start()
+  header=s[max(0,start-550):start].upper()
+  require(header,'PARIS','AMSTERDAM','BRUXELLES','PEA','COMPTE-TITRES')
+  block=s[start:].replace("'",'’').split('Droits de garde')[0]
   rows=[line for line in block.splitlines() if re.match(r'\s*(?:Jusqu’à|Entre|Supérieur)',line)]
   if len(rows)!=5:raise ValueError('Paliers Bourse Direct ambigus')
+  for lower,upper,line in zip(('500','1 000','2 000'),('1 000','2 000','4 400'),rows[1:4]):
+   if not re.match(fr'Entre {lower}(?: €)? et {upper} € inclus',line.strip()):
+    raise ValueError('Tranches Bourse Direct discontinues')
+  if not re.match(r'Supérieur à 4 400 €',rows[4].strip()):raise ValueError('Dernier seuil Bourse Direct modifié')
   fees=[]
   for line in rows[:4]:
    amounts=re.findall(r'([\d ,]+)\s*€',line)
@@ -152,15 +162,18 @@ def parse(name,s,today,previous=None):
    offset=1 if not fees else -2
    if len(amounts)<3 or num(amounts[offset])!=num(amounts[offset+1]):raise ValueError('Colonnes Bourse Direct modifiées')
    fees.append(num(amounts[offset+1]))
-  require(rows[0],'198 €','0,5%')
-  thresholds=[num(re.findall(r'([\d ]+)\s*€',line)[0 if i==0 else 1]) for i,line in enumerate(rows[:3])]
-  thresholds.append(get(r'Entre [\d ]+ et ([\d ]+) €',rows[3]))
-  if thresholds!=[500,1000,2000,4400]:raise ValueError('Seuils standard modifiés')
+  if not re.search(r'jusqu’à 198 € inclus\s*:\s*0,5\s*%',rows[0]):raise ValueError('Plafond des petits ordres Bourse Direct modifié')
+  thresholds=[500,1000,2000,4400]  # Verified by the contiguous row matches above.
   rates=re.findall(r'([\d,]+)\s*%',rows[4])
   if len(rates)!=2 or rates[0]!=rates[1]:raise ValueError('Taux PEA ambigu')
   rate=num(rates[1]);v={'rate':rate,**{f'fee{i}':fee for i,fee in enumerate(fees)}}
   full='Euronext : plafond légal PEA de 0,50 % ; '+', '.join(f'{fmt(fee)} € jusqu’à {fmt(limit)} €' for limit,fee in zip(thresholds,fees))+f', puis {fmt(rate)} % sur la totalité de l’ordre.'
-  scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,'MONTANT DE L’ORDRE')
+  # The minimum is a purchase condition, not a minimum commission.
+  note=' '.join(s[start:start+3000].replace("'",'’').split())
+  order=re.search(r'minimum d’un ordre à l’achat est de (\d+)\s*€ pour les compte[s]?-titres ordinaires et de (\d+)\s*€ pour les comptes de type PEA et PEA-PME',note,re.I)
+  if order:
+   v['buyMinimumPea']=num(order[2])
+  scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,matches[0].group())
   # The live brochure, not a synthetic table, is required for these complements.
   if 'BOURSES ETRANGÈRES' in s and 'VIREMENTS ET TRANSFERTS' in s:
    foreign=s.split('BOURSES ETRANGÈRES')[1].split('SERVICE DE RÈGLEMENT DIFFÉRÉ')[0]
