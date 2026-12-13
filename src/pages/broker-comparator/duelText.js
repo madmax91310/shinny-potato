@@ -42,7 +42,7 @@ function frenchFee(id, v, fields) {
     case 'ibkr': return `${pct(v.fixedRate)} par ordre, minimum ${euro(v.fixedMinimum)} avant plafonnement du PEA.`
     case 'tr': return `${euro(v.minimum)} de frais de règlement par ordre ponctuel ou ${euro(fields.directPrice.values.fee)} avec Direct Price, frais de place inclus.`
     case 'xtb': return `0 % jusqu’à ${euro(v.threshold)} de transactions par mois civil, tous comptes cumulés. Au-delà, ${pct(v.rate)} sans minimum sur PEA.`
-    case 'bd': return `${euro(v.fee0)} jusqu’à 500 €, ${euro(v.fee1)} jusqu’à 1 000 €, ${euro(v.fee2)} jusqu’à 2 000 €, ${euro(v.fee3)} jusqu’à 4 400 €, puis ${pct(v.rate)} sur tout l’ordre.`
+    case 'bd': return `${euro(v.fee0)} jusqu’à 500 €, ${euro(v.fee1)} jusqu’à 1 000 €, ${euro(v.fee2)} jusqu’à 2 000 €, ${euro(v.fee3)} jusqu’à 4 400 €, puis ${pct(v.rate)} sur tout l’ordre.` + (valid(v,'buyMinimumPea') ? ` Achat minimum de ${euro(v.buyMinimumPea)} sur PEA.` : '')
   }
 }
 
@@ -54,7 +54,7 @@ function details(id, o, today, blocks) {
   // The text templates apply only to the terms explicitly confirmed for this offer.
   const proof = (key, values) => {
     const record = o?.duel?.[key]
-    return current(record) && record.scope && (!record.asOf || record.asOf <= today)
+    return current(record) && !record.suspended && record.scope && (!record.asOf || record.asOf <= today)
       && [record.sha256, record.clauseSha256].every(hash => /^[a-f0-9]{64}$/.test(hash))
       && Object.entries(values).every(([k,v]) => record.values?.[k] === v)
   }
@@ -66,7 +66,8 @@ function details(id, o, today, blocks) {
   else row.accounts = ['CTO', 'PEA', confirmed(p.pme) && 'PEA-PME', confirmed(p.jeune) && 'PEA Jeune'].filter(Boolean).join(', ') + '.'
   if (!current(o)) blocks.push(name + ' — barème non vérifié depuis le ' + (o?.checkedAt ?? 'dernier contrôle'))
   const direct = fields.directPrice
-  if (!valid(v, ...rateKeys[id]) || (id === 'tr' && (!current(direct) || !valid(direct.values, 'fee')))) {
+  if (id === 'tr' && !current(direct)) blocks.push(name + ' — frais Direct Price non vérifiés à jour')
+  if (!valid(v, ...rateKeys[id]) || (id === 'tr' && !valid(direct?.values, 'fee'))) {
     blocks.push(name + ' — tarif ou frais de place incomplets')
   } else row.paris = frenchFee(id, v, fields)
   if (confirmed(p.ifu)) row.tax = ({

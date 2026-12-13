@@ -38,12 +38,26 @@ class RenewalTest(unittest.TestCase):
         with patch.object(terms,'RULES',(self.rule,)):
             self.assertIn('503',run(unavailable)['fortuneo.account'])
             self.assertEqual(item['duel']['account']['checkedAt'],'2026-12-04')
+            changed = SourceDocument(self.body.replace('GRATUIT','10 €'),self.url)
+            item['sha256'] = terms.digest(changed)
+            self.assertIn('fortuneo.account',run(lambda url:changed))
+            self.assertTrue(item['duel']['account']['suspended'])
+            self.assertEqual(item['duel']['account']['checkedAt'],'2026-12-04')
+            item['sha256'] = terms.digest(doc)
             self.assertFalse(run(lambda url:doc))
+            self.assertNotIn('suspended',item['duel']['account'])
             self.assertEqual(item['duel']['account']['checkedAt'],'2026-12-13')
+
+    def test_truncated_pdf(self):
+        from collect_broker_tariffs import fetch_content
+        with patch('collect_broker_tariffs.download',return_value=(b'%PDF-test',self.url)):
+            with self.assertRaisesRegex(ValueError,'PDF incomplet'):
+                fetch_content(self.url)
 
     def test_bd_layout(self):
         txt = (Path(__file__).parent/'fixtures/broker-tariffs/bd.txt').read_text()
         txt = txt.replace('MONTANT DE L’ORDRE','Montant de l’ordre').replace('inclus2','inclus')
         self.assertEqual(parse('bd',txt,'2026-12-13')['values']['fee3'],3.8)
+        self.assertEqual(parse('bd',txt,'2026-12-13')['values']['buyMinimumPea'],80)
         for changed in [txt.replace('Entre 500','Entre 550'),txt.replace('1,90','1,99',1),txt.replace('198 €','199 €')]:
             with self.assertRaises(ValueError):parse('bd',changed,'2026-12-13')

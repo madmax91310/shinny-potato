@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { BROKER_TARIFFS, brokerProfile } from '../src/data/broker-tariffs.js';
 import { BROKERS } from '../src/pages/broker-comparator/data.js';
 import { brokerShortCopy } from '../src/pages/broker-comparator/shortCopy.js';
-import { buildBrokerTweet } from '../src/pages/broker-comparator/lib.js';
+import { brokerDuel } from '../src/pages/broker-comparator/duelText.js';
 
 const FIELDS = ['frais','change','garde','dca','pea','pme','jeune','ifu','cash','transfert','boursomarkets'];
 const isoToday = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Paris'}).format(new Date());
@@ -45,13 +45,13 @@ export function auditBrokerTweetData(observations = BROKER_TARIFFS, today = isoT
   }
   const tweets = [];
   for (let a=0;a<BROKERS.length;a++) for (let b=a+1;b<BROKERS.length;b++) {
-    const selected=[BROKERS[a],BROKERS[b]], text=buildBrokerTweet(selected,observations,today);
-    if (/undefined|\bNaN\b/.test(text)) errors.push(`${selected.map(b=>b.id).join('/')}: valeur invalide dans le tweet`);
-    tweets.push({brokers:selected.map(b=>b.id),text});
+    const selected=[BROKERS[a],BROKERS[b]], duel=brokerDuel(selected.map(b=>b.id),observations,today);
+    if (/undefined|\bNaN\b/.test(duel.text)) errors.push(`${selected.map(b=>b.id).join('/')}: valeur invalide dans le tweet`);
+    tweets.push({brokers:selected.map(b=>b.id),...duel});
   }
   const published = Object.fromEntries(BROKERS.filter(b=>observations[b.id]).map(b=>[b.id,brokerShortCopy(b.id,observations,today)]));
   const count = key => cells.reduce((totals,row) => ({...totals,[row[key]]:(totals[row[key]]??0)+1}),{});
-  return {checkedAt:today,summary:{brokers:BROKERS.length,cells:cells.length,tweets:tweets.length,status:count('status'),sources:count('sourceMode'),stale:cells.filter(c=>c.stale).length},cells,offers,collectionFailures:failures,published,tweets,errors};
+  return {checkedAt:today,summary:{brokers:BROKERS.length,cells:cells.length,tweets:tweets.length,copyable:tweets.filter(t=>!t.blocks.length).length,status:count('status'),sources:count('sourceMode'),stale:cells.filter(c=>c.stale).length},cells,offers,collectionFailures:failures,published,tweets,errors};
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

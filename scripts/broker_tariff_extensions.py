@@ -154,7 +154,7 @@ def parse(name,s,today,previous=None):
   for lower,upper,line in zip(('500','1 000','2 000'),('1 000','2 000','4 400'),rows[1:4]):
    if not re.match(fr'Entre {lower}(?: €)? et {upper} € inclus',line.strip()):
     raise ValueError('Tranches Bourse Direct discontinues')
-  require(rows[4],'Supérieur à 4 400 €')
+  if not re.match(r'Supérieur à 4 400 €',rows[4].strip()):raise ValueError('Dernier seuil Bourse Direct modifié')
   fees=[]
   for line in rows[:4]:
    amounts=re.findall(r'([\d ,]+)\s*€',line)
@@ -162,14 +162,17 @@ def parse(name,s,today,previous=None):
    offset=1 if not fees else -2
    if len(amounts)<3 or num(amounts[offset])!=num(amounts[offset+1]):raise ValueError('Colonnes Bourse Direct modifiées')
    fees.append(num(amounts[offset+1]))
-  require(rows[0],'198 €','0,5%')
-  thresholds=[num(re.findall(r'([\d ]+)\s*€',line)[0 if i==0 else 1]) for i,line in enumerate(rows[:3])]
-  thresholds.append(get(r'Entre [\d ]+ et ([\d ]+) €',rows[3]))
-  if thresholds!=[500,1000,2000,4400]:raise ValueError('Seuils standard modifiés')
+  if not re.search(r'jusqu’à 198 € inclus\s*:\s*0,5\s*%',rows[0]):raise ValueError('Plafond des petits ordres Bourse Direct modifié')
+  thresholds=[500,1000,2000,4400]  # Verified by the contiguous row matches above.
   rates=re.findall(r'([\d,]+)\s*%',rows[4])
   if len(rates)!=2 or rates[0]!=rates[1]:raise ValueError('Taux PEA ambigu')
   rate=num(rates[1]);v={'rate':rate,**{f'fee{i}':fee for i,fee in enumerate(fees)}}
   full='Euronext : plafond légal PEA de 0,50 % ; '+', '.join(f'{fmt(fee)} € jusqu’à {fmt(limit)} €' for limit,fee in zip(thresholds,fees))+f', puis {fmt(rate)} % sur la totalité de l’ordre.'
+  # The minimum is a purchase condition, not a minimum commission.
+  note=' '.join(s[start:start+3000].replace("'",'’').split())
+  order=re.search(r'minimum d’un ordre à l’achat est de (\d+)\s*€ pour les compte[s]?-titres ordinaires et de (\d+)\s*€ pour les comptes de type PEA et PEA-PME',note,re.I)
+  if order:
+   v['buyMinimumPea']=num(order[2])
   scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,matches[0].group())
   # The live brochure, not a synthetic table, is required for these complements.
   if 'BOURSES ETRANGÈRES' in s and 'VIREMENTS ET TRANSFERTS' in s:

@@ -1,5 +1,4 @@
 """Requalify the extra terms used in broker duels, separately from the price grid."""
-import datetime as dt
 import hashlib
 import re
 from dataclasses import dataclass
@@ -84,7 +83,9 @@ def qualify(rule, doc, day, effect, previous):
     url = doc.source_url
     if rule.url and url != rule.url:
         raise ValueError('source finale différente de la source officielle attendue')
-    if not rule.url and urlsplit(url).scheme!='https':
+    hosts = {'fortuneo': ('www.fortuneo.fr',), 'bourso': ('www.boursobank.com',),
+             'saxo': ('www.home.saxo',), 'xtb': ('www.xtb.com','xtb.com','xas-new-cdn.xtb.com')}
+    if not rule.url and (urlsplit(url).scheme!='https' or urlsplit(url).hostname not in hosts[rule.broker]):
         raise ValueError('URL tarifaire invalide')
     if effect and (effect>day or effect<(previous.get('asOf') or '')):
         raise ValueError('date future ou régression de la grille')
@@ -112,7 +113,16 @@ def renew(brokers, today, fetch, sources, validated):
                 effect = grid['asOf']
             for name in ids:
                 previous = brokers[name].setdefault('duel',{}).get(rule.key,{})
-                proof = qualify(rule,doc,today,effect,previous)
+                try:
+                    proof = qualify(rule,doc,today,effect,previous)
+                except ValueError as exc:
+                    # A downloaded but inconsistent clause overrides the grace
+                    # period. Keep the prior evidence for investigation only.
+                    for affected in ids:
+                        old = brokers[affected].get('duel',{}).get(rule.key)
+                        if old:
+                            old['suspended'] = str(exc)
+                    raise
                 brokers[name]['duel'][rule.key] = proof
         except Exception as error:
             errors[rule.broker+'.'+rule.key] = str(error)[:350]

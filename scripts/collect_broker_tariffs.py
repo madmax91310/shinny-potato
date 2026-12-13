@@ -149,10 +149,6 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    baseline['brokers'][name]=observation;validated.append(name)
   except Exception as exc:
    selected=getattr(documents.get(url),'source_url',url)
-   if name == 'bd' and isinstance(documents.get(url), str):
-    # Limit diagnostics to the public tariff table, never log responses or headers.
-    offset=documents[url].find('500 € inclus')
-    if offset>=0:print('Table Bourse Direct',json.dumps(documents[url][max(0,offset-550):offset+1450],ensure_ascii=False))
    failures[name]=f'{selected}: {exc}'
  for key,(broker,field,url) in SUPPLEMENT_SOURCES.items():
   try:
@@ -176,7 +172,16 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
   baseline['duelFailures']=issues
   for key,reason in issues.items():
    print(f'::warning title=Comparatif courtiers — {key}::{reason}')
-  print('Duel clauses:',json.dumps({name:sorted(o.get('duel',{})) for name,o in baseline['brokers'].items()}))
+  for name,broker in baseline['brokers'].items():
+   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{})}
+   if name=='tr':records['directPrice']=broker.get('fields',{}).get('directPrice',{})
+   for key,proof in records.items():
+    checked=proof.get('checkedAt')
+    if not checked or (dt.date.fromisoformat(today)-dt.date.fromisoformat(checked)).days>=5:
+     print(f'::warning title=Comparatif courtiers — {name}.{key}::Dernier contrôle {checked}, limite 7 jours. Vérifier la source et relancer la collecte.')
+  renewed={name:sorted(key for key,r in o.get('duel',{}).items() if r['checkedAt']==today
+           and name+'.'+key not in issues and '*.'+key not in issues) for name,o in baseline['brokers'].items()}
+  print('Duel clauses:',json.dumps(renewed))
  baseline['sourceResolution']={'checkedAt':today,'documents':resolver.report}
  return baseline,failures,validated
 def build_report(baseline, failures, validated, today, checked_at, report_stem):
