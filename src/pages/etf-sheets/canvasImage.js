@@ -76,6 +76,7 @@ export async function renderETFImage(sourceEtf) {
   const etf = getPresentationCopy(sourceEtf)
   if (ETFS.some(item => item.id === etf.id)) await loadSheetRecord(etf.id)
   const [background] = await Promise.all([loadArtImage(BACKGROUND), loadEditorialFont()])
+  if (import.meta.env.DEV && etf.study) return renderStudy(etf, background)
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H
   const ctx = canvas.getContext('2d'); ctx.drawImage(background, 0, 0, W, H)
   const legal = etf.name.match(/\s+(UCITS ETF.*)$/)
@@ -120,5 +121,88 @@ export async function renderETFImage(sourceEtf) {
     }
   }
   text(ctx, 'Pas un conseil financier', 800, 1500, 1100, 40, { size: 28, min: 25, weight: 500, align: 'center', color: MUTED })
+  return canvas
+}
+
+// Les quatre essais empruntent les mêmes ressources et le même ajustement de texte.
+function renderStudy(e, background) {
+  const s = e.study, classic = s.variant === 'A'
+  const canvas = document.createElement('canvas')
+  canvas.width = 1080
+  canvas.height = 1350
+  const ctx = canvas.getContext('2d')
+  const ink = classic ? INK : '#092f38', accent = classic ? '#14567b' : '#006e60'
+  const paper = classic ? '#eeeDE9' : '#faf9f4'
+  function block(x,y,w,h,fill,r=0) {
+    ctx.fillStyle = fill
+    ctx.beginPath()
+    ctx.roundRect(x,y,w,h,r)
+    ctx.fill()
+  }
+  function line(label,x,y,w,h,size,options={}) {
+    text(ctx,label,x,y,w,h,{size,min:28,color:ink,sans:true,weight:600,leading:1.13,centered:true,...options})
+  }
+  const white = {color:'#fff'}
+  block(0,0,1080,1350,paper)
+  if (classic) {
+    ctx.drawImage(background,0,0,1254,385,0,0,1080,315)
+    // Seule la matière de la plaque est utilisée, sans la séparation interne.
+    ctx.drawImage(background,123,119,650,210,95,85,890,188)
+  } else block(0,0,1080,254,ink)
+  const left = classic ? 112 : 58, width = 1080-2*left, top = classic ? 89 : 30
+  line('AMUNDI   /   UCITS ETF     •     '+e.listing.ticker+'     /     '+(e.pea ? 'PEA + CTO' : 'CTO'),left,top,width,40,30,{color:classic?'#edf4ff':'#a0e3ca'})
+  line(s.title,left,top+42,width,85,76,{...white,relief:classic})
+  line(s.benchmark,left,top+129,width,46,35,{...white,weight:400})
+  const y = classic ? 326 : 286
+  if (classic) {
+    ctx.save()
+    ctx.shadowColor='#172b4080'
+    ctx.shadowBlur=15
+    ctx.shadowOffsetY=6
+    block(56,y,315,305,'#faf9f5',150)
+    ctx.restore()
+    line(s.total,214,y+70,282,102,72,{align:'center',sans:false,relief:true})
+    line('Top 3 de l’indice',214,y+169,254,46,29,{align:'center',sans:false})
+  } else {
+    line(s.total,54,y,520,134,124,{color:accent})
+    line('dans les 3 premières lignes',561,y+8,466,56,37)
+    line((s.basis==='index'?'de l’indice':'du fonds')+' au 09/12/2026',561,y+64,466,49,32,{weight:400})
+  }
+  s.labels.forEach((name,i)=>{
+    const x = classic ? 413 : 60, row = classic ? 368+i*66 : 430+i*60
+    line(name,x,row,classic?350:438,52,36)
+    const start = classic ? 755 : 515, length = classic ? 92 : 309
+    block(start,row+16,length,19,'#d4dfdc',9)
+    block(start,row+16,length*s.weightsNumeric[i]/s.weightsNumeric[0],19,accent,9)
+    line(s.weights[i],1020,row,164,52,35,{align:'right'})
+  })
+  if(classic) line('Indice au 09/12/2026',413,564,605,55,30,{weight:400})
+  if (!classic) line('Total calculé avant arrondi',1020,610,780,32,28,{align:'right',weight:400})
+  block(52,650,976,76,classic?'#d9e3eb':'#d9eee5',16)
+  line(s.insight,540,654,938,68,34,{align:'center'})
+  line(e.ter.replace(/\s*%$/,' %')+' / an',58,743,342,59,48,{color:accent})
+  line('Frais courants',58,804,334,47,30,{weight:400})
+  line(e.aum.split(' au ')[0].replace('Part : ',''),425,743,587,59,48,{color:accent})
+  line('Encours de la part au '+e.aum.split(' au ')[1],425,804,596,47,30,{weight:400})
+  const policy = e.isin==='FR0010527275' ? 'Part Dist · versement variable' : e.distribution
+  const method = s.basis==='index' ? 'Synthétique (swap)' : 'Physique'
+  line([method,policy,e.currencyHedge].filter(Boolean).join('  ·  '),58,862,970,50,32)
+  line([e.domicile,e.listing.exchange+' en '+e.listing.currency,'Part '+e.shareCurrency,'ISIN '+e.isin].join('  ·  '),58,915,974,44,30,{weight:400})
+  block(0,986,1080,238,classic?'#dce4eb':'#e5eeea')
+  const series = getAnnualPerformance(e), entries = series ? performanceEntries(series) : []
+  if(entries.length) {
+    line(performanceImageHeading(series).replace('Performances annuelles · 2020–2025','Part par année').replace('Performances ·','Part ·')+' · revenus réinvestis',55,996,975,45,33)
+    const w=980/3
+    entries.forEach(({label,value},i)=>{
+      const x=50+(i%3)*w+(i>=3 && entries.length===5?w/2:0), row=1050+Math.floor(i/3)*81
+      line(label,x+w/2,row,w-10,36,28,{align:'center',weight:400})
+      line((value>0?'+':'')+value.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %',x+w/2,row+35,w-10,46,39,{align:'center',color:value<0?'#98382b':ink})
+    })
+  } else {
+    line('Pas encore d’année civile complète',57,1009,970,70,48)
+    line('La performance de l’indice avant la création de la part ne décrit pas le résultat de ses investisseurs.',57,1087,960,110,34,{weight:400})
+  }
+  line('Risque de perte en capital  ·  Pas un conseil financier',540,1234,1000,46,29,{align:'center',weight:400})
+  line('Épargnant Libre',540,1282,1000,55,41,{align:'center',sans:false})
   return canvas
 }

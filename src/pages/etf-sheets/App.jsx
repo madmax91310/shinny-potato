@@ -1,3 +1,4 @@
+import { prototype } from './prototypes.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
 import { annualPerformanceCurrencies } from '../../data/annual-performance-currency.js'
 import { usePublicationPreference } from '../../lib/usePublicationPreference.js'
@@ -12,7 +13,7 @@ import AssetPicker from '../../design-system/AssetPicker'
 import SupportAlternatives from './SupportAlternatives'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ETFS, OPTIONS, readSheetRecord } from './records.js'
+import { ETFS, OPTIONS, readSheetRecord, ETF_PUBLICATION_DATA } from './records.js'
 import { formatTweetPerformance, getAnnualPerformance } from './annualPerformance'
 import { accountLabel, buildText } from './lib'
 const renderETFImage = async etf => (await import('./canvasImage')).renderETFImage(etf)
@@ -197,9 +198,11 @@ function EtfWorkspace({ search }) {
   const sourceEtf = readSheetRecord(currentId)
   const currencies = annualPerformanceCurrencies(getAnnualPerformance(sourceEtf))
   const effectiveCurrency = currencies.includes(currency) ? currency : 'native'
-  const currentEtf = getPresentationCopy({ ...sourceEtf, performanceCurrency: effectiveCurrency })
-  const postText = buildText(currentEtf)
-  const exportKey = `${currentId}:${effectiveCurrency}`
+  const complete = getPresentationCopy({ ...sourceEtf, performanceCurrency: effectiveCurrency })
+  const study = import.meta.env.DEV && prototype(complete, ETF_PUBLICATION_DATA[complete.isin]?.holdings, new URLSearchParams(search).get('maquette'))
+  const currentEtf = study ? {...complete, study} : complete
+  const postText = study ? study.text : buildText(currentEtf)
+  const exportKey = `${currentId}:${effectiveCurrency}:${study?.variant ?? ""}`
   selectedRef.current = exportKey
   useEffect(() => { setLightbox(null); setCopied(false) }, [exportKey])
   const performanceHref = getPerformanceHref(currentEtf.isin)
@@ -277,7 +280,7 @@ function EtfWorkspace({ search }) {
           {imageError && <p role="alert" className="es-disclaimer">{imageError}</p>}
         </section>
         <section className="tool-preview" aria-label="Publication ETF">
-          <div className="es-preview-heading"><h2>Aperçu de la publication</h2></div>
+          <div className="es-preview-heading"><h2>Aperçu de la publication{study && ' · Maquette ' + study.variant}</h2></div>
           <article className="es-card">
             <div className="es-post-text">{postText}</div>
             <EtfDetails key={currentId} etf={currentEtf} />
