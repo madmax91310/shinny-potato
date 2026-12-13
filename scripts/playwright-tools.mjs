@@ -287,7 +287,7 @@ async function testCalculateur(page) {
   septemberOk &&= (await page.locator('.ic-current-level').innerText()).includes(latestMonth('or'));
   await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
   const goldPost = await page.evaluate(() => window.__investmentCopiedText);
-  septemberOk &&= goldPost.includes(`en ${latestMonth('or')}`) && goldPost.includes('moyennes mensuelles') && !goldPost.includes('clôture');
+  septemberOk &&= goldPost.includes(`En ${latestMonth('or')},`) && goldPost.includes(await page.locator('.ic-hero-number').innerText()) && goldPost.includes('moyennes mensuelles') && !goldPost.includes('clôture');
   await choose(page.getByRole('group', {name:'Choisir un actif',exact:true}), "lvmh");
   await page.waitForTimeout(150);
   const text = await page.locator("body").innerText();
