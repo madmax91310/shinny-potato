@@ -1,3 +1,4 @@
+import { publicationDates } from './x-history.js'
 import { SUNDAY_THEMES } from './sunday-questions.js'
 import { notifyPublication } from '../../design-system/publicationActions.js'
 import { contentValidity, renderBankCopy, bankToday, reviewPolicy } from './validity.js'
@@ -155,6 +156,16 @@ function TweetCard({ tweet, draft, onDraftChange, lastPublished, onMarkToday, on
         {badge && <span className={`tb-pub-badge ${badge.status}`}>{badge.label}</span>}
       </div>
 
+      {tweet.xHistory?.map(post => <p key={post.status}>
+        <a href={`https://x.com/epargnantlibre/status/${post.status}`} target="_blank" rel="noopener noreferrer">
+          X · {post.date.split('-').reverse().join('/')}{post.variant ? ' · variante de la question' : post.excerpt ? ' · début du texte reconnu' : ' · texte reconnu'}
+        </a>
+      </p>)}
+      {tweet.relatedPost && <p>
+        <a href={`https://x.com/epargnantlibre/status/${tweet.relatedPost.status}`} target="_blank" rel="noopener noreferrer">
+          Sujet proche sur X · {tweet.relatedPost.date.split('-').reverse().join('/')} · hors délai de repos
+        </a>
+      </p>}
       <p className={`tb-validity${validity.ready ? ' ready' : ''}`} role="status">{validity.ready ? '✅' : '🕒'} {validity.label}</p>
       {tweet.title && <h2 className="tb-story-title">{tweet.title}</h2>}
       {tweet.alternativeHook && <p className="tb-story-length">Post long sur X · compte autorisant plus de 280 caractères requis · {Array.from(text).length.toLocaleString('fr-FR')} caractères · {tweet.angle}</p>}
@@ -254,14 +265,16 @@ export default function App() {
   const requestedCategory = searchParams.get('category')
   const [today, setToday] = useState(bankToday)
   useEffect(() => { const timer = setInterval(() => setToday(bankToday()), 60_000); return () => clearInterval(timer) }, [])
-  const [lastPub, setLastPub, datesError] = useBankRecord(LAST_PUBLICATION_KEY)
+  const [overrides, setLastPub, datesError] = useBankRecord(LAST_PUBLICATION_KEY)
   const [drafts, setDrafts, draftsError] = useBankRecord(DRAFTS_KEY)
   function changeDraft(id, value) { setDrafts(previous => { const next = { ...previous }; if (value) next[id] = value; else delete next[id]; return next }) }
   const TWEETS = useMemo(() => [...ARCHIVES, ...Object.values(drafts).filter(d => d.question).map(d => d.question)], [drafts])
+  const lastPub = useMemo(() => publicationDates(TWEETS, overrides), [TWEETS, overrides])
   const [randomId, setRandomId] = useState(null)
   const [filters, setFilters] = useState({
     theme: null,
     unpublished: false,
+    archiveView: "",
     month: null,
     category: CATEGORIES.includes(requestedCategory) ? requestedCategory : null,
     format: null,
@@ -281,6 +294,7 @@ export default function App() {
   const list = useMemo(
     () =>
       filterAndSortTweets(groups, groupDates, {
+        archiveView: filters.archiveView,
         theme: filters.category === 'Question dimanche' ? filters.theme : null,
         unpublished: filters.unpublished,
         month: filters.month ?? 'Tous',
@@ -304,20 +318,16 @@ export default function App() {
     setLastPub((m) => {
       if (!value) {
         const next = { ...m }
-        delete next[id]
+        if (ARCHIVES.some(t => t.id === id && t.last_published)) next[id] = ''
+        else delete next[id]
         return next
       }
       return { ...m, [id]: value }
     })
   }
   function clearDate(id) {
-    setLastPub((m) => {
-      const next = { ...m }
-      delete next[id]
-      return next
-    })
+    setDate(id, null)
   }
-
   return (
     <div className={`tb-scope${sunday ? ' is-sunday' : ''}`}>
       <PageHeader
@@ -326,8 +336,8 @@ export default function App() {
       />
 
       <nav className="tb-sunday-access" aria-label="Espaces de la banque">
-        <Button type="button" variant={sunday ? 'secondary' : 'primary'} onClick={() => set({ category: null, month: null, format: null, theme: null, search: '', unpublished: false, hideCooldown: false })}>Toute la banque</Button>
-        <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
+        <Button type="button" variant={sunday ? 'secondary' : 'primary'} onClick={() => set({ archiveView: '', category: null, month: null, format: null, theme: null, search: '', unpublished: false, hideCooldown: false })}>Toute la banque</Button>
+        <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
       {!sunday && <section className="tb-cloud" aria-label="Mes tweets synchronisés">
@@ -372,7 +382,15 @@ export default function App() {
         {!sunday && <ChipRow options={MONTHS} allLabel="Tous les mois" value={filters.month} onChange={(v) => set({ month: v })} />}
         {!sunday && <ChipRow options={CATEGORIES} allLabel="Toutes catégories" value={filters.category} onChange={(v) => set({ category: v, month: null, format: null })} gold />}
         {!sunday && <ChipRow options={FORMATS} allLabel="Tous les formats" value={filters.format} onChange={(v) => set({ format: v })} />}
-        <label className="tb-toggle"><input type="checkbox" checked={filters.unpublished} onChange={e => set({ unpublished: e.target.checked })} /> Non publiées</label>
+        <label>Historique X
+          <select value={filters.archiveView} onChange={e => set({ archiveView: e.target.value })}>
+            <option value="">Toutes les fiches</option>
+            <option value="dated">Retrouvées sur X</option>
+            <option value="versions">Plusieurs versions ou publications</option>
+            {!sunday && <option value="angles">Nouvelles versions</option>}
+          </select>
+        </label>
+        <label className="tb-toggle"><input type="checkbox" checked={filters.unpublished} onChange={e => set({ unpublished: e.target.checked })} /> Sans date de publication</label>
         <label className="tb-toggle">
           <input type="checkbox" checked={filters.hideCooldown} onChange={(e) => set({ hideCooldown: e.target.checked })} />
           Masquer les {sunday ? 'questions' : 'tweets'} encore en repos (moins de {COOLDOWN_DAYS} jours)
