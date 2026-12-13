@@ -24,6 +24,7 @@ try {
    assert.equal(typeof observation?.value,'boolean',`${isin}: actual observed hedge evidence required`)
    assert(observation.sourceUrl&&observation.checkedAt&&observation.sha256)
    await page.goto(`${base}/fiches-etf?isin=${isin}`,{waitUntil:'networkidle'})
+   await page.locator('.workspace-view-switch').first().waitFor({state:'attached'})
    if(await page.getByRole('button',{name:'Aperçu',exact:true}).isVisible())await page.getByRole('button',{name:'Aperçu',exact:true}).click()
    await page.getByRole('tab',{name:'Texte',exact:true}).click()
    await page.locator('.es-details summary').click()
@@ -37,6 +38,7 @@ try {
    await page.waitForFunction(()=>document.querySelector('.publication-image-stage img')?.naturalWidth>=1000)
   }
   await page.goto(`${base}/comparatif-etf?subject=${encodeURIComponent(comparison.id)}`,{waitUntil:'networkidle'})
+  await page.locator('.workspace-view-switch').first().waitFor({state:'attached'})
   if(await page.getByRole('button',{name:'Aperçu',exact:true}).isVisible())await page.getByRole('button',{name:'Aperçu',exact:true}).click()
   await page.getByRole('tab',{name:'Texte',exact:true}).click()
   await page.waitForFunction(()=>document.querySelector('pre')?.textContent.includes('IE00B4L5Y983'))

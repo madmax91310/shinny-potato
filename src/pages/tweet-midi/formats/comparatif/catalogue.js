@@ -16,8 +16,17 @@ const evidence = {
     url: 'https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011871128/FRA/FRA/RETAIL/ETF/20260630', asOf: '2026-06-30', checkedAt: '2026-12-13' },
 }
 export const alias = id => id === 'nasdaq-equal-selection' ? 'nasdaq-equal-weight' : id
+const titles = {
+  'selection-emergents-1': 'Chine, Inde et marché mondial',
+  'selection-emergents-2': 'Brésil, Chine et Inde',
+  'selection-emergents-3': 'Corée, Mexique, Pologne et Arabie saoudite',
+  'selection-emergents-4': 'Trois pays émergents et Europe développée',
+  'selection-emergents-5': 'Marchés développés, émergents et États-Unis',
+  'selection-etats-unis-1': 'États-Unis avec ou sans levier quotidien',
+  'selection-etats-unis-2': 'S&P 500 ou MSCI USA',
+}
 export const themes = DEFAULT_THEMES.filter(t => t.id === alias(t.id)).map(t => ({
-  ...t, nom: t.id === 'selection-emergents-5' ? 'Marchés développés, émergents et États-Unis' : t.nom,
+  ...t, nom: titles[t.id] ?? t.nom,
   ids: t.etfs.map(e => e.isin),
 }))
 export const themeById = new Map(themes.map(t => [t.id, t]))
@@ -51,11 +60,13 @@ function part(card) {
     ['Fiche au ' + doc?.asOf, doc?.url, doc?.checkedAt],
   ].filter(([,url,d]) => source(url) && d)
   return {
-    isin, name, listing, ticker, index, replication, income: incomeLabel, hedge,
-    kind: comparisonProductType({ isin, nom: name, isCopperEtc: isin === 'GB00B15KXQ89' }),
+    isin, name, listing, ticker, index, replication, income: /\b(?:ETP|ETC|ETN)\b/i.test(name) || /^(GB|JE)/.test(isin) ? null : incomeLabel, hedge,
+    kind: isin === 'GB00BJYDH287' ? 'ETP' : comparisonProductType({ isin, nom: name, isCopperEtc: isin === 'GB00B15KXQ89' }),
     provider: record.provider ?? name.split(' ')[0], swap: c.annualSwapRatePct,
     currency: record.currency, pea: getInstrumentPeaStatus(isin),
-    fee: !Number.isFinite(c.annualSwapRatePct) && !doc?.feeIssue && c.checkedAt && Number.isFinite(c.terPct) && c.terPct >= 0 ? c.terPct : null,
+    leveraged: /Daily \(2x\) Leveraged/i.test(name),
+    management: c.terPct,
+    fee: !(c.annualSwapRatePct > 0) && !doc?.feeIssue && c.checkedAt && Number.isFinite(c.terPct) && c.terPct >= 0 ? c.terPct : null,
     feeIssue: doc?.feeIssue, checked: c.checkedAt, urls, launch,
     allocation: record.assetAllocation, perf: record.performance, us, asOf: record.countries?.asOf, aum: record.aum,
     search: [name, record.provider, isin, index, facts.benchmark, ...getInstrumentListings(isin).map(l => l.ticker)].join(' '),
@@ -69,6 +80,6 @@ export const options = [...catalogue.values()].map(f => ({
 }))
 export const subjects = themes.map(t => ({
   id: t.id, label: t.emoji + ' ' + t.nom, group: t.group ?? 'Sélections',
-  search: t.ids.map(i => catalogue.get(i)?.search).join(' '),
+  search: [DEFAULT_THEMES.find(old=>old.id===t.id)?.nom, ...t.ids.map(i => catalogue.get(i)?.search)].join(' '),
   detail: t.ids.map(i => catalogue.get(i)?.ticker).join(' · '),
 }))

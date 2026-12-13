@@ -1,3 +1,4 @@
+import { angles } from './angles.js'
 import { catalogue, themeById, alias } from './catalogue.js'
 import { calendar, returns, amount, pct } from './returns.js'
 import { getComparisonComposition, COMPOSITION_LABELS } from '../../../etf-tweets/lib/comparisonComposition.js'
@@ -110,7 +111,7 @@ function editorial(m) {
   }
   let title, note, hook, extra, sourceDate
   const contrast = fn => fs.every(f=>fn(f)) && distinct(fs.map(fn)) > 1
-  const who = (fn, value) => fs.filter(f=>fn(f) === value).map(f=>f.ticker).join(' et ')
+  const who = (fn, value) => new Intl.ListFormat('fr').format(fs.filter(f=>fn(f) === value).map(f=>f.ticker))
   const identical = fs.every(f=>f.index) && distinct(fs.map(f=>f.index)) === 1
   const price = gap && Math.abs(gap) >= .005 ? amount(Math.abs(gap)*100, Number.isInteger(Math.round(Math.abs(gap)*1e6)/1e4) ? 0 : 2) : null
   if (fs.every(f=>f.allocation?.asOf && f.allocation.asOf === a.allocation.asOf && f.allocation.rows.some(row=>row.name==='Actions' && Number.isFinite(row.weightPct)))) {
@@ -138,7 +139,7 @@ function editorial(m) {
     feeRow()
   } else if (pair('IE00B441G979','IE00B4L5Y983') && contrast(change)) {
     title = 'Un World avec ou sans couverture ?'
-    hook = 'Un World coté en euros vous protège-t-il du change ? Seul IWDE vise ici une couverture en euros.'
+    hook = 'Acheter un World en euros protège-t-il du change ? Seul IWDE vise ici une couverture en euros.'
     note = 'La couverture atténue les effets du change, même quand ils jouent en votre faveur.'
     extra = 'La conversion des rendements dans une même devise ne crée aucune couverture. Les écarts ne viennent pas forcément tous du change.'
     perfRow(); hedgeRow(); feeRow()
@@ -155,10 +156,21 @@ function editorial(m) {
     title = label
     if (pair('IE00B4L5Y983','IE00B5BMR087')) title = 'World ou S&P 500 ?'
     if (pair('IE00B4L5Y983','IE0002XZSHO1')) title = 'Deux World chez iShares'
-    if (contrast(pea)) {
+    if (fs.some(f=>f.leveraged)) {
+      title = 'Le levier se remet à zéro chaque jour'
+      hook = 'Un ETF à levier quotidien double-t-il la hausse annuelle ? Non.'
+      note = 'L’objectif ×2 porte sur une journée. Sur un an, le chemin des cours compte aussi.'
+      add('Levier quotidien',fs.map(f=>f.leveraged?'×2':'Sans ×2'))
+    } else if (fs.every(f=>f.swap > 0)) {
+      hook = 'Quel contrat achetez-vous avec ' + terms + ' ?'
+      add('Contrats',fs.map(f=>f.name.replace(/^WisdomTree /,'').replace(/ Crude Oil$/,'').replace('Natural Gas','Gaz naturel').replace('Coffee','Café').replace('Cocoa','Cacao').replace('Wheat','Blé')))
+      add('Gestion annuelle',fs.map(f=>pct(f.management)))
+      add('Swap en supplément par an',fs.map(f=>pct(f.swap)))
+      note = 'Le renouvellement des contrats influe sur le résultat de votre placement.'
+    } else if (contrast(pea)) {
       peaRow()
       hook = 'Que pouvez-vous garder dans votre PEA ? ' + who(pea,'Éligible') + '.'
-      note = 'Pour un achat en PEA, retenez ' + who(pea,'Éligible') + ' dans cette sélection.'
+      note = 'Sur un compte-titres, vous pouvez aussi envisager ' + who(pea,'Hors PEA') + '.'
     } else if (contrast(change)) {
       hedgeRow()
       hook = 'Quel support cherche à limiter le risque de change ? ' + who(change,'Couvert') + '.'
@@ -184,10 +196,12 @@ function editorial(m) {
       hook = label + ' — que recouvrent ces ' + fs.length + ' supports ?'
       note = 'Vérifiez la place de chaque support dans votre portefeuille avant de les associer.'
     }
-    note = common[theme?.id] ?? note
+    note = common[theme?.id] ?? angles[theme?.id] ?? note
+    if (theme?.id==='defence-nuclear-quantum-selection')
+      add('Secteur',fs.map(f=>/Defense/i.test(f.name)?'Défense':/Nuclear/i.test(f.name)?'Nucléaire':'Quantique'))
     if (!theme) {
       if (pair('IE00B4L5Y983','IE0002XZSHO1')) note = 'Le swap permet ici de suivre le World dans un PEA. IWDA détient les actions en direct.'
-      if (a.index && b.index && a.index !== b.index && !contrast(pea) && !contrast(change) && !contrast(f=>f.income))
+      if (!fs.some(f=>f.leveraged || f.swap > 0) && a.index && b.index && a.index !== b.index && !contrast(pea) && !contrast(change) && !contrast(f=>f.income))
         note = pair('IE00B4L5Y983','IE00B5BMR087')
           ? 'Le S&P 500 cible les États-Unis. Le World ajoute d’autres pays développés.'
           : 'Les références diffèrent. Comparez les expositions avant de regarder les frais.'
@@ -206,10 +220,10 @@ function editorial(m) {
 function detail(f) {
   const facts = [f.index, f.income, f.replication, change(f), pea(f) && 'PEA — ' + pea(f), fee(f) && fee(f) + ' par an'].filter(Boolean)
   const lines = [f.name + ' (' + f.ticker + ')', f.isin, facts.join(' · ')]
-  if (Number.isFinite(f.swap)) lines.push('Taux de swap annuel en supplément des frais de gestion — ' + pct(f.swap))
+  if (f.swap > 0) lines.push('Gestion annuelle ' + pct(f.management) + ' et taux de swap annuel en supplément de ' + pct(f.swap))
   const sectors = getComparisonComposition(f.isin,'sectors')
-  if ((sectors.netAssets || f.isin === 'IE00B5BMR087') && sectors.rows.length && sectors.asOf) {
-    lines.push('Secteurs au ' + date(sectors.asOf) + (sectors.netAssets ? ' (% de l’actif net) — ' : ' — ') + sectors.rows.map(([k,v])=>
+  if ((sectors.netAssets || ['IE00B5BMR087','IE00B3FH7618'].includes(f.isin)) && sectors.rows.length && sectors.asOf) {
+    lines.push('Secteurs au ' + date(sectors.asOf) + (sectors.netAssets ? ' (% de l’actif net) — ' : ' (répartition publiée par iShares) — ') + sectors.rows.map(([k,v])=>
       (COMPOSITION_LABELS[k] ?? k) + ' ' + v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %').join(', '))
     if (sectors.hasNegativeBalance) lines.push('Le solde négatif de liquidités et dérivés compense une partie des positions positives.')
   }
@@ -232,7 +246,8 @@ export function publication(selection) {
   if (rows[0].name === 'PEA' && model.gap && extra) shortLines.splice(2,0,list(rows[1]))
   const compact = shortLines.filter(Boolean).join('\n\n')
   const fallback = [list(rows[0]), rates !== list(rows[0]) && rates, sourceDate && scope, note].filter(Boolean).join('\n\n')
-  const short = compact.length <= 275 ? compact : fallback.length <= 275 ? fallback : [list(rows[0]), rates !== list(rows[0]) && rates, sourceDate && scope].filter(Boolean).join('\n\n')
+  const short = [compact, fallback, [list(rows[0]), note, sourceDate && scope].filter(Boolean).join('\n\n')]
+    .find(text => text.length <= 275 && (!rates || text.includes(rates))) ?? [list(rows[0]), rates !== list(rows[0]) && rates, sourceDate && scope].filter(Boolean).join('\n\n')
   const long = [hook, ...rows.map(list), note, extra, theme?.includeComparisonNote && theme.cloture
     .replace(/chez toi/g,'chez vous').replace(/\btes\b/g,'vos').replace(/\bton\b/g,'votre'),
     distinct(funds.map(f=>f.kind))>1 && 'Des produits (' + [...new Set(funds.map(f=>f.kind))].sort().reverse().join(' et ') + ') de structures différentes.',

@@ -10,7 +10,7 @@ import { exposureGroup } from '../../data/asset-labels.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { readPreference, writePreference } from "../../lib/publication-preferences.js";
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getPerformanceAssetId } from '../../data/performance-links.js';
 import { getSimulationAssetId, getSimulationHref } from '../../data/simulation-links.js';
 import { FORMATS, FORMAT_LABELS, MODES, SUBJECT_ALEATOIRE } from './constants.js'
@@ -66,6 +66,7 @@ export default function App({ initialFormat = FORMATS.ALEATOIRE, title, descript
 }
 
 function TweetMidiWorkspace({ search, initialFormat, title, description, runtime }) {
+  const navigate = useNavigate()
   const { pickForSelection, pickNext, getSubjectsForFormat, getSecondaryOptionsForFormat, buildTweetText, getMarketAsset } = runtime.engine;
   const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], ANNIVERSAIRE_EXCLUDED_ASSETS = [], resolveAnniversaryLevel = () => null,
     AMOUNT_PRESETS: PA_AMOUNT_PRESETS = [], YEAR_PRESETS: PA_YEAR_PRESETS = [], YEAR_MIN: PA_YEAR_MIN = 0, YEAR_MAX: PA_YEAR_MAX = -1,
@@ -228,7 +229,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   // passe désormais par la route dédiée, y compris depuis ce tirage aléatoire.
   if (current.format === FORMATS.COMPARATIF_ETF) {
     return <div><PageHeader title="Comparatif ETF" />
-      <Link className="workspace-button workspace-button--primary" to={'/comparatif-etf?subject=' + encodeURIComponent(current.themeId)}>Ouvrir ce comparatif ETF</Link>
+      <Button onClick={() => navigate('/comparatif-etf?subject=' + encodeURIComponent(current.themeId))}>Comparatif ETF</Button>
       <Button onClick={() => { handleSelectFormat(FORMATS.DILEMME); setCurrent(pickForSelection({ format: FORMATS.DILEMME, history: [] }).item) }}>Autre format</Button>
     </div>
   }
@@ -322,13 +323,12 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                {SELECTOR_OPTIONS.map((opt) => opt === FORMATS.COMPARATIF_ETF
-                  ? <Link key={opt} className="workspace-button workspace-button--secondary" to="/comparatif-etf">{FORMAT_LABELS[opt]}</Link> : (
+                {SELECTOR_OPTIONS.map((opt) => (
                   <Button
                     key={opt}
                     type="button"
                     variant={format === opt ? "primary" : "secondary"}
-                    onClick={() => handleSelectFormat(opt)}
+                    onClick={() => opt === FORMATS.COMPARATIF_ETF ? navigate('/comparatif-etf') : handleSelectFormat(opt)}
                     aria-pressed={format === opt}
                   >
                     {FORMAT_LABELS[opt]}
