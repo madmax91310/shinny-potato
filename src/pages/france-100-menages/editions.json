@@ -1,0 +1,4124 @@
+[
+  {
+    "code": "E01",
+    "id": "wealth-share",
+    "title": "Qui possède le patrimoine ?",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "Part du patrimoine brut détenue par la moitié la moins dotée",
+    "method": "7 % • Patrimoine brut : immobilier, financier, professionnel et résiduel, avant déduction des emprunts. Les deux moitiés sont classées par patrimoine brut.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Si on ramenait tout le patrimoine brut des ménages à 100 €, combien reviendraient à la moitié qui possède le moins ?\n\n7 €. Les {v1} € restants appartiendraient à l’autre moitié.\n\nL’Insee a fait les comptes début 2024 en France hors Mayotte. La maison entre dans le calcul pour sa valeur entière, même si la banque attend encore vingt ans de remboursements.",
+    "heading": "Qui possède le patrimoine ?",
+    "caption": "Répartition du patrimoine brut entre les ménages",
+    "unit": "%",
+    "values": [
+      7,
+      93
+    ],
+    "labels": [
+      "Moitié la moins dotée",
+      "Moitié la plus dotée"
+    ],
+    "evidence": {
+      "value": 7,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8672665",
+      "sourceKey": "wealth",
+      "publishedAt": "2025-12-09",
+      "table": "Part du patrimoine brut détenue par la moitié la moins dotée",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E02",
+    "id": "wealth-top10",
+    "title": "Le seuil des 10 %",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "Figure 1 – Distribution des montants des patrimoines brut et net début 2024 (en euros) - Lecture : Début 2024, 10 % des ménages ont un patrimoine brut supérieur\n                                 à 857 700 euros (9e décile ou D9). Par ailleurs, 10 % des ménages ont un patrimoine\n                                 net supérieur à 750 400 euros, une fois déduits leurs éventuels emprunts en cours.",
+    "method": "750400 EUR • Seuil du neuvième décile de patrimoine net. Le classement net est distinct du classement brut. Les biens immobiliers et les autres actifs sont inclus.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🏠 Une maison estimée à 800 000 € suffit-elle pour faire partie des 10 % de ménages les mieux dotés en France ?\n\nS’il reste 200 000 € de crédit, elle pèse 600 000 € dans votre patrimoine net. Il faut encore compter vos autres biens, vos placements et vos autres dettes.\n\nDébut 2024, le seuil était de {v0} € par ménage, selon l’Insee, en France hors Mayotte.",
+    "heading": "Les 10 % les mieux dotés",
+    "caption": "Patrimoine par ménage",
+    "unit": "€",
+    "values": [
+      750400
+    ],
+    "labels": [
+      "de patrimoine net, dettes déduites"
+    ],
+    "evidence": {
+      "value": 750400,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8672665",
+      "sourceKey": "wealth",
+      "publishedAt": "2025-12-09",
+      "table": "Figure 1 – Distribution des montants des patrimoines brut et net début 2024 (en euros) - Lecture : Début 2024, 10 % des ménages ont un patrimoine brut supérieur\n                                 à 857 700 euros (9e décile ou D9). Par ailleurs, 10 % des ménages ont un patrimoine\n                                 net supérieur à 750 400 euros, une fois déduits leurs éventuels emprunts en cours.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E03",
+    "id": "wealth-median",
+    "title": "Le patrimoine médian",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "Figure 1 – Distribution des montants des patrimoines brut et net début 2024 (en euros) - Lecture : Début 2024, 10 % des ménages ont un patrimoine brut supérieur\n                                 à 857 700 euros (9e décile ou D9). Par ailleurs, 10 % des ménages ont un patrimoine\n                                 net supérieur à 750 400 euros, une fois déduits leurs éventuels emprunts en cours.",
+    "method": "148100 EUR • Médiane du patrimoine net, après déduction des emprunts. Ce montant ne correspond pas à l’épargne disponible.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vous achetez un appartement 250 000 € et vous devez encore 180 000 € à la banque. Combien inscrivez-vous dans votre bilan ?\n\nSi le logement vaut toujours 250 000 €, il vous reste 70 000 € une fois le prêt déduit. Ajoutez vos autres biens et votre épargne, puis retirez vos autres dettes.\n\nPour vous situer, la moitié des ménages de France hors Mayotte avaient moins de {v0} € de patrimoine net début 2024, selon l’Insee.",
+    "heading": "Le patrimoine médian",
+    "caption": "Patrimoine par ménage",
+    "unit": "€",
+    "values": [
+      148100
+    ],
+    "labels": [
+      "de patrimoine net médian"
+    ],
+    "evidence": {
+      "value": 148100,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8672665",
+      "sourceKey": "wealth",
+      "publishedAt": "2025-12-09",
+      "table": "Figure 1 – Distribution des montants des patrimoines brut et net début 2024 (en euros) - Lecture : Début 2024, 10 % des ménages ont un patrimoine brut supérieur\n                                 à 857 700 euros (9e décile ou D9). Par ailleurs, 10 % des ménages ont un patrimoine\n                                 net supérieur à 750 400 euros, une fois déduits leurs éventuels emprunts en cours.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E04",
+    "id": "pea",
+    "title": "Qui détient un PEA ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Texte : détention du PEA",
+    "method": "9,8 % • Détention d’au moins un PEA par le ménage, quel que soit l’encours. Ce taux ne mesure pas toute l’exposition aux actions.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "À force de lire des discussions sur le PEA ici, on pourrait croire que presque tout le monde en a un. 📈\n\nDébut 2024, seuls {v0} % des ménages en détenaient un en France hors Mayotte, selon l’Insee. Un couple avec deux plans d’épargne en actions compte une seule fois.\n\nQu’est-ce qui vous a décidé à ouvrir le vôtre ?",
+    "heading": "Qui détient un PEA ?",
+    "caption": "Plan d’épargne en actions",
+    "unit": "%",
+    "values": [
+      9.8
+    ],
+    "labels": [
+      "des ménages détiennent un PEA"
+    ],
+    "evidence": {
+      "value": 9.8,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Texte : détention du PEA",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E05",
+    "id": "livret-assurance",
+    "title": "Livret A et assurance-vie",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+    "method": "78,1 et 41,7 % • Les détentions peuvent se cumuler. Deux grilles indépendantes : elles ne représentent pas des groupes exclusifs.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Le Livret A et l’assurance-vie ont beau être deux grands classiques de l’épargne, ils sont loin d’être aussi répandus l’un que l’autre.\n\nDébut 2024, {v0} % des ménages en France hors Mayotte avaient un Livret A ou Bleu, contre {v1} % pour l’assurance-vie, selon l’Insee.\n\nSi vous avez les deux, pour quelle dépense iriez-vous piocher dans votre assurance-vie ?",
+    "heading": "Livret A et assurance-vie",
+    "caption": "Part des ménages",
+    "unit": "%",
+    "values": [
+      78.1,
+      41.7
+    ],
+    "labels": [
+      "Livret A ou Bleu",
+      "Assurance-vie"
+    ],
+    "evidence": {
+      "value": 78.1,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+      "population": "ménages",
+      "provisional": false,
+      "secondValue": 41.7
+    }
+  },
+  {
+    "code": "E06",
+    "id": "homeowners",
+    "title": "La résidence principale",
+    "category": "Immobilier",
+    "source": "H",
+    "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+    "method": "57,2 % • Usufruitiers inclus. Toutes générations confondues ; ne pas interpréter ce taux comme celui des jeunes ménages.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🏠 On peut être propriétaire et avoir encore 25 ans de crédit devant soi.\n\nDébut 2024, en France hors Mayotte, {v0} % des ménages étaient propriétaires de leur résidence principale ou en avaient l’usufruit, selon l’Insee.\n\nUn ménage qui venait de signer chez le notaire comptait autant qu’un autre qui avait fini de rembourser depuis dix ans.",
+    "heading": "La résidence principale",
+    "caption": "Part des ménages",
+    "unit": "%",
+    "values": [
+      57.2
+    ],
+    "labels": [
+      "sont propriétaires ou usufruitiers de leur résidence principale"
+    ],
+    "evidence": {
+      "value": 57.2,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E07",
+    "id": "debt",
+    "title": "Qui rembourse un crédit ?",
+    "category": "Immobilier",
+    "source": "H",
+    "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+    "method": "45,6 % • Endettement privé ou professionnel. Le taux ne mesure pas le surendettement.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Une voiture à finir de payer, un appartement acheté à crédit ou un prêt pour l’activité professionnelle… À votre avis, une majorité de ménages rembourse un emprunt ?\n\nEn France hors Mayotte, on était un peu en dessous de la moitié début 2024. L’Insee en comptait {v0} %.\n\nUne dernière mensualité de voiture suffit pour entrer dans le calcul.",
+    "heading": "Qui rembourse un crédit ?",
+    "caption": "Au moins un emprunt en cours",
+    "unit": "%",
+    "values": [
+      45.6
+    ],
+    "labels": [
+      "des ménages ont un emprunt en cours"
+    ],
+    "evidence": {
+      "value": 45.6,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E08",
+    "id": "inheritance",
+    "title": "Qui a déjà hérité ?",
+    "category": "Patrimoine",
+    "source": "G",
+    "table": "Au moins un membre du ménage concerné au cours de sa vie",
+    "method": "41 % • Au moins un membre du ménage a hérité au cours de sa vie. Ce taux ne renseigne ni le montant, ni l’âge à la réception, ni un effet causal sur le patrimoine.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Dans un couple, si une seule personne a hérité, l’Insee compte tout le ménage parmi ceux qui ont déjà reçu un héritage.\n\nDébut 2024, c’était le cas de {v0} % des ménages en France hors Mayotte.\n\nUne petite somme reçue il y a trente ans et une maison héritée la veille ont exactement le même poids dans ces {v0} %.",
+    "heading": "Qui a déjà hérité ?",
+    "caption": "Au moins un membre du foyer au cours de sa vie",
+    "unit": "%",
+    "values": [
+      41
+    ],
+    "labels": [
+      "des ménages ont déjà reçu un héritage"
+    ],
+    "evidence": {
+      "value": 41,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8960217",
+      "sourceKey": "transmissions",
+      "publishedAt": "2026-04-07",
+      "table": "Au moins un membre du ménage concerné au cours de sa vie",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E09",
+    "id": "donation",
+    "title": "Qui a reçu une donation ?",
+    "category": "Patrimoine",
+    "source": "G",
+    "table": "Au moins un membre du ménage concerné au cours de sa vie",
+    "method": "20 % • Donation déclarée devant un notaire, un avocat ou à l’administration fiscale, reçue par au moins un membre au cours de sa vie. Ne recense pas tous les coups de pouce familiaux.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vos parents vous hébergent gratuitement le temps de réunir un apport. C’est une sacrée aide pour acheter. Où apparaît-elle dans les chiffres des donations ?\n\nDébut 2024, un ménage sur cinq en France hors Mayotte avait déjà reçu une donation déclarée, selon l’Insee.\n\nL’hébergement gratuit, à lui seul, ne fait pas entrer un ménage dans ces {v0} %.",
+    "heading": "Qui a reçu une donation ?",
+    "caption": "Au moins un membre du foyer au cours de sa vie",
+    "unit": "%",
+    "values": [
+      20
+    ],
+    "labels": [
+      "des ménages ont reçu une donation déclarée"
+    ],
+    "evidence": {
+      "value": 20,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8960217",
+      "sourceKey": "transmissions",
+      "publishedAt": "2026-04-07",
+      "table": "Au moins un membre du ménage concerné au cours de sa vie",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E10",
+    "id": "unexpected-expense",
+    "title": "Une dépense imprévue de 1 000 €",
+    "category": "Quotidien",
+    "source": "R",
+    "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières. • recoupé avec SRCV septembre, sexe G17",
+    "method": "28,1 % • Impossibilité déclarée pour des raisons financières. Données provisoires. Personnes, et non ménages.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Provisoire ou révisable",
+    "text": "🚗 Le garage vous appelle. La réparation va coûter 1 000 € et vous avez besoin de la voiture pour aller travailler.\n\nDébut 2025, en France métropolitaine, {v0} % des personnes déclaraient ne pas pouvoir faire face par leurs propres moyens à une dépense imprévue de cet ordre, selon l’Insee.\n\nPour fixer le montant de votre épargne de précaution, vous partez d’une grosse facture possible ou de plusieurs mois de dépenses ?",
+    "heading": "Une dépense imprévue de 1 000 €",
+    "caption": "Personnes vivant en logement ordinaire",
+    "unit": "%",
+    "values": [
+      28.1
+    ],
+    "labels": [
+      "ne peuvent pas couvrir un imprévu de cet ordre"
+    ],
+    "evidence": {
+      "value": 28.1,
+      "year": 2025,
+      "referencePeriod": "Début 2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8967255",
+      "sourceKey": "living",
+      "publishedAt": "2026-04-15",
+      "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+      "population": "personnes",
+      "provisional": true
+    }
+  },
+  {
+    "code": "E11",
+    "id": "holidays",
+    "title": "Partir une semaine en vacances",
+    "category": "Quotidien",
+    "source": "R",
+    "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières. • recoupé avec SRCV septembre, sexe E17",
+    "method": "22,2 % • Impossibilité déclarée pour des raisons financières. Données provisoires. Personnes, et non ménages.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Provisoire ou révisable",
+    "text": "Une semaine de vacances, ça commence parfois par un calcul assez décourageant. Combien reste-t-il pour le séjour une fois les billets payés ?\n\nDébut 2025, {v0} % des personnes en France métropolitaine disaient ne pas pouvoir financer une semaine de vacances par an hors de chez elles, selon l’Insee.\n\nQuand vous préparez un départ, vous fixez d’abord le budget ou la destination ?",
+    "heading": "Partir une semaine en vacances",
+    "caption": "Personnes vivant en logement ordinaire",
+    "unit": "%",
+    "values": [
+      22.2
+    ],
+    "labels": [
+      "ne peuvent pas se payer une semaine de vacances"
+    ],
+    "evidence": {
+      "value": 22.2,
+      "year": 2025,
+      "referencePeriod": "Début 2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8967255",
+      "sourceKey": "living",
+      "publishedAt": "2026-04-15",
+      "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+      "population": "personnes",
+      "provisional": true
+    }
+  },
+  {
+    "code": "E12",
+    "id": "salary-top10",
+    "title": "Le salaire des 10 % les mieux payés",
+    "category": "Salaires",
+    "source": "S",
+    "table": "Figure 4 – Distribution par sexe des salaires mensuels nets en équivalent temps plein\n                                 (EQTP) en 2025 - Lecture : En 2025, 10 % des salariés en EQTP (1er décile) perçoivent un salaire\n                                 mensuel net inférieur à 1 519 euros.",
+    "method": "4441 EUR • Seuil du neuvième décile. Net de cotisations sociales, avant impôt sur le revenu. Salaire en équivalent temps plein, pas la somme effectivement versée à un temps partiel.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💶 Avec 4 000 € nets par mois, on fait partie des 10 % les mieux payés du privé en France ?\n\nEn 2025, il manquait encore 441 € par mois pour atteindre ce seuil, fixé à {v0} € par l’Insee.\n\nPour comparer avec votre fiche de paie, prenez le net avant impôt sur le revenu et ramenez votre salaire à un temps plein si vous travaillez à temps partiel.",
+    "heading": "Le salaire des 10 % les mieux payés",
+    "caption": "Salaire net avant impôt • privé en EQTP",
+    "unit": "€",
+    "values": [
+      4441
+    ],
+    "labels": [
+      "Seuil mensuel des 10 % les mieux payés"
+    ],
+    "evidence": {
+      "value": 4441,
+      "year": 2025,
+      "referencePeriod": "2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/9087193",
+      "sourceKey": "salaries",
+      "publishedAt": "2026-10-22",
+      "table": "Figure 4 – Distribution par sexe des salaires mensuels nets en équivalent temps plein\n                                 (EQTP) en 2025 - Lecture : En 2025, 10 % des salariés en EQTP (1er décile) perçoivent un salaire\n                                 mensuel net inférieur à 1 519 euros.",
+      "population": "salariés",
+      "provisional": false,
+      "measurementUnit": "EUR/month",
+      "metricDefinition": "Salaire mensuel net en équivalent temps plein (EQTP)",
+      "populationDefinition": "france, salaries du prive, y compris alternants, stagiaires et beneficiaires de contrats aides, hors salaries de l'agriculture et des particuliers employeurs",
+      "statistic": "D9"
+    }
+  },
+  {
+    "code": "E13",
+    "id": "salary-median",
+    "title": "Le salaire qui sépare le privé en deux",
+    "category": "Salaires",
+    "source": "S",
+    "table": "Figure 4 – Distribution par sexe des salaires mensuels nets en équivalent temps plein\n                                 (EQTP) en 2025 - Lecture : En 2025, 10 % des salariés en EQTP (1er décile) perçoivent un salaire\n                                 mensuel net inférieur à 1 519 euros.",
+    "method": "2238 EUR • Médiane des salaires nets mensuels en équivalent temps plein. Avant impôt sur le revenu. Ne pas confondre avec la moyenne, ni avec les montants versés aux temps partiels.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Le salaire moyen dans le privé en France était de 2 797 € nets par mois en 2025. Pourtant, la moitié des salaires étaient inférieurs à {v0} €.\n\nCet écart de 559 € vient notamment du poids des très hauts salaires dans la moyenne.\n\nPour vous situer au milieu du classement, retenez donc {v0} €. Les deux chiffres de l’Insee sont en équivalent temps plein, avant impôt sur le revenu.",
+    "heading": "Le salaire qui sépare le privé en deux",
+    "caption": "Salaire net avant impôt • privé en EQTP",
+    "unit": "€",
+    "values": [
+      2238
+    ],
+    "labels": [
+      "nets par mois au milieu du classement"
+    ],
+    "evidence": {
+      "value": 2238,
+      "year": 2025,
+      "referencePeriod": "2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/9087193",
+      "sourceKey": "salaries",
+      "publishedAt": "2026-10-22",
+      "table": "Figure 4 – Distribution par sexe des salaires mensuels nets en équivalent temps plein\n                                 (EQTP) en 2025 - Lecture : En 2025, 10 % des salariés en EQTP (1er décile) perçoivent un salaire\n                                 mensuel net inférieur à 1 519 euros.",
+      "population": "salariés",
+      "provisional": false,
+      "measurementUnit": "EUR/month",
+      "metricDefinition": "Salaire mensuel net en équivalent temps plein (EQTP)",
+      "populationDefinition": "france, salaries du prive, y compris alternants, stagiaires et beneficiaires de contrats aides, hors salaries de l'agriculture et des particuliers employeurs",
+      "statistic": "median"
+    }
+  },
+  {
+    "code": "E14",
+    "id": "young-wealth",
+    "title": "Le patrimoine avant 30 ans",
+    "category": "Patrimoine",
+    "source": "A",
+    "table": "Montants de patrimoine brut selon l’âge de la personne de référence du ménage début 2024 (en euros)",
+    "method": "26100 EUR • Patrimoine brut, avant déduction des emprunts. Âge du principal apporteur de revenus du ménage, pas de tous ses membres.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Avant 30 ans, comment peut-on avoir un patrimoine moyen de 104 400 € alors que la moitié des ménages possèdent moins de {v0} € ?\n\nQuelques patrimoines élevés tirent la moyenne vers le haut. Et même une voiture achetée à crédit entre dans le total pour sa valeur entière.\n\nL’Insee mesure ici le patrimoine brut des ménages dont la personne qui gagne le plus a moins de 30 ans. France hors Mayotte, début 2024.",
+    "heading": "Le patrimoine avant 30 ans",
+    "caption": "Patrimoine par ménage",
+    "unit": "€",
+    "values": [
+      26100
+    ],
+    "labels": [
+      "de patrimoine brut médian avant 30 ans"
+    ],
+    "evidence": {
+      "value": 26100,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8894780",
+      "sourceKey": "ageWealth",
+      "publishedAt": "2026-04-07",
+      "table": "Montants de patrimoine brut selon l’âge de la personne de référence du ménage début 2024 (en euros)",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E15",
+    "id": "thirties-wealth",
+    "title": "Les 10 % les mieux dotés à 30–39 ans",
+    "category": "Patrimoine",
+    "source": "A",
+    "table": "Montants de patrimoine brut selon l’âge de la personne de référence du ménage début 2024 (en euros)",
+    "method": "620100 EUR • Seuil du neuvième décile de patrimoine brut. Dettes non déduites. Âge du principal apporteur de revenus du ménage.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Chez les 30-39 ans, le seuil des 10 % les mieux dotés dépasse quatre fois le patrimoine médian de la tranche.\n\nDébut 2024, en France hors Mayotte, l’Insee relevait {v0} € contre 146 200 € par ménage.\n\nOn prend l’âge de la personne qui gagne le plus dans le foyer. Et on compte les biens avant de déduire les emprunts, y compris si l’achat de la maison remonte à la semaine dernière.",
+    "heading": "Les 10 % les mieux dotés à 30–39 ans",
+    "caption": "Patrimoine par ménage",
+    "unit": "€",
+    "values": [
+      620100
+    ],
+    "labels": [
+      "Seuil de patrimoine brut des 10 % les mieux dotés"
+    ],
+    "evidence": {
+      "value": 620100,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8894780",
+      "sourceKey": "ageWealth",
+      "publishedAt": "2026-04-07",
+      "table": "Montants de patrimoine brut selon l’âge de la personne de référence du ménage début 2024 (en euros)",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E16",
+    "id": "young-homeowners",
+    "title": "Propriétaires avant 30 ans",
+    "category": "Immobilier",
+    "source": "U",
+    "table": "Taux de détention des actifs de patrimoine par les ménages selon l'âge début 2024 (en %)",
+    "method": "17,2 % • Usufruitiers inclus. Âge du principal apporteur de revenus du ménage, pas de tous ses membres.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🔑 Avant 30 ans, aviez-vous déjà les clés de votre propre logement ?\n\nDébut 2024, seuls {v0} % des ménages dont la personne qui gagne le plus avait moins de 30 ans étaient propriétaires ou usufruitiers de leur résidence principale en France hors Mayotte, selon l’Insee.\n\nPour ceux qui ont acheté jeunes, qu’est-ce qui a rendu le projet possible ?",
+    "heading": "Propriétaires avant 30 ans",
+    "caption": "Ménages • personne de référence de moins de 30 ans",
+    "unit": "%",
+    "values": [
+      17.2
+    ],
+    "labels": [
+      "sont propriétaires ou usufruitiers de leur résidence principale"
+    ],
+    "evidence": {
+      "value": 17.2,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/2412784",
+      "sourceKey": "ageHoldings",
+      "publishedAt": "2026-04-07",
+      "table": "Taux de détention des actifs de patrimoine par les ménages selon l'âge début 2024 (en %)",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E17",
+    "id": "securities-workers",
+    "title": "Titres financiers : cadres et ouvriers",
+    "category": "Épargne",
+    "source": "U",
+    "table": "Taux de détention des actifs de patrimoine par les ménages selon la catégorie socioprofessionnelle\n                              début 2024 (en %)",
+    "method": "31,7 et 8 % • Taux de détention de valeurs mobilières, pas les montants investis ni toute l’exposition aux actions. Catégorie sociale du principal apporteur de revenus du ménage.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Les ménages de cadres détiennent près de quatre fois plus souvent des titres financiers que les ménages d’ouvriers.\n\nDébut 2024, en France hors Mayotte, l’Insee relevait {v0} % contre 8 %. La profession retenue est celle de la personne qui apporte le plus de revenus au ménage.\n\nUne seule part de fonds suffit pour être compté. Impossible d’en déduire que les uns ont investi quatre fois plus d’argent que les autres.",
+    "heading": "Titres financiers : cadres et ouvriers",
+    "caption": "Part des ménages",
+    "unit": "%",
+    "values": [
+      31.7,
+      8
+    ],
+    "labels": [
+      "Ménages de cadres",
+      "Ménages d’ouvriers"
+    ],
+    "evidence": {
+      "value": 31.7,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/2412784",
+      "sourceKey": "ageHoldings",
+      "publishedAt": "2026-04-07",
+      "table": "Taux de détention des actifs de patrimoine par les ménages selon la catégorie socioprofessionnelle\n                              début 2024 (en %)",
+      "population": "ménages",
+      "provisional": false,
+      "secondValue": 8
+    }
+  },
+  {
+    "code": "E18",
+    "id": "lep",
+    "title": "Qui détient un LEP ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+    "method": "21,5 % • Taux parmi tous les ménages, y compris ceux qui ne sont pas éligibles. Ne mesure pas le recours parmi les ménages éligibles.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Combien de ménages passent à côté du livret d’épargne populaire alors qu’ils y ont droit ?\n\nOn pourrait être tenté de répondre « près de huit sur dix » en voyant que {v0} % des ménages en avaient un début 2024 en France hors Mayotte.\n\nMais l’Insee a aussi compté dans le total les ménages dont les revenus sont trop élevés pour en ouvrir un. Il manque donc une information pour faire ce calcul.",
+    "heading": "Qui détient un LEP ?",
+    "caption": "Livret d’épargne populaire",
+    "unit": "%",
+    "values": [
+      21.5
+    ],
+    "labels": [
+      "des ménages détiennent un LEP"
+    ],
+    "evidence": {
+      "value": 21.5,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E19",
+    "id": "ldds",
+    "title": "Qui détient un LDDS ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+    "method": "39,7 % • Détention d’au moins un LDDS, quel que soit son encours. Peut se cumuler avec les autres livrets.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vous avez un Livret A et un LDDS. Est-ce que vous leur donnez deux rôles différents ?\n\nPar exemple, l’un pour les pépins de voiture et l’autre pour les vacances.\n\nDébut 2024, {v0} % des ménages en France hors Mayotte avaient un livret de développement durable et solidaire, contre 78,1 % pour le Livret A ou Bleu, selon l’Insee. Un même ménage peut bien sûr avoir les deux.",
+    "heading": "Qui détient un LDDS ?",
+    "caption": "Livret de développement durable et solidaire",
+    "unit": "%",
+    "values": [
+      39.7
+    ],
+    "labels": [
+      "des ménages détiennent un LDDS"
+    ],
+    "evidence": {
+      "value": 39.7,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E20",
+    "id": "pel",
+    "title": "Qui détient encore un PEL ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+    "method": "21,3 % • Détention d’au moins un PEL, sans distinction de date d’ouverture, de taux ou de montant.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vous connaissez encore l’année d’ouverture de votre plan d’épargne logement ? C’est la première chose à retrouver pour vérifier son taux.\n\nDébut 2024, {v0} % des ménages en France hors Mayotte avaient un PEL, selon l’Insee. Les plans ouverts à des années d’intervalle sont tous rangés dans la même colonne.\n\nSi vous avez gardé le vôtre, c’est pour le taux ou pour un projet d’achat ?",
+    "heading": "Qui détient encore un PEL ?",
+    "caption": "Plan d’épargne logement",
+    "unit": "%",
+    "values": [
+      21.3
+    ],
+    "labels": [
+      "des ménages détiennent un PEL"
+    ],
+    "evidence": {
+      "value": 21.3,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E21",
+    "id": "retirement-savings",
+    "title": "Une épargne pour la retraite",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+    "method": "19,1 % • Épargne retraite au sens de l’enquête, pas uniquement le PER. Ne mesure pas les droits aux régimes obligatoires.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Acheter un studio pour compléter sa pension avec les loyers, ça compte comme de l’épargne retraite ? Pas dans les {v0} % de l’Insee.\n\nC’est la part des ménages qui détenaient un produit d’épargne retraite début 2024 en France hors Mayotte, selon l’Insee. La catégorie va au-delà du seul PER.\n\nSur quoi comptez-vous en premier pour compléter votre pension ?",
+    "heading": "Une épargne pour la retraite",
+    "caption": "Part des ménages",
+    "unit": "%",
+    "values": [
+      19.1
+    ],
+    "labels": [
+      "des ménages ont un produit d’épargne retraite"
+    ],
+    "evidence": {
+      "value": 19.1,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E22",
+    "id": "employee-savings",
+    "title": "Qui a de l’épargne salariale ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+    "method": "15,6 % • Taux calculé parmi tous les ménages, pas seulement les salariés ou les bénéficiaires d’un dispositif.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Quand votre entreprise vous verse une prime d’intéressement, vous préférez la toucher tout de suite ou la placer ?\n\nDébut 2024, {v0} % des ménages en France hors Mayotte détenaient de l’épargne salariale, selon l’Insee.\n\nJ’aimerais bien connaître aussi la réponse parmi les seuls salariés qui ont eu ce choix. Le chiffre de l’Insee englobe même les ménages sans salarié.",
+    "heading": "Qui a de l’épargne salariale ?",
+    "caption": "Tous les ménages, y compris sans salarié",
+    "unit": "%",
+    "values": [
+      15.6
+    ],
+    "labels": [
+      "des ménages détiennent de l’épargne salariale"
+    ],
+    "evidence": {
+      "value": 15.6,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 2 – Taux de détention de produits financiers début 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                 au moins un livret d'épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E23",
+    "id": "cto",
+    "title": "Qui détient un compte-titres ?",
+    "category": "Épargne",
+    "source": "H",
+    "table": "Texte : détention du CTO",
+    "method": "9,6 % • Détention d’au moins un CTO, sans mesure des encours. Peut se cumuler avec un PEA ; ne mesure pas toute l’exposition aux actions.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Lequel est le plus répandu chez les ménages en France, le compte-titres ordinaire ou le PEA ?\n\nLes chiffres de l’Insee sont étonnamment proches. Début 2024, hors Mayotte, {v0} % des ménages détenaient un compte-titres ordinaire et 9,8 % un plan d’épargne en actions.\n\nCertains ont les deux. Si c’est votre cas, qu’achetez-vous sur le compte-titres que vous ne logez pas dans le PEA ?",
+    "heading": "Qui détient un compte-titres ?",
+    "caption": "Compte-titres ordinaire",
+    "unit": "%",
+    "values": [
+      9.6
+    ],
+    "labels": [
+      "des ménages détiennent un compte-titres ordinaire"
+    ],
+    "evidence": {
+      "value": 9.6,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Texte : détention du CTO",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E24",
+    "id": "other-homes",
+    "title": "Un logement en plus",
+    "category": "Immobilier",
+    "source": "H",
+    "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+    "method": "20,5 % • Logement autre que la résidence principale : secondaire, vacant, loué ou mis à disposition gratuitement. Ne mesure pas uniquement l’investissement locatif.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vous louez l’appartement où vous habitez et vous possédez une petite maison de famille à la campagne. Dans quelle case vous classe l’Insee ?\n\nParmi les {v0} % de ménages qui possédaient un logement autre que leur résidence principale début 2024 en France hors Mayotte.\n\nOn peut donc figurer dans cette statistique, payer un loyer tous les mois et n’en toucher aucun.",
+    "heading": "Un logement en plus",
+    "caption": "En dehors de la résidence principale",
+    "unit": "%",
+    "values": [
+      20.5
+    ],
+    "labels": [
+      "des ménages possèdent un autre logement"
+    ],
+    "evidence": {
+      "value": 20.5,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 1a – Taux de détention par grand type d’actifs et endettement en France, entre\n                                    2010 et 2024 (en %) - Lecture : Début 2024, en France hors Mayotte, 86,9 % des ménages détiennent\n                                    au moins un livret d’épargne.",
+      "population": "ménages",
+      "provisional": false
+    }
+  },
+  {
+    "code": "E25",
+    "id": "debt-types",
+    "title": "Immobilier ou consommation ?",
+    "category": "Immobilier",
+    "source": "H",
+    "table": "Figure 3c – Part des ménages endettés début 2024, selon leurs caractéristiques (en %) - Lecture : Début 2024, en France hors Mayotte, 17,2 % des ménages dont la\n                                 personne de référence a moins de 30 ans ont un emprunt en cours pour de l'immobilier.",
+    "method": "30 et 24,5 % • Deux taux parmi l’ensemble des ménages. Les crédits peuvent se cumuler. Valeurs corrigées le 10 décembre 2025.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Un prêt pour la maison, un autre pour la voiture… et un seul ménage dans les statistiques.\n\nDébut 2024, en France hors Mayotte, {v0} % des ménages avaient un crédit immobilier et {v1} % un crédit à la consommation, selon l’Insee.\n\nEn additionnant, on arrive à 54,5 %. Pourtant, tous crédits confondus, seuls 45,6 % des ménages avaient un emprunt en cours. Certains apparaissent dans les deux colonnes.",
+    "heading": "Immobilier ou consommation ?",
+    "caption": "Part des ménages",
+    "unit": "%",
+    "values": [
+      30,
+      24.5
+    ],
+    "labels": [
+      "Crédit immobilier",
+      "Crédit consommation"
+    ],
+    "evidence": {
+      "value": 30,
+      "year": 2024,
+      "referencePeriod": "Début 2024",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8569009",
+      "sourceKey": "holdings",
+      "publishedAt": "2025-05-14",
+      "table": "Figure 3c – Part des ménages endettés début 2024, selon leurs caractéristiques (en %) - Lecture : Début 2024, en France hors Mayotte, 17,2 % des ménages dont la\n                                 personne de référence a moins de 30 ans ont un emprunt en cours pour de l'immobilier.",
+      "population": "ménages",
+      "provisional": false,
+      "secondValue": 24.5
+    }
+  },
+  {
+    "code": "E26",
+    "id": "heating",
+    "title": "Chauffer suffisamment son logement",
+    "category": "Quotidien",
+    "source": "R",
+    "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières. • recoupé avec SRCV septembre, sexe I17",
+    "method": "11,4 % • Impossibilité déclarée pour des raisons financières. Données provisoires. Personnes, et non ménages.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Provisoire ou révisable",
+    "text": "Baisser le chauffage pour économiser et ne pas avoir les moyens de chauffer suffisamment son logement, ce sont deux situations différentes.\n\nDébut 2025, en France métropolitaine, {v0} % des personnes déclaraient être dans la seconde, selon l’Insee. C’est un peu plus d’une personne sur dix.",
+    "heading": "Chauffer suffisamment son logement",
+    "caption": "Personnes vivant en logement ordinaire",
+    "unit": "%",
+    "values": [
+      11.4
+    ],
+    "labels": [
+      "n’ont pas les moyens de chauffer suffisamment leur logement"
+    ],
+    "evidence": {
+      "value": 11.4,
+      "year": 2025,
+      "referencePeriod": "Début 2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8967255",
+      "sourceKey": "living",
+      "publishedAt": "2026-04-15",
+      "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+      "population": "personnes",
+      "provisional": true
+    }
+  },
+  {
+    "code": "E28",
+    "id": "personal-spending",
+    "title": "Une petite dépense pour soi",
+    "category": "Quotidien",
+    "source": "R",
+    "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+    "method": "12,1 % • Impossibilité déclarée pour des raisons financières. Données provisoires. Personnes, et non ménages.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Provisoire ou révisable",
+    "text": "Un café avec un ami, une place de cinéma… À partir de quand peut-on s’offrir ça sans refaire les comptes de la semaine ?\n\nDébut 2025, {v0} % des personnes en France métropolitaine déclaraient ne pas pouvoir dépenser librement une petite somme chaque semaine pour elles-mêmes, faute de moyens.\n\nL’Insee ne fixe pas de montant en euros dans ce libellé. Le chiffre est provisoire.",
+    "heading": "Une petite dépense pour soi",
+    "caption": "Personnes vivant en logement ordinaire",
+    "unit": "%",
+    "values": [
+      12.1
+    ],
+    "labels": [
+      "ne peuvent pas dépenser librement une petite somme chaque semaine"
+    ],
+    "evidence": {
+      "value": 12.1,
+      "year": 2025,
+      "referencePeriod": "Début 2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8967255",
+      "sourceKey": "living",
+      "publishedAt": "2026-04-15",
+      "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+      "population": "personnes",
+      "provisional": true
+    }
+  },
+  {
+    "code": "E29",
+    "id": "protein-meals",
+    "title": "Des repas réguliers avec des protéines",
+    "category": "Quotidien",
+    "source": "R",
+    "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières. • recoupé avec SRCV septembre, sexe F17",
+    "method": "11,2 % • Impossibilité déclarée pour des raisons financières. Données provisoires. Personnes, et non ménages.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Provisoire ou révisable",
+    "text": "Un repas avec de la viande, du poisson ou un équivalent végétarien au moins un jour sur deux, est-ce à la portée de tous les budgets ?\n\nDébut 2025, en France métropolitaine, {v0} % des personnes déclaraient ne pas en avoir les moyens, selon l’Insee. La question porte sur la possibilité de payer ce repas, quel que soit le régime alimentaire choisi.",
+    "heading": "Des repas réguliers avec des protéines",
+    "caption": "Personnes vivant en logement ordinaire",
+    "unit": "%",
+    "values": [
+      11.2
+    ],
+    "labels": [
+      "ne peuvent pas financer un repas avec viande, poisson ou équivalent végétarien tous les deux jours"
+    ],
+    "evidence": {
+      "value": 11.2,
+      "year": 2025,
+      "referencePeriod": "Début 2025",
+      "sourceUrl": "https://www.insee.fr/fr/statistiques/8967255",
+      "sourceKey": "living",
+      "publishedAt": "2026-04-15",
+      "table": "Figure 3 – Proportion de personnes ayant déclaré subir une privation selon le type\n                                 de privation (en %) - Lecture : Début 2025, 22,2 % de la population ne peut pas partir en vacances\n                                 une semaine dans l’année pour des raisons financières.",
+      "population": "personnes",
+      "provisional": true
+    }
+  },
+  {
+    "code": "N01",
+    "id": "N01",
+    "title": "Salaires nets du privé par décile",
+    "category": "Salaires",
+    "source": "S",
+    "table": "4 • Ensemble",
+    "method": "3 386 − 3 000 = 386 €. Entre D7 et D8, rang exact inconnu.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💶 Avec 3 000 € nets par mois, où vous situez-vous dans le privé en France ?\n\nEn 2025, vous étiez entre le 7ᵉ et le 8ᵉ décile. Vous dépassiez le seuil des 30 % les mieux payés de 150 €. Pour atteindre celui des 20 %, il vous manquait 386 € par mois.\n\nVoici les neuf seuils publiés par l’Insee 👇\n\n10 % gagnent moins de {v0} €\n20 % → {v1} €\n30 % → {v2} €\n40 % → {v3} €\n50 % → {v4} €\n60 % → {v5} €\n70 % → {v6} €\n80 % → {v7} €\n90 % → {v8} €\n\nPour vous situer, prenez votre salaire net avant impôt sur le revenu, en équivalent temps plein. Si vous travaillez à 80 %, divisez votre net par 0,8 pour avoir un ordre de grandeur.",
+    "heading": "Où se situe votre salaire ?",
+    "caption": "Salaires nets mensuels avant impôt • privé en EQTP",
+    "values": [
+      1519,
+      1702,
+      1861,
+      2034,
+      2238,
+      2497,
+      2850,
+      3386,
+      4441
+    ],
+    "labels": [],
+    "unit": "€"
+  },
+  {
+    "code": "N02",
+    "id": "N02",
+    "title": "Ce qu’il reste à rembourser",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "2 • Immobilier",
+    "method": "D1 14 100 €, D5 97 400 €, D9 300 000 €. Dette immobilière positive du ménage, tous biens confondus. Montants hors intérêts futurs.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🏠 Vous connaissez sûrement le montant que vous avez emprunté pour acheter votre logement. Savez-vous combien de capital il vous reste à rembourser aujourd’hui ?\n\nDébut 2024, parmi les ménages qui avaient encore une dette immobilière en France hors Mayotte, la moitié devait moins de {v1} €, selon l’Insee.\n\nUn ménage sur dix dans ce groupe devait encore plus de {v2} €.\n\nPour retrouver votre chiffre, ouvrez le tableau d’amortissement à la ligne du mois. La colonne à regarder s’appelle « capital restant dû ».",
+    "heading": "Crédit immobilier Encore combien ?",
+    "caption": "Capital restant dû par ménage emprunteur",
+    "values": [
+      14100,
+      97400,
+      300000
+    ],
+    "labels": [
+      "10 % doivent moins de",
+      "La moitié doit moins de",
+      "10 % doivent plus de"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N03",
+    "id": "N03",
+    "title": "Vivre seul ou à trois",
+    "category": "Quotidien",
+    "source": "V",
+    "table": "texte et 4 • Ensemble",
+    "method": "26 740 €/an ÷ 12 × 1 ou 1,8 unité de consommation (1 + 0,5 + 0,3). Arrondir à la fin. Convention statistique, pas budget prescrit.",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "À trois avec {v1} € par mois, on a le même niveau de vie qu’une personne seule avec {v0} € ?\n\nOui, selon le calcul de l’Insee, si les trois personnes sont un couple et un enfant de moins de 14 ans. Dans les deux cas, on se situe au niveau de vie médian en France métropolitaine en 2024.\n\nPourquoi ne pas multiplier les {v0} € par trois ? Parce qu’on partage une partie des dépenses. À trois, on a souvent besoin de plus de place, mais rarement de trois cuisines.\n\nLes montants correspondent au revenu disponible du foyer, prestations comprises et impôts directs déduits.",
+    "heading": "Même niveau de vie, deux budgets",
+    "caption": "Revenu disponible mensuel au niveau médian",
+    "values": [
+      2228,
+      4011
+    ],
+    "labels": [
+      "Une personne seule",
+      "Couple et enfant de moins de 14 ans"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N04",
+    "id": "N04",
+    "title": "Les placements les plus répandus",
+    "category": "Épargne",
+    "source": "H",
+    "table": "1a • produits financiers",
+    "method": "Taux de détention triés, écart 27 − 17,4 = 9,6 points. Catégories cumulables. Pas de mesure des actions sous-jacentes en assurance-vie.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "📊 Après les livrets et l’assurance-vie, quel placement arrive en troisième position chez les ménages en France ?\n\nVoici la part des ménages qui détenaient chacun de ces placements en France hors Mayotte début 2024, selon l’Insee.\n\n1. Livrets d’épargne · {v0} %\n2. Assurance-vie · {v1} %\n3. Épargne logement · {v2} %\n4. Épargne retraite · {v3} %\n5. Valeurs mobilières · {v4} %\n6. Épargne salariale · {v5} %\n\nUn vieux livret avec 10 € dessus compte autant qu’un livret au plafond. Pour savoir où les ménages ont placé le plus d’argent, il faudrait un tout autre classement.",
+    "heading": "Quels placements ont les ménages ?",
+    "caption": "Part des ménages équipés • cumul possible",
+    "values": [
+      86.9,
+      41.7,
+      27,
+      19.1,
+      17.4,
+      15.6
+    ],
+    "labels": [
+      "Livrets",
+      "Assurance-vie",
+      "Épargne logement",
+      "Épargne retraite",
+      "Valeurs mobilières",
+      "Épargne salariale"
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "N05",
+    "id": "N05",
+    "title": "Patrimoine brut et net selon l’âge",
+    "category": "Patrimoine",
+    "source": "AGE",
+    "table": "AGE • B et G, lignes 5 à 10 et 14 à 19",
+    "method": "Principal apporteur de revenus. La différence de deux médianes ne donne pas la dette médiane.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "💰 À la trentaine, combien possède un ménage une fois ses dettes déduites ?\n\nDébut 2024, en France hors Mayotte, la moitié des ménages dont le principal apporteur de revenus avait entre 30 et 39 ans possédaient moins de {v5} € de patrimoine net.\n\nLa moyenne atteignait pourtant {v7} €. Quelques très gros patrimoines peuvent la tirer loin au-dessus de ce que possède la moitié des ménages.\n\nPour vous situer, prenez la valeur de vos biens et de vos placements, puis déduisez le capital qu’il vous reste à rembourser.",
+    "heading": "Le patrimoine par âge",
+    "caption": "Par ménage, en euros • âge du principal apporteur de revenus",
+    "values": [
+      [
+        26100,
+        23100,
+        104400,
+        68600
+      ],
+      [
+        146200,
+        65700,
+        265000,
+        161400
+      ],
+      [
+        215200,
+        130800,
+        367600,
+        271800
+      ],
+      [
+        254100,
+        205900,
+        464800,
+        404700
+      ],
+      [
+        245000,
+        229300,
+        462500,
+        442600
+      ],
+      [
+        247600,
+        245600,
+        420300,
+        417800
+      ]
+    ],
+    "labels": [
+      "< 30 ans",
+      "30–39",
+      "40–49",
+      "50–59",
+      "60–69",
+      "70 et +"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N06",
+    "id": "N06",
+    "title": "Emprunter 300 000 € sur 20 ou 25 ans",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "annuités constantes",
+    "method": "i = 0,035/12. M = 300 000 i / (1 − (1+i)⁻ⁿ). Intérêts = nM − 300 000. Δ 32 990 €, arrondi final. Taux nominal fictif, ni TAEG ni offre.",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "🏠 Pour emprunter 300 000 €, accepteriez-vous de payer près de 33 000 € d’intérêts en plus pour alléger vos mensualités de 238 € ?\n\nPrenons un taux fixe hypothétique de 3,5 % dans les deux cas, hors assurance et frais.\n\nSur 20 ans\n• {v0} € par mois\n• {v1} € d’intérêts\n\nSur 25 ans\n• {v2} € par mois\n• {v3} € d’intérêts\n\nLes 238 € de marge, vous en profitez dès le premier mois. En revanche, le jour où vous auriez fini de rembourser le prêt sur 20 ans, il vous reste encore 60 mensualités à payer.",
+    "heading": "Emprunter sur 20 ou 25 ans ?",
+    "caption": "300 000 € • mensualités constantes à 3,5 % fixe",
+    "values": [
+      [
+        "20 ans",
+        1740,
+        117571
+      ],
+      [
+        "25 ans",
+        1502,
+        150561
+      ]
+    ],
+    "labels": [],
+    "unit": "€"
+  },
+  {
+    "code": "N07",
+    "id": "N07",
+    "title": "Où sont les 100 € ?",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "4 • Ensemble",
+    "method": "61 + 22 + 11 + 6 = 100. Parts agrégées avant emprunts. Ne décrit pas une allocation conseillée.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Sur 100 € de patrimoine brut détenus par les ménages en France, combien sont placés dans l’immobilier ?\n\n🏠 {v0} € dans la pierre, d’après l’Insee, début 2024 en France hors Mayotte.\n\nSur les 39 € restants, on trouve {v1} € de patrimoine financier, {v2} € de biens professionnels et 6 € d’autres biens, dont les voitures.\n\nLes ménages qui possèdent le plus pèsent aussi le plus lourd dans ce calcul. À quoi ressemblerait la répartition sur vos propres 100 € ?",
+    "heading": "Sur 100 € de patrimoine brut",
+    "caption": "Ensemble des ménages • avant déduction des dettes",
+    "values": [
+      61,
+      22,
+      11,
+      6
+    ],
+    "labels": [
+      "Immobilier",
+      "Financier",
+      "Professionnel",
+      "Autres biens"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N08",
+    "id": "N08",
+    "title": "Assurance-vie et épargne logement depuis 1998",
+    "category": "Épargne",
+    "source": "H",
+    "table": "1b • métropole",
+    "method": "Enquêtes en métropole, sans estimation entre les vagues. Écarts en points de pourcentage.",
+    "period": "Début 2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "",
+    "heading": "Assurance-vie ou épargne logement ?",
+    "caption": "Part des ménages détenteurs en métropole",
+    "values": [
+      [
+        28.9,
+        26.2,
+        35.3,
+        37.7,
+        39.6,
+        41,
+        42
+      ],
+      [
+        40.9,
+        41.3,
+        32.1,
+        33.1,
+        33.7,
+        30.7,
+        27.4
+      ]
+    ],
+    "labels": [
+      "Assurance-vie",
+      "Épargne logement"
+    ],
+    "unit": "%",
+    "years": [
+      1998,
+      2004,
+      2010,
+      2015,
+      2018,
+      2021,
+      2024
+    ]
+  },
+  {
+    "code": "N09",
+    "id": "N09",
+    "title": "Le crédit conso parmi les endettés",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "3 • Ensemble",
+    "method": "53 % parmi les ménages à dette positive. Ne pas rapporter aux ménages détenant une ligne inutilisée. Fréquence, pas part des encours.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Parmi les ménages qui doivent encore de l’argent, plus d’un sur deux a un crédit à la consommation.\n\nC’est ce qui ressort de l’enquête de l’Insee en France hors Mayotte début 2024. Sur 100 ménages endettés, {v0} avaient au moins un crédit à la consommation.\n\nUn prêt pour une voiture et un crédit immobilier peuvent très bien coexister. Et même si le prêt auto est beaucoup plus petit, il compte autant pour savoir combien de ménages y ont recours.",
+    "heading": "Le crédit à la consommation",
+    "caption": "Sur 100 ménages avec une dette en cours",
+    "values": [
+      53
+    ],
+    "labels": [
+      "ont un crédit à la consommation"
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "N10",
+    "id": "N10",
+    "title": "Un salaire à cinq chiffres",
+    "category": "Salaires",
+    "source": "S",
+    "table": "4 • P99 et P95",
+    "method": "10 552 − 5 730 = 4 822. P99 et P95, pas les moyennes des deux groupes.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💶 Avec 10 000 € nets par mois dans le privé, vous étiez encore sous le seuil des 1 % les mieux payés en France en 2025.\n\nLe seuil était de {v1} € par mois, selon l’Insee. Pour les 5 % les mieux payés, il se situait à {v0} €.\n\nIl y a donc 4 822 € par mois entre ces deux repères, alors qu’ils ne sont séparés que de quatre places sur cent dans le classement.\n\nOn parle de salaire net avant impôt sur le revenu, en équivalent temps plein. Les dividendes et les loyers perçus à côté ne comptent pas.",
+    "heading": "Salaires du privé • les plus hauts seuils",
+    "caption": "Net mensuel avant impôt • équivalent temps plein",
+    "values": [
+      5730,
+      10552
+    ],
+    "labels": [
+      "Seuil des 5 %",
+      "Seuil des 1 %"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N11",
+    "id": "N11",
+    "title": "L’âge des héritiers",
+    "category": "Patrimoine",
+    "source": "T",
+    "table": "2 • texte et distribution",
+    "method": "54 − 43 = 11 ans. Groupes distincts, tous achats, pas seulement la première accession. Ni premier héritage ni tous biens.",
+    "period": "2018–2023",
+    "area": "France hors Alsace, Moselle et Mayotte",
+    "status": "Édition citée",
+    "text": "🔑 À quel âge hérite-t-on d’un logement en France ? En moyenne, à {v2} ans.\n\nL’Insee a étudié les changements de propriétaires de logements anciens entre 2018 et 2023, hors Alsace, Moselle et Mayotte.\n\nLes bénéficiaires d’une donation immobilière avaient en moyenne {v1} ans et les acheteurs, {v0} ans.\n\nIl y a donc onze ans d’écart entre l’âge moyen des acheteurs et celui des héritiers. Et parmi les acheteurs, on compte aussi bien ceux qui signent pour leur premier studio que ceux qui en sont à leur troisième maison.",
+    "heading": "Acheter ou recevoir un logement ancien",
+    "caption": "Âge moyen au changement de propriétaire",
+    "values": [
+      43,
+      48,
+      54
+    ],
+    "labels": [
+      "Achat",
+      "Donation",
+      "Héritage"
+    ],
+    "unit": "ans"
+  },
+  {
+    "code": "N12",
+    "id": "N12",
+    "title": "Le million net",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "1 • D9, P95, P99",
+    "method": "P95 − 1 000 000. Impossible d’en déduire le nombre exact de millionnaires.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "💰 Avec un million d’euros de patrimoine net, un ménage fait-il partie des 5 % les mieux dotés en France ?\n\nDébut 2024, il lui manquait encore 151 500 € pour y entrer.\n\nD’après l’Insee, en France hors Mayotte, les seuils étaient de {v0} € pour les 10 % les mieux dotés, {v1} € pour les 5 % et {v2} € pour les 1 % les mieux dotés.\n\nOn inclut le logement, les placements, les biens professionnels et les autres biens du ménage, puis on retire les dettes. Avec un million tout rond, on se situe donc entre les deux premiers seuils.",
+    "heading": "Un million net, quel rang ?",
+    "caption": "Patrimoine net par ménage • seuils des mieux dotés",
+    "values": [
+      750400,
+      1151500,
+      2728900
+    ],
+    "labels": [
+      "Les 10 % les mieux dotés",
+      "Les 5 %",
+      "Les 1 %"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N13",
+    "id": "N13",
+    "title": "L’écart entre secteurs",
+    "category": "Salaires",
+    "source": "S",
+    "table": "1 • secteurs",
+    "method": "3 094 − 2 487. Composition des effectifs non neutralisée.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "607 € nets par mois séparent le salaire moyen dans l’industrie de celui dans la construction.\n\nEn 2025, dans le privé en France, l’Insee relevait en moyenne {v0} € nets par mois dans l’industrie, {v1} € dans le tertiaire et {v2} € dans la construction. Ces salaires sont ramenés à un temps plein, avant impôt sur le revenu.\n\nLes métiers diffèrent d’un secteur à l’autre. Si vous avez changé de secteur en gardant le même métier, ça s’est vu sur votre fiche de paie ?",
+    "heading": "Salaires moyens par secteur",
+    "caption": "Salaire net mensuel du privé en équivalent temps plein",
+    "values": [
+      3094,
+      2766,
+      2487
+    ],
+    "labels": [
+      "Industrie",
+      "Tertiaire",
+      "Construction"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N14",
+    "id": "N14",
+    "title": "Actifs et retraités",
+    "category": "Retraite",
+    "source": "V",
+    "table": "4 • activité",
+    "method": "(29 240 − 26 830) ÷ 12 = 200,83 €/UC. Revenu disponible par unité de consommation. Ni pension ni taux de remplacement.",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Entre actifs et retraités, l’écart de niveau de vie médian tourne autour de 200 € par mois en France métropolitaine.\n\nEn 2024, l’Insee relevait {v0} € par an chez les actifs adultes, chômeurs compris, contre {v1} € chez les retraités. Soit 2 410 € d’écart sur l’année.\n\nUne retraitée qui vit avec un conjoint encore en activité partage avec lui le même niveau de vie au sens de l’Insee. Comparer ces deux groupes ne vous dit donc pas comment vos revenus évolueront le jour de votre départ.",
+    "heading": "Actifs et retraités Le niveau de vie",
+    "caption": "Médiane annuelle par unité de consommation • actifs adultes",
+    "values": [
+      29240,
+      26830
+    ],
+    "labels": [
+      "Actifs, chômeurs inclus",
+      "Retraités"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N15",
+    "id": "N15",
+    "title": "Les 17,4 € épargnés",
+    "category": "Épargne",
+    "source": "Q",
+    "table": "compte des ménages • taux d’épargne",
+    "method": "100 − 17,4. Illustration 1 740 / 10 000. Comptes trimestriels révisables, épargne totale distincte de l’épargne financière.",
+    "period": "T3 2026",
+    "area": "France",
+    "status": "Provisoire ou révisable",
+    "text": "Une famille ne met rien de côté. Sa voisine épargne 21,75 % de ses revenus. Comment arrive-t-on à un taux d’épargne de {v1} % pour les deux réunies ?\n\nAu troisième trimestre 2026, sur 100 € de revenu disponible brut pour l’ensemble des ménages en France, 82,60 € ont été consommés et 17,40 € épargnés, selon l’Insee.\n\nReprenons nos deux familles. La première dispose de 2 000 € et dépense tout. La seconde dispose de 8 000 € et en épargne 1 740 €.\n\nAu total, ça fait 1 740 € sur 10 000 €. On retrouve les {v1} % de l’Insee, alors qu’aucune de nos deux familles n’épargne à ce rythme.",
+    "heading": "Combien la France met-elle de côté ?",
+    "caption": "Sur 100 € de revenu disponible brut des ménages",
+    "values": [
+      82.6,
+      17.4
+    ],
+    "labels": [
+      "Consommation",
+      "Épargne"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N16",
+    "id": "N16",
+    "title": "Après la dernière mensualité",
+    "category": "Immobilier",
+    "source": "L",
+    "table": "1 • statut",
+    "method": "3,8 + 2,2 + 1,4 = 7,4. Rapport des masses après aides, champ de l’enquête Logement. Pas le coût complet de possession.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🏡 Une fois le crédit remboursé, combien coûte encore le logement ?\n\nL’Insee a fait les comptes pour les propriétaires qui n’avaient plus de prêt à rembourser pour leur résidence principale. Début 2024, en France hors Mayotte, leur logement absorbait encore 7,4 % de leurs revenus au total.\n\nSur 100 € de revenus, cela représentait 3,80 € d’énergie, 2,20 € de taxe foncière et 1,40 € de charges et d’eau. Les gros travaux viennent en plus.\n\nLe premier mois où la banque n’a plus prélevé la mensualité, qu’avez-vous fait de cet argent ?",
+    "heading": "Le logement après le crédit",
+    "caption": "Propriétaires non accédants • 7,40 € sur 100 € de revenus",
+    "values": [
+      3.8,
+      2.2,
+      1.4
+    ],
+    "labels": [
+      "Énergie",
+      "Taxe foncière",
+      "Eau et charges"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N17",
+    "id": "N17",
+    "title": "Le salaire par profession",
+    "category": "Salaires",
+    "source": "S",
+    "table": "1 • catégories",
+    "method": "2 092 − 1 979 = 113. Cadres au sens de la figure 1. Pas de comparaison à poste égal ni de gain causal à la promotion.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Un cadre du privé gagne en moyenne plus du double d’un ouvrier. Et entre un ouvrier et un employé ?\n\nEn France en 2025, l’écart était de 113 € nets par mois en faveur des ouvriers, selon l’Insee.\n\nVoici les moyennes mensuelles en équivalent temps plein, avant impôt sur le revenu.\n\nCadres · {v0} €\nProfessions intermédiaires · {v1} €\nOuvriers · {v2} €\nEmployés · {v3} €\n\nDans votre métier, les primes font-elles une grosse différence sur le net en fin de mois ?",
+    "heading": "Salaires moyens dans le privé",
+    "caption": "Net mensuel avant impôt • équivalent temps plein",
+    "values": [
+      4711,
+      2681,
+      2092,
+      1979
+    ],
+    "labels": [
+      "Cadres",
+      "Professions intermédiaires",
+      "Ouvriers",
+      "Employés"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N18",
+    "id": "N18",
+    "title": "Trois fonctions publiques",
+    "category": "Salaires",
+    "source": "P",
+    "table": "tableau des niveaux",
+    "method": "3 020 − 2 320. Montants publiés arrondis à la dizaine. Ne pas moyenner les trois versants à poids égaux.",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "700 € nets par mois séparent les salaires moyens de la fonction publique d’État et de la territoriale.\n\nEn 2024, l’Insee relevait {v0} € dans la fonction publique d’État, {v1} € à l’hôpital et {v2} € dans la territoriale. Tous versants réunis, la moyenne était de 2 740 € nets par mois.\n\nLes montants sont ramenés à un temps plein, avant impôt, en France hors Mayotte. La répartition des métiers diffère beaucoup. Un agent qui passe d’une mairie à un ministère ne gagne pas automatiquement 700 € de plus.",
+    "heading": "Salaires moyens dans le public",
+    "caption": "Net mensuel avant impôt • équivalent temps plein",
+    "values": [
+      3020,
+      2900,
+      2320
+    ],
+    "labels": [
+      "État",
+      "Hospitalière",
+      "Territoriale"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N19",
+    "id": "N19",
+    "title": "Qui emprunte le plus souvent ?",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "1 • texte et aucun crédit",
+    "method": "100 − 43 et 100 − 73. Déciles de niveau de vie. Revenus déclaré et disponible ≥ 0. Détention de crédit, pas dette positive exigée.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Les ménages les plus aisés ont plus souvent un crédit en cours que les plus modestes.\n\nEn France hors Mayotte, début 2024, {v1} % des ménages parmi les 10 % les plus aisés avaient un crédit en cours, contre {v0} % parmi les 10 % les plus modestes, selon l’Insee.\n\nPour emprunter, il faut aussi pouvoir convaincre une banque qu’on remboursera. Et quand on n’a aucun crédit, la statistique ne dit pas si on a payé comptant, renoncé à un achat ou essuyé un refus.",
+    "heading": "Qui rembourse un crédit ?",
+    "caption": "Ménages avec crédit en cours par niveau de vie",
+    "values": [
+      27,
+      57
+    ],
+    "labels": [
+      "Les 10 % les plus modestes",
+      "Les 10 % les plus aisés"
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "N20",
+    "id": "N20",
+    "title": "La fortune professionnelle",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "4 • au-dessus de P99 et ensemble",
+    "method": "36 + 34 + 27 + 3 = 100. Groupe classé sur le brut. Parts agrégées du groupe, pas la part détenue dans le total national.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Chez les 1 % de ménages les mieux dotés, les biens professionnels pèsent plus lourd que l’immobilier.\n\nSur 100 € de patrimoine brut dans ce groupe, l’Insee compte {v0} € de biens professionnels, {v1} € d’immobilier, {v2} € de placements financiers et 3 € d’autres biens.\n\nPour l’ensemble des ménages, la pierre pèse 61 € sur 100.\n\nQuand on compare son patrimoine à celui d’un entrepreneur, mieux vaut donc savoir si la valeur de son entreprise est comprise dans le total.\n\nFrance hors Mayotte, début 2024.",
+    "heading": "La fortune des 1 % les mieux dotés",
+    "caption": "Sur 100 € de patrimoine brut de ces ménages",
+    "values": [
+      36,
+      34,
+      27,
+      3
+    ],
+    "labels": [
+      "Biens professionnels",
+      "Immobilier",
+      "Financier",
+      "Autres biens"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N21",
+    "id": "N21",
+    "title": "Un demi-point de taux",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "sensibilité à taux fixe",
+    "method": "Même formule que N06, 300 × (1 583,510521 − 1 501,870711) = 24 491,94 €. Pas de remboursement anticipé ni de TAEG. Repère distinct, Banque de France, octobre 2026, nouveaux crédits habitat hors renégociations toutes durées à 3,37 % hors assurance et frais. Aucun barème par durée.",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "Emprunter 300 000 € sur 25 ans avec un demi-point de taux en plus, ça coûte combien par mois ?\n\nPrenons deux taux fixes fictifs, hors assurance et frais, avec exactement la même durée et le même montant emprunté.\n\nÀ 3,5 %, la mensualité est de {v0} €.\nÀ 4 %, elle passe à {v2} €.\n\nL’écart tourne autour de 82 € par mois. Sur les 300 mensualités, cela représente environ 24 492 € d’intérêts supplémentaires si vous allez au bout du prêt.\n\nQu’avez-vous réussi à négocier en priorité, le taux, les frais ou l’assurance ?",
+    "heading": "Le prix d’un demi-point de taux",
+    "caption": "300 000 € sur 25 ans • taux nominal annuel",
+    "values": [
+      [
+        "3,5 %",
+        1502,
+        150561
+      ],
+      [
+        "4 %",
+        1584,
+        175053
+      ]
+    ],
+    "labels": [],
+    "unit": "€"
+  },
+  {
+    "code": "N22",
+    "id": "N22",
+    "title": "Un apport à deux",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "épargne constante",
+    "method": "600m + 2 000⌊m/12⌋ ≥ 30 000. À 39 mois 29 400 €, à 40 mois 30 000 €. Objectif choisi, aucun minimum bancaire supposé.",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "💰 Pour réunir 40 000 € d’apport à deux, combien de temps peut-on gagner en mettant aussi ses primes de côté ?\n\nAu 1ᵉʳ janvier, vous avez déjà 10 000 € à deux et chacun met 300 € de côté par mois. Sans intérêts, il vous faut {v0} mois pour réunir les 30 000 € manquants, soit 4 ans et 2 mois.\n\nAvec 2 000 € de primes pour le couple chaque fin décembre, vous passez le cap à la fin du {v1}ᵉ mois. Vous gagnez dix mois.\n\nSi vous avez acheté à deux, vous mettiez autant de côté l’un que l’autre ou chacun en fonction de son salaire ?",
+    "heading": "40 000 € d’apport à deux",
+    "caption": "10 000 € au 1ᵉʳ janvier • 600 € par mois en tout",
+    "values": [
+      50,
+      40
+    ],
+    "labels": [
+      "Sans prime",
+      "Avec 2 000 € par an en plus"
+    ],
+    "unit": "mois"
+  },
+  {
+    "code": "N23",
+    "id": "N23",
+    "title": "Le remplacement du mobilier",
+    "category": "Quotidien",
+    "source": "X",
+    "table": "sexe • total 2025",
+    "method": "18,2 % colonne J. Le délai d’un mois est une mise en situation, absent de l’enquête.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Votre canapé est usé. Est-ce que vous pourriez le remplacer ce mois-ci sans attendre une rentrée d’argent ?\n\nL’Insee pose une question plus large sur la possibilité de changer les meubles usés ou abîmés. Début 2025, en France métropolitaine, {v0} % des personnes déclaraient ne pas en avoir les moyens.\n\nC’est le genre d’achat qu’on peut parfois repousser. Vous prévoyez un budget pour renouveler ce qui s’use ou vous piochez au besoin dans votre épargne de précaution ?",
+    "heading": "Remplacer les meubles usés",
+    "caption": "Part des personnes qui déclarent manquer de moyens",
+    "values": [
+      18.2
+    ],
+    "labels": [
+      "ne peuvent pas financer cet achat"
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "N24",
+    "id": "N24",
+    "title": "Le seuil de pauvreté en famille",
+    "category": "Quotidien",
+    "source": "V",
+    "table": "3 • seuil à 60 %",
+    "method": "Montants mensuels publiés par Insee • 2 005 + 401 ≈ 2 406 €. Seuil relatif, pas un barème d’aide.",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Comment peut-on vivre sous le seuil de pauvreté avec 2 300 € par mois ?\n\nEn 2024, en France métropolitaine, le seuil était de {v0} € par mois pour une personne seule, selon l’Insee. Pour un couple, il passait à {v1} €. Ajoutez 401 € pour un enfant de moins de 14 ans.\n\nAvec 2 300 € de revenu disponible pour ces trois personnes, prestations comprises et impôts directs déduits, la famille se trouvait donc sous le seuil d’environ {v2} €.",
+    "heading": "Le seuil mensuel de pauvreté",
+    "caption": "Revenu disponible du foyer • enfant de moins de 14 ans",
+    "values": [
+      1337,
+      2005,
+      2406
+    ],
+    "labels": [
+      "Personne seule",
+      "Couple",
+      "Couple et un enfant ≈"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N25",
+    "id": "N25",
+    "title": "Les logements transmis",
+    "category": "Patrimoine",
+    "source": "T",
+    "table": "1 • motifs",
+    "method": "443 000 + 76 000 = 519 000. Avec donations, 702 000. Logements, pas personnes. Moyennes annuelles arrondies.",
+    "period": "2018–2023",
+    "area": "France hors Alsace, Moselle et Mayotte",
+    "status": "Édition citée",
+    "text": "Quand un logement ancien change de propriétaire, il n’y a pas toujours de panneau « À vendre » devant la porte.\n\nEntre 2018 et 2023, l’Insee recense en moyenne 519 000 logements anciens transmis chaque année par succession et {v2} par donation, en France hors Alsace, Moselle et Mayotte.\n\nSur les 519 000 logements hérités, {v1} ont aussi été vendus dans l’année. Si vous héritez d’un appartement avec vos frères et sœurs et que vous le revendez aussitôt, il figure dans les deux histoires.",
+    "heading": "Transmission de logements anciens",
+    "caption": "Nombre moyen de logements anciens par an",
+    "values": [
+      443000,
+      76000,
+      183000
+    ],
+    "labels": [
+      "Succession seule",
+      "Succession et vente",
+      "Donation"
+    ],
+    "unit": ""
+  },
+  {
+    "code": "N26",
+    "id": "N26",
+    "title": "Le patrimoine des agriculteurs",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "3c • profession",
+    "method": "Médiane brute de catégorie, aucune estimation du revenu ni des dettes. Inclut actifs possédés, pas loués à un tiers par l’exploitant en tant que preneur.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Le patrimoine brut médian des ménages d’agriculteurs dépasse 900 000 €. Qu’est-ce que l’Insee met dans ce chiffre ?\n\nLes terres et le matériel agricole que le ménage possède pour son activité comptent, tout comme le logement et les placements. Les emprunts, eux, n’ont pas encore été retirés.\n\nDébut 2024, en France hors Mayotte, la médiane atteignait {v0} € pour les ménages dont la personne qui apporte le plus de revenus était agricultrice.\n\nCombien restait-il sur le compte à la fin du mois ? Ce tableau ne le dit pas.",
+    "heading": "Le patrimoine des ménages agricoles",
+    "caption": "Médiane brute • personne de référence agricultrice",
+    "values": [
+      903100
+    ],
+    "labels": [
+      "par ménage, biens professionnels inclus"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N27",
+    "id": "N27",
+    "title": "Les revenus des indépendants",
+    "category": "Salaires",
+    "source": "I",
+    "table": "distribution du revenu d’activité • 2022",
+    "method": "33 180 ÷ 16 610 ≈ 2. Activité non salariée majoritaire en revenu, pas chiffre d’affaires ni EQTP. Millésime historique du panel.",
+    "period": "2022",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Chez les personnes qui travaillent surtout à leur compte, la moyenne des revenus d’activité frôle le double de la médiane.\n\nDans le panel de l’Insee de 2022, en France hors Mayotte, la moyenne atteignait {v1} € sur l’année. Pourtant, la moitié de ces travailleurs avaient perçu moins de {v0} €.\n\nL’Insee additionne les revenus de toutes leurs activités, y compris un éventuel emploi salarié à côté. Une activité exercée quelques mois compte aussi.",
+    "heading": "Travailler surtout à son compte",
+    "caption": "Revenu annuel de toutes les activités, durée réelle",
+    "values": [
+      16610,
+      33180
+    ],
+    "labels": [
+      "Médiane",
+      "Moyenne"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N28",
+    "id": "N28",
+    "title": "Compléter sa retraite",
+    "category": "Retraite",
+    "source": "M",
+    "table": "retraits sans rendement",
+    "method": "100 000 / 500, / 240, / 300. Moyennes arrondies, ajuster le dernier retrait. Aucune rente garantie.",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "Avec 100 000 € à la retraite, combien de temps pouvez-vous vous verser {v0} € par mois ?\n\nSi le capital ne rapporte rien, vous pouvez faire 200 retraits de {v0} €. Ça tient 16 ans et 8 mois.\n\nPour étaler la même somme sur 20 ans, le complément tombe à environ {v1} € par mois. Sur 25 ans, à {v2} €.\n\nCe calcul suppose qu’on dépense tout le capital, sans frais ni impôts. Les retraits restent fixes en euros, même si les prix montent.\n\nVous préféreriez profiter davantage des premières années ou garder une réserve plus longtemps ?",
+    "heading": "100 000 € pour la retraite",
+    "caption": "Retrait mensuel pour épuiser le capital • sans rendement",
+    "values": [
+      500,
+      417,
+      333
+    ],
+    "labels": [
+      "16 ans et 8 mois",
+      "20 ans ≈",
+      "25 ans ≈"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N29",
+    "id": "N29",
+    "title": "Vivre seul et se loger",
+    "category": "Immobilier",
+    "source": "L",
+    "table": "4 • moins de 65 ans",
+    "method": "24,5 − 14,6 = 9,9 points. Utiliser les ratios publiés, montants arrondis. Pas d’économie causale de mise en couple.",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Quand on vit seul, on dépense en moyenne moins pour se loger qu’un couple sans enfant. Pourtant, le logement prend une plus grosse part du budget.\n\nDébut 2024, en France hors Mayotte, l’Insee estimait la dépense annuelle moyenne après aides à 7 200 € pour une personne seule, contre 9 100 € pour un couple sans enfant.\n\nRapportée aux revenus de chaque groupe, la dépense représentait {v0} % pour les personnes seules et {v1} % pour les couples.\n\nCes chiffres concernent les ménages dont la personne de référence avait moins de 65 ans. Ils incluent propriétaires et locataires.",
+    "heading": "Le logement seul ou à deux",
+    "caption": "Après aides • personne de référence de moins de 65 ans",
+    "values": [
+      24.5,
+      14.6
+    ],
+    "labels": [
+      "Personne seule",
+      "Couple sans enfant"
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "N30",
+    "id": "N30",
+    "title": "L’écart de salaire selon le rang",
+    "category": "Salaires",
+    "source": "S",
+    "table": "4 • femmes et hommes",
+    "method": "D9 H − F et D5 H − F. Ne mesure ni l’écart à poste identique ni la discrimination.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Entre femmes et hommes dans le privé, l’écart de salaire est de {v0} € au milieu du classement. Et à l’entrée des 10 % les mieux payés ?\n\nEn France en 2025, le seuil atteignait 4 028 € nets par mois chez les femmes et 4 737 € chez les hommes. Soit {v1} € d’écart, contre {v0} € entre les deux médianes de 2 128 € et 2 328 €.\n\nL’Insee ramène les salaires à un temps plein, avant impôt sur le revenu. On compare deux répartitions qui regroupent des métiers et des niveaux de responsabilité différents.",
+    "heading": "Salaires du privé Quel écart ?",
+    "caption": "Hommes moins femmes • net mensuel en EQTP",
+    "values": [
+      200,
+      709
+    ],
+    "labels": [
+      "À la médiane",
+      "Seuil des 10 % les mieux payés"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N31",
+    "id": "N31",
+    "title": "Le montant moyen sur un PEA",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Composition au 31 décembre • encours titres moyen",
+    "method": "7 293 637 PEA, distincts des PEA-PME. Moyenne publiée, enquête extrapolée. Cas fictif 18 000 − 2 000. Ne pas diviser par le nombre de comptes-titres seuls.",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "📈 Combien y a-t-il en moyenne sur un PEA ? Fin 2025, la Banque de France comptait {v0} € de titres par plan.\n\nSi votre application affiche 18 000 € dont 2 000 € en espèces en attente d’investissement, le montant à comparer est de 16 000 €.\n\nAvec 16 000 € de titres, vous êtes sous la moyenne. Mais où vous situez-vous parmi les 7,3 millions de PEA recensés, hors PEA-PME ?\n\nPour savoir si vous êtes dans la moitié du haut ou celle du bas, il faudrait la médiane. Elle ne figure pas dans le tableau de la Banque de France.",
+    "heading": "Quelle somme en titres par PEA ?",
+    "caption": "Encours moyen par plan • hors espèces et PEA-PME",
+    "values": [
+      17343
+    ],
+    "labels": [
+      "de titres par plan • 7,3 millions de PEA"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "N32",
+    "id": "N32",
+    "title": "Les transactions sur ETF",
+    "category": "Épargne",
+    "source": "F",
+    "table": "transactions déclarées • premier semestre",
+    "method": "Variations AMF sur S1 2025, +69 % ETF et +28 % actions. Déclarations reçues et instruments couverts, pas tout le marché mondial. Un ordre peut avoir plusieurs exécutions.",
+    "period": "S1 2026",
+    "area": "France et UE • champ AMF",
+    "status": "Édition citée",
+    "text": "Les transactions sur ETF ont bondi de 69 % en un an dans les chiffres de l’AMF. Faut-il en déduire qu’il y a 69 % d’investisseurs en plus ?\n\nAu premier semestre 2026, l’Autorité des marchés financiers a recensé {v1} millions de transactions de particuliers sur ces fonds cotés dans son périmètre de suivi, contre {v0} millions sur les actions cotées dans l’Union européenne.\n\nSi vous achetez une part du même ETF chaque mois, en une seule transaction, vous apparaissez déjà six fois dans le total du semestre.",
+    "heading": "Transactions des particuliers",
+    "caption": "Transactions déclarées à l’AMF en millions",
+    "values": [
+      36,
+      11.8
+    ],
+    "labels": [
+      "Actions cotées dans l’UE",
+      "ETF (fonds cotés)"
+    ],
+    "unit": "M"
+  },
+  {
+    "code": "P01",
+    "id": "P01",
+    "title": "Brut et net sur une même paie",
+    "category": "Salaires",
+    "source": "S",
+    "table": "1 ensemble",
+    "method": "1 ensemble",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💶 Sur une fiche de paie à {v0} € bruts, que reste-t-il avant le prélèvement à la source ?\n\nDans le privé en France, l’Insee relevait en 2025 une moyenne de {v0} € bruts pour {v1} € nets par mois, en équivalent temps plein.\n\nÇa fait 896 € d’écart entre les deux moyennes. Selon votre statut et les cotisations sur votre fiche de paie, vous pouvez très bien obtenir un autre net avec ce même brut.",
+    "heading": "Du brut au net",
+    "caption": "Salaire mensuel moyen du privé en équivalent temps plein",
+    "labels": [
+      "Brut",
+      "Net"
+    ],
+    "values": [
+      3693.0,
+      2797.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P02",
+    "id": "P02",
+    "title": "La tranche de salaire la plus fréquente",
+    "category": "Salaires",
+    "source": "S",
+    "table": "3 tranches fermées de 100 € • milliers d’EQTP",
+    "method": "3 tranches fermées de 100 € • milliers d’EQTP",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Dans quelle tranche de 100 € trouve-t-on le plus de salaires dans le privé en France ?\n\nEntre 1 700 et 1 800 € nets par mois en 2025, d’après l’Insee. On y trouve près de 1,17 million d’équivalents temps plein.\n\nLa médiane, elle, se situe à 2 238 €. Le salaire qui coupe le classement en deux peut donc se trouver assez loin de la tranche la plus fréquentée. Les montants sont avant impôt sur le revenu.",
+    "heading": "Où se concentrent les salaires ?",
+    "caption": "Net mensuel dans le privé • milliers d’équivalents temps plein",
+    "labels": [
+      "1 500 à 1 600 €",
+      "1 600 à 1 700 €",
+      "1 700 à 1 800 €",
+      "1 800 à 1 900 €",
+      "1 900 à 2 000 €"
+    ],
+    "values": [
+      932.0,
+      1055.0,
+      1168.0,
+      1141.0,
+      1068.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P03",
+    "id": "P03",
+    "title": "Rester chez le même employeur",
+    "category": "Salaires",
+    "source": "S",
+    "table": "Figure 1 • variation de la rémunération moyenne des personnes en place et du salaire net moyen en euros constants",
+    "method": "1 RMPP nette et ensemble • euros constants",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Votre salaire peut augmenter plus vite que le salaire moyen, même sans changer d’entreprise.\n\nEn 2025, dans le privé en France, le salaire net moyen a progressé de {v0} % une fois l’inflation déduite. Pour les salariés restés chez le même employeur les deux années entières sans changer de durée de travail, la hausse moyenne atteint {v1} %.\n\nLes départs et les embauches modifient aussi la moyenne générale. Les deux calculs de l’Insee sont en équivalent temps plein.",
+    "heading": "La hausse des salaires réels",
+    "caption": "Net moyen du privé en EQTP • sur un an, à prix constants",
+    "labels": [
+      "Ensemble",
+      "Salariés en place"
+    ],
+    "values": [
+      1.5,
+      2.8
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P04",
+    "id": "P04",
+    "title": "Salaire médian du privé depuis 1996",
+    "category": "Salaires",
+    "source": "S",
+    "table": "5 • ligne Médiane, indice 100 en 1996",
+    "method": "Variation relative sur les valeurs de la série publiée, sans extrapolation.",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "",
+    "heading": "Salaire médian du privé",
+    "caption": "Net en équivalent temps plein • euros constants",
+    "years": [
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "values": [
+      [
+        100.0,
+        100.7,
+        101.7,
+        102.5,
+        102.2,
+        102.7,
+        103.3,
+        103.4,
+        103.2,
+        104.3,
+        104.3,
+        105.5,
+        106.1,
+        108.2,
+        108.6,
+        108.9,
+        108.2,
+        108.2,
+        108.3,
+        109.1,
+        109.6,
+        110.5,
+        110.6,
+        113.4,
+        116.2,
+        114.2,
+        112.4,
+        111.8,
+        112.7,
+        114.1
+      ]
+    ],
+    "labels": [
+      "Salaire médian du privé"
+    ],
+    "unit": "indice"
+  },
+  {
+    "code": "P05",
+    "id": "P05",
+    "title": "Salaire à temps égal ou revenu annuel ?",
+    "category": "Salaires",
+    "source": "7457170",
+    "table": "Écart de revenu salarial et salaire net EQTP • privé 2023",
+    "method": "Écarts femmes-hommes • privé 2023",
+    "period": "2023",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "{v0} % ou {v1} % d’écart entre femmes et hommes dans le privé ? Les deux chiffres viennent de l’Insee.\n\nEn 2023, en France, les femmes gagnaient en moyenne {v0} % de moins que les hommes en équivalent temps plein. Quand on additionne les salaires réellement touchés sur l’année, l’écart atteint {v1} %.\n\nUn contrat de six mois ou un temps partiel pèse alors de tout son poids dans le calcul.",
+    "heading": "L’écart de rémunération",
+    "caption": "Écart moyen en défaveur des femmes dans le privé",
+    "labels": [
+      "Salaire en EQTP",
+      "Revenu salarial annuel"
+    ],
+    "values": [
+      14.2,
+      22.2
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P06",
+    "id": "P06",
+    "title": "Décrocher son diplôme à la dernière étape",
+    "category": "Salaires",
+    "source": "9003866",
+    "table": "3 ensemble • jeunes entrés en 6e en 2007",
+    "method": "3 ensemble • jeunes entrés en 6e en 2007",
+    "period": "2023",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "200 € nets par mois séparent deux groupes de jeunes qui ont tenté un diplôme.\n\nL’Insee a suivi des élèves entrés en sixième en 2007 en France hors Mayotte. Parmi ceux qui avaient un emploi salarié en 2023, ceux qui avaient décroché le diplôme le plus élevé qu’ils avaient tenté gagnaient en moyenne {v0} € par mois. Ceux qui avaient abandonné en dernière année touchaient {v1} €.\n\nUne fois prises en compte les différences de profil étudiées, l’écart estimé passe de 11 % à 3 %.",
+    "heading": "Aller au bout du diplôme",
+    "caption": "Salaire net mensuel moyen en 2023 • cohorte de 6ᵉ de 2007",
+    "labels": [
+      "Diplôme obtenu",
+      "Abandon en dernière année"
+    ],
+    "values": [
+      2020.0,
+      1820.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P07",
+    "id": "P07",
+    "title": "Le Smic horaire brut depuis 2000",
+    "category": "Salaires",
+    "source": "1375188",
+    "table": "Figure 4 • A5:B30",
+    "method": "Variation relative sur les valeurs de la série publiée, sans extrapolation.",
+    "period": "Dates d’effet jusqu’au 01/12/2026",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "",
+    "heading": "Le Smic horaire brut",
+    "caption": "Moyennes annuelles • euros courants",
+    "years": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "values": [
+      [
+        6.31,
+        6.54,
+        6.75,
+        7.01,
+        7.4,
+        7.82,
+        8.15,
+        8.36,
+        8.61,
+        8.77,
+        8.86,
+        9.02,
+        9.31,
+        9.43,
+        9.53,
+        9.61,
+        9.67,
+        9.76,
+        9.88,
+        10.03,
+        10.15,
+        10.31,
+        10.85,
+        11.44,
+        11.69,
+        11.88
+      ]
+    ],
+    "labels": [
+      "Le Smic horaire brut"
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P08",
+    "id": "P08",
+    "title": "Les indépendants à revenu nul ou déficitaire",
+    "category": "Salaires",
+    "source": "9013403",
+    "table": "1 revenus nuls ou déficitaires • hors micro",
+    "method": "1 revenus nuls ou déficitaires • hors micro",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Près d’un indépendant sur dix n’a dégagé aucun revenu positif de son activité en 2024.\n\nEn France hors Mayotte, l’Insee compte {v0} % de revenus nuls ou déficitaires chez les non-salariés hors agriculture et micro-entreprises.\n\nC’est un détail à connaître quand on lit la moyenne de 4 150 € par mois pour ce groupe. Dans ce calcul, une perte de 5 000 € sur l’année est ramenée à zéro.",
+    "heading": "Travailler à son compte",
+    "caption": "Revenus nuls ou déficitaires • hors micro et agriculture",
+    "labels": [
+      "Ensemble",
+      "Gérants majoritaires",
+      "Entrepreneurs individuels"
+    ],
+    "values": [
+      9.6,
+      12.7,
+      6.5
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P09",
+    "id": "P09",
+    "title": "Micro-entreprise et activité classique",
+    "category": "Salaires",
+    "source": "9013403",
+    "table": "1 moyennes mensuelles • activité non salariée",
+    "method": "1 moyennes mensuelles • activité non salariée",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "{v1} € par mois en moyenne pour les micro-entrepreneurs. Peut-on vraiment en vivre ?\n\nCe chiffre de l’Insee porte sur le revenu de leur activité indépendante en 2024, en France hors Mayotte et hors agriculture. Certains ont aussi un salaire à côté.\n\nChez les autres indépendants, la moyenne atteignait {v0} €, déficits ramenés à zéro. Changer de statut à activité identique ne multiplie évidemment pas les recettes par six.",
+    "heading": "Les revenus à leur compte",
+    "caption": "Revenu mensuel moyen • hors agriculture",
+    "labels": [
+      "Hors micro",
+      "Micro-entrepreneurs"
+    ],
+    "values": [
+      4150.0,
+      680.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P10",
+    "id": "P10",
+    "title": "Cinq métiers à leur compte • revenus moyens",
+    "category": "Salaires",
+    "source": "2381330",
+    "table": "Tableau 1 • revenus mensuels moyens hors micro, sélection de professions",
+    "method": "Tableau 1 • revenus mensuels moyens hors micro, sélection de professions",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🩺 Médecins et dentistes à leur compte, vétérinaires, chauffeurs de taxi… combien gagnent-ils en moyenne ?\n\nEn France hors Mayotte, en 2024, l’Insee relevait par mois, hors micro-entrepreneurs 👇\n\nMédecins et dentistes · {v0} €\nVétérinaires · {v1} €\nProfessions paramédicales et sages-femmes · {v2} €\nCoiffure et soins de beauté · {v3} €\nTaxis et VTC · {v4} €\n\nIl s’agit des revenus d’activité indépendante de ces cinq groupes. Les heures travaillées peuvent varier considérablement d’un métier à l’autre.",
+    "heading": "Les indépendants à la loupe",
+    "caption": "Revenu mensuel moyen des non-salariés hors micro",
+    "labels": [
+      "Médecins et dentistes",
+      "Vétérinaires",
+      "Paramédical et sages-femmes",
+      "Coiffure et beauté",
+      "Taxis et VTC"
+    ],
+    "values": [
+      10180.0,
+      6370.0,
+      3890.0,
+      1690.0,
+      1540.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P11",
+    "id": "P11",
+    "title": "Les métiers où la micro-entreprise domine",
+    "category": "Salaires",
+    "source": "2381330",
+    "table": "Tableau 1 • part des micro-entrepreneurs dans les effectifs",
+    "method": "Tableau 1 • part des micro-entrepreneurs dans les effectifs",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Vendre sur Internet ou tenir une boutique, ça change aussi le statut sous lequel on se lance.\n\nFin 2024, parmi les indépendants du commerce de détail hors magasin, {v0} % étaient micro-entrepreneurs, contre {v1} % dans le commerce de détail en magasin, selon l’Insee en France hors Mayotte.\n\nLe premier groupe inclut aussi les marchés. Et une boutique qui réalise dix fois plus de ventes ne pèse pas plus dans ce décompte.",
+    "heading": "Le statut micro par activité",
+    "caption": "Part des indépendants en micro-entreprise",
+    "labels": [
+      "Vente hors magasin",
+      "Commerce en magasin"
+    ],
+    "values": [
+      81.5,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P12",
+    "id": "P12",
+    "title": "Fonctionnaires et autres agents de l’État",
+    "category": "Salaires",
+    "source": "P",
+    "table": "Dispersion • fonction publique d’État, médianes",
+    "method": "Dispersion • fonction publique d’État, médianes",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Dans la fonction publique d’État, il y a 840 € nets par mois d’écart entre le salaire médian des fonctionnaires et celui des autres agents.\n\nEn 2024, la moitié des fonctionnaires gagnaient moins de {v0} € nets par mois, contre un seuil de {v1} € pour les non-fonctionnaires.\n\nL’Insee compare ici les salaires en équivalent temps plein avant impôt, en France hors Mayotte. Les emplois occupés diffèrent aussi selon le statut.",
+    "heading": "Travailler pour l’État",
+    "caption": "Salaire net mensuel médian en EQTP • État",
+    "labels": [
+      "Fonctionnaires",
+      "Non-fonctionnaires"
+    ],
+    "values": [
+      3050.0,
+      2210.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P13",
+    "id": "P13",
+    "title": "L’éventail des salaires des fonctionnaires",
+    "category": "Salaires",
+    "source": "P",
+    "table": "Dispersion • État, D9/D1 publié",
+    "method": "Dispersion • État, D9/D1 publié",
+    "period": "2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Chez les fonctionnaires d’État de catégorie A, on passe presque du simple au double entre les deux extrémités de l’échelle des salaires.\n\nEn 2024, les 10 % les moins payés gagnaient moins de 2 430 € nets par mois. Les 10 % les mieux payés dépassaient 4 900 €.\n\nLe rapport entre ces seuils tombe à {v2} en catégorie C, selon l’Insee. France hors Mayotte, en équivalent temps plein avant impôt.",
+    "heading": "L’éventail des salaires",
+    "caption": "Fonctionnaires d’État • rapport D9/D1 du salaire net EQTP",
+    "labels": [
+      "Catégorie A",
+      "Catégorie B",
+      "Catégorie C"
+    ],
+    "values": [
+      2.0,
+      1.7,
+      1.5
+    ],
+    "unit": "×"
+  },
+  {
+    "code": "P14",
+    "id": "P14",
+    "title": "Ce qu’achète une heure de travail en Europe",
+    "category": "Salaires",
+    "source": "7457170",
+    "table": "Salaire horaire 2022 • standard de pouvoir d’achat",
+    "method": "Salaire horaire 2022 • standard de pouvoir d’achat",
+    "period": "2022",
+    "area": "Union européenne",
+    "status": "Édition citée",
+    "text": "En 2022, une heure de travail rapportait en moyenne 22,20 € bruts en Allemagne et 20,10 € en France. Mais avec ces montants, achetait-on autant de choses ?\n\nEn tenant compte des différences de prix, Eurostat obtient {v0} unités de pouvoir d’achat en Allemagne et {v1} en France. L’écart se resserre.\n\nLa comparaison reprise par l’Insee porte sur les entreprises d’au moins dix salariés, hors agriculture et administrations publiques.",
+    "heading": "Une heure de travail en Europe",
+    "caption": "Salaire brut horaire moyen • standard de pouvoir d’achat",
+    "labels": [
+      "Allemagne",
+      "France",
+      "Espagne"
+    ],
+    "values": [
+      19.9,
+      18.5,
+      14.4
+    ],
+    "unit": "SPA"
+  },
+  {
+    "code": "P15",
+    "id": "P15",
+    "title": "Les femmes au sommet de l’échelle des salaires",
+    "category": "Salaires",
+    "source": "7457170",
+    "table": "Part de femmes par centième de salaire • 2024",
+    "method": "Part de femmes par centième de salaire • 2024",
+    "period": "2024",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Tout en haut de l’échelle des salaires du privé, à peine un emploi sur quatre est occupé par une femme.\n\nEn France en 2024, l’Insee a rangé les emplois selon leur rémunération en équivalent temps plein. À l’échelon 99, tout en haut du classement, la part des femmes était de {v2} %.\n\nCe classement montre qui occupe les emplois les mieux rémunérés. Il faudrait comparer les mêmes postes pour mesurer un écart de salaire à travail égal.",
+    "heading": "Les femmes dans le privé",
+    "caption": "Part des femmes par centième de salaire en EQTP",
+    "labels": [
+      "5ᵉ centième",
+      "96ᵉ centième",
+      "Dernier centième"
+    ],
+    "values": [
+      53.6,
+      31.6,
+      24.1
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P16",
+    "id": "P16",
+    "title": "Mobilité en fin de carrière",
+    "category": "Salaires",
+    "source": "9041706",
+    "table": "Résumé • salariés du privé dans la même entreprise un an après",
+    "method": "Résumé • salariés du privé dans la même entreprise un an après",
+    "period": "2021–2022",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Changer d’entreprise pour négocier une hausse de salaire, l’avez-vous tenté en fin de carrière ?\n\nEntre 2021 et 2022 en France hors Mayotte, {v1} % des salariés du privé de 55 à 59 ans sont restés dans la même entreprise, contre {v0} % des 30 à 35 ans.\n\nOn peut changer de métier et obtenir une belle augmentation sans changer d’employeur. Et parmi ceux qui partent, tous n’ont pas choisi de le faire.",
+    "heading": "Rester chez le même employeur",
+    "caption": "Part des salariés du privé sur un an",
+    "labels": [
+      "30 à 35 ans",
+      "55 à 59 ans"
+    ],
+    "values": [
+      73.4,
+      85.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P17",
+    "id": "P17",
+    "title": "Gagner moins qu’un Smic sur l’année",
+    "category": "Salaires",
+    "source": "7645563",
+    "table": "Introduction et figure 1 • revenu d’activité annuel mensualisé",
+    "method": "Introduction et figure 1 • revenu d’activité annuel mensualisé",
+    "period": "2019",
+    "area": "Auvergne-Rhône-Alpes",
+    "status": "Édition citée",
+    "text": "Comment peut-on travailler et toucher moins qu’un Smic sur l’année ?\n\nEn Auvergne-Rhône-Alpes en 2019, {v0} % des actifs en emploi avaient perçu moins de 1 200 € nets par mois en moyenne, soit à peu près le Smic de l’époque, selon l’Insee.\n\nPrenez une personne payée 1 800 € nets pendant sept mois, sans autre revenu d’activité. Sur douze mois, ça donne 1 050 € par mois.",
+    "heading": "Moins que le Smic sur l’année",
+    "caption": "Revenu d’activité moyen inférieur à 1 200 € nets par mois",
+    "labels": [
+      "Part des actifs en emploi"
+    ],
+    "values": [
+      22.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P18",
+    "id": "P18",
+    "title": "Les neuf seuils du patrimoine net",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "1 • D1 à D9 nets",
+    "method": "1 • D1 à D9 nets",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "💰 Avec 100 000 € de patrimoine net, où se situe votre ménage ?\n\nDébut 2024, en France hors Mayotte, 40 % des ménages possédaient moins de {v3} € et la moitié moins de {v4} €, selon l’Insee. Avec 100 000 €, vous vous situiez entre ces deux seuils.\n\nPour faire vos comptes, additionnez vos biens et vos placements, y compris votre logement s’il vous appartient, puis retirez ce qu’il vous reste à rembourser.",
+    "heading": "Le patrimoine net en France",
+    "caption": "Patrimoine du ménage après déduction des dettes",
+    "labels": [
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %"
+    ],
+    "values": [
+      4600.0,
+      13200.0,
+      34100.0,
+      77900.0,
+      148100.0,
+      224200.0,
+      317400.0,
+      457900.0,
+      750400.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P19",
+    "id": "P19",
+    "title": "Quelle part du patrimoine les dettes représentent-elles ?",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "4 • emprunts rapportés au patrimoine brut, valeur absolue",
+    "method": "4 • emprunts rapportés au patrimoine brut, valeur absolue",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Deux ménages qui possèdent chacun 250 000 € de biens peuvent avoir des patrimoines nets très différents.\n\nDans la tranche de patrimoine brut qui va de 205 100 € à 283 200 €, les emprunts représentaient au total {v1} € pour 100 € de biens début 2024, selon l’Insee en France hors Mayotte.\n\nUn ménage sans dette et un couple qui vient de signer son prêt peuvent se retrouver dans la même tranche. Les {v1} € décrivent le groupe entier.",
+    "heading": "Quelle part reste à payer ?",
+    "caption": "Emprunts / patrimoine brut des ménages par tranche",
+    "labels": [
+      "De D4 à D5",
+      "De D5 à D6",
+      "Au-dessus de D9"
+    ],
+    "values": [
+      18.0,
+      21.0,
+      11.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P20",
+    "id": "P20",
+    "title": "Où la pierre devient-elle majoritaire ?",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "4 • part immobilière par dixième de patrimoine brut",
+    "method": "4 • part immobilière par dixième de patrimoine brut",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "À quel endroit du classement des patrimoines l’immobilier prend-il plus de la moitié de la place ?\n\nDès le cinquième groupe quand on classe les ménages en dix groupes égaux, du moins au plus fortuné. Entre 112 100 € et 205 100 € de patrimoine brut, la pierre pèse {v2} % du total, contre {v1} % dans la tranche juste en dessous.\n\nL’Insee compte ici les biens avant de déduire les crédits, en France hors Mayotte début 2024.",
+    "heading": "Quand la pierre domine",
+    "caption": "Part immobilière par dixième de patrimoine brut",
+    "labels": [
+      "3ᵉ dixième",
+      "4ᵉ dixième",
+      "5ᵉ dixième",
+      "6ᵉ dixième"
+    ],
+    "values": [
+      2.0,
+      27.0,
+      67.0,
+      75.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P21",
+    "id": "P21",
+    "title": "La concentration des seuls placements financiers",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "Encadré répartition • classement propre à chaque actif",
+    "method": "Encadré répartition • classement propre à chaque actif",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Les placements financiers sont davantage concentrés que l’immobilier en France.\n\nDébut 2024, les 10 % de ménages qui détenaient le plus de patrimoine financier en possédaient à eux seuls {v0} %, selon l’Insee, hors Mayotte.\n\nSi on refait le classement avec les seuls biens immobiliers, les 10 % du haut en détiennent {v1} %. On ne retrouve pas forcément les mêmes ménages aux premières places.",
+    "heading": "Les 10 % les mieux dotés",
+    "caption": "Part du total détenue par les 10 % de tête de chaque actif",
+    "labels": [
+      "Placements financiers",
+      "Immobilier"
+    ],
+    "values": [
+      64.0,
+      45.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P22",
+    "id": "P22",
+    "title": "Bien gagner sa vie et posséder peu",
+    "category": "Patrimoine",
+    "source": "A",
+    "table": "Niveau de vie • D1 et D9 du patrimoine brut",
+    "method": "Niveau de vie • D1 et D9 du patrimoine brut",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "On peut faire partie du quart des ménages les plus aisés et avoir moins de {v0} € de patrimoine brut.\n\nC’était le cas d’un ménage sur dix dans ce groupe début 2024, selon l’Insee en France hors Mayotte. Et dans le quart au niveau de vie le plus faible, un ménage sur dix possédait plus de {v1} € avant déduction de ses dettes.\n\nUn jeune actif bien payé et un retraité propriétaire de sa maison illustrent bien ces deux situations.",
+    "heading": "Hauts revenus, peu de biens ?",
+    "caption": "Patrimoine brut par quart de niveau de vie • D1 et D9",
+    "labels": [
+      "Quart aisé • seuil bas",
+      "Quart modeste • seuil haut"
+    ],
+    "values": [
+      81400.0,
+      306400.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P23",
+    "id": "P23",
+    "title": "Les actifs financiers au cours de la vie",
+    "category": "Patrimoine",
+    "source": "W",
+    "table": "2a • moyennes lissées par âge de la personne de référence",
+    "method": "2a • moyennes lissées par âge de la personne de référence",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Quand la personne qui gagnait le plus dans le ménage avait 35 ans, le foyer détenait en moyenne {v1} € de patrimoine financier début 2024. Quelle part pouvaient-ils retirer dès le lendemain ?\n\nImpossible de le savoir avec ce chiffre. L’Insee y inclut aussi des placements de long terme comme l’assurance-vie.\n\nIl s’agit de moyennes lissées pour la France hors Mayotte. Les gros portefeuilles pèsent aussi dans la moyenne.",
+    "heading": "Le patrimoine financier moyen",
+    "caption": "Ménages • âge de la personne de référence, courbe lissée",
+    "labels": [
+      "25 ans",
+      "35 ans",
+      "45 ans",
+      "55 ans",
+      "65 ans",
+      "75 ans"
+    ],
+    "values": [
+      27500.0,
+      43400.0,
+      67200.0,
+      87900.0,
+      107800.0,
+      117300.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P24",
+    "id": "P24",
+    "title": "Détenir un bien sans posséder sa résidence principale",
+    "category": "Patrimoine",
+    "source": "U",
+    "table": "Âge • ensemble, immobilier et résidence principale",
+    "method": "Âge • ensemble, immobilier et résidence principale",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Peut-on posséder un bien immobilier sans être propriétaire de son logement ?\n\nDébut 2024, en France hors Mayotte, {v0} % des ménages détenaient de l’immobilier et {v1} % leur résidence principale, usufruitiers compris, selon l’Insee.\n\nLes 4 points d’écart correspondent par exemple à des ménages qui louent près de leur travail et possèdent une maison ailleurs.",
+    "heading": "Posséder sans habiter le bien",
+    "caption": "Part des ménages détenteurs • usufruit compris",
+    "labels": [
+      "Bien immobilier",
+      "Résidence principale"
+    ],
+    "values": [
+      61.2,
+      57.2
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P25",
+    "id": "P25",
+    "title": "Les portefeuilles de titres des plus fortunés",
+    "category": "Patrimoine",
+    "source": "U",
+    "table": "Décile de patrimoine brut • valeurs mobilières",
+    "method": "Décile de patrimoine brut • valeurs mobilières",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Même parmi les 10 % de ménages les mieux dotés en patrimoine brut, près de la moitié n’avaient pas de titres en direct dans la catégorie « valeurs mobilières » de l’Insee.\n\nDébut 2024, en France hors Mayotte, {v2} % en détenaient. On y trouve notamment des actions, des obligations et des parts de fonds.\n\nUn ménage peut aussi être exposé aux marchés à travers une assurance-vie.",
+    "heading": "Qui détient des titres ?",
+    "caption": "Valeurs mobilières par tranche de patrimoine brut",
+    "labels": [
+      "Sous le premier décile",
+      "Entre D5 et D6",
+      "Au-dessus de D9"
+    ],
+    "values": [
+      0.9,
+      13.8,
+      53.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P26",
+    "id": "P26",
+    "title": "Le patrimoine des bénéficiaires de donations",
+    "category": "Patrimoine",
+    "source": "G",
+    "table": "Patrimoine brut médian • bénéficiaires et ensemble",
+    "method": "Patrimoine brut médian • bénéficiaires et ensemble",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "{v0} € de patrimoine brut médian pour les ménages qui avaient déjà reçu une donation déclarée, contre {v1} € pour l’ensemble des ménages.\n\nFaut-il en déduire que ces ménages ont reçu 230 800 € ?\n\nL’Insee a mesuré tout ce qu’ils possédaient début 2024 en France hors Mayotte. Il peut s’être écoulé trente ans entre la donation et l’enquête.",
+    "heading": "Après une donation",
+    "caption": "Patrimoine brut médian des ménages",
+    "labels": [
+      "Bénéficiaires",
+      "Tous les ménages"
+    ],
+    "values": [
+      435900.0,
+      205100.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P27",
+    "id": "P27",
+    "title": "Ce que possèdent les ménages donateurs",
+    "category": "Patrimoine",
+    "source": "G",
+    "table": "Patrimoine brut • donation versée par la personne de référence ou son conjoint",
+    "method": "Patrimoine brut • donation versée par la personne de référence ou son conjoint",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "💶 Quel patrimoine reste-t-il aux ménages qui ont déjà fait une donation ?\n\nDébut 2024, en France hors Mayotte, la moitié d’entre eux possédaient encore plus de {v0} € de patrimoine brut. La moyenne montait à {v1} €.\n\nL’Insee regarde ce qu’ils possèdent au moment de l’enquête, avant déduction des dettes. Le montant du chèque signé chez le notaire, lui, peut être bien plus modeste.",
+    "heading": "Qui a déjà donné ?",
+    "caption": "Patrimoine brut des ménages donateurs",
+    "labels": [
+      "Médiane",
+      "Moyenne"
+    ],
+    "values": [
+      482300.0,
+      865200.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P28",
+    "id": "P28",
+    "title": "Un logement pour plusieurs héritiers",
+    "category": "Patrimoine",
+    "source": "T",
+    "table": "Figure 1 et texte figure 2 • moyennes annuelles",
+    "method": "Figure 1 et texte figure 2 • moyennes annuelles",
+    "period": "2018–2023",
+    "area": "France hors Alsace, Moselle et Mayotte",
+    "status": "Édition citée",
+    "text": "Un appartement, trois frères et sœurs. Combien d’héritages faut-il compter ?\n\nEntre 2018 et 2023, l’Insee dénombre en moyenne chaque année {v0} logements anciens transmis par succession et {v1} personnes qui héritent d’un logement, en France hors Alsace, Moselle et Mayotte.\n\nUn même logement peut avoir plusieurs héritiers. Et une même personne peut hériter de plusieurs biens.",
+    "heading": "Logements et héritiers",
+    "caption": "Successions dans l’ancien • nombre annuel moyen",
+    "labels": [
+      "Logements hérités",
+      "Personnes héritières"
+    ],
+    "values": [
+      519000.0,
+      527000.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P29",
+    "id": "P29",
+    "title": "L’âge des bénéficiaires de donations immobilières",
+    "category": "Patrimoine",
+    "source": "T",
+    "table": "Figure 3b • colonne Ensemble, âge des donataires, logements anciens",
+    "method": "Figure 3b • colonne Ensemble, âge des donataires, logements anciens",
+    "period": "2018–2023",
+    "area": "France hors Alsace, Moselle et Mayotte",
+    "status": "Édition citée",
+    "text": "🔑 À quel âge reçoit-on un logement en donation ? La moyenne de 48 ans laisse de côté une bonne partie de l’histoire.\n\nDans l’ancien, entre 2018 et 2023, {v0} % des donations étudiées par l’Insee concernaient un bénéficiaire de 30 ans ou moins. Un coup de pouce qui peut arriver avant même le premier achat.\n\nL’étude couvre la France hors Alsace, Moselle et Mayotte. L’âge seul ne permet pas de savoir si le logement venait des parents ou des grands-parents.",
+    "heading": "Une donation avant 31 ans ?",
+    "caption": "Logements anciens • âge du bénéficiaire, sélection",
+    "labels": [
+      "30 ans ou moins",
+      "31 à 40 ans",
+      "41 à 50 ans",
+      "51 à 60 ans",
+      "61 à 70 ans"
+    ],
+    "values": [
+      18.9,
+      22.8,
+      24.1,
+      17.0,
+      9.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P30",
+    "id": "P30",
+    "title": "Âge des vendeurs et des acquéreurs",
+    "category": "Patrimoine",
+    "source": "T",
+    "table": "Figure 2 a et b • âge moyen, personnes",
+    "method": "Figure 2 a et b • âge moyen, personnes",
+    "period": "2018–2023",
+    "area": "France hors Alsace, Moselle et Mayotte",
+    "status": "Édition citée",
+    "text": "🏠 Chez le notaire, il y a en moyenne 13 ans d’écart entre acheteurs et vendeurs. Qui est le plus jeune ?\n\nDans l’ancien, entre 2018 et 2023, les acheteurs avaient en moyenne {v0} ans, contre {v1} pour les vendeurs.\n\nL’étude couvre la France hors Alsace, Moselle et Mayotte et inclut ceux qui ont déjà acheté auparavant. On ne peut donc pas en déduire à quel âge on devient propriétaire pour la première fois.",
+    "heading": "Vendre ou acheter dans l’ancien",
+    "caption": "Âge moyen au moment de la transaction",
+    "labels": [
+      "Acheteurs",
+      "Vendeurs"
+    ],
+    "values": [
+      43.0,
+      56.0
+    ],
+    "unit": "ans"
+  },
+  {
+    "code": "P31",
+    "id": "P31",
+    "title": "Bilan après une baisse du prix du logement",
+    "category": "Patrimoine",
+    "source": "M",
+    "table": "Valeur du bien moins capital dû, hors frais et remboursements",
+    "method": "Valeur du bien moins capital dû, hors frais et remboursements",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "🏠 Votre appartement perd 10 % de sa valeur. Votre apport peut avoir fondu de moitié.\n\nSupposons que vous achetiez à 200 000 € avec {v0} € d’apport et 160 000 € de crédit. Si vous devez revendre tout de suite à 180 000 €, il vous reste {v1} € après remboursement.\n\nOn suppose ici que vous n’avez pas encore remboursé de capital et on laisse les frais de côté.",
+    "heading": "L’effet du crédit sur l’apport",
+    "caption": "Bien de 200 000 € en baisse de 10 % • dette de 160 000 €",
+    "labels": [
+      "Avant la baisse",
+      "Après la baisse"
+    ],
+    "values": [
+      40000.0,
+      20000.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P32",
+    "id": "P32",
+    "title": "Ce que les Français versent et retirent de leurs PEA",
+    "category": "Épargne",
+    "source": "B",
+    "table": "PEA • versements et retraits en espèces sur 2025",
+    "method": "PEA • versements et retraits en espèces sur 2025",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "💸 Combien d’argent frais est arrivé sur les PEA en 2025 ?\n\nLes épargnants ont versé près de 10 milliards d’euros sur leurs plans et en ont retiré 6,69 milliards. Au bout du compte, il reste 3,27 milliards de plus, hors PEA-PME.\n\nVous pouvez très bien faire un virement sur votre PEA un lundi et attendre trois mois avant de passer un ordre. Les versements ne disent donc pas combien a été investi en Bourse.",
+    "heading": "Les flux sur les PEA en 2025",
+    "caption": "Versements et retraits en espèces • hors PEA-PME",
+    "labels": [
+      "Versements",
+      "Retraits",
+      "Solde"
+    ],
+    "values": [
+      9959.0,
+      6690.0,
+      3269.0
+    ],
+    "unit": "M€"
+  },
+  {
+    "code": "P33",
+    "id": "P33",
+    "title": "La poche espèces du PEA",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Composition au 31 décembre • PEA, dépôts et titres",
+    "method": "Composition au 31 décembre • PEA, dépôts et titres",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "Sur 10 € logés dans les PEA fin 2025, environ 1 € attendait sur le compte espèces.\n\nLa Banque de France recense 14,25 milliards d’euros en espèces pour 126,49 milliards en titres, hors PEA-PME.\n\nUn dividende vient de tomber, vous avez vendu une ligne ou vous attendez de quoi acheter une part entière d’ETF… Qu’est-ce qui vous amène à garder des liquidités sur votre plan ?",
+    "heading": "Dans les PEA fin 2025",
+    "caption": "Encours des plans hors PEA-PME",
+    "labels": [
+      "Titres",
+      "Espèces"
+    ],
+    "values": [
+      126490.0,
+      14250.0
+    ],
+    "unit": "M€"
+  },
+  {
+    "code": "P34",
+    "id": "P34",
+    "title": "Les fermetures de plans avant cinq ans",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Clôtures 2025 • ancienneté inférieure à cinq ans",
+    "method": "Clôtures 2025 • ancienneté inférieure à cinq ans",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "Un PEA sur trois fermé en 2025 avait moins de cinq ans.\n\nSur les 307 989 clôtures recensées par la Banque de France, {v0} concernaient ces jeunes plans, hors PEA-PME.\n\nOn ignore combien de temps dureront les plans ouverts cette année-là. Pour le savoir, il faudra aussi suivre tous ceux qui sont restés ouverts.",
+    "heading": "Les clôtures de PEA en 2025",
+    "caption": "Ancienneté à la clôture • hors PEA-PME",
+    "labels": [
+      "Moins de cinq ans",
+      "Cinq ans ou plus"
+    ],
+    "values": [
+      106025.0,
+      201964.0
+    ],
+    "unit": "plans"
+  },
+  {
+    "code": "P35",
+    "id": "P35",
+    "title": "Le non-coté dans le PEA-PME",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Commentaire • actions non cotées dans le PEA-PME",
+    "method": "Commentaire • actions non cotées dans le PEA-PME",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "Quelle part du portefeuille des PEA-PME peut-on suivre en regardant les cours de Bourse ?\n\nPour plus de la moitié de l’argent placé en titres, vous chercheriez longtemps le cours du jour. Fin 2025, les actions non cotées pesaient {v0} % de cet encours.\n\nQuelques gros portefeuilles peuvent peser lourd dans le total. La composition de votre propre plan peut être très différente.",
+    "heading": "Les titres des PEA-PME",
+    "caption": "Composition de l’encours en titres",
+    "labels": [
+      "Actions non cotées",
+      "Autres titres"
+    ],
+    "values": [
+      57.6,
+      42.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P36",
+    "id": "P36",
+    "title": "PEA et biais domestique",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Commentaire • titres français, tous instruments",
+    "method": "Commentaire • titres français, tous instruments",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "🇫🇷 {v0} % de titres français dans les PEA fin 2025. Où sont passés les ETF Monde ?\n\nLe classement de la Banque de France porte sur les titres détenus dans les plans. Un fonds français peut très bien vous exposer aux marchés étrangers.\n\nPour savoir quelle part de votre portefeuille dépend réellement de la Bourse de Paris, il faut aussi regarder ce que suivent vos fonds.",
+    "heading": "Part des titres français",
+    "caption": "Part dans les encours • tous instruments",
+    "labels": [
+      "PEA",
+      "PEA-PME"
+    ],
+    "values": [
+      86.0,
+      95.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P37",
+    "id": "P37",
+    "title": "Comment compter les PEA ?",
+    "category": "Épargne",
+    "source": "B",
+    "table": "Composition au 31 décembre • nombre de plans et sous-total publié « Dont Nombre de comptes titre »",
+    "method": "Composition au 31 décembre • nombre de plans et sous-total publié « Dont Nombre de comptes titre »",
+    "period": "Fin 2025",
+    "area": "Teneurs de comptes français",
+    "status": "Édition citée",
+    "text": "📈 Combien y avait-il de PEA fin 2025 ? Selon la ligne que vous lisez dans le tableau de la Banque de France, vous pouvez hésiter entre 7,3 et 5,6 millions.\n\nLa première ligne recense {v0} plans, hors PEA-PME. Juste en dessous, la Banque de France indique {v1} comptes-titres.\n\nLe tableau ne détaille pas l’activité des autres plans. Impossible d’en déduire combien de PEA sont restés sans le moindre ordre dans l’année.",
+    "heading": "Les deux décomptes du PEA",
+    "caption": "Banque de France • hors PEA-PME",
+    "labels": [
+      "Plans",
+      "Dont comptes-titres"
+    ],
+    "values": [
+      7293637.0,
+      5642380.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P38",
+    "id": "P38",
+    "title": "Où passent les premiers ordres en actions ?",
+    "category": "Épargne",
+    "source": "6",
+    "table": "Page 2 • nouveaux acheteurs d’actions depuis 2018 par lieu d’établissement du prestataire",
+    "method": "AMF, tableau de bord 22, pages 1, 2 et 4. Le suivi commence en 2018. Périmètres FR et UE introduits au n° 21. Pas de comparaison naïve avec les éditions antérieures.",
+    "period": "S1 2026",
+    "area": "France et UE • champ AMF",
+    "status": "Édition citée",
+    "text": "📈 Sur les 282 000 particuliers français que l’AMF identifie comme nouveaux acheteurs d’actions au premier semestre 2026, plus de la moitié sont passés par un prestataire installé ailleurs dans l’Union européenne.\n\nL’AMF en recense environ {v1}, alors que chez ces prestataires étrangers, elle ne voit que les transactions sur les titres qui relèvent de sa compétence.\n\nEt un investisseur qui revient après dix ans d’absence peut lui aussi apparaître comme nouveau. Le suivi commence en 2018.",
+    "heading": "Les nouveaux acheteurs d’actions",
+    "caption": "Achats depuis 2018 • suivi partiel hors France",
+    "labels": [
+      "Prestataire en France",
+      "Ailleurs dans l’UE"
+    ],
+    "values": [
+      128000.0,
+      154000.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P39",
+    "id": "P39",
+    "title": "Les débuts en ETF dépassent-ils les débuts en actions ?",
+    "category": "Épargne",
+    "source": "6",
+    "table": "Pages 2 et 4 • premier achat observé depuis 2018 par famille de titres",
+    "method": "AMF, tableau de bord 22, pages 1, 2 et 4. Le suivi commence en 2018. Périmètres FR et UE introduits au n° 21. Pas de comparaison naïve avec les éditions antérieures.",
+    "period": "S1 2026",
+    "area": "France et UE • champ AMF",
+    "status": "Édition citée",
+    "text": "📈 Au premier semestre 2026, l’AMF a repéré davantage de nouveaux investisseurs sur les ETF que sur les actions en direct.\n\nEnviron {v0} d’un côté, {v1} de l’autre. L’AMF regarde les achats des particuliers français qu’elle peut suivre en France et dans le reste de l’Union européenne depuis 2018.\n\nQuelqu’un qui achète ses premières parts d’ETF peut déjà détenir des actions. On peut même apparaître dans les deux groupes ce semestre-là.\n\nPar quoi avez-vous commencé en Bourse ?",
+    "heading": "Nouveaux investisseurs selon l’AMF",
+    "caption": "Particuliers • les deux groupes peuvent se recouper",
+    "labels": [
+      "ETF",
+      "Actions"
+    ],
+    "values": [
+      394000.0,
+      282000.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P40",
+    "id": "P40",
+    "title": "Les investisseurs actifs sur les ETF",
+    "category": "Épargne",
+    "source": "6",
+    "table": "Page 1 • particuliers français, périmètre France et UE de l’AMF",
+    "method": "AMF, tableau de bord 22, pages 1, 2 et 4. Le suivi commence en 2018. Périmètres FR et UE introduits au n° 21. Pas de comparaison naïve avec les éditions antérieures.",
+    "period": "S1 2026",
+    "area": "France et UE • champ AMF",
+    "status": "Édition citée",
+    "text": "📈 {v0} particuliers actifs sur les ETF au premier trimestre 2026, puis {v1} au deuxième. Combien sur les six mois ?\n\nAdditionnez les deux et vous compterez deux fois tous ceux qui ont passé un ordre exécuté en janvier, puis un autre en avril.\n\nL’AMF compte ici les particuliers français qui ont acheté ou vendu des parts de fonds cotés dans son périmètre de suivi en France et dans le reste de l’Union européenne.",
+    "heading": "Acheteurs et vendeurs d’ETF",
+    "caption": "Particuliers actifs • T1 et T2 2026",
+    "labels": [
+      "Premier trimestre",
+      "Deuxième trimestre"
+    ],
+    "values": [
+      881000,
+      934000
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P41",
+    "id": "P41",
+    "title": "Risque, disponibilité ou rendement ?",
+    "category": "Épargne",
+    "source": "8",
+    "table": "Page 26 • trois critères principaux cités, base 2 013 personnes",
+    "method": "Page 26 • trois critères principaux cités, base 2 013 personnes",
+    "period": "2026",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💶 Entre un placement qui rapporte un peu plus et un autre qui vous laisse récupérer l’argent demain, lequel choisiriez-vous ?\n\nEn septembre 2026, l’AMF a demandé à 2 013 adultes en France de citer leurs trois principaux critères de choix. Le risque arrive à {v0} %, la disponibilité à {v1} % et le rendement à {v2} %.\n\nUn seul point sépare les deux derniers. Difficile de les départager avec un sondage de cette taille.",
+    "heading": "Comment choisir un placement ?",
+    "caption": "Trois choix possibles • adultes interrogés en septembre",
+    "labels": [
+      "Risque",
+      "Disponibilité",
+      "Rendement"
+    ],
+    "values": [
+      49.0,
+      44.0,
+      43.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P42",
+    "id": "P42",
+    "title": "Combien en espèces et en dépôts à vue ?",
+    "category": "Épargne",
+    "source": "2",
+    "table": "Détail des placements • encours et flux nets CVS du T2",
+    "method": "Détail des placements • encours et flux nets CVS du T2",
+    "period": "T2 2026",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "{v0} milliards d’euros sur les comptes à vue et en espèces fin juin 2026. Combien dorment vraiment ?\n\nLa Banque de France additionne les billets, les pièces et les dépôts à vue des ménages. L’argent qui servira à régler le loyer le lendemain y figure lui aussi.\n\nQuelle marge gardez-vous sur le compte courant une fois toutes les factures passées ?",
+    "heading": "Billets, pièces et dépôts à vue",
+    "caption": "Ménages • flux net corrigé des variations saisonnières",
+    "labels": [
+      "Encours fin juin",
+      "Flux net du trimestre CVS"
+    ],
+    "values": [
+      791.5,
+      1.4
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P43",
+    "id": "P43",
+    "title": "Assurance-vie et droits à pension, euros ou unités de compte ?",
+    "category": "Épargne",
+    "source": "2",
+    "table": "Détail des placements • flux nets trimestriels CVS, assurance-vie et épargne retraite",
+    "method": "Détail des placements • flux nets trimestriels CVS, assurance-vie et épargne retraite",
+    "period": "T2 2026",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Sur quels supports est allée l’épargne des ménages au printemps 2026 ?\n\nEn réunissant l’assurance-vie et l’épargne retraite, la Banque de France mesure {v0} milliards d’euros de flux nets vers les unités de compte au deuxième trimestre, contre {v1} milliards vers les supports en euros, après correction des effets saisonniers.\n\nLes unités de compte peuvent aussi loger de l’immobilier ou des obligations. Ces {v0} milliards ne sont donc pas tous partis en actions.",
+    "heading": "Assurance-vie et retraite",
+    "caption": "Flux nets des ménages corrigés des variations saisonnières",
+    "labels": [
+      "Unités de compte",
+      "Supports en euros"
+    ],
+    "values": [
+      13.0,
+      11.5
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P44",
+    "id": "P44",
+    "title": "Classement des actifs financiers par encours",
+    "category": "Épargne",
+    "source": "2",
+    "table": "Encours fin T2 • sélection de postes disjoints",
+    "method": "Encours fin T2 • sélection de postes disjoints",
+    "period": "T2 2026",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Où trouve-t-on le plus d’argent chez les ménages français, sur les dépôts bancaires rémunérés ou en actions cotées détenues en direct ?\n\nFin juin 2026, les premiers pesaient {v2} milliards d’euros. C’est presque cinq fois les {v5} milliards investis en direct en actions cotées.\n\nSi vous détenez vos actions via un fonds ou une assurance-vie, elles apparaissent ailleurs dans les comptes de la Banque de France.",
+    "heading": "Les placements des ménages",
+    "caption": "Encours en milliards d’euros • sélection",
+    "labels": [
+      "Non coté et participations",
+      "Vie et retraite en euros",
+      "Dépôts rémunérés",
+      "Espèces et dépôts à vue",
+      "Vie et retraite en UC",
+      "Actions cotées en direct"
+    ],
+    "values": [
+      1625.4,
+      1591.1,
+      1359.2,
+      791.5,
+      667.9,
+      282.8
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P45",
+    "id": "P45",
+    "title": "Où passe l’épargne qui ne va pas sur un placement ?",
+    "category": "Épargne",
+    "source": "2",
+    "table": "Ressources et emplois des ménages • T2, flux trimestriels CVS",
+    "method": "Ressources et emplois des ménages • T2, flux trimestriels CVS",
+    "period": "T2 2026",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Les ménages ont épargné {v0} milliards d’euros au deuxième trimestre 2026 en France. Pourquoi n’en retrouve-t-on que {v2} milliards dans les principaux placements financiers ?\n\nUne famille qui fait construire peut utiliser ses économies pour payer les travaux. L’investissement des ménages, surtout dans le neuf et les gros travaux, atteignait {v1} milliards sur le trimestre.\n\nLes comptes de la Banque de France, corrigés des variations saisonnières, incluent aussi les emprunts et d’autres flux. On ne peut pas suivre chaque euro du compte courant jusqu’au chantier.",
+    "heading": "L’épargne et les placements",
+    "caption": "Flux trimestriels des ménages • CVS, postes non additifs",
+    "labels": [
+      "Épargne brute",
+      "Investissement fixe",
+      "Principaux placements nets"
+    ],
+    "values": [
+      83.5,
+      39.3,
+      36.4
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P46",
+    "id": "P46",
+    "title": "Le Livret A finance-t-il uniquement le logement social ?",
+    "category": "Épargne",
+    "source": "5",
+    "table": "§ 3.1 graphique 1 • dépôts comptables Livret A, LDDS et LEP au 31 décembre",
+    "method": "§ 3.1 graphique 1 • dépôts comptables Livret A, LDDS et LEP au 31 décembre",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "🏠 Chaque euro versé sur un Livret A part-il financer un logement social ?\n\nFin 2025, sur l’ensemble des Livrets A, LDDS et LEP, {v0} milliards d’euros étaient centralisés au Fonds d’épargne de la Caisse des dépôts. Les banques conservaient {v1} milliards à leur bilan.\n\nLe Fonds prête notamment pour le logement social, mais aussi pour la transition écologique. À partir de ces comptes, impossible de dire quel projet a financé votre dernier virement.",
+    "heading": "Où va l’argent des trois livrets ?",
+    "caption": "Livret A, LDDS et LEP • encours au 31 décembre",
+    "labels": [
+      "Fonds d’épargne",
+      "Bilans des banques"
+    ],
+    "values": [
+      407.0,
+      291.0
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P47",
+    "id": "P47",
+    "title": "Les livrets qui dépassent le plafond",
+    "category": "Épargne",
+    "source": "5",
+    "table": "Livret A • graphique 4, personnes physiques, solde strictement supérieur à 22 950 €",
+    "method": "Livret A • graphique 4, personnes physiques, solde strictement supérieur à 22 950 €",
+    "period": "2025",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "💰 La moitié de l’argent déposé sur les Livrets A des particuliers se trouve sur {v0} % des livrets.\n\nLeur point commun fin 2025 ? Un solde supérieur à 22 950 €, selon la Banque de France.\n\nSi vous avez déjà rempli votre livret, vous avez peut-être déjà vu votre solde dépasser le plafond. Les intérêts s’ajoutent au solde même quand vous ne pouvez plus verser un euro.",
+    "heading": "Au-delà du plafond du Livret A",
+    "caption": "Particuliers • solde strictement supérieur au plafond",
+    "labels": [
+      "Part des livrets",
+      "Part de l’encours"
+    ],
+    "values": [
+      15.0,
+      50.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P48",
+    "id": "P48",
+    "title": "Épargne brute et épargne financière",
+    "category": "Épargne",
+    "source": "Q",
+    "table": "Compte des ménages • deux taux rapportés au revenu disponible brut",
+    "method": "Compte des ménages • deux taux rapportés au revenu disponible brut",
+    "period": "T3 2026",
+    "area": "France",
+    "status": "Provisoire ou révisable",
+    "text": "La France épargne {v0} % de ses revenus. Pourquoi l’Insee ne trouve-t-il que {v1} % pour l’épargne financière ?\n\nAu troisième trimestre 2026, sur 100 € de revenu disponible brut des ménages, 17,40 € échappent à la consommation. Une partie peut financer la construction d’une maison ou de gros travaux.\n\nAprès prise en compte des investissements et des transferts en capital, il reste 8,60 € de capacité de financement pour 100 € de revenu. Ces comptes trimestriels peuvent encore être révisés.",
+    "heading": "Deux mesures de l’épargne",
+    "caption": "En part du revenu disponible brut des ménages",
+    "labels": [
+      "Taux d’épargne",
+      "Taux d’épargne financière"
+    ],
+    "values": [
+      17.4,
+      8.6
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P51",
+    "id": "P51",
+    "title": "Le taux réellement accordé pour l’habitat",
+    "category": "Immobilier",
+    "source": "3",
+    "table": "Taux des crédits nouveaux • habitat, moyenne pondérée, toutes durées",
+    "method": "Taux des crédits nouveaux • habitat, moyenne pondérée, toutes durées",
+    "period": "Octobre 2026",
+    "area": "France",
+    "status": "Provisoire ou révisable",
+    "text": "🏠 Vous cherchez un point de comparaison pour une offre de prêt d’octobre 2026 ? Deux taux circulent pour le même mois.\n\nLa Banque de France donne {v0} % pour les nouveaux crédits à l’habitat. En incluant les prêts renégociés, la moyenne descend à {v1} %.\n\nCes données provisoires mélangent les durées et excluent frais et assurance. Sur votre offre, regardez bien quelle ligne vous comparez au taux publié.",
+    "heading": "Nouveaux prêts immobiliers",
+    "caption": "Taux moyens toutes durées hors assurance et frais",
+    "labels": [
+      "Hors renégociations",
+      "Renégociations incluses"
+    ],
+    "values": [
+      3.37,
+      3.23
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P52",
+    "id": "P52",
+    "title": "Montant des nouveaux prêts face au stock restant",
+    "category": "Immobilier",
+    "source": "3",
+    "table": "Habitat • encours brut et production mensuelle CVS hors renégociations",
+    "method": "Habitat • encours brut et production mensuelle CVS hors renégociations",
+    "period": "Octobre 2026",
+    "area": "France",
+    "status": "Provisoire ou révisable",
+    "text": "{v0} milliards d’euros de prêts immobiliers à rembourser en France en octobre 2026.\n\nSur ce seul mois, la Banque de France relève aussi {v1} milliards de nouveaux crédits à l’habitat, hors renégociations et après correction des variations saisonnières.\n\nUn prêt signé il y a quinze ans peut encore compter dans les {v0} milliards. Seule la somme restant à rembourser y figure. Chiffres provisoires.",
+    "heading": "Le crédit immobilier en octobre",
+    "caption": "Particuliers • production hors renégociations",
+    "labels": [
+      "Encours brut",
+      "Nouveaux prêts du mois CVS"
+    ],
+    "values": [
+      1290.0,
+      12.0
+    ],
+    "unit": "Md€"
+  },
+  {
+    "code": "P53",
+    "id": "P53",
+    "title": "Crédit conso et découvert bancaire",
+    "category": "Immobilier",
+    "source": "3",
+    "table": "Taux effectif au sens étroit • notes e et f",
+    "method": "Taux effectif au sens étroit • notes e et f • découverts au sens large y compris autres crédits de trésorerie non échéancés, prêts amortissables hors renouvelables.",
+    "period": "Octobre 2026",
+    "area": "France",
+    "status": "Provisoire ou révisable",
+    "text": "À quel taux emprunte-t-on quand le compte passe dans le rouge ?\n\nEn octobre 2026, la Banque de France mesure en moyenne {v0} % sur la catégorie des découverts, contre {v1} % sur les nouveaux prêts amortissables à la consommation.\n\nCes taux provisoires excluent les frais. La première catégorie couvre aussi d’autres avances de trésorerie. Pour quelques jours à découvert, le minimum d’agios prévu par votre banque peut faire une sacrée différence.",
+    "heading": "Crédits aux particuliers",
+    "caption": "Taux moyens hors frais et assurance",
+    "labels": [
+      "Découverts au sens large",
+      "Conso amortissable"
+    ],
+    "values": [
+      7.86,
+      6.26
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P54",
+    "id": "P54",
+    "title": "Le capital restant dû selon l’âge",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "2 • dette positive, tous motifs confondus, médiane",
+    "method": "2 • dette positive, tous motifs confondus, médiane",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "💳 À la trentaine, un ménage endetté sur deux doit encore au moins {v1} €. À la cinquantaine, le milieu du classement tombe à {v3} €.\n\nL’Insee additionne toutes les dettes en cours début 2024 en France hors Mayotte et retient l’âge de la personne de référence.\n\nLes deux générations n’ont pas acheté aux mêmes prix. On ne peut pas lire cet écart comme vingt ans de remboursements.",
+    "heading": "Capital restant dû par ménage endetté",
+    "caption": "Médiane par âge de la personne de référence • toutes dettes",
+    "labels": [
+      "Moins de 30 ans",
+      "30 à 39 ans",
+      "40 à 49 ans",
+      "50 à 59 ans",
+      "60 à 69 ans",
+      "70 ans et plus"
+    ],
+    "values": [
+      20000.0,
+      119800.0,
+      91000.0,
+      41400.0,
+      14500.0,
+      4900.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P55",
+    "id": "P55",
+    "title": "La mensualité dépasse-t-elle le tiers du revenu ?",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "1 • remboursements ≥ 33 % du revenu disponible, revenus fiscal et disponible non négatifs",
+    "method": "1 • remboursements ≥ 33 % du revenu disponible, revenus fiscal et disponible non négatifs",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Quelle part des ménages consacre au moins 33 % de son revenu disponible à rembourser des crédits ?\n\nDébut 2024, l’Insee en comptait 7 % en France hors Mayotte. Parmi les 10 % les plus modestes en niveau de vie, cette proportion atteignait {v0} %.\n\nMême les foyers sans emprunt entrent dans le calcul. Le revenu retenu est celui du ménage entier, prestations comprises et impôts directs déduits.",
+    "heading": "Au moins 33 % des revenus en crédits",
+    "caption": "Part des ménages par niveau de vie • tous crédits",
+    "labels": [
+      "Dixième le plus modeste",
+      "Ensemble des ménages",
+      "Dixième le plus aisé"
+    ],
+    "values": [
+      12.0,
+      7.0,
+      9.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P56",
+    "id": "P56",
+    "title": "Les locataires qui ont un crédit immobilier",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "3 • ménages locataires endettés, motifs cumulables",
+    "method": "3 • ménages locataires endettés, motifs cumulables",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "🏠 On peut verser un loyer tous les mois et rembourser une maison de vacances.\n\nDébut 2024, parmi les locataires ayant une dette en France hors Mayotte, {v1} % avaient emprunté pour une résidence secondaire.\n\nLa grande majorité des locataires endettés avaient aussi ou uniquement un crédit à la consommation. Un même foyer peut avoir les deux.",
+    "heading": "Les crédits des locataires endettés",
+    "caption": "Part des ménages par motif • cumul possible",
+    "labels": [
+      "Consommation",
+      "Résidence secondaire",
+      "Autre prêt immobilier"
+    ],
+    "values": [
+      87.0,
+      13.0,
+      4.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P57",
+    "id": "P57",
+    "title": "Un seul crédit ou plusieurs à la fois ?",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "4 • ménages endettés, revenu déclaré non négatif, catégories exclusives",
+    "method": "4 • ménages endettés, revenu déclaré non négatif, catégories exclusives",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Le prêt pour la maison et celui pour la voiture, ça fait deux prélèvements à surveiller. Combien de ménages cumulent immobilier et crédit conso ?\n\nDébut 2024, l’Insee en comptait {v2} sur 100 ménages endettés en France hors Mayotte, en classant à part ceux qui avaient aussi un crédit professionnel.\n\nPour suivre votre budget, vous préférez regrouper les prélèvements juste après la paie ou les étaler sur le mois ?",
+    "heading": "Les combinaisons de crédits",
+    "caption": "Ménages endettés • revenu déclaré positif ou nul",
+    "labels": [
+      "Un prêt immobilier seul",
+      "Un crédit conso seul",
+      "Immobilier et conso",
+      "Plusieurs prêts immo seuls",
+      "Plusieurs prêts conso seuls",
+      "Crédit professionnel inclus"
+    ],
+    "values": [
+      31.0,
+      27.0,
+      19.0,
+      14.0,
+      6.0,
+      3.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P58",
+    "id": "P58",
+    "title": "Combien reste-t-il à rembourser pour son activité ?",
+    "category": "Immobilier",
+    "source": "D",
+    "table": "2 • ménages avec dette professionnelle positive",
+    "method": "2 • ménages avec dette professionnelle positive",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "{v1} € à rembourser au milieu du classement, 161 900 € en moyenne. D’où vient un tel écart ?\n\nChez les ménages qui avaient encore une dette professionnelle début 2024, un sur dix devait plus de {v2} € à ce titre en France hors Mayotte. Ces gros emprunts tirent la moyenne vers le haut.\n\nÀ l’autre bout du classement, un sur dix devait moins de {v0} €.",
+    "heading": "Capital professionnel restant dû",
+    "caption": "Ménages avec une dette professionnelle en cours",
+    "labels": [
+      "Premier décile",
+      "Médiane",
+      "Neuvième décile"
+    ],
+    "values": [
+      6000.0,
+      60000.0,
+      350000.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P59",
+    "id": "P59",
+    "title": "Le poids des aides au logement dans le parc social",
+    "category": "Immobilier",
+    "source": "L",
+    "table": "1 • locataires du parc social, taux d’effort",
+    "method": "1 • locataires du parc social, taux d’effort",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Combien pèse le logement dans le budget des locataires du parc social ?\n\nDébut 2024 en France hors Mayotte, le loyer, les charges, l’eau et l’énergie représentaient ensemble {v0} % de leurs revenus avant aides au logement. Après aides, la part tombait à {v1} %.\n\nQuand vous comparez deux annonces, quel montant ajoutez-vous au loyer pour estimer ce que vous paierez réellement ?",
+    "heading": "Le logement dans le parc social",
+    "caption": "Part des revenus des locataires consacrée au logement",
+    "labels": [
+      "Avant aides",
+      "Après aides"
+    ],
+    "values": [
+      27.9,
+      24.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P60",
+    "id": "P60",
+    "title": "Pour qui le logement pèse-t-il davantage ?",
+    "category": "Immobilier",
+    "source": "L",
+    "table": "1 et 2 • taux d’effort net, premier quartile de revenu par UC et ensemble",
+    "method": "1 et 2 • taux d’effort net, premier quartile de revenu par UC et ensemble",
+    "period": "2014 et 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Le poids du logement a baissé en dix ans. Sauf pour les ménages qui avaient déjà le moins de marge.\n\nEn France hors Mayotte, après aides, le logement absorbait 18,3 % des revenus des ménages début 2014 et 16,8 % début 2024.\n\nPour le quart aux revenus les plus faibles par unité de consommation, on est passé de {v0} % à {v1} % sur la même période. Les loyers, les remboursements, les charges et l’énergie entrent dans ce calcul.",
+    "heading": "Logement et revenus modestes",
+    "caption": "Le quart le plus modeste • part des revenus après aides",
+    "labels": [
+      "Début 2014",
+      "Début 2024"
+    ],
+    "values": [
+      31.0,
+      32.1
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P61",
+    "id": "P61",
+    "title": "L’énergie face au loyer",
+    "category": "Immobilier",
+    "source": "L",
+    "table": "1 • locataires du privé, dépenses rapportées aux revenus",
+    "method": "1 • locataires du privé, dépenses rapportées aux revenus",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Pour 100 € de loyer dans le privé, comptez en moyenne l’équivalent d’environ 16 € d’énergie.\n\nDébut 2024 en France hors Mayotte, le loyer représentait {v0} % des revenus des locataires du privé et l’énergie {v1} %, avant aides. Le rapport entre ces deux postes donne ces 16 €.\n\nAu moment de visiter un appartement, vous demandez à voir les dernières factures ?",
+    "heading": "Locataires du privé avant aides",
+    "caption": "Dépenses rapportées aux revenus des ménages",
+    "labels": [
+      "Loyer",
+      "Énergie",
+      "Eau et charges"
+    ],
+    "values": [
+      21.6,
+      3.5,
+      2.2
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P62",
+    "id": "P62",
+    "title": "Maisons et appartements suivent-ils le même marché ?",
+    "category": "Immobilier",
+    "source": "9149846",
+    "table": "Variations sur un an • prix des logements anciens provisoires",
+    "method": "Variations sur un an • prix des logements anciens provisoires",
+    "period": "T3 2026",
+    "area": "France hors Mayotte",
+    "status": "Provisoire ou révisable",
+    "text": "🏠 Maisons ou appartements, quels prix ont le plus baissé dans l’ancien ?\n\nEntre les troisièmes trimestres 2025 et 2026 en France hors Mayotte, les prix ont reculé de 1,3 % pour les maisons et de 1 % pour les appartements, selon les premières estimations des Notaires et de l’Insee.\n\nTrois dixièmes de point les séparent à l’échelle nationale. À combien s’est vendue la dernière maison de votre rue ?",
+    "heading": "Prix de l’ancien sur un an",
+    "caption": "Variation annuelle • estimations provisoires",
+    "labels": [
+      "Appartements",
+      "Maisons"
+    ],
+    "values": [
+      -1.0,
+      -1.3
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P63",
+    "id": "P63",
+    "title": "Combien de ventes dans l’ancien ?",
+    "category": "Immobilier",
+    "source": "9149846",
+    "table": "Transactions dans l’ancien • cumul sur douze mois, estimations",
+    "method": "Transactions dans l’ancien • cumul sur douze mois, estimations",
+    "period": "T3 2026",
+    "area": "France hors Mayotte",
+    "status": "Provisoire ou révisable",
+    "text": "{v1} ventes de logements anciens en un an. Peut-on dire que les ventes ont baissé de 3 000 au troisième trimestre ?\n\nÀ fin juin 2026, l’estimation atteignait {v0} en France hors Mayotte. À fin septembre, elle passe à {v1}.\n\nLes deux périodes ont neuf mois en commun. Les ventes de l’été 2026 remplacent celles de l’été 2025 dans le compteur, celles du printemps restent dedans.",
+    "heading": "Les ventes dans l’ancien sur un an",
+    "caption": "Transactions estimées sur douze mois glissants",
+    "labels": [
+      "À fin juin 2026",
+      "À fin septembre 2026"
+    ],
+    "values": [
+      959000.0,
+      956000.0
+    ],
+    "unit": ""
+  },
+  {
+    "code": "P64",
+    "id": "P64",
+    "title": "Emprunter de 100 000 à 400 000 €",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "Mensualités constantes, assurance sur le capital initial",
+    "method": "M = C × i / (1 − (1+i)⁻ⁿ), i = 3,5 % / 12. Revenu = (M + C × 0,003 / 12) / 0,35, arrondi supérieur.",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "",
+    "heading": "Combien faut-il gagner ?",
+    "caption": "Revenu mensuel pour un effort de 35 % • aucun autre prêt",
+    "labels": [
+      "100 000 €",
+      "200 000 €",
+      "300 000 €",
+      "400 000 €"
+    ],
+    "values": [
+      100000,
+      200000,
+      300000,
+      400000
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P65",
+    "id": "P65",
+    "title": "Rembourser par anticipation ou réduire la durée ?",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "200 000 € sur 20 ans à 3,5 % nominal fixe • après 60 échéances, capital dû 162 253,15 € moins 20 000 €, dernière échéance ajustée",
+    "method": "200 000 € sur 20 ans à 3,5 % nominal fixe • après 60 échéances, capital dû 162 253,15 € moins 20 000 €, dernière échéance ajustée",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "🏠 Vous pouvez rembourser 20 000 € d’un coup. Vous préférez récupérer 143 € par mois ou finir de payer plus de deux ans plus tôt ?\n\nPrenons un prêt de 200 000 € sur 20 ans à un taux fixe hypothétique de 3,5 %, sans assurance, frais ni pénalités. Après cinq ans de mensualités constantes, il reste environ 162 253 € à rembourser.\n\nVersez 20 000 € à ce moment-là. Sur les quinze années restantes, la mensualité passe de {v0} à {v1} €. En gardant la mensualité initiale, vous terminez 27 mois plus tôt, avec un tout dernier prélèvement de moins de 10 €.",
+    "heading": "20 000 € de remboursement anticipé",
+    "caption": "Prêt de 200 000 € à 3,5 % fixe sur 20 ans • après 5 ans",
+    "labels": [
+      "Avant",
+      "Durée inchangée"
+    ],
+    "values": [
+      1160.0,
+      1017.0
+    ],
+    "unit": "€/mois"
+  },
+  {
+    "code": "P66",
+    "id": "P66",
+    "title": "Louer ou acheter si on déménage ?",
+    "category": "Immobilier",
+    "source": "M",
+    "table": "Location sur 36 mois comparée à un achat comptant, prix de revente constant, sans rendement ni frais de revente",
+    "method": "Location sur 36 mois comparée à un achat comptant, prix de revente constant, sans rendement ni frais de revente",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "Vous déménagez dans trois ans. Acheter pour éviter de « jeter 900 € par mois par les fenêtres », ça vaut le coup ?\n\nSupposons un achat comptant à 250 000 €, avec 19 000 € de frais à l’entrée et 4 000 € par an de taxe foncière, travaux et charges propres au propriétaire. À la revente au même prix, sans frais de sortie, vous aurez dépensé {v1} €.\n\nEn face, 36 loyers de 900 € font {v0} €. Une baisse de prix de 1 % suffit à inverser le résultat, même sans rémunérer le capital du locataire. Les dépenses communes aux deux options sont exclues.",
+    "heading": "Déménager au bout de trois ans",
+    "caption": "Achat comptant 250 000 € • revente au même prix",
+    "labels": [
+      "Location",
+      "Achat puis revente"
+    ],
+    "values": [
+      32400.0,
+      31000.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P67",
+    "id": "P67",
+    "title": "Pension moyenne de droit direct",
+    "category": "Retraite",
+    "source": "2416972",
+    "table": "Résidents France • pensions mensuelles brutes de droit direct, tous régimes, 2023",
+    "method": "Drees, EIR et modèle ANCETRE repris par Insee • résidents, droit direct, pensions tous régimes, moyenne brute mensuelle.",
+    "period": "2023",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "{v0} € bruts par mois de retraite en moyenne. Qu’est-ce qui entre dans ce montant ?\n\nLa Drees additionne les pensions acquises au titre de sa propre carrière, tous régimes confondus. En 2023, chez les retraités de droit direct résidant en France, la moyenne atteignait {v1} € pour les femmes et {v2} € pour les hommes.\n\nUne éventuelle pension de réversion du conjoint vient en plus.",
+    "heading": "La pension de droit direct",
+    "caption": "Moyenne brute mensuelle • retraités résidents",
+    "labels": [
+      "Ensemble",
+      "Femmes",
+      "Hommes"
+    ],
+    "values": [
+      1666.0,
+      1306.0,
+      2089.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P68",
+    "id": "P68",
+    "title": "Ce que change la réversion",
+    "category": "Retraite",
+    "source": "2416972",
+    "table": "Résidents France • pensions mensuelles brutes des femmes de droit direct, 2023",
+    "method": "Drees, EIR et modèle ANCETRE repris par Insee • 1 580 − 1 306 = 274 €, même population, y compris sans droit dérivé.",
+    "period": "2023",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Quand on inclut la réversion, la pension moyenne des retraitées augmente de 274 € bruts par mois. Qui touche ces 274 € ?\n\nEn 2023, chez les femmes retraitées de droit direct résidant en France, la moyenne passait de {v0} € à {v1} € en ajoutant les droits dérivés.\n\nLe calcul inclut toutes ces retraitées, même celles qui ne perçoivent aucune réversion. La moyenne parmi les seules bénéficiaires serait donc plus élevée.",
+    "heading": "Retraitées de droit direct",
+    "caption": "Pension brute mensuelle moyenne des résidentes",
+    "labels": [
+      "Droits propres",
+      "Avec réversion"
+    ],
+    "values": [
+      1306.0,
+      1580.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P69",
+    "id": "P69",
+    "title": "Hausse moyenne des pensions et revalorisation individuelle",
+    "category": "Retraite",
+    "source": "2416972",
+    "table": "Résidents France • variation annuelle de la pension brute moyenne de droit direct entre 2022 et 2023",
+    "method": "Résidents France • variation annuelle de la pension brute moyenne de droit direct entre 2022 et 2023",
+    "period": "2023",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Votre pension a-t-elle augmenté de {v0} % en 2023 ? Impossible de le savoir en regardant la hausse moyenne publiée par la Drees.\n\nEn France, la pension brute moyenne de droit direct des retraités résidents a progressé de {v0} % en euros courants et reculé de 1,2 % une fois les prix pris en compte.\n\nChaque année, de nouveaux retraités entrent dans le calcul et d’autres en sortent. Pour connaître votre hausse, mieux vaut ressortir vos relevés de pension.",
+    "heading": "Pension moyenne de droit direct",
+    "caption": "Variation annuelle brute • retraités résidents",
+    "labels": [
+      "En euros courants",
+      "En euros constants"
+    ],
+    "values": [
+      2.4,
+      -1.2
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P70",
+    "id": "P70",
+    "title": "La part des pensions dans le PIB européen",
+    "category": "Retraite",
+    "source": "2417714",
+    "table": "Pensions rapportées au PIB • données provisoires 2023",
+    "method": "Eurostat, agrégat pensions incluant une partie des prestations d’invalidité, vieillesse, survie et chômage.",
+    "period": "2023",
+    "area": "Union européenne",
+    "status": "Provisoire ou révisable",
+    "text": "Sur l’équivalent de 100 € de richesse produite en un an, combien représentent les pensions ?\n\nEn 2023, Eurostat les estimait à 14,60 € en France et à 11,60 € en Allemagne. Les chiffres sont provisoires.\n\nDans les comptes européens, les pensions couvrent aussi une partie des prestations d’invalidité et de survie. Pour comparer ce que touchent les retraités, il faudrait isoler les retraites et tenir compte du nombre de bénéficiaires.",
+    "heading": "Pensions en part du PIB",
+    "caption": "Données provisoires • dépenses de pensions",
+    "labels": [
+      "France",
+      "Allemagne"
+    ],
+    "values": [
+      14.6,
+      11.6
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P71",
+    "id": "P71",
+    "title": "Trimestres cotisés et validés",
+    "category": "Retraite",
+    "source": "8380766",
+    "table": "Figure 3 • femmes retraitées de droit direct fin 2020, moyennes",
+    "method": "Figure 3 • femmes retraitées de droit direct fin 2020, moyennes",
+    "period": "Fin 2020",
+    "area": "Provence-Alpes-Côte d’Azur",
+    "status": "Édition citée",
+    "text": "Huit ans de différence sur un relevé de carrière, ça paraît énorme. C’est pourtant l’écart moyen entre les trimestres cotisés et validés chez les retraitées de droit direct en Provence-Alpes-Côte d’Azur fin 2020.\n\nElles avaient cotisé {v0} trimestres en moyenne et en avaient validé {v1}. Des périodes de chômage ou des droits liés aux enfants peuvent notamment entrer dans le second total.\n\nAvez-vous déjà eu à faire corriger une période manquante sur votre relevé ?",
+    "heading": "Trimestres des retraitées en PACA",
+    "caption": "Moyennes • bénéficiaires d’un droit direct",
+    "labels": [
+      "Cotisés",
+      "Validés"
+    ],
+    "values": [
+      104.0,
+      136.0
+    ],
+    "unit": "trimestres"
+  },
+  {
+    "code": "P72",
+    "id": "P72",
+    "title": "Cumuler emploi et retraite",
+    "category": "Retraite",
+    "source": "8301069",
+    "table": "Situation à chaque âge en 2021 • toute la classe d’âge, recensement",
+    "method": "Situation à chaque âge en 2021 • toute la classe d’âge, recensement",
+    "period": "2021",
+    "area": "Auvergne-Rhône-Alpes",
+    "status": "Édition citée",
+    "text": "À 65 ans, combien de personnes touchent à la fois un revenu du travail et une retraite ?\n\nEn Auvergne-Rhône-Alpes en 2021, l’Insee en comptait près de 4 sur 100 à cet âge. À 69 ans, moins de 2 sur 100.\n\nLe calcul porte sur tous les habitants de chaque âge. Si vous avez continué à travailler après avoir liquidé votre retraite, avez-vous gardé le même métier ?",
+    "heading": "Cumuler emploi et retraite",
+    "caption": "Part de chaque classe d’âge",
+    "labels": [
+      "À 60 ans",
+      "À 63 ans",
+      "À 65 ans",
+      "À 69 ans"
+    ],
+    "values": [
+      1.2,
+      3.4,
+      3.9,
+      1.8
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P73",
+    "id": "P73",
+    "title": "Vivre de sa pension ou de son patrimoine ?",
+    "category": "Retraite",
+    "source": "8301069",
+    "table": "Figure 5 • composantes du revenu disponible, référent fiscal de 62 à 69 ans, 2021",
+    "method": "Figure 5 • composantes du revenu disponible, référent fiscal de 62 à 69 ans, 2021",
+    "period": "2021",
+    "area": "Auvergne-Rhône-Alpes",
+    "status": "Édition citée",
+    "text": "Sur 100 € de revenu disponible, {v0} € de pensions, {v1} € de revenus d’activité et déjà plus de 100 €. Comment est-ce possible ?\n\nEn Auvergne-Rhône-Alpes en 2021, chez les ménages dont le référent fiscal avait de 62 à 69 ans, le patrimoine apportait aussi {v2} € et les prestations sociales 2 €.\n\nIl faut ensuite retirer environ 17 € d’impôts directs. À un euro d’arrondi près, le compte y est.",
+    "heading": "Revenus des foyers de 62 à 69 ans",
+    "caption": "Référent fiscal • parts du revenu disponible, arrondies",
+    "labels": [
+      "Pensions et retraites",
+      "Revenus d’activité",
+      "Revenus du patrimoine",
+      "Prestations sociales",
+      "Impôts directs"
+    ],
+    "values": [
+      72.0,
+      29.0,
+      15.0,
+      2.0,
+      -17.0
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P74",
+    "id": "P74",
+    "title": "Patrimoine net des retraités selon l’ancien métier",
+    "category": "Retraite",
+    "source": "AGE",
+    "table": "PCS H12:H15 • ménages classés par ancienne profession de la personne de référence",
+    "method": "PCS H12:H15 • ménages classés par ancienne profession de la personne de référence",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Combien possèdent les ménages de retraités une fois les dettes déduites ?\n\nDébut 2024 en France hors Mayotte, la médiane atteignait {v0} € chez les anciens cadres et professions libérales, contre {v3} € chez les anciens employés et ouvriers.\n\nL’Insee classe tout le ménage selon l’ancien métier de la personne de référence. Si vous êtes deux à la retraite, le logement et les placements des deux conjoints entrent donc dans le bilan.",
+    "heading": "Patrimoine net médian à la retraite",
+    "caption": "Ancienne profession de la personne de référence",
+    "labels": [
+      "Cadres et professions libérales",
+      "Professions intermédiaires",
+      "Agriculteurs, artisans, commerçants, dirigeants",
+      "Employés et ouvriers"
+    ],
+    "values": [
+      525200.0,
+      320100.0,
+      314900.0,
+      140800.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P75",
+    "id": "P75",
+    "title": "Les retraités ont-ils encore un emprunt ?",
+    "category": "Retraite",
+    "source": "U",
+    "table": "PCS • colonne endettement, ancienne profession de la personne de référence",
+    "method": "PCS • colonne endettement, ancienne profession de la personne de référence",
+    "period": "Début 2024",
+    "area": "France hors Mayotte",
+    "status": "Édition citée",
+    "text": "Qui rembourse encore un crédit à la retraite ?\n\nDébut 2024 en France hors Mayotte, l’Insee comptait {v0} % de ménages endettés parmi les anciens cadres et professions libérales, contre {v2} % chez les anciens employés et ouvriers. Le classement dépend de la personne de référence du foyer.\n\nUn petit prêt pour changer de voiture suffit pour être compté, même si la maison est payée depuis dix ans.",
+    "heading": "Ménages de retraités avec un crédit",
+    "caption": "Ancienne profession de la personne de référence • sélection",
+    "labels": [
+      "Cadres et professions libérales",
+      "Professions intermédiaires",
+      "Employés et ouvriers"
+    ],
+    "values": [
+      27.8,
+      27.2,
+      18.8
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P76",
+    "id": "P76",
+    "title": "Pensions et salaires en 2070, deux scénarios",
+    "category": "Retraite",
+    "source": "8563753",
+    "table": "Figure 1b • Destinie 2, ratio pension moyenne sur salaire moyen, ligne 2070",
+    "method": "Figure 1b • ratio pension moyenne/salaire moyen, deux hypothèses de croissance annuelle de la productivité avec indexation sur les prix. Simulation Insee, pas un taux de remplacement individuel.",
+    "period": "Projection 2070",
+    "area": "France",
+    "status": "Édition citée",
+    "text": "Si les salaires progressent plus vite, une pension qui suit les prix peut décrocher sans perdre de pouvoir d’achat. De combien ?\n\nDans deux simulations de l’Insee pour la France en 2070, la pension moyenne représenterait {v0} % du salaire moyen avec une productivité en hausse de 0,4 % par an, contre {v1} % avec une hausse de 1,3 %.\n\nCes scénarios supposent une indexation sur les prix. Ils comparent deux moyennes et ne disent pas quelle part de votre dernier salaire vous toucherez à la retraite.",
+    "heading": "Retraite et salaire en 2070",
+    "caption": "Projection • pension moyenne en % du salaire moyen",
+    "labels": [
+      "Productivité +0,4 % par an",
+      "Productivité +1,3 % par an"
+    ],
+    "values": [
+      60.4,
+      51.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P77",
+    "id": "P77",
+    "title": "Quitter le travail avant de toucher sa pension",
+    "category": "Retraite",
+    "source": "M",
+    "table": "18 mois × (1 800 € − 600 €) sans rendement, droits futurs inchangés par hypothèse",
+    "method": "18 mois × (1 800 € − 600 €) sans rendement, droits futurs inchangés par hypothèse",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "Vous quittez votre emploi 18 mois avant de toucher votre première pension. Avec 1 800 € de dépenses par mois, de combien avez-vous besoin ?\n\nSans autre revenu, il faut {v0} €. Si vous percevez 600 € nets de loyer chaque mois, le besoin tombe à {v2} €.\n\nCe calcul suppose des montants fixes, sans rendement ni imprévu. Avant de fixer une date, il reste à vérifier ce que ces 18 mois sans cotiser changeraient pour votre retraite.",
+    "heading": "Financer 18 mois sans salaire",
+    "caption": "1 800 € de dépenses et 600 € de revenus nets par mois",
+    "labels": [
+      "Dépenses",
+      "Autres rentrées",
+      "Épargne nécessaire"
+    ],
+    "values": [
+      32400.0,
+      10800.0,
+      21600.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P78",
+    "id": "P78",
+    "title": "Retraite et ordre des rendements",
+    "category": "Retraite",
+    "source": "M",
+    "table": "100 000 € au départ • retrait de 10 000 € après chaque performance annuelle nette fictive",
+    "method": "100 000 € au départ • retrait de 10 000 € après chaque performance annuelle nette fictive",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "📉 Votre placement perd 20 % puis gagne 25 %. Si vous inversez les deux années, est-ce que ça change quelque chose ?\n\nAvec 100 000 € au départ et sans retrait, vous retrouvez vos 100 000 € dans les deux cas.\n\nÀ la retraite, supposons que vous retiriez 10 000 € à chaque fin d’année, après la performance. En commençant par la baisse, il vous reste {v0} €. En commençant par la hausse, {v1} €.\n\nMême budget, mêmes rendements fictifs nets de frais et d’impôts, mais 4 500 € d’écart après seulement deux ans.",
+    "heading": "Deux retraits à la retraite",
+    "caption": "100 000 € • −20 % et +25 % • retrait annuel final de 10 000 €",
+    "labels": [
+      "Baisse puis hausse",
+      "Hausse puis baisse"
+    ],
+    "values": [
+      77500.0,
+      82000.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P79",
+    "id": "P79",
+    "title": "Un imprévu selon la composition familiale",
+    "category": "Quotidien",
+    "source": "X",
+    "table": "type de menage G38:G43 • personnes, dépense imprévue d’environ 1 000 € impossible",
+    "method": "type de menage G38:G43 • personnes, dépense imprévue d’environ 1 000 € impossible",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "🚗 Une facture imprévue d’environ 1 000 € arrive. Dans les familles monoparentales, plus d’une personne sur deux vit dans un foyer qui ne pourrait pas la régler.\n\nDébut 2025 en France métropolitaine, cette difficulté concernait {v0} % des personnes vivant dans ces familles, contre {v3} % de celles vivant avec un couple et deux enfants.\n\nDans l’enquête de l’Insee, les enfants comptent eux aussi dans la population concernée.",
+    "heading": "Face à un imprévu de 1 000 €",
+    "caption": "Part des personnes sans moyens suffisants par foyer",
+    "labels": [
+      "Famille monoparentale",
+      "Couple et trois enfants ou plus",
+      "Personne seule",
+      "Couple et deux enfants",
+      "Couple et un enfant",
+      "Couple sans enfant résident"
+    ],
+    "values": [
+      55.1,
+      42.0,
+      30.2,
+      21.3,
+      21.1,
+      14.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P80",
+    "id": "P80",
+    "title": "Peut-on se payer une voiture ?",
+    "category": "Quotidien",
+    "source": "X",
+    "table": "type de menage H38:H40 • personnes privées de voiture personnelle faute de moyens",
+    "method": "type de menage H38:H40 • personnes privées de voiture personnelle faute de moyens",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Renoncer à la voiture par choix ou parce qu’elle coûte trop cher ? L’Insee pose la question du budget.\n\nDébut 2025 en France métropolitaine, {v1} % des personnes seules ne pouvaient pas se payer une voiture personnelle, contre {v2} % des personnes vivant en couple sans enfant au domicile.\n\nDans votre commune, quel trajet serait le plus compliqué à faire sans voiture ?",
+    "heading": "Pas les moyens de payer une voiture",
+    "caption": "Part des personnes par type de foyer",
+    "labels": [
+      "Famille monoparentale",
+      "Personne seule",
+      "Couple sans enfant résident"
+    ],
+    "values": [
+      9.9,
+      6.3,
+      1.3
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P81",
+    "id": "P81",
+    "title": "Les privations durent-elles plusieurs années ?",
+    "category": "Quotidien",
+    "source": "8994566",
+    "table": "Tableau 1 • personnes en privation en 2022, réobservées",
+    "method": "Tableau 1 • personnes en privation en 2022, réobservées",
+    "period": "2022–2025",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Quand on doit déjà renoncer à plusieurs dépenses du quotidien, où en est-on trois ans plus tard ?\n\nParmi les personnes en situation de privation matérielle et sociale en 2022 en France métropolitaine, {v2} % l’étaient aussi en 2025. L’Insee retient au moins cinq difficultés sur treize, comme renoncer aux vacances ou manquer d’argent pour se chauffer.\n\nCertaines ont pu souffler en 2023 ou en 2024 avant de se retrouver en difficulté.",
+    "heading": "En difficulté en 2022 et à nouveau…",
+    "caption": "Personnes en privation matérielle et sociale en 2022",
+    "labels": [
+      "En 2023",
+      "En 2024",
+      "En 2025"
+    ],
+    "values": [
+      62.3,
+      55.2,
+      50.2
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P82",
+    "id": "P82",
+    "title": "Emploi et pauvreté peuvent-ils coexister ?",
+    "category": "Quotidien",
+    "source": "V",
+    "table": "4 • situation principale, taux de pauvreté à 60 %",
+    "method": "4 • situation principale, taux de pauvreté à 60 %",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Avoir un emploi et vivre sous le seuil de pauvreté, ça concernait plus de 2,3 millions de personnes en France métropolitaine en 2024.\n\nL’Insee en comptait {v0} % parmi les personnes en emploi. Comparer leur fiche de paie à 1 337 € par mois, le seuil pour une personne seule, donnerait une réponse trompeuse.\n\nLe calcul tient compte des revenus disponibles de tout le foyer et du nombre de personnes qui en vivent.",
+    "heading": "La pauvreté parmi les actifs occupés",
+    "caption": "Part des personnes sous le seuil de pauvreté",
+    "labels": [
+      "En emploi",
+      "Dont salariés"
+    ],
+    "values": [
+      8.5,
+      6.9
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P83",
+    "id": "P83",
+    "title": "La pauvreté des enfants",
+    "category": "Quotidien",
+    "source": "V",
+    "table": "4 • enfants de moins de 18 ans, taux au seuil de 60 %",
+    "method": "4 • enfants de moins de 18 ans, taux au seuil de 60 %",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Près de 3 millions d’enfants vivaient sous le seuil de pauvreté en France métropolitaine en 2024.\n\nCela représente {v1} % des moins de 18 ans, contre {v0} % de la population étudiée par l’Insee.\n\nDeux enfants qui habitent sous le même toit se voient attribuer le même niveau de vie. Si leur famille passe sous le seuil, les deux comptent dans ces 3 millions.",
+    "heading": "Les moins de 18 ans sous le seuil",
+    "caption": "Seuil à 60 % du niveau de vie médian",
+    "labels": [
+      "Ensemble des personnes",
+      "Moins de 18 ans"
+    ],
+    "values": [
+      15.4,
+      22.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P84",
+    "id": "P84",
+    "title": "À quelle distance du seuil vivent les ménages modestes ?",
+    "category": "Quotidien",
+    "source": "V",
+    "table": "3 • intensité de la pauvreté au seuil de 60 %, 100 − 19,7",
+    "method": "3 • intensité de la pauvreté au seuil de 60 %, 100 − 19,7",
+    "period": "2024",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "À quelle distance du seuil de pauvreté vivent ceux qui sont en dessous ?\n\nEn 2024 en France métropolitaine, la moitié d’entre eux avaient un niveau de vie inférieur d’au moins 19,7 % à ce seuil.\n\nPour une personne seule, avec un seuil mensuel de 1 337 €, cela donne un point de repère d’environ 1 074 € de revenu disponible par mois, soit 263 € de moins.",
+    "heading": "Pour un seuil ramené à 100 €",
+    "caption": "Personnes sous le seuil de pauvreté • niveau de vie",
+    "labels": [
+      "Seuil de pauvreté",
+      "Médiane sous le seuil"
+    ],
+    "values": [
+      100.0,
+      80.3
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P85",
+    "id": "P85",
+    "title": "Une dette de surendettement typique",
+    "category": "Quotidien",
+    "source": "4",
+    "table": "Tableau Caractéristiques de l’endettement • ligne globale et annexe méthodologique, 120 473 dossiers",
+    "method": "Tableau Caractéristiques de l’endettement • ligne globale et annexe méthodologique, 120 473 dossiers",
+    "period": "2025",
+    "area": "France hexagonale",
+    "status": "Édition citée",
+    "text": "Dans la moitié des dossiers de surendettement étudiés par la Banque de France en 2025, les dettes dépassaient {v0} €.\n\nLa médiane atteint sept dettes par dossier. Entre un découvert, des factures en retard et plusieurs crédits, le montant total ne dit pas combien de créanciers il faut contacter.\n\nCes chiffres portent sur 120 473 dossiers traités en France hexagonale, après exclusion des dossiers qui reprennent des dettes identiques.",
+    "heading": "Dettes des dossiers de surendettement",
+    "caption": "120 473 dossiers traités • hors dettes identiques",
+    "labels": [
+      "de dettes par dossier à la médiane"
+    ],
+    "values": [
+      19278.0
+    ],
+    "unit": "€"
+  },
+  {
+    "code": "P86",
+    "id": "P86",
+    "title": "Les charges courantes dans les dossiers",
+    "category": "Quotidien",
+    "source": "4",
+    "table": "Tableau Caractéristiques de l’endettement • charges courantes, 120 473 dossiers hors dettes identiques",
+    "method": "Tableau Caractéristiques de l’endettement • charges courantes, 120 473 dossiers hors dettes identiques",
+    "period": "2025",
+    "area": "France hexagonale",
+    "status": "Édition citée",
+    "text": "Un loyer en retard, des impôts ou une facture d’énergie impayée… En 2025, des dettes de charges courantes figuraient dans {v0} % des dossiers de surendettement étudiés par la Banque de France.\n\nElles représentaient pourtant {v1} % du montant total des dettes.\n\nDans les dossiers concernés, la moitié des ménages devaient au moins 3 952 € rien que pour ces charges. L’étude porte sur la France hexagonale et écarte les dossiers qui reprennent les mêmes dettes.",
+    "heading": "Les dettes de charges courantes",
+    "caption": "Surendettement • dossiers traités hors dettes identiques",
+    "labels": [
+      "Part des dossiers",
+      "Part des sommes dues"
+    ],
+    "values": [
+      76.0,
+      13.4
+    ],
+    "unit": "%"
+  },
+  {
+    "code": "P90",
+    "id": "P90",
+    "title": "Un mois sans revenu",
+    "category": "Quotidien",
+    "source": "M",
+    "table": "Réserve initiale 3 000 €, dépenses mensuelles constantes, sans revenu, frais ni rendement",
+    "method": "Réserve initiale 3 000 €, dépenses mensuelles constantes, sans revenu, frais ni rendement",
+    "period": "Simulation",
+    "area": "Simulation",
+    "status": "Simulation",
+    "text": "Avec 3 000 € de côté, vous tenez combien de temps sans rentrée d’argent ?\n\nÀ 1 500 € de dépenses par mois, votre réserve couvre deux mois. Si vous pouvez ramener vos sorties à 1 200 €, vous gagnez un demi-mois.\n\nCe calcul suppose des dépenses régulières et une épargne disponible sans frais ni intérêts. Pour faire le vôtre, quelle dépense annuelle risquez-vous d’oublier en regardant seulement votre dernier relevé ?",
+    "heading": "Combien de temps avec 3 000 € ?",
+    "caption": "Réserve sans rendement ni rentrée d’argent",
+    "labels": [
+      "Dépenses de 1 200 €",
+      "Dépenses de 1 500 €",
+      "Dépenses de 2 000 €"
+    ],
+    "values": [
+      2.5,
+      2.0,
+      1.5
+    ],
+    "unit": "mois"
+  },
+  {
+    "code": "X01",
+    "id": "X01",
+    "title": "Un impayé dans le budget",
+    "category": "Quotidien",
+    "source": "X",
+    "table": "sexe • D17 Total",
+    "method": "Impayés de mensualités d’emprunts, de loyers ou de factures d’énergie, d’eau, etc. Série distincte du Focus provisoire, sans évolution calculée.",
+    "period": "Début 2025",
+    "area": "France métropolitaine",
+    "status": "Édition citée",
+    "text": "Un loyer, une échéance de prêt ou une facture d’électricité qui reste à payer… Combien de personnes sont concernées par les impayés ?\n\nDébut 2025, en France métropolitaine, l’Insee en comptait {v0} % parmi les personnes vivant en logement ordinaire.\n\nSi un couple avec deux enfants a un loyer impayé, quatre personnes sont concernées, même s’il n’y a qu’un seul loyer en retard.",
+    "heading": "Loyers, crédits et factures",
+    "caption": "Personnes en logement ordinaire",
+    "values": [
+      9.8
+    ],
+    "labels": [
+      "vivent dans un foyer avec des impayés"
+    ],
+    "unit": "%"
+  }
+]

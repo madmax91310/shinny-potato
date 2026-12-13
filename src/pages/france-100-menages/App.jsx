@@ -1,64 +1,398 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { downloadPublicationBlob } from '../../design-system/downloadBlob.js'
-import { notifyPublication, copyPublicationText } from '../../design-system/publicationActions.js'
+import { copyPublicationText } from '../../design-system/publicationActions.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
 import Button from '../../design-system/Button'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import SettingsDetails from '../../design-system/SettingsDetails'
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
 import PageHeader from '../../design-system/PageHeader'
-import { HOUSEHOLD_STATISTICS, HOUSEHOLD_SOURCES, buildHouseholdTweet } from '../../data/household-statistics.js'
-import { renderHouseholdImage, HOUSEHOLD_DESIGNS, DEFAULT_HOUSEHOLD_DESIGN } from './image.js'
+import { HOUSEHOLD_STATISTICS, HOUSEHOLD_SOURCES } from '../../data/household-statistics.js'
+import { renderHouseholdImage, HOUSEHOLD_DESIGNS } from './image.js'
+import { archive, catalog, edition, needsReview } from './edition.js'
+import { renderPortrait } from './portrait.js'
 import './style.css'
 
-function Editor({ record, onSelect, design, onDesign }) {
-  const [tweet, setTweet] = useState(() => buildHouseholdTweet(record))
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const imageKey = `${record.id}:${design}`
-  const imagePromise = useMemo(() => Promise.resolve().then(() => renderHouseholdImage(record, design)), [record, design])
-  const [loadedImage, setLoadedImage] = useState({})
-  const image = loadedImage.key === imageKey ? loadedImage : {}
-  useEffect(() => {
-    let active = true
-    imagePromise.then(url => { if (active) setLoadedImage({ key: imageKey, url }) }, cause => { if (active) setLoadedImage({ key: imageKey, error: cause.message }) })
-    return () => { active = false }
-  }, [imagePromise, imageKey])
-  const source = HOUSEHOLD_SOURCES[record.source]
-  async function copy() {
-    try { await copyPublicationText(tweet); setMessage('Tweet copié.') }
-    catch { setError('La copie automatique est indisponible. Sélectionne le texte du tweet pour le copier.'); return }
-    setError('')
+const designs = [{ id: 'edition', label: 'A · Crème et vert' }, ...HOUSEHOLD_DESIGNS]
+const archiveEntry = {
+  id: archive.id,
+  code: 'E27',
+  title: archive.title + ' · suspendu',
+  category: 'Quotidien',
+}
+const entries = [...catalog, archiveEntry]
+const categories = [...new Set(catalog.map((x) => x.category))].sort()
+const storageKey = 'france-100-menages:editions:v1'
+function read() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || '{}') ?? {}
+  } catch {
+    return null
   }
-  function exportJson() {
-    downloadPublicationBlob(new Blob([JSON.stringify({ schemaVersion: 1, ...record, source: HOUSEHOLD_SOURCES[record.source], tweet }, null, 2)], { type: 'application/json' }), `france-100-menages-${record.id}.json`)
-  }
-  return <ToolWorkspace renderImage={() => imagePromise} imageAlt={`La France en 100 ménages : ${record.headline}`} actions={<><Button onClick={copy}>Copier le tweet</Button>{image.url && <Button as="a" variant="secondary" href={image.url} download={`france-100-menages-${record.id}-${design}.png`}>Télécharger le PNG</Button>}</>}>
-    <div className="hh-controls tool-settings">
-      {image.error && <p role="alert">{image.error}</p>}
-      <label>Sujet<ChoicePicker aria-label="Sujet" value={record.id} onChange={(e) => onSelect(e.target.value)}>{HOUSEHOLD_STATISTICS.map((item, i) => <option key={item.id} value={item.id}>{i + 1}. {item.title}</option>)}</ChoicePicker></label>
-      <SettingsDetails title="Style du visuel" summary={HOUSEHOLD_DESIGNS.find(item => item.id === design)?.label}>
-        <ChoicePicker aria-label="Design" value={design} onChange={(e) => onDesign(e.target.value)}>{HOUSEHOLD_DESIGNS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</ChoicePicker>
-      </SettingsDetails>
-      <button onClick={() => { const pool = HOUSEHOLD_STATISTICS.filter((item) => item.id !== record.id); onSelect(pool[Math.floor(Math.random() * pool.length)].id) }}>Autre sujet au hasard</button>
-    </div>
-    <div className="hh-layout tool-preview">
-      <section className="hh-panel" aria-label="Tweet et sources">
-        <div className="hh-panel-head"><h2>Tweet</h2><span>{Array.from(tweet).length} caractères</span></div>
-        <label className="hh-tweet-label">Texte modifiable<textarea value={tweet} onChange={(e) => { setTweet(e.target.value); setMessage('') }} /></label>
-        <p className="hh-note">Le compteur indique les caractères du texte. La limite X dépend du compte et du calcul des liens.</p>
-        <div className="hh-actions"><button onClick={() => { setTweet(buildHouseholdTweet(record)); setMessage('Texte réinitialisé.'); notifyPublication('Texte d’origine rétabli.'); setError('') }}>Réinitialiser le texte</button><button onClick={exportJson}>Exporter le JSON</button></div>
-        <p className="hh-message">{message}</p>{error && <p role="alert">{error}</p>}
-        <div className="hh-source"><h3>Source officielle</h3><a href={source.url} target="_blank" rel="noreferrer">Insee : {source.title} ↗</a><dl><dt>Collecte</dt><dd>{record.automation === 'official-source' ? `Valeur relevée automatiquement dans la publication Insee, contrôle du ${record.checkedAt}` : <span role="status" className="hh-fallback">Valeur de la fiche, contrôle manuel du {record.checkedAt} ; collecte Insee non appliquée pour ce sujet</span>}</dd><dt>Données</dt><dd>{record.referencePeriod}{record.provisional ? ' — provisoires' : ''}</dd><dt>Publication</dt><dd>{source.publishedAt}</dd><dt>Consultation</dt><dd>{record.metadata.checkedAt}</dd><dt>Tableau / passage</dt><dd>{record.table}</dd><dt>Population</dt><dd>{record.metadata.scope}</dd></dl><p>{record.note}</p><Link to={`/bibliotheque-donnees?type=household&id=household:${record.id}`}>Voir la fiche dans la bibliothèque de données →</Link></div>
-      </section>
-    </div>
-  </ToolWorkspace>
+}
+function Source({ data, old }) {
+  const ref = data.reference
+  return (
+    <details className="hh-source">
+      <summary>
+        {ref.publisher} · {data.period} · Source et calcul
+      </summary>
+      {old && (
+        <a href={HOUSEHOLD_SOURCES[old.source].url} target="_blank" rel="noreferrer">
+          Fiche historique • {old.referencePeriod} ↗
+        </a>
+      )}
+      {ref.url && (
+        <p>
+          <a href={ref.url} target="_blank" rel="noreferrer">
+            {ref.name} ↗
+          </a>
+        </p>
+      )}
+      <dl>
+        {Object.entries({
+          Données: data.period + ' • ' + data.status,
+          Parution: ref.published,
+          Contrôle: '13/12/2026',
+          Tableau: data.table,
+          Champ: data.area + ' • ' + ref.people,
+          Unité: data.unit || 'Effectif',
+          Fréquence: ref.frequency,
+        }).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {data.method !== data.table && <p>{data.method}</p>}
+      {old && (
+        <Link to={'/bibliotheque-donnees?type=household&id=household:' + old.id}>
+          Bibliothèque de données →
+        </Link>
+      )}
+    </details>
+  )
 }
 export default function HouseholdApp() {
   const [params, setParams] = useSearchParams()
-  const design = HOUSEHOLD_DESIGNS.some(item => item.id === params.get('design')) ? params.get('design') : DEFAULT_HOUSEHOLD_DESIGN
-  function selectDesign(id) { const next = new URLSearchParams(params); next.set('design', id); setParams(next) }
-  const record = HOUSEHOLD_STATISTICS.find((item) => item.id === params.get('sujet')) ?? HOUSEHOLD_STATISTICS[0]
-  function select(id) { const next = new URLSearchParams(params); next.set('sujet', id); setParams(next) }
-  return <div className="hh-scope"><PageHeader title="La France en 100 ménages" subtitle={`${HOUSEHOLD_STATISTICS.length} sujets pour voir autrement les finances des Français. Un visuel, un tweet et la source officielle. La population étudiée est précisée pour chaque sujet.`} /><Editor key={record.id} record={record} onSelect={select} design={design} onDesign={selectDesign} /></div>
+  const item =
+    entries.find((x) => x.id === params.get('sujet') || x.code === params.get('sujet')) ??
+    (HOUSEHOLD_DESIGNS.some((d) => d.id === params.get('design'))
+      ? catalog[0]
+      : catalog.find((x) => x.code === 'N01'))
+  const [saved, setSaved] = useState(read)
+  const [error, setError] = useState('')
+  const [filter, setFilter] = useState('')
+  const [category, setCategory] = useState('')
+  const { id, years } = item
+  const state = saved?.[id] ?? {}
+  function update(fields) {
+    const current = read()
+    const next = { ...(current ?? saved), [id]: { ...state, ...fields } }
+    setSaved(next)
+    try {
+      if (current === null) throw Error()
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      setError('')
+    } catch {
+      setError('Sauvegarde locale impossible. Votre modification reste en mémoire.')
+    }
+  }
+  function navigate(fields) {
+    const next = new URLSearchParams(params)
+    for (const [k, v] of Object.entries(fields))
+      if (v) next.set(k, v)
+      else next.delete(k)
+    setParams(next)
+  }
+  const old = HOUSEHOLD_STATISTICS.find((r) => r.id === id)
+  const design = old && designs.some((d) => d.id === params.get('design')) ? params.get('design') : 'edition'
+  const start =
+    years?.slice(0, -1).find((y) => y === Number(params.get('debut') ?? state.start)) ?? years?.[0]
+  const { data, issue } = useMemo(() => {
+    if (item === archiveEntry) return {}
+    try {
+      return { data: edition(item, start) }
+    } catch (e) {
+      return { issue: e.message }
+    }
+  }, [item, start])
+  const revision = issue || (data && needsReview(item))
+  const key = JSON.stringify([
+    data?.text,
+    data?.values,
+    data?.period,
+    data?.table,
+    data?.area,
+    data?.reference,
+    data?.status,
+  ])
+  const tweet = state.draft ?? data?.text ?? ''
+  const verify = state.draft != null && state.reviewed !== key
+  const locked = !data || !!revision || verify || !tweet.trim()
+  const name =
+    design === 'edition'
+      ? 'france-en-chiffres-' + item.code + '-' + data?.period.replaceAll(/[^0-9A-Za-z]+/g, '-')
+      : 'france-100-menages-' + id + '-' + design
+  const [rendered, setRendered] = useState({})
+  const image = rendered.owner === data && rendered.design === design && !revision ? rendered : {}
+  useEffect(() => {
+    if (!data || revision) return
+    let active = true
+    Promise.resolve()
+      .then(() => (design === 'edition' ? renderPortrait(data) : renderHouseholdImage(old, design)))
+      .then((url) => {
+        if (active) setRendered({ owner: data, design, url })
+      })
+      .catch((e) => {
+        if (active) setRendered({ owner: data, design, error: e.message })
+      })
+    return () => {
+      active = false
+    }
+  }, [data, design, old, revision])
+  const options = entries.filter(
+    (x) =>
+      (!category || category === x.category) &&
+      (!filter ||
+        (filter === 'stars'
+          ? saved?.[x.id]?.favorite
+          : filter === 'new'
+            ? !saved?.[x.id]?.published
+            : saved?.[x.id]?.published)),
+  )
+  function select(value) {
+    navigate({ debut: null, sujet: value })
+  }
+  async function copy() {
+    try {
+      await copyPublicationText(tweet)
+    } catch {
+      setError('Copie indisponible. Sélectionnez le texte directement.')
+    }
+  }
+  function exportJson() {
+    const payload = {
+      ...old,
+      schemaVersion: 2,
+      id,
+      source: old ? HOUSEHOLD_SOURCES[old.source] : data.reference,
+      edition: data,
+      tweet,
+      design,
+      start,
+      favorite: state.favorite,
+      published: state.published,
+    }
+    downloadPublicationBlob(
+      new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+      'france-100-menages-' + id + '.json',
+    )
+  }
+  async function restore(e) {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const input = JSON.parse(await file.text())
+      if (input.id !== id || ![1, 2].includes(input.schemaVersion) || typeof input.tweet !== 'string')
+        throw Error()
+      update({
+        draft: input.tweet,
+        reviewed: null,
+        previous: state.draft,
+        favorite: typeof input.favorite === 'boolean' ? input.favorite : state.favorite,
+        published:
+          typeof input.published === 'string' && Number.isFinite(Date.parse(input.published))
+            ? input.published
+            : state.published,
+      })
+      if (input.schemaVersion === 2)
+        navigate({
+          design: old && designs.some((d) => d.id === input.design) ? input.design : null,
+          debut: years?.slice(0, -1).includes(input.start) ? input.start : null,
+        })
+    } catch {
+      setError('Import impossible. Vérifiez le sujet et le format du fichier JSON.')
+    }
+  }
+  const pool = options.filter((x) => x !== item && x !== archiveEntry)
+  return (
+    <div className="hh-scope">
+      <PageHeader
+        title="La France en chiffres"
+        subtitle="Choisissez un sujet pour préparer votre publication."
+      />
+      <ToolWorkspace
+        imageContent={
+          image.url ? (
+            <img src={image.url} alt={data.heading + ' • ' + data.period} />
+          ) : (
+            <p>{image.error || (locked ? 'Export suspendu' : 'Préparation…')}</p>
+          )
+        }
+        actions={
+          <>
+            <Button disabled={locked} onClick={copy}>
+              Copier le tweet
+            </Button>
+            {!locked && image.url && (
+              <Button as="a" variant="secondary" href={image.url} download={name + '.png'}>
+                Télécharger le PNG
+              </Button>
+            )}
+          </>
+        }
+      >
+        <div className="hh-controls tool-settings">
+          <div className="hh-filters">
+            <label>
+              Catégorie
+              <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                <option value="">Toutes</option>
+                {categories.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Suivi
+              <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+                <option value="">Tous</option>
+                <option value="new">Non publiés</option>
+                <option value="stars">Favoris</option>
+                <option value="done">Publiés</option>
+              </select>
+            </label>
+          </div>
+          <div className="hh-subject">
+            Sujet
+            <ChoicePicker
+              key={category + filter}
+              aria-label="Sujet"
+              value={id}
+              onChange={(e) => select(e.target.value)}
+            >
+              {options.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.code} · {x.title}
+                </option>
+              ))}
+            </ChoicePicker>
+          </div>
+          {years && (
+            <label>
+              Année de départ
+              <select
+                value={start}
+                onChange={(e) => {
+                  update({ start: Number(e.target.value) })
+                  navigate({ debut: e.target.value })
+                }}
+              >
+                {years.slice(0, -1).map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+              Dernière observation • {years.at(-1)}
+            </label>
+          )}
+          {old && data && (
+            <SettingsDetails title="Style du visuel" summary={designs.find((d) => d.id === design).label}>
+              <ChoicePicker
+                aria-label="Design"
+                value={design}
+                onChange={(e) => navigate({ design: e.target.value })}
+              >
+                {designs.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.label}
+                  </option>
+                ))}
+              </ChoicePicker>
+            </SettingsDetails>
+          )}
+          <button
+            disabled={!pool.length}
+            onClick={() => select(pool[Math.floor(Math.random() * pool.length)].id)}
+          >
+            Autre sujet au hasard
+          </button>
+          <button aria-pressed={!!state.favorite} onClick={() => update({ favorite: !state.favorite })}>
+            {state.favorite ? '★ Favori' : '☆ Favori'}
+          </button>
+          <button
+            aria-pressed={!!state.published}
+            onClick={() => update({ published: state.published ? null : new Date().toISOString() })}
+          >
+            {state.published ? 'Publié le ' + state.published.slice(0, 10) : 'Marquer comme publié'}
+          </button>
+        </div>
+        <div className="hh-layout tool-preview">
+          <section className="hh-panel" aria-label="Tweet et sources">
+            {item === archiveEntry && (
+              <p role="alert">
+                E27 suspendu. Les 9,9 % provisoires et les 9,8 % de septembre portent des libellés différents.{' '}
+                <button onClick={() => select('X01')}>Voir la nouvelle fiche X01</button>
+              </p>
+            )}
+            {revision && <p role="alert">{revision} Copie et export suspendus. </p>}
+            {error && <p role="alert">{error}</p>}
+            {image.error && <p role="alert">{image.error}</p>}
+            {(data || state.draft != null) && (
+              <>
+                <div className="hh-panel-head">
+                  <h2>Tweet</h2>
+                  <span>{parseTweet(tweet).weightedLength} caractères pondérés X</span>
+                </div>
+                {verify && data && (
+                  <div role="alert">
+                    Vérifiez les dates et les montants de votre texte pour {data.period}.
+                    <details open>
+                      <summary>Comparer avec la version proposée</summary>
+                      <p style={{ whiteSpace: 'pre-line' }}>{data.text}</p>
+                    </details>
+                    <button onClick={() => update({ reviewed: key })}>J’ai vérifié mon texte</button>
+                  </div>
+                )}
+                <label className="hh-tweet-label">
+                  Texte modifiable
+                  <textarea
+                    value={tweet}
+                    onChange={(e) =>
+                      update({ draft: e.target.value, reviewed: verify ? state.reviewed : key })
+                    }
+                  />
+                </label>
+                <div className="hh-actions">
+                  {data && (
+                    <button onClick={() => update({ draft: null, previous: state.draft })}>
+                      Réinitialiser le texte
+                    </button>
+                  )}
+                  {state.previous != null && (
+                    <button
+                      onClick={() => update({ draft: state.previous, previous: state.draft, reviewed: null })}
+                    >
+                      Reprendre le brouillon précédent
+                    </button>
+                  )}
+                  <button disabled={locked} onClick={exportJson}>
+                    Exporter le JSON
+                  </button>
+                </div>
+              </>
+            )}
+            {data && <Source data={data} old={old} />}
+            <details>
+              <summary>Restaurer une sauvegarde</summary>
+              <input type="file" accept=".json" onChange={restore} />
+            </details>
+          </section>
+        </div>
+      </ToolWorkspace>
+    </div>
+  )
 }
