@@ -97,7 +97,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const domicile=frenchCharacteristic(e.domicile || '')
   const distribution=d.incomePolicy==='No Income' || e.category.includes('premières') && !e.name.includes('ETF') ?'Aucun revenu distribué':
     e.distribution==='Capitalisation et/ou distribution'?'Distribution possible, sans garantie':e.distribution
-  const structure=[method,distribution,e.currencyHedge].filter(Boolean).join(' · ')
+  const hedge=e.currencyHedge ?? (d.currencyHedge===true ? 'Couverture de change' : null)
+  const structure=[method,distribution,hedge].filter(Boolean).join(' · ')
   function modelDateNote() {
     if (item.lens==='sectors' && launch) return 'Part créée le '+date(launch)+'.'
     if (item.lens==='stress' && rank) return 'Un seul titre pèse '+pct(rank.rows[0].weightPct)+' de l’indice.'
@@ -172,7 +173,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
       '🔄 '+distribution+(method==='Synthétique'?' · Réplication synthétique':''),
       pea!=='PEA à vérifier' && (pea==='PEA éligible'?'🏦 Éligible au PEA ✅':'🏦 Hors PEA')].filter(Boolean).join('\n'),
     adapt(item.what),example,basket,dividend,
-    e.currencyHedge==='Couverture de change' && 'La couverture limite une partie du risque de change.',
+    hedge==='Couverture de change' && !/couvert/i.test(intro+' '+item.what) && 'Cette part couvre une partie du risque de change. Les variations des titres restent à votre charge.',
     reference,annual,
     '⚠️ '+adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
   return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),

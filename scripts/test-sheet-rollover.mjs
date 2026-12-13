@@ -65,3 +65,10 @@ for(const isin of ['IE00BD6FTQ80','IE00BM8R0J59']){
     assert.ok(!model.long.includes('-0,02 % par an'))
   }
 }
+const japan=getPresentationCopy(ETFS.find(x=>x.isin==='LU1875395870'))
+const yen=publication(japan,japan.listing,new Date('2026-12-13T12:00Z'))
+if(!yen.blocked){
+  assert.match(yen.structure,/Couverture de change/)
+  assert.match(yen.long,/couverture en euros/)
+  assert.doesNotMatch(yen.long,/parts non couvertes/)
+}
