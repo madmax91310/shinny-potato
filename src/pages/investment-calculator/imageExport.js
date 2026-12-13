@@ -48,7 +48,7 @@ export async function renderInvestmentImage(state, d) {
   const { finalValue, totalInvested, series, months, invested } = result
   const gain = finalValue - totalInvested
   const tone = gain < -.005 ? red : gold
-  const unit = ['EUR','USD'].includes(d.currency) ? '' : ' · ' + d.currency
+  const unit = ['EUR','USD'].includes(d.currency) || money(d.amount).includes(d.currency) ? '' : ' · ' + d.currency
   text(money(d.amount) + (monthly ? ' par mois' : ' en une fois') + unit, 60, 205, 47, white, sans, 675)
   text(date(startYm) + '  →  ' + date(endYm), 60, 278, 36, grey, sans, 675)
   text(money(finalValue), 50, 418, 157, tone, serif)
