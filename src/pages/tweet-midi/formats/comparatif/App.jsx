@@ -48,7 +48,7 @@ function Sources({ model }) {
   </details>
 }
 
-function Studio({ search, title, description }) {
+function Studio({ search, title, description, embedded }) {
   const [selection,setSelection] = useState(()=>initial(search))
   const saved = readPreference('comparison-subject','monde',validSubject)
   const [view,setView] = useState('settings')
@@ -95,7 +95,7 @@ function Studio({ search, title, description }) {
     <Button variant="secondary" disabled={!ready?.url} onClick={save}>Télécharger l’image PNG</Button>
   </>
   return <div className="ce">
-    <PageHeader title={title ?? 'Comparatif ETF'} subtitle={description}/>
+    {!embedded && <PageHeader title={title ?? 'Comparatif ETF'} subtitle={description}/>}
     <div className="ce-buttons">
       {toggle('Comparatifs préparés',!!subject,()=>{update({subject:saved==='aleatoire'?'monde':alias(saved),period:'auto'});setView('settings')})}
       {toggle('Comparer deux ETF',!subject,()=>{update({subject:null,period:'auto'});setView('settings')})}
@@ -143,7 +143,10 @@ function Studio({ search, title, description }) {
       </div>
       <div className="tool-preview">
         {message ? <p role="alert">{message}</p> : <div className="ce-panel">
-          <strong>{model.length} caractères pondérés sur X · {model.length>280?'format long':'format court'}</strong>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-950">Comparatif ETF</span>
+            <strong>{model.length} caractères pondérés sur X · {model.length>280?'format long':'format court'}</strong>
+          </div>
           <pre>{model.text}</pre>
         </div>}
       </div>

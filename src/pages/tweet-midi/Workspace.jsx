@@ -231,6 +231,8 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   if (studio || current.format === FORMATS.COMPARATIF_ETF) {
     const search = !studio && current.themeId ? '?subject=' + encodeURIComponent(current.themeId) : ''
     return <>
+      <PageHeader title={title ?? "Tweet Midi"} subtitle={description} />
+      <p className="mb-2 text-xs font-semibold tracking-widest text-slate-500 uppercase">Étape 1 — Format</p>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Format">
         {SELECTOR_OPTIONS.map(opt => <Button key={opt}
           variant={opt === FORMATS.COMPARATIF_ETF ? 'primary' : 'secondary'}
@@ -246,7 +248,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
           }}>{FORMAT_LABELS[opt]}</Button>)}
       </div>
       <Suspense fallback={<p role="status">Chargement du comparatif…</p>}>
-        <ComparisonStudio search={search} title="Comparatif ETF" />
+        <ComparisonStudio search={search} embedded />
       </Suspense>
     </>
   }
