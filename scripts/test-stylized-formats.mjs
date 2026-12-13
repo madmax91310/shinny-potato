@@ -26,7 +26,7 @@ assert.equal(getComparisonPerformance('FR001400U5Q4'), null, 'No complete calend
 const ubsPerformance = getComparisonPerformance('IE00BD4TXV59')
 assert.equal(ubsPerformance.referenceIsin, 'IE00BD4TXV59', 'Never substitute another share class')
 assert.equal(ubsPerformance.currency, 'USD')
-assert.match(ubsPerformance.source, /swissfunddata\.ch\/sfdpub\/docs\/fsm-8522_03_03-/)
+assert.match(ubsPerformance.source, /^https:\/\/(?:www\.ubs\.com\/2\/e\/files\/RET\/FS_RET_IE00BD4TXV59_CH_EN|(?:www\.)?swissfunddata\.ch\/sfdpub\/docs\/fsm-8522_03_03-\d{8}-en)\.pdf$/)
 assert.deepEqual(Object.fromEntries(Object.entries(ubsPerformance.calendarReturns).filter(([year]) => Number(year) >= 2022 && Number(year) <= 2025)), {2022:-18.26,2023:23.79,2024:18.86,2025:21.31})
 assert.equal(getComparisonPerformance('IE00BTJRMP35').label, 'ETF')
 assert.equal(getComparisonPerformance('IE00BTJRMP35').referenceIsin, 'IE00BTJRMP35')

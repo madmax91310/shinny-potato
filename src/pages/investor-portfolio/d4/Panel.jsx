@@ -159,8 +159,14 @@ export default function Panel({ job, p, byTitle, setByTitle, file }) {
       {!d.model && (
         <>
           <p>
-            {meta.n} {d.grouped ? 'expositions' : 'positions'} · {pc(1 - meta.rest / d.t)} sur la couverture
+            {meta.n} {d.grouped ? 'expositions' : 'positions'} · {pc(1 - meta.rest / d.t)} détaillées sur le graphique
           </p>
+          {meta.otherTitles > 0 && (
+            <p>
+              « Autres » · {meta.otherTitles} titres · {meta.mosaic.length} logos distincts affichés.
+              {meta.missingArt > 0 && <> {meta.missingArt} titres sans logo associé. Le registre contient la liste complète.</>}
+            </p>
+          )}
           <details className="ip-pack">
             <summary>
               Exports pour X · {1 + Math.min(3, pages.length)} image{pages.length ? 's' : ''}

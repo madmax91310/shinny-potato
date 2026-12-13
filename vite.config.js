@@ -1,3 +1,4 @@
+import { investorArt } from './scripts/investor-art.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -46,7 +47,7 @@ export default defineConfig(async ({ isPreview }) => {
     ] } } },
   },
   // Data projections are marked so route budgets measure code, not monthly data growth.
-  plugins: [...[projectSelectedData(), projectLightRegistries(), toolData.plugin].map(withDataMarks), react(), tailwindcss(),
+  plugins: [investorArt(base), ...[projectSelectedData(), projectLightRegistries(), toolData.plugin].map(withDataMarks), react(), tailwindcss(),
     ...[issuerParts.plugin, metadataParts.plugin, characteristicParts.plugin].map(withDataMarks), dataBytesReport()],
   }
 })

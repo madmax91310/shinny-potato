@@ -1,4 +1,4 @@
-import { sum, pc, tools } from './canvas.js'
+import { sum, tools } from './canvas.js'
 export function stats(d) {
   let a = d.rows,
     N = a.length,
@@ -49,40 +49,21 @@ export function stats(d) {
         : n + ' premières positions',
   ]
 }
-export function header(c, d, stat, page) {
+export function header(c, d, page) {
   let { txt } = tools(c)
   c.fillStyle = '#063c32'
   c.fillRect(0, 0, 1080, 205)
-  let firm = ['berkshire', 'gates-trust', 'renaissance', 'baker-bros'].includes(d.k)
-  txt(
-    d.model
-      ? 'ALLOCATION MODÈLE'
-      : page
-        ? 'DÉTAIL DES POSITIONS'
-        : d.k === 'berkshire'
-          ? 'PORTEFEUILLE DÉCLARÉ DE'
-          : firm
-            ? 'PORTEFEUILLE DÉCLARÉ'
-            : 'LES INVESTISSEMENTS DE',
-    36,
-    36,
-    28,
-    730,
-    '#b3daca',
-    'left',
-    630,
-  )
+  if (!page) {
+    const subtitle = d.model
+      ? 'Modèle · ' + d.sub
+      : [d.sub, d.quarter].filter(Boolean).join('   ·   ')
+    txt(d.name, 540, 78, 88, 855, 'white', 'center', 1000)
+    txt(subtitle, 540, 159, 36, 590, '#deeee5', 'center', 1000)
+    return
+  }
+  txt('DÉTAIL DES POSITIONS', 36, 36, 28, 730, '#b3daca', 'left', 630)
   txt(d.name, 32, 104, 86, 855, 'white', 'left', 650)
-  txt(
-    d.k === 'berkshire' ? d.quarter : d.sub + (d.model ? '' : '   ·   ' + d.quarter),
-    36,
-    170,
-    35,
-    590,
-    '#deeee5',
-    'left',
-    650,
-  )
-  txt(page || pc(stat[1]), 1042, 82, page ? 73 : 93, 840, '#daf799', 'right', 335)
-  txt(page ? 'suite du portefeuille' : stat[2], 1040, 155, 32, 630, 'white', 'right', 343)
+  txt([d.sub, d.quarter].filter(Boolean).join('   ·   '), 36, 170, 35, 590, '#deeee5', 'left', 650)
+  txt(page, 1042, 82, 73, 840, '#daf799', 'right', 335)
+  txt('suite du portefeuille', 1040, 155, 32, 630, 'white', 'right', 343)
 }

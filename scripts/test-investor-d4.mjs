@@ -1,3 +1,4 @@
+import { issuerImages } from './investor-art.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -10,8 +11,10 @@ import { stats } from '../src/pages/investor-portfolio/d4/header.js'
 import { pc } from '../src/pages/investor-portfolio/d4/canvas.js'
 import marks from '../src/pages/investor-portfolio/d4/brands.json' with { type: 'json' }
 const load = (k) => JSON.parse(readFileSync('public/data/investors/' + k + '.json'))
+const issuerFiles = issuerImages()
 for (const mark of Object.values(marks)) {
-  const bytes = readFileSync('public/asset-art/investor-d4/' + mark.sha256.slice(0, 16) + '.png')
+  const path = 'asset-art/investor-d4/' + mark.sha256.slice(0, 16) + '.png'
+  const bytes = issuerFiles.get(path) ?? readFileSync('public/' + path)
   assert.equal(createHash('sha256').update(bytes).digest('hex'), mark.sha256)
   assert(mark.source && mark.w > 0 && mark.h > 0)
 }

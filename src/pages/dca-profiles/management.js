@@ -1,3 +1,4 @@
+import filterIndex from './filter-index.json' with {type:'json'}
 import { validManualIdentity } from './placements.js'
 import { ASSETS, profileSelection } from './data.js'
 import { validateProfile, MAX_EXPOSURE_POSITIONS, PROFILE_SCOPES, references } from './engine.js'
@@ -5,16 +6,27 @@ const legacyAliases={'novo-nordisk':'novo','saint-gobain':'saintgobain',linde:'l
 export { profileSelection }
 export function migrateProfile(profile){return profile&&Array.isArray(profile.lines)?{...profile,selection:profileSelection(profile),lines:profile.lines.map(line=>({...line,asset:legacyAliases[line.asset]||line.asset}))}:profile}
 export const SAVED_KEY='el-dca-portfolios-v2'
-const thematic=new Set(['timber','agribusiness','materials','utilities','healthcare','industrials','semiconductors','water','cybersecurity','infrastructure','reit'])
-export function assetKind(asset){return references[asset]?.kind==='crypto'||['btc','eth'].includes(asset)?'crypto':['gold','silver'].includes(asset)?'metal':thematic.has(asset)?'thematic':references[asset]?.kind==='equity'?'equity':'etf'}
+const preciousMetals = new Set(['Or','Argent','Platine','Palladium'])
+export function assetKind(asset){
+ const ref=references[asset]
+ if(!ref?.kind) return 'unknown'
+ if(ref.kind==='crypto'||ref.kind==='savings'||ref.kind==='equity') return ref.kind
+ if(['Bitcoin','Ethereum'].includes(ref.outsideClassification)) return 'etp'
+ if(preciousMetals.has(ref.outsideClassification)) return 'metal'
+ return filterIndex[ref.isin] ?? ref.kind
+}
+function matchesKind(asset,kind){
+ const actual=assetKind(asset)
+ return actual===kind || (kind==='etf' && actual==='thematic')
+}
 const clean = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-export function searchAssets(query,filter=''){const q=clean(query.trim());return Object.keys(ASSETS).filter(asset=>clean([ASSETS[asset][1],references[asset]?.name,references[asset]?.isin,...(references[asset]?.aliases||[]),...(references[asset]?.tickers||[])].join(' ')).includes(q)&&(!filter||(filter==='pea'?references[asset]?.pea===true:filter==='nonpea'?references[asset]?.pea===false:filter==='equity'?references[asset]?.kind==='equity':references[asset]?.kind!=='equity')))}
+export function searchAssets(query,filter=''){const q=clean(query.trim());return Object.keys(ASSETS).filter(asset=>clean([ASSETS[asset][1],references[asset]?.name,references[asset]?.isin,...(references[asset]?.aliases||[]),...(references[asset]?.tickers||[])].join(' ')).includes(q)&&(!filter||(filter==='pea'?references[asset]?.pea===true:filter==='nonpea'?references[asset]?.pea===false:matchesKind(asset,filter))))}
 export function filterProfiles(profiles,filters,used=[]){return profiles.filter(p=>{
  const budget=p.lines.reduce((s,l)=>s+l.amount,0)
  return profileSelection(p)===(filters.selection || 'classic')
  && (!filters.budget || (filters.budget==='small'?budget<=200:filters.budget==='medium'?budget>200&&budget<=500:filters.budget==='large'?budget>500&&budget<=1000:budget>1000))
  && (!filters.lines || p.lines.length===Number(filters.lines))
- && (!filters.kind || p.lines.some(l=>assetKind(l.asset)===filters.kind))
+ && (!filters.kind || p.lines.some(l=>matchesKind(l.asset,filters.kind)))
  && (!filters.unused || !used.includes(p.id))
 })}
 // Storage validation accepts partial inputs; publication keeps validateProfile's stricter rules.

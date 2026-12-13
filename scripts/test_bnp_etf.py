@@ -13,6 +13,24 @@ FILES = ['easy-sp500', 'easy-stoxx', 'easy-ii-nasdaq']
 
 
 class BnpDocuments(unittest.TestCase):
+    def test_october_issue_after_product_rollover_is_bound_to_reviewed_bytes(self):
+        from collect_bnp_etf import load_factsheet
+        s = next(x for x in SHARES if x['isin'] == 'IE000QDFFK00')
+        url = 'https://docfinder.bnpparibas-am.com/api/files/56112218-c4d8-477c-b8ed-3ab80766e54a/512'
+        page = self.page(s, (('2026-10-31', '2026-10-31'),), product_date='2026-11-30', url=url)
+        text = (ROOT / 'scripts/fixtures/official-documents/bnp-easy-ii-nasdaq-october-2026.txt').read_text()
+        now = dt.datetime(2026, 12, 13, tzinfo=dt.timezone.utc)
+        fetch = {s['discoveryUrl']: page, url: b'%PDF-test'}.__getitem__
+        with patch('collect_bnp_etf.pdf_text', return_value=text):
+            with self.assertRaisesRegex(ValueError, 'differs from expected'):
+                load_factsheet(s, now, fetch)
+            with patch('collect_bnp_etf.proof', return_value='6e5f15c6e70a1ae97786e94b7f248c107caafe3b6d5935330a880138654b106a'):
+                result, _, _, evidence = load_factsheet(s, now, fetch)
+                self.assertEqual(result['aum']['asOf'], '2026-10-30')
+                self.assertEqual(evidence['currentProductReferenceDate'], '2026-11-30')
+                with self.assertRaises(ValueError):
+                    load_factsheet(s, now - dt.timedelta(days=1), fetch)
+
     def text(self, i=0):
         return (ROOT / f'scripts/fixtures/official-documents/bnp-{FILES[i]}.txt').read_text()
 
@@ -47,6 +65,11 @@ class BnpDocuments(unittest.TestCase):
         return json.dumps({'fundshare_selection': {'isin': share['isin'], 'currency': share['currency']},
                            'reference_date': product_date,
                            'publications': {'ENG': {'documents': docs}}}).encode()
+
+    def test_easy_ii_invalid_grouping_or_incomplete_amount(self):
+        for amount in ('3 13.76', '3 134,76', '3 134.7', '3 134.760', ''):
+            with self.subTest(amount=amount), self.assertRaises(ValueError):
+                parse(self.text(2).replace('3 134.76',amount), SHARES[2], NOW, '2026-08-31')
 
     def test_exact_fund_rows_not_benchmark_or_rolling(self):
         expected = [(0.14, 8377540000, 3.3), (0.19, 1366990000, 20.48), (0.14, 3134760000, 20.72)]
