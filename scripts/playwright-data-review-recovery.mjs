@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
-import {getComparatifEtfText} from '../src/pages/tweet-midi/data/comparatifEtf.js'
+import {getPublicationText} from '../src/pages/tweet-midi/formats/comparatif/model.js'
 import {buildTweet as buildBrokerPost} from '../src/pages/broker-comparator/data.js'
 import {choose}from './card-selection.mjs'
 const out='test-artifacts/data-review-recovery';fs.mkdirSync(out,{recursive:true})
@@ -93,7 +93,7 @@ try{
  }
  const sectors=JSON.parse(fs.readFileSync('src/data/automated-etf.json'))['IE00B5BMR087'].sectors
  assert.equal(sectors.basis??'fund','fund')
- const comparison=getComparatifEtfText('sp500-equal-weight')
+ const comparison=getPublicationText('sp500-equal-weight')
  const weight=Math.max(...sectors.rows.map(r=>r.weightPct)).toLocaleString('fr-FR',{maximumFractionDigits:2})
  const sectorDate=sectors.asOf.split('-').reverse().join('/')
  assert(comparison.includes(weight)&&comparison.includes(sectorDate))

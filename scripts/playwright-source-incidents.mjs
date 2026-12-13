@@ -31,7 +31,14 @@ for(const width of [1440,390]){
    await page.getByRole('button',{name:'🔄 Générer',exact:true}).click();await part('Aperçu');await page.getByRole('tab',{name:'Texte',exact:true}).click()
    const text=await page.locator('pre').innerText(),composition=getComparisonComposition('IE00B3FH7618','sectors')
    for(const fund of theme.etfs)assert(text.includes(fund.isin))
-   assert.match(text,/% de l’actif net/)
+   // Le dernier relevé peut provenir directement du tableau sectoriel iShares.
+   // Le dénominateur réconcilié reste obligatoire pour les livres signés.
+   if(composition.netAssets)assert.match(text,/% de l’actif net/)
+   else {
+    assert.match(text,/répartition publiée par iShares/)
+    assert(text.includes(composition.asOf.split('-').reverse().join('/')))
+    assert.doesNotMatch(text,/% de l’actif net/)
+   }
    for(const [,value]of composition.rows)assert(text.includes(value.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %'))
    if(composition.hasNegativeBalance)assert.match(text,/solde négatif de liquidités et dérivés/)
    await page.getByRole('tab',{name:'Image',exact:true}).click();const image=page.locator('.publication-image-stage img').first();await image.evaluate(i=>i.decode())
