@@ -94,13 +94,49 @@ class FinalGate(unittest.TestCase):
             verify()
         files['anniversary-clock.json'] = encode(dict(version=1, files=bundle,
             levels=hashlib.sha256(src['src/data/anniversary-levels.json']).hexdigest()))
-        self.assertIn(key, verify())
+        # Verify the simulated alert without emitting a live Actions annotation.
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertIn(key, verify())
+        self.assertIn('::warning::Automatic anniversaries suspended:', output.getvalue())
+        self.assertIn(key, output.getvalue())
         bundle['assets/code.js'] = 'c'*64
         with self.assertRaisesRegex(ValueError, 'runtime seal'):
             verify()
         bundle['assets/code.js'] = 'b'*64
         with self.assertRaisesRegex(ValueError, 'Wrong NAV'):
             gate.check_identity(key, dict(levels[key], currency='USD'), {}, now)
+
+    def test_calendar_outage_does_not_hide_real_alerts(self):
+        import contextlib
+        import io
+        records = json.loads(Path('src/data/automated-etf.json').read_bytes())
+        perf = records[gate.FLOT]['performance']
+        policy = json.loads(Path('src/data/freshness-policy.json').read_bytes())['fields']['etf.performance']
+        seal = dict(isin=gate.FLOT, path='sheet', digest='x', historicalOnly=True)
+        row = dict(id=gate.FLOT,field='performance',present=True,sourceUrl=perf['sourceUrl'],
+                   checkedAt=perf['checkedAt'],asOf=perf['asOf'][:4],state='current')
+        edge = dt.datetime.fromisoformat(perf['checkedAt']).replace(tzinfo=gate.UTC) + (policy['checkDays']+1)*gate.DAY
+        def scope(now):
+            return gate.annual_scope([row],now,seal,lambda _:records,{'sheet':'x'},policy)
+        self.assertFalse(scope(edge-dt.timedelta(microseconds=1)))
+        with self.assertRaisesRegex(ValueError,'not isolated'):
+            scope(edge)
+        row['state']='check-overdue'
+        self.assertTrue(scope(edge))
+        self.assertTrue(scope(edge+dt.timedelta(milliseconds=1)))
+        seal['historicalOnly']=False
+        with self.assertRaisesRegex(ValueError,'not isolated'):
+            scope(edge)
+        seal['historicalOnly']=True
+        perf['yearEvidence']['2025']['sha256']='damaged'
+        with self.assertRaisesRegex(ValueError,'evidence'):
+            scope(edge)
+        # Production must still issue an annotation on a genuine overdue result.
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            gate.warn_suspensions(True, [])
+        self.assertIn('::warning::FLOT verification overdue',output.getvalue())
 
     def test_every_production_lane(self):
         for workflow,count in [('deploy-pages',2),('publish-validated-data',1)]:

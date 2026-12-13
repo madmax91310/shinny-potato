@@ -1,3 +1,4 @@
+import {AUTOMATED_ETF} from '../src/data/automated-etf.js'
 import {qualifyHistoryWindow} from '../src/data/history-window-quality.js'
 import { createHash } from 'node:crypto'
 import {ASSETS as PORTFOLIO_ASSETS} from '../src/data/portfolio-assets.js'
@@ -41,7 +42,12 @@ export function projectSelectedData(){
  const exposureCatalogUrl=add('exposure-catalog','catalog',exposureReferences)
  const exposureIndex=Object.fromEntries(Object.entries(exposureReferences).map(([id,{countries:_c,sectors:_s,equitySleeve:_e,...record}])=>[id,record]))
  const anniversaryData=anniversaryProjection()
- const sheetUrls=Object.fromEntries(ETFS.map(etf=>[etf.id,add('etf-sheets',etf.id,{etf,publication:ETF_PUBLICATION_DATA[etf.isin]??null})]))
+ const sheetUrls=Object.fromEntries(ETFS.map(etf=>{
+   const aum=AUTOMATED_ETF[etf.isin]?.aum
+   const dated=aum?.asOf && etf.aum?.includes(aum.asOf.split('-').reverse().join('/'))
+   const sheet=dated ? {...etf,aumProof:{checkedAt:aum.checkedAt,asOf:aum.asOf}} : etf
+   return [etf.id,add('etf-sheets',etf.id,{etf:sheet,publication:ETF_PUBLICATION_DATA[etf.isin]??null})]
+ }))
  const projection=annualProjection()
  const index=Object.fromEntries(Object.entries(history.ASSETS).map(([id,{points,anniversaryPoints:_anniversaryPoints,...asset}])=>[id,{...asset,historyPending:true,points:[points[0],points.at(-1)]}]))
  const calculatorCode="import {assetHistoryMinDate} from '../lib/history-dates.js';export {derivedAnnualInflation} from '../lib/annual-inflation.js';\n"+Object.entries(history).filter(([key])=>key!=='BASELINE_ASSETS').map(([key,value])=>{

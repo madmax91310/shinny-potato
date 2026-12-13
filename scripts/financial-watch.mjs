@@ -102,7 +102,8 @@ export function publicationChecks(rows){
     const row=lookup.get([id,field,type].join('|'))
     const status=!row?'absent':row.state!=='current'||row.window==='expiré'?'bloquant':
       !row.deadline?'échéance inconnue':row.schedule==='trop tard'?'créneau tardif':'valide'
-    const scope=field==='niveau'&&row?.window==='expiré'?'anniversaire si isolation certifiée, sinon Pages':'Pages'
+    const scope=field==='niveau'&&row?.window==='expiré'? 'anniversaire si isolation certifiée, sinon Pages'
+      : field==='performance' && row?.state==='check-overdue' ? 'historique daté si isolation certifiée, sinon Pages' : 'Pages'
     return {id,field,status,scope,deadline:row?.deadline??null,priority:critical.has(id)}
   })
 }
@@ -167,7 +168,7 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Une expiration de niveau bloque son anniversaire. Seul un artefact avec isolation vérifiée peut encore être admis.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),
-    ...publication.filter(r=>!r.priority).map(r=>r.id+' • '+r.field+' • '+r.status+' • '+(r.deadline??'date inconnue')),
+    ...publication.filter(r=>!r.priority).map(r=>r.id+' • '+r.field+' • '+r.status+' • '+r.scope+' • '+(r.deadline??'date inconnue')),
     'Créneau théorique tardif hors niveaux prioritaires • '+late.length,
     'Signaux de contradiction dans les diagnostics • '+conflicts.length,
     ...alerts.map(a=>'- '+a),'Détail dans financial-watch.json. Les autres échéances ne prouvent pas un blocage global.'].join('\n\n'))

@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+from urllib.parse import parse_qs, urlsplit
 
 UTC = dt.timezone.utc
 DAY = dt.timedelta(days=1)
@@ -23,6 +24,7 @@ def artifacts(path):
     found = {}
     bundle = {}
     public = {}
+    sheets = {}
     with tarfile.open(path, 'r:*') as archive:
         for member in archive:
             name = member.name.removeprefix('./')
@@ -31,7 +33,10 @@ def artifacts(path):
                 bundle[name] = hashlib.file_digest(archive.extractfile(member), 'sha256').hexdigest()
             if name.startswith('data/') and not member.isdir():
                 require(member.isfile() and name not in public, 'Invalid data entry')
-                public[name] = blob(archive.extractfile(member).read())
+                body = archive.extractfile(member).read()
+                public[name] = blob(body)
+                if name.startswith('data/etf-sheets/'):
+                    sheets[name] = hashlib.sha256(body).hexdigest()
             if name in names or name == 'anniversary-clock.json':
                 require(member.isfile() and name not in found and member.size < 64000000,
                         'Unexpected Pages evidence ' + name)
@@ -39,6 +44,7 @@ def artifacts(path):
     require(names <= found.keys(), 'Incomplete Pages artifact')
     found['bundle'] = bundle
     found['public'] = public
+    found['sheets'] = sheets
     return found
 
 
@@ -77,6 +83,50 @@ def check_identity(key, row, equities, now):
                 and row['parser']=='official-nav' and row['nativeValue']>0 and row['fxFactor']>0
                 and (row['fxFactor']==1 if eur else row['fxAsOf'] <= row['asOf'])
                 and math.isclose(row['value'], row['nativeValue']*row['fxFactor']), 'Wrong NAV '+key)
+
+
+FLOT = 'IE00BZ048462'
+
+
+def annual_scope(rows, now, seal, source, sheets, policy):
+    matches = [r for r in rows if r['id'] == FLOT and r['field'] == 'performance']
+    require(len(matches) == 1, 'Missing FLOT proof')
+    cert = matches[0]
+    if not seal:
+        require(cert['state'] == 'current', 'Missing FLOT proof')
+        return False
+    require(seal['isin'] == FLOT and seal['path'] in sheets
+            and sheets[seal['path']] == seal['digest'], 'Unsealed FLOT sheet')
+    share = source('automated-etf')[FLOT]
+    perf = share['performance']
+    require(str(share['productId']) == '288500' and share['characteristics']['distribution'] == 'Distributing'
+            and perf['basis'] == 'fund' and perf['currency'] == 'USD'
+            and 'NAV total return, income reinvested, fund fees included' in perf['method']
+            and cert['present'] is True and cert['sourceUrl'] == perf['sourceUrl']
+            and cert['checkedAt'] == perf['checkedAt'], 'Invalid FLOT identity')
+    years = perf['years']
+    require(years and all(re.fullmatch('[0-9]{4}', y) for y in years) and max(map(int, years)) < now.year
+            and set(map(str, range(2018, max(2025, max(map(int, years))) + 1))) == set(years) and cert['asOf'] == max(years)
+            and perf['asOf'] == max(years)+'-12-31', 'Incomplete FLOT calendar')
+    for year, value in years.items():
+        evidence = perf['yearEvidence'][year]
+        url = urlsplit(evidence['sourceUrl'])
+        require(type(value) in (float, int) and -100 < value < math.inf
+                and evidence['asOf'] == year+'-12-31'
+                and url.scheme == 'https' and url.netloc == 'www.blackrock.com'
+                and parse_qs(url.query).get('portfolioId') == ['288500']
+                and re.fullmatch('[a-f0-9]{64}', evidence['sha256']), 'Invalid FLOT evidence '+year)
+    checked = dt.date.fromisoformat(perf['checkedAt'])
+    require(dt.date.fromisoformat(perf['asOf']) <= checked <= now.date(), 'Invalid FLOT date')
+    overdue = (now.date()-checked).days > policy['checkDays']
+    if overdue:
+        require(cert['state'] == 'check-overdue' and seal['historicalOnly'] is True,
+                'FLOT not isolated')
+    else:
+        require(cert['state'] == 'current' and
+                (now.date()-dt.date.fromisoformat(perf['asOf'])).days <= policy['dataDays'],
+                'Missing FLOT proof')
+    return overdue
 
 
 def validate(files, code, data, now, read=lambda path: Path(path).read_bytes()):
@@ -123,12 +173,22 @@ def validate(files, code, data, now, read=lambda path: Path(path).read_bytes()):
                 continue
         if key in required or stamp <= built <= expires:
             require(stamp <= now <= expires, 'Level expired before publication: '+key)
-    require(any(r['id']=='IE00BZ048462' and r['field']=='performance' and r['state']=='current'
-                for r in coverage['rows']), 'Missing FLOT proof')
-    source('freshness-policy')
+    policy = source('freshness-policy')
+    seal = json.loads(files['anniversary-clock.json']).get('annual') if isolated else None
+    if seal:
+        require(seal['registry'] == hashlib.sha256(read('src/data/automated-etf.json')).hexdigest(),
+                'FLOT registry changed')
+    historical = annual_scope(coverage['rows'], now, seal, source, files.get('sheets', {}),
+                    policy['fields']['etf.performance'] if seal else None)
+    warn_suspensions(historical, suspended)
+    return sorted(suspended)
+
+
+def warn_suspensions(historical, suspended):
+    if historical:
+        print('::warning::FLOT verification overdue. Only dated closed years retained.')
     if suspended:
         print('::warning::Automatic anniversaries suspended: '+', '.join(sorted(suspended)))
-    return sorted(suspended)
 
 
 if __name__ == '__main__':
