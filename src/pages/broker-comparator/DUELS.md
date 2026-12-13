@@ -1,0 +1,27 @@
+# Comparatif courtiers — textes du 13 décembre 2026
+
+Le générateur et la copie utilisent la même décision de publication dans duelText.js. Le premier courtier est repéré en vert et le second en bleu. Le texte édité est remplacé au changement de duel. L’historique reste dans DUELS. Le bouton PNG reste disponible indépendamment du statut éditorial, y compris pour un brouillon. Les anciennes simulations sont hors parcours.
+
+## Portée et renouvellement
+
+Le registre partagé automated-broker-tariffs.json alimente les barèmes, profils et frais annexes. Une condition essentielle manquante bloque la copie même après modification manuelle. Seules les comparaisons secondaires renseignées pour les deux acteurs sont affichées. Les preuves sont contrôlées par date, indépendamment de la date maximale de la carte. La limite de sept jours reprend le délai de l’audit des tweets. J’ai appliqué ce délai aussi aux clauses complémentaires relues manuellement. Sans renouvellement, le 21 décembre 2026, tous les textes passeront en brouillon. Relire les clauses ci-dessous avant de renouveler la date review. Le registre automatique ne renouvelle pas cette revue manuelle.
+
+Le volet français porte sur le PEA en ligne. La mention Euronext Paris est retirée quand l’accès à cette place ne peut pas être assimilé au simple achat d’une action française. Le volet américain concerne le CTO, les actions entières et les prix hors promotions. Le taux de change en points de cours ne devient pas un pourcentage. Les fractions d’ETF et les plans de fonds ne permettent pas de conclure à l’achat fractionné d’actions ou à un plan sur ETF. Aucune conclusion sur la qualité du service.
+
+## Pièces complémentaires consultées le 13 décembre
+
+- [Fortuneo, Arkéa Direct Bank](https://www.fortuneo.fr/files/tarifs_fortuneo.pdf), effet au 06/08/2026, p. 10 et 13. Starter, premier ordre du mois inclus jusqu’à 500 €, colonne Starter du tableau US et taux J+1. Les ordres intelligents ne certifient pas un plan ETF.
+- [Saxo France](https://www.home.saxo/-/media/documents/regional/fr-fr/manuals/brochure-tarifaire-generale-2026.pdf?revision=2996f32d-c87a-4efc-9596-658f98c61848), 05/05/2026, p. 3, 5, 6, 16. Classic sur les deux marchés. [PEPS](https://www.help.saxo/hc/fr-fr/articles/7392487859357-Le-Plan-Epargne-Programm%C3%A9-de-Saxo), sélection mensuelle, parts entières, hors PEA.
+- [BoursoBank](https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf), 18/11/2026, p. 35, 37, 47–48. Découverte hors BoursoMarkets, achats minimaux PEA et CTO, US et change.
+- [Crédit Agricole Île-de-France](https://ca-paris.credit-agricole.fr/Reglementaire/Tarifs/2026/CADIF_tarif2026_PART/conditions_tarifaires_particuliers_caidf_04_2026.pdf), 01/04/2026, p. 27–29. Invest Store Intégral, colonne PEA, activité annuelle, âge et exonération de garde. Frais additionnels étrangers incomplets.
+- [XTB France](https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf), 30/09/2026, p. 1–2, 4 et 6. Titres au comptant, quota global, exemption du minimum sur PEA, inactivité et garde. Affiliation rappelée dans les sept textes concernés.
+- Interactive Brokers, clientèle française en direct. [France, Fixed SmartRouting](https://www.interactivebrokers.ie/en/pricing/commissions-stocks.php), [US Fixed et plafond](https://www.interactivebrokers.ie/en/pricing/commissions-stocks.php?re=amer), [fractions](https://www.interactivebrokers.ie/en/trading/fractional-trading.php) et [PEA, IFU](https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php). Pages sans date d’effet retenue.
+- [Trade Republic France](https://assets.traderepublic.com/assets/files/CA_FR-en-fr.pdf), contrat p. 63, section X sur les fractions en copropriété. [Garde CTO](https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true) distincte du PEA. IFU après migration française. Direct Price et règlement externe ont chacun leur observation.
+- [Bourse Direct](https://www.boursedirect.fr/pdf/tarifs_bd.pdf), barème du 06/01/2026 p. 2, contrôle du 29/11. Brochure, page tarifaire et variantes officielles testées le 13/12 en erreur 503. Le communiqué du groupe sur les plans ne valide pas les ordres ponctuels. Les sept textes restent en brouillon.
+- [AMF, exécution intégralement dématérialisée](https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas). Plafond de 0,5 % pour les actions cotées à Paris retenues sur PEA. Aucun plafond PEA appliqué au CTO.
+
+## Recette
+
+Exécuter npm run audit:broker-evidence, puis node scripts/test-broker-duels.mjs, node scripts/test-broker-automation.mjs, node scripts/test-broker-tweet-data.mjs, node scripts/test-regulatory-consumers.mjs, npm run build et node scripts/playwright-tools.mjs --broker.
+
+Les 28 paires ont été contrôlées dans les deux ordres par test unitaire. Sous Chromium 160.0.8195.19 à 390 et 1 366 px, 21 copies conformes et 7 blocages sur chaque largeur. Les 28 PNG de 1 600 × 900 ont les mêmes empreintes SHA-256 que ceux de l’audit sur d4e349a9967a9c87ae796546757877344fbb2e8d. Le dernier déploiement Pages réussi identifié avant intervention est d29fe1bdcfdb610098ad96a8b5e2cab3407d31ae. Le comparateur, les logos et le module de téléchargement sont identiques entre ces deux bases.

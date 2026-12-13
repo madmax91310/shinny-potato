@@ -1,6 +1,6 @@
 # Comparatif courtiers • revue du 13 décembre 2026
 
-En développement avec npm run dev, ouvrir /shinny-potato/comparatif-courtiers?atelier. Seules quatre simulations sont proposées. Le paramètre est inactif en production. La seule correction du parcours habituel empêche de copier un message d’aide ou du vide.
+Ces simulations sont archivées et déconnectées du générateur. Le paramètre atelier ne les active plus, même en développement. Voir DUELS.md pour la version en cours.
 
 Le test node src/pages/broker-comparator/simulation.mjs vérifie les bornes et émet les montants en centimes. Les indices 0 à 3 désignent Fortuneo Starter, Saxo Classic, BoursoBank Découverte et BoursoBank Classic. USD désigne un CTO alimenté en euros à parité hypothétique. Un achat par mois actif sur douze mois civils, action entière éligible exécutée électroniquement en une journée, hors offres, taxes, spread, options et frais du produit. Le change porte sur le nominal. Les arrondis sont faits au centime par composante. Une valeur nulle JSON exclut le cas.
 

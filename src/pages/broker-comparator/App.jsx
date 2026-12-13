@@ -1,8 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { brokerDuel } from './duelText'
 import { PARTIAL_PUBLICATION_SCOPE } from './publicationScope.js'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
-import { useState, useEffect, useRef, Fragment } from 'react'
+import { useState, Fragment } from 'react'
 import { BROKERS, ROWS, DUELS, MAX_SELECT, byId, rankRow, buildTweet, documentedForAll } from './data'
 import { BROKER_EVIDENCE, EVIDENCE_FIELDS, OFFICIAL_SOURCES, SECONDARY_SOURCES } from './evidence'
 import { tariffDates } from './lib'
@@ -208,32 +208,22 @@ function ComparisonCard({ selected }) {
   )
 }
 
-const Atelier = import.meta.env.DEV ? lazy(() => import('./Atelier')) : null
-
 export default function App() {
-  if (Atelier && new URLSearchParams(location.search).has('atelier')) {
-    return <Suspense fallback={<p>Chargement…</p>}><Atelier /></Suspense>
-  }
-  return <Comparator />
-}
-
-function Comparator() {
   const [selected, setSelected] = useState(['tr', 'bourso'])
-  const [tweet, setTweet] = useState(() => buildTweet(['tr', 'bourso']))
+  const [edit, setEdit] = useState(null)
   const [copied, setCopied] = useState(false)
-  const editedRef = useRef(false)
-
-  useEffect(() => {
-    if (!editedRef.current) setTweet(buildTweet(selected))
-  }, [selected])
+  const { text, blocks } = brokerDuel(selected)
+  const tweet = edit ?? (selected.length === 2 ? text : buildTweet(selected))
 
   function selectDuel(d) {
-    editedRef.current = false
+    setEdit(null)
+    setCopied(false)
     setSelected([d.a, d.b])
   }
 
   function toggleBroker(id) {
-    editedRef.current = false
+    setEdit(null)
+    setCopied(false)
     setSelected((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id)
       if (prev.length >= MAX_SELECT) return prev
@@ -242,7 +232,7 @@ function Comparator() {
   }
 
   async function copyTweet() {
-    if (selected.length !== 2 || !tweet.trim()) return
+    if (brokerDuel(selected).blocks.length || !tweet.trim()) return
     try {
       await copyPublicationText(tweet)
     } catch {
@@ -262,7 +252,7 @@ function Comparator() {
         subtitle="Choisis un duel de la série, ou coche 2 à 3 courtiers à la main. La carte se génère automatiquement, prête à capturer."
       />
 
-      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<Button disabled={selected.length !== 2 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button>}>
+      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<Button disabled={blocks.length > 0 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button>}>
       <section className="tool-settings">
       <div className="bc-panel">
         <h2>Prochain duel de la série</h2>
@@ -334,15 +324,16 @@ function Comparator() {
       <div className="bc-panel">
         <h2>Post X (format duel)</h2>
         <p className="bc-hint">
-          Rubriques courtes, une ligne par courtier, points faibles et verdict. Les sources et les informations restant à vérifier figurent dans le registre, hors du tweet.
+          Les deux lignes suivent l’ordre des courtiers. Seules les rubriques documentées des deux côtés sont comparées.
         </p>
+        {selected.length === 2 && blocks.length > 0 && <p role="alert" className="bc-select-warning">Brouillon · copie bloquée. {blocks.join(' · ')}</p>}
         <textarea
           className="bc-tweet-textarea"
           spellCheck={false}
           value={tweet}
           onChange={(e) => {
-            editedRef.current = true
-            setTweet(e.target.value)
+            setCopied(false)
+            setEdit(e.target.value)
           }}
         />
         <div className="bc-tweet-actions">
