@@ -1,6 +1,6 @@
 {
   "IE00B441G979": {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-13",
     "equityNavPct": 99.94363,
     "excludedClasses": [
       "Cash",
@@ -12,7 +12,7 @@
     ],
     "countries": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-countries",
@@ -114,7 +114,7 @@
     },
     "sectors": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-sectors",
@@ -168,7 +168,7 @@
     }
   },
   "IE00BQT3WG13": {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-13",
     "equityNavPct": 99.88878,
     "excludedClasses": [
       "Cash",
@@ -178,7 +178,7 @@
     ],
     "countries": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=273192&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-countries",
@@ -192,7 +192,7 @@
     },
     "sectors": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=273192&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-sectors",
@@ -248,7 +248,7 @@
   "US8740391003": {
     "countries": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-countries",
@@ -262,7 +262,7 @@
     },
     "sectors": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-sectors",
@@ -277,21 +277,21 @@
   },
   "IE000UL6CLP7": {
     "sectors": {
-      "asOf": "2026-12-09",
-      "checkedAt": "2026-12-12",
+      "asOf": "2026-12-10",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://lt.morningstar.com/1c6qh1t6k9/snapshotpdf/default.aspx?1=1&BaseCurrencyId=USD&ClientFund=0&Id=0P0001OWZV&InvestmentType=FO&LanguageId=en-GB&SecurityToken=0P0001OWZV%5D22%5D0%5DETEXG%24XLON",
-      "sha256": "ae9b10648a1b7ccd94ffcdfc3250a5e5ca5d0e07fe90d285887d05c18f278440",
+      "sha256": "dbd657eb672726f88af4558c4e457aa1e18ac8950e3d43e37b52bf5adc1f624b",
       "basis": "fund",
       "compatibility": "morningstar-equity-sectors",
       "classificationLabel": "Secteurs actions Morningstar",
       "weightBasis": "original-fund-nav-percentage",
       "normalizationApplied": false,
-      "sourceCoverage": 99.85,
+      "sourceCoverage": 99.83,
       "method": "Morningstar equity-sector percentages multiplied by the same dated published net stock allocation; non-equity NAV remains outside the classified rows; no renormalisation; exact UCITS share verified",
       "rows": [
         {
           "name": "Basic Materials",
-          "weightPct": 99.69023999999999
+          "weightPct": 99.67027200000001
         },
         {
           "name": "Consumer Cyclical",
@@ -323,7 +323,7 @@
         },
         {
           "name": "Consumer Defensive",
-          "weightPct": 0.15975999999999999
+          "weightPct": 0.15972799999999998
         },
         {
           "name": "Healthcare",
@@ -340,7 +340,7 @@
     "countries": {
       "asOf": "2026-12-10",
       "holdingsAsOf": "2026-12-11",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.avantisinvestors.com/ucitsetf/en-de/total-holdings/295032351307042/",
       "sourceUrls": [
         "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/119/?type=etf",
@@ -539,15 +539,15 @@
   "IE00BM8R0J59": {
     "underlierEvidence": {
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "checkedAt": "2026-12-12",
-      "sha256": "05434c5029edb505eb3d58170a0a8a551ca6360ad9ff4cc1da905f5513e14a6a",
+      "checkedAt": "2026-12-13",
+      "sha256": "e83a3a104db10661428f2b5cf7f6974a0dae8427dd3585ced9678cd721dcc4a2",
       "underlier": "Nasdaq-100"
     }
   },
   "GB0009895292": {
     "countries": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-countries",
@@ -561,7 +561,7 @@
     },
     "sectors": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-sectors",
