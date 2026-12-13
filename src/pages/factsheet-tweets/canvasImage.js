@@ -1,11 +1,11 @@
 import { roundedComposition } from '../../data/index-concentration-core.js'
-import { getIndexArt } from './visualIdentity.js'
+import { INDEX_RIBBON_ART } from './visualIdentity.js'
 import { factsheetCurrency } from './performanceCurrency.js'
-import { companyLabel, plainLabel, sectorLabel, sortedRows } from './editorial.js'
+import { countryName, companyLabel, plainLabel, sectorLabel, sortedRows } from './editorial.js'
 import { countryFlag, drawFlag, drawSector } from './reliefArt.js'
 import { companyLogo, companyInitials } from './companyLogos.js'
 
-const W = 1600, PAD = 38, GAP = 18, USABLE = W - PAD * 2
+const W = 1600
 const C = { ink: '#291016', navy: '#38170f', rule: '#673c342b', negative: '#d52e39', positive: '#064d4e', background: '#fff7e7', muted: '#603a30' }
 const font = (ctx, size, weight = 400, serif = false) => { ctx.font = `${weight} ${size}px ${serif === 'title' ? 'ExportEditorial, Georgia, serif' : serif ? 'Georgia, serif' : 'Arial, sans-serif'}` }
 function lines(ctx, value, width) {
@@ -56,6 +56,7 @@ export function imageCompanyLabel(name) {
   if (labels[name]) return labels[name]
   if (name === 'SAMSUNG ELECTRONICS PREF') return 'Samsung Electronics (préférentielles)'
   return companyLabel(name)
+    .replace(/ \(classe ([ABC])\)$/, ' ($1)')
     .replace(/^HSBC HOLDING PLC(?: GBP)?$/i, 'HSBC')
     .replace(/^ROCHE HLDG AG-GENUSS(?: CHF)?$/i, 'Roche')
     .replace(/^NOVARTIS AG-REG$/i, 'Novartis')
@@ -121,99 +122,118 @@ export function logoSupport(ctx, image, name, x, y, size) {
   }
   ctx.restore()
 }
-function heading(ctx,value,width) { return fit(ctx,value,width,185,106,false) }
+const plum = '#2c142b'
+function card(ctx, x, y, w, h, color) {
+  ctx.save()
+  ctx.shadowColor = '#511f361c'
+  ctx.shadowBlur = 12
+  ctx.shadowOffsetY = 5
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, 32)
+  ctx.fill()
+  ctx.restore()
+}
+
+// Prefer intact words. Wrap unusually long identifiers only as a last resort.
+function label(ctx, text, width, maxSize, height) {
+  for (let size = maxSize; size >= 12; size--) {
+    const b = block(ctx, text, width, size, 700)
+    if (b.height <= height && (size <= 23 || text.split(/\s/).every(word => ctx.measureText(word).width <= width))) return b
+  }
+  throw new Error(`Libellé trop long : ${text}`)
+}
+
+export function yearGrid(returns) {
+  const years = [...returns].sort(([a], [b]) => a - b)
+  const rows = []
+  while (years.length) rows.push(years.splice(0, Math.ceil(years.length / Math.ceil(years.length / 5))))
+  return rows
+}
+
 export async function renderFactsheetImage(sheet) {
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
-  if(!ctx)throw new Error('Impossible de créer l’image')
-  const holdings=sortedRows(sheet.holdings).slice(0,4)
-  const countries=sortedRows(sheet.countries).filter(([name])=>!/autres|others/i.test(name)).slice(0,4)
-  const [logos,flags]=await Promise.all([Promise.all(holdings.map(([name])=>companyLogo(sheet,name))),Promise.all(countries.map(([name])=>countryFlag(name)))])
-  const count=sheet.constituents??sheet.indexFacts?.targetConstituents
-  const badgeW=count==null?0:280,titleW=USABLE-(badgeW?badgeW+30:0)
-  const title=heading(ctx,sheet.index??sheet.title,titleW)
-  const subtitle=block(ctx,getIndexArt(sheet).description,titleW,51,700)
-  const headerH=Math.max(276,title.height+subtitle.height+24)
-  const definitions=[
-    {label:'PAYS',style:'peach',kind:'country',rows:countries.map(([name,value],i)=>({name:displayLabel(name),raw:name,value,image:flags[i]}))},
-    {label:'SECTEURS',style:'lavender',kind:'sector',rows:sortedRows(sheet.sectors).slice(0,4).map(([name,value])=>({name:displayLabel(sectorLabel(name)),raw:name,value}))},
-    {label:'ENTREPRISES',style:'mint',kind:'company',rows:holdings.map(([name,value],i)=>({name:((sheet.compositionOnly||sheet.concentration?.available)?compositionCompanyLabel:imageCompanyLabel)(name),raw:name,value,image:logos[i]}))},
-  ]
-  // Highlight one existing value. A single-country or single-sector mandate
-  // already communicates its scope through the title and labels.
-  const [, sectorBand] = definitions
-  const dominates = ({ rows }) => rows.length > 1 && rows[0].value >= 55 && rows[0].value < 100 &&
-    rows[0].value - rows[1].value >= 20
-  const focus = sheet.id === 'nasdaq-pea'
-    ? sectorBand.rows.find(row => /^(Technologie|Information Technology)$/i.test(row.name))
-    : [sectorBand, definitions[0]].find(dominates)?.rows[0]
-  const bands=definitions.map(band=>{
-    const width=USABLE/Math.max(1,band.rows.length)
-    const emphasizedBand = band.rows.includes(focus)
-    const cells=band.rows.map(row=>{
-      const emphasized = row === focus
-      const size = emphasized ? 112 : emphasizedBand ? 86 : 99
-      return {...row, emphasized, nameBlock:block(ctx,row.name,width-32,band.kind==='sector'?40:49,700),
-        valueBlock:fit(ctx,row.value>0&&row.value<.005?'< 0,01 %':percent(row.value),width-(emphasized ? 22 : 28),size,76,false)}
+  const canvas = document.createElement('canvas')
+  canvas.width = 1080
+  canvas.height = 1350
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Impossible de créer l’image')
+  const countries = sortedRows(sheet.countries).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4)
+  const sectors = sortedRows(sheet.sectors).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4)
+  const holdings = sortedRows(sheet.holdings).slice(0, 4)
+  const [flags, logos] = await Promise.all([
+    Promise.all(countries.map(([name]) => countryFlag(name))),
+    Promise.all(holdings.map(([name]) => companyLogo(sheet, name))),
+  ])
+  const bands = [
+    ['PAYS', '#ffd6bd', countries, countryName, (i,x,y) => drawFlag(ctx, flags[i], x-48, y-38, 96, 76)],
+    ['SECTEURS', '#e7dcfa', sectors, name => displayLabel(sectorLabel(name)), (i,x,y) => drawSector(ctx, sectorLabel(sectors[i][0]), x-41, y-41, 82)],
+    ['ENTREPRISES', '#ccf1e2', holdings, sheet.compositionOnly ? compositionCompanyLabel : imageCompanyLabel, (i,x,y) => logoSupport(ctx, logos[i], holdings[i][0], x-42, y-42, 84)],
+  ].filter(([, , rows]) => rows.length)
+  ctx.fillStyle = '#fffbf2'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  function center(text, x, y, width, size, color = plum) {
+    const b = fit(ctx, text, width, size, 14, false)
+    draw(ctx, b, x, y - b.height / 2 + b.size * .09, 'center', color)
+  }
+  const count = sheet.constituents ?? sheet.indexFacts?.targetConstituents
+  const width = Number.isFinite(count) ? 765 : 1000
+  const title = label(ctx, sheet.index ?? sheet.title, width, 87, 124)
+  draw(ctx, title, 42, 22, 'left', plum)
+  const subtitle = INDEX_RIBBON_ART[sheet.id]?.[1] ?? sheet.description ?? sheet.title
+  draw(ctx, label(ctx, subtitle, width, 34, 196 - title.height), 44, 24 + title.height, 'left', plum)
+  if (Number.isFinite(count)) {
+    card(ctx, 826, 40, 214, 137, '#ffc4a0')
+    center(count.toLocaleString('fr-FR'), 933, 88, 192, 61)
+    center(sheet.constituents == null ? 'sociétés visées' : 'titres', 933, 140, 190, 33)
+  }
+
+  const grid = yearGrid(sheet.returns ?? [])
+  const gap = 18
+  const perfHeight = grid.length ? 72 + 113 * grid.length : 0
+  let y = 223
+  const bandHeight = (1280 - y - perfHeight - gap * (bands.length - Number(!grid.length))) / Math.max(1, bands.length)
+  function section(title, color, height) {
+    card(ctx, 36, y, 1008, height, color)
+    draw(ctx, fit(ctx, title, 950, 35, 24, false), 64, y + 17, 'left', plum)
+  }
+  function columns(rows, top, bottom, paint) {
+    const w = 984 / rows.length
+    rows.forEach(([name, value], i) => {
+      const left = 48 + i * w
+      ctx.fillStyle = '#34103525'
+      if (i) ctx.fillRect(left, top, 2, bottom - top)
+      paint(name, value, left + w / 2, w - 14, i)
     })
-    const nameH=Math.max(61,...cells.map(cell=>cell.nameBlock.height)),valueH=Math.max(118,...cells.map(cell=>cell.valueBlock.height))
-    return {...band,cells,width,nameH,valueH,height:Math.max(422,100+126+15+nameH+8+valueH+26)}
-  })
-  const returns=(sheet.returns??[]).slice().sort((a,b)=>a[0]-b[0])
-  const perRow=Math.min(5,Math.max(1,Math.ceil(returns.length/Math.ceil(Math.max(1,returns.length)/5))))
-  const returnRows=[]
-  for(let i=0;i<returns.length;i+=perRow){
-    const entries=returns.slice(i,i+perRow),width=USABLE/entries.length
-    const cells=entries.map(([year,value])=>({year:block(ctx,year,width-24,38,700),value:fit(ctx,Number.isFinite(value)?percent(value,true):'Indisponible',width-28,78,48,false),negative:value<0}))
-    returnRows.push({cells,width,height:Math.max(...cells.map(cell=>cell.year.height+cell.value.height+42))})
   }
-  const perfTitle=block(ctx,`PERFORMANCES ANNUELLES${factsheetCurrency(sheet)?` EN ${factsheetCurrency(sheet)}`:''}`,USABLE-70,43,700)
-  const perfH=returns.length?perfTitle.height+28+returnRows.reduce((sum,row)=>sum+row.height,0)+16:0
-  const concentrationH=sheet.concentration?.available?150:0
-  const H=Math.ceil(PAD+headerH+GAP+concentrationH+bands.reduce((sum,band)=>sum+band.height+GAP,0)+perfH+86)
-  canvas.width=W;canvas.height=H;paper(ctx,H)
-  ctx.save();ctx.shadowColor='#572c2440';ctx.shadowBlur=5;ctx.shadowOffsetY=4
-  draw(ctx,title,PAD+14,PAD-4,'left',C.navy);ctx.restore()
-  draw(ctx,subtitle,PAD+16,PAD+title.height+3,'left',C.navy)
-  if(badgeW){
-    const x=W-PAD-badgeW
-    panel(ctx,x,PAD-5,badgeW,270,'peach',125)
-    draw(ctx,fit(ctx,count.toLocaleString('fr-FR'),badgeW-26,130,77,false),x+badgeW/2,PAD+40,'center',C.navy)
-    draw(ctx,block(ctx,sheet.constituents==null?'sociétés visées':'titres',badgeW-26,sheet.constituents==null?30:43,700),x+badgeW/2,PAD+180,'center',C.navy)
-  }
-  let y=PAD+headerH+GAP
-  if(concentrationH){
-    panel(ctx,PAD,y,USABLE,concentrationH-GAP,'ivory')
-    draw(ctx,block(ctx,'Poids des 10 premières entreprises',USABLE-500,40,700),PAD+32,y+39,'left',C.navy)
-    draw(ctx,fit(ctx,percent(sheet.concentration.topWeight),430,78,64,false),W-PAD-32,y+19,'right',C.navy);y+=concentrationH
-  }
-  for(const band of bands){
-    panel(ctx,PAD,y,USABLE,band.height,band.style)
-    draw(ctx,block(ctx,band.label,USABLE-80,54,700),PAD+54,y+27)
-    const offset=(USABLE-band.cells.length*band.width)/2
-    if(!band.cells.length)draw(ctx,block(ctx,'Données indisponibles',USABLE-100,48,700),W/2,y+200,'center',C.muted)
-    band.cells.forEach((cell,i)=>{
-      const center=PAD+offset+(i+.5)*band.width,iconY=y+105
-      if(band.kind==='country')drawFlag(ctx,cell.image,center-84,iconY+4,168,126)
-      else if(band.kind==='sector')drawSector(ctx,cell.raw,center-60,iconY,120)
-      else logoSupport(ctx,cell.image,cell.name,center-61,iconY-2,122)
-      draw(ctx,cell.nameBlock,center,y+241,'center',C.ink)
-      draw(ctx,cell.valueBlock,center,y+241+band.nameH+9,'center',cell.emphasized ? '#5f254f' : band.kind==='company'?'#042d31':C.ink)
+  for (const [title, color, rows, format, icon] of bands) {
+    section(title, color, bandHeight)
+    const h = bandHeight - 60
+    columns(rows, y+64, y+bandHeight-22, (name, value, x, w, i) => {
+      const scale = Math.min(1, h / 201)
+      ctx.save()
+      ctx.translate(x, y + 58 + h * .21)
+      ctx.scale(scale, scale)
+      icon(i, 0, 0)
+      ctx.restore()
+      const b = label(ctx, format(name), w, 33, h * .34)
+      draw(ctx, b, x, y + 61 + h * .58 - b.height / 2, 'center', plum)
+      center(value > 0 && value < .005 ? '< 0,01 %' : percent(value), x, y+58+h*.85, w, Math.round(54*scale))
     })
-    y+=band.height+GAP
+    y += bandHeight + gap
   }
-  if(returns.length){
-    panel(ctx,PAD,y,USABLE,perfH,'ivory')
-    draw(ctx,perfTitle,PAD+50,y+24,'left',C.navy);y+=perfTitle.height+30
-    for(const row of returnRows){
-      row.cells.forEach((cell,i)=>{
-        const x=PAD+i*row.width,center=x+row.width/2
-        if(i){ctx.fillStyle=C.rule;ctx.fillRect(x,y+15,1.5,row.height-24)}
-        draw(ctx,cell.year,center,y+10,'center',C.navy)
-        draw(ctx,cell.value,center,y+cell.year.height+18,'center',cell.negative?C.negative:C.positive)
-      });y+=row.height
+  if (grid.length) {
+    const currency = factsheetCurrency(sheet)
+    section(`PERFORMANCES ANNUELLES${sheet.performance.kind === 'ETF' ? ' DE L’ETF' : ''}${currency ? ' EN ' + currency : ''}`, '#ffe5ce', perfHeight)
+    y += 63
+    for (const row of grid) {
+      columns(row, y+3, y+96, (year, value, x, w) => {
+        center(String(year), x, y+21, w, 35)
+        center(Number.isFinite(value) ? percent(value, true) : 'Indisponible', x, y+72, w, 44, value > 0 ? '#006545' : value < 0 ? '#b52237' : plum)
+      })
+      y += 113
     }
   }
-  draw(ctx,block(ctx,'Épargnant Libre',USABLE,39,700),W/2,H-60,'center',C.navy)
+  center('Épargnant Libre', 540, 1316, 800, 35)
   return canvas
 }
 

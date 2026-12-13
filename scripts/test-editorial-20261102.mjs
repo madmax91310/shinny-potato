@@ -10,11 +10,11 @@ const acwi=SHEETS.find(s=>s.id==='acwi')
 const partial=buildFactsheetTweet({...acwi,countries:[['Japon',60],['États-Unis',40]],holdings:[]})
 assert(!partial.includes('aussi présents'))
 assert(!partial.includes('Regardons les principales entreprises'))
-assert(partial.includes(`Composition : ${acwi.snapshot}.`))
+assert(partial.includes(`Composition de l’indice au ${acwi.snapshot}`))
 assert(partial.includes(acwi.performance.detail.replace(/\.$/,'')+'.'))
 for(const id of ['world','eurostoxx50','stoxx600','acwi']) {
   const text=buildFactsheetTweet({...SHEETS.find(s=>s.id===id),holdings:[]})
-  assert(text.includes('Regardons la répartition publiée'))
+  assert(text.includes('🌍 Les principaux pays') && !text.includes('🏆'))
   assert(!text.includes('Regardons les principales entreprises'))
 }
 for(const emoji of ['👩‍💻','🧑‍💻','👨‍💻','']) {

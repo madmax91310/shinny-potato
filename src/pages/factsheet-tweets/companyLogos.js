@@ -1,4 +1,5 @@
 import registry from './companyLogoRegistry.json' with { type: 'json' }
+import extra from './additionalLogos.json' with { type: 'json' }
 const images = new Map()
 const failedLoads = new Map()
 // Source names are explicitly reviewed and scoped to an index. Top 10 uses ISINs;
@@ -9,8 +10,8 @@ export function companyLogoIdentity(sheet, name, securities) {
     if (ids.length !== 1 || securities.some(isin => registry.bySecurity[isin] !== ids[0])) return null
     return {id:ids[0], ...registry.companies[ids[0]]}
   }
-  const id = registry.bySheet[sheet.id]?.[name]
-  return id ? {id, ...registry.companies[id]} : null
+  const id = registry.bySheet[sheet.id]?.[name] ?? extra.bySheet[sheet.id]?.[name]
+  return id ? {id, ...(registry.companies[id] ?? extra.companies[id])} : null
 }
 export async function companyLogo(sheet, name, securities) {
   const identity = companyLogoIdentity(sheet, name, securities)

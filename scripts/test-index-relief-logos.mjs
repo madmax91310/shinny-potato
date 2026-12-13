@@ -29,7 +29,7 @@ export async function verifyReliefLogos(browser, base) {
     CanvasRenderingContext2D.prototype.fillText=function(t,x,y,...args){
       const m=this.measureText(t);labels.push(String(t));boxes.push({text:String(t),l:x-m.actualBoundingBoxLeft,r:x+m.actualBoundingBoxRight,t:y-m.actualBoundingBoxAscent,b:y+m.actualBoundingBoxDescent,color:this.fillStyle});return original.call(this,t,x,y,...args)
     }
-    CanvasRenderingContext2D.prototype.drawImage=function(image,x,y,w,h,...args){if(image.src&&!image.src.includes('/index-flags/')&&Math.abs(w/h-image.width/image.height)>1e-6)throw new Error('Distorted logo '+image.src);if(/\.(png|jpe?g|avif|webp|gif)(?:[?#]|$)/.test(image.src??'')&&(w>image.width+.01||h>image.height+.01))throw new Error('Upscaled raster '+image.src);if(image.src&&!image.src.includes('/index-flags/'))imageBoxes.push({l:x,r:x+w,t:y,b:y+h,file:image.src});return drawImage.call(this,image,x,y,w,h,...args)}
+    CanvasRenderingContext2D.prototype.drawImage=function(image,x,y,w,h,...args){if(image.src&&!image.src.includes('/index-flags/')&&Math.abs(w/h-image.width/image.height)>1e-6)throw new Error('Distorted logo '+image.src);if(/\.(png|jpe?g|avif|webp|gif)(?:[?#]|$)/.test(image.src??'')&&(w>image.width+.01||h>image.height+.01))throw new Error('Upscaled raster '+image.src);if(image.src&&!image.src.includes('/index-flags/')){const m=this.getTransform();imageBoxes.push({l:m.e+x*m.a,r:m.e+(x+w)*m.a,t:m.f+y*m.d,b:m.f+(y+h)*m.d,file:image.src})};return drawImage.call(this,image,x,y,w,h,...args)}
     try{
       for(const s of SHEETS)for(const variant of ['native',...factsheetVariants(s)]){
         const version=factsheetInVariant(s,variant)
@@ -41,7 +41,7 @@ export async function verifyReliefLogos(browser, base) {
           for(const b of boxes){
             if(b.l<0||b.r>canvas.width||b.t<0||b.b>canvas.height)throw new Error('Clipped '+s.id+' '+b.text)
             for(const image of imageBoxes)if(Math.min(b.r,image.r)-Math.max(b.l,image.l)>1&&Math.min(b.b,image.b)-Math.max(b.t,image.t)>1)throw new Error('Logo overlaps text '+s.id+' '+b.text)
-            if(b.text.startsWith('−')&&b.color!=='#d52e39')throw new Error('Negative return colour')
+            if(b.text.startsWith('−')&&b.color!=='#b52237')throw new Error('Negative return colour')
           }
           for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(Math.min(a.r,b.r)-Math.max(a.l,b.l)>1&&Math.min(a.b,b.b)-Math.max(a.t,b.t)>1)throw new Error('Overlap '+s.id+' '+a.text+' / '+b.text)}
           count++

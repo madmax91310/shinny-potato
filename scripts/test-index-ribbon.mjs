@@ -55,14 +55,14 @@ try {
       if (!normalized.includes(normalize(sheet.index ?? sheet.title))) throw new Error(`Missing title ${id}`)
       if (sheet.constituents != null && (!labels.some(label => normalize(label) === normalize(sheet.constituents.toLocaleString('fr-FR'))) || !labels.includes('titres'))) throw new Error(`Wrong count ${id}`)
       for (const [year, value] of sheet.returns) if (!labels.includes(String(year)) || !labels.includes(fmt(value, true))) throw new Error(`Changed return ${id}: ${year} / ${fmt(value, true)}; ${labels.join(" | ")}`)
-      for (const heading of ['PAYS', 'SECTEURS', 'ENTREPRISES', ...(sheet.returns.length ? ['PERFORMANCES ANNUELLES'] : [])]) if (!labels.some(label => label === heading || (heading === 'PERFORMANCES ANNUELLES' && label.startsWith(heading)))) throw new Error(`Missing block ${id}`)
+      for (const heading of [...(sheet.countries.length ? ['PAYS'] : []), ...(sheet.sectors.length ? ['SECTEURS'] : []), ...(sheet.holdings.length ? ['ENTREPRISES'] : []), ...(sheet.returns.length ? ['PERFORMANCES ANNUELLES'] : [])]) if (!labels.some(label => label === heading || (heading === 'PERFORMANCES ANNUELLES' && label.startsWith(heading)))) throw new Error(`Missing block ${id}`)
       for (const rows of [sortedRows(sheet.countries).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4), sortedRows(sheet.sectors).slice(0, 4), sortedRows(sheet.holdings).slice(0, 4)]) {
         for (const [, value] of rows) if (!labels.includes(fmt(value))) throw new Error(`Changed composition ${id}`)
       }
       for (const [name] of sortedRows(sheet.holdings).slice(0, 4)) if (!normalized.includes(normalize((sheet.compositionOnly ? compositionCompanyLabel : imageCompanyLabel)(name)))) throw new Error(`Missing company ${id}`)
       const background = canvas.getContext('2d').getImageData(0, 0, 1, 1).data
       if (background[0] < 240 || background[1] < 230 || background[2] < 200 || background[2] > background[0]) throw new Error('Missing ivory background')
-      if (canvas.width !== 1600 || canvas.height < 600 || canvas.height / canvas.width > 3) throw new Error(`Wrong dimensions ${id}: ${canvas.height}`)
+      if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error(`Wrong dimensions ${id}: ${canvas.height}`)
       await window.saveIndex({ id, png: canvas.toDataURL(), labels })
       count++
     }
@@ -80,7 +80,7 @@ try {
       // sparse composition and missing count/date must remain exportable.
       const sample = SHEETS.find(sheet => sheet.id === 'stoxx600')
       for (const currency of factsheetCurrencies(sample)) await check(factsheetInCurrency(sample, currency), `layout-${currency}`)
-      for (const years of [1, 3, 6, 7, 10]) await check({ ...sample, returns: Array.from({ length: years }, (_, i) => [2010 + i, [-10.64, 0, 24.91][i % 3]]) }, `layout-${years}-years`)
+      for (const years of [1, 3, 6, 7, 10]) await check({ ...sample, returns: Array.from({ length: years }, (_, i) => [2010 + i, [-10.64, 0, 124.91][i % 3]]) }, `layout-${years}-years`)
       await check({ ...sample, index: 'Un indice mondial au nom particulièrement long avec plusieurs contraintes de sélection', returns: sample.returns.slice(0, 2), holdings: [['Une entreprise au nom exceptionnellement long dont chaque mot doit rester entièrement visible', 12.34]] }, 'layout-long-short')
       await check({ ...sample, countries: [], sectors: [], holdings: [], returns: [] }, 'layout-missing')
       await check({ ...sample, constituents: null, indexFacts: { ...sample.indexFacts, targetConstituents: null, asOf: null }, snapshot: 'archive non datée' }, 'layout-undated')
@@ -90,7 +90,7 @@ try {
   await verifyReliefLogos(browser, base)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto(`${base}tweets-factsheets`)
     // Distinct observations can share a source URL. Changing the selected
@@ -103,7 +103,7 @@ try {
       },id)
       assert.deepEqual(await page.locator('.fs-sources a').evaluateAll(as=>as.map(a=>({url:a.href,label:a.innerText}))),expected)
     }
-    if (width === 390) await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
+    if (width === 375) await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
     await page.getByRole('tab', { name: 'Image', exact: true }).click()
     await page.locator('.fs-scope img').first().evaluate(i => i.decode())
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Télécharger l’image', exact: true }).click()])

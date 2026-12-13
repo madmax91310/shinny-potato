@@ -14,9 +14,9 @@ assert.equal(new Set(SHEETS.map(sheet => sheet.id)).size, SHEETS.length, 'Identi
 assert(SHEETS.some(sheet => sheet.id === 'world-islamic'), 'Indice World Islamic raccordé')
 for (const sheet of SHEETS) {
   const text = buildFactsheetTweet(sheet)
-  assert.equal((text.match(/🔖 Sauvegarde ce tweet/g) ?? []).length, 1)
-  assert(text.indexOf('🔖 Sauvegarde ce tweet') < text.indexOf('🌍 Les principaux pays'), `${sheet.id}: sauvegarde trop tardive`)
-  assert.match(text.split('🔖')[0], /(?:Regardons|Je t’explique).*👇/)
+  assert.match(text, /^🔎 Dans les coulisses /)
+  assert.doesNotMatch(text, /(?<!\p{L})(tu|ton|tes|ta|toi)(?!\p{L})/iu)
+  assert.match(text, /👇[\s\S]*🏆[\s\S]*💡[\s\S]*📊[\s\S]*💬 .+\?$/)
   assert.doesNotMatch(text, /Ce qui m’intéresse|Je regarderais|Son univers :|Ajouter des marchés ou des entreprises ne leur/)
   const countries = sheet.countries.reduce((sum, [, weight]) => sum + weight, 0)
   const sectors = sheet.sectors.reduce((sum, [, weight]) => sum + weight, 0)
@@ -50,7 +50,7 @@ assert.match(refreshed, /800 titres/)
 assert.match(refreshed, /Japon : 65 %/)
 assert.doesNotMatch(refreshed, /73 €|72,94|plus d’un millier|27,85|17,89/)
 assert.match(refreshed, /Santé : 60 %[\s\S]*Technologie : 40 %/)
-assert.match(refreshed, /quatre lignes représentent 24 %/)
+assert.match(refreshed, /4 lignes représentent 24 %/)
 assert.match(buildFactsheetTweet({ ...world, holdings: [['APPLE', 1]] }), /Cette première ligne représente 1 %/)
 assert.doesNotMatch(buildFactsheetTweet({ ...world, holdings: [], sectors: [], countries: [] }), /undefined|NaN|premières lignes :|quelques grandes entreprises/)
 assert.doesNotMatch(buildFactsheetTweet({ ...SHEETS.find(s => s.id === 'acwi'), countries: [['🇯🇵 Japon', 60], ['🇺🇸 États-Unis', 40]] }), /majorité américaine/)
@@ -59,10 +59,10 @@ console.log('Mises à jour : poids, classement, catégories d’actions et absen
 
 const acwi = SHEETS.find(s => s.id === 'acwi')
 assert.doesNotMatch(buildFactsheetTweet({ ...acwi, countries: [['Japon', 60], ['États-Unis', 40]] }), /près des deux tiers|majorité américaine/)
-assert.match(buildFactsheetTweet({ ...acwi, countries: [['États-Unis', 55], ['Japon', 45]] }), /55 % de ton placement/)
+assert.match(buildFactsheetTweet({ ...acwi, countries: [['États-Unis', 55], ['Japon', 45]] }), /États-Unis : 55 %/)
 const euro = SHEETS.find(s => s.id === 'eurostoxx50')
 const changedEuro = buildFactsheetTweet({ ...euro, holdings: [['SIEMENS AG-REG', 12], ['ASML', 3]] })
-assert.match(changedEuro, /Siemens représente à elle seule plus de 10 %/)
+assert.match(changedEuro, /Siemens : 12 %/)
 assert.doesNotMatch(changedEuro, /ASML représente à elle seule|poids de ASML/)
 assert.doesNotMatch(buildFactsheetTweet({ ...euro, holdings: [['ASML', 9]] }), /plus de 10 %/)
 
@@ -100,3 +100,26 @@ for (const [year, value] of converted.returns) assert.equal(value, convertCalend
 assert.equal(converted.performance.detail, acwi.performance.detail.replace(/USD|dollars/g, 'EUR'))
 assert.match(converted.performance.currencyNote, /BCE/)
 console.log('EUR : ACWI officiel identique à Performance depuis, composition conservée, conversion BCE et historique incomplet vérifiés.')
+
+const { yearGrid } = await import('../src/pages/factsheet-tweets/canvasImage.js')
+const { angles } = await import('../src/pages/factsheet-tweets/angles.js')
+const { companyLogoIdentity } = await import('../src/pages/factsheet-tweets/companyLogos.js')
+const { sortedRows } = await import('../src/pages/factsheet-tweets/editorial.js')
+for (const sheet of SHEETS) {
+  assert.ok(angles[sheet.id]?.question, sheet.id)
+  for (const [name] of sortedRows(sheet.holdings).slice(0, 4)) assert.ok(companyLogoIdentity(sheet, name)?.file, name)
+}
+const sparse = [[2025, 0], [2021, 150.25], [2023, -9.1]]
+assert.deepEqual(yearGrid(sparse), [[[2021, 150.25], [2023, -9.1], [2025, 0]]])
+assert.deepEqual(yearGrid([...sparse, ...sparse]).map(row => row.length), [3, 3])
+assert.deepEqual(yearGrid([]), [])
+const partial = { ...world, constituents: undefined, indexFacts: {targetConstituents: 500}, returns: sparse,
+  holdings: [['SAMSUNG ELECTRONICS CO', 3], ['SAMSUNG ELECTRONICS PREF', .001]],
+  performance: {kind: 'ETF', detail: 'Rendements en EUR après frais', date: '2025-12-31', annualizedFiveYear: 5, tenYear: 7, historyNote: 'Historique simulé.'}, isin: 'TEST' }
+const example = buildFactsheetTweet(partial)
+assert.match(example, /500 sociétés visées[\s\S]*2 premières lignes[\s\S]*préférentielles[\s\S]*< 0,01 %/)
+assert.match(example, /ETF TEST[\s\S]*2021 : \+150,25 %[\s\S]*2025 : 0,00 %[\s\S]*5 ans[\s\S]*10 ans[\s\S]*Historique simulé/)
+for (const id of ['msci-world-minimum-volatility-usd', 'stoxx600']) {
+  const base = SHEETS.find(s => s.id === id)
+  assert.ok(factsheetInCurrency(base, id === 'stoxx600' ? 'USD' : 'EUR').performance.detail.includes(base.index))
+}

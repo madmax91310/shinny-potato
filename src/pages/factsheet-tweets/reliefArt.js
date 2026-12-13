@@ -25,7 +25,8 @@ export function drawFlag(ctx,image,x,y,w,h) {
   ctx.drawImage(flagCanvases.get(image),x,y,w,h);ctx.restore()
 }
 const sectorKinds={
- 'Technologie':'chip',"Technologies de l’info.":'chip',"Technologies de l'info.":'chip',Technology:'chip',
+ 'Commerces':'cart','Immobilier industriel':'factory','Immobilier diversifié':'blocks',
+ 'Biens de consommation':'bag','Technologie':'chip',"Technologies de l’info.":'chip',"Technologies de l'info.":'chip',Technology:'chip',
  'Communication':'chat','Services de communication':'chat',
  'Consommation cyclique':'cart','Conso Cyclique':'cart','Conso cyclique':'cart',
  'Consommation de base':'bag','Conso non Cyclique':'bag','Consumer Goods':'bag',
