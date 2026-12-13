@@ -209,7 +209,7 @@ console.log(`Septembre : ${verified} points contrôlés, dont 141 clôtures Bitc
 
 // Contrôle des consommateurs : résultat terminal indépendant, dernière date réelle,
 // nombre de versements, absence de prolongement au mois d'octobre et export vidéo.
-const { derive, buildTweetText } = await import('../src/pages/investment-calculator/lib.js');
+const { derive, buildTweetText, fmtEUR } = await import('../src/pages/investment-calculator/lib.js');
 const { getAssetMaxDate, getSharedEndDate, getAnnualReturns } = await import('../src/pages/tweet-midi/data/marketHistory.js');
 const { computeComparativeSeries, getComparativeAssetIssue } = await import('../src/pages/investment-calculator/videoExport.js');
 for (const id of [...expectedIds, 'stoxx600', 'msciWorld', 'or']) {
@@ -276,7 +276,7 @@ for (const id of companyIds) {
     const state = { assetId: id, amountRaw: '100', startYear: 2020, startMonth: 1, mode, overridePriceRaw: '' };
     const d = derive(state), prices = a.points.filter(p => p.date >= '2020-01');
     const expected = (mode === 'lump' ? 100 / prices[0].price : prices.reduce((n, p) => n + 100 / p.price, 0)) * prices.at(-1).price;
-    if (d.endYm !== '2026-09' || d.effectiveMode !== mode || Math.abs(d.result.finalValue - expected) > 1e-7 || ASSETS[id].priceMethod !== 'adjusted' || !buildTweetText(state, d).includes('Capital final :')) throw new Error(`${id}: calcul ou méthode du tweet incorrect`);
+    if (d.endYm !== '2026-09' || d.effectiveMode !== mode || Math.abs(d.result.finalValue - expected) > 1e-7 || ASSETS[id].priceMethod !== 'adjusted' || !buildTweetText(state, d).includes(fmtEUR(expected, d.currency))) throw new Error(`${id}: calcul ou méthode du tweet incorrect`);
     const video = computeComparativeSeries(id, '2020-01', '2026-09', 100, mode);
     if (Math.abs(video.finalValue - expected) > 1e-7) throw new Error(`${id}: vidéo incohérente`);
   }
@@ -343,7 +343,7 @@ for (const [id, code] of [['msciEmerging', '891800'], ['msciWorldSmallCap', '106
         || result.result.totalInvested !== (mode === 'dca' ? 8100 : 100)
         || Math.abs(result.result.finalValue - expected) > 1e-8 || Math.abs(video.finalValue - expected) > 1e-8
         || getComparativeAssetIssue(id, '2020-01', mode, '2026-09') !== null
-        || !buildTweetText(state, result).includes(asset.methodNote)) throw new Error(`${id}: simulation ou export divergent`);
+        || !buildTweetText(state, result).includes('dividendes bruts réinvestis') || !buildTweetText(state, result).includes(fmtEUR(expected, result.currency))) throw new Error(`${id}: simulation ou export divergent`);
   }
   if (getAnnualReturns(id, 2016).some(row => row.year >= 2026)) throw new Error(`${id}: année partielle publiée`);
 }
