@@ -4,6 +4,7 @@ import { catalogue, themes, alias } from '../src/pages/tweet-midi/formats/compar
 import { comparison, policy, publication } from '../src/pages/tweet-midi/formats/comparatif/model.js'
 import { pct, calendar } from '../src/pages/tweet-midi/formats/comparatif/returns.js'
 const ids = [...catalogue.keys()]
+for (const isin of ['FR0007056841','FR0010524777','FR0010527275']) assert.equal(catalogue.get(isin).income,null)
 let pairs = 0, qualified = 0, prepared = 0, blocked = 0
 for (const [i,a] of ids.entries()) {
   assert(comparison({ids:[a,a]}).error)

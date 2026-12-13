@@ -43,7 +43,7 @@ function part(card) {
   const index = c.index || facts.benchmark
   const method = c.replicationMethod ?? facts.replicationMethod
   const income = c.distribution ?? facts.distribution
-  const incomeLabel = /accum|capitalis/i.test(income) ? 'Capitalisation' : /distri|versant/i.test(income) ? 'Distribution' : null
+  const incomeLabel = /capitalisation.*distrib/i.test(income) ? null : /accum|capitalis/i.test(income) ? 'Capitalisation' : /distri|versant/i.test(income) ? 'Distribution' : null
   const replication = /synth|swap/i.test(method) ? 'Swap' : /phys/i.test(method) ? 'Physique' : null
   const hedge = c.currencyHedge ?? facts.currencyHedge
   const ticker = listing?.ticker
