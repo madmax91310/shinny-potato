@@ -22,6 +22,19 @@ class CandidateTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             fc.public_payload(b'{"sourceResponse":{"authorization":"forbidden"}}')
 
+    def test_error_paths_do_not_copy_encoded_signatures_or_nested_secrets(self):
+        for error in ('https://example.test/a?%73ig=example',
+                      'https%253A%252F%252Fexample.test%252Fa%253Ftoken%253Dexample',
+                      'https://example.test/?X-Amz-Signature=example',
+                      {'token':'example'}, {'raw_body':'example'},
+                      json.dumps({'refresh_token':'example'})):
+            with self.subTest(kind=type(error)), self.assertRaisesRegex(ValueError, '^Unpublishable content$'):
+                fc.public_payload(fc.encode({'error':error}))
+        self.assertFalse(fc.public_payload(fc.encode({'error':{'source_response':{'data':[1]}}})))
+        for key in ('responseGzipBase64','response','error','collectionErrors','exception','message'):
+            self.assertFalse(fc.public_payload(fc.encode({key:'opaque provider data'})))
+        self.assertTrue(fc.public_payload(fc.encode({'responseSha256':'abc','errors':[]})))
+
     def test_staggered_producers_keep_daily_lock_and_archive(self):
         slots = []
         for name in ('scpi','insurance','presentation-actors','lifestrategy'):

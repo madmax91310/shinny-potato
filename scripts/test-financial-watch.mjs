@@ -44,3 +44,8 @@ assert.deepEqual(blocked(certificates.slice(0,-2)),['nasdaq100','IE00BZ048462'])
 assert.deepEqual(blocked([...certificates.slice(0,-2),extra[0]]),['IE00BZ048462'])
 assert.deepEqual(blocked([...certificates.slice(0,-2),extra[1]]),['nasdaq100'])
 assert.deepEqual(blocked(certificates.map(r=>r.id==='nasdaq100'?{...r,schedule:'trop tard'}:r)),['nasdaq100'])
+for(const {id} of extra){
+  for(const change of [{state:'unqualified'},{window:'expiré'},{deadline:null}]){
+    assert.deepEqual(blocked(certificates.map(r=>r.id===id?{...r,...change}:r)),[id])
+  }
+}

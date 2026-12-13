@@ -199,6 +199,8 @@ def persist(family, files, batch, identities, rules, source, now):
             payload = dict(files)
             if family == 'publication':
                 payload['equities.json'] = encode(selected)
+                if selected and not public_payload(payload['equities.json']):
+                    raise ValueError('Restricted equity evidence')
             manifest = dict(schema=1, family=family, source=source, rules=rules,
                             status='quarantined', hashes={k: hashlib.sha256(v).hexdigest()
                                                          for k,v in payload.items()})
@@ -225,8 +227,16 @@ PRIVATE = re.compile(
     r'(?i)bearer\s+|-----BEGIN [^"]*PRIVATE KEY|github_pat_|gh[pousr]_|'
     r'(?i:password|authorization|access[_-]?token|api[_-]?key|client[_-]?secret|cookie)"\s*:|'
     r'[?&](?:token|key|auth|signature|sig|x-amz-signature|x-goog-signature|access_token|api_key)='
-    r'|https?://[^/\s"]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,}|"(?:rawResponse|requestHeaders|responseHeaders)"\s*:')
-RESTRICTED = re.compile(r'(?i)downloadconstituentsweights|trackinsight|etfexpress|"sourceResponse"\s*:')
+    r'|"(?:token|secret|clientSecret|private[_-]?key|session[_-]?(?:token|id)|refresh[_-]?token|'
+    r'auth[_-]?token|x-api-key|set-cookie|credential|raw[_-]?body|raw[_-]?response|(?:request|response)[_-]?headers)"\s*:'
+    r'|[?&](?:awsaccesskeyid|x-amz-security-token|x-amz-credential|x-goog-credential|key-pair-id|jwt)='
+    r'|https?://[^/\s"]+@|(?<![\w.+-])[\w.+-]+@[\w.-]+\.[a-z]{2,}')
+# Compressed responses are opaque. Free-form diagnostics can carry private
+# transport details even when they do not contain a recognizable credential.
+RESTRICTED = re.compile(
+    r'(?i)downloadconstituentsweights|trackinsight|etfexpress|'
+    r'"(?:(?:source[_-]?)?response(?:[_-]?gzip)?(?:[_-]?base64)?|(?:collection[_-]?)?errors?|'
+    r'failures?|exceptions?|messages?|warnings?|diagnostics?)"\s*:\s*(?!null\b|\[\]|\{\}|"")')
 
 
 def public_payload(data):
@@ -234,9 +244,18 @@ def public_payload(data):
     if not isinstance(parsed, (list, dict)) or not parsed:
         raise ValueError('Empty or invalid data register')
     normalized = encode(parsed).decode()
-    if PRIVATE.search(normalized):
-        raise ValueError('Unpublishable content')
-    return not RESTRICTED.search(normalized)
+    # Diagnostics can embed an encoded URL or a serialized error object.
+    # Inspect decoded copies only. Never log the input or alter the digest.
+    restricted = False
+    for _ in range(4):
+        if PRIVATE.search(normalized):
+            raise ValueError('Unpublishable content')
+        restricted = restricted or bool(RESTRICTED.search(normalized))
+        decoded = unquote(normalized).replace(r'\"', '"')
+        if decoded == normalized:
+            return not restricted
+        normalized = decoded
+    raise ValueError('Excessively encoded content')
 
 
 def main():
@@ -280,6 +299,7 @@ def main():
                 withheld[path] = hashlib.sha256(data).hexdigest()
                 continue
         except ValueError:
+            withheld[path] = hashlib.sha256(data).hexdigest()
             rejected.append(path)
             continue
         files[path] = data
