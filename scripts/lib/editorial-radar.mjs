@@ -1,3 +1,5 @@
+import {beginCollection, collectionProblem, compareDates, decide, sourceOf} from './radar-decisions.mjs'
+import {editorialOutput} from '../../src/lib/radar-output.js'
 import {unknownAllocationGroups} from './radar-allocation-coverage.mjs'
 import {unpackRadarState} from './radar-state-codec.mjs'
 import {radarValue} from '../../src/lib/radar-format.js'
@@ -56,13 +58,16 @@ export function displayValue(value, unit = '') {
 }
 function makeEvent(before, after, detectedAt, kind = 'change') {
   const isPublication = after.rule === 'publication' && (before?.period !== after.period || Boolean(before?.publicationId && after.publicationId && before.publicationId !== after.publicationId))
-  const id = digest({ key: observationKey(after), ...(after.publicationId ? { publicationId: after.publicationId } : {}), before: before?.value ?? null, after: after.value, beforePeriod: before?.period ?? null, afterPeriod: after.period })
+  const id = digest({ key: observationKey(after), ...(after.fact ? {fact:after.fact} : {}),
+    ...(after.confirmedAt || after.evidenceLevel === 'official' ? {confirmation:after.confirmedAt,level:after.evidenceLevel,document:after.sourceUrl,publication:after.publishedAt} : {}),
+    ...(after.effectiveAt && before?.effectiveAt && after.effectiveAt!==before.effectiveAt ? {effectiveAt:after.effectiveAt} : {}), ...(after.publicationId ? { publicationId: after.publicationId } : {}), before: before?.value ?? null, after: after.value, beforePeriod: before?.period ?? null, afterPeriod: after.period })
   const beforeText = before ? displayValue(before.value, after.unit) : 'Pas encore suivi'
   const afterText = displayValue(after.value, after.unit)
   const purchasing = after.family === 'pouvoir-achat'
   const metadata = purchasing ? Object.fromEntries(['topic', 'topicLabel', 'publisher', 'status', 'statusEvidence', 'summary', 'publishedAt', 'publicationId', 'evidence', 'factType'].map(key => [key, after[key] ?? ''])) : Object.fromEntries(['compositionEvidence', 'compositionEventKey', 'sourceDeclaredPublicationDate', 'publicationDateNote', 'housing', 'qualification', 'extraction', 'dossierKey', 'relationship', 'productDossiers', 'supportingCalendarEvidence', 'exposureKey', 'launchDetails', 'products', 'announcementEvidence', 'calendarEvidence', 'evidence', 'publicationId', 'publishedAt', 'referencePeriod', 'population', 'populationScope', 'topic', 'summary', 'publisher', 'factType', 'backfill', 'documentUrl', 'documentCheckedAt', 'documentHash'].filter(key => after[key] !== undefined).map(key => [key, after[key]]))
-  for (const key of ['originalPublishedAt','independenceKey','analysisContribution','dossierKey','relationship','productDossiers','qualification','extraction','supportingDocuments','supportingCalendarEvidence','changeEvidence','housing','announcedProductCount','conditions','correctionPublishedAt','referencePeriod','populationScope','evidenceLevel','sources','effectiveAt','promotionEndsAt','eventKey','correctionOf','backfill']) if (after[key] !== undefined) metadata[key] = after[key]
+  for (const key of ['confirmedAt','fact','sourceId','actorId','sourceHash','recurringPromotion','originalPublishedAt','independenceKey','analysisContribution','dossierKey','relationship','productDossiers','qualification','extraction','supportingDocuments','supportingCalendarEvidence','changeEvidence','housing','announcedProductCount','conditions','correctionPublishedAt','referencePeriod','populationScope','evidenceLevel','sources','effectiveAt','promotionEndsAt','eventKey','correctionOf','backfill']) if (after[key] !== undefined) metadata[key] = after[key]
   if(before && kind!=='new' && !isPublication && !after.factType && before.scope===after.scope && (before.unit??'')===(after.unit??'') && typeof before.value===typeof after.value && ['number','boolean'].includes(typeof after.value) && before.value!==after.value && /^(ter|pea|fee|rate|profile:|top10|countries:|sectors:)/.test(after.field) && (!datedEtfSnapshot(after)||before.period!==after.period))metadata.financialChangeEvidence={version:1,scope:after.scope,unit:after.unit??'',before:before.value,after:after.value,beforeCheckedAt:before.checkedAt,observedAt:after.checkedAt,beforeSourceUrl:before.sourceUrl,sourceUrl:after.sourceUrl,beforeHash:digest(before),afterHash:digest(after)}
+  if (before?.effectiveAt && after.effectiveAt && compareDates(before.effectiveAt,after.effectiveAt)) metadata.beforeEffectiveAt = before.effectiveAt
   if (after.parserMigration) metadata.migratedEditorial=true
   if (after.family === 'economie' && isPublication && after.evidence?.sourceHash && !['publication-watch','dataset-release'].includes(after.factType)) metadata.factType = 'statistical-publication'
   if (before && after.factType === 'statistical-publication' && before.period === after.period && before.publicationId === after.publicationId) metadata.factType = 'source-revision'
@@ -83,12 +88,12 @@ export function shouldRefreshRadar(previous, { eventName, sourceRevision, now = 
   const elapsed = now.getTime() - Date.parse(previous.lastCheckedAt)
   return !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 15 * 60000
 }
-export function advanceRadar(previous, observations, { now = new Date(), sourceRevision = '', errors = [], purchasingSources = [], verifiedCompositions = [], compositionVerificationFailures = [] } = {}) {
+export function advanceRadar(previous, observations, { now = new Date(), sourceRevision = '', errors = [], purchasingSources = [], verifiedCompositions = [], compositionVerificationFailures = [], resume = false, migration = false, completeSources = [] } = {}) {
   previous=unpackRadarState(previous)
   if (previous && (previous.schemaVersion !== 1 || !previous.current || !previous.anchors || !Array.isArray(previous.events))) throw new Error('Historique radar invalide : conservation du fichier précédent.')
   const stamp = now.toISOString(), state = previous ? structuredClone(previous) : { schemaVersion: 1, initializedAt: stamp, current: {}, anchors: {}, events: [] }
   // Retire the removed legislative category from existing items and alert retries.
-  for (const collection of [state.current, state.anchors]) for (const [key, item] of Object.entries(collection)) if (!publishablePurchasingNews(item)) delete collection[key]
+  for (const collection of [state.current, state.anchors]) for (const [key, item] of Object.entries(collection)) if (!item.fact?.action && !publishablePurchasingNews(item)) delete collection[key]
   // Keep IDs/read history even when the editorial scope changes.
   for (const event of state.events) if (!publishablePurchasingNews(event) || editorialExclusion(event)) event.editorialExcluded = true
   for (const event of state.events) if (replicationWordingEvent(event)) {
@@ -96,14 +101,21 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
     event.normalization = { version: 1, before: normalizedReplication(event.before, event.previousSourceUrl), after: normalizedReplication(event.after, event.sourceUrl), reason: 'Equivalent replication wording; original evidence retained.' }
   }
   const issues = [...errors], newEvents = [], seen = new Set(state.events.map(event => event.id))
+  const seenBefore = previous && !previous.radarJournal ? new Set(seen) : null
   state.conflicts ??= {}
   // Keep old alerts for audit, but remove same-snapshot changes from the public
   // feed and from notification retries, including alerts predating this guard.
   for (const event of state.events) if (datedEtfSnapshot(event) && event.beforePeriod === event.period && event.kind === 'change') event.status = 'source-conflict'
   const entities = new Set(Object.values(state.current).map(o => `${o.family}:${o.entity}`))
-  let valid = observations.filter(o => !editorialExclusion(o)).filter(publishablePurchasingNews).filter(o => {
+  let valid = observations.filter(o => {
+    const problem = collectionProblem(o)
+    if (!problem) return true
+    const sourceId = o && sourceOf(o)
+    issues.push({sourceId, family:o?.family ?? 'radar',entity:o?.entity ?? '',reason:problem})
+    return false
+  }).filter(o => o.fact?.action || publishablePurchasingNews(o)).filter(o => {
     if (validObservation(o, now)) return true
-    issues.push({ family: o?.family ?? 'radar', entity: o?.entity ?? '', reason: `Observation non exploitable : ${o?.fieldLabel ?? o?.field ?? 'champ inconnu'}.` })
+    issues.push({ sourceId:sourceOf(o), family: o?.family ?? 'radar', entity: o?.entity ?? '', reason: `Observation non exploitable : ${o?.fieldLabel ?? o?.field ?? 'champ inconnu'}.` })
     return false
   })
   valid = reviewCompositions(state, valid, stamp, issues, observationKey)
@@ -138,15 +150,22 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
     }
   }
   const reconciled = reconcileDws(state, valid, verifiedCompositions, now, compositionVerificationFailures)
+  for (const id of completeSources) if (!valid.some(row => sourceOf(row) === id))
+    issues.push({sourceId:id,family:'radar',entity:id,reason:'empty-source'})
+  const quiet = beginCollection(state,previous,valid,issues,now,{resume,migration,completeSources})
+  const baselines = new Map()
   const keys = new Set()
   for (const after of valid) {
     const key = observationKey(after)
     if (keys.has(key)) throw new Error(`Observation dupliquée : ${key}`)
     keys.add(key)
+    if (quiet.has(after)) baselines.set(key,quiet.get(after))
     if (reconciled.has(key)) continue
     const before = state.anchors[key]
     const latest = state.current[key]
-    if (latest && (latest.publishedAt && after.publishedAt && after.publishedAt < latest.publishedAt || after.period < latest.period || after.period === latest.period && Date.parse(after.checkedAt) < Date.parse(latest.checkedAt))) {
+    const periodOrder = latest && compareDates(after.period,latest.period)
+    if (latest && (latest.publishedAt && after.publishedAt && compareDates(after.publishedAt,latest.publishedAt) < 0 ||
+        periodOrder < 0 || periodOrder === 0 && Date.parse(after.checkedAt) < Date.parse(latest.checkedAt))) {
       state.ignoredObservations ??= {}
       state.ignoredObservations[key] = { period: after.period, checkedAt: after.checkedAt, receivedAt: stamp, reason: 'older-observation', retainedPeriod: latest.period }
       continue
@@ -170,7 +189,9 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
     // is conflicting evidence. Keep the last accepted observation for review.
     const roundTrip = latest && !replicationEquivalent(latest, after) && !same(latest.value, after.value) && state.events.some(event =>
       observationKey(event) === key && event.beforePeriod === after.period && event.period === after.period && same(event.before, after.value) && !replicationWordingEvent(event))
-    if (roundTrip) {
+    const datedConfirmation = after.confirmedAt || (after.evidenceLevel === 'official' && after.publishedAt)
+    const previousProof = latest?.confirmedAt || latest?.publishedAt || latest?.checkedAt
+    if (roundTrip && !(Date.parse(datedConfirmation) > Date.parse(previousProof) && Date.parse(datedConfirmation) <= +now)) {
       issues.push({ family: after.family, entity: after.entity, reason: `Valeur contradictoire pour la même période : ${after.fieldLabel}. Dernière observation conservée.` })
       continue
     }
@@ -208,7 +229,12 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
       state.anchors[key] = after
       continue
     }
-    if (!meaningful(before, after)) continue
+    const newEvidence = after.confirmedAt && after.confirmedAt !== before.confirmedAt ||
+      after.evidenceLevel === 'official' && (before.evidenceLevel !== 'official' ||
+        after.sourceUrl !== before.sourceUrl || after.publishedAt !== before.publishedAt)
+    const newStage = newEvidence || after.fact && stable(before.fact) !== stable(after.fact) ||
+      after.effectiveAt && before.effectiveAt && Date.parse(before.effectiveAt) !== Date.parse(after.effectiveAt)
+    if (!newStage && !meaningful(before, after)) continue
     const event = makeEvent(before, after, stamp)
     if (replicationField(after)) event.normalization = { version: 1, before: normalizedReplication(before.value, before.sourceUrl), after: normalizedReplication(after.value, after.sourceUrl) }
     event.title = factualTitle(event)
@@ -266,6 +292,25 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
     }
     if (!conflict.resolvedAt) issues.push({ family: conflict.accepted.family, entity: conflict.accepted.entity, reason: `Valeur contradictoire pour la même période (${conflict.period}) : ${conflict.accepted.fieldLabel}. Dernière observation conservée ; propositions archivées (${conflictKey}).` })
   }
+  const decisions = []
+  const candidates = []
+  // One silent migration. Old events and their read/dismissed IDs remain intact.
+  if (seenBefore) {
+    for (const event of [...state.events].reverse()) {
+      if (!seenBefore.has(event.id)) continue
+      const {before,after,...record} = decide(state.radarJournal.topics,event,new Date(event.detectedAt),'migration')
+      event.radarDecision = record
+    }
+  }
+  for (const event of newEvents) {
+    const result = decide(state.radarJournal.topics,event,now,baselines.get(observationKey(event)))
+    decisions.push(result)
+    if (!result.silent) candidates.push(event)
+    const {before,after,...record} = result
+    event.radarDecision = record
+  }
+  for (const issue of issues) decisions.push({category:'incident',sourceId:issue.sourceId ?? null,
+    reason:issue.reason,lastVerifiedAt:stamp,delivery:'blocked',silent:true})
   state.lastCheckedAt = stamp
   state.sourceRevision = sourceRevision
   state.lastErrorCount = issues.length
@@ -273,6 +318,6 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
   // All history stays in the state branch. The public feed is bounded.
   const purchasingItems = Object.values(state.current).filter(o => o.family === 'pouvoir-achat').sort((a, b) => b.period.localeCompare(a.period) || a.label.localeCompare(b.label)).slice(0, 120)
   const observationReviews=Object.values(state.compositionReviews??{}).map(r=>({id:r.id,reason:r.reason,firstSeenAt:r.firstSeenAt,lastAttemptAt:r.lastAttemptAt,resolvedAt:r.resolvedAt??null,entity:r.observations?.[0]?.entity??r.observation?.entity,period:r.observations?.[0]?.period??r.observation?.period,sourceUrl:r.observations?.[0]?.sourceUrl??r.observation?.sourceUrl}))
-  const feed = { observationReviews, purchasingPower: { sources: purchasingSources, items: purchasingItems }, schemaVersion: 1, initializedAt: state.initializedAt, checkedAt: stamp, sourceRevision, observationCount: valid.length, coverage: counts, newSignalCount: publishableNewEvents.length, errors: issues, events: state.events.filter(event => !event.editorialExcluded && !editorialExclusion(event) && !['source-conflict', 'wording-only'].includes(event.status) && editorialState(event) !== 'secondary').concat(state.events.filter(event => !event.editorialExcluded && !editorialExclusion(event) && !['source-conflict', 'wording-only'].includes(event.status) && editorialState(event) === 'secondary').slice(0, 500)), thresholds: { compositionPoints: 2, aumRelativePct: 20, occupancyPoints: 2 }, calendar: valid.filter(row => row.effectiveAt).map(row => ({ id: row.publicationId, title: row.label, date: row.effectiveAt, status: 'Entrée en vigueur annoncée', sourceUrl: row.sourceUrl, publishedAt: row.publishedAt, checkedAt: row.checkedAt, note: 'Date annoncée ; ne prouve pas une nouvelle publication ni son application effective.' })), scopeNote: 'Produits et sources raccordés à l’application. Une nouvelle donnée suivie ne prouve pas un lancement sur le marché.' }
-  return { state, feed, newEvents: publishableNewEvents }
+  const feed = { observationReviews, purchasingPower: { sources: purchasingSources, items: purchasingItems }, schemaVersion: 1, initializedAt: state.initializedAt, checkedAt: stamp, sourceRevision, observationCount: valid.length, coverage: counts, newSignalCount: publishableNewEvents.filter(editorialOutput).length, errors: issues, events: state.events.filter(event => !event.editorialExcluded && !editorialExclusion(event) && !['source-conflict', 'wording-only'].includes(event.status) && editorialState(event) !== 'secondary').concat(state.events.filter(event => !event.editorialExcluded && !editorialExclusion(event) && !['source-conflict', 'wording-only'].includes(event.status) && editorialState(event) === 'secondary').slice(0, 500)), thresholds: { compositionPoints: 2, aumRelativePct: 20, occupancyPoints: 2 }, calendar: valid.filter(row => row.effectiveAt).map(row => ({ id: row.publicationId, title: row.label, date: row.effectiveAt, status: 'Entrée en vigueur annoncée', sourceUrl: row.sourceUrl, publishedAt: row.publishedAt, checkedAt: row.checkedAt, note: 'Date annoncée ; ne prouve pas une nouvelle publication ni son application effective.' })), scopeNote: 'Produits et sources raccordés à l’application. Une nouvelle donnée suivie ne prouve pas un lancement sur le marché.' }
+  return { state, feed, decisions, candidates, newEvents: publishableNewEvents }
 }

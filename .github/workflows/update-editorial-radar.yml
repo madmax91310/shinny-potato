@@ -1,10 +1,10 @@
 name: Update editorial radar
 on:
-  # Production updates are manual only; PR validation stays read-only.
+  # Production retired. Keep the legacy dispatch schema inert, including on retries.
   workflow_dispatch:
     inputs:
       collect:
-        description: 'Lancer explicitement une collecte du Radar éditorial'
+        description: 'Collecte désactivée, aucune exécution possible'
         type: boolean
         required: true
         default: false
@@ -13,6 +13,12 @@ on:
       - '.github/workflows/update-editorial-radar.yml'
       - 'scripts/*editorial-radar.mjs'
       - 'scripts/lib/editorial-radar.mjs'
+      - 'scripts/lib/radar-access.mjs'
+      - 'scripts/lib/radar-decisions.mjs'
+      - 'scripts/test-radar-safety.mjs'
+      - 'scripts/test-radar-lot1.mjs'
+      - 'scripts/fixtures/radar-lot1/**'
+      - 'src/lib/radar-output.js'
       - 'scripts/lib/radar-state-codec.mjs'
       - 'scripts/test-radar-state-codec.mjs'
       - 'scripts/fixtures/radar-state-v1-reader.mjs'
@@ -91,6 +97,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: 20
@@ -191,13 +199,11 @@ jobs:
       group: editorial-radar-production
       cancel-in-progress: false
       queue: max
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.collect == true
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.collect == true && false
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      actions: read
-      issues: write
+      contents: read
     outputs:
       failed: ${{ steps.partial.outputs.failed }}
     steps:
@@ -205,6 +211,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           ref: master
+          persist-credentials: false
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: 20
@@ -231,8 +238,6 @@ jobs:
       # HTML and PDF official announcements; no retail availability inferred.
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Publish comparable observations and new signals
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           export RADAR_SOURCE_SHA=$(git rev-parse HEAD)
           node scripts/publish-editorial-radar.mjs

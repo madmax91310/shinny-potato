@@ -295,10 +295,10 @@ export async function collectPublications(now = new Date(), request = fetch, pre
         report.discoveryVersion=discoveryVersion??old.discoveryVersion
         report.checkedAt = now.toISOString(); report.lastSuccessAt = report.checkedAt; report.status = report.archiveWarning?'partial':'ok'; delete report.error; delete report.failureKind
         if(report.archiveWarning)report.failureKind=sourceFailureKind(report.archiveWarning)
-        if(report.archiveWarning)errors.push({family:source.family,entity:source.name,reason:report.archiveWarning})
+        if(report.archiveWarning)errors.push({sourceId:source.id,family:source.family,entity:source.name,reason:report.archiveWarning})
         report.nextCheckAt = new Date(+now+(source.method === 'sitemap' ? 1440 : source.cadenceMinutes ?? 60)*60000).toISOString()
       }
-    } catch (error) { report.status = 'error'; report.error = error.message; report.failureKind=sourceFailureKind(error); errors.push({ family: source.family, entity: source.name, reason: error.message }) }
+    } catch (error) { report.status = 'error'; report.error = error.message; report.failureKind=sourceFailureKind(error); errors.push({ sourceId:source.id, family: source.family, entity: source.name, reason: error.message }) }
     state.sources[source.id] = report; reports.push(report)
   }))
   const owners=new Map(sources.map(source=>[source.id,source]))
@@ -406,7 +406,7 @@ export async function collectPublications(now = new Date(), request = fetch, pre
       else if(item.status==='partial'){if(!wasError||!item.firstFailureAt)item.firstFailureAt=now.toISOString()}
       else if(wasError){item.recoveredAt=now.toISOString();item.failureHistory??=[];item.failureHistory.push({failedAt:item.firstFailureAt,recoveredAt:item.recoveredAt});item.failureHistory=item.failureHistory.slice(-20)}
       item.nextAttemptAt = new Date(+now+(item.status==='partial' ? 2*3600000 : source.method==='offer-watch' ? source.cadenceMinutes*60000 : source.method.startsWith('consumer-') ? 3600000 : 7*86400000)).toISOString(); delete item.error; delete item.failureKind
-    } catch (error) { if(!wasError||!item.firstFailureAt)item.firstFailureAt=now.toISOString();item.lastFailureAt=now.toISOString(); item.status = 'error'; item.error = error.message; item.failureKind=sourceFailureKind(error); item.nextAttemptAt = new Date(+now+Math.min(24, 2**Math.min(item.attempts,5))*3600000).toISOString(); errors.push({ family: source.family, entity: url, reason: error.message }) }
+    } catch (error) { if(!wasError||!item.firstFailureAt)item.firstFailureAt=now.toISOString();item.lastFailureAt=now.toISOString(); item.status = 'error'; item.error = error.message; item.failureKind=sourceFailureKind(error); item.nextAttemptAt = new Date(+now+Math.min(24, 2**Math.min(item.attempts,5))*3600000).toISOString(); errors.push({ sourceId:source.id, family: source.family, entity: url, reason: error.message }) }
     finally { state.documentDurationsMs.push(Date.now()-documentStarted);state.documentDurationsMs=state.documentDurationsMs.slice(-120);if(item.observation?.publishedInstant)item.publishedInstant=item.observation.publishedInstant;Object.assign(item,documentDelays(item)) }
   }
   // Existing first-party publication proofs remain valid: hydrate missing attribution metadata
@@ -430,7 +430,7 @@ export async function collectPublications(now = new Date(), request = fetch, pre
     report.silentBaselines=docs.filter(item=>item.offerBaseline&&!item.observation).length
     report.lastExtractionSuccessAt=docs.filter(item=>item.observation).map(item=>item.observation.checkedAt).sort().at(-1)??null
   }
-  for (const [url,item] of Object.entries(state.documents)) if (item.status === 'error' && !errors.some(error => error.entity === url)) errors.push({ family: sources.find(source => source.id === item.source)?.family ?? 'radar', entity: url, reason: item.error })
+  for (const [url,item] of Object.entries(state.documents)) if (item.status === 'error' && !errors.some(error => error.entity === url)) errors.push({ sourceId:item.source, family: sources.find(source => source.id === item.source)?.family ?? 'radar', entity: url, reason: item.error })
   const waiting=Object.values(state.documents).filter(d=>['pending','error','partial'].includes(d.status))
   state.metrics = { ...metrics, queue:{admitted:chosen.length,attempted:metrics.attemptedDocuments,capacity:queuePlan.limit,p90DocumentMs:queuePlan.p90DocumentMs,requalificationsEligible:queuePlan.eligibleRequalifications,requalificationsSelected:chosen.filter(([url])=>requalificationIds.has(url)).length,recentEligible:queuePlan.eligibleRecent,recentFirstAttempted:chosen.filter(([,d])=>d.queueClass==='recent-first-extraction' && d.firstAttemptAt===now.toISOString()).length,recentDeferred:Math.max(0,queuePlan.eligibleRecent-chosen.filter(([,d])=>d.queueClass==='recent-first-extraction'&&d.firstAttemptAt===now.toISOString()).length),pending:waiting.length,oldestWaitHours:waiting.length?Math.max(...waiting.map(d=>(+now-Date.parse(d.discoveredAt))/3600000)):0,objective:queuePlan.objective}, durationMs: Date.now()-started, checkedAt: now.toISOString() }
   state.queueHistory??=[]

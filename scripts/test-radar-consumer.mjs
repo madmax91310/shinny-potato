@@ -5,7 +5,8 @@ import { editorialExclusion, editorialTopic, RADAR_TOPICS } from '../src/lib/rad
 import { editorialAssessment, editorialState, groupSignals, publicationKey } from '../src/lib/radar-editorial.js'
 import { advanceRadar } from './lib/editorial-radar.mjs'
 import { collectPublications } from './lib/radar-publications.mjs'
-import { planNotifications, notificationState, notifyRadar } from './lib/radar-notifications.mjs'
+import {notifyRadar} from './fixtures/radar-legacy-issues.mjs'
+import { planNotifications, notificationState } from './lib/radar-notifications.mjs'
 const now=new Date('2026-10-24T16:00:00Z'), fixture=async name=>readFile(new URL(`./fixtures/radar-consumer/${name}`,import.meta.url),'utf8')
 const manifest=JSON.parse(await fixture('manifest.json')), observations=[]
 for(const example of manifest){
