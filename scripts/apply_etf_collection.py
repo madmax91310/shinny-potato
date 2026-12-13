@@ -183,7 +183,7 @@ def merge_collection(report, current, baseline, sibling_aum=None):
             record['qualificationCheckedAt'] = checked
         performance = share.get('performance')
         previous_performance = old.get('performance', {})
-        if (not performance or (share.get('parser') == 'bnp-document' and performance.get('asOf')
+        if (not performance or (share.get('parser') in ('bnp-document', 'ubs-document') and performance.get('asOf')
                 and performance['asOf'] < (previous_performance.get('asOf') or ''))):
             next_records[isin] = record
             continue
