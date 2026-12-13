@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { downloadImage } from '../../design-system/downloadImage.js'
 const renderCrisisImage = async (...args) => (await import('./crisisImage.js')).renderCrisisImage(...args)
 import Button from '../../design-system/Button'
@@ -8,15 +8,25 @@ import { crisisDateLabel, crisisMethodNote } from './crisis.js'
 
 export default function CrisisResult({ comparison, copied, onCopy }) {
   const [imageError, setImageError] = useState('')
+  const current = useRef(comparison)
+  useEffect(() => {
+    current.current = comparison
+    setImageError('')
+    return () => { current.current = null }
+  }, [comparison])
   async function saveImage() {
-    try { setImageError(''); downloadImage(await renderCrisisImage(comparison), `investissement-${comparison.assetId}-${comparison.crisis.id}-${comparison.mode}.png`) }
+    try {
+      const canvas = await renderCrisisImage(comparison)
+      if (current.current !== comparison) return
+      downloadImage(canvas, `investissement-${comparison.assetId}-${comparison.crisis.id}-${comparison.mode}.png`)
+    }
     catch (error) { setImageError(error.message || 'Création de l’image impossible.') }
   }
   if (!comparison.available) return <div className="ic-card ic-card-invalid"><p className="ic-invalid-message" role="status">{comparison.message}</p></div>
   const { asset, crisis, mode, endYm, entries } = comparison
   return <div className="ic-card">
     <div className="ic-card-head"><div><h2>Et si tu avais commencé au mauvais moment ?</h2><p className="ic-period">{asset.label} · {crisis.label}</p></div></div>
-    <p className="ic-hint">Trois dates de départ, une même date finale : {crisisDateLabel(endYm)}.</p>
+    <p className="ic-hint">Simulation en {asset.currency}. Trois dates de départ, une même date finale : {crisisDateLabel(endYm)}.</p>
     <div className="ic-crisis-results">
       {entries.map(({ label, startYm, result, loss }) => <article className="ic-crisis-entry" key={startYm}>
         <h3>{label}</h3><p className="ic-period">{crisisDateLabel(startYm)}</p>

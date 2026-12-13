@@ -49,7 +49,13 @@ try {
     const original = CanvasRenderingContext2D.prototype.fillText
     let boxes = [], labels = [], current
     CanvasRenderingContext2D.prototype.fillText = function(value, x, y, ...rest) {
-      const m = this.measureText(value), box = { text: value, l: x - m.actualBoundingBoxLeft, r: x + m.actualBoundingBoxRight, t: y - m.actualBoundingBoxAscent, b: y + m.actualBoundingBoxDescent }
+      const m = this.measureText(value)
+      const scale = Math.min(1, (rest[0] ?? Infinity) / m.width)
+      const matrix = this.getTransform()
+      const corners = [-m.actualBoundingBoxLeft, m.actualBoundingBoxRight].flatMap(dx =>
+        [-m.actualBoundingBoxAscent, m.actualBoundingBoxDescent].map(dy => matrix.transformPoint({ x: x + dx * scale, y: y + dy })))
+      const xs = corners.map(p => p.x), ys = corners.map(p => p.y)
+      const box = { text: value, l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) }
       if (box.l < 0 || box.r > this.canvas.width || box.t < 0 || box.b > this.canvas.height) throw new Error(`Clipped ${current}: ${value}`)
       for (const prior of boxes) if (Math.min(box.r, prior.r) - Math.max(box.l, prior.l) > 1 && Math.min(box.b, prior.b) - Math.max(box.t, prior.t) > 1) throw new Error(`Overlap ${current}: ${prior.text} / ${value}`)
       boxes.push(box); labels.push(String(value)); return original.call(this, value, x, y, ...rest)
@@ -72,12 +78,12 @@ try {
       boxes = []; labels = []; current = name
       const d = qualifiedCalculation ?? derive(state), before = JSON.stringify(d), canvas = await renderInvestmentImage(state, d)
       const currency = d.currency ?? (d.isCustom ? 'EUR' : ASSETS[state.assetId].currency)
-      if (canvas.width !== 1600 || canvas.height !== 2040) throw new Error('Export must follow the approved portrait poster')
+      if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error('Export must follow the approved portrait poster')
       if (JSON.stringify(d) !== before) throw new Error('Changed calculation')
-      if (!labels.includes(fmtEUR(d.result.finalValue, currency)) || !labels.includes(fmtPct(pct(d.result.finalValue, d.result.totalInvested)))) throw new Error('Wrong capital or return')
+      if (!labels.includes(fmtEUR(d.result.finalValue, currency)) || !labels.some(l => l.includes(d.livretA && d.effectiveMode === 'dca' ? fmtEUR(d.livretA.finalValue, currency) : fmtPct(pct(d.result.finalValue, d.result.totalInvested))))) throw new Error('Wrong capital or return')
       if (labels.filter(label => label === 'Épargnant Libre').length !== 1) throw new Error('Signature must appear once')
-      if (!labels.includes('Investi') || !labels.includes(fmtEUR(d.result.totalInvested, currency))) throw new Error('Lost investment amount')
-      if (!labels.includes('Performance') || !labels.includes(d.result.finalValue < d.result.totalInvested ? 'Perte' : 'Gain')) throw new Error('Lost result labels')
+      if (!labels.some(l => l.includes('Versé ' + fmtEUR(d.result.totalInvested, currency)))) throw new Error('Lost investment amount')
+      if (!labels.some(l => l.includes((d.result.finalValue < d.result.totalInvested - .005 ? 'Perte de ' : 'Gain de ') + fmtEUR(Math.abs(d.result.finalValue - d.result.totalInvested), currency)))) throw new Error('Lost result labels')
       if (labels.some(label => /moyenne mensuelle|TOTAL VERSÉ|MENSUEL|Pas un conseil financier|Source\s*:|https?:|@Epargnantlibre/.test(label))) throw new Error('Technical footer or annotation reintroduced')
       const pixel = canvas.getContext('2d').getImageData(0, 1000, 1, 1).data
       if (pixel[0] > 50 || pixel[1] > 50 || pixel[2] > 50) throw new Error('Expected the selected obsidian background')
@@ -88,8 +94,8 @@ try {
       // Exact scenario of the approved reference, with actual calculator values.
       const goldReference = { ...stateFor('or', 'dca'), amountRaw: '500', startYear: 2018, startMonth: 1 }
       await check('gold-reference-2018', goldReference, true)
-      if (!labels.includes('par mois dans l’or')) throw new Error('Gold headline must remain a compact sentence')
-      if (!document.fonts.check('40px InvestmentDisplay')) throw new Error('Poster display font missing')
+      if (!labels.includes('Or') || !labels.some(l => l.includes('par mois'))) throw new Error('Gold headline must remain a compact sentence')
+      if (!document.fonts.check('40px InvestmentSerif')) throw new Error('Poster display font missing')
       boxes = []; labels = []
       const first = await renderInvestmentImage(goldReference, derive(goldReference))
       boxes = []; labels = []
@@ -109,7 +115,7 @@ try {
         overridePriceRaw: '' }, true)
       const override = { ...stateFor('apple'), overridePriceRaw: '10' }
       await check('loss-manual-price', override, true)
-      if (labels.some(label => label.includes('Prix final saisi'))) throw new Error('Manual-price label must not appear in the image')
+      if (!labels.some(label => label.includes('Au prix saisi'))) throw new Error('Manual-price label must appear in the image')
       await check('large-dca', { ...stateFor('bitcoin', 'dca'), amountRaw: '999999999999' })
       const last = ASSETS.apple.points.at(-1).date
       await check('single-month', { ...stateFor('apple'), startYear: Number(last.slice(0, 4)), startMonth: Number(last.slice(5, 7)) })

@@ -103,7 +103,8 @@ export default function VideoExport({ videoParams, filenameBase, comparativeInpu
   const issue1 = compMode === 'comparative' && comparativeInputs
     ? getComparativeAssetIssue(asset1Id, comparativeInputs.startYm, mode1, comparativeInputs.endYm, comparativeInputs.currency)
     : null
-  const issue2 = compMode === 'comparative' && comparativeInputs
+  const mixed = comparativeInputs?.currency === 'native' && ASSETS[asset1Id]?.currency !== ASSETS[asset2Id]?.currency
+  const issue2 = mixed ? 'Choisissez EUR ou USD pour comparer ces deux actifs dans la même devise.' : compMode === 'comparative' && comparativeInputs
     ? getComparativeAssetIssue(asset2Id, comparativeInputs.startYm, mode2, comparativeInputs.endYm, comparativeInputs.currency)
     : null
   // Un même actif comparé à lui-même avec le même mode n'a rien à montrer (deux courbes identiques) —

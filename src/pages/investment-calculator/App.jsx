@@ -1,6 +1,6 @@
 import { instrumentSearchText, instrumentOption } from '../../data/asset-selection.js'
 import { downloadImage } from '../../design-system/downloadImage.js'
-import { historyCurrencies } from '../../data/history-currency.js'
+import { investmentHistory } from './currency.js'
 import { monthlyHistoryMethod } from '../../lib/performance-conventions.js'
 import { useSelectedHistory } from '../../lib/useSelectedHistory.js'
 import HistoricalContext from '../../design-system/HistoricalContext.jsx'
@@ -15,7 +15,7 @@ import WorkspaceActions from '../../design-system/WorkspaceActions'
 import AssetPicker from '../../design-system/AssetPicker'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import SettingsDetails from '../../design-system/SettingsDetails'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getAnnualPerformanceHref } from '../../data/simulation-links.js'
 import {
@@ -32,7 +32,7 @@ import Button from '../../design-system/Button'
 import './investment-calculator.css'
 
 const INITIAL_STATE = {
-  currency: 'native',
+  currency: 'EUR',
   scenario: 'standard',
   crisisId: 'covid',
   assetId: 'bitcoin',
@@ -69,12 +69,18 @@ function ResultCard({ state, d, copied, onCopy }) {
   const [exportMode, setExportMode] = useState('simple')
   const [imageLoading, setImageLoading] = useState(false)
   const [imageError, setImageError] = useState('')
-  useEffect(() => { setImageError('') }, [state])
+  const current = useRef(state)
+  useEffect(() => {
+    current.current = state
+    setImageError('')
+    return () => { current.current = null }
+  }, [state])
 
   async function showImage() {
     setImageLoading(true); setImageError('')
     try {
       const canvas = await renderInvestmentImage(state, d)
+      if (current.current !== state) return
       downloadImage(canvas, `investissement-${state.assetId}-${d.effectiveMode}.png`)
     } catch (error) { setImageError(error.message || 'Création de l’image impossible. Réessaie.') }
     finally { setImageLoading(false) }
@@ -152,7 +158,7 @@ function ResultCard({ state, d, copied, onCopy }) {
         </div>
       </div>
 
-      <div className="ic-chart-wrap">
+      {!d.isCustom && <div className="ic-chart-wrap">
         <div className="ic-chart-legend">
           <span className="ic-legend-item">
             <span className="ic-legend-swatch" style={{ background: '#2dd4bf' }} />
@@ -165,13 +171,13 @@ function ResultCard({ state, d, copied, onCopy }) {
         </div>
         <Sparkline series={d.result.series} invested={d.result.invested} />
         <HistoricalContext asset={asset} assetId={state.assetId} minDate={asset ? getAssetMinDate(state.assetId) : null} />
-      </div>
+      </div>}
 
       <div className="ic-compare">
         <CompareItem label={assetLabel} value={d.result.finalValue} deltaVal={gainPct} currency={currency} highlight />
         {currency === 'EUR' ? (
           <>
-            {d.livretA && <CompareItem label="Livret A" value={d.livretA.finalValue} deltaVal={livretPct} currency="EUR" />}
+            {d.livretA && <CompareItem label="Livret A (indicatif)" value={d.livretA.finalValue} deltaVal={livretPct} currency="EUR" />}
             {d.inflation ? <CompareItem label="Panier de dépenses (inflation indicative)" value={d.inflation.finalValue} deltaVal={inflPct} currency="EUR" />
               : <p className="ic-compare-note">Le repère d’inflation attend les données INSEE pour toute la période.</p>}
           </>
@@ -189,7 +195,7 @@ function ResultCard({ state, d, copied, onCopy }) {
 
       <p className="ic-method-note">
         {asset && <>Série en {currency} : {observedMonths} points présents dans le code sur {simulatedMonths} mois de simulation. {observedMonths < simulatedMonths ? 'Les mois sans point sont interpolés entre les points connus. ' : ''}{state.overridePriceRaw !== '' ? 'Le dernier prix a été saisi manuellement. ' : ''}</>}
-        Le versement unique achète au prix de départ ; en DCA, chaque versement mensuel achète au prix du mois. Le pourcentage rapporte le gain ou la perte à la somme versée, sans annualisation. Le panier de dépenses illustre la hausse des prix : ce n'est pas un placement. Le Livret A suit les taux en vigueur, avec versements en fin de mois et capitalisation annuelle, sans plafond. L’inflation suit les variations mensuelles INSEE publiées depuis 2017 (arrondies), et les moyennes annuelles avant 2017.
+        Le versement unique achète au prix de départ ; en DCA, chaque versement mensuel achète au prix du mois. Le pourcentage rapporte le gain ou la perte à la somme versée, sans annualisation. Le panier de dépenses illustre la hausse des prix : ce n'est pas un placement. Le Livret A suit les taux en vigueur, avec versements en fin de mois, intérêts courus inclus et capitalisation annuelle. Comparaison indicative pour un livret initialement vide, omise si un versement dépasse le plafond de 22 950 € ou si les taux manquent. L’inflation suit les variations mensuelles INSEE publiées depuis 2017 (arrondies), et les moyennes annuelles avant 2017.
         {asset?.methodNote ? ` ${asset.methodNote}` : ''}
         {asset && <> {monthlyHistoryMethod(asset)} {asset.returnNote}</>}
         {monthlyIndex ? ' Pour cet indice, la simulation part d’une clôture de décembre et relie uniquement les points annuels vérifiés ; elle ne représente pas la performance nette d’un ETF précis.' : ''}
@@ -256,14 +262,15 @@ function InvestmentWorkspace({ search }) {
     const params = new URLSearchParams(search)
     const requested=params.get('asset')
     const assetId=ASSET_ORDER.includes(requested)?requested:null
-    if (!assetId) return readPreference('investment-settings', INITIAL_STATE, validSavedSettings)
+    if (!assetId) return { ...INITIAL_STATE, ...readPreference('investment-settings', INITIAL_STATE, validSavedSettings) }
     const minDate = getAssetMinDate(assetId)
     const maxDate = ASSETS[assetId].points.at(-1).date
-    // Carry identity only. Defaults must remain within this exact history;
+    // Keep the preferred currency. Dates must remain within this exact history.
     // the annual tool's December-to-December period is not a monthly start date.
     const preferredDate = minDate > '2020-01' ? minDate : '2020-01'
     const date = preferredDate > maxDate ? maxDate : preferredDate
-    return { ...INITIAL_STATE, assetId, startYear: Number(date.slice(0, 4)), startMonth: Number(date.slice(5)) }
+    const saved = readPreference('investment-settings', INITIAL_STATE, validSavedSettings)
+    return { ...INITIAL_STATE, currency: saved.currency ?? 'EUR', assetId, startYear: Number(date.slice(0, 4)), startMonth: Number(date.slice(5)) }
   })
   useEffect(() => { writePreference('investment-settings', state, validSavedSettings) }, [state])
   const history=useSelectedHistory(state.assetId)
@@ -280,7 +287,7 @@ function InvestmentEditor({state,setState}){
   // Actif coté en dollars (Amazon, S&P 500, Or...) : formulaire de saisie dans cette devise plutôt
   // que mélangé avec un € qui donnerait un faux air de conversion (demande utilisateur du
   // 22/09/2026) — cf. le même choix dans ResultCard et videoExport.js.
-  const currency = isCustom ? 'EUR' : (!crisisMode && ['EUR','USD'].includes(state.currency) ? state.currency : ASSETS[state.assetId].currency)
+  const currency = isCustom ? 'EUR' : (['EUR','USD'].includes(state.currency) ? state.currency : ASSETS[state.assetId].currency)
   const amount = parseFloat(state.amountRaw) || 0
   // Un champ vide (ou un texte non numérique, que le navigateur vide automatiquement) n'est pas
   // une erreur : c'est l'état neutre avant saisie. Un montant réellement saisi à 0 ou en négatif,
@@ -316,9 +323,15 @@ function InvestmentEditor({state,setState}){
   // en négatif ne doit jamais atteindre le calcul.
   const overridePriceInvalid = !isCustom && state.overridePriceRaw !== '' && !(parseFloat(state.overridePriceRaw) > 0)
   const hasValidOverride = !isCustom && !overridePriceInvalid && state.overridePriceRaw !== ''
-  const calculation = useMemo(() => { try { return { data: derive(crisisMode ? { ...state, currency: 'native' } : state) } } catch (error) { return { error: error.message, data: null } } }, [state, crisisMode])
-  const currencyOptions = isCustom ? [] : historyCurrencies(ASSETS[state.assetId], startYm, lastAvailableYm)
-  const resultBlocked = Boolean(calculation.error) || amountInvalid || customStartInvalid || customEndInvalid || (!crisisMode && (startDateInvalid || overridePriceInvalid))
+  const calculation = useMemo(() => { try { return { data: crisisMode ? null : derive(state) } } catch (error) { return { error: error.message, data: null } } }, [state, crisisMode])
+  const currencyStart = crisisMode ? CRISES.find(c => c.id === state.crisisId).dates[0] : startYm
+  const currencyOptions = isCustom ? [] : ['EUR', 'USD'].filter(target => {
+    try {
+      investmentHistory(ASSETS[state.assetId], target, currencyStart, lastAvailableYm)
+      return true
+    } catch { return false }
+  })
+  const resultBlocked = Boolean(calculation.error) || !amount || amountInvalid || (isCustom && (!state.customStart || !state.customEnd || customStartInvalid || customEndInvalid)) || (!crisisMode && (startDateInvalid || overridePriceInvalid))
   const d = calculation.data
   // Bloqué (pas juste un avertissement) : cf. SPARSE_MONTHLY_DATA_IDS dans data.js — ethereum/cac40/lvmh
   // n'ont que des points annuels sur leur plage utilisable, donc un DCA mensuel sur l'un d'eux
@@ -336,9 +349,9 @@ function InvestmentEditor({state,setState}){
   const lastPoint = !isCustom ? ASSETS[state.assetId].points[ASSETS[state.assetId].points.length - 1] : null
   const lastPointLabel = lastPoint ? `${MONTHS_FULL[parseInt(lastPoint.date.split('-')[1], 10) - 1]} ${lastPoint.date.split('-')[0]}` : null
 
-  const crisisComparison = useMemo(() => compareCrisis({ assetId: state.assetId, crisisId: state.crisisId, amount, mode: effectiveMode }), [state.assetId, state.crisisId, amount, effectiveMode])
+  const crisisComparison = useMemo(() => crisisMode && compareCrisis({ assetId: state.assetId, crisisId: state.crisisId, amount, mode: effectiveMode, currency: state.currency }), [crisisMode, state.assetId, state.crisisId, amount, effectiveMode, state.currency])
 
-  const set = (patch) => setState((s) => ({ ...s, ...patch }))
+  const set = (patch) => { setCopied('idle'); setState(s => ({ ...s, ...patch })) }
 
   async function handleCopy() {
     const text = crisisMode ? buildCrisisTweet(crisisComparison) : buildTweetText(state, d)
@@ -374,7 +387,9 @@ function InvestmentEditor({state,setState}){
             </ChoicePicker>
             <p className="ic-hint">Compare trois départs : avant, pendant et après la crise.</p>
           </div>}
-          {!isCustom && !crisisMode && <label>Devise de l’investissement <ChoicePicker aria-label="Devise de l’investissement" value={state.currency ?? 'native'} onChange={e => set({ currency: e.target.value })}><option value="native">Devise d’origine</option>{['EUR','USD'].map(c => <option key={c} value={c} disabled={!currencyOptions.includes(c)}>{c === 'EUR' ? 'Euros (EUR)' : 'Dollars (USD)'}</option>)}</ChoicePicker></label>}
+          {!isCustom && <label>Devise de l’investissement <ChoicePicker aria-label="Devise de l’investissement" value={state.currency ?? 'native'} onChange={e => set({ currency: e.target.value })}><option value="native">Devise d’origine ({ASSETS[state.assetId].currency})</option>{['EUR','USD'].map(c => <option key={c} value={c} disabled={!currencyOptions.includes(c)}>{c === 'EUR' ? 'Euros (EUR)' : 'Dollars (USD)'}</option>)}</ChoicePicker></label>}
+          {!isCustom && state.currency !== 'native' && !currencyOptions.includes(currency) && <p role="alert">Historique ou change incomplet en {currency} depuis {currencyStart}. Choisissez la devise d’origine ({ASSETS[state.assetId].currency}) ou une autre période.</p>}
+          {isCustom && <p className="ic-hint">Saisie manuelle en euros uniquement. Votre choix de devise sera conservé pour les autres actifs.</p>}
           {calculation.error && <p role="alert">{calculation.error}</p>}
           <div>
             <p className="ic-eyebrow">Actif</p>
@@ -419,7 +434,7 @@ function InvestmentEditor({state,setState}){
                       type="number"
                       min="0"
                       step="any"
-                      placeholder={`Prix à jour (optionnel) — sinon ${lastPoint.price}`}
+                      placeholder={`Prix en ${ASSETS[state.assetId].currency} (optionnel) — sinon ${lastPoint.price}`}
                       value={state.overridePriceRaw}
                       onChange={(e) => set({ overridePriceRaw: e.target.value })}
                       aria-invalid={overridePriceInvalid}
@@ -594,7 +609,7 @@ function InvestmentEditor({state,setState}){
         {crisisMode ? <CrisisResult comparison={crisisComparison} copied={copied} onCopy={handleCopy} /> : resultBlocked ? (
           <div className="ic-card ic-card-invalid">
             <p className="ic-invalid-message">
-              {calculation.error ? calculation.error : amountInvalid
+              {calculation.error ? calculation.error : !amount || amountInvalid
                 ? 'Indique un montant supérieur à 0 pour voir le résultat de la simulation.'
                   : startDateInvalid
                   ? startDateAfterLast
