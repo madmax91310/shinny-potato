@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { PARTIAL_PUBLICATION_SCOPE } from './publicationScope.js'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
@@ -207,7 +208,16 @@ function ComparisonCard({ selected }) {
   )
 }
 
+const Atelier = import.meta.env.DEV ? lazy(() => import('./Atelier')) : null
+
 export default function App() {
+  if (Atelier && new URLSearchParams(location.search).has('atelier')) {
+    return <Suspense fallback={<p>Chargement…</p>}><Atelier /></Suspense>
+  }
+  return <Comparator />
+}
+
+function Comparator() {
   const [selected, setSelected] = useState(['tr', 'bourso'])
   const [tweet, setTweet] = useState(() => buildTweet(['tr', 'bourso']))
   const [copied, setCopied] = useState(false)
@@ -232,6 +242,7 @@ export default function App() {
   }
 
   async function copyTweet() {
+    if (selected.length !== 2 || !tweet.trim()) return
     try {
       await copyPublicationText(tweet)
     } catch {
@@ -251,7 +262,7 @@ export default function App() {
         subtitle="Choisis un duel de la série, ou coche 2 à 3 courtiers à la main. La carte se génère automatiquement, prête à capturer."
       />
 
-      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<Button onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button>}>
+      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<Button disabled={selected.length !== 2 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button>}>
       <section className="tool-settings">
       <div className="bc-panel">
         <h2>Prochain duel de la série</h2>
