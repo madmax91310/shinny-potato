@@ -117,7 +117,43 @@ export function pending(candidates,levels){
     return !old||r.asOf>old.asOf||(r.asOf===old.asOf&&Date.parse(r.checkedAt)>Date.parse(old.checkedAt))
   }).map(([id])=>id)
 }
-async function signals(){
+// Supported producer schedules use fixed UTC minutes and hours, daily or
+// on explicit month days. Never turn a new timezone or syntax into a miss.
+export function cycles(yaml,runs,now,activeSince=0){
+  const rules=[...yaml.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map(m=>m[1])
+  if(!rules.length||/timezone:/.test(yaml)||!Array.isArray(runs)||
+     rules.some(r=>!/^([0-5]?\d) ([01]?\d|2[0-3]) (\*|(?:[1-9]|[12]\d|3[01])(?:,(?:[1-9]|[12]\d|3[01]))*) \* \*$/.test(r)))return null
+  const slots=new Set()
+  for(let i=0;i<130;i++){
+    const midnight=Math.floor(now/day)*day-i*day
+    for(const rule of rules){
+      const [m,h,days]=rule.split(' ')
+      if(days!=='*'&&!days.split(',').map(Number).includes(new Date(midnight).getUTCDate()))continue
+      const slot=midnight+(Number(h)*60+Number(m))*60000
+      if(slot<=now&&slot>=activeSince)slots.add(slot)
+    }
+  }
+  const times=[...slots].sort((a,b)=>b-a)
+  const scheduled=runs.filter(r=>r.event==='schedule'&&r.head_branch==='master')
+    .sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at))
+  return times.map((t,i)=>{
+    const limit=t+7200000
+    const hits=scheduled.filter(r=>Date.parse(r.created_at)>=t&&Date.parse(r.created_at)<(times[i-1]??now+1))
+    const first=hits[0]
+    const state=first?(Date.parse(first.created_at)<=limit?'ponctuel':'retard'):
+      now<=limit?'en attente':!scheduled.length||Date.parse(scheduled[0].created_at)>t?'inconnu':'absent'
+    return {slot:new Date(t).toISOString(),state,run:first?.id,attempt:first?.run_attempt,
+      conclusion:first?.conclusion,extra:hits.slice(1).map(r=>r.id)}
+  }).slice(0,4)
+}
+
+export function unknownReason(state){
+  if(['not-applicable','archived','not-published','waiting-first-year','waiting-publication'].includes(state))
+    return 'aucune échéance de renouvellement applicable'
+  return state==='manual'?'règle automatique à documenter':'preuve insuffisante'
+}
+
+async function signals(history){
   const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/'
   const get=async path=>{
     const res=await fetch(path.startsWith('https:')?path:base+path,{signal:AbortSignal.timeout(15000),
@@ -128,7 +164,18 @@ async function signals(){
   const alerts=[]
   for(const w of workflows){
     try{
-      const {workflow_runs:runs}=await get('actions/workflows/'+w+'.yml/runs?event=schedule&per_page=5')
+      const {workflow_runs:runs}=await get('actions/workflows/'+w+'.yml/runs?event=schedule&branch=master&per_page=15')
+      if(captureWorkflows.includes(w)){
+        // #1527 and #1299 changed the slots. Never apply the new hour
+        // retroactively. Later schedule edits must update this boundary.
+        const since=['update-scpi','update-insurance','update-presentation-actors'].includes(w)
+          ?Date.parse('2026-12-13T11:25:34Z'):w==='update-bitcoin-monthly'?Date.parse('2026-11-15T09:24:19Z'):0
+        const slots=cycles(readFileSync('.github/workflows/'+w+'.yml','utf8'),runs,Date.now(),since)
+        history[w]=slots
+        const missed=slots?.filter(s=>s.state==='absent')
+        if(!slots)alerts.push(w+' • calendrier à vérifier')
+        if(missed?.length)alerts.push(w+' • créneau sans départ après 2 h, dernier '+missed[0].slot)
+      }
       if(stalled(runs))alerts.push(w+' • trois cycles sans succès, vérifier collecte et écriture')
       if(!runs.length)alerts.push(w+' • aucun cycle visible')
       else {
@@ -161,9 +208,11 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const conflicts=report.rows.filter(r=>/contradic|conflict|disagree|divergen/i.test(JSON.stringify([r.reason,r.diagnostic])))
     .map(({id,type,field,state})=>({id,type,field,state}))
   const late=rows.filter(r=>!r.hard&&r.schedule==='trop tard'&&r.window!=='expiré')
-  const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals():['Comparaisons distantes non exécutées']
+  const history=Object.fromEntries(captureWorkflows.map(w=>[w,null]))
+  for(const row of rows)if(row.window==='indéterminée')row.reason=unknownReason(row.state)
+  const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals(history):['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)
-  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication}))
+  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication,history}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Une expiration de niveau bloque son anniversaire. Seul un artefact avec isolation vérifiée peut encore être admis.',

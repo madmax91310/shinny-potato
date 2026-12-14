@@ -52,3 +52,22 @@ for(const {id} of extra){
 const diagnostic=inventory(Date.parse('2026-12-13'),[{...row,sourceUrl:'https://example.org/?sig=test'}])
 assert(!JSON.stringify(diagnostic).includes('sig=test'))
 assert.equal(deadline({...row,checkedAt:null}),null)
+
+import {cycles,unknownReason} from './financial-watch.mjs'
+const daily="- cron: '40 7 * * *'"
+const at=s=>Date.parse(s+'Z')
+const run=(id,time,event='schedule')=>({event,id,head_branch:'master',created_at:time+'Z'})
+const series=[run(1,'2026-12-29T07:40'),run(2,'2026-12-31T09:41'),
+  run(3,'2027-01-01T07:42','workflow_dispatch'),run(4,'2026-12-31T10:00')]
+assert.deepEqual(cycles(daily,series,at('2027-01-01T09:41')).map(s=>s.state),
+  ['absent','retard','absent','ponctuel'])
+assert.deepEqual(cycles(daily,series,at('2027-01-01T09:40'))[1].extra,[4])
+assert.equal(cycles(daily,[],at('2027-01-01T09:41'))[0].state,'inconnu')
+assert.equal(cycles(daily,[],at('2027-01-01T09:40'))[0].state,'en attente')
+assert.equal(cycles(daily+'\n  timezone: Europe/Paris',[],0),null)
+for(const when of ['2027-03-28','2027-10-31'])
+  assert.equal(cycles(daily,[],at(when+'T10:00'))[0].slot,when+'T07:40:00.000Z')
+assert.deepEqual(cycles("- cron: '40 6 2,4,8 * *'\n- cron: '40 6 14,18,22,26,30 * *'",[],at('2027-01-10T12:00'))
+  .map(s=>s.slot.slice(0,10)),['2027-01-08','2027-01-04','2027-01-02','2026-12-30'])
+assert.equal(unknownReason('source-conflict'),'preuve insuffisante')
+assert.equal(cycles(daily,series,at('2027-01-01T10:00'),at('2026-12-31T12:00')).length,1)

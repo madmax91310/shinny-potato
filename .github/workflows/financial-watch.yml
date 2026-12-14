@@ -7,6 +7,7 @@ on:
       - '.github/workflows/financial-watch.yml'
       - 'scripts/*financial-watch.mjs'
       - 'scripts/check_candidate_integrity.py'
+      - 'scripts/test_candidate_integrity.py'
 permissions:
   contents: read
   actions: read
@@ -22,6 +23,7 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/test-financial-watch.mjs
+      - run: python3 -m unittest discover -s scripts -p test_candidate_integrity.py
       - name: Diagnostic des preuves et des échéances
         env:
           GH_TOKEN: ${{ github.event_name == 'schedule' && github.token || '' }}
@@ -31,7 +33,7 @@ jobs:
         with:
           name: surveillance-financiere
           path: financial-watch.json
-          retention-days: 7
+          retention-days: 35
 
       - name: Vérifier les captures financières hors publication
         if: github.event_name == 'schedule' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
