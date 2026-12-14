@@ -14,6 +14,18 @@ const click=(p,label)=>p.getByRole('button',{name:label,exact:typeof label==='st
 const status=(p,text)=>expect(p.locator('.tb-sync strong').first()).toHaveText(text,{timeout:20000})
 const synced=p=>status(p,'À jour')
 const count=(p,n,m)=>expect(p.locator('section.tb-review > button').first()).toContainText(n+' publications · '+m+' idées',{timeout:15000})
+// A previous "À jour" can still be displayed during the local encryption step.
+// Match the actual operation and revision before querying another device.
+async function commit(p,label){
+  const ack=p.waitForResponse(r=>r.url()===new URL('/api/vault',url).href &&
+    r.request().method()==='POST' && r.request().postDataJSON().action==='write')
+  await click(p,label)
+  const response=await ack
+  assert.equal(response.status(),200)
+  const {revision,operation}=response.request().postDataJSON()
+  assert.deepEqual(await response.json(),{revision:revision+1,operation})
+  await synced(p)
+}
 async function device(width,create=false){
   const ctx=await browser.newContext({viewport:{width,height:900}})
   const p=await ctx.newPage()
@@ -50,9 +62,8 @@ try{
   await status(old,'Hors ligne')
   await preview(desktop,lot.items)
   await preview(phone,lot.items)
-  await click(phone,'Sauvegarder et importer (96)')
+  await commit(phone,'Sauvegarder et importer (96)')
   await count(phone,55,41)
-  await synced(phone)
   await click(desktop,'Réessayer')
   await count(desktop,55,41)
   // The other device has received the very same rows during preview.
@@ -62,9 +73,8 @@ try{
   await expect(desktop.getByText(/Déjà présents 96 · Conflits 0/)).toBeVisible()
   await count(desktop,55,41)
   phone.once('dialog',dialog=>dialog.accept())
-  await click(phone,'Annuler cet import')
+  await commit(phone,'Annuler cet import')
   await count(phone,0,0)
-  await synced(phone)
   await click(desktop,'Réessayer')
   await count(desktop,0,0)
   // This device missed both the insertion and its deletion despite a nonzero base.

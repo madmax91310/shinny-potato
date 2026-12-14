@@ -17,7 +17,7 @@ function Monitor({profile,status,change}) {
     try {await fn()} catch {report('Échec local. Conservez cet onglet ouvert et vérifiez le stockage.')}
   }
   return <section className="tb-sync" aria-label="Synchronisation privée">
-    <strong role="status">{info.status}</strong>
+    <strong role="status">{info.enabled && status==='Enregistrement…' && info.status==='À jour' ? 'En attente' : info.status}</strong>
     {info.last && <span> · Dernière réussite {new Date(info.last).toLocaleString('fr-FR')}</span>}
     {info.detail && <p>{info.detail}</p>}
     <button className="tb-chip" onClick={profile.retry}>Réessayer</button>
