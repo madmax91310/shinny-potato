@@ -26,7 +26,7 @@ for (const family of MODEL_FAMILIES) {
     }
     const text = renderTweetText(p)
     assert.ok(text.startsWith(family.emoji))
-    assert.ok(text.includes('Et voici ce que ce type de portefeuille aurait donné'))
+    assert.ok(text.includes('Simulation de'))
     assert.ok(text.endsWith('Pas un conseil financier.'))
     assert.equal(text.split('\n').filter(line => /^\S+ \d+(?:,\d+)? % /.test(line)).length, p.selection.length)
     if (family.id === 'all-weather' && preset.id === 'euro') {
