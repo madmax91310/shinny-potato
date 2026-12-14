@@ -1,4 +1,14 @@
 # Le budget de… · Publications X
+
+## Catalogue complet · décembre 2026
+
+Les 101 identifiants utilisent désormais le format détaillé dans `publications-x.json`. Le bloc personnalisé contient une seule question, suivi de la conclusion au singulier ou au pluriel. « Cas adapté » est affiché hors copie. Les photos financières, le relevé, le dessin et la protection des adaptations restent indépendants. Une adaptation conserve la rédaction de départ et bloque la copie et le ZIP dès qu’un montant change, y compris sans bascule de signe. Rétablir les chiffres ou relire et corriger le texte avant de le confirmer.
+
+Les titres omettent les âges absents et les drapeaux si la résidence est indéterminée. Angers permet de situer Camille. Une source francophone, un salaire en euros ou un livret ne suffisent pas à établir un lieu. Les bases des fourchettes sont précisées. Chez Timéo, le manque de 5 CHF reste signé même si sa part arrondie vaut 0 %. Chez Zoé, le loyer actuel après APL est de 287 €, malgré la mention historique de 550 € dans les notes.
+
+Pour la recette, lancer `node scripts/test-budget-publications-x.mjs`, `node scripts/audit-budget-studio.mjs` et, après compilation, `node scripts/playwright-budget-pilot.mjs` avec les variables documentées ci-dessous. Le script couvre à présent les 101 profils. Il accepte aussi les largeurs en arguments. `BUDGET_PROOF_DIR` permet de conserver les copies réellement lues dans le presse-papiers hors du site. Les comparaisons PNG exigent les mêmes polices, le même navigateur et les fichiers de référence dans `BUDGET_BASELINE`.
+
+Les sections suivantes constituent l’historique des passes précédentes.
 ## Pilote du 14 décembre 2026 · en attente de relecture
 
 Base `26ab487` de master. [Inventaire individuel](inventaire-pilote.csv) des 101 cas. Sources internes consultées le 14 décembre 2026 : données assemblées par `data.js`, relevé, contexte, adaptations, textes et PNG, [#1500](https://github.com/madmax91310/shinny-potato/pull/1500), [#1502](https://github.com/madmax91310/shinny-potato/pull/1502), dossiers de [fiabilité](../budget-fiabilite/README.md), [clôture](../budget-cloture-2026-11-19/README.md) et [périmètre](../budget-perimetres-2026-11-19/README.md). Les URL du CSV renvoient aux inspirations archivées. Aucune hypothèse de marché, de rendement ou d’éligibilité ajoutée. Pas de nouvelle vérification des témoignages externes. Le contrôle porte sur les cas adaptés.
