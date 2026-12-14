@@ -135,6 +135,16 @@ def sector_disk(points):
     return cx,cy,radius
 
 
+def printed_weight(word):
+    text = word['text'].strip()
+    if re.fullmatch(r'\d{1,2}\.\d{2}(?:\.\.\.|…)', text):
+        reject('Russell truncated label: missing printed percent sign; no residual inference')
+    match = re.fullmatch(r'(\d{1,2}\.\d{2})%', text)
+    if not match or not 75 <= float(word['conf']) <= 100:
+        reject('Russell printed weight ambiguous')
+    return float(match[1])
+
+
 def read_chart(image, scale, directory, reader=ocr):
     image = image.convert('RGB'); w,h = image.size
     if w < 1000 or h < 600 or not 1.6 < w/h < 1.9: reject('Russell sector chart dimensions changed')
@@ -186,10 +196,9 @@ def read_chart(image, scale, directory, reader=ocr):
     clean=clean.crop((0,0,int(w*.53),h));labels=[]
     for word in reader(clean.resize((clean.width*scale,h*scale)),directory,'weights'+str(scale)):
         if word['level']!='5' or not word['text'].strip():continue
-        match=re.fullmatch(r'(\d{1,2}\.\d{2})%',word['text'].strip())
-        if not match or float(word['conf'])<75:reject('Russell printed weight ambiguous')
+        weight=printed_weight(word)
         x=(int(word['left'])+int(word['width'])/2)/scale;y=(int(word['top'])+int(word['height'])/2)/scale
-        labels.append((angle(x,y),float(match[1])))
+        labels.append((angle(x,y),weight))
     if len(labels)!=11:reject('Russell printed sector weights incomplete')
     labels.sort()
     distance=lambda a,b:abs((a-b+math.pi)%(2*math.pi)-math.pi)

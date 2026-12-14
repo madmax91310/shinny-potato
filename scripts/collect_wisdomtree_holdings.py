@@ -124,44 +124,30 @@ def collect(share,now):
     # These existing shares expose a full precision NAV book with its cash. A
     # rounded ranking must not hide it. Only transport failure permits fallback;
     # contradictory identity/date/weight evidence still fails closed.
-    api_error=None
-    if share['isin'] in CLASSES:
-        try:return api_collect(share,now)
-        except IssuerApiUnavailable as error:api_error=error
-    rankings_error=''
-    if share['isin'] in CLASSES:
-        try:
-            result=collect_public_rankings(share,now)
-            if api_error:result['accessAttempts']=[{'sourceUrl':f'https://www.wisdomtree.com/api/fund-holdings/{CLASSES[share["isin"]][0]}','status':'unavailable','error':str(api_error)[:800]},*result.get('accessAttempts',[])]
-            return result
-        except (urllib.error.URLError,TimeoutError,ConnectionError) as error:
-            rankings_error=f'Public Dataspan acquisition unavailable at {getattr(error, "url", "public issuer route")}: {error}; '
     if share['isin'] not in CLASSES:
-        return collect_rankings(share,now)
-    # Preserve the existing SEDOL-qualified full portfolio when it is available.
-    # The public API is an independently qualified fallback for the same share,
-    # not a source of identifiers inferred from rendered company names.
-    if share['isin']!='IE00BJGWQN72':
-        try:
-            return collect_rankings(share,now)
-        except ConnectionError:
-            pass
-        except ValueError as error:
-            if not str(error).startswith(('Unqualified SEDOL identities:','Incomplete independent identity evidence')):
-                raise
+        return collect_rankings(share, now)
     try:
-        return api_collect(share,now)
+        return api_collect(share, now)
     except IssuerApiUnavailable as error:
-        primary_error=error
-    # Same exact fund, public issuer SSR portfolio. Identity/date/weight gates
-    # are unchanged. The caller still refuses a date older than retained data.
+        if isinstance(error.__cause__, urllib.error.HTTPError) and error.__cause__.code == 429:
+            raise
+        api_error = str(error)[:800]
+    attempts = [{'sourceUrl':f'https://www.wisdomtree.com/api/fund-holdings/{CLASSES[share["isin"]][0]}',
+                 'status':'unavailable', 'error':api_error}]
+    # Each source gets just one bounded transport budget. Do not retry
+    # a failed financial qualification through a different document.
     try:
-        result=collect_rankings(share,now)
-    except Exception as error:
-        raise ValueError(f'{rankings_error}Issuer API unavailable: {primary_error}; public full portfolio unqualified: {error}') from error
-    result['accessAttempts']=[{'sourceUrl':f'https://www.wisdomtree.com/api/fund-holdings/{CLASSES[share["isin"]][0]}',
-        'status':'unavailable','error':str(primary_error)[:800]},
-        *result.get('accessAttempts',[{'sourceUrl':result.get('sourceUrl',share['sourceUrl']),'status':'validated-public-portfolio'}])]
+        result = collect_public_rankings(share, now)
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        if isinstance(error, urllib.error.HTTPError) and (error.code not in (403,408,500,502,503,504) or _RANKINGS_NEXT_AT==math.inf):
+            raise
+        attempts.append({'status':'unavailable', 'transport':'dataspan', 'error':str(error)[:500]})
+        try:
+            result = collect_rankings(share, now)
+        except (OSError,ValueError) as fallback:
+            raise ValueError(f'Native book unavailable: {api_error}; rankings unavailable: {error}; public portfolio: {fallback}') from fallback
+    result['accessAttempts'] = [*attempts, *result.get('accessAttempts', [
+        {'sourceUrl':result.get('sourceUrl',share.get('sourceUrl')), 'status':'validated-public-portfolio'}])]
     return result
 
 
@@ -335,6 +321,7 @@ def acquire_public_rankings(url,fetch,headers):
     of multiplying parallel requests or accepting different financial content.
     """
     from issuer_routes import ROUTES
+    from data_automation import retry_delay
     global _RANKINGS_NEXT_AT
     route=ROUTES['wisdomtree']
     interval=route['fundRankingsMinimumIntervalSeconds']
@@ -344,6 +331,8 @@ def acquire_public_rankings(url,fetch,headers):
     for attempt in range(attempts):
         with _RANKINGS_LOCK:
             pause=max(0,_RANKINGS_NEXT_AT-_RANKINGS_CLOCK())
+            if pause>30:
+                raise urllib.error.HTTPError(url,429,'Rankings deferred for this batch',{},None)
             if pause:_RANKINGS_SLEEP(pause)
             _RANKINGS_NEXT_AT=_RANKINGS_CLOCK()+interval
             try:
@@ -352,11 +341,18 @@ def acquire_public_rankings(url,fetch,headers):
                 return fetch(url,max_bytes=8_000_000,headers=headers,max_attempts=1)
             except (urllib.error.URLError,TimeoutError,ConnectionError)as error:
                 if isinstance(error,urllib.error.HTTPError)and error.code not in (403,408,429,500,502,503,504):raise
+                try:
+                    wait = retry_delay(error, attempt, defer_long=True)
+                except urllib.error.HTTPError:
+                    # Do not let another listing or worker shorten the cooldown.
+                    _RANKINGS_NEXT_AT = math.inf
+                    raise
+                _RANKINGS_NEXT_AT=max(_RANKINGS_NEXT_AT,_RANKINGS_CLOCK()+max(wait,interval*2**(attempt+1)))
                 if attempt==attempts-1:raise
-                _RANKINGS_NEXT_AT=max(_RANKINGS_NEXT_AT,_RANKINGS_CLOCK()+interval*2**(attempt+1))
 
 
 def acquire_qualified_public_rankings(share,now,fetch=download,*,browser_fetch=None):
+    global _RANKINGS_NEXT_AT
     from urllib.parse import urlencode,quote
     from issuer_routes import ROUTES
     from wisdomtree_api_holdings import CLASS_CONFIG,qualify_share_document
@@ -374,14 +370,17 @@ def acquire_qualified_public_rankings(share,now,fetch=download,*,browser_fetch=N
         except (urllib.error.URLError,TimeoutError,ConnectionError)as error:
             if isinstance(error,urllib.error.HTTPError)and error.code not in (403,408,429,500,502,503,504):raise
             attempts.append({'sourceUrl':url,'transport':'http','status':'unavailable','error':str(error)[:500]})
+            if isinstance(error,urllib.error.HTTPError) and (error.code==429 or _RANKINGS_NEXT_AT==math.inf):
+                raise
             # Proven403 transport difference on four exact shares in41388703594.
             # Do not use another transport after a validation error,404 or429.
             retry_browser=browser_fetch is not None and(not isinstance(error,urllib.error.HTTPError)or error.code==403)
             if not retry_browser:continue
             try:
-                global _RANKINGS_NEXT_AT
                 with _RANKINGS_LOCK:
                     pause=max(0,_RANKINGS_NEXT_AT-_RANKINGS_CLOCK())
+                    if pause>30:
+                        raise urllib.error.HTTPError(url,429,'Rankings deferred for this batch',{},None)
                     if pause:_RANKINGS_SLEEP(pause)
                     _RANKINGS_NEXT_AT=_RANKINGS_CLOCK()+route['fundRankingsMinimumIntervalSeconds']
                     try:raw=browser_fetch(url)
