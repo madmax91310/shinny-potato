@@ -6,6 +6,8 @@ Sur master 4a904ee, le module purchasing-power/lib.js rapportait le dernier nive
 
 Sur /pouvoir-achat et dans le sélecteur /tweet-midi, les deux moteurs injectent les mêmes suggestions et la même fonction annualItem. Le fichier src/pages/purchasing-power/annual.js lit uniquement src/data/annual-ipc.json. Chaque sélection valide embarque ses lignes, sa période, ses chiffres et son texte. Workspace montre et copie ce texte via copyPublicationText. Le module purchasingPowerImage.js dessine le même résultat pour PublicationPreview et le PNG téléchargé. La banque de suggestions suit le dernier millésime commun. Un changement de réglage renouvelle immédiatement la publication. Aucune requête INSEE au chargement.
 
+Le sélecteur commun conserve aussi une comparaison mensuelle indépendante. Choisir son année de départ active le calcul historique et son visuel. Le retour aux cinq formats restaure la sélection annuelle. Cette comparaison ne fait partie ni des suggestions annuelles ni de la page /pouvoir-achat.
+
 ## Source et champ
 
 [Requête de collecte SDMX](https://bdm.insee.fr/series/sdmx/data/IPC-2025/A.IPC.SO.00+01+03+073+09+1111+121+SO.SO+4007.INDICE.ENSEMBLE.FE.SO.BRUT.2025.FALSE?startPeriod=2010) · [Structure INSEE](https://bdm.insee.fr/series/sdmx/datastructure/FR1/IPC-2025) · [Contrôle par IDBANK](https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011814639+011814669+011814260+011815451+011817101+011817717+011817822+011816725?startPeriod=2010).

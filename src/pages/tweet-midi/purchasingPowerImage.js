@@ -8,6 +8,7 @@ const ink = '#102944',
   rule = '#ded7c9'
 
 export async function renderPurchasingPowerImage(item) {
+  if (item.monthly) return (await import('./monthlyPowerImage.js')).renderPurchasingPowerImage(item)
   const d = item.result ?? annualItem(item).result
   if (!d) throw new Error('Données annuelles indisponibles')
   const canvas = document.createElement('canvas')
@@ -100,6 +101,7 @@ export async function renderPurchasingPowerImage(item) {
 }
 
 export async function downloadPurchasingPowerImage(item) {
+  if (item.monthly) return (await import('./monthlyPowerImage.js')).downloadPurchasingPowerImage(item)
   const canvas = await renderPurchasingPowerImage(item)
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('Export PNG impossible')

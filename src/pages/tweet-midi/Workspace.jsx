@@ -168,7 +168,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   }
 
   function selectAnnual(item) {
-    setAnnual(item)
+    if (!item.monthly) setAnnual(item)
     setCurrent(item)
     setCopied(false)
   }
@@ -352,7 +352,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
               </div>
             )}
 
-            {isPouvoirAchat && <AnnualControls item={current} onChange={selectAnnual} suggest={() => {
+            {isPouvoirAchat && <AnnualControls annual={annual} item={current} onChange={selectAnnual} suggest={() => {
               const item = pickNext(FORMATS.POUVOIR_ACHAT, history)
               setHistory(h => [...h,item.id])
               selectAnnual(item)
@@ -426,7 +426,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
 
             {isPouvoirAchat && initialFormat === FORMATS.ALEATOIRE && (
               <Button type="button" disabled={!!current.error} onClick={(event) => {
-                selectAnnual(pickForSelection({format, pouvoirAchat: current}).item)
+                if (!current.monthly) selectAnnual(pickForSelection({format, pouvoirAchat: current}).item)
                 setAnnualView('preview')
                 event.currentTarget.closest('.workspace-tool-view')?.scrollIntoView({block:'start'})
               }}>🔄 Générer</Button>

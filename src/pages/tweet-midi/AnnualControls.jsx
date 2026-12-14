@@ -5,12 +5,13 @@ import { annualItem, euro, series, topics, years } from '../purchasing-power/ann
 
 function YearPicker({ label, value, options, onChange }) {
   const panel = useRef(null)
+  const [open, setOpen] = useState(false)
   return (
-    <details ref={panel} className="rounded-lg border border-slate-300 p-3">
+    <details ref={panel} onToggle={event => setOpen(event.currentTarget.open)} className="rounded-lg border border-slate-300 p-3">
       <summary className="cursor-pointer">
         {label} · <strong>{value}</strong>
       </summary>
-      <ChoicePicker
+      {open && <ChoicePicker
         key={value}
         aria-label={label}
         value={value}
@@ -25,7 +26,7 @@ function YearPicker({ label, value, options, onChange }) {
             {year}
           </option>
         ))}
-      </ChoicePicker>
+      </ChoicePicker>}
     </details>
   )
 }
