@@ -47,4 +47,28 @@ try {
   await page.locator('.tool-preview [role=alert]').waitFor()
   assert(await copy.isDisabled() && await save.isDisabled())
   console.log('Isolated fee, annual and rolling changes reached the clipboard and PNG. Stale source disabled both actions.')
+  // Simulate a suspended tab. No timer or focus event between expiry and click.
+  const day=Date.now()
+  for (const action of [copy,save]) {
+    await page.clock.setFixedTime(new Date(day))
+    await page.reload({waitUntil:'networkidle'})
+    await page.locator('.es-post-text').waitFor()
+    await page.evaluate(()=>navigator.clipboard.writeText('avant expiration'))
+    const downloads=[]
+    const record=file=>downloads.push(file)
+    page.on('download',record)
+    await page.clock.setFixedTime(new Date(day+100*86400000))
+    await action.click()
+    await page.locator('.tool-preview [role=alert]').waitFor()
+    assert(await copy.isDisabled() && await save.isDisabled())
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'avant expiration')
+    await page.clock.setFixedTime(new Date(day))
+    await page.reload({waitUntil:'networkidle'})
+    await copy.click()
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('.es-post-text').textContent())
+    const [download]=await Promise.all([page.waitForEvent('download'),save.click()])
+    assert.equal(await download.failure(),null)
+    assert.equal(downloads.length,1)
+    page.off('download',record)
+  }
 } finally { await browser.close() }

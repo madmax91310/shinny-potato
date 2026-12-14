@@ -396,13 +396,13 @@
     "question": "Qu’apporte le MSCI Europe à votre portefeuille si vous avez déjà un World ?"
   },
   "IE00B3XXRP09": {
-    "angle": "Vous préférez recevoir les dividendes du S&P 500 sur votre compte ou les laisser se réinvestir automatiquement ?",
+    "angle": "💰 Votre ETF S&P 500 vous verse 25 € de dividendes. Vous les réinvestissez tout de suite ou vous attendez votre prochain versement ?",
     "title": "S&P 500",
     "family": "city",
-    "what": "Avec cette part, vous recevez les dividendes en espèces. Pour les réinvestir, vous devrez passer un ordre. Les performances affichées supposent que vous les réinvestissez déjà. Inutile de les ajouter une deuxième fois.",
+    "what": "Avec {ticker}, les dividendes arrivent en espèces sur votre compte. Vous pouvez par exemple les ajouter à votre prochain achat. Les performances affichées supposent déjà que vous les avez réinvestis. En ajoutant le rendement du dividende, vous le compteriez deux fois.",
     "why": "Vous pouvez suivre les grandes entreprises américaines avec une seule ligne et recevoir les dividendes en espèces. Si vous les réinvestissez vous-même, les frais de vos ordres comptent aussi.",
     "risk": "La devise de cotation ne protège pas des variations du dollar. Quelques grandes entreprises américaines pèsent lourd dans le S&P 500.",
-    "question": "Si vous touchez des dividendes, vous les réinvestissez à chaque versement ou vous attendez pour limiter les frais ?"
+    "question": "Dans votre portefeuille, vous préférez recevoir les dividendes ou laisser l’ETF les réinvestir ?"
   },
   "IE00BFMXXD54": {
     "angle": "Avec {ticker}, les dividendes restent investis. Pour dégager des espèces, vous devez vendre des parts, parfois pendant une baisse.",
@@ -1358,9 +1358,9 @@
     "angle": "Sur 100 € investis, Vanguard vise environ 80 € en obligations. Que se passe-t-il si les taux remontent ? Les obligations déjà émises à des taux plus bas perdent généralement de la valeur.",
     "title": "LifeStrategy 20 %",
     "family": "basket",
-    "what": "Quand les taux montent, les nouvelles obligations rapportent davantage. Pour trouver preneur, les anciennes doivent souvent se vendre moins cher. Et les actions peuvent reculer au même moment.",
+    "what": "Imaginez que votre obligation rapporte 1 % par an. Si une nouvelle obligation comparable rapporte 3 %, qui va vous racheter la vôtre au même prix ? Il faudra généralement accepter de la vendre moins cher. Et les actions peuvent baisser en même temps.",
     "why": "Après une forte hausse des actions, leur poids peut dépasser 20 %. Vanguard peut alors vendre une partie des actions pour revenir vers la répartition cible.",
-    "risk": "Vanguard rééquilibre ce portefeuille autour de 20 % d’actions et 80 % d’obligations. Cette répartition ne garantit pas votre capital.",
+    "risk": "Même avec 80 % d’obligations, vous pouvez perdre une partie de votre capital.",
     "question": "Pour cette répartition, vous préférez un seul ETF ou deux lignes que vous rééquilibrez vous-même ?",
     "lens": "allocation"
   },
@@ -1797,7 +1797,7 @@
     "what": "Le MSCI World suit les grandes et moyennes entreprises des pays développés. Cette part réinvestit les dividendes.",
     "why": "Une seule ligne dans votre PEA suffit pour suivre ces marchés. Quand une entreprise grandit ou sort de l’indice, vous n’avez aucun arbitrage à faire pour reproduire ce changement.",
     "risk": "La Chine, l’Inde et le Brésil restent en dehors de l’indice, tout comme les petites entreprises.",
-    "question": "Dans votre PEA, vous gardez le World seul ou vous lui avez ajouté un ETF émergents ?"
+    "question": "Dans votre PEA, vous gardez le World seul ou vous lui avez ajouté du Nasdaq-100 ? Pourquoi ?"
   },
   "FR0011871128": {
     "angle": "Payer une part de S&P 500 en euros ne neutralise pas les variations du dollar. Regardez séparément la monnaie de cotation et la couverture.",
@@ -1921,7 +1921,7 @@
     "what": "Vous investissez aussi dans des sociétés qui traitent ou distribuent l’eau. Leurs revenus dépendent notamment des contrats signés avec les collectivités.",
     "why": "Quand une ville rénove son réseau, elle peut commander des pompes et des compteurs. Les fabricants de ces équipements peuvent ainsi profiter des travaux, même sans exploiter eux-mêmes le réseau.",
     "risk": "Les coûts des travaux peuvent augmenter plus vite que les tarifs autorisés. Les marges des exploitants peuvent alors diminuer.",
-    "question": "Quand vous pensez à un ETF sur l’eau, vous pensez plutôt aux exploitants des réseaux ou aux fabricants de matériel ?"
+    "question": "Dans votre portefeuille, quelle entreprise vous vient en tête quand vous pensez au marché de l’eau ?"
   },
   "LU1681048630": {
     "angle": "Les ventes de luxe dépendent aussi du tourisme. Une variation des devises peut déplacer les achats d’un pays à l’autre sans accroître la demande.",

@@ -48,8 +48,9 @@ for(let step=0;step<6;step++){
     const result=run({pea:{...fresh.pea,checkedAt:ago(n)}})
     assert.equal(result.long.includes('🏦'),n<=93)
   }
+  for(const n of [7,8]) assert.equal(Boolean(run({aum:{...d.aum,checkedAt:ago(n),asOf:ago(10)}}).assets),n<=7)
   for(const n of [62,63]){
-    assert.equal(Boolean(run({aum:{...d.aum,asOf:ago(n)}}).assets),n<=62)
+    assert.equal(Boolean(run({aum:{...d.aum,checkedAt,asOf:ago(n)}}).assets),n<=62)
     assert.equal(Boolean(run({holdings:{...d.holdings,asOf:ago(n)}}).rank),n<=62)
     assert.equal(Boolean(run({periods:{EUR:{...fresh.periods.EUR,asOf:ago(n)}}}).blocked),n>62)
   }

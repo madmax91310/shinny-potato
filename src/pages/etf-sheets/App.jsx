@@ -56,7 +56,7 @@ function EtfDetails({ model }) {
   </details>
 }
 
-function Lightbox({ dataUrl, filename, title, onClose }) {
+function Lightbox({ dataUrl, filename, title, onClose, currentDay }) {
   const [shareLabel, setShareLabel] = useState('📤 Partager / Enregistrer')
   const [downloadLabel, setDownloadLabel] = useState('⬇️ Télécharger')
 
@@ -71,10 +71,12 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }, [onClose])
 
   async function shareOrSave() {
+    if (!currentDay()) return
     if (navigator.share) {
       try {
         const res = await fetch(dataUrl)
         const blob = await res.blob()
+        if (!currentDay()) return
         let file = null
         try {
           file = new File([blob], filename, { type: 'image/png' })
@@ -89,7 +91,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
           setShareLabel('✅ Téléchargement lancé')
         }
       } catch (err) {
-        if (err?.name === 'AbortError') return
+        if (!currentDay() || err?.name === 'AbortError') return
         triggerAnchorDownload(dataUrl, filename)
         setShareLabel('✅ Téléchargement lancé')
       }
@@ -101,6 +103,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }
 
   function download() {
+    if (!currentDay()) return
     triggerAnchorDownload(dataUrl, filename)
     setDownloadLabel('✅ Téléchargement lancé')
     setTimeout(() => setDownloadLabel('⬇️ Télécharger'), 1800)
@@ -167,10 +170,12 @@ function EtfWorkspace({ search }) {
     const timer=setTimeout(refresh,Math.max(1,Date.parse(day)+86400000-Date.now()))
     document.addEventListener('visibilitychange',refresh)
     window.addEventListener('focus',refresh)
+    window.addEventListener('pageshow',refresh)
     return ()=>{
       clearTimeout(timer)
       document.removeEventListener('visibilitychange',refresh)
       window.removeEventListener('focus',refresh)
+      window.removeEventListener('pageshow',refresh)
     }
   },[day])
   function currentDay() {
@@ -263,7 +268,7 @@ function EtfWorkspace({ search }) {
         subtitle={`Bibliothèque de ${ETFS.length} supports`}
       />
 
-      <ToolWorkspace key={day} renderImage={render} imageDisabled={blocked} imageFilename={currentId+'-fiche-etf.png'} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
+      <ToolWorkspace key={day} validUntil={Date.parse(day)+86400000-1} renderImage={render} imageDisabled={blocked} imageFilename={currentId+'-fiche-etf.png'} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
         <Button type="button" variant="secondary" disabled={blocked} onClick={copyCurrent}>{copied ? '✅ Copié !' : '📋 Copier le texte'}</Button>
         <Button type="button" onClick={() => generateSummaryImage(true)} disabled={blocked || imageBusy}>{imageBusy ? 'Création de l’image…' : 'Télécharger l’image'}</Button>
         <ActionMenu><Button type="button" variant="secondary" onClick={() => generateSummaryImage()} disabled={blocked || imageBusy}>🖼️ Image récapitulative</Button>
@@ -304,7 +309,7 @@ function EtfWorkspace({ search }) {
         </section>
       </ToolWorkspace>
 
-      {lightbox?.exportKey === exportKey && <Lightbox {...lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox?.exportKey === exportKey && <Lightbox currentDay={currentDay} {...lightbox} onClose={() => setLightbox(null)} />}
     </div>
   )
 }

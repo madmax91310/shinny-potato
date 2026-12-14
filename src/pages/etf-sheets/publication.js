@@ -1,3 +1,4 @@
+import { currentEvidence } from '../../data/evidence-freshness.js'
 import { commodityAllocationLines } from '../../data/commodity-allocation.js'
 import angles from './angles.json' with {type:'json'}
 import { ETF_PUBLICATION_DATA } from './records.js'
@@ -36,21 +37,24 @@ export function ranking(h, structure, now, sourced) {
 function story(item,rank,d,now,years,currency) {
   if (item.lens==='allocation' && currency==='EUR') {
     const loss=years.find(x=>x.label==='2022')
-    if (loss?.value<0) return `En ${loss.label}, cette part a perdu ${pct(-loss.value)} en euros. Pourtant, Vanguard vise environ 80 % d’obligations. Comment l’expliquer ?`
+    if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, vous auriez terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nComment cette part a-t-elle pu perdre ${pct(-loss.value)} alors que Vanguard vise environ 80 % d’obligations ?`
   }
-  if (item.lens==='income' && rank?.basis==='fund' && rank.rows.some(x=>/^XYLEM (INC|CORP)/i.test(x.name)))
-    return `Quand une ville remplace ses canalisations, qui fournit les pompes et les compteurs ? Parmi les entreprises du fonds au ${date(rank.asOf)}, on trouve Xylem, qui fabrique ces équipements.`
+  if (item.lens==='income' && rank?.basis==='fund') {
+    const xylem=rank.rows.find(x=>/^XYLEM (INC|CORP)/i.test(x.name))
+    const veolia=rank.rows.find(x=>/^VEOLIA\b/i.test(x.name))
+    if (xylem && veolia) return `💧 Un ETF sur l’eau, ça vous fait penser à Veolia ?\n\nQuand votre commune rénove son réseau, elle a aussi besoin de pompes et de compteurs. Xylem en fabrique. Au ${date(rank.asOf)}, Xylem pesait ${pct(xylem.weightPct)} dans le fonds et Veolia ${pct(veolia.weightPct)}.`
+  }
   if (item.lens==='stress' && rank?.basis==='index') {
     const first=rank.rows[0]
-    return `Sur 100 € d’exposition à cet indice asiatique, ${number(first.weightPct)} € correspondent à une seule entreprise, ${first.label}, au ${date(rank.asOf)}.\n\nSi son action perdait 10 %, l’indice reculerait d’environ ${number(first.weightPct/10)} point${first.weightPct>=20?'s':''} à poids initial constant, les autres titres et le change restant inchangés.`
+    return `Sur 1 000 € investis dans cet ETF Asie émergente, environ ${number(Math.round(first.weightPct*10))} € d’exposition à un seul titre.\n\nVoici les trois premières lignes de l’indice au ${date(rank.asOf)}.\n\n${rank.rows.slice(0,3).map(r=>r.label.replace(/^Sk Hynix Inc$/,'SK Hynix')+' → '+pct(r.weightPct)).join('\n')}\n\nSi ${first.label} perdait 10 %, cela représenterait environ ${number(first.weightPct)} € de baisse sur ces 1 000 €, hors frais, si les autres titres et les taux de change restaient stables.`
   }
   if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
     const matches=rank.rows.slice(0,3).filter(r=>r.isin && Array.isArray(d.peer.rows) && d.peer.rows.some(x=>x.isin===r.isin))
     if (matches.length===3 && d.peer.rows.every(x=>Number.isFinite(x.weightPct) && x.weightPct>0)) return [
       '🌍 Vous avez déjà un ETF MSCI World dans votre PEA et vous hésitez à y ajouter du Nasdaq-100 ?',
-      `Au ${date(rank.asOf)}, trois entreprises représentaient à elles seules ${pct(rank.weight)} du MSCI World.`,
+      `Au ${date(rank.asOf)}, sur 100 € d’exposition au MSCI World, environ ${number(Math.round(rank.weight))} € correspondaient à ces trois entreprises.`,
       matches.map(r=>(r.isin.startsWith('US')?'🇺🇸 ':'')+r.label+' → '+pct(r.weightPct)).join('\n'),
-      'Ces trois entreprises figurent aussi dans le Nasdaq-100. En ajoutant cet indice, vous augmentez leur poids dans votre portefeuille.',
+      'Ces trois entreprises figurent aussi dans le Nasdaq-100. Pour savoir ce que ça change pour vous, comparez leur poids dans chaque indice et la somme que vous comptez placer sur chaque ETF.',
     ].join('\n\n')
   }
   if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
@@ -82,7 +86,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const income=/\b(ETP|ETC)\b/.test(e.name) || e.category.includes('premières') && !e.name.includes('ETF') ? 'Produit · variation nette de frais' : series?.sourceKind==='adjusted-market-price'?'Cours ajusté · revenus réinvestis':/income|reinvest|total return/i.test(series?.method)?'Part · revenus réinvestis':'Performance de la part'
   const heading=entries.length ? [income,series.currency,series.currencyMethod==='ecb'?'conversion BCE':'',entries[0].asOf && 'au '+date(entries[0].asOf)].filter(Boolean).join(' · ') : noHistory
   const a=d.aum
-  const assets=recent(a?.asOf,now,62) && Number.isFinite(a.amount) && a.amount>0 && ['share-class','fund'].includes(a.scope) && a.currency
+  const assets=currentEvidence(a?.checkedAt,a?.asOf,'etf.default',now) && recent(a?.asOf,now,62) && Number.isFinite(a.amount) && a.amount>0 && ['share-class','fund'].includes(a.scope) && a.currency
     ? {value:(a.amount<1e6?number(a.amount)+' ':number(a.amount/1e6)+' M ')+a.currency,label:(a.scope==='fund'?'Fonds':'Part')+' au '+date(a.asOf)} : null
   const pea=d.pea?.issuer && !d.pea.conflict && recent(d.pea.checkedAt,now,93) && typeof d.pea.eligible==='boolean' ? (d.pea.eligible?'PEA éligible':'Hors PEA') : 'PEA à vérifier'
   const method=/gestion active/i.test(d.structure)?'Gestion active':/hybrid/i.test(d.structure)?'Hybride':/swap|synth|indirect/i.test(d.structure)?'Synthétique':/metal/i.test(d.structure)?'Métal physique':/phys/i.test(d.structure)?'Physique':frenchCharacteristic(d.structure)
@@ -134,13 +138,14 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const issuer=d.issuer || e.name.split(' ')[0]
   const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
   const intro=story(item,rank,d,now,years,currency)
-  const example=rank && !intro.includes('→') && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
+  const example=rank && !intro.includes('→') && !intro.includes('Xylem') && e.isin!=='IE00B3XXRP09' && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
     ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
   const adjusted=period.method.includes('cours ajustés')
   const listingSource=adjusted && period.method.split(' · ')[1].replace('cours ajustés ','')
   const sourceCurrency=period.method.split('conversion BCE depuis ')[1] || currency
   const reference='📊 Performances cumulées en '+currency+' au '+date(period.asOf)+' sur le visuel.'+
     (adjusted?' Cours ajustés des distributions et divisions ('+listingSource+', '+sourceCurrency+', Yahoo Finance). Ils peuvent différer de la valeur liquidative.':'')+
+    (place.currency!==currency?' Votre résultat en '+place.currency+' peut être différent.':'')+
     (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')+
     (['NL0011683594','NL0009690239'].includes(e.isin) && !adjusted?' Distributions brutes avant retenue néerlandaise.':'')
   const basket=recent(d.commodityAllocation?.asOf,now,62) && commodityAllocationLines(e.isin).join('\n')
@@ -164,7 +169,9 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     series?.sourceKind==='adjusted-market-price' && 'Historique annuel calculé sur cours ajustés.',
     missing.length && 'Historique incomplet.',
     distribution.startsWith('Distribution possible') && 'L’émetteur prévoit le réinvestissement ou le versement des revenus.',
+    ['IE00BDVPNG13','IE00BKLF1R75'].includes(e.isin) && a?.scope==='fund' && 'Encours du fonds entier, sans confirmation indépendante à date et périmètre identiques.',
     !assets && 'Encours non vérifiable.',
+    series?.checkedAt && series.calendarYears && !currentEvidence(series.checkedAt,series.asOf,'etf.performance',now) && 'Performances historiques uniquement. Vérification du calendrier en attente.',
   ].filter(Boolean)
   const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
     ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+(review?' de frais courants annuels':' de frais annuels'),

@@ -42,7 +42,7 @@ export const ETF_PUBLICATION_DATA = Object.fromEntries(ETFS.map(etf => {
     sourced:Boolean(r?.sourceUrl), listings, checkedAt:c?.checkedAt, fee:c?.terPct,
     incomePolicy:c?.distribution, inception:c?.inceptionDate, benchmark:c?.index || facts.benchmark, structure:c?.replicationMethod,
     currencyHedge:c?.currencyHedge,
-    aum:r?.aum && {amount:r.aum.amount,scope:r.aum.scope,currency:r.aum.currency,asOf:r.aum.asOf},
+    aum:r?.aum && {checkedAt:r.aum.checkedAt,amount:r.aum.amount,scope:r.aum.scope,currency:r.aum.currency,asOf:r.aum.asOf},
     pea:p && {eligible:p.eligible,checkedAt:p.checkedAt,reason:p.reason,source:p.source,
       issuer:Boolean(p.sha256 && p.source?.startsWith('https://')),
       conflict:typeof review?.eligible==='boolean' && review.eligible!==p.eligible && review.checkedAt>=p.checkedAt},
