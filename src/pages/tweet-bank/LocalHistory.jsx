@@ -62,7 +62,7 @@ export default function LocalHistory({profile,items, replace, archives}) {
       {previous && <button className="tb-chip" disabled={busy} onClick={()=>{
         const old=new Set(previous.items.map(r=>r.status))
         const keep=items.filter(r=>old.has(r.status) || !previous.nextIds.has(r.status))
-        if (profile?.privateSite && !window.confirm('Retirer les '+(items.length-keep.length)+' événements du dernier chargement sur ce profil et ses appareils ?')) return
+        if (profile?.synced && !window.confirm('Retirer les '+(items.length-keep.length)+' événements du dernier chargement sur ce profil et ses appareils ?')) return
         replace(keep,true);setPrevious(null);reset();setMessage('Historique précédent restauré.')
       }}>Annuler le dernier chargement</button>}
       {!!items.length && !profile && <button className="tb-chip" disabled={busy} onClick={()=>{replace([]);setPrevious(null);reset();setMessage('Historique fermé.')}}>Fermer le lot</button>}

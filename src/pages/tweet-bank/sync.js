@@ -1,28 +1,18 @@
 import {cipherFor} from './vault.js'
 import {equal,mergeVault,normalize} from './mergeVault.js'
 
+import {githubVault,digest,explanation} from './githubVault.js'
+
 const empty=()=>({items:[],reserve:[],dates:{},drafts:{}})
-const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),
-  b=>b.toString(16).padStart(2,'0')).join('')
-async function request(body,signal) {
-  const res=await fetch('/api/vault',{cache:'no-store',redirect:'manual',credentials:'same-origin',
-    signal:AbortSignal.any([signal,AbortSignal.timeout(15000)]),
-    ...(body && {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
-  if (res.type==='opaqueredirect') throw Object.assign(Error(),{status:401})
-  if (!res.ok) throw Object.assign(Error('Service indisponible'),{status:res.status})
-  return res.json()
-}
-export async function identity() {
-  const {account}=await request(null,new AbortController().signal)
-  if (!/^[a-f0-9]{64}$/.test(account)) throw Error('Connexion requise.')
-  return account
-}
-export async function connect({name,secret,account,backup,create=false}) {
+
+export async function connect({name,secret,token,backup,offline=false}) {
   if (!navigator.locks) throw Error('Ce navigateur ne permet pas de protéger les écritures simultanées.')
   const codec=await cipherFor(name,secret)
-  const profile=await hash(account+codec.id)
+  const profile=await digest('github:'+codec.id)
   const id='tb-sync-1-'+profile
   const scope=':'+profile
+  const github=githubVault(token,profile)
+  token=''
   const incoming=backup ? normalize(await codec.read(JSON.parse(backup))) : null
   function saveBefore(data) {
     const {salt,iv,cipher}=JSON.parse(data)
@@ -32,9 +22,17 @@ export async function connect({name,secret,account,backup,create=false}) {
   let controller=new AbortController()
   let state,raw,localSalt,closed=false,running=false,timer,failures=0,dirty=0
   const listeners=new Set()
-  const send=body=>request({...body,profile,account},controller.signal)
+  let nextWrite=0
+  const send=async body=>{
+    const result=await (body.action==='read' ? github.read(controller.signal) : github.write(body,controller.signal))
+    if (state && state.account!==result.account) throw Object.assign(Error(),{status:412})
+    return result
+  }
   const notify=(status,detail='')=>{
-    session.info={status,detail,last:state.last,enabled:state.enabled,conflicts:state.conflicts}
+    const queued=Boolean(unsaved || dirty || state.pending || state.conflicts.length ||
+      !state.revision || !equal(state.value,state.base))
+    session.info={status,detail,queued,copies:state.value.conflictCopies,
+      last:state.last,enabled:state.enabled,conflicts:state.conflicts}
     for (const fn of listeners) fn(session.info)
   }
   function adopt(next,encoded) {
@@ -72,28 +70,38 @@ export async function connect({name,secret,account,backup,create=false}) {
   })
   function schedule(ms) {
     clearTimeout(timer)
-    if (!closed && !unsaved && state.enabled && !state.conflicts.length) timer=setTimeout(run,ms)
+    if (document.hidden || !navigator.onLine) return
+    if (!closed && !unsaved && !offline && state.enabled && !state.conflicts.length) timer=setTimeout(run,Math.max(ms,github.resume()-Date.now()))
   }
   function pending() {
     if (unsaved) notify('Échec','Stockage local indisponible. Gardez cet écran ouvert.')
     else if (state.conflicts.length) notify('Conflit')
-    else if (!state.enabled) notify('Synchronisation désactivée')
-    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(700) }
+    else if (offline || !state.enabled) notify('Synchronisation désactivée')
+    else if (github.resume()>Date.now()) {
+      notify('Échec','Reprise GitHub à '+new Date(github.resume()).toLocaleTimeString('fr-FR'))
+      schedule(0)
+    }
+    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(2000) }
   }
   function merge(base,local,remote,tombstones) {
     const merged=mergeVault(base,local,remote,tombstones)
     return {...merged,conflicts:merged.conflicts.map(c=>({...c,token:crypto.randomUUID()}))}
   }
   async function unpack(result) {
-    const {revision,operation,envelope}=result
+    const {revision,operation,envelope,sha,account}=result
     const [salt,iv,cipher]=envelope.split('.')
-    const decoded=await codec.read({salt,iv,cipher},scope+':'+revision+':'+operation)
-    return {base:normalize(decoded.value),revision,operation,salt,deleted:decoded.tombstones}
+    const decoded=await codec.read({salt,iv,cipher},scope+':'+account+':'+revision+':'+operation)
+    if (!Array.isArray(decoded.tombstones) || !decoded.tombstones.every(k=>typeof k==='string')) throw Error()
+    return {base:normalize(decoded.value),sha,account,revision,operation,salt,deleted:decoded.tombstones}
   }
   async function run() {
     if (running || closed || unsaved) return
     running=true
-    let delay=30000
+    try { await navigator.locks.request(id+':network',exchange) }
+    finally { running=false }
+  }
+  async function exchange() {
+    let delay=11000
     try {
       await locked(()=>{})
       if (closed || !state.enabled || state.conflicts.length || dirty || document.hidden) return
@@ -102,7 +110,7 @@ export async function connect({name,secret,account,backup,create=false}) {
       const result=await send({action:'read',revision:before.revision})
       if (closed || state!==before) return
       if (!Number.isSafeInteger(result.revision) || result.revision<before.revision ||
-          (result.revision===before.revision && result.revision && result.operation!==before.operation))
+          (result.revision===before.revision && result.revision && (result.operation!==before.operation || result.sha!==before.sha)))
         throw Error('Révision incohérente.')
       const remote=result.revision===before.revision ? before : await unpack(result)
       // A receipt may have been lost. The operation bound into the ciphertext
@@ -122,11 +130,11 @@ export async function connect({name,secret,account,backup,create=false}) {
       }
       let ack=remote
       if (!remote.revision || !equal(merged.value,remote.base)) {
+        if (Date.now()<nextWrite) {delay=nextWrite-Date.now();notify('En attente');return}
         const revision=remote.revision+1,operation=crypto.randomUUID()
         const data=await codec.seal({value:merged.value,tombstones:merged.tombstones},
-          scope+':'+revision+':'+operation,remote.salt)
+          scope+':'+before.account+':'+revision+':'+operation,remote.salt)
         const envelope=[data.salt,data.iv,data.cipher].join('.')
-        if (envelope.length>1500000) throw Object.assign(Error(),{status:413})
         if (state!==before || closed || dirty) return
         let prepared=false
         await locked(async()=>{
@@ -137,9 +145,10 @@ export async function connect({name,secret,account,backup,create=false}) {
           prepared=true
         })
         if (!prepared || closed || !state.enabled) return
-        const saved=await send({action:'write',revision:remote.revision,operation,envelope})
+        nextWrite=Date.now()+17000
+        const saved=await send({action:'write',sha:remote.sha,revision:remote.revision,operation,envelope})
         if (saved.revision!==revision || saved.operation!==operation) throw Error('Confirmation invalide.')
-        ack={revision,operation,salt:data.salt,base:merged.value,deleted:merged.tombstones}
+        ack={sha:saved.sha,revision,operation,salt:data.salt,base:merged.value,deleted:merged.tombstones}
       }
       await locked(async()=>{
         if (state!==before || dirty) {delay=800;return}
@@ -152,13 +161,10 @@ export async function connect({name,secret,account,backup,create=false}) {
     } catch (error) {
       if (closed || !state.enabled) return
       delay=error.status===409 ? 1000 : Math.min(300000,3000*2**Math.min(++failures,7))
-      if ([401,403].includes(error.status)) {
-        session.onExpired?.()
-        session.close()
-      } else if (error.status===409) notify('En attente')
-      else notify(navigator.onLine?'Échec':'Hors ligne',error.status===413?'Profil trop volumineux.':
-        'Envoi en attente. Vérifiez la connexion, la phrase et l’espace disponible.')
-    } finally { running=false; schedule(unsaved || session.info.status!=='En attente' ? delay : 900) }
+      if (error.status===401) github.clear()
+      if (error.status===409) notify('En attente')
+      else notify(navigator.onLine?'Échec':'Hors ligne',explanation(error))
+    } finally { schedule(session.info?.status==='En attente' ? Math.max(2000,nextWrite-Date.now()) : delay) }
   }
   async function refresh() {
     try {
@@ -167,7 +173,7 @@ export async function connect({name,secret,account,backup,create=false}) {
     } catch { if (!closed) notify('Échec','Stockage local indisponible.') }
   }
   const onStorage=e=>{if (e.key===id) refresh()}
-  const session={id,privateSite:true,
+  const session={id,synced:true,offline,
     exportRaw() {
       const {salt,iv,cipher}=JSON.parse(raw)
       return JSON.stringify({salt,iv,cipher})
@@ -203,11 +209,13 @@ export async function connect({name,secret,account,backup,create=false}) {
         })
       } catch { dirty--; unsaved={next,ancestor:unsaved?.ancestor??ancestor}; pending(); throw Error('Échec du stockage local. Gardez cet écran ouvert et libérez de la place.') }
     },
-    async resolve(token,remote) {
+    async resolve(token,remote,keepBoth=false) {
       await locked(async()=>{
         const c=state.conflicts.find(item=>item.token===token)
         if (!c) return
+        if (dirty || unsaved) throw Error()
         const value=structuredClone(state.value)
+        if (keepBoth) value.conflictCopies={...value.conflictCopies,[crypto.randomUUID()]:{path:c.path,local:c.local,remote:c.remote}}
         if (remote) {
           const [field,...parts]=c.path
           let node=value
@@ -230,40 +238,61 @@ export async function connect({name,secret,account,backup,create=false}) {
       })
     },
     close() {
-      closed=true;controller.abort();clearTimeout(timer);codec.clear();listeners.clear()
+      closed=true;github.clear();controller.abort();clearTimeout(timer);codec.clear();listeners.clear()
       window.removeEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.removeEventListener(type,refresh)
       document.removeEventListener('visibilitychange',refresh)
     },
+    detach() {
+      session.attached=false
+      queueMicrotask(()=>{if (!session.attached) session.close()})
+    },
     start() {
+      session.attached=true
       window.addEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.addEventListener(type,refresh)
       document.addEventListener('visibilitychange',refresh)
       schedule(0)
     }
   }
-  await navigator.locks.request(id,async()=>{
-    if (localStorage.getItem(id)!==null) {
-      await load()
-      if (create) throw Error('Profil déjà présent. Ouvrez-le pour reprendre vos modifications.')
+  try {
+    await navigator.locks.request(id,async()=>{
+      raw=null
+      if (localStorage.getItem(id)!==null) await load()
+      if (offline) {
+        if (!state) throw Error('Aucune copie synchronisée sur cet appareil.')
+        if (state.enabled) await persist({...state,enabled:false})
+        return
+      }
+      const result=await send({action:'read'})
+      const remote=result.revision ? await unpack(result) : null
+      if (state && (result.revision<state.revision || (state.revision===result.revision && state.sha!==result.sha)))
+        throw Error('Révision incohérente. La copie locale est conservée.')
+      if (!remote && !incoming && !state) throw Error('Profil absent. Activez la synchronisation depuis votre profil local.')
       if (incoming) {
-        if (state.conflicts.length) throw Error('Résolvez les conflits dans votre profil avant le raccordement.')
-        saveBefore(raw)
-        const merged=merge(empty(),incoming,state.value,state.tombstones)
+        if (state?.conflicts.length) throw Error('Résolvez les conflits dans la copie synchronisée avant le rapprochement.')
+        if (remote || state) {
+          const counts=v=>v.items.length+' fiches, '+Object.keys(v.drafts).length+' brouillons, '+v.reserve.length+' en réserve'
+          if (!window.confirm(['Fusionner sans remplacer le profil ?', 'Local · '+counts(incoming),
+            remote && 'GitHub · '+counts(remote.base), state && 'Copie sur cet appareil · '+counts(state.value)]
+            .filter(Boolean).join('\n'))) throw Error('Rapprochement annulé.')
+        }
+        saveBefore(backup)
+      }
+      if (!state) {
+        const merged=incoming && remote ? merge(empty(),incoming,remote.base,remote.deleted) : null
+        await persist({value:incoming || remote.base,enabled:true,account:result.account,revision:0,base:empty(),
+          tombstones:remote?.deleted||[],deleted:[],conflicts:[],...remote,...merged})
+      } else if (incoming || !state.enabled) {
+        const merged=incoming ? merge(empty(),incoming,state.value,state.tombstones) : null
         await persist({...state,...merged,enabled:true})
       }
-    } else {
-      raw=null
-      const result=await send({action:'read',revision:0})
-      const remote=result.revision ? await unpack(result) : null
-      if (!remote && !backup && !create) throw Error('Aucun profil distant de ce nom. Créez-le explicitement.')
-      if (remote && create) throw Error('Profil distant détecté. Ouvrez-le au lieu de créer un profil.')
-      const value=incoming || remote?.base || empty()
-      if (backup) saveBefore(backup)
-      await persist({value,enabled:true,revision:0,base:empty(),tombstones:[],deleted:[],conflicts:[],
-        ...(backup ? {} : remote)})
-    }
-  })
-  pending()
-  return session
+    })
+    pending()
+    return session
+  } catch (error) {
+    session.close()
+    if (error.status) throw Error(explanation(error))
+    throw error
+  }
 }

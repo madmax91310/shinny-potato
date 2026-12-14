@@ -1,5 +1,3 @@
-import { vaultApi } from './vault.js'
-import { vaultPage } from './shell.js'
 import CATALOG from './catalog.js'
 import PAGE from './page.js'
 import * as Discovery from './discovery.js'
@@ -143,8 +141,6 @@ export default {async fetch(request,env){
  const user=request.headers.get('oai-authenticated-user-id')
  const path=new URL(request.url).pathname
  try{
-  if(path==='/api/vault')return await vaultApi(request,env,user,json,readJsonBody)
-  if(['/vault','/vault.js','/vault.css'].includes(path))return vaultPage(path,user)
   if(path==='/api/tweets')return await api(request,env,user)
   if(path==='/api/preferences')return await preferencesApi(request,env,user)
   if(path==='/api/backup')return await backupApi(request,env,user)

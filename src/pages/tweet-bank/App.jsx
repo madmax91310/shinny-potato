@@ -21,15 +21,14 @@ const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
 const ARCHIVES = ARCHIVED_TWEETS.map(curateTweet)
 
-import Profile from './Profile.jsx'
+const Profile=lazy(()=>import('./Profile.jsx'))
 
-export default function App({PrivateAccess}={}) {
+export default function App() {
   const [profile,change]=useState(null)
-  if (PrivateAccess && !profile) return <PrivateAccess change={change}/>
-  return <Bank PrivateAccess={PrivateAccess} key={profile?.id || 'guest'} profile={profile} change={change}/>
+  return <Bank key={profile?.id || 'guest'} profile={profile} change={change}/>
 }
 
-function Bank({profile,change,PrivateAccess}) {
+function Bank({profile,change}) {
   const [searchParams] = useSearchParams()
   const requestedCategory = searchParams.get('category')
   const [today, setToday] = useState(bankToday)
@@ -43,7 +42,7 @@ function Bank({profile,change,PrivateAccess}) {
   const [status,report]=useState('Profil local ouvert')
   const shown=useRef(profile?.value)
   useLayoutEffect(()=>{
-    if (!profile?.privateSite) return
+    if (!profile?.synced) return
     profile.onValue=value=>{
       shown.current=value
       setItems(value.items)
@@ -52,9 +51,8 @@ function Bank({profile,change,PrivateAccess}) {
       setLastPub(value.dates)
     }
     profile.onRecovered=()=>report('Profil enregistré sur cet appareil')
-    profile.onExpired=()=>change(null)
     profile.start()
-    return ()=>profile.close()
+    return ()=>profile.detach()
   },[profile,change,setDrafts,setLastPub])
   useLayoutEffect(()=>{
     const previous=shown.current
@@ -127,8 +125,7 @@ function Bank({profile,change,PrivateAccess}) {
         subtitle={review ? "Archives privées" : `${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
       />
 
-      {PrivateAccess && <PrivateAccess profile={profile} change={change} status={status}/>}
-      <Profile profile={profile} change={change} status={status}/>
+      <Suspense><Profile profile={profile} change={change} status={status}/></Suspense>
       {profile && <Suspense fallback={<p>Ouverture des archives…</p>}>
         <PrivateReview profile={profile} items={items} archives={initial} reserve={reserve} active={review} toggle={toggle}
           status={status} dates={{...overrides,...lastPub}} drafts={drafts} changeDraft={changeDraft}
@@ -145,10 +142,10 @@ function Bank({profile,change,PrivateAccess}) {
         <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
-      {!PrivateAccess && !sunday && <section className="tb-cloud" aria-label="Mes tweets">
+      {!sunday && <section className="tb-cloud" aria-label="Mes tweets">
         <div>
           <h2>Mes tweets · espace privé</h2>
-          <p>Ici, les brouillons, les favoris et les corrections restent dans ce navigateur. Connectez-vous à Mes tweets pour consulter vos textes privés.</p>
+          <p>Sans synchronisation GitHub, vos modifications restent sur cet appareil. Connectez-vous à Mes tweets pour consulter vos textes privés.</p>
         </div>
         <div className="tb-cloud-actions">
           <a href="https://epargnant-libre-mes-tweets.vvairat.chatgpt.site/?new=1">＋ Ajouter un tweet</a>

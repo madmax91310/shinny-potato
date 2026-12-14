@@ -10,8 +10,10 @@ export function equal(a,b) {
 }
 export function normalize(value) {
   if (!record(value) || !record(value.drafts) || !record(value.dates)) throw Error('Profil invalide.')
+  if (!Array.isArray(value.items) || ('reserve' in value && !Array.isArray(value.reserve)) ||
+      (value.conflictCopies && !record(value.conflictCopies))) throw Error('Profil invalide.')
   const all=[...value.items,...(value.reserve??[])]
-  if (new Set(all.map(r=>r.status)).size!==all.length || all.some(r=>typeof r.status!=='string')) throw Error('Identifiants invalides.')
+  if (new Set(all.map(r=>r.status)).size!==all.length || all.some(r=>typeof r.status!=='string' || !/^\d+$/.test(r.status))) throw Error('Identifiants invalides.')
   return {reserve:[],...value}
 }
 const index = rows => Object.fromEntries(rows.map(r=>[r.status,r]))

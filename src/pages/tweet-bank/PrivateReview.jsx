@@ -108,7 +108,7 @@ export default function PrivateReview({profile,status,items,reserve,archives,rep
       </details>
       {undo && <button className="tb-chip" disabled={blocked} onClick={()=>{
         const next=undo(items,reserve)
-        if (profile.privateSite && !window.confirm('Annuler le dernier import sur ce profil et ses appareils ? Il restera '+next.items.length+' publications et '+next.reserve.length+' idées.')) return
+        if (profile.synced && !window.confirm('Annuler le dernier import sur ce profil et ses appareils ? Il restera '+next.items.length+' publications et '+next.reserve.length+' idées.')) return
         replace(next);remember(null);show([]);reset();report('Dernier import annulé. Variantes conservées.')
       }}>Annuler cet import</button>}
       <p role="status">{message}</p>

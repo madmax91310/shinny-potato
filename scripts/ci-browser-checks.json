@@ -57,6 +57,7 @@
   "node scripts/playwright-tools.mjs",
   "node scripts/playwright-preference-integrity.mjs",
   "node scripts/playwright-tweet-bank-storage.mjs",
+  "node scripts/test-bank-sync.mjs && node scripts/playwright-bank-sync.mjs",
   "node scripts/playwright-publication-actions.mjs",
   "node scripts/playwright-export-resources.mjs",
   "npm run test:radar:browser",
