@@ -77,6 +77,10 @@ def apply(report, destination, evidence_destination=None):
     existing = json.loads(destination.read_text()) if destination.exists() else {}
     if existing.get('periodEnd', '') > report['periodEnd']:
         reject('Bitcoin history would regress')
+    if existing and any(existing.get(k) != report.get(k) for k in ('currency','provider','symbol','method','periodStart')):
+        reject('Bitcoin series identity changed')
+    if existing and report['points'][:len(existing['points'])] != existing['points']:
+        reject('Previously validated Bitcoin history changed; review source revision')
     if existing.get('points') == report['points']:
         return False
     active = {k: v for k, v in report.items() if k not in ('rawResponse', 'lastDailyCloses')}
