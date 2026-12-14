@@ -1,7 +1,8 @@
 import { companyLabel, countryName, sectorLabel, sumRows } from './editorial.js'
 
 // Only the rows printed in the publication enter these comparisons.
-export function reading(id, holdings, countries, sectors, weight) {
+export function reading(sheet, holdings, countries, sectors, weight) {
+  const { id } = sheet
   const first = holdings[0]
   const line = first && companyLabel(first[0])
   const total = (rows, n) => weight(sumRows(rows.slice(0, n)))
@@ -15,6 +16,14 @@ export function reading(id, holdings, countries, sectors, weight) {
   if (!clean(holdings) || !clean(countries) || !clean(sectors)) return {}
 
   if (id === 'em-esg') {
+    // A country weight covers the full market only in the country table,
+    // including the residual. Never reconstruct India from the largest lines.
+    const facts = sheet.indexFacts
+    if (!facts?.asOf || !sheet.snapshot || sheet.snapshot !== facts.snapshot ||
+        sheet.holdings !== facts.holdings || sheet.countries !== facts.countries ||
+        Math.abs(sumRows(sheet.countries) - 100) > .1 ||
+        sheet.countries.filter(([name]) => countryName(name) === 'Inde').length !== 1 ||
+        sheet.holdings.filter(([name]) => name === 'TAIWAN SEMICONDUCTOR MFG').length !== 1) return {}
     const india = named('Inde')
     const taiwan = named('Taïwan')
     if (first?.[0] !== 'TAIWAN SEMICONDUCTOR MFG' || !india || !taiwan || taiwan < first[1] ||
@@ -22,11 +31,10 @@ export function reading(id, holdings, countries, sectors, weight) {
     const euros = value => Math.round(value * 10)
     const four = sumRows(countries.slice(0, 4))
     return {
-      hook: 'Si vous deviez choisir entre une seule entreprise taïwanaise et toutes les entreprises indiennes de cet indice, à qui donneriez-vous le plus de poids ?',
+      hook: `Saviez-vous que ${line} pèse à elle seule plus lourd que toutes les entreprises indiennes de cet indice réunies ?\n\nEt ce n’est pas la seule particularité de cet indice au nom à rallonge.\n\nJe vous propose de regarder ensemble ce qu’il contient`,
       geography: countries.length >= 4 ? `Les quatre premiers pays représentent ${weight(four)} de l’indice.` : '',
-      detail: `C’est ${line} qui arrive devant. Sur 1 000 € répartis comme l’indice, ça donne environ ${euros(first[1])} € pour ${line}, contre ${euros(india)} € pour toutes les entreprises indiennes réunies.`,
-      end: first[1] > taiwan / 2 + .25 ? `Je retrouve plus de la moitié du poids de Taïwan sur une seule ligne.` : '',
-      question: `Et vous, vous imaginiez que ${line} pèserait à elle seule plus que l’Inde dans cet indice ?`,
+      detail: `Sur 1 000 € répartis comme l’indice, ça donne environ ${euros(first[1])} € pour ${line}, contre ${euros(india)} € pour toutes les entreprises indiennes réunies.`,
+      closing: first[1] > taiwan / 2 + .25 ? `En revenant à la ligne Taïwan, je me suis aperçu que ${line} représentait plus de la moitié du poids du pays dans cet indice.` : `Voilà pourquoi je regarde les premières lignes en plus de la répartition par pays.`,
     }
   }
 
@@ -35,7 +43,7 @@ export function reading(id, holdings, countries, sectors, weight) {
     const amount = `Sur 100 € répartis comme le World, la part de la première ligne (${line}) s’élève à ${first[1].toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €.`
     if (japan && first[1] > japan + .2 && first[0] === 'APPLE') return {
       hook: `J’ai cherché le Japon dans le MSCI World. Pour vous donner une idée de sa place, une seule ligne pèse davantage, celle de ${line}.`,
-      detail: amount, question: `Et vous, vous auriez placé ${line} devant toutes les valeurs japonaises du World réunies ?`,
+      detail: amount, closing: `Quand vous lisez la ligne Japon, pensez à toutes les entreprises qu’elle regroupe. Il suffit pourtant d’un seul titre américain pour la dépasser.`,
     }
     return { detail: amount }
   }

@@ -16,7 +16,7 @@ for (const sheet of SHEETS) {
   const text = buildFactsheetTweet(sheet)
   assert.match(text, /^🔎 Dans les coulisses /)
   assert.doesNotMatch(text, /(?<!\p{L})(tu|ton|tes|ta|toi)(?!\p{L})/iu)
-  assert.match(text, /👇[\s\S]*🏆[\s\S]*💡[\s\S]*📊[\s\S]*💬 .+\?$/)
+  assert.match(text, /👇[\s\S]*🏆[\s\S]*💡[\s\S]*📊[\s\S]*💬 .+[.?]$/)
   assert.doesNotMatch(text, /Ce qui m’intéresse|Je regarderais|Son univers :|Ajouter des marchés ou des entreprises ne leur/)
   const countries = sheet.countries.reduce((sum, [, weight]) => sum + weight, 0)
   const sectors = sheet.sectors.reduce((sum, [, weight]) => sum + weight, 0)
@@ -106,7 +106,7 @@ const { angles } = await import('../src/pages/factsheet-tweets/angles.js')
 const { companyLogoIdentity } = await import('../src/pages/factsheet-tweets/companyLogos.js')
 const { sortedRows } = await import('../src/pages/factsheet-tweets/editorial.js')
 for (const sheet of SHEETS) {
-  assert.ok(angles[sheet.id]?.question, sheet.id)
+  assert.ok(angles[sheet.id]?.closing, sheet.id)
   for (const [name] of sortedRows(sheet.holdings).slice(0, 4)) assert.ok(companyLogoIdentity(sheet, name)?.file, name)
 }
 const sparse = [[2025, 0], [2021, 150.25], [2023, -9.1]]

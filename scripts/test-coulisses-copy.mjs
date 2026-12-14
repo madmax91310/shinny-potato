@@ -25,7 +25,7 @@ for (const sheet of SHEETS.filter(s => !s.compositionOnly)) {
       assert(text.endsWith(question))
       assert.equal(text.normalize('NFC'), text)
       assert.doesNotMatch(text, /\r|\n{3}|[ \t]$|\*\*|`|^#|�|undefined|\bNaN\b|autres pays publiés|regardons les poids|ma lecture|il convient de noter/imu)
-      assert.match(text, /^🔎.*\n\n.+\n\nComposition.*👇.*🌍.*🏢.*🏆.*💡.*📊.*💬 .+\?$/su)
+      assert.match(text, /^🔎.*\n\n.+👇.*🌍.*🏢.*🏆.*💡.*📊.*💬 .+[.?]$/su)
       assert(text.includes(current.performance.detail.replace(/\.$/, '')))
       if (current.performance.currencyNote) assert(text.includes(current.performance.currencyNote))
       for (const [year, value] of current.returns) {
@@ -44,18 +44,42 @@ const render = (id, patch) => buildFactsheetTweet({ ...SHEETS.find(s => s.id ===
 const taiwan = 'TAIWAN SEMICONDUCTOR MFG'
 const countries = [['Taïwan', 30], ['Inde', 14], ['Brésil', 29], ['Chine', 27]]
 const holdings = [['SAMSUNG ELECTRONICS CO', 4], [taiwan, 17]]
-const example = render('em-esg', { holdings, countries })
+const reference = SHEETS.find(s => s.id === 'em-esg')
+function simulate(patch) {
+  const snapshot = { countries, holdings, ...patch }
+  return render('em-esg', { ...snapshot, indexFacts: { ...reference.indexFacts, ...snapshot } })
+}
+const example = simulate({})
+assert.match(example, /Saviez-vous que TSMC.*indiennes/)
+assert.match(example, /ensemble ce qu’il contient 👇/)
+assert.doesNotMatch(render('em-esg', { holdings, countries }), /Saviez-vous que TSMC/)
+assert.doesNotMatch(render('em-esg', { snapshot: 'Autre date' }), /Saviez-vous que TSMC/)
+const regional = SHEETS.find(s => s.id === 'msci-em-emea-esg')
+assert.equal(regional.index, 'MSCI EM EMEA Ex-Egypt ESG Broad CTB Select')
+assert.equal(regional.index, regional.title)
+assert(regional.source.some(s => s.url.includes('/753537/')))
+assert.doesNotMatch(buildFactsheetTweet(regional), /ESG Transition|753835|Saviez-vous que TSMC/)
+assert.doesNotMatch(simulate({ returns: [[2025, 1]] }), /rétrospectives/)
 assert.match(example, /170 €.*140 €/)
-assert.match(example, /plus de la moitié du poids/)
+assert.match(example, /plus de la moitié/)
 assert.doesNotMatch(example, /Samsung deux fois/)
 for (const patch of [
+  { countries: [['Taïwan', 30], ['Inde', 14]] },
+  { countries: [['Taïwan', 30], ['Inde', 14], ['Inde', 14], ['Autres', 42]] },
+  { holdings: [['TAIWAN SEMICONDUCTOR OTHER', 17], ['Autre', 12]] },
+  { holdings: [[taiwan, 14], ['Autre', 12]] },
+  { holdings: [[taiwan, 14.004], ['Autre', 12]] },
   { holdings: [[taiwan, 14.01], ['Autre', 12]] },
   { holdings: [[taiwan, 12], ['Autre', 11]] },
   { holdings: [[taiwan, 17], ['Autre', 17.01]] },
   { holdings: [[taiwan, 17], ['Autre', 19]] },
   { holdings: [[taiwan, null], ['Autre', 4]] },
   { countries: [['Taïwan', 40]] }, { countries: [['Inde', 14]] }, { holdings: [] },
-]) assert.doesNotMatch(render('em-esg', { countries, holdings, ...patch }), /entreprise taïwanaise|1 000 €|à elle seule|plus de la moitié|arrive devant/)
+]) {
+  const fallback = simulate(patch)
+  assert.match(fallback, /Quand vous lisez « ex-Egypt »/)
+  assert.doesNotMatch(fallback, /Saviez-vous que TSMC|1 000 €|à elle seule|plus de la moitié/)
+}
 const japan = [['Japon', 6], ['États-Unis', 94]]
 for (const rows of [[['APPLE', 6.01], ['B', 1]], [['APPLE', 4], ['B', 8]], [['APPLE', 5], ['B', 1]]])
   assert.doesNotMatch(render('world', { holdings: rows, countries: japan }), /devant toutes les valeurs japonaises|une seule ligne pèse davantage/)

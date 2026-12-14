@@ -39,10 +39,12 @@ function positions(lines, sheet, concentration, story, rows) {
   rows.forEach(([name, value], i) => lines.push(`${flags ? emerging[name] : (i + 1) + '. ' + companyLabel(name)} : ${weight(value)}`))
   if (story.detail) lines.push('', story.detail)
   lines.push('', rows.length === 1 ? `Cette première ligne représente ${weight(rows[0][1])} de l’indice.`
-    : `Ces ${rows.length} lignes représentent ${weight(sumRows(rows))} de l’indice.`)
+    : ['em-esg', 'msci-em-emea-esg'].includes(sheet.id)
+      ? `En additionnant les ${rows.length} poids arrondis affichés ici, j’arrive à ${weight(sumRows(rows))} de l’indice.`
+      : `Ces ${rows.length} lignes représentent ${weight(sumRows(rows))} de l’indice.`)
   if (!distinct) {
     const samsung = ['SAMSUNG ELECTRONICS CO', 'SAMSUNG ELECTRONICS PREF'].every(label => rows.some(([name]) => name === label))
-    lines.push(samsung ? 'Vous avez repéré Samsung deux fois ? Ses actions ordinaires et ses actions préférentielles ont chacune leur ligne.'
+    lines.push('', samsung ? 'Vous avez repéré Samsung deux fois ? Ses actions ordinaires et ses actions préférentielles ont chacune leur ligne.'
       : 'Plusieurs catégories d’actions d’une même entreprise figurent dans ce classement.')
   }
   const c = verifiedCompanies(sheet, concentration)
@@ -61,13 +63,14 @@ export function buildFactsheetTweet(sheet, concentration) {
   const named = countries.filter(([name]) => !/autres|others/i.test(name)).slice(0, 5)
   const sectors = sortedRows(sheet.sectors).filter(([name]) => !/autres|others/i.test(name)).slice(0, 4)
   const rows = sortedRows(sheet.holdings).slice(0, 10)
-  const story = reading(sheet.id, rows, named, sectors, weight)
+  const story = reading(sheet, rows, named, sectors, weight)
+  const arrowOnHook = sheet.id === 'em-esg' && story.hook
   const lines = [`🔎 Dans les coulisses ${article}${sheet.index}`, '',
-    story.hook ?? angle?.hook ?? `J’ai ouvert la fiche de ${sheet.index}. Voici ce que vous y trouverez.`, '',
-    `Composition de l’indice${sheet.snapshot ? ' au ' + date(sheet.snapshot) : ''}${badge} 👇`]
+    arrowOnHook ? story.hook + ' 👇' : story.hook ?? angle?.hook ?? `J’ai ouvert la fiche de ${sheet.index}. Voici ce que vous y trouverez.`, '',
+    `Composition de l’indice${sheet.snapshot ? ' au ' + date(sheet.snapshot) : ''}${badge}${arrowOnHook ? '' : ' 👇'}`]
   if (named.length) {
     lines.push('', named.length === 1 ? '🌍 Pays' : '🌍 Les principaux pays', '')
-    for (const [name, value] of named) lines.push(`${countryLabel(name)} : ${weight(value)}`)
+    for (const [name, value] of named) lines.push(`${countryLabel(name).replace('🇰🇼 Kuwait', '🇰🇼 Koweït')} : ${weight(value)}`)
     const rest = sumRows(countries) - sumRows(named)
     if (rest > .005) lines.push(`🌐 Autres pays : ${weight(rest)}`)
     if (story.geography) lines.push('', story.geography)
@@ -97,7 +100,8 @@ export function buildFactsheetTweet(sheet, concentration) {
     for (const [period, value] of annualized) lines.push(`Sur ${period} ans : ${pct(value)} par an`)
   }
   if (p.historyNote) lines.push('', `⚠️ ${p.historyNote.replace('Les poids sont ceux de l’indice au 31 août 2026 ; les rendements', 'Les rendements')}`)
-  if (story.end) lines.push('', story.end)
-  lines.push('', `💬 ${story.question ?? angle?.question ?? `Quelle place réserveriez-vous à ${sheet.index} dans votre portefeuille ?`}`)
+  if (sheet.id === 'em-esg' && years.some(([year]) => year <= 2023))
+    lines.push('', '⚠️ MSCI a lancé cet indice le 6 juillet 2023. Les performances antérieures à cette date sont rétrospectives.')
+  lines.push('', `💬 ${story.closing ?? angle?.closing ?? `Quelle place réserveriez-vous à ${sheet.index} dans votre portefeuille ?`}`)
   return lines.join('\n')
 }
