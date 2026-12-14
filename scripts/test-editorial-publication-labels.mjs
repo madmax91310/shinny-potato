@@ -1,11 +1,11 @@
 import './test-editorial-week.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {EDITORIAL_WEEK,publicationLabel} from '../src/data/editorial-calendar.js'
+import {EDITORIAL_WEEK,periods,publicationLabel} from '../src/data/editorial-calendar.js'
 import {TOOLS} from '../src/tools.js'
 const labels=JSON.parse(readFileSync(new URL('../src/data/editorial-publication-labels.json',import.meta.url),'utf8'))
 const seen=new Set()
-for(const day of EDITORIAL_WEEK)for(const period of ['morning','midday','evening'])for(const slot of day[period]) {
+for(const day of EDITORIAL_WEEK)for(const [period] of periods)for(const slot of day[period]??[]) {
   seen.add(slot.path)
   assert(Object.hasOwn(labels,slot.path))
   assert.equal(labels[slot.path],publicationLabel(slot.path),slot.path)

@@ -45,12 +45,17 @@ try {
       await window.saveExportCopy({ name, text, png: !name.startsWith('etf-') || records.length === 0 ? png : null })
       records.push(name)
     }
-    const { ETFS } = await module('data/etf-cards.js')
+    const { ETFS, loadSheetRecord } = await module('pages/etf-sheets/records.js')
+    const { publication } = await module('pages/etf-sheets/publication.js')
+    const { getPresentationCopy } = await module('pages/etf-sheets/editorial.js')
     const { renderETFImage } = await module('pages/etf-sheets/canvasImage.js')
     const { buildText } = await module('pages/etf-sheets/lib.js')
-    for (const etf of ETFS) {
+    for (const {id} of ETFS) {
+      const etf=getPresentationCopy((await loadSheetRecord(id)).etf)
+      const model=publication(etf)
+      if(!model.family || !model.long?.endsWith('Pas un conseil financier.') || /🆕|Nouveau/.test(model.long)) throw new Error('Invalid publication '+id)
       if (/🆕|Nouveau/.test(buildText(etf))) throw new Error(`New label in tweet: ${etf.id}`)
-      await check(`etf-${etf.id}`, () => renderETFImage(etf), (_, text) => !/PRÉSENTATION|Nouveau/.test(text) && text.includes('Pas un conseil financier'))
+      await check(`etf-${etf.id}`, () => renderETFImage(model), (labels, text) => !/PRÉSENTATION|Nouveau|\d{2}\/\d{2}\/\d{4}/.test(text) && labels.includes(etf.isin) && labels.includes('Épargnant Libre'))
 
     }
     const { SHEETS } = await module('data/index-factsheets.js')

@@ -1,4 +1,4 @@
-import {sheetClock} from './sheetClock.js'
+import { publication } from './publication.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
 import { annualPerformanceCurrencies } from '../../data/annual-performance-currency.js'
 import { usePublicationPreference } from '../../lib/usePublicationPreference.js'
@@ -12,10 +12,9 @@ import { downloadImage } from '../../design-system/downloadImage'
 import AssetPicker from '../../design-system/AssetPicker'
 import SupportAlternatives from './SupportAlternatives'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ETFS, OPTIONS, readSheetRecord } from './records.js'
-import { formatTweetPerformance, getAnnualPerformance } from './annualPerformance'
-import { accountLabel, buildText } from './lib'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ETFS, OPTIONS, readSheetRecord, ETF_PUBLICATION_DATA } from './records.js'
+import { getAnnualPerformance } from './annualPerformance'
 const renderETFImage = async etf => (await import('./canvasImage')).renderETFImage(etf)
 import { commodityAllocationLines } from '../../data/commodity-allocation'
 import PageHeader from '../../design-system/PageHeader'
@@ -35,69 +34,29 @@ function triggerAnchorDownload(dataUrl, filename) {
   document.body.removeChild(a)
 }
 
-function EtfDetails({ etf }) {
-  const annual = getAnnualPerformance(etf)
-  const commodities = commodityAllocationLines(etf.isin)
-
-  return (
-    <details className="es-details">
-      <summary>Détails et performances</summary>
-      <ul className="es-facts">
-        <li className="mono">
-          <span className="es-fi">🆔</span>
-          <span className="es-fv">ISIN : {etf.isin}</span>
-        </li>
-        {etf.listing && <li><span className="es-fi">📍</span><span className="es-fv">Cotation : {etf.listing.exchange} · {etf.listing.currency}</span></li>}
-        <li>
-          <span className="es-fi">💸</span>
-          <span className="es-fv">{etf.feeLabel} : {etf.ter}</span>
-        </li>
-        {etf.swapFee && <li><span className="es-fi">💸</span><span className="es-fv">Frais de swap : {etf.swapFee}</span></li>}
-        {etf.positions && <li>
-          <span className="es-fi">📦</span>
-          <span className="es-fv">{etf.positions}</span>
-        </li>}
-        <li>
-          <span className="es-fi">💰</span>
-          <span className="es-fv">
-            Encours : {etf.aum}
-          </span>
-        </li>
-        <li>
-          <span className="es-fi">🔄</span>
-          <span className="es-fv">{etf.distribution}</span>
-        </li>
-        <li>
-          <span className="es-fi">🏦</span>
-          <span className="es-fv">{accountLabel(etf)}</span>
-        </li>
-        <li>
-          <span className="es-fi">📍</span>
-          <span className="es-fv">{etf.location}</span>
-        </li>
-        {etf.shareCurrency && <li><span className="es-fi">💱</span><span className="es-fv">Devise de la part : {etf.shareCurrency}</span></li>}
-        {etf.currencyHedge && <li><span className="es-fi">💱</span><span className="es-fv">{etf.currencyHedge}</span></li>}
-        {annual && <li>
-          <span className="es-fi">📈</span>
-          <span className="es-fv">{formatTweetPerformance(annual, { includeIcon: false })}</span>
-        </li>}
-      </ul>
-
-      {commodities.length > 0 && <section className="es-block">
-        <h3 className="es-block-title">{commodities[0]}</h3>
-        {commodities.slice(1).map(line => <p key={line}>{line}</p>)}
-      </section>}
-
-      <section className="es-block">
-        <h3 className="es-block-title">Exposition et composition</h3>
-        <p>{etf.whatIs}</p>
-        {etf.riskMetric && <p>{etf.riskMetric}</p>}
-      </section>
-    </details>
-  )
+function EtfDetails({ model }) {
+  const {e,place,pea,assets,structure,history,composition,benchmark}=model
+  const commodities = model.basket ? commodityAllocationLines(e.isin) : []
+  const facts = [
+    'ISIN : '+e.isin,
+    'Cotation : '+place.exchange+' · '+place.currency+' · '+place.ticker,
+    e.feeLabel+' : '+model.fee,
+    e.swapFee && 'Frais de swap : '+e.swapFee,
+    assets && 'Encours : '+assets.label+' · '+assets.value,
+    pea+(model.peaEvidence?' · '+model.peaEvidence:''),
+    'Caractéristiques vérifiées le '+model.factsDate+' · Cotation vérifiée le '+place.checkedAt.split('-').reverse().join('/'),
+    model.dividend,
+    model.domicile,structure,e.shareCurrency && 'Devise de la part : '+e.shareCurrency,
+    benchmark,composition,history,...commodities,
+  ]
+  return <details className="es-details">
+    <summary>Détails et performances</summary>
+    <ul className="es-facts">{facts.filter(Boolean).map(f=><li key={f}><span className="es-fv">{f}</span></li>)}</ul>
+    {model.peaUrl && <a href={model.peaUrl} target="_blank" rel="noreferrer">Source du statut PEA</a>}
+  </details>
 }
 
-function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
+function Lightbox({ dataUrl, filename, title, onClose, currentDay }) {
   const [shareLabel, setShareLabel] = useState('📤 Partager / Enregistrer')
   const [downloadLabel, setDownloadLabel] = useState('⬇️ Télécharger')
 
@@ -112,12 +71,12 @@ function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
   }, [onClose])
 
   async function shareOrSave() {
-    if (!currentPreview()) return
+    if (!currentDay()) return
     if (navigator.share) {
       try {
         const res = await fetch(dataUrl)
         const blob = await res.blob()
-        if (!currentPreview()) return
+        if (!currentDay()) return
         let file = null
         try {
           file = new File([blob], filename, { type: 'image/png' })
@@ -132,7 +91,7 @@ function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
           setShareLabel('✅ Téléchargement lancé')
         }
       } catch (err) {
-        if (!currentPreview() || err?.name === 'AbortError') return
+        if (!currentDay() || err?.name === 'AbortError') return
         triggerAnchorDownload(dataUrl, filename)
         setShareLabel('✅ Téléchargement lancé')
       }
@@ -144,7 +103,7 @@ function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
   }
 
   function download() {
-    if (!currentPreview()) return
+    if (!currentDay()) return
     triggerAnchorDownload(dataUrl, filename)
     setDownloadLabel('✅ Téléchargement lancé')
     setTimeout(() => setDownloadLabel('⬇️ Télécharger'), 1800)
@@ -195,42 +154,68 @@ function EtfWorkspace({ search }) {
   const seenThisSession = useRef([currentId])
 
   const selectedRef = useRef(currentId)
-  selectedRef.current = currentId
-  useEffect(() => { setLightbox(null) }, [currentId])
+
   const [currency, setCurrency] = usePublicationPreference('etf-performance-currency', 'native', value => ['native','EUR','USD'].includes(value))
   const sourceEtf = readSheetRecord(currentId)
   const currencies = annualPerformanceCurrencies(getAnnualPerformance(sourceEtf))
   const effectiveCurrency = currencies.includes(currency) ? currency : 'native'
-  const [,refreshClock] = useState(0)
-  const {validUntil,aumExpired,historical} = sheetClock(sourceEtf,getAnnualPerformance(sourceEtf))
-  useEffect(() => {
-    if (!Number.isFinite(validUntil)) return
-    let timer
-    function check() {
+  const [selectedPlace,setPlace] = useState(null)
+  const places = ETF_PUBLICATION_DATA[sourceEtf.isin].listings
+  const currentEtf = useMemo(()=>getPresentationCopy({...sourceEtf,performanceCurrency:effectiveCurrency}),[sourceEtf,effectiveCurrency])
+  const listing = selectedPlace?.id===currentId ? places[selectedPlace.index] : sourceEtf.listing
+  // The validity windows are whole UTC days. Recheck a suspended tab on wake.
+  const [day,setDay]=useState(()=>new Date().toISOString().slice(0,10))
+  useEffect(()=>{
+    function refresh(){ setDay(new Date().toISOString().slice(0,10)) }
+    const timer=setTimeout(refresh,Math.max(1,Date.parse(day)+86400000-Date.now()))
+    document.addEventListener('visibilitychange',refresh)
+    window.addEventListener('focus',refresh)
+    window.addEventListener('pageshow',refresh)
+    return ()=>{
       clearTimeout(timer)
-      const delay = validUntil - Date.now()
-      if (delay < 0) refreshClock(n=>n+1)
-      else timer = setTimeout(check,Math.min(delay+1,2147483647))
+      document.removeEventListener('visibilitychange',refresh)
+      window.removeEventListener('focus',refresh)
+      window.removeEventListener('pageshow',refresh)
     }
-    const events = ['focus','pageshow','visibilitychange']
-    events.forEach(event=>window.addEventListener(event,check))
-    check()
-    return () => {
-      clearTimeout(timer)
-      events.forEach(event=>window.removeEventListener(event,check))
-    }
-  },[validUntil])
-  const copy = getPresentationCopy({ ...sourceEtf, performanceCurrency: effectiveCurrency })
-  const currentEtf = aumExpired ? {...copy,aum:'Indisponible'} : copy
-  const postText = buildText(currentEtf)
-  const exportKey = `${currentId}:${effectiveCurrency}:${validUntil}`
-  selectedRef.current = exportKey
-  useEffect(() => { setLightbox(null); setCopied(false) }, [exportKey])
+  },[day])
+  function currentDay() {
+    const today=new Date().toISOString().slice(0,10)
+    if(day===today) return true
+    setDay(today)
+    return false
+  }
+  const model = useMemo(()=>publication(currentEtf,listing,new Date(day)),[currentEtf,listing,day])
+  const reviewNote = model.reservations?.length>0 && <p className="es-disclaimer" role="note">
+    {model.reservations.join(' ')}
+    {model.swapSource && <> <a href={model.swapSource} target="_blank" rel="noreferrer">Source du swap</a></>}
+  </p>
+  const blocked = Boolean(model.blocked)
+  const postText = model.long
+  const exportKey = JSON.stringify([day,currentId,effectiveCurrency,listing?.mic,listing?.ticker,listing?.currency])
+  const render = useMemo(()=>{
+    // Share the exact encoded pixels between preview and download for this selection only.
+    let pending
+    return () => pending ??= renderETFImage(model).then(canvas=>{
+      if (new Date().toISOString().slice(0,10)!==day) throw new Error('Actualisez la fiche avant de télécharger.')
+      return canvas.toDataURL('image/png')
+    })
+      .catch(error=>{pending=null;throw error})
+  },[model,day])
+  useLayoutEffect(() => {
+    selectedRef.current = exportKey
+    setImageError('')
+    setLightbox(null)
+    setCopied(false)
+    return () => { selectedRef.current = null }
+  }, [exportKey])
+
   const performanceHref = getPerformanceHref(currentEtf.isin)
 
   const options = useMemo(() => OPTIONS, [])
 
   function selectETF(id) {
+    if (id!==currentId) selectedRef.current = null
+    setPlace(null)
     setCurrentId(id)
     setCopied(false)
     if (!seenThisSession.current.includes(id)) seenThisSession.current.push(id)
@@ -248,33 +233,27 @@ function EtfWorkspace({ search }) {
     selectETF(choice.id)
   }
 
-  function currentPreview() {
-    if (selectedRef.current !== exportKey) return false
-    if (Date.now() <= validUntil) return true
-    refreshClock(n=>n+1)
-    return false
-  }
-
   async function copyCurrent() {
-    if (!currentPreview()) return
+    if (blocked || !currentDay()) return
     try {
       await copyPublicationText(postText)
-      if (!currentPreview()) return
+      if (selectedRef.current !== exportKey || !currentDay()) return
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     } catch { setCopied(false) }
   }
 
   async function generateSummaryImage(directDownload = false) {
-    if (imageBusy || !currentPreview()) return
+    if (blocked || imageBusy || !currentDay()) return
     setImageBusy(true)
     setImageError('')
     try {
-      const canvas = await renderETFImage(currentEtf)
-      if (selectedRef.current !== exportKey || Date.now() > validUntil) return
-      if (directDownload) downloadImage(canvas, `${currentEtf.id}-fiche-etf.png`)
-      else setLightbox({ dataUrl: canvas.toDataURL('image/png'), filename: currentEtf.id + '-fiche-etf.png', title: currentEtf.name })
+      const png = await render()
+      if (selectedRef.current !== exportKey || !currentDay()) return
+      if (directDownload) downloadImage(png, `${currentEtf.id}-fiche-etf.png`)
+      else setLightbox({ exportKey, dataUrl: png, filename: currentEtf.id + '-fiche-etf.png', title: currentEtf.name })
     } catch (error) {
+      if (selectedRef.current !== exportKey || !currentDay()) return
       setImageError(error.message || 'L’image n’a pas pu être créée. Réessaie.'); notifyPublication('Impossible de préparer l’image. Réessaie.', 'error')
     } finally {
       setImageBusy(false)
@@ -286,13 +265,13 @@ function EtfWorkspace({ search }) {
     <div className="es-scope">
       <PageHeader
         title="Présentation d'ETF"
-        subtitle={`Bibliothèque de ${ETFS.length} ETF`}
+        subtitle={`Bibliothèque de ${ETFS.length} supports`}
       />
 
-      <ToolWorkspace validUntil={validUntil} renderImage={() => renderETFImage(currentEtf)} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
-        <Button type="button" variant="secondary" onClick={copyCurrent}>{copied ? '✅ Copié !' : '📋 Copier le texte'}</Button>
-        <Button type="button" onClick={() => generateSummaryImage(true)} disabled={imageBusy}>{imageBusy ? 'Création de l’image…' : 'Télécharger l’image'}</Button>
-        <ActionMenu><Button type="button" variant="secondary" onClick={() => generateSummaryImage()} disabled={imageBusy}>🖼️ Image récapitulative</Button>
+      <ToolWorkspace key={day} validUntil={Date.parse(day)+86400000-1} renderImage={render} imageDisabled={blocked} imageFilename={currentId+'-fiche-etf.png'} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
+        <Button type="button" variant="secondary" disabled={blocked} onClick={copyCurrent}>{copied ? '✅ Copié !' : '📋 Copier le texte'}</Button>
+        <Button type="button" onClick={() => generateSummaryImage(true)} disabled={blocked || imageBusy}>{imageBusy ? 'Création de l’image…' : 'Télécharger l’image'}</Button>
+        <ActionMenu><Button type="button" variant="secondary" onClick={() => generateSummaryImage()} disabled={blocked || imageBusy}>🖼️ Image récapitulative</Button>
         </ActionMenu>
       </>}>
         <section className="es-preparation tool-settings" aria-labelledby="es-preparation-title">
@@ -301,27 +280,36 @@ function EtfWorkspace({ search }) {
             <div className="es-select-shell">
               <AssetPicker id="es-etf-select" className="es-select" label="Choisir un ETF" items={options} value={currentId} onChange={selectETF} selectOnGroupChange />
             </div>
-            <label>Devise des performances <ChoicePicker aria-label="Devise des performances" value={effectiveCurrency} onChange={e => setCurrency(e.target.value)}><option value="native">Devise d’origine</option>{currencies.map(c => <option key={c} value={c}>{c === 'EUR' ? 'Euros (EUR)' : 'Dollars (USD)'}</option>)}</ChoicePicker></label>
+            <label className="es-listing">Cotation
+              <ChoicePicker key={currentId} aria-label="Cotation" value={places.findIndex(x=>x.ticker===listing?.ticker && x.mic===listing?.mic && x.currency===listing?.currency)}
+                onChange={event=>{ setPlace({id:currentId,index:Number(event.target.value)}) }}>
+                {places.map((x,index)=><option key={index} value={index}>{x.ticker} · {x.exchange} · {x.currency}</option>)}
+              </ChoicePicker>
+            </label>
+            <label>Devise des performances <ChoicePicker aria-label="Devise des performances" value={effectiveCurrency} onChange={e => { if(e.target.value!==effectiveCurrency) selectedRef.current=null; setCurrency(e.target.value) }}><option value="native">Devise d’origine</option>{currencies.map(c => <option key={c} value={c}>{c === 'EUR' ? 'Euros (EUR)' : 'Dollars (USD)'}</option>)}</ChoicePicker></label>
             <Button type="button" variant="secondary" onClick={pickRandom}>🔄 ETF aléatoire</Button>
             <AssetToolLinks isin={currentEtf.isin} exclude="sheet" />
             {performanceHref && <Button as={Link} to={performanceHref} variant="secondary">Voir sa performance</Button>}
           </div>
+          {!blocked && <p className="es-date">{model.note}</p>}
+          {reviewNote}
           <SupportAlternatives key={currentId} etf={currentEtf} onSelect={selectETF} />
           {imageError && <p role="alert" className="es-disclaimer">{imageError}</p>}
         </section>
         <section className="tool-preview" aria-label="Publication ETF">
           <div className="es-preview-heading"><h2>Aperçu de la publication</h2></div>
-          <article className="es-card">
+          {blocked ? <p role="alert">{model.blocked}</p> : <article className="es-card" data-isin={currentEtf.isin} data-currency={effectiveCurrency}>
+            <p className="es-date">{model.note}</p>
+            {reviewNote}
             <div className="es-post-text">{postText}</div>
-            <EtfDetails key={currentId} etf={currentEtf} />
-          </article>
-          <p className="es-disclaimer" style={{ marginTop: 16 }}>{historical || aumExpired
-            ? [historical && 'Performances historiques uniquement. Vérification du calendrier en attente.', aumExpired && 'Encours en attente de vérification.'].filter(Boolean).join(' ')
-            : 'Données actualisées automatiquement, sans cotation en temps réel.'}</p>
+            <p>{Array.from(postText).length.toLocaleString('fr-FR')} caractères · Publication longue</p>
+            <EtfDetails key={exportKey} model={model} />
+          </article>}
+          <p className="es-disclaimer" style={{ marginTop: 16 }}>Vérifiez les sources et la date d’arrêté avant de publier.</p>
         </section>
       </ToolWorkspace>
 
-      {lightbox && <Lightbox currentPreview={currentPreview} {...lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox?.exportKey === exportKey && <Lightbox currentDay={currentDay} {...lightbox} onClose={() => setLightbox(null)} />}
     </div>
   )
 }

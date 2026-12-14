@@ -95,3 +95,5 @@
   .es-preparation { padding: 16px; }
   .es-preparation .es-select-shell { flex: 0 1 auto; }
 }
+.es-listing { display:grid; gap:6px; min-width:0; width:100%; }
+.es-fv {white-space:pre-line;overflow-wrap:anywhere}

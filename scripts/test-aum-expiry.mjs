@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { currentAum, sheetClock } from '../src/pages/etf-sheets/sheetClock.js'
+import { currentAum } from '../src/pages/etf-sheets/sheetClock.js'
 import policy from '../src/data/freshness-policy.json' with { type: 'json' }
 import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
 
@@ -12,13 +12,14 @@ assert(Number.isFinite(end))
 for (const offset of [-1, 0, 1]) {
   const now = new Date(end + offset)
   assert.equal(currentAum(aum, now), offset < 0)
-  assert.equal(sheetClock({aumProof:aum}, null, now).aumExpired, offset >= 0)
-  assert.equal(sheetClock({}, null, now).aumExpired, true)
   assert(!currentAum({...aum, checkedAt:undefined}, now))
 }
 // Independent positive control on a real, later proof, never redate Battery.
 const later = AUTOMATED_ETF.IE00BZ048462.aum
 const checked = new Date(later.checkedAt)
 assert(currentAum(later, checked))
-assert(!sheetClock({aumProof:later}, null, checked).aumExpired)
 assert(!currentAum(later, new Date(+checked - day)))
+assert(!currentAum({...later, amount:0},checked))
+assert(!currentAum({...later, currency:undefined},checked))
+assert(!currentAum({...later, scope:undefined},checked))
+assert(!currentAum(null,checked))
