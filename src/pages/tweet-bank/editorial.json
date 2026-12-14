@@ -203,6 +203,7 @@
     "proposal": "12 000 $ à investir d’un coup ou 1 000 $ par mois ? J’ai refait le calcul sur le S&P 500, année par année, de 2016 à 2025 👇\n\nSur ces dix années, le versement unique finit devant huit fois.\n\nLes deux années où j’aurais mieux fait d’étaler mes achats ?\n\n2020 → 14 452 $ en DCA contre 14 208 $ d’un coup.\n2022 → 11 259 $ contre 9 827 $.\n\nEt en 2018, malgré la baisse sur l’année, le versement unique finit devant. 11 474 $ contre 11 062 $.\n\nChaque année, je repars avec 12 000 $ disponibles. J’utilise la clôture du dernier jour de Bourse de décembre pour le versement unique et celle du mois précédent pour chacun des douze achats. Bilan fin décembre.\n\nS&P 500 Total Return en dollars, dividendes bruts réinvestis, cash en attente non rémunéré, hors frais et fiscalité. Montants arrondis.\n\nDix années, ça ne dit pas qui gagnera la prochaine.\n\n⚠️ Pas un conseil financier.",
     "holdOriginal": true,
     "references": [
+      "S&P 500 Total Return USD · ^SP500TR · src/data/automated-monthly.json · contrôle du 13/12/2026",
       "Calcul du 14/12/2026 sur les hypothèses indiquées"
     ]
   },
@@ -671,7 +672,10 @@
     "hash": "3aa3732cc531a89ae99e8bce56ba4c3a696c421b77e109560328050e16a9ead5",
     "decision": "A",
     "reason": "Les deux échéances en euros sur l’année civile 2022 rendent le risque tangible. Les revenus, frais et différences de pays sont déjà précisés.",
-    "reserve": "Rendements historiques de deux fonds précis, parts iShares contrôlées le 14/12/2026."
+    "reserve": "Rendements historiques de deux fonds précis, parts iShares contrôlées le 14/12/2026.",
+    "references": [
+      "https://www.ishares.com/gls-download/literature/fact-sheet/iege-ishares-govt-bond-0-1yr-ucits-etf-fund-fact-sheet-en-gb.pdf"
+    ]
   },
   {
     "id": "pedagogy:em-dette-dollar-local",
