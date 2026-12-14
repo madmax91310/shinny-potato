@@ -76,3 +76,22 @@ assert.match(buildTweet({ ...result, assets: [reference, { ...assets[1], instrum
 assert.match(buildTweet(result, 'Ma sélection'), /en EUR/)
 assert(!buildTweet({ ...result, assets: [assets[1], assets[2]] }, 'Ma sélection').includes('ETF Référence'))
 console.log('Temporary selections: source immutability, stable colours, exact drafts, stale snapshots, selected filenames, dynamic hooks and currency passed.')
+
+// Distinct returns can share a rounded figure even beside a genuine tie.
+assert.deepEqual(columns[0].rows.map(r => r.percent), Array(3).fill('≈ +10,00 %'))
+assert.deepEqual(columns[1].rows.map(r => r.percent), ['+2,0 %', '−4,0 %', '−4,0 %'])
+const single = members => buildRanking(members, { mode: 'year', startYear: 2018 })
+const losses = single([-3.21, -3.24, -4, .001, -.001].map((rate, i) => make(String(i), { 2018: rate })))
+assert.deepEqual(annualRankingColumns(losses)[0].rows.map(r => r.percent),
+  ['+< 0,01 %', '−< 0,01 %', '−3,21 %', '−3,24 %', '−4,0 %'])
+const closeText = buildTweet(single(assets), 'Duel')
+assert.equal(closeText.match(/≈ \+10,0 %/g).length, 3)
+assert.match(closeText, /valeurs liquidatives officielles · revenus réinvestis/)
+assert.doesNotMatch(closeText, /Calendriers NAV/)
+const longName = 'Un fonds au libellé complet particulièrement long'
+const twins = assets.slice(0, 2).map(asset => ({ ...asset, label: longName, shortLabel: 'Court' }))
+const duel = single([...twins, reference].map((asset, i) => ({ ...asset, id: String(i) })))
+const duelText = buildTweet(duel, 'Duel')
+for (const row of annualRankingColumns(duel)[0].rows) assert(duelText.includes(row.label + ' : '))
+assert(duelText.includes(longName + ' (0)'))
+assert(duelText.includes('ETF Référence : '))

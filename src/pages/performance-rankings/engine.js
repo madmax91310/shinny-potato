@@ -155,6 +155,31 @@ function tweetUniverse(result, title) {
   const qualifiers = { 'Marchés mondiaux': 'mondiaux', 'Marchés européens': 'européens', 'Facteurs mondiaux': 'factoriels mondiaux', 'Secteurs européens': 'sectoriels européens', 'Secteurs mondiaux': 'sectoriels mondiaux', 'Thématiques': 'thématiques', 'Stratégies dividendes': 'à dividendes', 'Obligations': 'obligataires' }
   return `${kinds}${qualifiers[title] ? ` ${qualifiers[title]}` : ''}`
 }
+
+export function rankingLabels(assets) {
+  const names = assets.map(asset => asset.shortLabel ?? asset.label)
+  const expanded = assets.map((asset, i) =>
+    !asset.benchmark && names.some((name, j) => i !== j && name === names[i]))
+  const labels = assets.map((asset, i) => expanded[i] ? asset.label ?? names[i] : names[i])
+  return labels.map((label, i) => {
+    if (!expanded[i] || !labels.some((other, j) => i !== j && other === label)) return label
+    const { isin, id } = assets[i]
+    const uniqueIsin = isin && !assets.some((other, j) => i !== j && other.isin === isin)
+    return `${label} (${uniqueIsin ? isin : id})`
+  })
+}
+
+// Compare only within this column (or the overall publication), before adding any marker.
+export function displayPercents(rows, format, refine) {
+  const values = rows.map(row => format(row.value))
+  const ambiguous = (labels, i) => rows.some((other, j) =>
+    other.value !== rows[i].value && labels[j] === labels[i])
+  const precise = refine
+    ? values.map((value, i) => ambiguous(values, i) ? refine(rows[i].value) : value)
+    : values
+  return precise.map((value, i) => ambiguous(precise, i) ? `≈ ${value}` : value)
+}
+
 export function buildTweet(result, title) {
   const { rows, annualized } = publicationRanking(result)
   const fullYears = result.start.endsWith('-12') && result.end.endsWith('-12')
@@ -166,7 +191,9 @@ export function buildTweet(result, title) {
   // classement continue de comparer les valeurs non arrondies, sans changement.
   const publicationPercent = value => value !== 0 && Math.abs(value) < 0.01
     ? `${value < 0 ? 'baisse' : 'hausse'} de moins de 0,01 %` : formatPercent(value)
-  const lines = rows.map(r => `${badges[r.rank - 1]} ${r.label} : ${publicationPercent(r.value)}${annualized ? '/an' : ''}`)
+  const labels = rankingLabels(result.assets)
+  const percents = displayPercents(rows, publicationPercent)
+  const lines = rows.map((r, i) => `${badges[r.rank - 1]} ${labels[r.order]} : ${percents[i]}${annualized ? '/an' : ''}`)
   const benchmark = result.assets.find(a => a.benchmark)
   const participants = result.assets.filter(a => !a.benchmark)
   const stocks = participants.every(a => a.instrumentType === 'EQUITY' || (!a.isin && a.basis === 'adjusted'))
@@ -179,7 +206,11 @@ export function buildTweet(result, title) {
   const hook = benchmark
     ? `${confrontation} l’${benchmark.shortLabel.replace(/ \(réf\.\)$/, '')} ${period}${currency} ? 👇`
     : `Parmi ${tweetUniverse(result, title)}, ${feminine ? 'laquelle' : 'lequel'} a le mieux performé ${period}${currency} ? 👇`
-  return `${hook}\n\n${lines.join('\n')}\n\n${basisLabel(result.coverage.basis)}.\n\nLe détail année par année dans l’image 👇\n\n💬 ${feminine ? 'Tu détiens l’une de ces actions ?' : 'Tu es exposé à l’un d’entre eux ?'}\n\nPas un conseil financier.`
+  const basis = result.coverage.basis === 'fund-nav'
+    ? 'Performances calculées à partir des valeurs liquidatives officielles · revenus réinvestis'
+    : basisLabel(result.coverage.basis)
+  const caption = annualColumns(result).length === 1 ? 'Le classement en image 👇' : 'Le détail année par année dans l’image 👇'
+  return `${hook}\n\n${lines.join('\n')}\n\n${basis}.\n\n${caption}\n\n💬 ${feminine ? 'Tu détiens l’une de ces actions ?' : 'Tu es exposé à l’un d’entre eux ?'}\n\nPas un conseil financier.`
 }
 
 export function rebalanceLabel(value) { return ({ none: 'Sans rééquilibrage', annual: 'Rééquilibrage en décembre', monthly: 'Rééquilibrage chaque mois' })[value] }

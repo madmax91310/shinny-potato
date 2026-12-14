@@ -196,7 +196,7 @@ export function renderAnnualRankingImage(result, regularity) {
         const color = contrastText(row.color), cx = x + l.cellWidth / 2
         const lines = annualNameLines(ctx, row.label, w - 24)
         lines.rows.forEach((line, i) => text(ctx, line, cx, y + 18 + lines.size / 2 + i * (lines.size + 3), lines.size, color, 'center', false, 700))
-        fit(ctx, annualImagePercent(row.value), cx, y + l.rowHeight - 49, 43, w - 24, color, 'center', 700)
+        fit(ctx, row.percent, cx, y + l.rowHeight - 49, 43, w - 24, color, 'center', 700)
         if (row.tied) text(ctx, `${row.rank} ex æquo`, cx, y + l.rowHeight - 19, 17, color, 'center', false, 500)
       })
     })
