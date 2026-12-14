@@ -11,7 +11,13 @@ ELIGIBLE = 'https://www.fortuneo.fr/bourse/freetrade-amundi/etf'
 
 
 def rich(value):
-    model=json.loads(value['rich'])
+    # Gatsby migrated the same Contentful document from rich to raw.
+    parts = [value[k] for k in ('rich','raw') if k in value]
+    if not parts or not all(isinstance(part,str) for part in parts):
+        raise ValueError('Missing Fortuneo rich text')
+    model=json.loads(parts[0])
+    if any(json.loads(part) != model for part in parts[1:]):
+        raise ValueError('Contradictory Fortuneo document encodings')
     references=[];links=[]
     def visit(node):
         kind=node.get('nodeType')

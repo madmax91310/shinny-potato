@@ -34,7 +34,7 @@ for(let step=0;step<6;step++){
     pea:{...d.pea,checkedAt},periods:{EUR:{...d.periods.EUR,checkedAt,asOf,values:[step,-step,step+1]}}}
   const run=(diff={})=>publication(etf,etf.listing,today,{...fresh,...diff})
   const m=run()
-  assert(!m.blocked && m.long.includes(asOf.split('-').reverse().join('/')))
+  assert(!m.blocked && m.note.includes(asOf.split('-').reverse().join('/')))
   assert.deepEqual(run(),m)
   assert(run({fee:fresh.fee+1}).blocked)
   assert(run({periods:{EUR:{...fresh.periods.EUR,values:'changed schema'}}}).blocked)
@@ -46,7 +46,8 @@ for(let step=0;step<6;step++){
     assert.equal(Boolean(run({checkedAt:ago(n)}).blocked),n>93)
     assert.equal(Boolean(run({listings:fresh.listings.map(l=>({...l,checkedAt:ago(n)}))}).blocked),n>93)
     const result=run({pea:{...fresh.pea,checkedAt:ago(n)}})
-    assert.equal(result.long.includes('🏦'),n<=93)
+    if(n>93) assert.doesNotMatch(result.long.replace(etf.name,""),/\bPEA\b/)
+    assert.equal(result.long.includes('🏦 PEA :'),n<=93)
   }
   for(const n of [7,8]) assert.equal(Boolean(run({aum:{...d.aum,checkedAt:ago(n),asOf:ago(10)}}).assets),n<=7)
   for(const n of [62,63]){

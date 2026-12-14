@@ -1,13 +1,22 @@
+import monthlyCopy from './monthly-copy.json' with { type: 'json' };
+
 // Un récit : accroche, déroulement, fin. Pas de question ou de morale imposée.
 // Les sources restent consultables dans les précisions de la fiche.
 
 export function buildTweetText(fact) {
   if (typeof fact.text === 'string') return fact.text;
+  // L’habillage est local à cette page. Les mesures restent calculées à chaque génération.
+  const copy = fact.kind === 'measured-reference' ? monthlyCopy[fact.id] : undefined;
   const lines = [
+    ...(copy ? [copy.intro, ""] : []),
     fact.hook,
     "",
-    fact.context,
+    // Élision locale des mois, sans modifier la série ni sa notice partagée.
+    fact.kind === 'measured-reference'
+      ? fact.context.replace(/\bde (avril|août|octobre)\b/g, 'd’$1')
+      : fact.context,
     "",
+    ...(copy ? [copy.comment, ""] : []),
     ...(fact.twist ? [fact.twist, ""] : []),
     ...(fact.methodNote && !fact.methodInDetails ? ["", fact.methodNote] : []),
     ...(fact.question ? ["", fact.question] : []),

@@ -905,12 +905,12 @@ async function testFactsheetTweets(page) {
     const sectorLines = sectors.map(([name, value]) => {
       const digits = Number.isInteger(value) ? 0 : 2;
       const weight = value > 0 && value < .005 ? '< 0,01' : value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-      return `${sectorLabel(name)} : ${weight} %`;
+      return `• ${sectorLabel(name)} : ${weight} %`;
     });
     const checks = {
       constituents: tweet.includes((SHEETS[index].constituents ?? SHEETS[index].indexFacts.targetConstituents).toLocaleString('fr-FR')),
       annualReturns: tweet.includes(latestSheetYear(SHEETS[index])),
-      sectors: !sectors.length || tweet.includes([sectors.length === 1 ? '🏢 Secteur' : '🏢 Les principaux secteurs', ...sectorLines].join('\n')),
+      sectors: !sectors.length || tweet.includes([sectors.length === 1 ? '🏢 Secteur' : '🏢 Les principaux secteurs', '', ...sectorLines].join('\n')),
       validText: !/undefined|NaN/.test(tweet),
       sources: (await page.locator('.fs-sources a').count()) >= 1,
       exactStory: tweet === buildFactsheetTweet(SHEETS[index], getIndexConcentration(SHEETS[index].id)),

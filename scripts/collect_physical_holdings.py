@@ -10,7 +10,6 @@ import re
 import time
 from urllib.parse import urljoin, urlsplit
 from urllib.parse import urlencode
-from bs4 import BeautifulSoup
 from issuer_documents import download, document_date, public_page
 from holdings_reconciliation import HoldingsSourceError
 
@@ -60,6 +59,7 @@ def observation(rows, stamp, url, raw, allow_unidentified=False, **extra):
 
 
 def globalx_page(page, share):
+    from bs4 import BeautifulSoup
     from collect_public_issuer import Page
     tokens = Page(page).tokens
     block = '\n'.join(tokens)
@@ -280,7 +280,14 @@ def amundi_composition(data, share, now):
     count = composition['totalNumberOfInstruments']
     if type(count) is not int or count != len(entries) or not 11 <= count <= 15000:
         raise ValueError('Truncated Amundi complete portfolio')
-    stamp = document_date(facts['POSITION_AS_OF_DATE'], now)
+    # Some exact shares omit the header. Require an official date on EVERY
+    # position (including cash), and unanimity with any supplied header.
+    def position_date(value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('Missing Amundi position date')
+        return document_date(value, now)
+
+    stamp = position_date(facts['POSITION_AS_OF_DATE']) if 'POSITION_AS_OF_DATE' in facts else None
     rows, excluded, total = [], {}, 0
     for entry in entries:
         item = entry['compositionCharacteristics']
@@ -291,7 +298,10 @@ def amundi_composition(data, share, now):
         minimum = -1 if kind == 'CASH' else -.01
         if weight != finite_weight(item['weight']) or not minimum <= weight <= 1:
             raise ValueError('Inconsistent Amundi weight')
-        if document_date(item['date'], now) != stamp:
+        date = position_date(item.get('date'))
+        if stamp is None:
+            stamp = date
+        if date != stamp:
             raise ValueError('Mixed-date Amundi portfolio')
         total += weight
         if kind in ('CASH', 'FUTURE', 'ETF', 'RIGHT'):
@@ -305,15 +315,22 @@ def amundi_composition(data, share, now):
     return checked_rows(rows, 11), stamp, excluded
 
 
-def collect_amundi(share, now):
-    from collect_amundi_etf import request_payload, fetch_api, API
+def amundi_payload(share, now):
+    from collect_amundi_etf import request_payload
     payload = request_payload([share], now)
     payload['composition'] = {'compositionFields': [
         'date', 'type', 'bbg', 'isin', 'name', 'weight', 'quantity', 'currency', 'sector', 'country', 'countryOfRisk']}
-    body = fetch_api(payload)
+    return payload
+
+
+def collect_amundi(share, now):
+    from collect_amundi_etf import fetch_api, API
+    body = fetch_api(amundi_payload(share, now))
     source_proof(share, 'amundi', body)
     rows, stamp, excluded = amundi_composition(body, share, now)
     return observation(rows, stamp, API, json.dumps(body, sort_keys=True),
+                       positionDateSource=('header-and-all-positions' if 'POSITION_AS_OF_DATE'
+                                           in body['products'][0]['characteristics'] else 'all-positions'),
                        excludedWeightPctByType=excluded)
 
 
@@ -396,6 +413,24 @@ def vanguard_pages(pages, share, now):
     return checked_rows(list(aggregated.values()), 11), dates.pop(), excluded
 
 
+def vanguard_structure(pages):
+    # Compare transport and content separately without publishing cursors or
+    # dropping any source attribute, repeated position or page from the proof.
+    clean = json.loads(json.dumps(pages))
+    batches = []
+    for page in clean:
+        block = page['data']['borHoldings'][0]['holdings']
+        block.pop('lastItemKey', None)
+        batches.append([digest(json.dumps(item, sort_keys=True)) for item in block['items']])
+    without_cursor = digest(json.dumps(clean, sort_keys=True))
+    for page in clean:
+        del page['data']['borHoldings'][0]['holdings']['items']
+    return dict(withoutCursorSha256=without_cursor, metadataSha256=digest(json.dumps(clean, sort_keys=True)),
+                orderedRowsSha256=digest(json.dumps(batches)),
+                unorderedRowsSha256=digest(json.dumps(sorted(row for batch in batches for row in batch))),
+                pageSizes=[len(batch) for batch in batches])
+
+
 def collect_vanguard(share, now):
     from collect_vanguard_etf import fetch_query, API
     pages, cursor, seen = [], None, set()
@@ -411,7 +446,8 @@ def collect_vanguard(share, now):
         seen.add(cursor)
     rows, stamp, excluded = vanguard_pages(pages, share, now)
     return observation(rows, stamp, API, json.dumps(pages, sort_keys=True),
-                       excludedWeightPctByType=excluded, pageCount=len(pages))
+                       excludedWeightPctByType=excluded, pageCount=len(pages),
+                       sourceStructure=vanguard_structure(pages))
 
 
 def invesco_composition(body, now):
@@ -470,6 +506,7 @@ def collect_invesco(share, now):
 
 
 def vaneck_url(page, share):
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(page, 'html.parser')
     identities = {tag.get('data-value') for tag in soup.select('[data-value]')
                   if ISIN.fullmatch(tag.get('data-value', ''))}
@@ -564,8 +601,16 @@ def collect_jpm(share, now):
     from jpm_holdings import collect
     return collect(share,now)
 
-from collect_topix_holdings import collect as collect_topix
-from collect_wisdomtree_holdings import collect as collect_wisdomtree
+
+def collect_topix(share, now):
+    from collect_topix_holdings import collect
+    return collect(share, now)
+
+
+def collect_wisdomtree(share, now):
+    from collect_wisdomtree_holdings import collect
+    return collect(share, now)
+
 from invesco_economic_index import collect as collect_economic_index
 
 COLLECTORS = {'invesco-economic-index':collect_economic_index,'wisdomtree-complete':collect_wisdomtree,'jpx-topix':collect_topix,'jpm-complete':collect_jpm,'hsbc-complete':collect_hsbc,'globalx-complete': collect_globalx, 'avantis-complete': collect_avantis,

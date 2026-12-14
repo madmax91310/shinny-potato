@@ -408,3 +408,51 @@ class BatteryAumIsolation(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class PairedAum(unittest.TestCase):
+ def test_verified_api_replay_is_not_rounded_html(self):
+  field=dict(sourceUrl='https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WTAI%20LN&isoCode=en-GB',
+             checkedAt='2026-12-12',asOf='2026-12-10',rankClassificationID=6,sha256='a'*64)
+  for digest in ['a'*64,'b'*64]:
+   entry=dict(field,checkedAt='2026-12-14',sha256=digest)
+   row=dict(isin='IE00BDVPNG13',record=dict(countries=entry))
+   publication.prefer_precise_rankings(row,dict(countries=field))
+   self.assertEqual(row['record']['countries'],entry if digest==field['sha256'] else field)
+
+ def test_unilateral_control_or_different_observation_cannot_publish(self):
+  from issuer_routes import ROUTES
+  share = dict(isin='IE00BKLF1R75',sourceUrl='https://example.test/issuer')
+  day=dt.datetime(2026,12,14,tzinfo=dt.timezone.utc)
+  proof=dict(amount=1,currency='USD',scope='fund',asOf='2026-12-14')
+  page=dict(proof,sourceUrl=share['sourceUrl'],sha256='a'*64,checkedAt='2026-12-14')
+  other=dict(proof,sourceUrl=ROUTES['wisdomtree']['fundDirectory'],sha256='b'*64)
+  for change in ({'amount':2},{'scope':'share-class'},{'asOf':'2026-12-13'},
+                 {'sha256':None},{'currency':'EUR'},{'sourceUrl':share['sourceUrl']}):
+   with self.assertRaises(ValueError):
+    publication.verify_aum_pair({'aum':dict(page,directoryProof={**other,**change})},{},share,day)
+  with self.assertRaises(ValueError):publication.verify_aum_pair({'aum':page},{},share,day)
+  publication.verify_aum_pair({'aum':dict(page,directoryProof=other)},{},share,day)
+
+ def test_isolation_requires_unchanged_aum_and_allocation_and_verified_pdf(self):
+  from issuer_routes import ROUTES
+  isin='IE00BKLF1R75'
+  pdf='https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/'+isin
+  url=ROUTES['wisdomtree']['fundDirectory']
+  share=dict(isin=isin,factsheetUrl=pdf)
+  day=dt.datetime(2026,12,14,tzinfo=dt.timezone.utc)
+  old=json.loads(gzip.decompress((ROOT/'scripts/fixtures/exposure-expansion-20261122.json.gz').read_bytes()))['baseline'][isin]
+  row=dict(isin=isin,record=copy.deepcopy(old),
+           sourceAttempts=[dict(url=pdf,status='validated'),dict(url=url,status='quarantined',fields=['aum'],directory={'sha256':'a'*64})],
+           collectionErrors=[dict(field='aum',phase='validation',url=url,retainedPrimary=False)]+[
+            dict(field=k,phase='validation',networkAttempted=True,reason='Missing/duplicate rankings security identifiers')
+            for k in publication.RANKINGS])
+  row['record'].update(sourceUrl=pdf,performance={**old['performance'],'sourceUrl':pdf,'checkedAt':'2026-12-14'})
+  outcome=dict(operationAttempted=True,status='failed',field='aum, countries, holdings, sectors')
+  self.assertTrue(publication.isolated_pdf(row,outcome,share,day,old))
+  for change in (lambda r:r['record']['aum'].update(amount=0),lambda r:r['record']['holdings'].update(rows=[]),
+                 lambda r:r['sourceAttempts'].clear(),lambda r:r['record']['performance'].update(years={}),
+                 lambda r:r['record']['performance'].update(sourceUrl=url),lambda r:r['collectionErrors'].pop()):
+   changed=copy.deepcopy(row)
+   change(changed)
+   self.assertFalse(publication.isolated_pdf(changed,outcome,share,day,old))

@@ -1,3 +1,4 @@
+import { resolveAnniversaryLevel } from '../../data/anniversary-levels.js'
 import { currencySymbol } from '../../lib/investment-series.js'
 import { downloadPublicationBlob } from '../../design-system/downloadBlob.js'
 import { anniversaryRecords } from './data/anniversaryHistory.js'
@@ -48,6 +49,12 @@ function panel(ctx, snap, images, { x = 0, scale = 1, period = true, yearsBack }
   ctx.restore()
 }
 
+function requireCurrent(item, a, b) {
+  const pair = item.mode === MODES.COMPARATIF
+  if (!resolveAnniversaryLevel(pair ? item.assetIdA : item.assetId, a) ||
+      (pair && !resolveAnniversaryLevel(item.assetIdB, b))) throw new Error('Observation expirée')
+}
+
 export async function renderAnniversaryImage(item, currentRaw, currentRawB = '') {
   const comparative = item.mode === MODES.COMPARATIF
   await Promise.all((comparative ? [item.assetIdA,item.assetIdB] : [item.assetId]).map(id=>anniversaryRecords.load(id)))
@@ -68,6 +75,7 @@ export async function renderAnniversaryImage(item, currentRaw, currentRawB = '')
   if (comparative) posterRule(ctx,1200,150,1200,1400)
   posterText(ctx,'ÉPARGNANT LIBRE',canvas.width/2,53 * scale,48 * scale,{width:canvas.width-200,spacing:8 * scale,weight:400,relief:false})
   if (comparative) posterText(ctx,`EN ${item.yearsBack} AN${item.yearsBack > 1 ? 'S' : ''}`,canvas.width/2,1500 * scale,100 * scale,{spacing:3,width:1000})
+  requireCurrent(item,currentRaw,currentRawB)
   return canvas
 }
 
@@ -75,5 +83,6 @@ export async function downloadAnniversaryImage(item, currentRaw, currentRawB) {
   const canvas = await renderAnniversaryImage(item,currentRaw,currentRawB)
   const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'))
   if (!blob) throw new Error('Export PNG impossible')
+  requireCurrent(item,currentRaw,currentRawB)
   downloadPublicationBlob(blob, `il-y-a-${item.yearsBack}-ans-${item.mode === MODES.COMPARATIF ? `${item.assetIdA}-${item.assetIdB}` : item.assetId}.png`)
 }

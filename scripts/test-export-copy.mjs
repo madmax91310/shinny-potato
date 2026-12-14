@@ -32,16 +32,16 @@ try {
     const check = async (name, render, validate = () => true) => {
       words = []
       const result = await render()
+      if(name.startsWith('lexique-') && (result.width!==1080 || result.height!==1350)) throw new Error(name)
       const png = typeof result === 'string' ? result : result.toDataURL('image/png')
       const text = words.join('\n')
       if (!validate(words, text)) throw new Error(`${name}: unexpected export copy\n${text}`)
-      // Le DCA approuvé est un raster complet : sa signature est déjà dans les pixels.
       const branded = words.filter(word => /[ée]pargnant.?libre/i.test(word))
       if (name.startsWith('investment-')) {
         // The approved obsidian export keeps exactly one brand signature.
         if (branded.length !== 1 || words.includes('ÉPARGNANT LIBRE')
           || words.filter(word => word === 'Épargnant Libre').length !== 1) throw new Error(`${name}: expected no masthead and one signature`)
-      } else if (name !== 'lexique-dca' && branded.length !== 1) throw new Error(`${name}: signature must appear once`)
+      } else if (branded.length !== 1) throw new Error(`${name}: signature must appear once`)
       await window.saveExportCopy({ name, text, png: !name.startsWith('etf-') || records.length === 0 ? png : null })
       records.push(name)
     }
@@ -70,14 +70,13 @@ try {
     })
     const { DEFAULT_THEMES: THEMES } = await module('data/etf-themes.js')
     const { renderComparatifEtfImage } = await module('pages/tweet-midi/comparatifEtfImage.js')
-    const { TERMES } = await module('data/financial-lexicon.js')
+    const { notions: TERMES } = await module('pages/tweet-midi/data/ficheLexiqueCatalogue.js')
     const { renderFicheLexiqueImage, getLexiqueVisual, LEXIQUE_VISUALS } = await module('pages/tweet-midi/ficheLexiqueImage.js')
     if (Object.keys(LEXIQUE_VISUALS).length !== TERMES.length) throw new Error('Incomplete lexicon artwork')
     for (const terme of TERMES) {
       const visual = getLexiqueVisual(terme.id)
       await check(`lexique-${terme.id}`, () => renderFicheLexiqueImage({ termeId: terme.id }), (words, text) =>
-        terme.id === 'dca' || (words.includes(visual.title) && words.includes(visual.subtitle) &&
-          words.filter(word => word === 'Pas un conseil financier').length === 1 && !/FICHE LEXIQUE|Exemple fictif|undefined/.test(text)))
+        words.at(-1) === 'Épargnant Libre' && words.slice(0,-1).join(' ') === visual.title)
     }
     for (const theme of THEMES) await check(`compare-${theme.id}`, () => renderComparatifEtfImage(theme), (words, text) => !text.includes('COMPARATIF') && !/, CTO/.test(text) )
     const { DUELS } = await module('pages/portfolio-duels/data.js')

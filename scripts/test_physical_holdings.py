@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 from holdings_reconciliation import HoldingsSourceError
 from collect_physical_holdings import (
-    amundi_composition, checked_rows, collect_globalx, collect_invesco, globalx_csv, invesco_composition, vanguard_pages, vaneck_composition, vaneck_url)
+    amundi_composition, checked_rows, collect_globalx, collect_invesco, globalx_csv, invesco_composition, vanguard_pages, vanguard_structure, vaneck_composition, vaneck_url)
 
 NOW = dt.datetime(2026, 10, 20, tzinfo=dt.timezone.utc)
 SHARE = dict(isin='IE00BK5BQT80', currency='USD', productCode=9679)
@@ -203,6 +203,125 @@ class PhysicalHoldingsTest(unittest.TestCase):
         self.assertAlmostEqual(sum(r['weightPct'] for r in rows), 99.801)
         with self.assertRaises(ValueError):
             globalx_csv(raw.replace(b'OTHER PAYABLE & RECEIVABLES', b'UNKNOWN ASSET'), NOW)
+
+    def test_acwi_same_workbook_and_two_same_day_allocations(self):
+        from collect_dca_complete_holdings import dated_acwi_allocations, ACWI_ALTERNATE
+        from unittest.mock import Mock
+        share = dict(isin='IE00B44Z5B48', currency='USD')
+        link = '<link rel="alternate" hreflang="en-CH" href="' + ACWI_ALTERNATE + '">'
+        def fields(stamp):
+            return dict(index='MSCI ACWI (All Country World Index) Index', distribution='Accumulation',
+                        countries=dict(asOf=stamp, basis='fund', rows=[1]),
+                        sectors=dict(asOf=stamp, basis='fund', rows=[2]))
+        original = dict(asOf='2026-10-16', complete=True, identitySourceUrl='primary',
+                        identitySha256='original', sourceUrl='https://www.ssga.com/f.xlsx')
+        for case in ('match','missing','other-book','index','sector-date','basis','timeout','wrong-share',
+                     'no-link','current','contradiction'):
+            book = original.copy()
+            alt = fields(book['asOf'])
+            primary = fields('2026-10-15')
+            fetch = Mock(return_value='alternate')
+            path = '/f.xlsx'
+            if case == 'missing': del alt['countries']
+            if case == 'other-book': path = '/other.xlsx'
+            if case == 'index': alt['index'] += ' IMI'
+            if case == 'sector-date': alt['sectors']['asOf'] = '2026-10-15'
+            if case == 'basis': alt['countries']['basis'] = 'index'
+            if case == 'timeout': fetch.side_effect = TimeoutError()
+            if case == 'current': primary = fields(book['asOf'])
+            if case == 'contradiction': primary['countries']['asOf'] = '2026-10-17'
+            with self.subTest(case=case), patch('collect_ssga_etf.parse_page', return_value=(alt, path)), \
+                    patch('collect_ssga_etf.Inputs') as inputs, \
+                    patch('collect_dca_complete_holdings.physical_ssga_page', return_value=True):
+                inputs.return_value.data = {'fund-quick-info': {'attrs': {'fund-assetclass-en': {'value': 'Equity'}}}}
+                dated_acwi_allocations(book, SHARE if case == 'wrong-share' else share,
+                                       '' if case == 'no-link' else link, primary, NOW, fetch)
+                if case == 'match':
+                    self.assertEqual(book['identitySourceUrl'], ACWI_ALTERNATE)
+                    for key in ('countries', 'sectors'):
+                        self.assertEqual(book['compositionFacts'][key]['sha256'], book['identitySha256'])
+                else:
+                    self.assertNotIn('compositionFacts', book)
+                    self.assertEqual(book['identitySha256'], 'original')
+                self.assertEqual(fetch.call_count, int(case not in ('wrong-share','no-link','current','contradiction')))
+
+    def test_acwi_imi_requires_its_own_link_and_accumulating_class(self):
+        from collect_dca_complete_holdings import dated_acwi_allocations, ACWI_IMI_ALTERNATE
+        from unittest.mock import Mock
+        link = f'<link rel="alternate" hreflang="en-IT" href="{ACWI_IMI_ALTERNATE}">'
+        share = dict(isin='IE00B3YLTY66', currency='USD')
+        primary = dict(index='MSCI ACWI IMI (All Country World Investable Market Index) Index',
+                       distribution='Thesaurierend', countries=dict(asOf='2026-10-15', rows=[1]),
+                       sectors=dict(asOf='2026-10-15', rows=[2]))
+        for case in ('match', 'other-language', 'distributing', 'old-sector', 'other-index'):
+            book = dict(asOf='2026-10-16', complete=True, identitySourceUrl='primary',
+                        identitySha256='original', sourceUrl='https://www.ssga.com/imi.xlsx')
+            alt = dict(index=primary['index'], distribution='Accumulation',
+                       countries=dict(asOf=book['asOf'], basis='fund', rows=[1]),
+                       sectors=dict(asOf=book['asOf'], basis='fund', rows=[2]))
+            if case == 'other-index': alt['index'] = 'MSCI ACWI (All Country World Index) Index'
+            if case == 'distributing': alt['distribution'] = 'Distribution'
+            if case == 'old-sector': alt['sectors']['asOf'] = '2026-10-15'
+            page = link.replace('en-IT', 'en-CH') if case == 'other-language' else link
+            fetch = Mock(return_value='alternate')
+            with self.subTest(case=case), patch('collect_ssga_etf.parse_page', return_value=(alt, '/imi.xlsx')), \
+                    patch('collect_ssga_etf.Inputs') as inputs, \
+                    patch('collect_dca_complete_holdings.physical_ssga_page', return_value=True):
+                inputs.return_value.data = {'fund-quick-info': {'attrs': {'fund-assetclass-en': {'value': 'Equity'}}}}
+                dated_acwi_allocations(book, share, page, primary, NOW, fetch)
+                self.assertEqual('compositionFacts' in book, case == 'match')
+                if case == 'match':
+                    self.assertEqual(book['identitySourceUrl'], ACWI_IMI_ALTERNATE)
+                    self.assertEqual(book['sourceAttempts'][0]['primaryAsOf'], '2026-10-15')
+
+    def test_excess_signed_weights_are_evidence_only(self):
+        from collect_etf_holdings import parse_holdings
+        fields = dict(asOfDate='20261015', issueName=['A', 'B', 'C'], isin=['A', '-', '-'],
+                      assetClass=['Equity', 'Cash', 'FX'], countryOfRisk=['US'] * 3,
+                      holdingPercent=[99, 3, -0.5])
+        block = dict(dataPointsByNameMap={k: dict(value=v) for k, v in fields.items()})
+        body = dict(productId=1, currencyCode='USD', componentsByNameMap=dict(
+            holdings=dict(containersByNameMap=dict(all=block))))
+        with self.assertRaises(HoldingsSourceError) as err:
+            parse_holdings(body, dict(productId=1, currency='USD'), NOW)
+        proof = err.exception.diagnostic
+        self.assertEqual(proof['signedWeightPct'], 101.5)
+        self.assertEqual(proof['absoluteWeightPct'], 102.5)
+        self.assertEqual(proof['byClassPct']['FX'], -0.5)
+        self.assertFalse(proof['financialDataQualified'])
+
+    def test_amundi_unanimous_positions_without_header(self):
+        data = amundi()
+        expected = amundi_composition(data, SHARE, NOW)
+        product = data['products'][0]
+        facts = product['characteristics']
+        del facts['POSITION_AS_OF_DATE']
+        self.assertEqual(amundi_composition(data, SHARE, NOW), expected)
+        for value in (None, '', 'not-a-date', '2026-10-17', '2026-10-21', '2025-01-01'):
+            for target, key in [(facts, 'POSITION_AS_OF_DATE')] + [
+                    (row['compositionCharacteristics'], 'date')
+                    for row in product['composition']['compositionData']]:
+                with self.subTest(value=value, key=key), patch.dict(target, {key: value}):
+                    with self.assertRaises(ValueError):
+                        amundi_composition(data, SHARE, NOW)
+        del product['composition']['compositionData'][-1]['compositionCharacteristics']['date']
+        with self.assertRaises(ValueError):
+            amundi_composition(data, SHARE, NOW)
+
+    def test_vanguard_structure_separates_cursor_order_and_content(self):
+        pages = [vanguard()]
+        old = copy.deepcopy(pages)
+        proof = vanguard_structure(pages)
+        self.assertEqual(old, pages)
+        block = pages[0]['data']['borHoldings'][0]['holdings']
+        block['lastItemKey'] = 'opaque'
+        self.assertEqual(proof, vanguard_structure(pages))
+        block['items'].reverse()
+        changed = vanguard_structure(pages)
+        self.assertNotEqual(proof['orderedRowsSha256'], changed['orderedRowsSha256'])
+        self.assertEqual(proof['unorderedRowsSha256'], changed['unorderedRowsSha256'])
+        block['items'][0]['sedol1'] = 'different'
+        self.assertNotEqual(proof['unorderedRowsSha256'], vanguard_structure(pages)['unorderedRowsSha256'])
 
     def test_amundi_original_weights_and_cash(self):
         rows, stamp, excluded = amundi_composition(amundi(), SHARE, NOW)

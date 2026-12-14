@@ -5,7 +5,7 @@ import { anniversaryText, anniversaryComparisonText, anniversaryComparisonNote }
 import { DILEMMES, SITUATIONS } from "./data/dilemmes.js";
 import { FICHE_LEXIQUE_SUBJECTS, getFicheLexiqueText } from "./data/ficheLexique.js";
 import { COMPARATIF_ETF_SUBJECTS, getComparatifEtfText } from "./data/comparatifEtf.js";
-import { TERMES } from "../../data/financial-lexicon.js";
+import { notions as TERMES } from "./data/ficheLexiqueCatalogue.js";
 import { MONTHS_FULL } from '../../data/market-history.js';
 import {
   ANNIVERSAIRE_ELIGIBLE_ASSETS, getValidYearsBackOptions,

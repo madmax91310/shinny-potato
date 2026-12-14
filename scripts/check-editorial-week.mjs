@@ -19,14 +19,15 @@ export async function checkEditorialWeek(browser, base) {
       await expect(page.locator('.home-today')).toHaveCount(b ? 0 : 1)
       await expect(page.locator('.home-day:visible')).toHaveCount(width === 390 ? 1 : 7)
       await expect(page.locator('.home-optional')).toHaveCount(11)
-      await expect(page.locator('.home-free')).toHaveCount(3)
+      await expect(page.locator('.home-free')).toHaveCount(4)
       await page.locator('#home-tab-3').click()
       const extra = page.locator('[data-day="3"] [data-period="afternoon"] .home-optional')
       await expect(extra).toHaveCSS('background-color', 'rgb(219, 234, 254)')
       await expect(extra).toContainText('Facultatif')
-      await expect(extra.locator('a')).toHaveAttribute('href', b ? /\/duels-portefeuilles$/ : /\/presentations$/)
+      await expect(extra.locator('a')).toHaveAttribute('href', b ? /\/calculateur-investissement$/ : /\/presentations$/)
       for (const [i, period, paths] of [
-        [2, 'evening', b ? ['hey-grok','fiches-etf'] : ['comparatif-courtiers']],
+        [2, 'midday', ['idees-classements']],
+        [2, 'evening', b ? ['fiches-etf'] : ['comparatif-courtiers']],
         [4, 'midday', b ? ['classements-performances'] : ['fiches-etf']],
       ]) {
         await page.locator('#home-tab-' + i).click()

@@ -17,7 +17,7 @@ class ResponseFormatError(ValueError):
     """Transport returned a landing/consent page instead of the requested format."""
 
 
-def retry_delay(error, attempt, now=None):
+def retry_delay(error, attempt, now=None, *, defer_long=False):
     """Respect issuer throttling without letting a runner wait indefinitely."""
     from email.utils import parsedate_to_datetime
     value = (getattr(error, 'headers', None) or {}).get('Retry-After')
@@ -28,6 +28,9 @@ def retry_delay(error, attempt, now=None):
             seconds = (parsedate_to_datetime(value) - (now or dt.datetime.now(UTC))).total_seconds()
         except (TypeError, ValueError, OverflowError):
             seconds = 0
+    if defer_long and math.isfinite(seconds) and seconds > 30:
+        # Do not retry early when the issuer asks for more than our wait budget.
+        raise error
     return min(30, max(2 ** attempt, seconds if math.isfinite(seconds) else 0))
 
 
@@ -48,7 +51,7 @@ def get_text(url, content_types, max_bytes=2_000_000, opener=urllib.request.urlo
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            delay = retry_delay(error, attempt)
+            delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == 2:
                 raise
@@ -89,7 +92,7 @@ def get_json(url, opener=urllib.request.urlopen, sleep=time.sleep, max_attempts=
                 raise
             if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
-            delay = retry_delay(error, attempt)
+            delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == max_attempts - 1:
                 raise

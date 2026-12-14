@@ -290,3 +290,71 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(state['workflows']['collect-etf-pilot.yml']['status'],'success')
 
 if __name__=='__main__':unittest.main()
+
+class ExactBTCERecovery(unittest.TestCase):
+    def setUp(self):
+        self.config=next(c for c in configurations() if c.get('symbol')=='BTCE.DE')
+        self.now=dt.datetime(2026,12,14,10,tzinfo=UTC)
+        self.meta=dict(symbol='BTCE.DE', currency='EUR', exchangeName='GER',
+                       exchangeTimezoneName='Europe/Berlin', instrumentType='EQUITY',dataGranularity='1d')
+
+    def chart(self, **fields):
+        return {'chart':{'result':[dict(meta=self.meta, **fields)],'error':None}}
+
+    @patch('time.sleep')
+    def test_exact_alternate_without_undated_price_or_fake_session(self, sleep):
+        from unittest.mock import Mock
+        session=int(dt.datetime(2026,12,11,8,tzinfo=UTC).timestamp())
+        full=self.chart(timestamp=[session], indicators={'quote':[{'close':[37.94599914550781]}]})
+        fetch=Mock(side_effect=[self.chart(),full])
+        record=collect_level(self.config,self.now,fetch)
+        self.assertEqual((record['asOf'],record['currency'],record['value']),('2026-12-11','EUR',37.94599914550781))
+        self.assertEqual(record['sourceUrl'],fetch.call_args_list[0].args[0].replace('query2.', 'query1.'))
+        self.assertEqual(record['sourceUrl'],fetch.call_args_list[1].args[0])
+        self.assertEqual(fetch.call_count,2)
+        sleep.assert_called_once_with(1)
+        fetch=Mock(return_value=self.chart())
+        with self.assertRaisesRegex(ValueError,'timeline'):collect_level(self.config,self.now,fetch)
+        self.assertEqual(fetch.call_count,2)
+
+    def test_rolling_window_excludes_open_session_and_old_close(self):
+        from unittest.mock import Mock
+        from urllib.error import HTTPError
+        today=int(self.now.timestamp())
+        for days in (3, 8):
+            fetch=Mock(return_value=self.chart(timestamp=[today-days*86400,today],
+                indicators={'quote':[{'close':[37.94599914550781,999]}]}))
+            if days == 3:
+                r=collect_level(self.config,self.now,fetch)
+                self.assertEqual((r['asOf'],r['value']),('2026-12-11',37.94599914550781))
+                self.assertEqual(r['sourceUrl'],'https://query2.finance.yahoo.com/v8/finance/chart/BTCE.DE?range=1mo&interval=1d&events=splits')
+            else:
+                with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+            fetch.assert_called_once()
+        fetch=Mock(side_effect=HTTPError('url',403,'Denied',{},None))
+        with self.assertRaisesRegex(ValueError,'403'):collect_level(self.config,self.now,fetch)
+        fetch.assert_called_once()
+
+    @patch('time.sleep')
+    def test_only_open_session_cannot_replace_the_previous_close(self, sleep):
+        from unittest.mock import Mock
+        today=int(self.now.timestamp())
+        current=self.chart(timestamp=[today],indicators={'quote':[{'close':[999]}]})
+        prior=self.chart(timestamp=[today-3*86400],indicators={'quote':[{'close':[37.94599914550781]}]})
+        fetch=Mock(side_effect=[current,prior])
+        record=collect_level(self.config,self.now,fetch)
+        self.assertEqual((record['asOf'],record['value']),('2026-12-11',37.94599914550781))
+        self.assertEqual(fetch.call_count,2)
+        sleep.assert_called_once_with(1)
+        fetch=Mock(return_value=current)
+        with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+        self.assertEqual(fetch.call_count,2)
+
+    def test_bad_evidence_never_retried(self):
+        from unittest.mock import Mock
+        for body in [self.chart(indicators={'quote':[{'close':[1]}]}),
+                     self.chart(timestamp=[1,1], indicators={'quote':[{'close':[1,1]}]}),
+                     {'chart':{'result':[{'meta':{**self.meta,'currency':'USD'}}]}}]:
+            fetch=Mock(return_value=body)
+            with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+            fetch.assert_called_once()

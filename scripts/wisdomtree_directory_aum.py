@@ -114,12 +114,12 @@ def parse(payload,share,now):
 def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
     """A failed secondary route never certifies a retained value or erases a primary."""
     url=ROUTES['wisdomtree']['fundDirectory'];prior=copy.deepcopy(result.get('aum'))
-    # Both fund amounts for 10 December disagree in USD. A single reachable
-    # route must not erase the conflict observed on the other route.
-    def disputed(value):
-        return share['isin'] in {'IE00BKLF1R75','IE00BDVPNG13'} and value and value.get('asOf')=='2026-12-10'
-    if disputed(prior):
-        result.pop('aum',None)
+    # On two consecutive dates, runners seeing only the directory could
+    # certify a figure contradicted by the public product page. Never let
+    # either transport alone recertify these funds after the incident.
+    paired = share['isin'] in {'IE00BKLF1R75','IE00BDVPNG13'} and now.date().isoformat() >= '2026-12-10'
+    if paired:
+        result.pop('aum', None)
     try:
         identity=result.get('characteristics',{})
         if (result.get('productId')!=share['isin'] or result.get('currency')!=share['currency']
@@ -129,12 +129,23 @@ def augment_aum(result,share,now,fetch=download,*,browser_fetch=None):
         document_date(identity['asOf'],now)
         payload,url,digest,attempts=acquire(now,fetch,browser_fetch=browser_fetch,with_attempts=True)
         value=parse(payload,share,now)
-        if disputed(prior) and value['asOf'] < prior['asOf']:
-            raise ValueError('Older directory cannot resolve the disputed WisdomTree AUM')
-        if disputed(value) and not (disputed(prior) and prior.get('amount')!=value.get('amount')
-                                    and prior.get('currency')==value.get('currency')):
-            if not prior or prior.get('asOf','')<=value['asOf']:
-                raise ValueError(f"{share['isin']} 2026-12-10 fund AUM quarantined pending issuer reconciliation")
+        if paired:
+            # Keep the existing detailed comparison below for genuine
+            # same-date differences, including the two known conflicts.
+            comparable = (prior and prior.get('asOf') == value['asOf']
+                          and prior.get('currency') == value['currency'] == 'USD'
+                          and prior.get('scope') == value['scope'] == 'fund')
+            conflict = comparable and prior.get('amount') != value['amount']
+            if not conflict:
+                if (not comparable or value['asOf'] <= '2026-12-11'
+                        or prior.get('sourceUrl') != share.get('sourceUrl')
+                        or not re.fullmatch(r'[a-f0-9]{64}', str(prior.get('sha256','')))):
+                    result.setdefault('sourceAttempts', []).append({
+                        'url':url, 'status':'quarantined', 'fields':['aum'],
+                        'directory':{**value,'sha256':digest}, 'transportAttempts':attempts})
+                    raise ValueError('Fund AUM quarantined: exact same-day issuer page and directory agreement required')
+                # Persist both proofs, not just the successful transport.
+                result['aum'] = {**prior, 'directoryProof':{**value,'sourceUrl':url,'sha256':digest}}
         # A usable field via the second transport does not repair primary access.
         for attempt in attempts:
             if attempt['status']=='unavailable':

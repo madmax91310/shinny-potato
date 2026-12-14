@@ -46,6 +46,60 @@ def completed(rows, now, timezone='UTC'):
     if (today - day).days > 7: reject('Dernière séance trop ancienne')
     return day.isoformat(), number(value)
 
+def btce_daily(url, fetch, config, now):
+    # A transport success can contain only listing metadata. Allow one
+    # identical request on the normal alternate host, only for this listing.
+    if (config['isin'], config['mic'], config['currency'], config['field']) != (
+            'DE000A27Z304','XETR','EUR','close'):
+        reject('BTCE listing mismatch')
+
+    # Both hosts returned metadata alone for the explicit period. Use a
+    # supported rolling range, still DAILY raw closes. completed() excludes
+    # today's Berlin session and enforces the same seven-day limit.
+    url = url.split('?', 1)[0] + '?range=1mo&interval=1d&events=splits'
+
+    def request(endpoint):
+        from urllib.error import HTTPError
+        try:
+            body = fetch(endpoint)
+        except HTTPError as exc:
+            if exc.code == 403:
+                reject('BTCE access denied (403)')
+            raise
+        chart = body['chart']
+        if chart.get('error') or len(chart.get('result') or []) != 1:
+            reject('Ambiguous BTCE chart')
+        data = chart['result'][0]
+        meta = data['meta']
+        if any(meta.get(k)!=v for k,v in dict(symbol='BTCE.DE', exchangeName='GER',
+                exchangeTimezoneName='Europe/Berlin', currency='EUR',
+                dataGranularity='1d', instrumentType='EQUITY').items()):
+            reject('Wrong BTCE daily identity')
+        if data.get('timestamp') in (None, []):
+            if any(values for section in data.get('indicators',{}).values()
+                   for group in section for values in group.values()):
+                reject('Undated BTCE prices')
+            if endpoint == url:
+                import time
+                time.sleep(1)
+                print('BTCE.DE: empty daily timeline, retry identical session window on alternate host')
+                raise ConnectionError('Empty BTCE daily timeline')
+            reject('Missing BTCE daily timeline on alternate host')
+        # A rolling window can contain only today's still-open session.
+        # Validate all rows before deciding it is safe to retry once.
+        if endpoint == url:
+            rows, zone = yahoo_chart(body, config, '1d')
+            today = now.astimezone(ZoneInfo(zone)).date()
+            if len(rows) == 1 and rows[0][0] == today:
+                import time
+                time.sleep(1)
+                print('BTCE.DE: current session only, retry the same daily range once')
+                raise ConnectionError('No previous BTCE session')
+        return body
+
+    return chart_response(url,request)
+
+
 def collect_one(config, now, json_fetch=None, byte_fetch=download, fred_fetch=xndx_fred_date_bytes):
     start, end = now.date()-dt.timedelta(days=15), now.date()
     parser = config['parser']
@@ -65,7 +119,11 @@ def collect_one(config, now, json_fetch=None, byte_fetch=download, fred_fetch=xn
             url = 'https://query2.finance.yahoo.com/v8/finance/chart/'+quote(config['symbol'],safe='')+'?'+urlencode({
                 'period1':int(dt.datetime.combine(start,dt.time(),UTC).timestamp()),
                 'period2':int(dt.datetime.combine(end,dt.time(),UTC).timestamp()),'interval':'1d','events':'splits'})
-            body,url=chart_response(url,json_fetch); rows, zone=yahoo_chart(body,config,'1d')
+            if config['symbol']=='BTCE.DE':
+                body,url=btce_daily(url,json_fetch,config,now)
+            else:
+                body,url=chart_response(url,json_fetch)
+            rows, zone=yahoo_chart(body,config,'1d')
             asof,value=completed([(r[0],r[1]) for r in rows],now,zone)
     elif parser == 'msci':
         url='https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?'+urlencode({

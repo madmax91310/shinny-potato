@@ -1,3 +1,4 @@
+import { formatSheetText } from './lib.js'
 import { currentEvidence } from '../../data/evidence-freshness.js'
 import { commodityAllocationLines } from '../../data/commodity-allocation.js'
 import angles from './angles.json' with {type:'json'}
@@ -37,12 +38,12 @@ export function ranking(h, structure, now, sourced) {
 function story(item,rank,d,now,years,currency) {
   if (item.lens==='allocation' && currency==='EUR') {
     const loss=years.reduce((worst,x)=>!worst || x.value<worst.value ? x : worst,null)
-    if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, vous auriez terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nComment cette part a-t-elle pu perdre ${pct(-loss.value)} alors que Vanguard vise environ 80 % d’obligations ?`
+    if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, tu aurais terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nComment cette part a-t-elle pu perdre ${pct(-loss.value)} alors que Vanguard vise environ 80 % d’obligations ?`
   }
   if (item.lens==='income' && rank?.basis==='fund') {
     const xylem=rank.rows.find(x=>/^XYLEM (INC|CORP)/i.test(x.name))
     const veolia=rank.rows.find(x=>/^VEOLIA\b/i.test(x.name))
-    if (xylem && veolia) return `💧 Un ETF sur l’eau, ça vous fait penser à Veolia ?\n\nQuand votre commune rénove son réseau, elle a aussi besoin de pompes et de compteurs. Xylem en fabrique. Au ${date(rank.asOf)}, Xylem pesait ${pct(xylem.weightPct)} dans le fonds et Veolia ${pct(veolia.weightPct)}.`
+    if (xylem && veolia) return `💧 Un ETF sur l’eau, ça te fait penser à Veolia ?\n\nQuand ta commune rénove son réseau, elle a aussi besoin de pompes et de compteurs. Xylem en fabrique. Au ${date(rank.asOf)}, Xylem pesait ${pct(xylem.weightPct)} dans le fonds et Veolia ${pct(veolia.weightPct)}.`
   }
   if (item.lens==='stress' && rank?.basis==='index') {
     const first=rank.rows[0]
@@ -51,10 +52,10 @@ function story(item,rank,d,now,years,currency) {
   if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
     const matches=rank.rows.slice(0,3).filter(r=>r.isin && Array.isArray(d.peer.rows) && d.peer.rows.some(x=>x.isin===r.isin))
     if (matches.length===3 && d.peer.rows.every(x=>Number.isFinite(x.weightPct) && x.weightPct>0)) return [
-      '🌍 Un MSCI World et un Nasdaq-100 dans votre PEA, ça fait deux lignes. En ouvrant les deux listes, vous allez croiser des visages familiers. 😅',
+      '🌍 Un MSCI World et un Nasdaq-100 dans ton PEA, ça fait deux lignes. En ouvrant les deux listes, tu vas croiser des visages familiers. 😅',
       `Au ${date(rank.asOf)}, sur 100 € d’exposition au MSCI World, environ ${number(matches.reduce((sum,r)=>sum+r.weightPct,0))} € correspondaient à ces trois entreprises.`,
       matches.map(r=>(r.isin.startsWith('US')?'🇺🇸 ':'')+r.label+' → '+pct(r.weightPct)).join('\n'),
-      'Vous retrouvez les trois dans le Nasdaq-100. Chaque nouvel achat sur cette ligne renforce donc aussi ces positions.',
+      'Tu retrouves les trois dans le Nasdaq-100. Chaque nouvel achat sur cette ligne renforce donc aussi ces positions.',
     ].join('\n\n')
   }
   if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
@@ -131,10 +132,6 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   })
   const note='Arrêté au '+date(period.asOf)+' · '+currency+' · '+period.method+(missing.length?' · Durées absentes : '+missing.join(', '):'')
   const years=entries.filter(x=>/^\d{4}$/.test(x.label))
-  const annual=years.length && ['📈 Performances annuelles en '+currency,
-    ...years.map(x=>x.label+' : '+signed(x.value)),
-    series.sourceKind==='adjusted-market-price' && 'Calcul annuel sur les cours de marché ajustés des distributions et divisions.',
-    series.currencyMethod==='ecb' && 'Conversion aux taux de fin d’année de la BCE.'].filter(Boolean).join('\n')
   const issuer=d.issuer || e.name.split(' ')[0]
   const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/^Lair Liquide Societe Anonyme Pour$/i,'Air Liquide')
     .replace(/^Cie Financiere Richemo-A Reg$/i,'Richemont').replace(/ Usd *[0-9.]+$/i,'').replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
@@ -144,21 +141,16 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const adjusted=period.method.includes('cours ajustés')
   const listingSource=adjusted && period.method.split(' · ')[1].replace('cours ajustés ','')
   const sourceCurrency=period.method.split('conversion BCE depuis ')[1] || currency
-  const reference='📊 Performances cumulées en '+currency+' au '+date(period.asOf)+' sur le visuel.'+
-    (adjusted?' Cours ajustés des distributions et divisions ('+listingSource+', '+sourceCurrency+', Yahoo Finance). Ils peuvent différer de la valeur liquidative.':'')+
-    (adjusted && e.isin==='IE00B3XXRP09' && listingSource.endsWith(' XLON') && place.mic!=='XLON'
-      ? ' Ces cours sont ceux de la même part à Londres en '+sourceCurrency+', même si vous la négociez ici en '+place.currency+'.':'')+
-    (place.currency!==currency?' Votre résultat en '+place.currency+' peut être différent.':'')+
-    (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')+
-    (['NL0011683594','NL0009690239'].includes(e.isin) && !adjusted?' Distributions brutes avant retenue néerlandaise.':'')
-  const basket=recent(d.commodityAllocation?.asOf,now,62) && commodityAllocationLines(e.isin).join('\n')
+  const freshBasket=recent(d.commodityAllocation?.asOf,now,62)
+  const basket=freshBasket && commodityAllocationLines(e.isin).join('\n')
   const adapt=value=>{
     const text=value.replaceAll('{ticker}',place.ticker)
     return pea==='PEA éligible' ? text : text
-      .replaceAll('dans votre PEA','dans votre portefeuille').replaceAll('Dans votre PEA','Dans votre portefeuille')
+      .replaceAll('Le PEA donne ici accès','Ce fonds donne accès').replaceAll('ligne PEA','ligne')
+      .replaceAll('dans ton PEA','dans ton portefeuille').replaceAll('Dans ton PEA','Dans ton portefeuille')
       .replaceAll('dans le PEA','en Bourse').replaceAll('en PEA','en portefeuille')
       .replaceAll('dans un PEA','dans un portefeuille').replaceAll('Dans un PEA','Dans un portefeuille')
-      .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent').replaceAll('votre PEA','votre portefeuille').replaceAll('ce PEA','ce portefeuille')
+      .replaceAll('de ton PEA','de ton portefeuille').replaceAll('émergent PEA','émergent').replaceAll('ton PEA','ton portefeuille').replaceAll('ce PEA','ce portefeuille')
   }
   const review=!e.swapFee && item.swapReview
   const swapDetail=review && review.source.startsWith('https://') && review.sha256 &&
@@ -178,21 +170,28 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   ].filter(Boolean)
   let question=item.question
   if (intro.includes('→') && item.lens==='overlap')
-    question='Ceux qui ont les deux, vous cherchiez à renforcer ces entreprises ou à diversifier votre portefeuille ?'
+    question='Si tu as les deux, tu cherchais à renforcer ces entreprises ou à diversifier ton portefeuille ?'
   if (intro.includes('→') && item.lens==='stress')
-    question='Vous imaginiez que '+rank.rows[0].label+' pouvait peser autant dans un indice régional ?'
+    question='Tu imaginais que '+rank.rows[0].label+' pouvait peser autant dans un indice régional ?'
   if (intro.startsWith('📉') && item.lens==='allocation')
-    question='Vous vous attendiez à une telle baisse avec seulement 20 % d’actions en cible ?'
-  const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
-    ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+(review?' de frais courants annuels':' de frais annuels'),
-      swapDetail,
-      e.swapFee && 'Frais de swap distincts : '+e.swapFee,
-      '🔄 '+distribution+(method==='Synthétique'?' · Réplication synthétique':''),
-      pea!=='PEA à vérifier' && (pea==='PEA éligible'?'🏦 Éligible au PEA ✅':'🏦 Hors PEA')].filter(Boolean).join('\n'),
-    adapt(item.what),example,basket,dividend,
-    hedge==='Couverture de change' && !/couvert/i.test(intro+' '+item.what) && 'Cette part couvre une partie du risque de change. Les variations des titres restent à votre charge.',
-    reference,annual,
-    '⚠️ '+adapt(item.risk),'💬 '+adapt(question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
+    question='Tu t’attendais à une telle baisse avec seulement 20 % d’actions en cible ?'
+  // L’accroche reste seule au-dessus de l’identité. Les exemples datés
+  // suivent l’explication, y compris les scénarios calculés sur la sélection.
+  const [hook,...scenario]=adapt(intro).split('\n\n')
+  const description=[adapt(item.what),...scenario,example,dividend].filter(Boolean).join('\n')
+  const annual=years.length ? {
+    ...series,
+    calendarYears:years.map(row=>Number(row.label)),
+    values:years.map(row=>row.value),
+    observations:[],
+  } : null
+  const long=formatSheetText({
+    ...e,listing:place,currencyHedge:hedge,
+    pea:pea==='PEA à vérifier' ? null : pea==='PEA éligible',
+    swapFee:e.swapFee || (swapDetail ? pct(review.annualPct)+' par an' : null),
+    hook,postWhatIs:description,whyInteresting:adapt(item.why),
+    whatToKnow:adapt(item.risk),closing:adapt(item.closing),question:adapt(question),
+  },annual,freshBasket ? commodityAllocationLines(e.isin,{includeDate:false}) : [],now)
   return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),
     peaUrl:pea!=='PEA à vérifier' && d.pea.source,peaEvidence:pea!=='PEA à vérifier' && issuer+' · '+d.pea.reason+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }

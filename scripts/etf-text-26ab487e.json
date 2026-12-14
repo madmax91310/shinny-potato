@@ -1,0 +1,239 @@
+[
+  {
+    "etf": {
+      "isin": "IE00BD6FTQ80",
+      "category": "Matières premières & Crypto",
+      "listing": null,
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais de gestion",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": "Capitalisant",
+      "currencyHedge": null,
+      "pea": null,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": null,
+    "commodities": [
+      "🟡 Matières premières de l’indice suivi",
+      "Énergie : 42,4 %",
+      "Céréales : 19,7 %",
+      "Métaux industriels : 13,5 %",
+      "Métaux précieux : 12,7 %",
+      "Produits agricoles : 7,8 %",
+      "Bétail : 4 %",
+      "Autres : -0,11 %"
+    ],
+    "expected": "Accroche.\n\n🟡 Nom du support\n\n🆔 ISIN : IE00BD6FTQ80\n💸 Frais de gestion : 0,18 %\n🏦 CTO : ✅\n\n🟡 Matières premières de l’indice suivi\nÉnergie : 42,4 %\nCéréales : 19,7 %\nMétaux industriels : 13,5 %\nMétaux précieux : 12,7 %\nProduits agricoles : 7,8 %\nBétail : 4 %\nAutres : -0,11 %\n\n🔍 Ce que tu achètes\nDescription.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "FR001400U5Q4",
+      "category": "Cœur de portefeuille",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": "0,45% par an",
+      "distribution": "Capitalisant",
+      "currencyHedge": null,
+      "pea": true,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": null,
+    "commodities": [],
+    "expected": "Accroche.\n\n🔵 Nom du support (ABC)\n\n🆔 ISIN : FR001400U5Q4\n💸 Frais annuels : 0,18 %\n💸 Frais de swap : 0,45 % par an\n🔄 Capitalisant\n🏦 PEA : ✅ | CTO : ✅\n\n🔍 Ce que tu achètes\nDescription.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "IE00B3XXRP09",
+      "category": "Cœur de portefeuille",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": "Distribuant",
+      "currencyHedge": null,
+      "pea": false,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": {
+      "currency": "USD",
+      "values": [
+        2.1,
+        0,
+        -0.75
+      ],
+      "method": "NAV income",
+      "sourceKind": "nav"
+    },
+    "commodities": [],
+    "expected": "Accroche.\n\n🔵 Nom du support (ABC)\n\n🆔 ISIN : IE00B3XXRP09\n💸 Frais annuels : 0,18 %\n🔄 Distribuant\n🏦 PEA : ❌ | CTO : ✅\n\n🔍 Ce que tu achètes\nDescription.\n\n📈 Performances annuelles (USD)\n🟢 2020 : +2,1 %\n🟢 2021 : 0 %\n🔴 2022 : -0,75 %\nRevenus réinvestis, frais inclus.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "LU1875395870",
+      "category": "Stratégiques",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": "Capitalisant",
+      "currencyHedge": "Couverture de change",
+      "pea": null,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": {
+      "currency": "EUR",
+      "values": [
+        2.1,
+        0,
+        -0.75
+      ],
+      "method": "NAV",
+      "sourceKind": "nav"
+    },
+    "commodities": [],
+    "expected": "Accroche.\n\n🟣 Nom du support (ABC)\n\n🆔 ISIN : LU1875395870\n💸 Frais annuels : 0,18 %\n🔄 Capitalisant\n🏦 CTO : ✅\n💱 Couverture de change\n\n🔍 Ce que tu achètes\nDescription.\n\n📈 Performances annuelles (EUR)\n🟢 2020 : +2,1 %\n🟢 2021 : 0 %\n🔴 2022 : -0,75 %\nFrais inclus.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "IE00BKLF1R75",
+      "category": "Thématiques émergentes",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": "Capitalisation et/ou distribution",
+      "currencyHedge": null,
+      "pea": true,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": {
+      "currency": "USD",
+      "values": [],
+      "method": null,
+      "sourceKind": "nav"
+    },
+    "commodities": [],
+    "expected": "Accroche.\n\n🟠 Nom du support (ABC)\n\n🆔 ISIN : IE00BKLF1R75\n💸 Frais annuels : 0,18 %\n🏦 PEA : ✅ | CTO : ✅\n\n🔍 Ce que tu achètes\nDescription.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "FR0010527275",
+      "category": "Sectoriels classiques",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": null,
+      "currencyHedge": null,
+      "pea": false,
+      "cto": false,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": {
+      "currency": "USD",
+      "values": [
+        2.1,
+        0,
+        -0.75
+      ],
+      "method": "share total return",
+      "sourceKind": "nav"
+    },
+    "commodities": [],
+    "expected": "Accroche.\n\n🟢 Nom du support (ABC)\n\n🆔 ISIN : FR0010527275\n💸 Frais annuels : 0,18 %\n🏦 PEA : ❌ | CTO : ❌\n\n🔍 Ce que tu achètes\nDescription.\n\n📈 Performances annuelles (USD)\n🟢 2020 : +2,1 %\n🟢 2021 : 0 %\n🔴 2022 : -0,75 %\nPerformance de la part, revenus réinvestis, frais du fonds inclus.\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  },
+  {
+    "etf": {
+      "isin": "FR0013412012",
+      "category": "Stratégiques",
+      "listing": {
+        "ticker": "ABC"
+      },
+      "hook": "Accroche.",
+      "name": "Nom du support",
+      "feeLabel": "Frais annuels",
+      "ter": "0,18%",
+      "swapFee": null,
+      "distribution": "Aucun revenu distribué",
+      "currencyHedge": null,
+      "pea": null,
+      "cto": true,
+      "postWhatIs": "Description.",
+      "whyInteresting": "Intérêt.",
+      "whatToKnow": "Risque.",
+      "closing": "Conclusion.",
+      "question": "Question ?",
+      "presentationCompleted": true
+    },
+    "annual": {
+      "currency": "USD",
+      "values": [
+        2.1,
+        0,
+        -0.75
+      ],
+      "method": "",
+      "sourceKind": "adjusted-market-price"
+    },
+    "commodities": [],
+    "expected": "Accroche.\n\n🟣 Nom du support (ABC)\n\n🆔 ISIN : FR0013412012\n💸 Frais annuels : 0,18 %\n🔄 Aucun revenu distribué\n🏦 CTO : ✅\n\n🔍 Ce que tu achètes\nDescription.\n\n📈 Performances annuelles · cours ajustés, distributions réinvesties (USD)\n🟢 2020 : +2,1 %\n🟢 2021 : 0 %\n🔴 2022 : -0,75 %\n\n✅ Pourquoi s’y intéresser ?\nIntérêt.\n\n⚠️ Le point de vigilance\nRisque.\n\nConclusion.\n\n💬 Question ?\n\nPas un conseil financier."
+  }
+]

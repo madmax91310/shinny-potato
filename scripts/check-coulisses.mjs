@@ -6,10 +6,11 @@ import { factsheetVariants, factsheetInVariant, factsheetCurrencies, factsheetIn
 import { getIndexConcentration } from '../src/data/index-company-compositions.js'
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js'
 
-const directory = 'test-artifacts/coulisses'
+const mobile = process.argv.includes('--mobile')
+const directory = mobile ? 'test-artifacts/coulisses-mobile' : 'test-artifacts/coulisses'
 await mkdir(directory, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
-const page = await browser.newPage({ permissions: ['clipboard-read','clipboard-write'], viewport: {width: 1280, height: 900} })
+const page = await browser.newPage({ permissions: ['clipboard-read','clipboard-write'], viewport: mobile ? {width: 375, height: 844} : {width: 1280, height: 900} })
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
 page.setDefaultTimeout(10000)
@@ -56,10 +57,13 @@ try {
       const chooseCurrency = await choices('#factsheet-currency', currencies)
       for (const currency of currencies) {
         await chooseCurrency(currency)
+        if (mobile) await button('Aperçu').click()
         await verify(factsheetInCurrency(version, currency), [base.id, variant, currency].join('_'))
+        if (mobile) await button('Réglages').click()
       }
     }
   }
+  if (mobile) await page.setViewportSize({width:1280,height:900})
   // Trigger overlapping requests while the preview is mounted.
   const world = SHEETS.find(s => s.id === 'world')
   await tab('Image').click()

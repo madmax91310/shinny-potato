@@ -70,3 +70,21 @@ class OfficialFortuneoOffer(unittest.TestCase):
   validator=fetch.call_args.kwargs['url_validator']
   self.assertTrue(validator(SOURCE));self.assertFalse(validator('https://unrelated.example/page-data.json'));self.assertFalse(validator(SOURCE+'?other=1'))
 if __name__=='__main__':unittest.main()
+
+class OfficialPageChanges(unittest.TestCase):
+ def test_raw_document_preserves_legal_chain(self):
+  d=copy.deepcopy(BODY)
+  c=card(d)
+  for field in [c['bentoCardTitle'], c['bentoCardDescription'],c['bentoCardDescription']['references'][0]['content']]:
+   field['raw']=field.pop('rich')
+  self.assertEqual(parse(json.dumps(d),'2026-10-29')[2]['values'],parse(RAW,'2026-10-29')[2]['values'])
+  c['bentoCardTitle']['rich']='{}'
+  with self.assertRaises(ValueError):parse(json.dumps(d),'2026-10-29')
+ def test_xtb_general_answer_does_not_authorize_an_inbound_transfer(self):
+  text=("Peut-on transférer un PEA ? Oui, sans perte d'antériorité fiscale. Les frais de transfert sont plafonnés à 150 €. "
+        "XTB ne propose pas encore le transfert entrant, mais cette fonctionnalité est prévue prochainement. "
+        "Quelle différence entre un PEA et un compte-titres ordinaire ?")
+  parse_transfer=lambda t:parse_supplement('xtb_pea_transfer',t,'2026-12-14')[2]['values']
+  self.assertEqual(parse_transfer(text),{'available':0})
+  for bad in [text+text,text.replace('ne propose pas encore','propose désormais'),text.replace('entrant','sortant')]:
+   with self.assertRaises(ValueError):parse_transfer(bad)

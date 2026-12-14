@@ -274,10 +274,14 @@ def parse_supplement(key,s,today):
   full='possible ✅ Transfert du PEA entre banques avec conservation de l’antériorité fiscale. Frais entrants et remboursement éventuel à confirmer auprès de la caisse Île-de-France.'
  elif key=='xtb_pea_transfer':
   # Scope to the exact question, never a generic securities-transfer article.
-  match=re.search(r'Peut-on transférer son PEA vers XTB\s*\?\s*(.*?)\s*Une personne majeure',s)
-  if not match:raise ValueError('Question transfert PEA XTB absente ou structure modifiée')
-  answer=match[1]
-  require(answer,'XTB ne propose pas encore cette fonctionnalité','disponible prochainement')
+  legacy=re.findall(r'Peut-on transférer son PEA vers XTB\s*\?\s*(.*?)\s*Une personne majeure',s)
+  current=re.findall(r'Peut-on transférer un PEA\s*\?\s*(.*?)\s*Quelle différence entre un PEA et un compte-titres ordinaire\s*\?',s)
+  if len(legacy)+len(current)!=1 or len(re.findall(r'Peut-on transférer (?:son PEA vers XTB|un PEA)\s*\?',s))!=1:
+   raise ValueError('Question transfert PEA XTB absente ou ambiguë')
+  if legacy:
+   require(legacy[0],'XTB ne propose pas encore cette fonctionnalité','disponible prochainement')
+  elif not re.fullmatch(r"Oui, sans perte d['’]antériorité fiscale\. Les frais de transfert sont plafonnés à [0-9 ]+ €\. XTB ne propose pas encore le transfert entrant, mais cette fonctionnalité est prévue prochainement\.",current[0]):
+   raise ValueError('Conditions de transfert entrant XTB modifiées')
   v={'available':0};full='pas encore disponible ❌ XTB annonce le transfert entrant de PEA comme une fonctionnalité à venir.'
  elif key=='tr_direct':
   require(s,'Direct Price','Disponible pour les actions et les ETF','frais de règlement standard','frais de place')

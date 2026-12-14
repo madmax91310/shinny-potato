@@ -177,6 +177,36 @@ class IssuerRefreshTests(unittest.TestCase):
         self.assertIn('2026',[m['period']for m in request_payload([s],next_year)['metrics']])
         self.assertNotIn('2027',[m['period']for m in request_payload([s],next_year)['metrics']])
 
+    def test_amundi_undated_top_uses_only_independently_dated_physical_rows(self):
+        product, share = amundi()
+        del product['characteristics']['POSITION_AS_OF_DATE']
+        rows = [dict(weight=.08, compositionCharacteristics=dict(date='2026-09-29',
+            type='EQUITY_ORDINARY', name=f'Security {i}', isin=f'US{i:010d}', weight=.08))
+            for i in range(12)]
+        rows.append(dict(weight=.04, compositionCharacteristics=dict(date='2026-09-29', type='CASH', weight=.04)))
+        book = dict(product, composition=dict(totalNumberOfInstruments=13, compositionData=rows))
+        def run():
+            return collect({'instruments':[share]}, NOW,
+                lambda q: {'products':[book if 'composition' in q else product]})
+        report = run()
+        self.assertEqual(report['failures'], [])
+        r, = report['shares']
+        self.assertEqual(r['countries']['asOf'], '2026-09-30')
+        self.assertEqual(r['holdings']['asOf'], '2026-09-29')
+        self.assertEqual(len(r['holdings']['rows']), 10)
+        self.assertEqual(r['holdings']['rows'][0]['name'], 'Security 0')
+        self.assertIn(share['isin'], report['positionBooks'])
+        rows[-1]['compositionCharacteristics']['date'] = '2026-09-28'
+        self.assertTrue(run()['failures'])
+        rows[-1]['compositionCharacteristics']['date'] = '2026-09-29'
+        for row in rows:
+            row['compositionCharacteristics']['date'] = '2026-08-15'
+        self.assertTrue(run()['failures'])  # 51 days, still within the book-only limit
+        product, share = amundi(False)
+        del product['characteristics']['POSITION_AS_OF_DATE']
+        self.assertFalse(run()['positionBooks'])
+        self.assertNotIn('holdings', run()['shares'][0])
+
     def test_amundi_rejects_identity_method_dates_truncation(self):
         p,s=amundi()
         for defect in ('isin','currency','replication','date','truncated','incomplete-year'):
