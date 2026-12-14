@@ -80,7 +80,7 @@ function makeSegments(selection) {
       middle: (start + end) / 2, color: PALETTE[index % PALETTE.length],
       textColor: index % PALETTE.length === 2 ? '#282119' : '#fff9ed',
       name: asset.name + (asset.isin && selection.some(a => a.id !== asset.id && a.name === asset.name) ? ' '+asset.isin : '') + (isIndicative(asset) ? ' *' : ''),
-      weight: percent(weights.get(asset.id)),
+      weight: percent(weights.get(asset)),
     }
     start = end
     return segment

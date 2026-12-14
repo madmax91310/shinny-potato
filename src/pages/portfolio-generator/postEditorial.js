@@ -2,10 +2,9 @@ import { overlapNotes } from './controls.js'
 import { assetEditorial } from './asset-editorial.js'
 import { compactRole } from './compact.js'
 import { assetReturn } from './performance.js'
-import { shortAssetName } from '../../data/asset-selection.js'
 import { INSTRUMENT_FACTS_BY_ISIN } from '../../data/instrument-facts.js'
 
-export const portfolioPostName = asset => shortAssetName(asset.name)
+export const portfolioPostName = asset => asset.name.replace(/ UCITS ETF/gi,' ETF') + (asset.instrumentType==='EQUITY'?' · action en direct':'')
 export const postWeight = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 20 })} %`
 
 const kind = asset => assetEditorial(asset).kind
@@ -93,7 +92,7 @@ const modelCopy = {
 function allocationCopy(rows) {
   const [top, next] = rows
   if (!top) return ['Ce portefeuille est encore vide.']
-  if (!next) return [kind(top)==='single-stock' ? 'Le résultat dépend ici d’une seule entreprise.' : '', '']
+  if (!next) return ['', '']
 
   const world = rows.find(row => worldKinds.includes(kind(row)))
   const sp500 = rows.find(row => kind(row) === 'us')
@@ -183,6 +182,12 @@ const postRoles = {
 
 export function portfolioPostRole(row, rows) {
   const roleKind = kind(row)
+  if(rows.length===1){
+    if(row.id==='fonds_euros')return 'Votre capital dépend des conditions de garantie du contrat et du taux servi par l’assureur.'
+    if(roleKind==='single-stock')return 'Vous participez aux résultats et aux risques de cette entreprise, sans autre ligne pour amortir une baisse.'
+    if(roleKind==='gold')return 'Le résultat dépend du prix de l’or et des frais du produit. Le métal ne verse aucun revenu.'
+    if(roleKind==='bitcoin')return 'Vous suivez le cours du bitcoin via un produit coté, avec un risque de forte perte.'
+  }
   if (row.basis === 'fund-nav' && roleKind === 'commodity' && /cuivre/i.test(row.name)) {
     return 'Cette ligne expose le portefeuille au cuivre, avec des rendements simulés à partir de la valeur liquidative du produit.'
   }
@@ -226,6 +231,20 @@ export function portfolioPostEditorial(portfolio, rows, perf, annualized, raw=ro
   if (!model && transition?.endsWith('👇')) {
     const variant=Number(portfolio.hookId?.match(/-(\d+)$/)?.[1]??0)%3
     transition=[transition,'Quelle part du capital pour chaque placement ?','Les placements, par ordre de poids décroissant 👇'][variant]
+  }
+  if(portfolio.mode==='auto'){
+    if(portfolio.profileId==='pea'){
+      hook='Comment répartir vos actions dans un PEA sans vous limiter aux entreprises européennes ?'
+      transition='Ces ETF suivent leurs indices par échange de performance. Leurs titres en portefeuille peuvent donc différer des actions de l’indice.'
+    }
+    if(portfolio.profileId==='moindre_us'){
+      hook='Peut-on réduire le poids des États-Unis tout en restant entièrement investi en actions ?'
+      transition='Les fonds régionaux modifient la répartition géographique du fonds mondial.'
+    }
+    if(portfolio.profileId==='minimaliste'){
+      hook=rows.length===2?'Deux ETF pour deux rôles. Quelle part donner à chacun ?':'Trois ETF pour distinguer les marchés développés, les émergents et les emprunts à court terme.'
+      transition=''
+    }
   }
   let remark = portfolioRemark(raw,perf,annualized)
   if(model && family!=='stock-bond') transition='Adaptation du modèle. '+transition

@@ -464,7 +464,7 @@ export function renderTweetText(portfolio) {
   const perf = computeYearlyPerf(rows);
   const annualized = annualizedReturn(perf);
   const weights = displayWeights(rows);
-  const shown = rows.map(r=>({...r,pct:weights.get(r.id)}));
+  const shown = rows.map(r=>({...r,pct:weights.get(r)}));
   const { hook, transition, remark } = portfolioPostEditorial(portfolio, shown, perf, annualized, rows);
   const blocks = [hook,profileNote({...portfolio,selection:rows})];
   if (rows.length) {
@@ -475,7 +475,8 @@ export function renderTweetText(portfolio) {
 
   blocks.push(performanceExcerpt(perf, annualized));
   const notes = performanceNotes(rows, { includeMethod: Object.values(perf).some(Number.isFinite), includeFxConversion: true, includeSourceCaveats: true });
-  if (notes) blocks.push(notes);
+  if (notes) blocks.push(notes.replaceAll('ton contrat','votre contrat'));
+  if(rows.some(r=>r.distributing || ['qyld_ucits','scpi'].includes(r.id))) blocks.push('Les distributions peuvent varier et le capital peut baisser.');
   if (remark) blocks.push(`📌 ${remark}`);
   blocks.push('Pas un conseil financier.');
   return blocks.filter(Boolean).join('\n\n');

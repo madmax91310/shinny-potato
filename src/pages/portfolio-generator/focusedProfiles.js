@@ -55,13 +55,13 @@ export function profileNote({profileId,selection,mode}){
     const dates=[...new Set(selection.map(r=>PEA_REVIEWS_BY_ISIN[r.isin].checkedAt))].sort()
     return `PEA : éligibilité des parts contrôlée le ${dates.join(' et le ')}. Ce cadre fiscal ne protège pas des baisses.`
   }
-  if(profileId==='minimaliste')return 'Deux ou trois ETF suffisent ici pour séparer les grandes composantes du portefeuille. Chaque ligne conserve un rôle distinct.'
+
   return ''
 }
 
 export function focusedValid(id,rows){
   if(!Object.hasOwn(choices,id))return true
-  if(id==='pea')return rows.every(r=>eligible(r))
+  if(id==='pea')return rows.every(r=>[world,europe,emerging,japan].includes(r.id) && eligible(r))
   if(id==='moindre_us')return !!americanShare(rows)
   return choices.minimaliste.some(ids=>ids.length===rows.length && ids.every((id,i)=>rows[i].id===id))
 }

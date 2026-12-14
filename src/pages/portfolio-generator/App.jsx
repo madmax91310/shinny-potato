@@ -179,7 +179,7 @@ function ManualComposer({
   const total = selection.reduce((sum, s) => sum + s.pct, 0)
   const maxPct = selection.reduce((max, s) => Math.max(max, s.pct), 0)
   const lineCount = selection.length
-  const totalValid = validAllocation(selection)
+  const totalValid = validAllocation(selection) && selection.every(r=>r.pct<=100)
   const canGenerate = !busy && totalValid
 
   return (
@@ -282,7 +282,7 @@ function AllocationList({ selection }) {
               ))}
             </span>
             <span className="pg-alloc-cat">{CATEGORIES[s.cat].label}</span>
-            <span className="pg-alloc-pct">{percent(weights.get(s.id))}</span>
+            <span className="pg-alloc-pct">{percent(weights.get(s))}</span>
             <div className="pg-alloc-bar-track">
               <div className="pg-alloc-bar-fill" style={{ width: `${s.pct}%`, background: CATEGORIES[s.cat].color }} />
             </div>
@@ -390,10 +390,10 @@ function GeneratorWorkspace({search}) {
   const tweetText=draft?.text??generated
   const snapshot=current && {version:1,name:'Brouillon · '+current.title,at:Date.now(),mode:current.mode,
     profileId:current.profileId,riskId:current.riskId,familyId:current.familyId,presetId:current.presetId,
-    recipeId:current.recipeId,hookId:current.hookId,rows,locks:locked.map(r=>r.id),compare,include,context,generated,text:tweetText}
+    recipeId:current.recipeId,hookId:current.hookId,selectedRisk,selectedProfile,rows,locks:locked.map(r=>r.id),compare,include,context,generated,text:tweetText}
   function edit(text){
-    const key=store.write({...snapshot,text},draft?.key)
-    setDraft({text,context,key})
+    const key=store.write({...snapshot,text},draft?.key,draft?.saved)
+    setDraft({text,context,key,saved:{...snapshot,text}})
     setCopyState('idle')
   }
   async function reopen(item){
@@ -407,7 +407,7 @@ function GeneratorWorkspace({search}) {
       setLocked(p.mode==='auto'?p.selection.filter(r=>item.locks.includes(r.id)).map(({id,pct})=>({id,pct})):[])
       if(p.mode==='preset'){setModelFamily(p.familyId);setModelPreset(p.presetId)}
       if(p.mode==='manual'){setManualSelection(item.rows);setManualProfile(p.profileId);setManualEditing(false)}
-      if(p.mode==='auto'){setSelectedProfile(p.profileId);setSelectedRisk(p.riskId)}
+      if(p.mode==='auto'){setSelectedProfile(item.selectedProfile==='auto'?'auto':p.profileId);setSelectedRisk(item.selectedRisk==='auto'?'auto':p.riskId)}
       setCompare(item.compare===true);setInclude(item.include===true)
       setDraft({text:item.text,context:item.context})
       setCopyState('idle')

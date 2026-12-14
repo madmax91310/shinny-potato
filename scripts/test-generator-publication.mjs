@@ -8,7 +8,7 @@ import {validAllocation} from '../src/pages/portfolio-generator/performance.js'
 let seed=3147656
 Math.random=()=> (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
 const thirds=['msci_world','sp500','nasdaq100'].map((id,i)=>({id,pct:i===2?33.334:33.333}))
-assert.deepEqual(thirds.map(r=>displayWeights(thirds.toReversed()).get(r.id)),[33.33,33.33,33.34])
+assert.deepEqual(thirds.map(r=>displayWeights(thirds.toReversed()).get(r)),[33.33,33.33,33.34])
 assert.ok(overlapNotes(thirds).length)
 assert.throws(()=>displayWeights([{id:'a',pct:99.99}]))
 assert.equal(eligible(getAsset('msci_world_amundi_pea'),Date.now()+32*86400000),false)
@@ -39,3 +39,14 @@ for(const {id} of PROFILES)for(const risk of RISK_ORDER){
  }
  console.log(id,risk,300)
 }
+const {compareWorld}=await import('../src/pages/portfolio-generator/comparison.js')
+const reference={...getAsset('msci_world_ishares'),pct:100}
+assert.equal(compareWorld([reference]).gap,0)
+const short=Object.fromEntries(Object.entries(reference.calendarReturns).slice(-3))
+assert.equal(compareWorld([{...reference,calendarReturns:short}]).gap,0)
+assert.ok(!compareWorld([{...reference,calendarReturns:{...short,2024:null}}]).ok)
+assert.ok(!compareWorld([{...getAsset('fonds_euros'),pct:100}]).ok)
+assert.throws(()=>generatePortfolio([],'dynamique','pea',{locked:[{id:'bitcoin',pct:75}]}))
+const small=[{id:'a',pct:0.001},{id:'b',pct:99.999}]
+assert.equal(displayWeights(small).get(small[0]),0.001)
+console.log('Comparaison, absence de données, verrou impossible et petite ligne vérifiés.')

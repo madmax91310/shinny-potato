@@ -3,7 +3,7 @@ import {validAllocation} from './performance.js'
 
 const prefix='el:generator:1:'
 const uid=()=>crypto.randomUUID()
-const valid=item=>item?.version===1 && typeof item.name==='string' && item.name.length<=160 &&
+const valid=item=>item?.version===1 && typeof item.compare==='boolean' && typeof item.include==='boolean' && typeof item.name==='string' && item.name.length<=160 &&
   typeof item.text==='string' && typeof item.generated==='string' && typeof item.context==='string' &&
   ['auto','manual','preset'].includes(item.mode) && Array.isArray(item.rows) && validAllocation(item.rows) &&
   item.rows.every(r=>typeof r.id==='string' && r.pct>0 && r.pct<=100 && (!r.isin || typeof r.isin==='string')) &&
@@ -32,12 +32,12 @@ export function useLibrary(){
     window.addEventListener('storage',refresh)
     return ()=>window.removeEventListener('storage',refresh)
   },[])
-  function write(item,key=prefix+uid()){
+  function write(item,key=prefix+uid(),expected=items[key]){
     try{
-      if(localStorage.getItem(key)!==(items[key]?JSON.stringify(items[key]):null)){
-        if(item)write(item)
+      if(localStorage.getItem(key)!==(expected?JSON.stringify(expected):null)){
+        const copy=item?write(item):undefined
         warn('Modification dans un autre onglet. La version concurrente a été conservée.')
-        return
+        return copy
       }
       if(item)localStorage.setItem(key,JSON.stringify(item))
       else localStorage.removeItem(key)
