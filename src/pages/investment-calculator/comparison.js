@@ -33,9 +33,13 @@ export function buildComparisonTweet(comparison) {
   const total = fmtEUR(a.result.totalInvested, currency)
   const same = fmtEUR(a.result.finalValue, currency) === fmtEUR(b.result.finalValue, currency)
   const delta = a.result.finalValue - b.result.finalValue
+  const winner = delta > 0 ? a : b
+  const winnerName = a.asset.label === b.asset.label
+    ? (winner.mode === 'dca' ? 'mensuel' : 'en une fois')
+    : winner.asset.label
   const intro = !aligned ? `${a.asset.label} en ${currency} et ${b.asset.label} en ${b.asset.currency}. Attention aux devises avant de comparer vos deux soldes.`
     : same ? `Pour ${total} versés, les deux placements terminent au même montant arrondi.`
-    : `${difference(a.result.finalValue, b.result.finalValue, currency)} de plus pour le placement ${delta > 0 ? 'A' : 'B'}, avec le même budget de ${total}.`
+    : `${difference(a.result.finalValue, b.result.finalValue, currency)} de plus pour le placement ${delta > 0 ? 'A' : 'B'} (${winnerName}), avec le même budget de ${total}.`
   const lines = [intro, '', `📅 ${dateLabel(startYm)} → ${dateLabel(endYm)}`, '']
   const notes = new Set()
   sides.forEach(({ asset, mode, amount, result, override }, i) => {
@@ -43,19 +47,24 @@ export function buildComparisonTweet(comparison) {
     const monthly = mode === 'dca'
     const money = n => fmtEUR(n, asset.currency)
     const n = result.months.length
+    const rounded = money(Math.round(amount) * n) !== money(result.totalInvested)
+    const rate = pct(result.finalValue, result.totalInvested)
+    const percent = Math.abs(rate) < 0.05 ? 'moins de 0,1 %' : fmtPct(rate)
     lines.push(
       `${i === 0 ? '🅰️' : '🅱️'} ${asset.label}`,
-      monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} de ${money(amount)} · ${money(result.totalInvested)} versés au total` : `${money(amount)} investis au départ, sans versement supplémentaire`,
+      monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} · ${rounded ? 'environ ' : ''}${money(amount)} par mois · total de ${money(result.totalInvested)}` : `Mise de ${money(amount)} au départ, sans versement supplémentaire`,
       `💰 Capital final : ${money(result.finalValue)}`,
       money(result.finalValue) === money(result.totalInvested) ? 'Vous retrouvez votre mise à l’unité près.'
-        : `${gain < 0 ? '📉 Perte' : '📈 Gain'} de ${difference(result.finalValue, result.totalInvested, asset.currency)} (${fmtPct(pct(result.finalValue, result.totalInvested))}${monthly ? ' des sommes versées' : ''})`,
+        : `${gain < 0 ? '📉 Perte' : '📈 Gain'} de ${difference(result.finalValue, result.totalInvested, asset.currency)} (${percent}${monthly ? ' des sommes versées' : ''})`,
     )
     if (override) lines.push('Valorisation au prix final saisi manuellement.')
     lines.push('')
     const method = [asset.methodNote, monthlyHistoryMethod(asset), asset.returnNote].filter(Boolean)
+      .map(note => note.replace(/^conversion /, 'Conversion ').replace(/\. · conversion /, '. Conversion '))
     if (asset.historyConvention === 'spot-close') method.unshift('Au comptant, clôtures mensuelles UTC.')
     if (asset.historyConvention === 'monthly-average') method.unshift('Prix moyens mensuels.')
-    if (method.length) notes.add(`${asset.label} · ${method.join(' ')}`)
+    const detail = method.join(' ')
+    if (detail) notes.add(detail.startsWith(asset.label) ? detail : `${asset.label} · ${detail}`)
   })
   if (!aligned) lines.push('Sans conversion de change, ces montants ne sont pas directement comparables.', '')
   lines.push(...notes)
