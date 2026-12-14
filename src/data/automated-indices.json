@@ -26302,7 +26302,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-14",
-        "sha256": "a02cad174738476ba9e8b54beb8418e150a6cfac4bb7267c7e5d2d01c762d9b3",
+        "sha256": "9f778b5c645dcf33db46152fa328b1d32f48573e5c3b9cb66a955babf58134be",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -26609,7 +26609,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-14",
-        "sha256": "86a207064607eeabbe8e58368100c86418f76e0684f0d7f3764538b15fe53ed3",
+        "sha256": "06fb8780025abb9caeef19ceac7c9db2008ee81c7adf9059c799bfcfe3870e5b",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -26777,7 +26777,7 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-14",
-        "sha256": "092d28d88b9931583111924c0e1dac8d30829fb6cfa76a0d8ceed4dfbda563ce",
+        "sha256": "4b97a77a5d729140a9102e37b31455e65fb1ba084043f2ade515f7e18dfc6d5b",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
@@ -32295,7 +32295,7 @@
   },
   "eurostoxx50": {
     "returns": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "currency": "EUR",
       "variant": "NET",
       "values": [
@@ -32329,13 +32329,13 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-14",
-        "sha256": "bd4d3494d018526e0bf3bf7ab594e2fac324912ae1c398fb2c5d5583fdd557d6",
+        "sha256": "b0f87d05a0ab3ed77b9fa6c21db125f1ba778720e8505b618cfdf23a59207942",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
         "kind": "indice",
         "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
-        "date": "2026-12-11"
+        "date": "2026-12-14"
       }
     },
     "returnsHistory": {
@@ -34142,6 +34142,50 @@
           "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
           "date": "2026-12-11"
         }
+      },
+      "2026-12-14": {
+        "asOf": "2026-12-14",
+        "currency": "EUR",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            21.2
+          ],
+          [
+            2024,
+            11.01
+          ],
+          [
+            2023,
+            22.23
+          ],
+          [
+            2022,
+            -9.49
+          ],
+          [
+            2021,
+            23.34
+          ],
+          [
+            2020,
+            -3.21
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://stoxx.com/index/sx5t/",
+          "checkedAt": "2026-12-14",
+          "sha256": "b0f87d05a0ab3ed77b9fa6c21db125f1ba778720e8505b618cfdf23a59207942",
+          "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
+          "date": "2026-12-14"
+        }
       }
     },
     "facts": {
@@ -35190,7 +35234,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-global-dividend-aristocrats-ucits-etf-dist-zprg-gy",
         "checkedAt": "2026-12-14",
-        "sha256": "d13c89786917b7994d225b2b13ef58fa4bd54221576b5ace6e9d103d82bbf4b4",
+        "sha256": "3049ab4b2ebce460e5cc2ba634babad3e0971bb8daf196c99303b6fb54c90810",
         "label": "Rendements calendaires officiels automatisés · S&P Global Dividend Aristocrats Quality Income"
       },
       "performance": {
@@ -36047,7 +36091,7 @@
       "source": {
         "url": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-sp-euro-dividend-aristocrats-ucits-etf-dist-spyw-gy",
         "checkedAt": "2026-12-14",
-        "sha256": "bfdf6ac395ea4ec1ca626c24e4fbc9d922cd5410eb4df49ec21a107cadbff70a",
+        "sha256": "c2c8647fd2e4d4eaeacf508bedd1cb0337af69ddf0eae21c1d704a7a3ba1d21b",
         "label": "Rendements calendaires officiels automatisés · S&P Euro High Yield Dividend Aristocrats"
       },
       "performance": {
@@ -36736,7 +36780,7 @@
       "source": {
         "url": "https://www.blackrock.com/jp/individual-en/en/products/279438/ishares-core-topix-etf",
         "checkedAt": "2026-12-14",
-        "sha256": "26e2c15c55e46fc26b21acd24a78be1b9de37be36a0a2493b1c6c46f2f1f6d5b",
+        "sha256": "63ba5e3d7505e8ff7acfa10cf609778bdca45c8d8298754b8e8e3c7a7910ac9d",
         "label": "Rendements calendaires officiels automatisés · TOPIX"
       },
       "performance": {
