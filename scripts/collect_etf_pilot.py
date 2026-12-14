@@ -153,7 +153,7 @@ def source_date(value, now):
         reject('Missing or malformed issuer economic date')
     parsed = dt.datetime.strptime(str(value), '%Y%m%d').date()
     if parsed > now.date() or (now.date() - parsed).days > 45:
-        reject('Missing, future or stale issuer snapshot')
+        reject(f'Missing, future or stale issuer snapshot: {parsed.isoformat()}, age {(now.date() - parsed).days} days')
     return parsed.isoformat()
 
 

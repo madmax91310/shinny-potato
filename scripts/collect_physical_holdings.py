@@ -10,7 +10,6 @@ import re
 import time
 from urllib.parse import urljoin, urlsplit
 from urllib.parse import urlencode
-from bs4 import BeautifulSoup
 from issuer_documents import download, document_date, public_page
 from holdings_reconciliation import HoldingsSourceError
 
@@ -60,6 +59,7 @@ def observation(rows, stamp, url, raw, allow_unidentified=False, **extra):
 
 
 def globalx_page(page, share):
+    from bs4 import BeautifulSoup
     from collect_public_issuer import Page
     tokens = Page(page).tokens
     block = '\n'.join(tokens)
@@ -315,12 +315,17 @@ def amundi_composition(data, share, now):
     return checked_rows(rows, 11), stamp, excluded
 
 
-def collect_amundi(share, now):
-    from collect_amundi_etf import request_payload, fetch_api, API
+def amundi_payload(share, now):
+    from collect_amundi_etf import request_payload
     payload = request_payload([share], now)
     payload['composition'] = {'compositionFields': [
         'date', 'type', 'bbg', 'isin', 'name', 'weight', 'quantity', 'currency', 'sector', 'country', 'countryOfRisk']}
-    body = fetch_api(payload)
+    return payload
+
+
+def collect_amundi(share, now):
+    from collect_amundi_etf import fetch_api, API
+    body = fetch_api(amundi_payload(share, now))
     source_proof(share, 'amundi', body)
     rows, stamp, excluded = amundi_composition(body, share, now)
     return observation(rows, stamp, API, json.dumps(body, sort_keys=True),
@@ -501,6 +506,7 @@ def collect_invesco(share, now):
 
 
 def vaneck_url(page, share):
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(page, 'html.parser')
     identities = {tag.get('data-value') for tag in soup.select('[data-value]')
                   if ISIN.fullmatch(tag.get('data-value', ''))}

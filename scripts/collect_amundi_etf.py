@@ -84,7 +84,7 @@ def breakdown(data, field, date, now, top=False):
         'rows': sorted(rows, key=lambda p: -p['weightPct'])}
 
 
-def parse_product(product, share, now):
+def parse_product(product, share, now, *, fetch_book=None):
     facts = product['characteristics']
     if product['productId'] != share['isin'] or facts.get('ISIN') != share['isin']:
         reject('Wrong Amundi share identity')
@@ -116,6 +116,19 @@ def parse_product(product, share, now):
         for key, field, date, top in [('holdings','FUND_TOP10','POSITION_AS_OF_DATE',True),
                 ('sectors','FUND_SECTORS','FUND_BREAKDOWNS_AS_OF_DATE',False),
                 ('countries','FUND_COUNTRIES','FUND_BREAKDOWNS_AS_OF_DATE',False)]:
+            if top and date not in facts and fetch_book is not None:
+                # The undated top ten can differ from the dated book. Never
+                # attach the book's date to those weights or use a sector date.
+                from collect_physical_holdings import amundi_composition, digest
+                book = fetch_book()
+                rows, stamp, _ = amundi_composition(book, share, now)
+                rows = sorted(rows, key=lambda row: -row['weightPct'])[:10]
+                if len(rows) != 10:
+                    reject('Incomplete dated Amundi equity top ten')
+                result[key] = dict(asOf=published_date(stamp, now), basis='fund', sourceUrl=API,
+                    sourceComponent='compositionData', sha256=digest(json.dumps(book, sort_keys=True)),
+                    rows=[dict(row, weightPct=round(row['weightPct'], 6)) for row in rows])
+                continue
             allocation = breakdown(product['breakDowns'], field, facts.get(date), now, top)
             if allocation:
                 if key in ('countries','sectors'): allocation['sourceComponent'] = field
@@ -144,7 +157,7 @@ def parse_product(product, share, now):
 def collect(config, now=None, fetch=fetch_api):
     now = now or dt.datetime.now(UTC)
     payload = request_payload(config['instruments'], now)
-    shares, failures = [], []
+    shares, failures, books = [], [], {}
     try:
         body = fetch(payload)
         products = body['products']
@@ -164,11 +177,17 @@ def collect(config, now=None, fetch=fetch_api):
             matches = [p for p in products if isinstance(p, dict) and p.get('productId') == share['isin']]
             if len(matches) != 1:
                 reject('Missing or duplicate Amundi product')
-            shares.append(parse_product(matches[0], share, now))
+            def fetch_book():
+                from collect_physical_holdings import amundi_payload
+                request = amundi_payload(share, now)
+                proof = books[share['isin']] = {'request': request}
+                proof['response'] = fetch(request)
+                return proof['response']
+            shares.append(parse_product(matches[0], share, now, fetch_book=fetch_book))
         except Exception as error:
             failures.append({'isin': share['isin'], 'sourceUrl': API, 'reason': str(error)})
     return {'schemaVersion': 1, 'checkedAt': now.isoformat(), 'sourceUrl': API, 'request': payload,
-        'shares': shares, 'failures': failures, 'status': 'partial' if failures else 'validated', 'rawResponse': body}
+        'shares': shares, 'failures': failures, 'status': 'partial' if failures else 'validated', 'rawResponse': body, 'positionBooks': books}
 
 
 def main():
