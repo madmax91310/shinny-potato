@@ -61,7 +61,7 @@ export const comparisons = {
       [31, 32.1],
       [18.3, 16.8],
     ],
-    'En dix ans, la part des revenus consacrée au logement après aides a baissé en moyenne. Et pour le quart des ménages les plus modestes par unité de consommation ?',
+    'Le logement pèse-t-il autant après aides pour le quart des ménages aux revenus les plus faibles par unité de consommation que pour l’ensemble des ménages ?',
     'Figures 1 et 3 • effort net',
   ),
   P61: pair(
@@ -148,7 +148,7 @@ export const comparisons = {
   E21: holding(
     'Épargne retraite',
     [16.3, 17.3, 15.5, 16.4, 19.1],
-    'Combien de ménages ont ouvert un produit pour leur retraite ? L’Insee compte aussi les anciens contrats, au-delà du PER.',
+    'Combien de ménages ont ouvert un produit pour leur retraite ? On compte aussi les anciens contrats, au-delà du PER.',
   ),
   E22: holding(
     'Épargne salariale',
@@ -201,7 +201,7 @@ export const comparisons = {
     'Impayés',
     'D',
     [9.1, 9.7, 9.6, 9.4, 10.2, 9.8],
-    'Les impayés ont-ils progressé ? L’Insee retient les mensualités de prêt, les loyers et les factures du foyer.',
+    'Les impayés ont-ils progressé ? On compte les retards de paiement sur les mensualités de prêt, les loyers et les factures du foyer.',
   ),
   P67: {
     years: [2020, 2021, 2022, 2023],
@@ -239,7 +239,7 @@ export const comparisons = {
     labels: ['Intensité de la pauvreté'],
     unit: '%',
     caption: 'Écart relatif au seuil de pauvreté • série rétropolée',
-    hook: 'À quelle distance du seuil vivent les personnes pauvres en métropole ? L’Insee mesure l’écart entre le seuil et le niveau de vie médian des personnes qui vivent en dessous.',
+    hook: 'À quelle distance du seuil vivent les personnes pauvres en métropole ? On mesure l’écart entre le seuil et le niveau de vie médian des personnes qui vivent en dessous.',
   },
 }
 export const metrics = {
@@ -252,12 +252,11 @@ export const metrics = {
   N12: ['Net', 'Brut'],
   P04: ['Médiane', 'Moyenne'],
 }
-export function indicator(item, mode, f) {
+export function indicator(item, mode) {
   const k = item.code
   if (!metrics[k]) return {}
   const option = metrics[k].indexOf(mode ?? metrics[k][0])
   if (option < 0) throw Error('Indicateur inconnu')
-  const euro = (x) => f(x) + ' €'
   if (['N05', 'P74', 'N26'].includes(k)) {
     const gross = metrics[k][option].includes('brute'),
       avg = option >= 2
@@ -293,42 +292,14 @@ export function indicator(item, mode, f) {
           : 'PCS • colonne ' + ['D', 'I', 'B', 'G'][col] + (k === 'P74' ? ' • lignes 12 à 15' : ' • ligne 5'),
       source: 'AGE',
     }
-    if (k === 'N05') {
-      const [median, mean] = [grid[1][col % 2], grid[1][(col % 2) + 2]]
-      const opening = avg
-        ? `Le patrimoine ${qualifier} moyen atteignait ${euro(mean)} chez les ménages dont la personne de référence avait entre 30 et 39 ans.
-
-Pourtant, un ménage sur deux possédait moins de ${euro(median)}.`
-        : `Chez les ménages dont la personne de référence avait entre 30 et 39 ans, la moitié possédait moins de ${euro(median)} de patrimoine ${qualifier}.
-
-La moyenne, elle, atteignait ${euro(mean)}.`
-      const text = `💰 ${opening}
-
-${definition}
-
-L’Insee retient l’âge de la personne qui apporte le plus de revenus au ménage. Ces chiffres concernent la France hors Mayotte début 2024.`
-      return { ...common, caption: 'Par ménage • âge de la personne qui gagne le plus', text }
-    }
+    if (k === 'N05') return { ...common, caption: 'Par ménage • âge de la personne qui gagne le plus' }
     if (k === 'N26')
       return {
         ...common,
         caption: 'Agriculteurs • profession de la personne de référence',
         labels: ['par ménage, biens professionnels compris'],
-        text: `🚜 ${euro(values[0])} de patrimoine ${qualifier} ${metric} chez les ménages d’agriculteurs. Combien peuvent-ils vraiment dépenser ?
-
-Début 2024, en France hors Mayotte, l’Insee compte aussi les biens professionnels du ménage. Un tracteur peut valoir cher et rester indispensable pour travailler.
-
-${definition}`,
       }
-    return {
-      ...common,
-      caption: 'Retraités • ancienne profession de la personne de référence',
-      text: `À la retraite, le patrimoine ${qualifier} ${metric} atteint ${euro(values[0])} chez les anciens cadres et professions libérales, contre ${euro(values[3])} chez les anciens employés et ouvriers.
-
-L’Insee classe les ménages selon l’ancienne profession de la personne qui leur apporte le plus de revenus, en France hors Mayotte début 2024. Les biens des deux conjoints entrent donc dans le bilan.
-
-${definition}`,
-    }
+    return { ...common, caption: 'Retraités • ancienne profession de la personne de référence' }
   }
   if (!option) return {}
   if (k === 'P04')
@@ -349,15 +320,6 @@ ${definition}`,
     return {
       values,
       caption: 'Salaire brut mensuel moyen • équivalent temps plein',
-      text:
-        (k === 'N17'
-          ? 'Combien gagne un cadre du privé avant les cotisations ?'
-          : 'Entre l’industrie et la construction, il y a ' +
-            euro(values[0] - values[2]) +
-            ' d’écart sur le brut mensuel moyen.') +
-        '\n\n' +
-        item.labels.map((l, i) => l + ' · ' + euro(values[i])).join('\n') +
-        '\n\nL’Insee compare les salaires bruts moyens en équivalent temps plein dans le privé en France en 2025. Les métiers et les responsabilités varient d’un groupe à l’autre.',
       method: 'Figure 1 • colonne du salaire brut en EQTP.',
     }
   }
@@ -371,10 +333,5 @@ ${definition}`,
     caption: 'Par ménage • avant déduction des dettes',
     table: 'Figure 1 • patrimoine brut',
     method: 'Figure 1 • patrimoine brut, colonne de gauche.',
-    text:
-      (k === 'N12'
-        ? '💰 Avec un million d’euros de patrimoine brut, votre ménage franchit le seuil des 10 % les mieux dotés. Et pour entrer dans les 5 % ?\n\nLes trois seuils étaient de 857 700 € pour les 10 %, 1 268 200 € pour les 5 % et 3 020 900 € pour les 1 %.'
-        : '🏠 Avec 200 000 € de patrimoine brut, vous étiez juste sous la médiane des ménages.\n\nLa moitié des ménages possédaient moins de 205 100 €. Pour les 10 % les mieux dotés, le seuil montait à 857 700 €.') +
-      '\n\nL’Insee compte le logement pour sa valeur totale, sans déduire le prêt. Ces montants concernent la France hors Mayotte début 2024.',
   }
 }
