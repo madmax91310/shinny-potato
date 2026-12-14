@@ -10,8 +10,8 @@ export function createFormatEngine({
   ASSETS = {},
   historyOptionLabel = unavailable,
   resolveAnniversaryLevel = unavailable,
-  anniversaryResult = unavailable,
-  anniversaryClosing = unavailable,
+  anniversaryText = unavailable,
+  anniversaryComparisonText = unavailable,
   anniversaryComparisonNote = unavailable,
   DILEMMES = [],
   SITUATIONS = [],
@@ -21,8 +21,6 @@ export function createFormatEngine({
   getComparatifEtfText = unavailable,
   TERMES = [],
   MONTHS_FULL = [],
-  fmtEUR = unavailable,
-  fmtPct = unavailable,
   MARKET_ASSETS = [],
   ANNIVERSAIRE_ELIGIBLE_ASSETS = [],
   getValidYearsBackOptions = unavailable,
@@ -380,13 +378,6 @@ function pickForSelection({ format, mode = MODES.SIMPLE, subjectId, subjectIdB, 
   return manualSelection(candidates);
 }
 
-// "1 an" / "5 ans" déjà accordé — jamais {years} substitué seul dans un gabarit qui code "ans" en
-// dur à côté (donnait "il y a 1 ans" pour un an en arrière, cf. audit "pools de punchlines" du
-// 29/08/2026).
-function yearsPhrase(n) {
-  return `${n} an${n > 1 ? "s" : ""}`;
-}
-
 // "Performance de {phrase} depuis" — élision de "de" devant tweetPhrase, qui porte son propre
 // article ("le Bitcoin", "l'or", "un ETF...", ou aucun pour "LVMH"/"Apple"...). Une simple
 // concaténation "de " + tweetPhrase donnerait "de le Bitcoin" ou "de un ETF..." (faux) : "de le"
@@ -397,15 +388,6 @@ function dePhrase(tweetPhrase) {
   if (tweetPhrase.startsWith("un ")) return "d'un " + tweetPhrase.slice(3);
   if (/^[AEIOUÀÉÈÊÎÔÛaeiouàéèêîôû]/.test(tweetPhrase)) return "d'" + tweetPhrase;
   return "de " + tweetPhrase;
-}
-
-function comparativeAnniversaryConclusion(assetA, assetB, pctA, pctB, yearsBack) {
-  if (pctA === null || pctB === null) return `Renseigne les deux niveaux actuels pour comparer ${assetA.label} et ${assetB.label} sur ${yearsPhrase(yearsBack)}.`;
-  if (pctA === pctB) return `Sur ${yearsPhrase(yearsBack)}, ${assetA.label} et ${assetB.label} finissent à égalité. Tu aurais préféré détenir lequel ?`;
-  const leading = pctA > pctB ? assetA : assetB;
-  const trailing = pctA > pctB ? assetB : assetA;
-  const result = pctA < 0 && pctB < 0 ? `${leading.label} a moins baissé que ${trailing.label}` : `${leading.label} termine avec une meilleure variation que ${trailing.label}`;
-  return `Sur ${yearsPhrase(yearsBack)}, ${result}.\n\n💬 À l’époque, tu aurais choisi ${assetA.label}, ${assetB.label}, ou les deux ?`;
 }
 
 function buildDilemmeText(item) {
@@ -425,10 +407,6 @@ function findAsset(assetId) {
 // mauvais, silencieusement, faussant la performance calculée).
 const getMarketAsset = findAsset;
 
-function fmtAnniversaryLevel(asset, value) {
-  return asset.priceUnit === 'points' ? `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} points` : fmtEUR(value, asset.currency);
-}
-
 // Latest qualified observation by default; explicit manual override remains available.
 function buildAnniversaireText(item, rawNiveauActuel) {
   const asset = findAsset(item.assetId);
@@ -442,21 +420,7 @@ function buildAnniversaireText(item, rawNiveauActuel) {
   const hasCurrent = !!observation;
   const gainPct = hasCurrent ? ((niveauActuel - historicalPrice) / historicalPrice) * 100 : null;
 
-  const phrase = yearsPhrase(item.yearsBack);
-  const since = hasCurrent ? `Depuis, ${anniversaryResult(asset, gainPct, fmtPct(gainPct))}` : 'Où en est-il aujourd’hui ?';
-  return [
-    `${asset.icon} Il y a ${phrase}, ${asset.tweetPhrase} ${asset.priceUnit === 'points' ? 'était à' : 'valait'} ${fmtAnniversaryLevel(asset, historicalPrice)}. ${since} 👇`, '',
-    ...(asset.anniversaryVariant ? [asset.anniversaryVariant, ''] : []),
-    `📅 ${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)} : ${fmtAnniversaryLevel(asset, historicalPrice)}`,
-    `📅 ${observation?.label ?? "Niveau actuel"} : ${hasCurrent ? fmtAnniversaryLevel(asset, niveauActuel) : "[à saisir]"}`, '',
-    `📈 Évolution sur la période : ${hasCurrent ? fmtPct(gainPct) : "—"}`, '',
-    anniversaryClosing(asset, gainPct), ...(asset.sourceCredit ? ['', asset.sourceCredit] : [])
-  ].join('\n');
-}
-
-function fmtEcart(pctA, pctB) {
-  const ecart = Math.abs(pctA - pctB);
-  return `Écart : ${ecart.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} points de pourcentage.`;
+  return anniversaryText(asset, item.yearsBack, dateLabel, historicalPrice, observation, gainPct);
 }
 
 // Détail annuel (une ligne par année civile complète, pastille verte/rouge selon le signe) —
@@ -507,31 +471,10 @@ function buildAnniversaireComparatifText(item, rawNiveauActuelA, rawNiveauActuel
   const bothKnown = hasA && hasB;
   const comparisonNote = bothKnown ? anniversaryComparisonNote(assetA, assetB, obsA, obsB) : '';
 
-  const rows = [
-    { asset: assetA, observation: obsA, hist: histA, cur: curA, hasCur: hasA, gain: pctA },
-    { asset: assetB, observation: obsB, hist: histB, cur: curB, hasCur: hasB, gain: pctB },
-  ];
-  const ordered = bothKnown && !comparisonNote && pctB > pctA ? [rows[1], rows[0]] : rows;
-
-  const lines = [];
-  lines.push(`⚖️ Il y a ${yearsPhrase(item.yearsBack)}, ${assetA.label} et ${assetB.label} : voici comment ils ont évolué depuis 👇`);
-  lines.push("");
-  ordered.forEach(({ asset, observation, hist, cur, hasCur, gain }, i) => {
-    lines.push(`${asset.icon} ${asset.label}`);
-    if (asset.anniversaryVariant) lines.push(asset.anniversaryVariant);
-    lines.push(`📅 ${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)} : ${fmtAnniversaryLevel(asset, hist)}`,
-      `📅 ${observation?.label ?? "Niveau actuel"} : ${hasCur ? fmtAnniversaryLevel(asset, cur) : "[à saisir]"}`,
-      `📈 Évolution : ${hasCur ? fmtPct(gain) : "—"}`);
-    if (i === 0) lines.push("");
-  });
-  lines.push("");
-  if (comparisonNote) lines.push(`📌 ${comparisonNote}`, '', `💬 À l’époque, tu aurais choisi ${assetA.label}, ${assetB.label}, ou les deux ?`);
-  else {
-    if (bothKnown) lines.push(fmtEcart(pctA, pctB));
-    lines.push(comparativeAnniversaryConclusion(assetA, assetB, pctA, pctB, item.yearsBack));
-  }
-  for (const credit of new Set([assetA.sourceCredit, assetB.sourceCredit].filter(Boolean))) lines.push('', credit);
-  return lines.join("\n");
+  return anniversaryComparisonText(item.yearsBack, { label: dateLabel, month: ym.slice(5) }, [
+    { asset: assetA, observation: obsA, hist: histA, gain: pctA },
+    { asset: assetB, observation: obsB, hist: histB, gain: pctB },
+  ], comparisonNote);
 }
 
 // Comparatif : même bloc par actif, années communes et meilleur cumul en premier.
