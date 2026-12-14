@@ -1693,7 +1693,7 @@
     "question": "Vous garderiez les émergents dans la même ligne ou vous choisiriez leur poids à part ?"
   },
   "LU0290358497": {
-    "angle": "Lundi, vous achetez quelques parts. Mardi, les taux au jour le jour baissent. Vous n’avez réservé le taux du lundi pour personne, même pour vous. 😅",
+    "angle": "Lundi, vous achetez quelques parts. Mardi, les taux au jour le jour baissent. Dommage, le taux du lundi ne se réserve pas. 😅",
     "title": "Taux au jour le jour",
     "family": "bonds",
     "what": "Son indice reflète un taux monétaire en euros, le €STR, auquel s’ajoute une petite marge avant les frais. Le fonds reçoit cette performance grâce à un swap. Vous vous exposez donc aux taux au jour le jour, plutôt qu’à un panier d’actions ou à des obligations de longue durée.",
@@ -1711,7 +1711,7 @@
     "question": "Vous avez besoin de récupérer la somme à une date précise ?"
   },
   "IE00BDBRDM35": {
-    "angle": "La couverture en euros réduit l’effet des devises sur ces obligations mondiales. Les taux et la solvabilité des emprunteurs continuent de faire varier la part.",
+    "angle": "Une entreprise américaine a du mal à rembourser. Son obligation perd de la valeur. La couverture en euros de cette part ne règle malheureusement pas ses factures.",
     "title": "Obligations mondiales",
     "family": "bonds",
     "what": "Le fonds rassemble des obligations mondiales de catégorie investment grade : États, entreprises et titres adossés à des actifs. Cette part ajoute une couverture du risque de change vers l’euro. Vous suivez donc un large marché obligataire, avec un mécanisme destiné à limiter l’effet des devises.",
@@ -1720,16 +1720,16 @@
     "question": "Pour des obligations mondiales, vous préférez limiter l’effet des devises ou conserver cette exposition au change ?"
   },
   "IE00B0M62X26": {
-    "angle": "Une obligation indexée peut perdre de la valeur malgré la hausse des prix. Le marché avait parfois déjà anticipé une inflation encore plus forte.",
+    "angle": "Votre loyer augmente et votre ETF indexé sur l’inflation baisse. Les deux peuvent arriver le même mois.",
     "title": "Inflation en euros",
     "family": "bonds",
     "what": "Le fonds détient des obligations d’État de la zone euro dont les paiements sont liés à l’inflation selon les règles de chaque emprunt. Cette indexation modifie les sommes dues, mais les obligations continuent à se négocier en Bourse. Leur prix peut donc évoluer dans les deux sens.",
     "why": "Pour voir ce qu’apporte l’indexation, comparez avec des obligations d’État classiques en euros et de sensibilité proche.",
     "risk": "La hausse de l’inflation ne garantit pas une hausse de l’ETF. Une augmentation des taux réels peut faire baisser le prix des obligations. Leur durée compte aussi : le fonds ne promet ni capital stable ni compensation exacte de votre inflation personnelle.",
-    "question": "Quand vous lisez « indexé sur l’inflation », vous attendez-vous à des paiements ajustés ou à un placement qui ne baisse jamais ?"
+    "question": "Quel poste de votre budget aimeriez-vous vraiment pouvoir indexer ?"
   },
   "IE00BMG6Z448": {
-    "angle": "Retirer la Chine des émergents augmente mécaniquement la place relative des autres marchés. Leurs entreprises peuvent aussi dépendre de clients chinois.",
+    "angle": "Un fabricant taïwanais peut vendre en Chine et rester dans un indice « hors Chine ». Ce sont les entreprises chinoises que vous retirez de la sélection, pas leurs commandes.",
     "title": "Émergents hors Chine",
     "family": "world",
     "what": "Son indice couvre les grandes et moyennes entreprises des marchés émergents en excluant la Chine. Les autres pays prennent mécaniquement davantage de place dans cette sélection. Vous achetez donc une répartition différente de celle d’un ETF émergents classique.",
@@ -1738,7 +1738,7 @@
     "question": "Vous garderiez la Chine dans votre ETF émergents ou vous choisiriez son poids à part ?"
   },
   "IE00BZCQB185": {
-    "angle": "Acheter l’Inde seule change davantage que votre exposition à la roupie. Vous augmentez aussi le poids des secteurs dominants du marché indien.",
+    "angle": "🇮🇳 Imaginez que le bénéfice par action d’une société indienne double. Si, entre-temps, les investisseurs divisent par deux le prix qu’ils paient pour chaque roupie de bénéfice, l’action finit au même cours.",
     "title": "MSCI Inde",
     "family": "asia",
     "what": "Le MSCI India rassemble de grandes et moyennes entreprises du marché indien. Vous vous exposez à leurs actions, avec des poids différents selon leur capitalisation. La croissance économique du pays peut soutenir leur activité, mais elle ne détermine pas à elle seule le rendement de votre placement.",
@@ -1756,22 +1756,22 @@
     "question": "Les infrastructures vous intéressent pour leurs activités ou surtout pour les revenus distribués ?"
   },
   "IE000DQLYVB9": {
-    "angle": "Le panier de titres de {ticker} peut surprendre si vous cherchez les actions du S&P 500. Un contrat d’échange transmet la performance américaine.",
+    "angle": "Vous ouvrez la liste des titres détenus par {ticker} pour vérifier le poids d’Apple. Avec cet ETF à swap, vous risquez de chercher au mauvais endroit.",
     "title": "S&P 500",
     "family": "city",
-    "what": "Vous suivez de grands groupes cotés aux États-Unis, dans plusieurs secteurs. Pour entrer dans le S&P 500, une entreprise doit notamment remplir des critères de taille, de facilité d’échange de ses actions et de bénéfices. Les plus grandes capitalisations disponibles en Bourse occupent le plus de place.",
+    "what": "Le fonds échange la performance de son panier contre celle du S&P 500. Pour savoir quelles actions américaines font bouger votre PEA, c’est donc la liste de l’indice qui vous intéresse.",
     "why": "Vous avez déjà un World ? Regardez combien pèsent les grandes actions américaines dans les deux fonds réunis.",
     "risk": "Quelques géants de la cote pèsent lourd dans l’indice. Un recul de leurs bénéfices ou du prix que les investisseurs acceptent de payer peut peser sur le fonds. Pour une épargne en euros, le dollar ajoute un autre mouvement lorsque le change n’est pas couvert.",
-    "question": "Quelle place réservez-vous aux États-Unis dans votre PEA ?"
+    "question": "Pour vérifier votre exposition, vous ouvrez la composition du fonds ou celle de l’indice ?"
   },
   "FR0013411998": {
-    "angle": "Si le yen rebondit face à l’euro, une couverture peut limiter votre gain de change. Les variations des actions japonaises restent dans votre portefeuille.",
+    "angle": "Le yen baisse. Votre part est couverte en euros. Un constructeur japonais qui vend ses voitures aux États-Unis, lui, peut encore voir ses bénéfices en yens changer.",
     "title": "TOPIX couvert en euros",
     "family": "asia",
     "what": "Le TOPIX couvre un ensemble large d’actions japonaises. Les poids suivent la capitalisation disponible en Bourse. Il ne suit donc pas la même règle que le Nikkei 225, pondéré selon le prix des actions.",
     "why": "Si vous comparez avec une part TOPIX non couverte, regardez la différence en euros pendant les hausses comme pendant les baisses du yen.",
     "risk": "Même couvert, vous restez exposé aux entreprises japonaises et à leurs ventes dans le monde. La couverture a un coût et peut aussi vous faire passer à côté d’une hausse du yen.",
-    "question": "Pour investir au Japon, quelle part du risque lié au yen souhaitez-vous conserver ?"
+    "question": "Vous aviez pensé au change dans les comptes des entreprises aussi ?"
   },
   "LU1834983550": {
     "angle": "Pour un producteur de métaux, ouvrir une mine exige du temps et du capital. Une chute des prix avant son ouverture peut fragiliser tout le projet.",
@@ -1780,10 +1780,10 @@
     "digest": "5cb77ee81dc2959dd832a57fbbddeb8d00d34fae1b6502684e7da26ab78e7b65",
     "title": "Ressources de base",
     "family": "neutral",
-    "what": "L’indice regroupe les entreprises du secteur des ressources de base présentes dans le STOXX Europe 600. Vous investissez dans leurs actions : leur activité peut s’étendre bien au-delà de l’Europe.",
+    "what": "Un swap vous donne accès aux performances des sociétés de ressources de base du STOXX Europe 600. Une entreprise européenne peut exploiter des mines à l’autre bout du monde.",
     "why": "Les producteurs de ressources peuvent vendre plus cher tout en payant davantage pour extraire et transporter. Regardez les deux côtés de leur marge.",
     "risk": "La sélection se concentre sur un seul secteur, sensible aux prix des matières premières et au cycle industriel.",
-    "question": "Vous avez déjà un ETF sectoriel dans votre portefeuille ?"
+    "question": "Vous regarderiez le cours des métaux ou le coût des futures mines en premier ?"
   },
   "FR001400U5Q4": {
     "angle": "Que manque-t-il au MSCI World ? Les pays émergents et les petites valeurs. Les plus grandes capitalisations des pays développés y pèsent davantage.",
@@ -1800,19 +1800,19 @@
     "question": "Dans votre PEA, vous gardez le World seul ou vous lui avez ajouté du Nasdaq-100 ? Pourquoi ?"
   },
   "FR0011871128": {
-    "angle": "Payer une part de S&P 500 en euros ne neutralise pas les variations du dollar. Regardez séparément la monnaie de cotation et la couverture.",
+    "angle": "Si le S&P 500 finit à l’équilibre en dollars et que le dollar perd 5 % face à l’euro, vos 1 000 € d’exposition valent environ 950 €, hors frais et écart de suivi.",
     "launch": "2014-05-20",
     "source": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011871128/FRA/FRA/RETAIL/ETF",
     "digest": "2c622946307dfd4fa080ed7f6abac2f7724fbdcef81dab5b08dc97e1f718cc8f",
     "title": "S&P 500",
     "family": "city",
-    "what": "Vous suivez de grands groupes cotés aux États-Unis, dans plusieurs secteurs. Pour entrer dans le S&P 500, une entreprise doit notamment remplir des critères de taille, de facilité d’échange de ses actions et de bénéfices. Les plus grandes capitalisations disponibles en Bourse occupent le plus de place.",
+    "what": "Avec {ticker}, votre PEA suit le S&P 500 par swap, sans couverture du dollar. Les plus grands groupes américains pèsent davantage dans l’indice.",
     "why": "Vous avez déjà un World ? Regardez combien pèsent les grandes actions américaines dans les deux fonds réunis.",
     "risk": "Quelques géants de la cote pèsent lourd dans l’indice. Un recul de leurs bénéfices ou du prix que les investisseurs acceptent de payer peut peser sur le fonds. Pour une épargne en euros, le dollar ajoute un autre mouvement lorsque le change n’est pas couvert.",
-    "question": "Avez-vous déjà mesuré ce que le S&P 500 et le Nasdaq ont en commun ?"
+    "question": "Avant de passer l’ordre en euros, où vérifiez-vous si le dollar est couvert ?"
   },
   "FR0011871110": {
-    "angle": "Le Nasdaq-100 écarte les financières et retient les grandes valeurs cotées au Nasdaq. Les anticipations de croissance peuvent faire bouger plusieurs lignes ensemble.",
+    "angle": "Une banque peut valoir davantage en Bourse qu’un éditeur de logiciels du Nasdaq-100 et rester à la porte de l’indice. Son métier suffit à l’écarter.",
     "launch": "2014-05-20",
     "peaDate": "2026-11-30",
     "source": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011871110/FRA/FRA/RETAIL/ETF",
@@ -1822,10 +1822,10 @@
     "what": "Le Nasdaq-100 sélectionne de grandes entreprises non financières cotées au Nasdaq. Les poids reposent sur les capitalisations, avec des limites pour les plus grandes lignes.",
     "why": "Si vous comparez avec le PANX dans le PEA, regardez quelles entreprises le filtre ESG de ce dernier retire et ce que ça change dans les plus gros poids.",
     "risk": "Les attentes de croissance, la concurrence et la réglementation peuvent toucher plusieurs grandes valeurs du Nasdaq à la fois.",
-    "question": "Ajouteriez-vous du Nasdaq dans un PEA déjà exposé aux actions américaines ?"
+    "question": "Vous pensiez que le Nasdaq-100 retenait simplement les cent plus grosses sociétés du Nasdaq ?"
   },
   "LU1681047236": {
-    "angle": "Que représente la zone euro dans vos placements ? Les grandes entreprises du {ticker} peuvent déjà peser dans votre indice mondial.",
+    "angle": "🇨🇭 Si vous comptiez sur ces 50 valeurs pour ajouter les grands laboratoires suisses à votre PEA, il vous manquera un pays entier.",
     "title": "Euro Stoxx 50",
     "family": "europe",
     "what": "L’EURO STOXX 50 retient de grandes entreprises de la zone euro dans plusieurs secteurs. Les poids dépendent des capitalisations disponibles en Bourse, avec un plafonnement. Le Royaume-Uni et la Suisse restent hors de ce périmètre.",
@@ -1840,10 +1840,10 @@
     "what": "Le MSCI Emerging Markets IMI couvre de grandes, moyennes et petites entreprises des marchés émergents. Vous accédez à plusieurs pays, avec une place importante pour les marchés asiatiques. Le poids de chaque pays et de chaque entreprise suit les règles de l’indice.",
     "why": "Si vous ajoutez ce fonds à un World, la même ligne apporte les grandes, moyennes et petites sociétés des marchés émergents.",
     "risk": "Le poids des pays et des devises change avec l’indice. Vous prenez aussi des risques politiques et réglementaires supplémentaires : ce n’est pas une façon automatique de réduire la volatilité.",
-    "question": "Vous préférez détenir les émergents séparément ou dans un ETF ACWI tout-en-un ?"
+    "question": "Vous cherchiez à inclure les petites entreprises émergentes ou à leur donner un poids précis ?"
   },
   "IE00B6R52259": {
-    "angle": "Un MSCI ACWI contient déjà un volet émergent. Ajouter un World augmente surtout la part relative des pays développés.",
+    "angle": "Mettez 500 € sur cet ACWI et 500 € sur un MSCI World. La part des émergents dans vos 1 000 € sera divisée par deux par rapport à un placement intégral en ACWI.",
     "title": "MSCI ACWI",
     "family": "world",
     "what": "Le MSCI ACWI réunit les grandes et moyennes entreprises des marchés développés et émergents. Les poids suivent leurs capitalisations disponibles en Bourse : chaque pays ne reçoit pas la même part. Les petites capitalisations ne sont pas couvertes par cet indice.",
@@ -1852,13 +1852,13 @@
     "question": "Comment répartissez-vous votre épargne entre pays développés et émergents ?"
   },
   "IE00BK5BQT80": {
-    "angle": "Le FTSE All-World réinvesti simplifie les versements réguliers. La répartition entre pays évolue néanmoins avec la taille de leurs marchés.",
+    "angle": "Vous programmez 100 € par mois sur {ticker}. Entre deux achats, les dividendes sont réinvestis par le fonds, même si vous oubliez complètement la date du versement.",
     "title": "FTSE All-World",
     "family": "world",
     "what": "Le FTSE All-World couvre les grandes et moyennes entreprises des pays développés et émergents selon la classification FTSE. Les poids reposent sur les capitalisations disponibles en Bourse. Les petites entreprises restent en dehors de cet univers.",
     "why": "Vous laissez le marché faire évoluer le poids des pays développés et émergents dans une seule ligne.",
     "risk": "Un univers mondial reste dominé par les grands marchés et leurs plus grosses sociétés. Un recul de ces groupes peut peser fortement, et les différentes monnaies influencent le résultat en euros. Un grand nombre de lignes n’égalise pas leurs poids.",
-    "question": "Qu’ajouteriez-vous au FTSE All-World pour couvrir les petites entreprises ?"
+    "question": "Vous préférez automatiser aussi les dividendes ou décider où les replacer ?"
   },
   "IE000I8KRLL9": {
     "angle": "Une puce passe du concepteur au fabricant puis à l’assemblage. Plusieurs entreprises du fonds dépendent donc de la même commande finale.",
@@ -1870,16 +1870,16 @@
     "question": "Vous avez une ligne dédiée aux semi-conducteurs ou vous les gardez dans vos ETF plus larges ?"
   },
   "IE00BYXG2H39": {
-    "angle": "Un essai clinique raté peut priver une biotech de son produit principal. Répartir les titres laisse entier le risque d’un durcissement réglementaire.",
+    "angle": "Pour un laboratoire qui commercialise déjà dix traitements, un essai raté peut fermer une porte. Pour une biotech qui mise tout sur son premier médicament, c’est parfois la seule.",
     "title": "Biotech US",
     "family": "health",
     "what": "Son indice rassemble des entreprises de biotechnologie et de pharmacie cotées au Nasdaq. Vous retrouvez des laboratoires déjà établis et des entreprises dont les perspectives dépendent davantage de nouveaux traitements. Leurs résultats peuvent être très sensibles aux essais cliniques et aux autorisations.",
     "why": "Avec plusieurs labos, la réussite d’un seul essai compte moins. Une nouvelle réglementation peut quand même toucher une bonne partie du panier.",
     "risk": "Une décision du régulateur et le cours peut changer très vite. Si vous cherchez un comportement proche d’un grand indice santé, regardez bien comment ce portefeuille a réagi pendant les baisses.",
-    "question": "Pour investir dans la santé, vous choisiriez la biotech ou un indice santé plus large ?"
+    "question": "Dans un ETF biotech, vous regarderiez quelle part revient aux labos qui vendent déjà des traitements ?"
   },
   "IE00BYTRR863": {
-    "angle": "Les groupes énergétiques peuvent consacrer leurs recettes à de nouveaux gisements. Une baisse des cours peut réduire les sommes disponibles pour les actionnaires.",
+    "angle": "Le prix du baril change en quelques secondes. Une compagnie qui vient de lancer un chantier de plusieurs années ne peut pas arrêter ses dépenses aussi vite.",
     "title": "Énergie",
     "family": "energy",
     "what": "La part State Street suit le MSCI World Energy 35/20 Capped. L’indice limite le poids des plus grosses lignes du secteur de l’énergie des pays développés.",
@@ -1894,16 +1894,16 @@
     "what": "Son indice sélectionne des entreprises liées à la défense, notamment les équipements, la cybersécurité et les services. Leur activité dépend notamment des programmes militaires et des commandes publiques. Vous réunissez plusieurs fournisseurs, avec des métiers et des implantations différents.",
     "why": "Regardez la place des fournisseurs de matériel et de services. Leurs recettes dépendent de programmes et de contrats différents.",
     "risk": "Des commandes annoncées peuvent prendre du retard et les dépassements de coûts réduire les marges. Les autorisations d’exportation et les budgets publics affectent plusieurs fournisseurs. Les cours peuvent aussi déjà anticiper une croissance qui ne se réalise pas.",
-    "question": "La défense aurait-elle sa place dans votre portefeuille, même avec un poids limité ?"
+    "question": "Dans une annonce de contrat, vous regardez si le fournisseur pourra réviser ses prix ?"
   },
   "IE00BYPLS672": {
-    "angle": "Comment départager les spécialistes de la cybersécurité ? Le coût pour gagner un client peut augmenter aussi vite que ses dépenses de protection.",
+    "angle": "Un éditeur dépense 1 200 € pour gagner un client qui lui rapporte 100 € de marge par mois. S’il part au bout de dix mois, il manque encore 200 €.",
     "title": "Cybersécurité",
     "family": "chip",
     "what": "Son indice rassemble des fournisseurs de solutions de cybersécurité. Vous investissez dans les entreprises qui développent ces outils et ces services, avec des modèles économiques différents. Leur capacité à gagner des clients et à conserver leurs marges compte autant que la progression du marché.",
     "why": "Les ventes de licences, les abonnements et les services de surveillance n’ont pas les mêmes marges. C’est ce que la composition peut vous aider à voir.",
     "risk": "La croissance des besoins de cybersécurité ne garantit pas la hausse de ces actions. Les attentes peuvent déjà être intégrées dans leurs cours.",
-    "question": "Vous avez déjà un ETF thématique dans votre portefeuille ?"
+    "question": "Quand un éditeur annonce de nouveaux abonnés, vous cherchez aussi combien sont restés ?"
   },
   "FR0010527275": {
     "angle": "Que détenez-vous dans un ETF sur l’eau ? Des actions de sociétés qui traitent ou distribuent l’eau. Les dividendes réinvestis sont déjà compris dans la performance totale.",
@@ -1924,7 +1924,7 @@
     "question": "Dans votre portefeuille, quelle entreprise vous vient en tête quand vous pensez au marché de l’eau ?"
   },
   "LU1681048630": {
-    "angle": "Les ventes de luxe dépendent aussi du tourisme. Une variation des devises peut déplacer les achats d’un pays à l’autre sans accroître la demande.",
+    "angle": "👜 Vous aviez prévu d’acheter un sac à Paris. Le change rend le même modèle moins cher à Tokyo, où vous partez en vacances. Deux boutiques en concurrence, une seule vente pour la marque.",
     "launch": "2018-01-31",
     "source": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1681048630/FRA/FRA/RETAIL/ETF",
     "digest": "ed6388fc0cc24389694d61096b66b8a9c78ad64c39225fccb049bbac548f1673",
@@ -1933,10 +1933,10 @@
     "what": "Son indice rassemble des entreprises du luxe et des biens haut de gamme. Vous suivez des marques présentes sur plusieurs marchés, dont les résultats dépendent de la demande, de leur image et de leur capacité à préserver leurs marges.",
     "why": "Les volumes et la capacité des marques à maintenir leurs prix jouent sur leurs marges. La composition vous dit sur quelles maisons vous misez le plus.",
     "risk": "Le secteur dépend aussi de la demande des consommateurs, notamment en Chine. Une marque forte n’empêche ni une baisse des ventes ni une baisse de son cours.",
-    "question": "Vous ajouteriez un ETF luxe si vous possédez déjà ses principales valeurs dans un indice européen ?"
+    "question": "Pour juger les ventes au Japon, vous distingueriez les touristes des clients locaux ?"
   },
   "IE00BJ5JP097": {
-    "angle": "Banques, assureurs et gestionnaires ne gagnent pas leur argent de la même façon. En récession, défauts de paiement et baisse des encours peuvent se cumuler.",
+    "angle": "Quand vous réglez vos courses par carte, la banque qui vous a confié la carte et le réseau qui traite le paiement peuvent tous deux gagner de l’argent. Un seul des deux vous a peut-être aussi prêté de quoi acheter votre logement.",
     "title": "Finance",
     "family": "neutral",
     "what": "Le secteur regroupe notamment des banques, des assureurs et des gestionnaires d’actifs.",
@@ -1945,7 +1945,7 @@
     "question": "Pour la finance, vous choisiriez les seules banques ou plusieurs métiers du secteur ?"
   },
   "IE00B1FZS350": {
-    "angle": "Posséder des foncières dans plusieurs pays laisse un risque commun. Une hausse mondiale des taux renchérit leur financement.",
+    "angle": "L’entrepôt est loué, le locataire paie à l’heure et votre ligne immobilière baisse. Il suffit parfois que la foncière doive renouveler son crédit à un taux plus élevé.",
     "title": "Immobilier coté",
     "family": "city",
     "what": "Le fonds suit des sociétés immobilières cotées et des foncières. Vous détenez leurs actions, qui se négocient en Bourse. Leurs immeubles, leurs loyers et leur financement influencent leur activité, tandis que le marché fait varier le prix auquel vous pouvez acheter ou vendre ces titres.",
@@ -1954,7 +1954,7 @@
     "question": "Dans un ETF immobilier, vous regardez d’abord les pays ou les types de biens ?"
   },
   "IE00BJ5JNY98": {
-    "angle": "La technologie mondiale inclut les éditeurs et les fournisseurs de matériel. Les mêmes grandes valeurs peuvent déjà dominer votre World.",
+    "angle": "Vous consacrez 10 % de votre portefeuille à la tech et les 90 % restants à un MSCI World. Votre exposition à la tech dépasse déjà les 10 %. 😅",
     "title": "Tech mondiale",
     "family": "chip",
     "what": "Cet iShares suit une version Advanced du secteur technologique des marchés développés. L’indice applique ses propres exclusions et plafonds de pondération.",
@@ -1963,7 +1963,7 @@
     "question": "Vous ajouteriez cet ETF à un World ou vous garderiez la tech à son poids actuel ?"
   },
   "IE0007Y8Y157": {
-    "angle": "Du laboratoire au calcul commercial, le délai reste incertain. Un fabricant de matériel quantique peut devoir lever du capital avant ses premières ventes importantes.",
+    "angle": "Un brevet en informatique quantique peut aider une entreprise à entrer dans l’indice bien avant qu’elle vous vende son premier ordinateur quantique.",
     "title": "Informatique quantique",
     "family": "chip",
     "what": "Le fonds suit le MarketVector Global Quantum Leaders. L’indice retient des entreprises dont l’activité ou les brevets les rattachent au quantique. Le panier peut réunir des spécialistes et de grands groupes qui financent aussi la recherche quantique avec d’autres activités.",
@@ -1972,7 +1972,7 @@
     "question": "Une exposition quantique via de grands groupes diversifiés vous convient-elle ?"
   },
   "IE00BK5BCD43": {
-    "angle": "Combien reste-t-il aux éditeurs après avoir payé la puissance de calcul ? Une application d’IA très utilisée peut encore être déficitaire.",
+    "angle": "Vous payez 20 € par mois pour utiliser une IA à volonté. Si vos requêtes coûtent 25 € de calcul à l’éditeur, au moins l’un de vous deux a fait une bonne affaire. 😏",
     "title": "Intelligence artificielle",
     "family": "chip",
     "what": "Cet ETF suit un indice qui sélectionne des entreprises liées à plusieurs activités de l’intelligence artificielle : infrastructures, logiciels et applications.",
@@ -1981,16 +1981,16 @@
     "question": "Vous voudriez investir dans toute la chaîne de l’IA ou privilégier une activité précise ?"
   },
   "IE00BYZK4552": {
-    "angle": "Automatiser une usine exige aussi des capteurs et des logiciels. Ces fournisseurs peuvent subir ensemble une pause dans les investissements industriels.",
+    "angle": "🤖 Un robot déplace les cartons. Qui lui dit lequel expédier, et à quelle adresse ? Voilà comment des éditeurs de logiciels peuvent se retrouver dans un ETF robotique.",
     "title": "Robotique",
     "family": "chip",
-    "what": "Son indice rassemble des entreprises liées à l’automatisation et à la robotique. Vous retrouvez plusieurs métiers autour des machines et des équipements qui automatisent des tâches. Pour comprendre cette exposition, il faut donc regarder les entreprises détenues et les activités qui leur rapportent de l’argent.",
+    "what": "L’indice couvre aussi les entreprises qui automatisent la gestion des données et des commandes.",
     "why": "Les capteurs, les logiciels et les machines ne répondent pas aux mêmes besoins. La composition vous dit à quelle étape de l’automatisation vous vous exposez le plus.",
     "risk": "La composition compte plus que l’étiquette « robotique » : certaines sociétés n’en tirent qu’une partie de leurs revenus. Les investissements industriels peuvent ralentir avec l’économie.",
-    "question": "Vous donneriez une place à la robotique dans votre portefeuille, ou une exposition mondiale vous suffit ?"
+    "question": "En ouvrant la fiche, vous vous attendiez à voir autant de métiers autour du robot ?"
   },
   "IE000RDRMSD1": {
-    "angle": "Quand les échanges de cryptoactifs ralentissent, les commissions des plateformes peuvent baisser. Vous achetez des sociétés dont les charges continuent de courir.",
+    "angle": "Le bitcoin peut finir le mois au même prix après trente jours de transactions intenses. Pour une plateforme qui facture chaque échange, le mois aura été loin d’être blanc.",
     "title": "Blockchain",
     "family": "chip",
     "what": "Le fonds suit le NYSE FactSet Global Blockchain Technologies Capped. Il sélectionne des actions d’entreprises liées aux technologies blockchain.",
@@ -1999,16 +1999,16 @@
     "question": "Vous préférez détenir du bitcoin ou des actions des entreprises qui travaillent autour ?"
   },
   "IE000M7V94E1": {
-    "angle": "Entre extraction d’uranium et exploitation nucléaire, les délais diffèrent. Un chantier retardé peut repousser de plusieurs années les revenus attendus.",
+    "angle": "Dans cet ETF nucléaire, vous pouvez être exposé à de l’uranium qui attend dans un entrepôt. Pas besoin qu’il ait déjà servi à produire un seul kilowattheure.",
     "title": "Énergie nucléaire",
     "family": "atom",
-    "what": "Son indice rassemble des entreprises liées à l’uranium et aux technologies nucléaires, ainsi que des véhicules détenant de l’uranium physique. Une société minière, un industriel et un véhicule de stockage n’ont pas les mêmes coûts ni les mêmes perspectives.",
+    "what": "L’indice admet aussi des structures qui stockent du métal pour leurs investisseurs, aux côtés des mines et des industriels du nucléaire.",
     "why": "Le prix de l’uranium compte pour les mines. Les fournisseurs de combustible et d’équipements dépendent aussi des besoins des centrales.",
     "risk": "Un besoin accru d’électricité ne garantit pas des gains pour chaque entreprise du fonds. Les prix de l’uranium, les coûts des projets et les décisions publiques peuvent peser lourd.",
     "question": "Vous chercheriez plutôt les producteurs d’uranium ou les industriels du nucléaire ?"
   },
   "IE00BF0M2Z96": {
-    "angle": "Une batterie moins chère bénéficie à l’acheteur. Pour le fabricant, la baisse du prix de vente peut dépasser les économies de production.",
+    "angle": "Une batterie se vend 100 € de moins. Si sa fabrication coûte seulement 60 € de moins, le client gagne 100 € et le fabricant perd 40 € de marge.",
     "title": "Batteries",
     "family": "chip",
     "what": "Son indice sélectionne des entreprises qui produisent des métaux utilisés dans les batteries, développent des technologies de stockage électrochimique ou fabriquent des batteries. Leurs résultats peuvent réagir différemment aux coûts des matériaux, aux capacités de production et à la demande.",
@@ -2026,13 +2026,13 @@
     "question": "Quelles activités spatiales voudriez-vous réellement détenir : satellites, lanceurs ou équipements ?"
   },
   "IE00B6YX5D40": {
-    "angle": "Augmenter son dividende pendant des années suppose de dégager des liquidités. Une entreprise américaine peut pourtant interrompre cette série à la prochaine crise.",
+    "angle": "Un dividende qui passe de 1 $ à 1,01 $, c’est une année de hausse de plus au compteur. Sur cent actions, ça fait un dollar de plus avant impôts.",
     "title": "Dividendes US",
     "family": "city",
     "what": "Son indice sélectionne des sociétés américaines selon leur historique de hausse du dividende. Cette règle change la composition par rapport à un indice américain classique. La part distribue des revenus, dont le montant dépend aussi des versements reçus par le fonds.",
     "why": "L’historique d’augmentation des dividendes change la sélection. Les actions aux plus gros rendements du moment peuvent rester en dehors.",
     "risk": "Un historique de hausses n’est pas une promesse : le dividende peut être réduit. Le fonds écarte beaucoup de valeurs de croissance et les distributions ont une incidence fiscale sur CTO.",
-    "question": "Vous regardez d’abord le dividende versé ou la performance totale de votre placement ?"
+    "question": "Pour vous, c’est la longueur de la série ou la taille des hausses qui compte ?"
   },
   "IE00BM8R0J59": {
     "swapReview": {
@@ -2041,7 +2041,7 @@
       "sha256": "8a5cab60ffeec1e68fb2928b21c2e213156faae994b9e4be5eeb6f76d5f3b78f",
       "warning": "Global X indique un taux de swap négatif. Vérifiez sa convention avant de le rapprocher des frais courants."
     },
-    "angle": "Que cédez-vous en échange des primes de {ticker} ? La vente d’options limite la hausse que vous pouvez capter sur le Nasdaq-100. Une forte baisse reste possible.",
+    "angle": "Imaginez que vous encaissiez 2 € de prime sur 100 € d’exposition au Nasdaq-100. Si l’indice perd 15 € et que l’option expire sans valeur, il reste 13 € de perte avant frais.",
     "title": "Nasdaq-100 et options",
     "family": "chip",
     "what": "Le fonds suit une stratégie qui vend des options d’achat sur le Nasdaq-100. Les primes peuvent contribuer aux revenus distribués.",
@@ -2050,7 +2050,7 @@
     "question": "Vous accepteriez de laisser passer une partie des hausses pour toucher des distributions ?"
   },
   "IE00B8FHGS14": {
-    "angle": "Des actions qui ont peu fluctué ensemble peuvent toutes reculer le même jour. Le minimum de volatilité est un objectif calculé à partir du passé.",
+    "angle": "Deux actions bougent beaucoup. Un jour, l’une gagne 4 % et l’autre perd 4 %. À parts égales, votre portefeuille n’a pas bougé. C’est aussi pour ça qu’on étudie les actions ensemble.",
     "title": "World défensif",
     "family": "world",
     "what": "Le MSCI World Minimum Volatility construit un portefeuille d’actions développées en tenant compte de leurs variations et de leurs relations entre elles. L’optimisation est soumise à des contraintes : ce n’est pas simplement un classement des actions les moins volatiles.",
@@ -2059,7 +2059,7 @@
     "question": "Vous accepteriez de vous écarter du MSCI World pour chercher des variations moins fortes ?"
   },
   "IE00BP3QZB59": {
-    "angle": "Comparer les prix aux bénéfices change la composition du World. Les titres les moins chers peuvent le rester si leurs perspectives continuent de se dégrader.",
+    "angle": "Une action à 100 € peut être moins chère qu’une action à 10 €. Si la première gagne 20 € par titre et la seconde 1 €, vous payez respectivement cinq et dix fois le bénéfice.",
     "title": "World Value",
     "family": "world",
     "what": "Le MSCI World Enhanced Value sélectionne des entreprises des marchés développés selon des mesures de prix rapporté aux bénéfices attendus, à l’actif comptable et aux flux de trésorerie. Les comparaisons se font au sein des secteurs pour rechercher des valorisations relativement faibles.",
@@ -2068,7 +2068,7 @@
     "question": "Vous seriez prêt à garder ce biais value plusieurs années s’il fait moins bien que le World ?"
   },
   "IE00BF4RFH31": {
-    "angle": "Combien de petites entreprises dans un World classique ? Ce segment en est absent. L’ajouter apporte aussi un risque de liquidité quand les acheteurs se raréfient.",
+    "angle": "Sur 1 000 € investis, 900 € sur le MSCI World et 100 € sur {ticker} vous donnent 10 % de petites capitalisations développées. Avec deux MSCI World classiques, ce segment reste absent.",
     "title": "World Small Cap",
     "family": "world",
     "what": "Le MSCI World Small Cap rassemble des petites capitalisations des marchés développés. Vous accédez à un univers différent de celui des grandes et moyennes entreprises d’un World classique. Leur taille change aussi leur accès au financement et la facilité à négocier leurs actions.",
@@ -2077,7 +2077,7 @@
     "question": "Si vous ajoutez des small caps à votre World, quel poids leur donneriez-vous ?"
   },
   "IE00BP3QZ601": {
-    "angle": "Une rentabilité élevée et une dette limitée décrivent les comptes passés. Elles ne vous disent pas quel prix payer pour la croissance future.",
+    "angle": "Avec ce filtre « qualité », vous pouvez changer de banque sans changer le poids du secteur financier dans votre portefeuille. Et sans remplir un seul formulaire. 😅",
     "title": "World Qualité",
     "family": "world",
     "what": "Le MSCI World Sector Neutral Quality sélectionne des entreprises des marchés développés selon leur rentabilité, leur endettement et la stabilité des bénéfices. Il maintient une répartition sectorielle proche de l’univers de départ : le filtre privilégie des sociétés au sein des secteurs.",
@@ -2086,7 +2086,7 @@
     "question": "Vous voyez assez de différence avec le World classique pour payer ce filtre supplémentaire ?"
   },
   "IE00BP3QZ825": {
-    "angle": "Les valeurs mondiales qui montent le plus vite peuvent se concentrer dans un secteur. Si la tendance s’inverse, la sélection met du temps à s’adapter.",
+    "angle": "Une action grimpe pendant des mois, entre dans la sélection puis dévisse le lendemain. Le momentum a bien repéré la hausse. Pour la suite, il n’a pas de boule de cristal.",
     "title": "World Momentum",
     "family": "world",
     "what": "Le MSCI World Momentum privilégie les entreprises des marchés développés dont les cours ont suivi une tendance favorable, ajustée du risque, sur les périodes retenues par la méthode. Les rééquilibrages font évoluer la sélection et les poids.",
@@ -2101,10 +2101,10 @@
     "what": "Vous achetez un titre de dette garanti par de l’or physique conservé en coffre. Les frais réduisent progressivement la quantité de métal correspondant au titre.",
     "why": "Si vous comparez les ETC sur l’or, regardez les frais et les conditions de garde. Le métal de départ est le même.",
     "risk": "L’or peut baisser longtemps et ne produit pas de revenu. Le change peut amplifier ou réduire votre résultat en euros.",
-    "question": "Vous feriez une place à l’or dans votre portefeuille ? Pour quelle raison ?"
+    "question": "Vous compareriez ces frais à ceux d’un coffre pour garder vos propres pièces ?"
   },
   "GB00BLD4ZL17": {
-    "angle": "Votre compte affiche un titre CoinShares. Vous suivez le bitcoin sans gérer directement de clés privées, avec un risque lié à la conservation des actifs.",
+    "angle": "Dimanche, le bitcoin décroche. Votre ligne CoinShares peut encore afficher le dernier cours du vendredi. À la réouverture, deux jours de variation peuvent arriver d’un coup.",
     "title": "Bitcoin",
     "family": "neutral",
     "what": "Vous achetez un titre de dette coté adossé à du bitcoin conservé par un dépositaire. Le détenteur du titre passe par cette structure pour s’exposer au bitcoin.",
@@ -2113,7 +2113,7 @@
     "question": "Pour le bitcoin, vous préférez la détention directe ou un produit coté ?"
   },
   "IE00B4WXJJ64": {
-    "angle": "Des obligations d’États en euros peuvent distribuer des revenus tout en perdant de la valeur. Les anciennes émissions deviennent moins attractives quand les taux montent.",
+    "angle": "Vous recevez 20 € de distributions. Si vos parts valaient 1 000 € en janvier et 950 € en décembre, vous terminez tout de même à −30 €, avant fiscalité et sans autre mouvement.",
     "title": "Dette en euros",
     "family": "bonds",
     "what": "Le fonds détient des obligations de plusieurs États de la zone euro, avec des échéances différentes. Leur prix varie en Bourse : lorsque les taux changent, la valeur des obligations déjà émises s’ajuste. La duration aide à comprendre cette sensibilité.",
