@@ -31,6 +31,12 @@ export async function connect({name,secret,account,backup,create=false}) {
   let unsaved
   let controller=new AbortController()
   let state,raw,localSalt,closed=false,running=false,timer,failures=0,dirty=0
+  // One short poll per visible, recently used profile. No polling in the
+  // background. A remote change also keeps an otherwise passive screen active.
+  let activity=Date.now()
+  const touch=()=>{activity=Date.now()}
+  const interval=()=>Date.now()-activity<180000 ? 2700 : 30000
+  const events=['pointerdown','keydown','scroll']
   const listeners=new Set()
   const send=body=>request({...body,profile,account},controller.signal)
   const notify=(status,detail='')=>{
@@ -72,13 +78,13 @@ export async function connect({name,secret,account,backup,create=false}) {
   })
   function schedule(ms) {
     clearTimeout(timer)
-    if (!closed && !unsaved && state.enabled && !state.conflicts.length) timer=setTimeout(run,ms)
+    if (!closed && !unsaved && state.enabled && !state.conflicts.length && !document.hidden && navigator.onLine) timer=setTimeout(run,ms)
   }
   function pending() {
     if (unsaved) notify('Échec','Stockage local indisponible. Gardez cet écran ouvert.')
     else if (state.conflicts.length) notify('Conflit')
     else if (!state.enabled) notify('Synchronisation désactivée')
-    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(700) }
+    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(500) }
   }
   function merge(base,local,remote,tombstones) {
     const merged=mergeVault(base,local,remote,tombstones)
@@ -93,7 +99,7 @@ export async function connect({name,secret,account,backup,create=false}) {
   async function run() {
     if (running || closed || unsaved) return
     running=true
-    let delay=30000
+    let delay=interval()
     try {
       await locked(()=>{})
       if (closed || !state.enabled || state.conflicts.length || dirty || document.hidden) return
@@ -104,6 +110,7 @@ export async function connect({name,secret,account,backup,create=false}) {
       if (!Number.isSafeInteger(result.revision) || result.revision<before.revision ||
           (result.revision===before.revision && result.revision && result.operation!==before.operation))
         throw Error('Révision incohérente.')
+      if(result.revision!==before.revision){touch();delay=interval()}
       const remote=result.revision===before.revision ? before : await unpack(result)
       // A receipt may have been lost. The operation bound into the ciphertext
       // identifies our own write even if the user has since continued typing.
@@ -164,7 +171,13 @@ export async function connect({name,secret,account,backup,create=false}) {
         'Envoi en attente. Vérifiez la connexion, la phrase et l’espace disponible.')
     } finally { running=false; schedule(unsaved || session.info.status!=='En attente' ? delay : 900) }
   }
+  function active(){
+    const idle=Date.now()-activity>=180000
+    touch()
+    if(idle&&!running&&!failures)schedule(0)
+  }
   async function refresh() {
+    touch()
     try {
       await locked(()=>pending())
       if (document.visibilityState==='visible') schedule(0)
@@ -195,6 +208,7 @@ export async function connect({name,secret,account,backup,create=false}) {
       })
     },
     async save(next,ancestor) {
+      touch()
       dirty++
       try {
         await locked(async()=>{
@@ -235,11 +249,13 @@ export async function connect({name,secret,account,backup,create=false}) {
     },
     close() {
       closed=true;controller.abort();clearTimeout(timer);codec.clear();listeners.clear()
+      for(const type of events)window.removeEventListener(type,active,true)
       window.removeEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.removeEventListener(type,refresh)
       document.removeEventListener('visibilitychange',refresh)
     },
     start() {
+      for(const type of events)window.addEventListener(type,active,{capture:true,passive:true})
       window.addEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.addEventListener(type,refresh)
       document.addEventListener('visibilitychange',refresh)

@@ -1,3 +1,4 @@
+import {roundtrips} from './roundtrip.mjs'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {chromium,expect} from 'playwright/test'
@@ -39,13 +40,7 @@ try {
   const b=await open(pc)
   await expect(edit(b)).toHaveValue('sample-private-A')
   await synced(b)
-  for(const [from,to,tag] of [[b,a,'B'],[a,b,'C']]) {
-    const start=Date.now()
-    await edit(from).fill('sample-private-'+tag)
-    await waitLocal(from);await synced(from)
-    await expect(edit(to)).toHaveValue('sample-private-'+tag,{timeout:42000})
-    console.log(tag,Date.now()-start,'ms')
-  }
+  await roundtrips(a,b,'sample-private-')
   await phone.setOffline(true)
   await edit(a).fill('sample-private-offline')
   await waitLocal(a);await a.close()

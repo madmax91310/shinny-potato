@@ -15,7 +15,8 @@ export async function vaultApi(request, env, user, json, readJsonBody) {
       !Number.isSafeInteger(revision) || revision<0) return json({},400)
   const row=()=>env.DB.prepare('SELECT revision,operation,envelope FROM vaults WHERE owner=? AND profile=?').bind(user,profile).first()
   if (body.action==='read') {
-    const current=await row()
+    // Avoid returning the large encrypted blob from D1 on unchanged polls.
+    const current=await env.DB.prepare('SELECT revision,operation,CASE WHEN revision<>? THEN envelope END AS envelope FROM vaults WHERE owner=? AND profile=?').bind(revision,user,profile).first()
     if (!current) return json({revision:0})
     return json(current.revision===revision ? {revision,operation:current.operation} : current)
   }

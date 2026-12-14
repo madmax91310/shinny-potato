@@ -102,7 +102,7 @@ function Unlock({change}) {
         receive(await file.text())
       }}/>
     </details>
-    <a href="https://madmax91310.github.io/shinny-potato/banque-tweets">Rester en mode local</a>
+    <a href="https://madmax91310.github.io/shinny-potato/banque-tweets?local=1">Revenir au mode local sur Pages</a>
   </section>
 }
 export default function PrivateAccess(props) {

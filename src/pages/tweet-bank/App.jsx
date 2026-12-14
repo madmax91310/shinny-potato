@@ -21,12 +21,13 @@ const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
 const ARCHIVES = ARCHIVED_TWEETS.map(curateTweet)
 
-import Profile from './Profile.jsx'
+import Profile,{BankEntrance} from './Profile.jsx'
 
 export default function App({PrivateAccess}={}) {
   const [profile,change]=useState(null)
   if (PrivateAccess && !profile) return <PrivateAccess change={change}/>
-  return <Bank PrivateAccess={PrivateAccess} key={profile?.id || 'guest'} profile={profile} change={change}/>
+  const bank=<Bank PrivateAccess={PrivateAccess} key={profile?.id || 'guest'} profile={profile} change={change}/>
+  return PrivateAccess ? bank : <BankEntrance>{bank}</BankEntrance>
 }
 
 function Bank({profile,change,PrivateAccess}) {

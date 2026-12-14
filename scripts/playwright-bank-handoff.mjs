@@ -31,6 +31,7 @@ try {
  await p.getByLabel('Nom du profil').fill('passage-test')
  await p.getByLabel('Phrase secrète locale').fill('secret-test-fictif')
  await p.getByText('Créer le profil',{exact:true}).click()
+ await p.getByRole('button',{name:'Verrouiller le profil'}).waitFor()
  await p.getByLabel('Texte de la publication',{exact:true}).first().fill('texte-fictif <b>HTML</b>')
  await p.getByText('Profil enregistré sur cet appareil',{exact:true}).waitFor()
  const opened=p.waitForEvent('popup')
@@ -42,6 +43,19 @@ try {
  await q.getByText('À jour',{exact:true}).first().waitFor()
  await expect(q.getByLabel('Texte de la publication',{exact:true}).first()).toHaveValue('texte-fictif <b>HTML</b>')
  await expect(q.getByText('Exporter la sauvegarde chiffrée avant raccordement')).toBeVisible()
+ // A subsequent visit must reuse this tab. The local escape hatch clears
+ // the device preference without clearing its original encrypted profile.
+ await q.close()
+ await p.goto(pages+'banque-tweets')
+ await p.waitForURL(site+'/vault')
+ await p.getByText('Banque locale',{exact:true}).click()
+ await p.getByText(/Profil privé local/).waitFor()
+ await p.goto(pages+'banque-tweets')
+ await p.getByText(/Profil privé local/).click()
+ await p.getByLabel('Nom du profil').fill('passage-test')
+ await p.getByLabel('Phrase secrète locale').fill('secret-test-fictif')
+ await p.getByText('Ouvrir le profil',{exact:true}).click()
+ await expect(p.getByLabel('Texte de la publication',{exact:true}).first()).toHaveValue('texte-fictif <b>HTML</b>')
  assert.deepEqual(blocked,[])
  console.log('Isolated Pages-to-Sites encrypted handoff OK')
 } finally { await browser.close();server.kill() }
