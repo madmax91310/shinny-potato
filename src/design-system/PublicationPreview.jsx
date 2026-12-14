@@ -23,7 +23,9 @@ export default function PublicationPreview({ children, renderImage, imageContent
     observer.observe(node, { childList: true, subtree: true })
     return () => observer.disconnect()
   }, [hasImage])
+  useEffect(() => { setZoom(null) }, [validUntil])
   function enlarge() {
+    if (Date.now() > validUntil) return
     const media = stage.current?.querySelector('img,canvas,svg')
     if (!media) return
     try {
