@@ -6,7 +6,10 @@ export function buildTweetText(fact) {
   const lines = [
     fact.hook,
     "",
-    fact.context,
+    // Élision locale des mois, sans modifier la série ni sa notice partagée.
+    fact.kind === 'measured-reference'
+      ? fact.context.replace(/\bde (avril|août|octobre)\b/g, 'd’$1')
+      : fact.context,
     "",
     ...(fact.twist ? [fact.twist, ""] : []),
     ...(fact.methodNote && !fact.methodInDetails ? ["", fact.methodNote] : []),

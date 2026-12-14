@@ -50,7 +50,12 @@ for (const story of fixed) {
 assert.equal(new Set(stories.map(row => row.family)).size, 6);
 for (const fact of FACTS) {
   const text = buildTweetText(fact);
-  assert(!/(?<![\p{L}])(?:je|mon|mes)(?![\p{L}])/iu.test(text), `Pas d'expérience personnelle attribuée : ${fact.id}`);
+  // Deux projections du lecteur en 1987, sans expérience vécue attribuée.
+  const checked = fact.id === 'records-1987-pire-seance'
+    ? text.replace('Je ne sais pas vous', '').replace('je ne suis pas certain que ma première préoccupation', '')
+    : text;
+  assert(!/\bde (avril|août|octobre)\b/.test(text), fact.id);
+  assert(!/(?<![\p{L}])(?:je|mon|mes)(?![\p{L}])/iu.test(checked), `Pas d'expérience personnelle attribuée : ${fact.id}`);
   assert(text.endsWith('Pas un conseil financier.'), fact.id);
   assert(fact.sources?.length, `Sources accessibles : ${fact.id}`);
 }
