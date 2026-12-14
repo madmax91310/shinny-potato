@@ -16,6 +16,9 @@ on:
       - 'scripts/validate-producer-publication.sh'
       - 'scripts/test_observation_rebase.py'
       - 'scripts/refresh_purchasing_power.py'
+      - 'scripts/refresh_annual_ipc.py'
+      - 'scripts/test-annual-ipc.mjs'
+      - 'src/data/annual-ipc.json'
       - 'scripts/insee_month_maturity.py'
       - 'scripts/refresh_anniversary_levels.py'
       - 'scripts/fred_xndx_document.py'
@@ -40,6 +43,9 @@ on:
       - 'scripts/test-purchasing-power*'
       - 'scripts/test-household-benchmarks.mjs'
       - 'scripts/refresh_purchasing_power.py'
+      - 'scripts/refresh_annual_ipc.py'
+      - 'scripts/test-annual-ipc.mjs'
+      - 'src/data/annual-ipc.json'
       - 'scripts/insee_month_maturity.py'
       - 'scripts/refresh_anniversary_levels.py'
       - 'scripts/fred_xndx_document.py'
@@ -80,7 +86,7 @@ jobs:
       candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       changed: ${{ steps.commit.outputs.changed }}
-      collection_failed: ${{ steps.prices.outcome == 'failure' || steps.levels.outcome == 'failure' || steps.indices.outcome == 'failure' }}
+      collection_failed: ${{ steps.annual.outcome == 'failure' || steps.prices.outcome == 'failure' || steps.levels.outcome == 'failure' || steps.indices.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -104,6 +110,15 @@ jobs:
         run: node scripts/test-publication-consumers.mjs
       - name: "Validate observations: exact Nasdaq monthly and current-level consumers"
         run: node scripts/test-nasdaq-total-return.mjs
+      - id: annual
+        name: Check published annual IPC on the 20th UTC or on manual request
+        if: inputs.anniversary_series == '' && github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ( "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%d)" == 20 ) ]]; then
+            python scripts/refresh_annual_ipc.py
+          fi
+      - run: node scripts/test-annual-ipc.mjs
       - id: prices
         name: Collect INSEE price levels, IRL and SMIC
         continue-on-error: true
@@ -169,7 +184,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          bash scripts/commit-validated-data.sh 'Refresh dated publication observations' src/data/purchasing-power-observations.json src/data/anniversary-levels.json src/data/anniversary-index-history.json scripts/source-snapshots/anniversary-indices.json
+          bash scripts/commit-validated-data.sh 'Refresh dated publication observations' src/data/annual-ipc.json src/data/purchasing-power-observations.json src/data/anniversary-levels.json src/data/anniversary-index-history.json scripts/source-snapshots/anniversary-indices.json
   deploy:
     needs: refresh
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && needs.refresh.outputs.changed == 'true'

@@ -142,7 +142,7 @@ try {
     await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
     assert.equal(await page.locator('.tool-preview').getByText(badge, { exact: true }).count(), 1, `${path}: incorrect initial format`)
     await page.getByRole('button', { name: 'Réglages', exact: true }).click()
-    await page.getByRole('button', { name: '🔄 Générer', exact: true }).click()
+    await page.getByRole('button', { name: path === '/pouvoir-achat' ? 'Autre suggestion' : '🔄 Générer', exact: true }).click()
     await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
     assert.equal(await page.locator('.tool-preview').getByText(badge, { exact: true }).count(), 1, `${path}: generation escaped format`)
     await page.reload({ waitUntil: 'networkidle' })

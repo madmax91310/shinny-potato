@@ -102,7 +102,7 @@ try {
       await check(`investment-${assetId}`, () => renderInvestmentImage(state,derive(state)), (_,text) => !/ET SI TU AVAIS INVESTI|Clôture de décembre à clôture de décembre|Évolution historique ·/.test(text) && text.includes('Épargnant Libre') && !/moyenne mensuelle|Pas un conseil financier|Source\s*:|https?:/.test(text))
     }
     const { renderPurchasingPowerImage } = await module('pages/tweet-midi/purchasingPowerImage.js')
-    await check('purchasing-power', () => renderPurchasingPowerImage({mode:'brut',amount:1000,startYear:2020}), (_, text) => !text.includes('/  POUVOIR'))
+    await check('purchasing-power', () => renderPurchasingPowerImage({mode:'salaire',amount:2000,startYear:2020}), (_, text) => !text.includes('/  POUVOIR'))
     const { drawBrokerVersus } = await module('pages/broker-comparator/versus-image.js')
     await check('brokers', async () => { const canvas=document.createElement('canvas'); await drawBrokerVersus(canvas, 'tr', 'bourso'); return canvas }, (_,text) => !text.includes('DUEL DE COURTIERS'))
     const { normalizePortfolio } = await module('pages/investor-portfolio/data.js')

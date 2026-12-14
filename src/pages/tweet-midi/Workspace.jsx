@@ -31,10 +31,6 @@ const FORMAT_BADGE_STYLES = {
   [FORMATS.POUVOIR_ACHAT]: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
 };
 
-// Années de départ sélectionnables pour "Pouvoir d'achat" — même plage que le simulateur d'origine
-// (PA_YEAR_MIN/PA_YEAR_MAX), pas de redéfinition d'une nouvelle plage ici.
-
-
 const LENGTH_STATUS_STYLES = {
   ok: "border-teal-500/30 bg-teal-500/10 text-teal-300",
   warn: "border-amber-500/30 bg-amber-500/10 text-amber-300",
@@ -70,9 +66,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const [studio, setStudio] = useState(false)
   const { pickForSelection, pickNext, getSubjectsForFormat, getSecondaryOptionsForFormat, buildTweetText, getMarketAsset } = runtime.engine;
   const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], ANNIVERSAIRE_EXCLUDED_ASSETS = [], resolveAnniversaryLevel = () => null,
-    AMOUNT_PRESETS: PA_AMOUNT_PRESETS = [], YEAR_PRESETS: PA_YEAR_PRESETS = [], YEAR_MIN: PA_YEAR_MIN = 0, YEAR_MAX: PA_YEAR_MAX = -1,
-    POSTES: PA_POSTES = {}, POSTE_ORDER: PA_POSTE_ORDER = [], PRICE_OBSERVATION, RENT_OBSERVATION } = runtime.ui ?? {};
-  const PA_YEARS = Array.from({ length: PA_YEAR_MAX - PA_YEAR_MIN + 1 }, (_, i) => PA_YEAR_MIN + i);
+    AnnualControls } = runtime.ui ?? {};
   const params = new URLSearchParams(search);
   const requestedAsset = initialFormat === FORMATS.PERFORMANCE_DEPUIS
     ? (params.has('isin') ? getPerformanceAssetId(params.get('isin'))
@@ -92,7 +86,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const [secondary, setSecondary] = useState(SUBJECT_ALEATOIRE);
   const [current, setCurrent] = useState(() => pickForSelection({
     format: initialFormat, subjectId: initialSubject, history: [],
-    pouvoirAchat: { amount: 1000, startYear: 2015, paMode: 'brut', posteId: 'loyer' },
   }).item);
   const [history, setHistory] = useState(() => [current.id]);
   const [performanceCurrency, setPerformanceCurrency] = useState(() => readPreference('performance-currency', 'native', value => ['native', 'EUR', 'USD'].includes(value)));
@@ -113,16 +106,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const renderPublicationImage = useCallback(() => runtime.images
     ? runtime.images.render(publicationItem)
     : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
-  // Pouvoir d'achat : les 4 paramètres de sélection manuelle, propres à ce format (pas de sujet/
-  // secondaire ici, cf. lib.js) — persistent d'une génération à l'autre comme le reste des contrôles
-  // de l'app, y compris à travers un changement de format puis un retour à celui-ci.
-  const [paAmount, setPaAmount] = useState(1000);
-  const [paAmountRaw, setPaAmountRaw] = useState("1000");
-  const [paYear, setPaYear] = useState(2015);
-  const [paMode, setPaMode] = useState("brut");
-  const [paPoste, setPaPoste] = useState("loyer");
-  const [paGrowth, setPaGrowth] = useState(null);
-
+  const [annual, setAnnual] = useState(initialFormat === FORMATS.POUVOIR_ACHAT ? current : null)
   const isMarketFormat = [FORMATS.ANNIVERSAIRE, FORMATS.PERFORMANCE_DEPUIS].includes(format);
   const isPouvoirAchat = format === FORMATS.POUVOIR_ACHAT;
 
@@ -133,6 +117,9 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   }
 
   function handleSelectFormat(nextFormat) {
+    if (nextFormat === FORMATS.POUVOIR_ACHAT) {
+      selectAnnual(annual ?? pickForSelection({format: nextFormat}).item)
+    }
     setFormat(nextFormat);
     setMode(MODES.SIMPLE);
     // Le sujet précédent peut ne pas exister dans le nouveau format : on revient à "Aléatoire"
@@ -165,18 +152,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   }
 
   function handleGenerate() {
-    // Pouvoir d'achat : les 4 champs sont toujours déjà fixés (jamais de sujet/secondaire "Aléatoire"
-    // en attente comme les autres formats) — génération directe à partir d'eux, jamais ajoutée à
-    // l'historique (cf. lib.js pickForSelection). Le tirage aléatoire de CE format passe par son
-    // propre bouton (handlePouvoirAchatRandom), jamais par "Générer".
-    if (isPouvoirAchat) {
-      const { item } = pickForSelection({
-        format, history, pouvoirAchat: { amount: paAmount, startYear: paYear, paMode, posteId: paPoste, growthPct: paGrowth ?? undefined },
-      });
-      setCurrent(item);
-      setCopied(false);
-      return;
-    }
     let selection;
     try { selection = pickForSelection({
       format, mode, subjectId: subject, subjectIdB: subjectB, secondaryId: secondary, history,
@@ -189,28 +164,10 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
     setNiveauActuelB("");
   }
 
-  // Tirage aléatoire propre à Pouvoir d'achat (bouton dédié dans ses contrôles, cf. JSX) : pioche
-  // dans POOL_POUVOIR_ACHAT via pickNext, donc dans le même `history` global que tous les autres
-  // formats — pas une anti-répétition séparée. Remplit les 4 champs avec la combinaison tirée, pour
-  // que l'utilisateur voie exactement ce qui a été choisi (comme dans le simulateur d'origine) et
-  // puisse la réutiliser/l'ajuster ensuite via "Générer" sans repiocher.
-  function handlePouvoirAchatRandom() {
-    const item = pickNext(FORMATS.POUVOIR_ACHAT, history);
-    setHistory((h) => [...h, item.id]);
-    setPaAmount(item.amount);
-    setPaAmountRaw(String(item.amount));
-    setPaYear(item.startYear);
-    setPaGrowth(null);
-    setPaMode(item.mode);
-    if (item.mode === "par-poste" && item.posteId) setPaPoste(item.posteId);
-    setCurrent(item);
-    setCopied(false);
-  }
-
-  function handlePaAmountInput(raw) {
-    setPaAmountRaw(raw);
-    const n = parseFloat(raw.replace(",", "."));
-    if (Number.isFinite(n) && n > 0) setPaAmount(n);
+  function selectAnnual(item) {
+    setAnnual(item)
+    setCurrent(item)
+    setCopied(false)
   }
 
   const isAnniversaire = current.format === FORMATS.ANNIVERSAIRE;
@@ -241,9 +198,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
             if (opt === FORMATS.COMPARATIF_ETF) return
             setStudio(false)
             handleSelectFormat(opt)
-            setCurrent(pickForSelection({ format: opt, history,
-              pouvoirAchat: { amount: paAmount, startYear: paYear, paMode, posteId: paPoste, growthPct: paGrowth ?? undefined },
-            }).item)
+            if (opt !== FORMATS.POUVOIR_ACHAT) setCurrent(pickForSelection({ format: opt, history }).item)
             setCopied(false)
           }}>{FORMAT_LABELS[opt]}</Button>)}
       </div>
@@ -252,7 +207,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
       </Suspense>
     </>
   }
-  const copyDisabled = !records.ready ||
+  const copyDisabled = !!current.error || !records.ready ||
     (isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide)));
 
   const text = records.ready ? buildTweetText(publicationItem, { niveauActuel, niveauActuelB }) : '';
@@ -390,138 +345,11 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
               </div>
             )}
 
-            {isPouvoirAchat && (
-              <div className="flex flex-col gap-3 border-l-2 border-indigo-500/30 pl-3">
-                <div>
-                  <label className="mb-2 block text-xs font-semibold tracking-widest text-slate-500 uppercase">
-                    Étape {initialFormat === FORMATS.ALEATOIRE ? 2 : 1} — Montant
-                  </label>
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    {PA_AMOUNT_PRESETS.map((v) => (
-                      <Button
-                        key={v}
-                        type="button"
-                        variant={paAmount === v ? "primary" : "secondary"}
-                        onClick={() => {
-                          setPaAmount(v);
-                          setPaAmountRaw(String(v));
-                        }}
-                      >
-                        {v} €
-                      </Button>
-                    ))}
-                  </div>
-                  <input
-                    type="number"
-                    min="1"
-                    step="any"
-                    inputMode="decimal"
-                    placeholder="Montant libre"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
-                    value={paAmountRaw}
-                    onChange={(e) => handlePaAmountInput(e.target.value)}
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-xs font-semibold tracking-widest text-slate-500 uppercase">
-                    Étape {initialFormat === FORMATS.ALEATOIRE ? 3 : 2} — Année de départ
-                  </label>
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    {PA_YEAR_PRESETS.map((y) => (
-                      <Button
-                        key={y}
-                        type="button"
-                        variant={paYear === y ? "primary" : "secondary"}
-                        onClick={() => setPaYear(y)}
-                      >
-                        {y}
-                      </Button>
-                    ))}
-                  </div>
-                  <ChoicePicker
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
-                    value={paYear}
-                    onChange={(e) => setPaYear(parseInt(e.target.value, 10))}
-                  >
-                    {PA_YEARS.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </ChoicePicker>
-                  <p className="mt-1.5 text-[11px] text-slate-500">Comparé aux observations INSEE : prix {PRICE_OBSERVATION.label}, IRL {RENT_OBSERVATION.label}.{PRICE_OBSERVATION.provisional ? " Prix mensuels provisoires." : ""}</p>
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-xs font-semibold tracking-widest text-slate-500 uppercase">Mode</label>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      type="button"
-                      variant={paMode === "brut" ? "primary" : "secondary"}
-                      onClick={() => { setPaMode("brut"); setPaGrowth(null); }}
-                      aria-pressed={paMode === "brut"}
-                    >
-                      Revenu nécessaire
-                    </Button>
-                    <Button
-                      type="button"
-                      variant={paMode === "par-poste" ? "primary" : "secondary"}
-                      onClick={() => { setPaMode("par-poste"); setPaGrowth(null); }}
-                      aria-pressed={paMode === "par-poste"}
-                    >
-                      Par poste
-                    </Button>
-                    <Button type="button" variant={paMode === "erosion" ? "primary" : "secondary"}
-                      onClick={() => { setPaMode("erosion"); setPaGrowth(null); }} aria-pressed={paMode === "erosion"}>
-                      Budget inchangé
-                    </Button>
-                  </div>
-                </div>
-
-                {paMode === "par-poste" && (
-                  <div>
-                    <label className="mb-2 block text-xs font-semibold tracking-widest text-slate-500 uppercase">Poste</label>
-                    <div className="flex flex-wrap gap-2">
-                      {PA_POSTE_ORDER.map((id) => {
-                        const p = PA_POSTES[id];
-                        return (
-                          <Button
-                            key={id}
-                            type="button"
-                            variant={paPoste === id ? "primary" : "secondary"}
-                            onClick={() => { setPaPoste(id); setPaGrowth(null); }}
-                          >
-                            {p.icon} {p.label}
-                          </Button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {(paMode === "brut" || (paMode === "par-poste" && paPoste === "alimentation")) && (
-                  <div>
-                    <label htmlFor="pa-growth" className="mb-2 block text-xs font-semibold text-slate-500">
-                      {paMode === "brut" ? "Hausse de revenu testée (%)" : "Hausse du budget courses testée (%)"}
-                    </label>
-                    <input id="pa-growth" type="number" min="-99" step="any"
-                      value={paGrowth ?? (paMode === "brut" ? 10 : 20)}
-                      onChange={(event) => {
-                        const value = Number(event.target.value);
-                        if (event.target.value && Number.isFinite(value) && value > -100) setPaGrowth(value);
-                      }}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900"
-                    />
-                    <p className="mt-1 text-xs text-slate-500">Hypothèse de comparaison, modifiable.</p>
-                  </div>
-                )}
-
-                <Button type="button" variant="secondary" onClick={handlePouvoirAchatRandom} className="w-full">
-                  🔀 Aléatoire (cette combinaison)
-                </Button>
-              </div>
-            )}
+            {isPouvoirAchat && <AnnualControls item={current} onChange={selectAnnual} suggest={() => {
+              const item = pickNext(FORMATS.POUVOIR_ACHAT, history)
+              setHistory(h => [...h,item.id])
+              selectAnnual(item)
+            }} />}
 
             {showSubjectSelector && mode === MODES.SIMPLE && (
               <div className="border-l-2 border-teal-500/30 pl-3">
@@ -589,15 +417,14 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
               </div>
             )}
 
-            <Button type="button" variant="primary" onClick={handleGenerate} className="w-full">
+            {!isPouvoirAchat && <Button type="button" variant="primary" onClick={handleGenerate} className="w-full">
               🔄 Générer
-            </Button>
-
-            <p className="text-xs text-slate-500">
+            </Button>}
+            {!isPouvoirAchat && <p className="text-xs text-slate-500">
               {history.length} tirage{history.length > 1 ? "s" : ""} aléatoire{history.length > 1 ? "s" : ""} cette session — pas de
               répétition tant que la bibliothèque n'a pas quasiment tourné une fois. Un sujet choisi précisément peut, lui, être
               revu autant de fois que tu veux.
-            </p>
+            </p>}
           </Card>
         </div>
 
@@ -704,11 +531,11 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
 
             <WorkspaceActions>
             <Button type="button" onClick={handleCopy} disabled={copyDisabled} className="self-start">
-              {copied ? "Copié ✓" : !records.ready ? "Chargement de l’historique…" : copyDisabled ? "Renseigne le(s) niveau(x) actuel(s) pour copier" : "Copier le texte"}
+              {copied ? "Copié ✓" : !records.ready ? "Chargement de l’historique…" : current.error ? "Copie indisponible" : copyDisabled ? "Renseigne le(s) niveau(x) actuel(s) pour copier" : "Copier le texte"}
             </Button>
             {(current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF || current.format === FORMATS.PERFORMANCE_DEPUIS || isAnniversaire || current.format === FORMATS.POUVOIR_ACHAT) && (
               <Button type="button" variant="secondary" onClick={handleImageDownload} disabled={imageState === 'loading' || copyDisabled} className="self-start">
-                {!records.ready ? 'Chargement de l’historique…' : copyDisabled ? 'Renseigne le(s) niveau(x) actuel(s) pour télécharger' : imageState === 'loading' ? 'Création du PNG…' : imageState === 'error' ? 'Réessayer le PNG' : 'Télécharger l’image PNG'}
+                {!records.ready ? 'Chargement de l’historique…' : current.error ? 'PNG indisponible' : copyDisabled ? 'Renseigne le(s) niveau(x) actuel(s) pour télécharger' : imageState === 'loading' ? 'Création du PNG…' : imageState === 'error' ? 'Réessayer le PNG' : 'Télécharger l’image PNG'}
               </Button>
             )}
             </WorkspaceActions>
