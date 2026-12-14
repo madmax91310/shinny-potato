@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import frozen from './etf-text-26ab487e.json' with {type:'json'}
+import copy from '../src/pages/etf-sheets/angles.json' with {type:'json'}
+import { ETFS, ETF_PUBLICATION_DATA } from '../src/pages/etf-sheets/records.js'
+import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
+import { formatSheetText } from '../src/pages/etf-sheets/lib.js'
+import { publication } from '../src/pages/etf-sheets/publication.js'
+import { annualPerformanceCurrencies } from '../src/data/annual-performance-currency.js'
+
+// Sorties de buildText dans 26ab487e, sur des objets déjà rédigés
+// (presentationCompleted), avec séries injectées et ventilation figée.
+for (const {etf,annual,commodities,expected} of frozen) {
+  assert.equal(formatSheetText(etf,annual,commodities,new Date('2026-12-14')),expected)
+}
+
+const icons={'Multi-actifs':'⚖️','Matières premières':'🛢️','Cœur de portefeuille':'🔵',
+  'Sectoriels classiques':'🟢','Thématiques émergentes':'🟠',Spatial:'🚀',Stratégiques:'🟣',
+  'Matières premières & Crypto':'🟡',Obligataires:'⚪'}
+const verdict=b=>b?'✅':'❌'
+const percent=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %'
+const spacing=s=>s.replace(/(\d)\s*%/g,'$1 %')
+const now=new Date()
+const fresh=(day,days)=>Date.parse(day)<=now && now-Date.parse(day)<(days+1)*86400000
+function check(text,e,l,d,m) {
+  const item=copy[e.isin]
+  const blocks=text.split('\n\n')
+  const hook=blocks.shift()
+  assert(hook.length>20 && !hook.includes('\n'))
+  assert.equal(blocks.shift(),(icons[e.category]||'⚫')+' '+e.name+' ('+l.ticker+')')
+  const basket=fresh(d.commodityAllocation?.asOf,62) && d.commodityAllocation.rows.length
+  const pea=d.pea
+  const known=pea?.issuer && !pea.conflict && fresh(pea.checkedAt,93) && typeof pea.eligible==='boolean'
+  const extra=item.swapReview
+  const swap=e.swapFee || (extra?.sha256 && extra.source.startsWith('https://') &&
+    fresh(extra.checkedAt,93) && fresh(extra.asOf,93) && Number.isFinite(extra.annualPct) && percent(extra.annualPct)+' par an')
+  const facts=['🆔 ISIN : '+e.isin,'💸 '+e.feeLabel+' : '+spacing(e.ter)]
+  if(swap) facts.push('💸 Frais de swap : '+spacing(swap))
+  if(!basket && e.distribution && e.distribution!=='Capitalisation et/ou distribution') facts.push('🔄 '+e.distribution)
+  facts.push('🏦 '+(known?'PEA : '+verdict(pea.eligible)+' | ':'')+'CTO : '+verdict(e.cto))
+  if(e.currencyHedge==='Couverture de change' || (e.currencyHedge==null && d.currencyHedge===true)) facts.push('💱 Couverture de change')
+  assert.equal(blocks.shift(),facts.join('\n'))
+  if(basket) assert.equal(blocks.shift(),['🟡 Matières premières de l’indice suivi',
+    ...d.commodityAllocation.rows.map(r=>r.label+' : '+percent(r.weightPct))].join('\n'))
+  const what=blocks.shift()
+  assert.match(what,/^🔍 Ce que tu achètes\n[^\n]{20,}/)
+  const rows=m.entries.filter(r=>/^\d{4}$/.test(r.label))
+  if(rows.length){
+    const series=d.performance
+    const adjusted=series.sourceKind==='adjusted-market-price'
+    const title='📈 Performances annuelles'+(adjusted?' · cours ajustés, distributions réinvesties':'')
+    const lines=[title+' ('+m.period.currency+')']
+    for(const {label,value} of rows) lines.push((value<0?'🔴':'🟢')+' '+label+' : '+(value>0?'+':'')+percent(value))
+    if(!adjusted && /NAV/i.test(series.method)) lines.push(/income|revenus/i.test(series.method)?'Revenus réinvestis, frais inclus.':'Frais inclus.')
+    else if(!adjusted && /share total return/i.test(series.method)) lines.push('Performance de la part, revenus réinvestis, frais du fonds inclus.')
+    assert.equal(blocks.shift(),lines.join('\n'))
+  }
+  const [why,risk,closing,question,notice]=blocks
+  assert.equal(blocks.length,5)
+  assert.match(why,/^✅ Pourquoi s’y intéresser \?\n[^\n]{20,}$/)
+  assert.match(risk,/^⚠️ Le point de vigilance\n[^\n]{20,}$/)
+  assert.match(closing,/^[^\n]{30,}\.$/)
+  assert.match(question,/^💬 [^\n]{15,}\?$/)
+  assert.equal(notice,'Pas un conseil financier.')
+  for(const [key,body] of [['why',why.split('\n')[1]],['what',what.split('\n')[1]],['risk',risk.split('\n')[1]],['closing',closing]]){
+    const expected=item[key].replaceAll('{ticker}',l.ticker)
+    if(!expected.includes('PEA') || (known && pea.eligible)) assert.equal(body,expected)
+  }
+  if(!known || !pea.eligible) assert.doesNotMatch([hook,what,why,risk,closing,question].join(' '),/\bPEA\b/)
+  assert.doesNotMatch(text,/\b(vous|vos|votre|undefined|NaN)\b|\{ticker\}|📍|sur le visuel|📊 Performances|\r| +\n/iu)
+}
+assert.equal(new Set(ETFS.map(e=>e.isin)).size,282)
+assert.equal(new Set(Object.values(copy).map(v=>v.closing)).size,282)
+let total=0
+for(const source of ETFS){
+  const d=ETF_PUBLICATION_DATA[source.isin]
+  for(const performanceCurrency of ['native',...annualPerformanceCurrencies(d.performance)]){
+    const e=getPresentationCopy({...source,performanceCurrency})
+    for(const l of d.listings){
+      const m=publication(e,l,now)
+      assert(!m.blocked,e.isin+' '+m.blocked)
+      check(m.long,e,l,d,m)
+      if(!total++){
+        const parts=m.long.split('\n\n')
+        const moved=parts.slice()
+        ;[moved[1],moved[2]]=[moved[2],moved[1]]
+        for(const bad of [m.long.replace('🔍 Ce que tu achètes\n',''),moved.join('\n\n'),
+          m.long.replace('🏦','Autre ligne\n🏦'),m.long.replace(copy[e.isin].closing,'')])
+          assert.throws(()=>check(bad,e,l,d,m),assert.AssertionError)
+      }
+    }
+  }
+}
+console.log(frozen.length,'témoins historiques, 4 mutations rejetées,',total,'textes vérifiés')

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import './test-sheet-text.mjs'
 import twitter from 'twitter-text'
 import { ETFS, ETF_PUBLICATION_DATA } from '../src/pages/etf-sheets/records.js'
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
@@ -40,11 +41,11 @@ for (const source of ETFS) {
       const m=publication(etf,l)
       assert(!m.blocked,source.isin+' '+m.blocked)
       assert(!m.long.includes('Disponibilité en CTO'))
-      assert.equal(m.long.includes('🏦'),m.pea!=='PEA à vérifier')
-      assert(m.long.includes(m.period.asOf.split('-').reverse().join('/')))
+      assert.equal(m.long.includes('🏦 PEA :'),m.pea!=='PEA à vérifier')
+      assert(m.note.includes(m.period.asOf.split('-').reverse().join('/')))
       assert(twitter.parseTweet(m.long).weightedLength > 280 && m.long.includes("💬"),m.long)
-      assert(m.long.includes(source.isin)&&m.long.includes(l.exchange)&&m.long.includes(l.ticker))
-      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|toi|tes|ta)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
+      assert(m.long.includes(source.isin)&&m.place.exchange===l.exchange&&m.long.includes('('+l.ticker+')'))
+      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(vous|votre|vos)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
       if(performanceCurrency!=='native' && m.entries.length)assert(m.heading.includes(performanceCurrency))
       if (performanceCurrency==='native' && l===d.listings[0]) { intros.add(m.long.split('\n')[0]); ends.add(m.long.split('💬 ')[1]) }
       variants++
