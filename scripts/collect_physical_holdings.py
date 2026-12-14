@@ -413,6 +413,24 @@ def vanguard_pages(pages, share, now):
     return checked_rows(list(aggregated.values()), 11), dates.pop(), excluded
 
 
+def vanguard_structure(pages):
+    # Compare transport and content separately without publishing cursors or
+    # dropping any source attribute, repeated position or page from the proof.
+    clean = json.loads(json.dumps(pages))
+    batches = []
+    for page in clean:
+        block = page['data']['borHoldings'][0]['holdings']
+        block.pop('lastItemKey', None)
+        batches.append([digest(json.dumps(item, sort_keys=True)) for item in block['items']])
+    without_cursor = digest(json.dumps(clean, sort_keys=True))
+    for page in clean:
+        del page['data']['borHoldings'][0]['holdings']['items']
+    return dict(withoutCursorSha256=without_cursor, metadataSha256=digest(json.dumps(clean, sort_keys=True)),
+                orderedRowsSha256=digest(json.dumps(batches)),
+                unorderedRowsSha256=digest(json.dumps(sorted(row for batch in batches for row in batch))),
+                pageSizes=[len(batch) for batch in batches])
+
+
 def collect_vanguard(share, now):
     from collect_vanguard_etf import fetch_query, API
     pages, cursor, seen = [], None, set()
@@ -428,7 +446,8 @@ def collect_vanguard(share, now):
         seen.add(cursor)
     rows, stamp, excluded = vanguard_pages(pages, share, now)
     return observation(rows, stamp, API, json.dumps(pages, sort_keys=True),
-                       excludedWeightPctByType=excluded, pageCount=len(pages))
+                       excludedWeightPctByType=excluded, pageCount=len(pages),
+                       sourceStructure=vanguard_structure(pages))
 
 
 def invesco_composition(body, now):

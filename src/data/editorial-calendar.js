@@ -61,7 +61,10 @@ export function publicationLabel(path) {
 
 function mainLabel(path) {
   if (week.every(day => day.midday.some(e => e.path === path))
-    && week.every(day => ![...day.morning, ...day.evening].some(e => e.path === path))) return 'Chaque midi · alternative'
+    && week.every(day => ![...day.morning, ...day.evening].some(e => e.path === path))) {
+    const fixed = week.filter(day => day.midday.some(e => e.path === path && e.schedule === 'weekly'))
+    return fixed.length ? fixed.map(day => day.day + ' midi').join(' / ') + ' · Alternative les autres midis' : 'Chaque midi · alternative'
+  }
   return week.flatMap(({ day, morning, midday, evening }) =>
     [['matin', morning], ['midi', midday], ['soir', evening]].flatMap(([period, entries]) =>
       entries.filter(e => e.path === path).map(e =>

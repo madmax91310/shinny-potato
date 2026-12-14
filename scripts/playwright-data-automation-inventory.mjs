@@ -79,17 +79,18 @@ try{
    const expected=observation.marketCalendar
    const card=await page.locator('.es-details').innerText()
    const tweet=await page.locator('.es-post-text').innerText()
-   assert(tweet.includes('Performances annuelles en '),isin)
+   const title=tweet.split('\n').find(line=>line.startsWith('📈 '))
+   assert.match(title,/^📈 Performances annuelles( · cours ajustés, distributions réinvesties)? \([A-Z]{3}\)$/,isin)
    if(observation.actionState==='current'){
     assert(card.includes('revenus réinvestis') || card.includes('Performance de la part'),isin)
     assert(!card.includes('Cours ajusté · revenus réinvestis'),'The official NAV calendar must regain precedence once published: '+isin)
     continue
    }
    assert(card.includes('Cours ajusté · revenus réinvestis'),isin)
-   assert(card.includes(' · '+expected.currency) && tweet.includes('Performances annuelles en '+expected.currency),isin)
+   assert(card.includes(' · '+expected.currency) && title==='📈 Performances annuelles · cours ajustés, distributions réinvesties ('+expected.currency+')',isin)
    const year=Object.keys(expected.years).at(-1),value=expected.years[year]
    assert(card.includes(`${year} ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
-   assert(tweet.includes(`${year} : ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
+   assert(tweet.includes(`${value<0?'🔴':'🟢'} ${year} : ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
   }
   assert.deepEqual(errors,[]);await page.close()
  }

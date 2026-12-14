@@ -1,3 +1,4 @@
+import { currentEvidence } from '../../data/evidence-freshness.js'
 import { qualifiedNativeIndexComposition } from '../../data/native-index-composition.js'
 import { EXPOSURE_MAX_AGE_DAYS } from './exposure.js'
 import { completeEquitySleeve, holdingsReconciliationDetails } from '../../data/holdings-reconciliation.js'
@@ -10,6 +11,12 @@ export function qualifyHoldings(h, line, reference, now = new Date()) {
   if (!h) return {valid:false, complete:false, reasons:['Composition absente.']}
   if (line.isin !== reference?.isin) reasons.push('Le support confirmé ne correspond pas à la référence.')
   if (h.subjectIsin && h.subjectIsin !== line.isin) reasons.push('La composition appartient à une autre part.')
+  // A fresh fund allocation cannot renew the oldest child proof.
+  if (h.scope === 'equity-lookthrough') {
+    if (h.parentPortfolioEvidence?.subjectIsin !== line.isin) reasons.push('Part du fonds parent non qualifiée.')
+    const checked = typeof h.checkedAt === 'string' ? h.checkedAt.slice(0,10) : null
+    if (!currentEvidence(checked, h.asOf, 'etf.default', new Date(now))) reasons.push('Preuve de composition détaillée périmée ou absente.')
+  }
   if (!h.sourceUrl) reasons.push('Source de composition absente.')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h.asOf || '') || !Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10) !== h.asOf) reasons.push('Date de composition invalide.')
   else if (age < 0) reasons.push('Date de composition future.')

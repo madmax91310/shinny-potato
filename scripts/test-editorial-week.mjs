@@ -11,11 +11,11 @@ for (let n = -1; n < 6; n++) {
   const expected = [
     [['/france-100-menages'], [b ? '/generateur-portefeuilles' : '/tweets-factsheets']],
     [['/fiche-lexique'], [b ? '/le-budget-de' : '/le-dca-de?mode=dca']],
-    [['/calculateur-investissement'], b ? ['/hey-grok', '/fiches-etf'] : ['/comparatif-courtiers']],
+    [['/idees-classements'], b ? ['/fiches-etf'] : ['/comparatif-courtiers']],
     [[b ? '/performance-depuis' : '/classements-performances'], ['/banque-tweets?category=Guide%20ETF']],
-    [[b ? '/classements-performances' : '/fiches-etf'], ['Tweet personnel']],
-    [['Bilan de la semaine'], ['Citation du bilan']],
-    [['/portefeuilles-investisseurs'], ['/banque-tweets?category=Question%20dimanche', sunday]],
+    [[b ? '/classements-performances' : '/fiches-etf'], ['Histoire personnelle inspirante']],
+    [['Bilan de la semaine'], []],
+    [['/portefeuilles-investisseurs'], [sunday]],
   ]
   for (const [i, slots] of expected.entries()) {
     const date = start + n * 7 + i
@@ -24,14 +24,16 @@ for (let n = -1; n < 6; n++) {
     assert.equal(monday, date - i)
     const day = days[i]
     const optional = [...day.midmorning, ...day.afternoon]
-    assert.equal(day.midmorning.length, Number(i < 6))
-    assert.equal(day.afternoon.length, Number(i < 5))
+    assert.equal(day.midmorning.length, Number(i < 6 && !(i === 2 && b)))
+    assert.equal(day.afternoon.length, Number(i < 5 && !(i === 2 && !b)))
     assert(optional.every(e => e.optional && !e.planned && ['weekly', cycle].includes(e.schedule)))
     assert.equal(new Set(optional.map(key)).size, optional.length)
-    if (i === 3) assert.equal(day.afternoon[0].path, b ? '/duels-portefeuilles' : '/presentations')
+    if (i === 3) assert.equal(day.afternoon[0].path, b ? '/calculateur-investissement' : '/presentations')
     assert.equal(parisDay(day.date), date)
-    assert.equal(day.morningNote, 'Récap marché · hors application')
-    assert.deepEqual(day.morning, [])
+    assert.equal(day.morningNote, i === 6 ? undefined : 'Récap marché · hors application')
+    assert.deepEqual(day.morning.filter(e => e.planned).map(key), i === 6 ? ['/banque-tweets?category=Question%20dimanche'] : [])
+    if (i === 5) assert(day.evening.some(e => e.title === 'Citation du bilan' && e.optional && !e.planned))
+    assert(![...optional, ...day.midday, ...day.evening].some(e => ['/hey-grok', '/duels-portefeuilles'].includes(e.path)))
     assert.deepEqual([day.midday, day.evening].map(entries => entries.filter(e => e.planned).map(key)), slots)
     for (const entries of [day.midday, day.evening]) {
       assert.equal(new Set(entries.map(key)).size, entries.length)

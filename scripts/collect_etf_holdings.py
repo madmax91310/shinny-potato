@@ -1,15 +1,16 @@
 """Official BlackRock product-page holdings; no search, keys or manual downloads."""
 import math
+import time
 import datetime as dt
 import hashlib
 import json
 from urllib.parse import urlencode, urlsplit, parse_qsl
 from data_automation import get_json, get_text, number, reject
-from collect_etf_pilot import source_date, product_data_url
+from collect_etf_pilot import source_date, product_data_url, partial_holdings_response
 
 
-def independent_holdings(share, now, fetch=get_text):
-    """One exact-share holdings request, independent of listing/risk bundles.
+def independent_holdings(share, now, fetch=get_text, sleep=time.sleep):
+    """Exact-share holdings route, independent of listing/risk bundles.
 
     It supplies only the positions and their geography, with their OWN source,
     bytes and date. It is not a replacement for prices, NAV or primary tables.
@@ -18,23 +19,36 @@ def independent_holdings(share, now, fetch=get_text):
     query = dict(parse_qsl(route.query))
     query['component'] = 'keyFundFacts,holdings.all'
     url = route._replace(query=urlencode(query)).geturl()
-    attempt = {'field': 'holdings', 'url': url, 'status': 'failed'}
+    attempts = []
     try:
-        raw = fetch(url, ('application/json',), 25_000_000)
-        attempt['sha256'] = hashlib.sha256(raw.encode()).hexdigest()
-        body = json.loads(raw, parse_constant=lambda value: reject('Invalid JSON number: ' + value))
-        facts = body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
-        if (facts['isin']['value'] != share['isin'] or facts['productStructure']['value'] != 'Physical'
-                or facts['assetClass']['value'] != share.get('fundAssetClass', share.get('holdingsAssetClass', 'Equity'))):
-            reject('Independent holdings require the exact physical share and asset class')
+        for number in (1, 2):
+            attempt = {'field': 'holdings', 'url': url, 'status': 'failed', 'attempt': number}
+            attempts.append(attempt)
+            raw = fetch(url, ('application/json',), 25_000_000)
+            attempt['sha256'] = hashlib.sha256(raw.encode()).hexdigest()
+            body = json.loads(raw, parse_constant=lambda value: reject('Invalid JSON number: ' + value))
+            facts = body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
+            if (facts['isin']['value'] != share['isin'] or facts['productStructure']['value'] != 'Physical'
+                    or facts['assetClass']['value'] != share.get('fundAssetClass', share.get('holdingsAssetClass', 'Equity'))):
+                reject('Independent holdings require the exact physical share and asset class')
+            # The primary bundle has already exhausted its own short retry.
+            # Only an absent or entirely null book on the exact secondary
+            # route may be retried. Never retry contradictory populated data.
+            missing = partial_holdings_response(body, share['isin'], share['productId'], share['currency'])
+            if not missing:
+                break
+            attempt['reason'] = missing
+            if number == 2:
+                reject('Independent holdings unavailable: ' + missing)
+            sleep(5)
         holdings, countries = parse_holdings(body, share, now)
         for observation in (holdings, countries):
             observation.update(sourceUrl=url, sha256=attempt['sha256'], basis='fund')
         attempt.update(status='validated', asOf=holdings['asOf'])
-        return holdings, countries, [attempt]
+        return holdings, countries, attempts
     except Exception as error:
         attempt['reason'] = str(error)
-        error.sourceAttempts = [attempt]
+        error.sourceAttempts = attempts
         error.sourceUrl = url
         raise
 
@@ -71,7 +85,19 @@ def parse_holdings(body, share, now):
            for w, kind in zip(weights, columns['assetClass'])):
         reject('Invalid holdings weights')
     if not 99 <= sum(weights) <= 101:
-        reject('Incomplete holdings portfolio')
+        from holdings_reconciliation import HoldingsPerimeterError
+        classes = {}
+        for kind, weight in zip(columns['assetClass'], weights):
+            if not isinstance(kind, str) or not kind or len(kind) > 80 or len(classes) > 64:
+                reject('Unqualified holdings class')
+            classes[kind] = classes.get(kind, 0) + weight
+        raise HoldingsPerimeterError('Incomplete holdings portfolio', {
+            'kind': 'signed-portfolio-outside-range', 'asOf': stamp,
+            'rowCount': size, 'signedWeightPct': math.fsum(weights),
+            'absoluteWeightPct': math.fsum(abs(w) for w in weights),
+            'negativeRows': sum(w < 0 for w in weights), 'byClassPct': classes,
+            'acceptedRangePct': [99, 101], 'financialDataQualified': False,
+            'normalizationApplied': False})
     asset_class = share.get('holdingsAssetClass', 'Equity')
     if asset_class not in ('Equity', 'Fixed Income'):
         reject('Unqualified holdings asset class')

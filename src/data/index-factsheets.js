@@ -30,7 +30,8 @@ const ARCHIVE_SHEETS = [
   '🏠 Immobilier coté : que sélectionne le FTSE EPRA Nareit Developed Dividend+ ? 👇',
   'Ce panier regroupe des sociétés immobilières et des REIT. Il reste concentré sur les États-Unis et ne correspond pas à un achat direct de logements.',
   'Les loyers, le financement et les taux peuvent peser sur ces entreprises. Un dividende ne protège pas le capital.',
-  [['LA SÉLECTION','Immobilier des pays développés hors Grèce. Règles de mai 2026 : dividende anticipé ≥ 3 % pour entrer, ≥ 1 % pour rester.'],['LES POIDS ET LA DATE','Capitalisation flottante ; revue annuelle en septembre. Photo du 31/08/2026 : sa fiche mentionne encore 2 %, contrairement aux règles publiées.']], '2026-08-31'),
+  [['LA SÉLECTION','FTSE examine les sociétés immobilières cotées des marchés développés, hors Grèce. À la révision de septembre, le rendement du dividende prévu sur un an doit atteindre 3 % pour entrer dans l’indice. Pour une société déjà présente, 1 % suffit sur ce critère.'],
+   ['LA PONDÉRATION','Quand les prévisions manquent, FTSE utilise le rendement historique. Le poids de chaque société dépend ensuite de la valeur en Bourse de ses actions disponibles à l’échange.']], '2026-08-31'),
  reusedIndexSheet('ftse-global-core-infrastructure','Infrastructures mondiales Core',
   '🏗️ Réseaux, transport, énergie : que contient vraiment le FTSE Global Core Infrastructure ? 👇',
   'Les pays émergents sont inclus, mais les États-Unis dominent. Ce panier comprend aussi des REIT d’infrastructures : les deux expositions peuvent se recouper.',
@@ -216,6 +217,17 @@ const ARCHIVE_SHEETS = [
 // Editorial automated sheets first; then one sheet for every other complete index of the daily workflow.
 export const DERIVED_SHEET_DEFINITIONS = derivedSheetDefinitions([...ARCHIVE_SHEETS, ...AUTOMATED_SHEET_DEFINITIONS].map(sheet => sheet.id));
 const automatedSheets = buildAutomatedIndexSheets(undefined, new Date(), [...AUTOMATED_SHEET_DEFINITIONS, ...DERIVED_SHEET_DEFINITIONS]);
+// The upstream registry retains a historical fund label. The publication and
+// both canvases describe the regional MSCI index in the linked factsheet.
+function publicationIdentity(sheet) {
+  if (sheet.id !== 'msci-em-emea-esg') return sheet
+  const index = 'MSCI EM EMEA Ex-Egypt ESG Broad CTB Select'
+  const source = sheet.source.map(item => ({ ...item, label: item.label.replace(sheet.index, index) }))
+  source.push({ label: 'MSCI · 753537 · ' + index, url: 'https://www.msci.com/indexes/index/753537/msci-em-emea-ex-egypt-esg-broad-ctb-select-index' })
+  return { ...sheet, title: index, index, source,
+    performance: { ...sheet.performance, detail: sheet.performance.detail.replace(/MSCI EM EMEA ex-Egypt/i, 'MSCI EM EMEA Ex-Egypt') } }
+}
+
 export const SHEETS = [...ARCHIVE_SHEETS.map(sheet => {
   const automated = automatedSheets.find(row => row.id === sheet.id);
   // Keep the approved editorial structure while requiring complete automated facts.
@@ -226,4 +238,4 @@ export const SHEETS = [...ARCHIVE_SHEETS.map(sheet => {
     throw new Error(`La fiche exige un indice dividendes réinvestis : ${sheet.id}`);
   }
   return sheet.id === 'msci-india' ? { ...current, index: 'MSCI India' } : current;
-}), ...automatedSheets.filter(sheet => !ARCHIVE_SHEETS.some(archive => archive.id === sheet.id))];
+}), ...automatedSheets.filter(sheet => !ARCHIVE_SHEETS.some(archive => archive.id === sheet.id)).map(publicationIdentity)];

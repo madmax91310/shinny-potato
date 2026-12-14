@@ -68,6 +68,30 @@ class Reliability(unittest.TestCase):
             key:{'value':value}for key,value in values.items()}}}}
         return body
 
+    def test_independent_empty_then_restored_or_unavailable(self):
+        from collect_etf_holdings import independent_holdings
+        empty = self.independent_book()
+        for column in empty['componentsByNameMap']['holdings']['containersByNameMap']['all']['dataPointsByNameMap'].values():
+            column['value'] = None
+        for recovered in (False, True):
+            with self.subTest(recovered=recovered):
+                calls, pauses = [], []
+                def fetch(url, *args):
+                    calls.append(url)
+                    return json.dumps(self.independent_book() if recovered and len(calls) == 2 else empty)
+                if recovered:
+                    h, _, trace = independent_holdings(SHARE, NOW, fetch, pauses.append)
+                    self.assertEqual(h['asOf'], '2026-10-06')
+                    self.assertNotEqual(trace[0]['sha256'], trace[1]['sha256'])
+                    self.assertEqual(h['sha256'], trace[1]['sha256'])
+                else:
+                    with self.assertRaisesRegex(ValueError, 'unavailable') as failure:
+                        independent_holdings(SHARE, NOW, fetch, pauses.append)
+                    trace = failure.exception.sourceAttempts
+                self.assertEqual([x['status'] for x in trace], ['failed', 'validated' if recovered else 'failed'])
+                self.assertEqual(calls, [calls[0]] * 2)
+                self.assertEqual(pauses, [5])
+
     def test_independent_book_keeps_only_its_own_field_provenance(self):
         import hashlib
         from urllib.parse import parse_qs,urlsplit
@@ -198,7 +222,9 @@ class Reliability(unittest.TestCase):
         with patch('issuer_documents.urllib.request.build_opener') as builder, patch('issuer_documents.time.sleep') as sleep:
             builder.return_value.open.side_effect = [e('12'), e('99999'), e('1')]
             with self.assertRaises(urllib.error.HTTPError): download('https://issuer.test/file.pdf')
-            self.assertEqual([c.args[0] for c in sleep.call_args_list], [12, 30])
+            # Defer the second response to another cycle. No early third request.
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [12])
+            self.assertEqual(builder.return_value.open.call_count, 2)
 
     def test_ishares_api_outage_recovers_exact_share_from_current_html(self):
         error = urllib.error.HTTPError('https://issuer.test', 403, 'denied', {}, None)

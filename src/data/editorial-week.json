@@ -112,16 +112,12 @@
     "morningNote": "Récap marché · hors application",
     "midday": [
       {
-        "path": "/calculateur-investissement",
+        "path": "/idees-classements",
+        "title": "Classement grand public",
         "schedule": "weekly"
       },
       {
         "path": "/france-100-menages",
-        "schedule": "alternative"
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
         "schedule": "alternative"
       }
     ],
@@ -129,11 +125,6 @@
       {
         "path": "/comparatif-courtiers",
         "schedule": "A"
-      },
-      {
-        "path": "/hey-grok",
-        "title": "Hey Grok",
-        "schedule": "B"
       },
       {
         "path": "/fiches-etf",
@@ -146,19 +137,9 @@
         "path": "/faits-marquants-marches",
         "schedule": "A",
         "optional": true
-      },
-      {
-        "path": "/idees-classements",
-        "schedule": "B",
-        "optional": true
       }
     ],
     "afternoon": [
-      {
-        "path": "/idees-classements",
-        "schedule": "A",
-        "optional": true
-      },
       {
         "path": "/faits-marquants-marches",
         "schedule": "B",
@@ -212,9 +193,10 @@
         "optional": true
       },
       {
-        "path": "/duels-portefeuilles",
+        "path": "/calculateur-investissement",
         "schedule": "B",
-        "optional": true
+        "optional": true,
+        "title": "Et si tu avais investi ?"
       }
     ]
   },
@@ -248,7 +230,7 @@
     ],
     "eveningNote": "Budget seulement si non publié mardi.",
     "eveningReminder": {
-      "title": "Tweet personnel",
+      "title": "Histoire personnelle inspirante",
       "schedule": "weekly"
     },
     "midmorning": [
@@ -289,7 +271,8 @@
     },
     "eveningReminder": {
       "title": "Citation du bilan",
-      "schedule": "weekly"
+      "schedule": "weekly",
+      "optional": true
     },
     "midmorning": [
       {
@@ -301,8 +284,14 @@
   },
   {
     "day": "Dimanche",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
+    "morning": [
+      {
+        "path": "/banque-tweets",
+        "title": "Question du dimanche",
+        "href": "/banque-tweets?category=Question%20dimanche",
+        "schedule": "weekly"
+      }
+    ],
     "midday": [
       {
         "path": "/portefeuilles-investisseurs",
@@ -321,12 +310,6 @@
       }
     ],
     "evening": [
-      {
-        "path": "/banque-tweets",
-        "title": "Question du dimanche",
-        "href": "/banque-tweets?category=Question%20dimanche",
-        "schedule": "weekly"
-      },
       {
         "path": "/fiches-pratiques",
         "schedule": "rotation",

@@ -1,3 +1,4 @@
+import {checkDatedLevel} from './check-dated-level.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import GLOBAL from '../src/data/global-equities.json' with {type:'json'}
@@ -8,7 +9,6 @@ import { ASSETS, ASSET_ORDER } from '../src/data/market-history.js'
 import { PORTFOLIO_EQUITIES } from '../src/data/portfolio-equities.js'
 import { getAnnualReturns, getAnnualReturnStartYears } from '../src/pages/tweet-midi/data/marketHistory.js'
 import { convertPerformanceEntries } from '../src/pages/tweet-midi/performanceCurrency.js'
-import { resolveAnniversaryLevel } from '../src/data/anniversary-levels.js'
 import { references } from '../src/pages/dca-profiles/engine.js'
 import { catalogCoverage, sharedPositions } from '../src/pages/dca-profiles/verification.js'
 import { RANKING_ASSETS, CATEGORIES } from '../src/pages/performance-rankings/data.js'
@@ -49,7 +49,7 @@ for (const identity of GLOBAL) {
   assert.equal(asset.isin,isin)
   assert(isStock(RANKING_ASSETS[id]))
   assert(simulation.has(id))
-  assert(resolveAnniversaryLevel(id,''),`${id}: fresh automated session`)
+  checkDatedLevel(id)
   const exposure=coverage.get(isin)
   assert.equal(exposure.countries.coverage,100,`${id}: complete geography`)
   assert.equal(exposure.sectors.coverage,100,`${id}: complete sector`)

@@ -35,8 +35,8 @@ export function performanceImageHeading(series) {
 }
 
 // Les observations datées (YTD, depuis le lancement…) ne deviennent pas des années complètes.
-export function formatTweetPerformance(series, { includeIcon = true, annualOnly = false } = {}) {
-  const entries = performanceEntries(series)
+export function formatTweetPerformance(series, { includeIcon = true, annualOnly = false, now = new Date() } = {}) {
+  const entries = performanceEntries(series, now)
     .filter(({ label }) => !annualOnly || /^\d{4}$/.test(label))
   if (annualOnly && !entries.length) return ''
   const heading = series.sourceKind === 'adjusted-market-price' ? 'Performances annuelles · cours ajustés, distributions réinvesties' : !entries.length ? 'Historique de performance' : series.values.some(Number.isFinite) ? 'Performances annuelles' : 'Performances sur les périodes publiées'

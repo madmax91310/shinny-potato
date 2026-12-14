@@ -22,6 +22,30 @@ class Documents(unittest.TestCase):
         merged=merge_collection(report,current,{})
         self.assertEqual(merged['XX']['characteristics']['terPct'],.2)
         self.assertEqual(merged['XX']['characteristics']['distribution'],'Existing policy')
+    def test_structured_swap_exact_class_without_collateral(self):
+        import html
+        import json
+        for isin, product, index in [('IE0002XZSHO1', 335178, 'MSCI World Index'),
+                                     ('IE000DQLYVB9', 342916, 'S&P 500 Net TR Index (EUR)')]:
+            share = dict(isin=isin, productId=product, currency='EUR')
+            facts = {k: {'value': v} for k, v in dict(isin=isin, seriesBaseCurrencyCode='EUR',
+                indexSeriesName=index, productStructure='Synthetic', fundMethodologyTypeCode='Swap',
+                assetClass='Equity', useOfProfitsCode='Accumulating', emeaMgt=.2,
+                totalNetAssetsFundLevel=999999).items()}
+            facts['totalNetAssets'] = dict(value=1234, prefix='EUR ', asOfDate=20261005)
+            component = dict(componentId='keyFundFacts', context=dict(productId=str(product), currencyCode='EUR'),
+                containersByNameMap={'default': {'dataPointsByNameMap': facts}})
+            tag = '<walrus-render-on-client componentprops="' + html.escape(json.dumps(component)) + '"></walrus-render-on-client>'
+            result = parse_legacy(tag, share, NOW)
+            self.assertEqual(result['aum'], dict(amount=1234, asOf='2026-10-05', currency='EUR', scope='share-class'))
+            self.assertFalse({'countries','sectors','holdings'} & result.keys())
+            for bad in [tag + tag, tag.replace(isin, 'WRONG'), tag.replace(str(product), '123456'),
+                        tag.replace('EUR ', 'USD '), tag.replace(html.escape(index), 'Other'),
+                        tag.replace('Synthetic', 'Physical'), tag.replace('20261005', '20260601'),
+                        'var portfolioId = "999";' + tag]:
+                with self.assertRaises(ValueError):
+                    parse_legacy(bad, share, NOW)
+
     def test_legacy_exact_isin_scope_and_date(self):
         share={'isin':'IE00TEST0001','productId':123,'currency':'EUR'}
         text='var portfolioId = "123";'

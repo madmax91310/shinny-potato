@@ -41,21 +41,21 @@ try {
     [1,'morning',[]], [1,'midmorning',[b ? '/pouvoir-achat' : '/il-y-a-x-ans']],
     [1,'midday',['/classements-performances','/fiche-lexique','/idees-classements']],
     [1,'afternoon',['/banque-tweets']], [1,'evening',['/le-dca-de','/le-budget-de']],
-    [2,'morning',[]], [2,'midmorning',[b ? '/idees-classements' : '/faits-marquants-marches']],
-    [2,'midday',['/calculateur-investissement','/france-100-menages','/idees-classements']],
-    [2,'afternoon',[b ? '/faits-marquants-marches' : '/idees-classements']], [2,'evening',['/comparatif-courtiers','/hey-grok','/fiches-etf']],
+    [2,'morning',[]], [2,'midmorning',b ? [] : ['/faits-marquants-marches']],
+    [2,'midday',['/idees-classements','/france-100-menages']],
+    [2,'afternoon',b ? ['/faits-marquants-marches'] : []], [2,'evening',['/comparatif-courtiers','/fiches-etf']],
     [3,'morning',[]], [3,'midmorning',['/banque-tweets']],
     [3,'midday',['/classements-performances','/calculateur-investissement','/performance-depuis','/idees-classements']],
-    [3,'afternoon',[b ? '/duels-portefeuilles' : '/presentations']], [3,'evening',['/banque-tweets']],
+    [3,'afternoon',[b ? '/calculateur-investissement' : '/presentations']], [3,'evening',['/banque-tweets']],
     [4,'morning',[]], [4,'midmorning',[b ? '/presentations' : '/pouvoir-achat']],
     [4,'midday',['/fiches-etf','/classements-performances','/idees-classements']],
-    [4,'afternoon',['/banque-tweets']], [4,'evening',['Tweet personnel','/le-budget-de']],
+    [4,'afternoon',['/banque-tweets']], [4,'evening',['Histoire personnelle inspirante','/le-budget-de']],
     [5,'morning',[]], [5,'midmorning',['/fiches-pratiques']],
     [5,'midday',['Bilan de la semaine','/idees-classements']],
     [5,'afternoon',[]], [5,'evening',['Citation du bilan']],
-    [6,'morning',[]], [6,'midmorning',[]],
+    [6,'morning',['/banque-tweets']], [6,'midmorning',[]],
     [6,'midday',['/portefeuilles-investisseurs',...(skipMidday ? [] : ['/il-y-a-x-ans']),'/idees-classements']],
-    [6,'afternoon',[]], [6,'evening',['/banque-tweets','/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
+    [6,'afternoon',[]], [6,'evening',['/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
   ])
   assert.equal(await page.getByRole('link', {name:/Vrai ou faux|Cas concrets|Dilemme/}).count(), 0)
   assert.equal(await page.locator('.workspace-tool-card[href$="/tweet-midi"]').count(), 0)
@@ -97,7 +97,7 @@ try {
   await page.goto(base+'/', {waitUntil:'networkidle'})
   await page.getByRole('button', {name:'Calendrier',exact:true}).click()
   await page.getByRole('tab', {name:/^Dimanche/}).click()
-  await page.locator('[data-day="6"] [data-period="evening"] .workspace-tool-card[href*="category=Question%20dimanche"]').click()
+  await page.locator('[data-day="6"] [data-period="morning"] .workspace-tool-card[href*="category=Question%20dimanche"]').click()
   assert.equal(new URL(page.url()).searchParams.get('category'), 'Question dimanche')
   for (const reload of [false, true]) {
     if (reload) await page.reload({waitUntil:'networkidle'})

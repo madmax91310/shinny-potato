@@ -335,6 +335,21 @@ class ExactBTCERecovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'403'):collect_level(self.config,self.now,fetch)
         fetch.assert_called_once()
 
+    @patch('time.sleep')
+    def test_only_open_session_cannot_replace_the_previous_close(self, sleep):
+        from unittest.mock import Mock
+        today=int(self.now.timestamp())
+        current=self.chart(timestamp=[today],indicators={'quote':[{'close':[999]}]})
+        prior=self.chart(timestamp=[today-3*86400],indicators={'quote':[{'close':[37.94599914550781]}]})
+        fetch=Mock(side_effect=[current,prior])
+        record=collect_level(self.config,self.now,fetch)
+        self.assertEqual((record['asOf'],record['value']),('2026-12-11',37.94599914550781))
+        self.assertEqual(fetch.call_count,2)
+        sleep.assert_called_once_with(1)
+        fetch=Mock(return_value=current)
+        with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+        self.assertEqual(fetch.call_count,2)
+
     def test_bad_evidence_never_retried(self):
         from unittest.mock import Mock
         for body in [self.chart(indicators={'quote':[{'close':[1]}]}),

@@ -45,7 +45,7 @@ export async function checkCobaltHome(page) {
       assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), links.map(entry => (entry.href ?? entry.path).slice(1)), `${day.day}: exact ${period} destinations`)
       assert.deepEqual(await slot.locator('.workspace-tool-card h2').allTextContents(), links.map(entry => entry.title ?? HOME_TOOLS.find(tool => tool.to === entry.path).title))
       assert.deepEqual(await slot.locator('a .workspace-publication-day').allTextContents(), links.map(scheduleLabel))
-      assert.deepEqual(await slot.locator('.home-reminder').allTextContents(), day[period].filter(e => !e.path).map(e => e.title + '✓ Prévu · Rappel'))
+      assert.deepEqual(await slot.locator('.home-reminder').allTextContents(), day[period].filter(e => !e.path).map(e => e.title + scheduleLabel(e) + ' · Rappel'))
       assert.deepEqual(await slot.locator('.home-day-note').allTextContents(), day[`${period}Note`] ? [day[`${period}Note`]] : [])
       snapshot.push([index, period, day[period].map(entry => entry.path ?? entry.title)])
     }

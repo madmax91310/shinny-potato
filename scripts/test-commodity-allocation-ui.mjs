@@ -36,7 +36,10 @@ try {
   const copied=await page.evaluate(()=>navigator.clipboard.readText())
   for (const line of commodityAllocationLines(isin,{includeDate:false})) assert(copied.includes(line),line)
   assert.equal(copied,await page.locator('.es-post-text').textContent())
-  assert(copied.includes(commodityAllocationLines(isin)[0]))
+  // La date fait partie des preuves détaillées vérifiées ci-dessus.
+  const copiedAllocation=commodityAllocationLines(isin,{includeDate:false}).join('\n')
+  assert.equal(copied.split('\n\n')[3],copiedAllocation)
+  assert(!copied.includes(commodityAllocationLines(isin)[0]))
   const imageTab=page.getByRole('tab',{name:'Image',exact:true})
   await page.evaluate(()=>{window.drawn=[];const paint=CanvasRenderingContext2D.prototype.fillText
    CanvasRenderingContext2D.prototype.fillText=function(t,...args){window.drawn.push(t);return paint.call(this,t,...args)}})

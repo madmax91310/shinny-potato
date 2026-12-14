@@ -1225,10 +1225,10 @@
         "checkedAt": "2026-12-14"
       },
       "urls": [
+        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13",
         "https://www.wisdomtree.com/gb/products/equities/wisdomtree-artificial-intelligence-ucits-etf---usd-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13/",
-        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BDVPNG13",
-        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13"
+        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BDVPNG13"
       ]
     },
     {
@@ -1289,10 +1289,10 @@
         "checkedAt": "2026-12-14"
       },
       "urls": [
+        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75",
         "https://www.wisdomtree.com/gb/products/equities/wisdomtree-battery-solutions-ucits-etf---usd-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75/",
-        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BKLF1R75",
-        "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75"
+        "https://www.justetf.com/fr/etf-profile.html?isin=IE00BKLF1R75"
       ]
     },
     {
@@ -7394,18 +7394,6 @@
         },
         {
           "ticker": "XDWM",
-          "mic": "ETFP",
-          "exchange": "Borsa Italiana",
-          "currency": "EUR",
-          "symbol": "XDWM.MI",
-          "excerpt": "IE00BM67HS53 | Borsa Italiana | XDWM IM | EUR | XDWM.MI",
-          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-14",
-          "sha256": "7554c1258bd2f7e15ffe79d3b21c8997a832efe694ad8dd98f3516d326d66e3a",
-          "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR"
-        },
-        {
-          "ticker": "XDWM",
           "mic": "XLON",
           "exchange": "London Stock Exchange",
           "currency": "USD",
@@ -7415,6 +7403,18 @@
           "checkedAt": "2026-12-14",
           "sha256": "7554c1258bd2f7e15ffe79d3b21c8997a832efe694ad8dd98f3516d326d66e3a",
           "evidenceId": "IE00BM67HS53-XLON-XDWM-USD"
+        },
+        {
+          "ticker": "XDWM",
+          "mic": "ETFP",
+          "exchange": "Borsa Italiana",
+          "currency": "EUR",
+          "symbol": "XDWM.MI",
+          "excerpt": "IE00BM67HS53 | Borsa Italiana | XDWM IM | EUR | XDWM.MI",
+          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-14",
+          "sha256": "7554c1258bd2f7e15ffe79d3b21c8997a832efe694ad8dd98f3516d326d66e3a",
+          "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR"
         },
         {
           "ticker": "XSMW",
@@ -11608,18 +11608,6 @@
         },
         {
           "ticker": "XDWU",
-          "mic": "ETFP",
-          "exchange": "Borsa Italiana",
-          "currency": "EUR",
-          "symbol": "XDWU.MI",
-          "excerpt": "IE00BM67HQ30 | Borsa Italiana | XDWU IM | EUR | XDWU.MI",
-          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-14",
-          "sha256": "639f14d42a95e2124eb4d00e992810b51eca9a1325975cb92f44b30e8a81cab0",
-          "evidenceId": "IE00BM67HQ30-ETFP-XDWU-EUR"
-        },
-        {
-          "ticker": "XDWU",
           "mic": "XLON",
           "exchange": "London Stock Exchange",
           "currency": "USD",
@@ -11629,6 +11617,18 @@
           "checkedAt": "2026-12-14",
           "sha256": "639f14d42a95e2124eb4d00e992810b51eca9a1325975cb92f44b30e8a81cab0",
           "evidenceId": "IE00BM67HQ30-XLON-XDWU-USD"
+        },
+        {
+          "ticker": "XDWU",
+          "mic": "ETFP",
+          "exchange": "Borsa Italiana",
+          "currency": "EUR",
+          "symbol": "XDWU.MI",
+          "excerpt": "IE00BM67HQ30 | Borsa Italiana | XDWU IM | EUR | XDWU.MI",
+          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-14",
+          "sha256": "639f14d42a95e2124eb4d00e992810b51eca9a1325975cb92f44b30e8a81cab0",
+          "evidenceId": "IE00BM67HQ30-ETFP-XDWU-EUR"
         },
         {
           "ticker": "XWUS",
