@@ -1,5 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { openProfile } from './vault.js'
+
+const site='https://epargnant-libre-mes-tweets.vvairat.chatgpt.site'
+function Activate({profile,disabled}) {
+  const target=useRef(null)
+  const [message,setMessage]=useState('')
+  useEffect(()=>{
+    function handoff(event) {
+      if (!profile || !target.current || event.origin!==site || event.source!==target.current || event.data!=='vault-ready') return
+      event.source.postMessage({type:'vault-import',backup:profile.exportRaw()},site)
+      target.current=null
+    }
+    window.addEventListener('message',handoff)
+    return ()=>window.removeEventListener('message',handoff)
+  },[profile])
+  return <div className="tb-history">
+    <strong>Profil privé</strong>
+    <p>Sur Mes tweets, connectez-vous avec ChatGPT puis déverrouillez votre profil. Seule la copie chiffrée rejoint le coffre Sites. Continuez vos modifications dans cet espace privé.</p>
+    <button type="button" className="tb-chip" disabled={disabled} onClick={()=>{
+      if (!profile) { window.location.assign(site+'/vault'); return }
+      target.current=window.open(site+'/vault','_blank')
+      setMessage(target.current ? 'Gardez cet onglet ouvert pour transférer le profil chiffré. La copie locale reste indépendante.' : 'Autorisez l’ouverture de la fenêtre privée puis réessayez.')
+    }}>Activer la synchronisation</button>
+    {message && <p role="status">{message}</p>}
+  </div>
+}
 
 export default function Profile({profile,change,status}) {
   const [message,setMessage]=useState('')
@@ -20,6 +45,7 @@ export default function Profile({profile,change,status}) {
     } finally {setBusy(false)}
   }
   if (profile) return <div className="tb-flags">
+    {!profile.privateSite && <Activate profile={profile} disabled={!['Profil local ouvert','Profil enregistré sur cet appareil'].includes(status)}/>}
     <span role="status">{status}</span>
     <button className="tb-chip" disabled={status==='Enregistrement…'} onClick={()=>{
       const a=document.createElement('a')
@@ -32,6 +58,7 @@ export default function Profile({profile,change,status}) {
   </div>
   return <details className="tb-history">
     <summary>Profil privé local · ouvrir ou créer</summary>
+    <Activate/>
     <p>Pour conserver votre sélection, ouvrez ce profil avant le chargement. Chaque profil chiffre ses fiches, brouillons, dates et favoris sur ce navigateur. La banque sans profil conserve ses réglages d’origine. Aucun lien automatique avec Mes tweets.</p>
     <p>Utilisez une phrase dédiée. Perte de la phrase, effacement des données ou navigation privée peuvent rendre le profil inaccessible. Gardez un export à part et verrouillez avant de partager l’appareil.</p>
     <form className="tb-flags" onSubmit={unlock} autoComplete="off">
