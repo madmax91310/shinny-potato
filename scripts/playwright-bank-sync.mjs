@@ -71,6 +71,7 @@ try {
   const pc=await device(1366)
   let a=await open(phone,true)
   await synced(a)
+  const first=blob
   await edit(a).fill('sample-private-A')
   await waitLocal(a);await synced(a)
   assert.equal(commits,2)
@@ -129,13 +130,22 @@ try {
   await expect(b.getByText(/confidentialité/)).toBeVisible()
   repo.private=true
   const good=blob
-  blob={...good,content:btoa('invalid')}
+  for (const invalid of [first,{...good,content:btoa('invalid')}]) {
+    await click(b,'Réessayer')
+    await synced(b)
+    blob=invalid
+    await click(b,'Réessayer')
+    await expect(b.locator('.tb-sync strong').first()).toHaveText('Échec')
+    await expect(edit(b)).toHaveValue('sample-private-lost')
+    assert.equal(commits,count)
+    blob=good
+  }
   await click(b,'Réessayer')
-  await expect(b.locator('.tb-sync strong').first()).toHaveText('Échec')
-  blob=good
+  await synced(b)
   fault=429
   await click(b,'Réessayer')
-  await expect(b.getByText(/Limite GitHub/)).toBeVisible()
+  await expect(b.getByText(/Limite GitHub|Reprise GitHub/)).toBeVisible()
+  assert(await b.evaluate(()=>Number(localStorage.getItem('tb-github-resume'))>Date.now()))
   fault=0
   await b.evaluate(()=>localStorage.removeItem('tb-github-resume'))
   await click(b,'Réessayer')
