@@ -28,7 +28,7 @@ try {
    try{await renderAnniversaryImage({mode:'simple',assetId:asset.id,yearsBack:years[0]},'100')}catch(e){throw new Error(asset.id+': '+e.message)}
    const title=ANNIVERSARY_ART[asset.id].title
    if(labels.filter(l=>l===title).length!==1)throw new Error('Duplicate/missing identity '+asset.id+' '+title)
-   if(!labels.includes('AUJOURD’HUI'))throw new Error('Today missing '+asset.id)
+   if(!labels.includes('SAISIE MANUELLE'))throw new Error('Today missing '+asset.id)
    if(logos.some(l=>l.alpha!==1||l.filter!=='none'))throw new Error('Official logo modified '+asset.id)
    anniversaries.push({id:asset.id,title,officialLogo:logos.length>0})
   }

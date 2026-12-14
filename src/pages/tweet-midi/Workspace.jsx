@@ -93,7 +93,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const availableCurrencies = supportsCurrency
     ? (runtime.engine.getPerformanceCurrencies?.(current) ?? []) : [];
   const effectiveCurrency = availableCurrencies.includes(performanceCurrency) ? performanceCurrency : 'native';
-  const publicationItem = useMemo(() => supportsCurrency
+  const baseItem = useMemo(() => supportsCurrency
     ? { ...current, currency: effectiveCurrency } : current, [current, effectiveCurrency, supportsCurrency]);
   const [copied, setCopied] = useState(false);
   const [imageState, setImageState] = useState('idle');
@@ -103,9 +103,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   // (tous formats)" sans que l'utilisateur l'ait choisi explicitement.
   const [niveauActuel, setNiveauActuel] = useState("");
   const [niveauActuelB, setNiveauActuelB] = useState("");
-  const renderPublicationImage = useCallback(() => runtime.images
-    ? runtime.images.render(publicationItem)
-    : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
   const [annualView, setAnnualView] = useState('settings')
   const [annual, setAnnual] = useState(initialFormat === FORMATS.POUVOIR_ACHAT ? current : null)
   const isMarketFormat = [FORMATS.ANNIVERSAIRE, FORMATS.PERFORMANCE_DEPUIS].includes(format);
@@ -186,6 +183,14 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const niveauActuelValide = !!observationA;
   const niveauActuelBValide = !!observationB;
   const records = useSelectedRecords(isAnniversaire ? [current.assetId, current.assetIdA, current.assetIdB] : [], runtime.records);
+  const invalidAnniversary = isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide));
+  // Keep the text, preview and download on the same dated observations.
+  const publicationItem = useMemo(() => isAnniversaire && !invalidAnniversary && records.ready
+    ? { ...baseItem, anniversary: runtime.engine.buildAnniversaryPublication(baseItem, niveauActuel, niveauActuelB) }
+    : baseItem, [baseItem, isAnniversaire, invalidAnniversary, records.ready, runtime.engine, niveauActuel, niveauActuelB]);
+  const renderPublicationImage = useCallback(() => runtime.images
+    ? runtime.images.render(publicationItem)
+    : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
   // Conserver le sélecteur de formats, même si le tirage initial propose un ETF.
   // Aucun rendu papier historique ne doit pouvoir sortir de cet atelier.
   if (studio || current.format === FORMATS.COMPARATIF_ETF) {
@@ -210,7 +215,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
       </Suspense>
     </>
   }
-  const invalidAnniversary = isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide));
   const text = !records.ready ? '' : invalidAnniversary
     ? "Observation automatique indisponible ou trop ancienne."
     : buildTweetText(publicationItem, { niveauActuel, niveauActuelB });

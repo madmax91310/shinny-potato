@@ -1,32 +1,83 @@
-// Le résultat se classe avant arrondi : +100 % signifie exactement un doublement.
-export function anniversaryResult(asset, gainPct, formattedPct) {
-  const subject = asset.priceUnit === 'points' ? 'son niveau' : 'son prix'
-  if (gainPct === null) return 'où en est-il aujourd’hui ?'
-  if (gainPct === 0) return `${subject} est au même niveau`
-  if (Math.abs(gainPct) < 0.05) return `${subject} a très légèrement ${gainPct < 0 ? 'reculé' : 'progressé'}`
-  if (gainPct < 0) return `${subject} a reculé de ${formattedPct.replace(/^[−-]/, '')}`
-  if (gainPct === 100) return `${subject} a doublé`
-  const multiple = 1 + gainPct / 100
-  if (gainPct === 200) return `${subject} a triplé`
-  if (gainPct === 300) return `${subject} a quadruplé`
-  if (gainPct > 200) {
-    const factor = multiple.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
-    return `${subject} a été multiplié par ${Number.isInteger(multiple) ? '' : 'environ '}${factor}`
+import { fmtPct } from '../../lib/format-currency.js'
+
+function duration(years) {
+  return years === 1 ? 'un an' : `${years} ans`
+}
+
+function level(asset, value) {
+  const unit = asset.priceUnit === 'points' ? 'points' : ({ EUR: '€', USD: '$' }[asset.currency] ?? asset.currency)
+  const digits = Math.max(2, 3 - Math.floor(Math.log10(value)))
+  return `${value.toLocaleString('fr-FR', { maximumFractionDigits: Math.min(20, digits) })} ${unit}`
+}
+
+export function anniversaryResult(gain, ratio) {
+  if (Math.abs(gain) < 0.05) return 'Stable à 0,1 % près'
+  const trend = gain > 0 ? '📈' : '📉'
+  const change = fmtPct(gain).replace(/^-/, '−')
+  if (ratio == null || (ratio !== 2 && ratio < 3)) return `${trend} ${change}`
+  const factor = ratio.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
+  return `${trend} ${change} (${Number.isInteger(ratio) ? '' : 'environ '}× ${factor})`
+}
+
+// Certaines actions utilisent une courbe ascendante comme icône permanente.
+function icon(asset) {
+  return ['📈', '📉'].includes(asset.icon) ? '📊' : asset.icon
+}
+
+function subject(asset) {
+  if (asset.priceUnit === 'points') {
+    return asset.tweetPhrase === asset.label ? `l’indice ${asset.label}` : asset.tweetPhrase.replace("'", '’')
   }
-  if (gainPct > 100) return `${subject} a plus que doublé`
-  if (gainPct >= 90) return `${subject} a presque doublé`
-  return `${subject} a progressé de ${formattedPct.replace(/^\+/, '')}`
+  if (asset.id === 'or') return 'l’once d’or (moyenne mensuelle)'
+  if (asset.id === 'silver') return 'l’once d’argent (futures COMEX)'
+  if (['bitcoin', 'ethereum'].includes(asset.id)) return asset.tweetPhrase.replace("'", '’')
+  if (/^(l’ETF|un ETF)/.test(asset.tweetPhrase)) return `une part du fonds ${asset.label}`
+  if (asset.tweetPhrase.startsWith('l’ET')) return `le titre ${asset.label}`
+  return `l’action ${asset.label}`
 }
 
-export function anniversaryQuestion(asset) {
-  if (asset.priceUnit === 'points') return `À l’époque, tu investissais déjà via un ETF qui suit ${asset.tweetPhrase} ?`
-  const subject = /^[A-Z]/.test(asset.tweetPhrase) ? `l’action ${asset.label}` : asset.tweetPhrase
-  return `À l’époque, tu suivais déjà ${subject} ?`
+export function anniversaryText(asset, years, date, hist, observation, gain) {
+  const verb = asset.priceUnit === 'points' ? 'était à' : 'valait'
+  return [
+    `${icon(asset)} Il y a ${duration(years)}, en ${date}, ${subject(asset)} ${verb} ${level(asset, hist)}.`,
+    ...(asset.anniversaryVariant ? [asset.anniversaryVariant] : []),
+    '',
+    ...(observation ? [
+      `${observation.label} : ${level(asset, observation.value)}`,
+      anniversaryResult(gain, observation.value / hist),
+    ] : ['Niveau de comparaison à saisir.']),
+    ...(asset.sourceCredit ? ['', asset.sourceCredit] : []),
+  ].join('\n')
 }
 
-export function anniversaryClosing(asset, gainPct) {
-  if (gainPct === null) return 'Renseigne le niveau actuel pour compléter la comparaison.'
-  return `💬 ${anniversaryQuestion(asset)}`
+export function anniversaryComparisonText(years, date, rows, note) {
+  const [a, b] = rows
+  const both = a.observation && b.observation
+  const shared = both && a.observation.asOf === b.observation.asOf && a.observation.label === b.observation.label
+  const approx = rows.some(({ observation }) => observation?.asOf && observation.asOf.slice(5, 7) !== date.month)
+  const lines = [
+    `⚖️ ${a.asset.label} et ${b.asset.label} sur ${approx ? 'environ ' : ''}${duration(years)}`,
+    shared ? `${date.label[0].toUpperCase() + date.label.slice(1)} → ${a.observation.label}` : `Départ en ${date.label}`,
+  ]
+  for (const { asset, observation, hist, gain } of rows) {
+    lines.push('', `${icon(asset)} ${asset.label}`)
+    if (asset.anniversaryVariant) lines.push(asset.anniversaryVariant)
+    const start = level(asset, hist)
+    if (!observation) {
+      lines.push(`${start} → niveau à saisir`)
+      continue
+    }
+    const end = level(asset, observation.value)
+    lines.push(shared ? `${start} → ${end}` : `${start}\n${observation.label} : ${end}`, anniversaryResult(gain))
+  }
+  if (note) lines.push('', `📌 ${note}`)
+  else if (both) {
+    const gap = Math.abs(a.gain - b.gain)
+    const value = gap.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    lines.push('', `Écart : ${value} ${gap < 2 ? 'point' : 'points'} de pourcentage.`)
+  }
+  for (const credit of new Set(rows.map(row => row.asset.sourceCredit).filter(Boolean))) lines.push('', credit)
+  return lines.join('\n')
 }
 
 // A percentage gap is meaningful only with the same currency, endpoint and income convention.

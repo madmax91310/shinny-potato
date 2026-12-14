@@ -6,7 +6,7 @@ import {choose} from './card-selection.mjs'
 import {ASSETS} from '../src/data/market-history.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {getHistoricalPrice,ymForYearsBack} from '../src/pages/tweet-midi/data/marketHistory.js'
-import {fmtEUR} from '../src/lib/format-currency.js'
+import {expectedAnniversaryQuote} from './lib/anniversary-quote.mjs'
 const requested=(process.env.TEST_NAV_IDS??'').split(',').filter(Boolean),width=Number(process.env.TEST_VIEWPORT_WIDTH??1280)
 const port=4396,base=process.env.TEST_BASE_URL??`http://127.0.0.1:${port}/shinny-potato`
 const server=process.env.TEST_BASE_URL?null:spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',String(port)],{stdio:'ignore'})
@@ -46,7 +46,7 @@ try{
    // A NAV comparison uses its real valuation month, including at a month roll.
    // Read the independently published observation date rather than the wall clock.
    const past=getHistoricalPrice(id,ymForYearsBack(years,new Date(latest.asOf+'T12:00:00Z')))
-   assert((await page.locator('pre').innerText()).includes(fmtEUR(past,'EUR')),'Historical price must exclude reinvested cash')
+   assert((await page.locator('pre').innerText()).includes(expectedAnniversaryQuote(past,'EUR')),'Historical price must exclude reinvested cash')
    await png(id+'-anniversaire-'+years,page.getByRole('button',{name:'Télécharger l’image PNG',exact:true}))
   }
  }

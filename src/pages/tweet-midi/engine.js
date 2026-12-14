@@ -10,8 +10,8 @@ export function createFormatEngine({
   ASSETS = {},
   historyOptionLabel = unavailable,
   resolveAnniversaryLevel = unavailable,
-  anniversaryResult = unavailable,
-  anniversaryClosing = unavailable,
+  anniversaryText = unavailable,
+  anniversaryComparisonText = unavailable,
   anniversaryComparisonNote = unavailable,
   DILEMMES = [],
   SITUATIONS = [],
@@ -21,8 +21,6 @@ export function createFormatEngine({
   getComparatifEtfText = unavailable,
   TERMES = [],
   MONTHS_FULL = [],
-  fmtEUR = unavailable,
-  fmtPct = unavailable,
   MARKET_ASSETS = [],
   ANNIVERSAIRE_ELIGIBLE_ASSETS = [],
   getValidYearsBackOptions = unavailable,
@@ -323,7 +321,13 @@ function pickForSelection({ format, mode = MODES.SIMPLE, subjectId, subjectIdB, 
     const byPair = pool.filter((item) => matchesPair(item, subjectId, subjectIdB));
     const bySecondary = hasSecondary ? byPair.filter((item) => matchesSecondary(item, secondaryId)) : byPair;
     if(!bySecondary.length)rejectHistorySelection(format,[subjectId,subjectIdB].filter(id=>!getSecondaryOptionsForFormat(format,MODES.SIMPLE,id).some(y=>!hasSecondary||y===+secondaryId)),secondaryId)
-    return manualSelection(bySecondary);
+    const selection = manualSelection(bySecondary);
+    const { item } = selection;
+    // The pool stores each pair once. Restore input order without mutating that pool.
+    if (format === FORMATS.ANNIVERSAIRE && ((hasA && item.assetIdB === subjectId) || (hasB && item.assetIdA === subjectIdB))) {
+      selection.item = { ...item, assetIdA: item.assetIdB, assetIdB: item.assetIdA };
+    }
+    return selection;
   }
 
   const hasSubject = subjectId && subjectId !== SUBJECT_ALEATOIRE;
@@ -338,13 +342,6 @@ function pickForSelection({ format, mode = MODES.SIMPLE, subjectId, subjectIdB, 
   return manualSelection(candidates);
 }
 
-// "1 an" / "5 ans" déjà accordé — jamais {years} substitué seul dans un gabarit qui code "ans" en
-// dur à côté (donnait "il y a 1 ans" pour un an en arrière, cf. audit "pools de punchlines" du
-// 29/08/2026).
-function yearsPhrase(n) {
-  return `${n} an${n > 1 ? "s" : ""}`;
-}
-
 // "Performance de {phrase} depuis" — élision de "de" devant tweetPhrase, qui porte son propre
 // article ("le Bitcoin", "l'or", "un ETF...", ou aucun pour "LVMH"/"Apple"...). Une simple
 // concaténation "de " + tweetPhrase donnerait "de le Bitcoin" ou "de un ETF..." (faux) : "de le"
@@ -357,15 +354,6 @@ function dePhrase(tweetPhrase) {
   return "de " + tweetPhrase;
 }
 
-function comparativeAnniversaryConclusion(assetA, assetB, pctA, pctB, yearsBack) {
-  if (pctA === null || pctB === null) return `Renseigne les deux niveaux actuels pour comparer ${assetA.label} et ${assetB.label} sur ${yearsPhrase(yearsBack)}.`;
-  if (pctA === pctB) return `Sur ${yearsPhrase(yearsBack)}, ${assetA.label} et ${assetB.label} finissent à égalité. Tu aurais préféré détenir lequel ?`;
-  const leading = pctA > pctB ? assetA : assetB;
-  const trailing = pctA > pctB ? assetB : assetA;
-  const result = pctA < 0 && pctB < 0 ? `${leading.label} a moins baissé que ${trailing.label}` : `${leading.label} termine avec une meilleure variation que ${trailing.label}`;
-  return `Sur ${yearsPhrase(yearsBack)}, ${result}.\n\n💬 À l’époque, tu aurais choisi ${assetA.label}, ${assetB.label}, ou les deux ?`;
-}
-
 function buildDilemmeText(item) {
   return [item.contexteTexte, '', `${item.choix} 👇`, '', `🅰️ ${item.optionA}`, '',
     `🅱️ ${item.optionB}`, '', item.tension, '', `💬 ${item.question}`].join('\n');
@@ -375,46 +363,33 @@ function findAsset(assetId) {
   return MARKET_ASSETS.find((a) => a.id === assetId) ?? ANNIVERSAIRE_ELIGIBLE_ASSETS.find((a) => a.id === assetId) ?? ASSETS[assetId];
 }
 
-// Exportée pour App.jsx : les champs "niveau actuel" du mode Comparatif (Format A) doivent
-// afficher le NOM de l'actif auquel ils correspondent réellement (item.assetIdA / item.assetIdB),
-// jamais une étiquette générique "actif 1"/"actif 2" — cet ordre interne ne correspond pas
-// forcément à l'ordre dans lequel l'utilisateur a choisi les deux actifs dans les menus déroulants
-// (cf. bug trouvé le 29/08/2026 : un niveau saisi pour le bon actif se retrouvait affiché sous le
-// mauvais, silencieusement, faussant la performance calculée).
 const getMarketAsset = findAsset;
 
-function fmtAnniversaryLevel(asset, value) {
-  return asset.priceUnit === 'points' ? `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} points` : fmtEUR(value, asset.currency);
+// Resolve in input order. Rank complete rows, never the identities alone.
+function buildAnniversaryPublication(item, rawA, rawB) {
+  const ids = item.assetIdA ? [item.assetIdA, item.assetIdB] : [item.assetId];
+  const entries = ids.map((id, i) => ({
+    asset: findAsset(id),
+    observation: resolveAnniversaryLevel(id, i ? rawB : rawA),
+  }));
+  const ym = ymForYearsBack(item.yearsBack, anniversaryReferenceDate(entries, TODAY));
+  const date = { label: fmtYm(ym, { monthLabels: MONTHS_FULL }), month: ym.slice(5) };
+  const rows = entries.map(({ asset, observation }, index) => {
+    requireAnniversaryPriceComparison(asset, ym, observation?.asOf ?? TODAY);
+    const hist = getHistoricalPrice(ids[index], ym);
+    const gain = observation ? ((observation.value - hist) / hist) * 100 : null;
+    return { asset, observation, hist, gain };
+  });
+  const [a, b] = rows;
+  const both = a.observation && b?.observation;
+  const note = both ? anniversaryComparisonNote(a.asset, b.asset, a.observation, b.observation) : '';
+  if (both && !note && b.gain > a.gain) rows.reverse();
+  return { rows, date, note };
 }
 
-// Latest qualified observation by default; explicit manual override remains available.
-function buildAnniversaireText(item, rawNiveauActuel) {
-  const asset = findAsset(item.assetId);
-  const observation = resolveAnniversaryLevel(item.assetId, rawNiveauActuel);
-  const ym = ymForYearsBack(item.yearsBack, anniversaryReferenceDate([{asset,observation}],TODAY));
-  requireAnniversaryPriceComparison(asset,ym,observation?.asOf??TODAY);
-  const historicalPrice = getHistoricalPrice(item.assetId, ym);
-  const dateLabel = fmtYm(ym, { monthLabels: MONTHS_FULL });
-
-  const niveauActuel = observation?.value;
-  const hasCurrent = !!observation;
-  const gainPct = hasCurrent ? ((niveauActuel - historicalPrice) / historicalPrice) * 100 : null;
-
-  const phrase = yearsPhrase(item.yearsBack);
-  const since = hasCurrent ? `Depuis, ${anniversaryResult(asset, gainPct, fmtPct(gainPct))}` : 'Où en est-il aujourd’hui ?';
-  return [
-    `${asset.icon} Il y a ${phrase}, ${asset.tweetPhrase} ${asset.priceUnit === 'points' ? 'était à' : 'valait'} ${fmtAnniversaryLevel(asset, historicalPrice)}. ${since} 👇`, '',
-    ...(asset.anniversaryVariant ? [asset.anniversaryVariant, ''] : []),
-    `📅 ${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)} : ${fmtAnniversaryLevel(asset, historicalPrice)}`,
-    `📅 ${observation?.label ?? "Niveau actuel"} : ${hasCurrent ? fmtAnniversaryLevel(asset, niveauActuel) : "[à saisir]"}`, '',
-    `📈 Évolution sur la période : ${hasCurrent ? fmtPct(gainPct) : "—"}`, '',
-    anniversaryClosing(asset, gainPct), ...(asset.sourceCredit ? ['', asset.sourceCredit] : [])
-  ].join('\n');
-}
-
-function fmtEcart(pctA, pctB) {
-  const ecart = Math.abs(pctA - pctB);
-  return `Écart : ${ecart.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} points de pourcentage.`;
+function buildAnniversaireText(item, raw) {
+  const { rows: [row], date } = item.anniversary ?? buildAnniversaryPublication(item, raw);
+  return anniversaryText(row.asset, item.yearsBack, date.label, row.hist, row.observation, row.gain);
 }
 
 // Détail annuel (une ligne par année civile complète, pastille verte/rouge selon le signe) —
@@ -446,51 +421,9 @@ function buildPerformanceDepuisText(item) {
   return formatPerformanceEntries(getPerformanceEntries(item)).map(buildPerformanceBlock).join("\n\n");
 }
 
-// Both observations retain their own date and convention.
-function buildAnniversaireComparatifText(item, rawNiveauActuelA, rawNiveauActuelB) {
-  const assetA = findAsset(item.assetIdA);
-  const assetB = findAsset(item.assetIdB);
-  const obsA = resolveAnniversaryLevel(item.assetIdA, rawNiveauActuelA);
-  const obsB = resolveAnniversaryLevel(item.assetIdB, rawNiveauActuelB);
-  const ym = ymForYearsBack(item.yearsBack, anniversaryReferenceDate([{asset:assetA,observation:obsA},{asset:assetB,observation:obsB}],TODAY));
-  const dateLabel = fmtYm(ym, { monthLabels: MONTHS_FULL });
-  requireAnniversaryPriceComparison(assetA,ym,obsA?.asOf??TODAY);
-  requireAnniversaryPriceComparison(assetB,ym,obsB?.asOf??TODAY);
-  const histA = getHistoricalPrice(item.assetIdA, ym);
-  const histB = getHistoricalPrice(item.assetIdB, ym);
-
-  const curA = obsA?.value, curB = obsB?.value;
-  const hasA = !!obsA, hasB = !!obsB;
-  const pctA = hasA ? ((curA - histA) / histA) * 100 : null;
-  const pctB = hasB ? ((curB - histB) / histB) * 100 : null;
-  const bothKnown = hasA && hasB;
-  const comparisonNote = bothKnown ? anniversaryComparisonNote(assetA, assetB, obsA, obsB) : '';
-
-  const rows = [
-    { asset: assetA, observation: obsA, hist: histA, cur: curA, hasCur: hasA, gain: pctA },
-    { asset: assetB, observation: obsB, hist: histB, cur: curB, hasCur: hasB, gain: pctB },
-  ];
-  const ordered = bothKnown && !comparisonNote && pctB > pctA ? [rows[1], rows[0]] : rows;
-
-  const lines = [];
-  lines.push(`⚖️ Il y a ${yearsPhrase(item.yearsBack)}, ${assetA.label} et ${assetB.label} : voici comment ils ont évolué depuis 👇`);
-  lines.push("");
-  ordered.forEach(({ asset, observation, hist, cur, hasCur, gain }, i) => {
-    lines.push(`${asset.icon} ${asset.label}`);
-    if (asset.anniversaryVariant) lines.push(asset.anniversaryVariant);
-    lines.push(`📅 ${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)} : ${fmtAnniversaryLevel(asset, hist)}`,
-      `📅 ${observation?.label ?? "Niveau actuel"} : ${hasCur ? fmtAnniversaryLevel(asset, cur) : "[à saisir]"}`,
-      `📈 Évolution : ${hasCur ? fmtPct(gain) : "—"}`);
-    if (i === 0) lines.push("");
-  });
-  lines.push("");
-  if (comparisonNote) lines.push(`📌 ${comparisonNote}`, '', `💬 À l’époque, tu aurais choisi ${assetA.label}, ${assetB.label}, ou les deux ?`);
-  else {
-    if (bothKnown) lines.push(fmtEcart(pctA, pctB));
-    lines.push(comparativeAnniversaryConclusion(assetA, assetB, pctA, pctB, item.yearsBack));
-  }
-  for (const credit of new Set([assetA.sourceCredit, assetB.sourceCredit].filter(Boolean))) lines.push('', credit);
-  return lines.join("\n");
+function buildAnniversaireComparatifText(item, rawA, rawB) {
+  const { rows, date, note } = item.anniversary ?? buildAnniversaryPublication(item, rawA, rawB);
+  return anniversaryComparisonText(item.yearsBack, date, rows, note);
 }
 
 // Comparatif : même bloc par actif, années communes et meilleur cumul en premier.
@@ -538,5 +471,5 @@ function buildTweetText(item, extra = {}) {
   return "";
 }
 
-return { getPerformanceCurrencies, get ALL_ITEMS() { return allItems() }, poolForFormat, getSubjectsForFormat, getSecondaryOptionsForFormat, pickNext, pickForSelection, buildDilemmeText, getMarketAsset, buildAnniversaireText, buildPerformanceDepuisText, buildAnniversaireComparatifText, getPerformanceEntries, buildPerformanceDepuisComparatifText, buildPouvoirAchatText, buildTweetText };
+return { buildAnniversaryPublication, getPerformanceCurrencies, get ALL_ITEMS() { return allItems() }, poolForFormat, getSubjectsForFormat, getSecondaryOptionsForFormat, pickNext, pickForSelection, buildDilemmeText, getMarketAsset, buildAnniversaireText, buildPerformanceDepuisText, buildAnniversaireComparatifText, getPerformanceEntries, buildPerformanceDepuisComparatifText, buildPouvoirAchatText, buildTweetText };
 }

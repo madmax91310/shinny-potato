@@ -71,7 +71,8 @@ const latestMonth = id => {
   const [year, month] = HISTORY[id].points.at(-1).date.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 };
-import { fmtEUR as fmtHistoryPrice, fmtPct as fmtHistoryPct } from '../src/pages/investment-calculator/lib.js';
+import { expectedAnniversaryQuote } from './lib/anniversary-quote.mjs';
+import { fmtPct as fmtHistoryPct } from '../src/pages/investment-calculator/lib.js';
 import { TWEETS } from '../src/pages/tweet-bank/data.js';
 import { contentValidity } from '../src/pages/tweet-bank/validity.js';
 import { EDITORIAL_CASES as CASES } from "../src/data/editorial-cases.js";
@@ -700,7 +701,7 @@ async function testTweetMidi(page) {
   const pastYm = `${past.getFullYear() - 1}-${String(past.getMonth() + 1).padStart(2, "0")}`;
   const historical = HISTORY.bitcoin.points.find(p => p.date === pastYm);
   const anniversary = await page.locator("pre").innerText();
-  if (historical && !anniversary.includes(fmtHistoryPrice(historical.price, "USD"))) failed.push("Il y a X ans : clôture historique Bitcoin");
+  if (historical && !anniversary.includes(expectedAnniversaryQuote(historical.price, "USD"))) failed.push("Il y a X ans : clôture historique Bitcoin");
   for (const id of ['berkshire', 'asml', 'etfWorldTech','etfAiBigData','etfWorldExUs','etfEmExChina']) {
     await choose(page.locator('#subject-select'), id);
     await choose(page.locator('#secondary-select'), '1');
@@ -708,7 +709,7 @@ async function testTweetMidi(page) {
     await page.locator('#niveau-actuel').fill(String(HISTORY[id].anniversaryPoints.at(-1).price));
     const raw = HISTORY[id].anniversaryPoints.find(p => p.date === pastYm);
     const post = await page.locator('pre').innerText();
-    if (!post.includes(fmtHistoryPrice(raw.price, HISTORY[id].currency)) || /NaN|undefined/.test(post)) failed.push(`${id} : prix brut anniversaire`);
+    if (!post.includes(expectedAnniversaryQuote(raw.price, HISTORY[id].currency)) || /NaN|undefined/.test(post)) failed.push(`${id} : prix brut anniversaire`);
   }
   await page.getByRole("button", { name: "Performance depuis", exact: true }).click();
   await choose(page.locator('#subject-select'), 'sp500');

@@ -8,6 +8,7 @@ import {ASSETS} from '../src/data/calculator-history.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {getAnnualReturns} from '../src/pages/tweet-midi/data/performanceHistory.js'
 import {fmtEUR} from '../src/lib/format-currency.js'
+import {expectedAnniversaryQuote} from './lib/anniversary-quote.mjs'
 
 const ids=['etfIE00B2QWCY14','etf_world_communication','etf_financials','etcPalladium']
 const base=process.env.TEST_BASE_URL??'http://127.0.0.1:4397/shinny-potato'
@@ -52,7 +53,7 @@ try{
   await exported(id+'-performance',page.getByRole('button',{name:/Télécharger.*image|Télécharger.*PNG/i}),text=>assert(text.includes(String(year))&&text.includes(performanceConvention)))
   await page.goto(`${base}/tweet-midi`,{waitUntil:'networkidle'});await page.getByRole('button',{name:'Il y a X ans',exact:true}).click();await choose(page.locator('#subject-select'),id);await choose(page.locator('#secondary-select'),'1');await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
   const level=resolveAnniversaryLevel(id,'');assert(level);const date=level.asOf.split('-').reverse().join('/')
-  await exported(id+'-anniversaire',page.getByRole('button',{name:'Télécharger l’image PNG',exact:true}),text=>{assert(text.includes('Valeur liquidative du '+date)&&text.includes(fmtEUR(level.value,level.currency)));if(level.valuationBasis==='fund-nav-price')assert(text.includes('hors distributions'))})
+  await exported(id+'-anniversaire',page.getByRole('button',{name:'Télécharger l’image PNG',exact:true}),text=>{assert(text.includes('Valeur liquidative du '+date)&&text.includes(expectedAnniversaryQuote(level.value,level.currency)));if(level.valuationBasis==='fund-nav-price')assert(text.includes('hors distributions'))})
  }
  assert.deepEqual(errors,[]);await fs.writeFile(out+'/results.json',JSON.stringify({results,errors},null,2));console.log(results.length,'real financial PNG exports and copies verified')
 }finally{await browser?.close();server?.kill()}
