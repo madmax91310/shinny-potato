@@ -1,3 +1,4 @@
+import { checkEditorialWeek } from './check-editorial-week.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
@@ -22,6 +23,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   await page.goto(`${base}/`, {waitUntil:'networkidle'})
   await checkCobaltHome(page)
+  await checkEditorialWeek(browser, base)
   await page.setViewportSize({width:390,height:844})
   const search = page.getByRole('searchbox',{name:'Rechercher un outil',exact:true})
   for (const [query, path] of [['generateur','/generateur-portefeuilles'],['GÉNÉRATEUR','/generateur-portefeuilles'],['recouvrement','/le-dca-de']]) {
