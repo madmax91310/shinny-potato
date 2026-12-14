@@ -325,7 +325,7 @@
     }
   },
   "IE00BP3QZ601": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -342,7 +342,7 @@
     "errors": [
       {
         "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZ601",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "<urlopen error [Errno 111] Connection refused>"
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiv-e-msci-w-qu-f-dl-a-IE00BP3QZ601-IS3Q-EUR-XETR/seance",
@@ -353,7 +353,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -368,7 +368,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -383,7 +383,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -398,7 +398,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -411,7 +411,7 @@
         "sourceErrors": [
           {
             "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZ601",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+            "error": "<urlopen error [Errno 111] Connection refused>"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiv-e-msci-w-qu-f-dl-a-IE00BP3QZ601-IS3Q-EUR-XETR/seance",
@@ -422,7 +422,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -437,7 +437,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -18254,28 +18254,21 @@
     }
   },
   "IE00BK5BCD43": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "currencyHedge",
+      "pea",
       "listings"
     ],
-    "pending": [
-      "pea"
-    ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
         "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
         "error": "No qualified structured metadata parser for this endpoint"
-      },
-      {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BK5BCD43",
-        "error": "<urlopen error timed out>"
       },
       {
         "sourceUrl": "https://www.borsaitaliana.it/CAETF/2025-92212-SUPPLEMENTS-ec3a89e8-685a-41c4-9208-0d21cd7b5f21.pdf",
@@ -18283,14 +18276,14 @@
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/l-g-artificial-intelligence-IE00BK5BCD43-AIAI-CHF-XSWX/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "<urlopen error timed out>"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18306,7 +18299,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18322,7 +18315,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18336,10 +18329,10 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
+        "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
           "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BCD43",
@@ -18348,30 +18341,13 @@
           "https://www.borsaitaliana.it/CAETF/2025-92212-SUPPLEMENTS-ec3a89e8-685a-41c4-9208-0d21cd7b5f21.pdf",
           "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/l-g-artificial-intelligence-IE00BK5BCD43-AIAI-CHF-XSWX/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-            "error": "No qualified structured metadata parser for this endpoint"
-          },
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BK5BCD43",
-            "error": "<urlopen error timed out>"
-          },
-          {
-            "sourceUrl": "https://www.borsaitaliana.it/CAETF/2025-92212-SUPPLEMENTS-ec3a89e8-685a-41c4-9208-0d21cd7b5f21.pdf",
-            "error": "Missing or multiple exact-share identities in metadata document"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/l-g-artificial-intelligence-IE00BK5BCD43-AIAI-CHF-XSWX/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18387,7 +18363,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18403,39 +18379,32 @@
     }
   },
   "IE00BK5BCH80": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "domicile",
       "listings",
+      "pea",
       "distribution",
       "replicationMethod",
       "currencyHedge"
     ],
-    "pending": [
-      "pea"
-    ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
         "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
         "error": "No qualified structured metadata parser for this endpoint"
       },
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BK5BCH80",
-        "error": "<urlopen error timed out>"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/legal-general-ucits-etf-plc-IE00BK5BCH80-RENW-USD-XLON/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "<urlopen error timed out>"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18450,7 +18419,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18465,7 +18434,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18478,10 +18447,10 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
+        "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
           "https://fundcentres.landg.com/srp/documents-id/94c1ad68-4c3d-4d55-9930-88b336c9367a/Fact-Sheet_LG-Clean-Energy-UCITS-ETF-Clean-Energy-USD-Acc.pdf",
@@ -18489,26 +18458,13 @@
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BK5BCH80",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/legal-general-ucits-etf-plc-IE00BK5BCH80-RENW-USD-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-            "error": "No qualified structured metadata parser for this endpoint"
-          },
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BK5BCH80",
-            "error": "<urlopen error timed out>"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/legal-general-ucits-etf-plc-IE00BK5BCH80-RENW-USD-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -18523,7 +18479,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
@@ -21664,7 +21620,7 @@
     }
   },
   "IE00BF4RFH31": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -21681,18 +21637,18 @@
     "errors": [
       {
         "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BF4RFH31",
-        "error": "<urlopen error timed out>"
+        "error": "<urlopen error [Errno 111] Connection refused>"
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iii-plc-msci-wld-small-IE00BF4RFH31-WLDS-GBP-XLON/seance",
-        "error": "<urlopen error timed out>"
+        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21707,7 +21663,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21722,7 +21678,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21737,7 +21693,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21750,18 +21706,18 @@
         "sourceErrors": [
           {
             "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BF4RFH31",
-            "error": "<urlopen error timed out>"
+            "error": "<urlopen error [Errno 111] Connection refused>"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iii-plc-msci-wld-small-IE00BF4RFH31-WLDS-GBP-XLON/seance",
-            "error": "<urlopen error timed out>"
+            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
           }
         ]
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -21776,7 +21732,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22051,35 +22007,28 @@
     }
   },
   "IE00BP3QZ825": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "listings",
-      "currencyHedge"
-    ],
-    "pending": [
+      "currencyHedge",
       "pea"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZ825",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-wl-mo-fac-uci-IE00BP3QZ825-IWMO-EUR-ETFP/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "<urlopen error timed out>"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22094,7 +22043,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22109,7 +22058,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22122,10 +22071,10 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
+        "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.justetf.com/en/etf-profile.html?isin=IE00BP3QZ825",
@@ -22133,22 +22082,13 @@
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BP3QZ825",
           "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-wl-mo-fac-uci-IE00BP3QZ825-IWMO-EUR-ETFP/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZ825",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-wl-mo-fac-uci-IE00BP3QZ825-IWMO-EUR-ETFP/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22163,7 +22103,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22178,7 +22118,7 @@
     }
   },
   "IE00BP3QZB59": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -22195,7 +22135,7 @@
     "errors": [
       {
         "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZB59",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "<urlopen error [Errno 111] Connection refused>"
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-ed-msci-wl-val-fac-uci-IE00BP3QZB59-IWVL-EUR-ETFP/seance",
@@ -22206,7 +22146,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22221,7 +22161,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22236,7 +22176,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22251,7 +22191,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22264,7 +22204,7 @@
         "sourceErrors": [
           {
             "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BP3QZB59",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+            "error": "<urlopen error [Errno 111] Connection refused>"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-ed-msci-wl-val-fac-uci-IE00BP3QZB59-IWVL-EUR-ETFP/seance",
@@ -22275,7 +22215,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22290,7 +22230,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22593,7 +22533,7 @@
     }
   },
   "IE00B1XNHC34": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -22621,7 +22561,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22636,7 +22576,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22651,7 +22591,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22666,7 +22606,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22690,7 +22630,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -22705,7 +22645,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -23627,7 +23567,7 @@
     }
   },
   "JE00BN7KB557": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "domicile",
       "currencyHedge",
@@ -23651,7 +23591,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23665,7 +23605,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23679,7 +23619,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23693,7 +23633,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23712,7 +23652,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23726,7 +23666,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
@@ -23740,7 +23680,7 @@
     }
   },
   "JE00B2QXZK10": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "domicile",
       "currencyHedge",
@@ -23768,7 +23708,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -23783,7 +23723,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -23798,7 +23738,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -23813,7 +23753,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -23837,7 +23777,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -23852,7 +23792,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
@@ -24246,7 +24186,7 @@
     }
   },
   "IE00BP3QZD73": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -24270,7 +24210,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24283,7 +24223,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24296,7 +24236,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24309,7 +24249,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24327,7 +24267,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24340,7 +24280,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=270057&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24353,7 +24293,7 @@
     }
   },
   "IE00B1TXK627": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -24381,7 +24321,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24395,7 +24335,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24409,7 +24349,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24423,7 +24363,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24446,7 +24386,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24460,7 +24400,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24601,7 +24541,7 @@
     }
   },
   "IE00B27YCF74": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -24629,7 +24569,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24643,7 +24583,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24657,7 +24597,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24671,7 +24611,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24694,7 +24634,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -24708,7 +24648,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25428,7 +25368,7 @@
     }
   },
   "IE00BZ0PKT83": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -25452,7 +25392,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25465,7 +25405,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25478,7 +25418,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25491,7 +25431,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25509,7 +25449,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -25522,7 +25462,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=277246&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -26947,7 +26887,7 @@
     }
   },
   "IE00BG0SKF03": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -26971,7 +26911,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -26984,7 +26924,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -26997,7 +26937,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27010,7 +26950,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27028,7 +26968,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27041,7 +26981,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=297452&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27054,7 +26994,7 @@
     }
   },
   "IE00B27YCN58": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -27082,7 +27022,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27096,7 +27036,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27110,7 +27050,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27124,7 +27064,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27147,7 +27087,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -27161,7 +27101,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28798,7 +28738,7 @@
     }
   },
   "IE00BQN1K901": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -28826,7 +28766,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28840,7 +28780,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28854,7 +28794,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28868,7 +28808,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28891,7 +28831,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28905,7 +28845,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272058&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28919,7 +28859,7 @@
     }
   },
   "IE00BQN1K786": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -28947,7 +28887,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28961,7 +28901,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28975,7 +28915,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -28989,7 +28929,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29012,7 +28952,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29026,7 +28966,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272019&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29040,7 +28980,7 @@
     }
   },
   "IE00BQN1K562": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -29068,7 +29008,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29082,7 +29022,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29096,7 +29036,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29110,7 +29050,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29133,7 +29073,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29147,7 +29087,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29161,7 +29101,7 @@
     }
   },
   "IE00BD1F4L37": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -29185,7 +29125,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29198,7 +29138,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29211,7 +29151,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29224,7 +29164,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29242,7 +29182,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29255,7 +29195,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29268,7 +29208,7 @@
     }
   },
   "IE00BD1F4M44": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -29296,7 +29236,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29310,7 +29250,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29324,7 +29264,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29338,7 +29278,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29361,7 +29301,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29375,7 +29315,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29389,7 +29329,7 @@
     }
   },
   "IE00BD1F4N50": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -29417,7 +29357,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29431,7 +29371,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29445,7 +29385,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29459,7 +29399,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29482,7 +29422,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29496,7 +29436,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29510,7 +29450,7 @@
     }
   },
   "IE00B2QWCY14": {
-    "checkedAt": "2026-12-14T17:09:08.616532+00:00",
+    "checkedAt": "2026-12-14T18:05:18.626651+00:00",
     "observed": [
       "distribution",
       "domicile",
@@ -29538,7 +29478,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29552,7 +29492,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29566,7 +29506,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29580,7 +29520,7 @@
       "pea": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-08",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29603,7 +29543,7 @@
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -29617,7 +29557,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-14T17:09:08.616532+00:00",
+        "lastAttemptAt": "2026-12-14T18:05:18.626651+00:00",
         "lastSuccessAt": "2026-12-14",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
