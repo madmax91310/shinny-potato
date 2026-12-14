@@ -159,10 +159,16 @@ function allocationCopy(rows) {
     'Voici la place de chaque fonds dans cette allocation 👇',
   ]
   const bonds = rows.filter(r=>bondKinds.includes(kind(r))).reduce((n,r)=>n+r.pct,0)
+  const inflation = rows.find(row=>kind(row)==='inflation')
+  if (bonds>=40 && inflation) return [`Des obligations indexées pour ${postWeight(inflation.pct)} du portefeuille. Que couvre réellement cette indexation ?`, 'Les paiements suivent un indice de prix. Entre deux échéances, le cours peut tout de même baisser.']
+  if (bonds>=40 && short) return [`Pourquoi choisir des emprunts courts pour ${postWeight(short.pct)} du capital ?`, 'Leur cours réagit moins aux variations de taux que celui des emprunts longs. En revanche, il faut réinvestir plus souvent aux taux du moment.']
   if (bonds>=40) return [`Avec ${postWeight(bonds)} d’obligations, quelle place reste-t-il pour les autres placements ?`, 'Le cours des obligations peut baisser quand les taux montent. Les échéances longues y sont généralement plus sensibles.']
+  if (euros===top && dividend) return [`Fonds en euros et actions à dividendes : à quel revenu pouvez-vous vous attendre ?`, 'Le taux du fonds dépend du contrat. Pour les actions, chaque entreprise décide du montant à distribuer.']
   if (euros===top) return [`Le fonds en euros reçoit ${postWeight(top.pct)} du capital. Comment investir le reste ?`, 'La garantie prévue au contrat ne s’étend pas aux autres lignes.']
   if (world===top) return [`Un fonds mondial pour commencer. Que change la deuxième ligne ?`, `L’indice mondial reste la première ligne avec ${postWeight(top.pct)} du capital.`]
   if (top.pct===next.pct) return ['Des montants égaux pour les deux premières lignes. Les risques aussi ?', 'À poids égal, le placement qui varie le plus a davantage d’effet sur le résultat.']
+  if (europe===top && top.pct>50) return [`Avec ${postWeight(top.pct)} sur un fonds européen, quelle place reste-t-il aux autres régions ?`, 'Le lieu de cotation ne dit pas où les entreprises réalisent leurs ventes.']
+  if (top.id==='monetaire_xeon' && top.pct>50) return [`Que devient le rendement d’un portefeuille majoritairement monétaire quand les taux courts baissent ?`, 'Le fonds monétaire suit les taux au jour le jour. Il ne fixe donc pas votre rendement pour les années à venir.']
   if (top.pct>50) return [`${portfolioPostName(top)} reçoit à lui seul ${postWeight(top.pct)} du capital.`, 'Une baisse de 10 % de cette ligne coûterait plus de cinq points au portefeuille si le reste ne bougeait pas.']
   return [`Quel rôle donner à ${portfolioPostName(top)} ?`, `La première ligne représente ${postWeight(top.pct)} du capital. Les autres placements se partagent le solde.`]
 
@@ -228,9 +234,16 @@ export function portfolioPostEditorial(portfolio, rows, perf, annualized, raw=ro
   const family = portfolio.mode==='preset' ? portfolio.familyId : null
   const model = modelCopy[family]?.[portfolio.presetId]
   let [hook, transition] = model ?? allocationCopy(rows)
+  const variant=Number(portfolio.hookId?.match(/-(\d+)$/)?.[1]??0)%3
   if (!model && transition?.endsWith('👇')) {
-    const variant=Number(portfolio.hookId?.match(/-(\d+)$/)?.[1]??0)%3
     transition=[transition,'Quelle part du capital pour chaque placement ?','Les placements, par ordre de poids décroissant 👇'][variant]
+  }
+  else if(portfolio.mode==='manual' && rows.length>1 && variant){
+    if(rows[0].pct===rows[1].pct) {
+      hook=variant===1?'Les deux premières lignes ont le même poids. Laquelle peut faire le plus varier votre portefeuille ?':'Partager la mise à parts égales ne répartit pas forcément le risque à parts égales.'
+      transition=variant===1?'Une variation de 10 % sur l’une de ces lignes a le même effet sur le portefeuille que sur l’autre. Mais leurs cours peuvent fluctuer très différemment.':'À mise identique, la ligne qui bouge le plus pèse davantage sur le résultat de l’année.'
+    } else if(variant===1) [hook,transition]=[transition,hook]
+    else transition=transition+'\n\nLes poids retenus 👇'
   }
   if(portfolio.mode==='auto'){
     if(portfolio.profileId==='pea'){
@@ -248,7 +261,7 @@ export function portfolioPostEditorial(portfolio, rows, perf, annualized, raw=ro
   }
   let remark = portfolioRemark(raw,perf,annualized)
   if(model && family!=='stock-bond') transition='Adaptation du modèle. '+transition
-  if(family==='stock-bond'){
+  if(family==='stock-bond' && portfolio.presetId==='60-40'){
     const year=Object.keys(perf).find(y=>Number.isFinite(perf[y]) && raw.every(r=>assetReturn(r,y)<0))
     if(year){
       transition=hook

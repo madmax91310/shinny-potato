@@ -9,7 +9,7 @@ let browser
 try {
   for (let i = 0; i < 100; i++) { try { if ((await fetch(base)).ok) break } catch {} await new Promise(r => setTimeout(r, 200)) }
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, args: ['--no-sandbox'] })
-  for (const width of [390, 1280]) {
+  for (const width of [390, 1366]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } }), errors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.addInitScript(() => {
@@ -73,7 +73,10 @@ try {
     await page.getByRole('button', { name: 'Modifier cette allocation', exact: true }).click()
     const gold = page.getByRole('spinbutton', { name: 'Pourcentage pour Invesco Physical Gold ETC', exact: true })
     assert.equal(await gold.inputValue(), '7.5')
-    assert.equal(await gold.getAttribute('step'), '0.1')
+    assert.equal(await gold.getAttribute('step'), 'any')
+    await gold.fill('7.501')
+    assert.equal(await gold.evaluate(input=>input.validity.stepMismatch),false)
+    assert.equal(await gold.inputValue(),'7.501')
     // Changing weight must recompute the manual portfolio without the preset label.
     await gold.fill('8')
     await page.getByRole('spinbutton', { name: 'Pourcentage pour Invesco Bloomberg Commodity UCITS ETF', exact: true }).fill('7')
