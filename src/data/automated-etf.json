@@ -22937,14 +22937,14 @@
       "checkedAt": "2026-12-14"
     },
     "aum": {
-      "amount": 11050000000.0,
+      "amount": 12690000000.0,
       "currency": "GBP",
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
-      "sha256": "ceef801067d998fb905951b504e2bcb28810254a89cfd017af29b297952f7184",
+      "sha256": "edd09cf6bfd727b989e0cad41011d7d94455b986d518bc11f4781c858d3bb28f",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "11.05 B GBP",
+      "sourceReportedAmount": "12.69 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -22954,7 +22954,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "a63f0892fb45db80cccc0053a4efa2ec39cfe970e27ca6cb3fc610a290674ecb",
+      "sha256": "f21b1ffe3f70c1c617c28c9a3db5dfd63f4b6b046d749572003c6b7a9e102600",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -23031,37 +23031,25 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "a63f0892fb45db80cccc0053a4efa2ec39cfe970e27ca6cb3fc610a290674ecb",
+      "sha256": "f21b1ffe3f70c1c617c28c9a3db5dfd63f4b6b046d749572003c6b7a9e102600",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 96.251165
+          "weightPct": 98.604265
         },
         {
           "name": "Ireland",
-          "weightPct": 1.663684
-        },
-        {
-          "name": "United Kingdom",
-          "weightPct": 0.682032
-        },
-        {
-          "name": "Switzerland",
-          "weightPct": 0.619307
-        },
-        {
-          "name": "Bermuda",
-          "weightPct": 0.426093
+          "weightPct": 1.024675
         },
         {
           "name": "Netherlands",
           "weightPct": 0.22969
         },
         {
-          "name": "Canada",
-          "weightPct": 0.194025
+          "name": "Hong Kong",
+          "weightPct": 0.207368
         },
         {
           "name": "Cash and/or Derivatives",
@@ -23075,50 +23063,50 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "a63f0892fb45db80cccc0053a4efa2ec39cfe970e27ca6cb3fc610a290674ecb",
+      "sha256": "f21b1ffe3f70c1c617c28c9a3db5dfd63f4b6b046d749572003c6b7a9e102600",
       "rows": [
         {
-          "name": "MODERNA INC",
+          "name": "MODERNA",
           "isin": "US60770K1079",
           "weightPct": 0.35163554
         },
         {
-          "name": "PTC INC",
+          "name": "PTC",
           "isin": "US69370C1009",
           "weightPct": 0.30863669
         },
         {
-          "name": "APPLOVIN CORP CLASS A",
+          "name": "APPLOVIN CLASS A",
           "isin": "US03831W1080",
           "weightPct": 0.2985334
         },
         {
-          "name": "BIOGEN INC",
+          "name": "BIOGEN",
           "isin": "US09062X1037",
           "weightPct": 0.28937908
         },
         {
-          "name": "IDEXX LABORATORIES INC",
+          "name": "IDEXX LABORATORIES",
           "isin": "US45168D1046",
           "weightPct": 0.27880762
         },
         {
-          "name": "ACCENTURE PLC CL A",
+          "name": "ACCENTURE PLC CLASS A",
           "isin": "IE00B4BNMY34",
           "weightPct": 0.2762778
         },
         {
-          "name": "HASBRO INC",
+          "name": "HASBRO",
           "isin": "US4180561072",
           "weightPct": 0.27014606
         },
         {
-          "name": "CHARTER COMMUNICATIONS INC A",
+          "name": "CHARTER COMMUNICATIONS CLASS A",
           "isin": "US16119P1084",
           "weightPct": 0.26693995
         },
         {
-          "name": "PALO ALTO NETWORKS INC",
+          "name": "PALO ALTO NETWORKS",
           "isin": "US6974351057",
           "weightPct": 0.26595128
         },
@@ -23180,14 +23168,14 @@
       "modifiedAt": "2026-10-22"
     },
     "aum": {
-      "amount": 6360000000.0,
+      "amount": 6280000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/pdpMetaTagsTealium",
-      "sha256": "75e0776e1d34978d58d91fb372597d344dd5f2d9bcc07f72748fefe53899eb5e",
+      "sha256": "24a11187c891e4cc3de150c0b4e3a1c5b64ae7105d14711cf298718a42aae37c",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "6.36 B GBP",
+      "sourceReportedAmount": "6.28 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -23197,7 +23185,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-      "sha256": "06e882ec599eb86fe94ce18a1ef7d58150d83051eda9d15eef6983808f80adb3",
+      "sha256": "794dc8460ff64de392b100f8d8ac1336dbf9273049e5f6a6e41318a45ff74982",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -23269,7 +23257,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-      "sha256": "06e882ec599eb86fe94ce18a1ef7d58150d83051eda9d15eef6983808f80adb3",
+      "sha256": "794dc8460ff64de392b100f8d8ac1336dbf9273049e5f6a6e41318a45ff74982",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -23278,60 +23266,56 @@
           "weightPct": 20.347371
         },
         {
-          "name": "United Kingdom",
-          "weightPct": 12.65612
+          "name": "Canada",
+          "weightPct": 12.239447
         },
         {
-          "name": "Canada",
-          "weightPct": 12.408132
+          "name": "United Kingdom",
+          "weightPct": 11.199586
         },
         {
           "name": "Switzerland",
-          "weightPct": 9.184866
+          "weightPct": 8.951374
         },
         {
           "name": "France",
-          "weightPct": 7.690987
+          "weightPct": 8.254964
         },
         {
           "name": "Germany",
-          "weightPct": 7.556479
+          "weightPct": 7.55582
         },
         {
           "name": "Australia",
-          "weightPct": 5.677863
+          "weightPct": 5.957833
         },
         {
           "name": "Netherlands",
-          "weightPct": 5.028512
+          "weightPct": 5.752666
         },
         {
           "name": "Spain",
           "weightPct": 3.249893
         },
         {
-          "name": "Sweden",
-          "weightPct": 3.102956
-        },
-        {
           "name": "Italy",
-          "weightPct": 2.730673
+          "weightPct": 2.7823
         },
         {
-          "name": "Hong Kong",
-          "weightPct": 1.773859
+          "name": "Sweden",
+          "weightPct": 2.697891
         },
         {
           "name": "Denmark",
           "weightPct": 1.539366
         },
         {
-          "name": "Singapore",
-          "weightPct": 1.342505
+          "name": "Hong Kong",
+          "weightPct": 1.521765
         },
         {
-          "name": "Belgium",
-          "weightPct": 1.134641
+          "name": "Singapore",
+          "weightPct": 1.440797
         },
         {
           "name": "Israel",
@@ -23342,24 +23326,36 @@
           "weightPct": 0.951304
         },
         {
-          "name": "Ireland",
-          "weightPct": 0.647879
+          "name": "Belgium",
+          "weightPct": 0.815844
+        },
+        {
+          "name": "Luxembourg",
+          "weightPct": 0.599311
         },
         {
           "name": "Norway",
-          "weightPct": 0.567745
+          "weightPct": 0.541165
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 0.490889
+        },
+        {
+          "name": "United States",
+          "weightPct": 0.409016
+        },
+        {
+          "name": "China",
+          "weightPct": 0.35375
         },
         {
           "name": "Austria",
           "weightPct": 0.306822
         },
         {
-          "name": "United States",
-          "weightPct": 0.278476
-        },
-        {
-          "name": "Luxembourg",
-          "weightPct": 0.208584
+          "name": "Brazil",
+          "weightPct": 0.290078
         },
         {
           "name": "Cash and/or Derivatives",
@@ -23375,15 +23371,23 @@
         },
         {
           "name": "Chile",
-          "weightPct": 0.055839
+          "weightPct": 0.109185
         },
         {
-          "name": "China",
-          "weightPct": 0.037843
+          "name": "Zambia",
+          "weightPct": 0.057328
         },
         {
-          "name": "Mexico",
-          "weightPct": 0.024237
+          "name": "Jersey",
+          "weightPct": 0.050943
+        },
+        {
+          "name": "Macao",
+          "weightPct": 0.035586
+        },
+        {
+          "name": "Korea, Republic of",
+          "weightPct": 0.000659
         }
       ],
       "checkedAt": "2026-12-14",
@@ -23393,15 +23397,15 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-      "sha256": "06e882ec599eb86fe94ce18a1ef7d58150d83051eda9d15eef6983808f80adb3",
+      "sha256": "794dc8460ff64de392b100f8d8ac1336dbf9273049e5f6a6e41318a45ff74982",
       "rows": [
         {
-          "name": "ASML HOLDING NV",
+          "name": "ASML HOLDING",
           "isin": "NL0010273215",
           "weightPct": 2.20871878
         },
         {
-          "name": "ROCHE HOLDING AG",
+          "name": "ROCHE PS PAR AG",
           "isin": "CH1499059983",
           "weightPct": 1.39247745
         },
@@ -23411,7 +23415,7 @@
           "weightPct": 1.22164982
         },
         {
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "isin": "CH0012005267",
           "weightPct": 1.21492464
         },
@@ -23421,12 +23425,12 @@
           "weightPct": 1.17152718
         },
         {
-          "name": "SHELL PLC",
+          "name": "SHELL",
           "isin": "GB00BP6MXD84",
           "weightPct": 1.15081971
         },
         {
-          "name": "NESTLE SA REG",
+          "name": "NESTLE SA",
           "isin": "CH0038863350",
           "weightPct": 1.13453769
         },
@@ -23436,12 +23440,12 @@
           "weightPct": 1.09906406
         },
         {
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "isin": "DE0007236101",
           "weightPct": 0.88098304
         },
         {
-          "name": "MITSUBISHI UFJ FINANCIAL GRO",
+          "name": "MITSUBISHI UFJ FINANCIAL GROUP",
           "isin": "JP3902900004",
           "weightPct": 0.87958861
         }
@@ -23528,9 +23532,9 @@
       "amount": 21210000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0290358497/pdpMetaTagsTealium",
-      "sha256": "5e53e3876a56b977eba423bbfde8180dd0c1c44fb6cad4d6d04a4fd77c3c5c39",
+      "sha256": "a1088b205f0bf381baa4ce88128264a83ed0a9b218566702038c34713f80b246",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "21.21 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -23587,14 +23591,14 @@
       "modifiedAt": "2026-10-16"
     },
     "aum": {
-      "amount": 219360000.0,
+      "amount": 218520000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE000L6ZMMC4/pdpMetaTagsTealium",
-      "sha256": "a3d60d32ff5fc3956d59a9298aa9aa0c7ce97c4260f6388229f23dab6e5a633f",
+      "sha256": "edb8a050b81c707fe6aaa9f795797df9de708144cb4d5f6c480320d80f1b7bcd",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "219.36 M GBP",
+      "sourceReportedAmount": "218.52 M GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -23604,7 +23608,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE000L6ZMMC4/holdings",
-      "sha256": "643491160e16a2f0f5e7e4a1a856ee6b045a562f7f912d1de84a8d4b75f55f2e",
+      "sha256": "a689a0c18fb87145600d9bfdd6c8898447409fcd1d899ed449f0d31b5fdfa581",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -23681,37 +23685,37 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE000L6ZMMC4/holdings",
-      "sha256": "643491160e16a2f0f5e7e4a1a856ee6b045a562f7f912d1de84a8d4b75f55f2e",
+      "sha256": "a689a0c18fb87145600d9bfdd6c8898447409fcd1d899ed449f0d31b5fdfa581",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 61.223223
+          "weightPct": 61.764334
         },
         {
           "name": "Japan",
           "weightPct": 5.831453
         },
         {
-          "name": "United Kingdom",
-          "weightPct": 3.254788
-        },
-        {
           "name": "Canada",
-          "weightPct": 3.036421
+          "weightPct": 2.945783
         },
         {
           "name": "Taiwan",
-          "weightPct": 2.888391
+          "weightPct": 2.885277
         },
         {
-          "name": "Switzerland",
-          "weightPct": 2.442908
+          "name": "United Kingdom",
+          "weightPct": 2.828458
         },
         {
           "name": "China",
-          "weightPct": 2.124357
+          "weightPct": 2.587747
+        },
+        {
+          "name": "Switzerland",
+          "weightPct": 2.199365
         },
         {
           "name": "Korea, Republic of",
@@ -23719,7 +23723,7 @@
         },
         {
           "name": "France",
-          "weightPct": 1.904361
+          "weightPct": 2.035502
         },
         {
           "name": "Non classé",
@@ -23727,63 +23731,59 @@
         },
         {
           "name": "Germany",
-          "weightPct": 1.834055
+          "weightPct": 1.837354
         },
         {
           "name": "Australia",
-          "weightPct": 1.564415
+          "weightPct": 1.616448
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.281948
-        },
-        {
-          "name": "Sweden",
-          "weightPct": 0.830825
+          "weightPct": 1.454988
         },
         {
           "name": "Spain",
           "weightPct": 0.821446
         },
         {
-          "name": "Ireland",
-          "weightPct": 0.796228
-        },
-        {
-          "name": "Hong Kong",
-          "weightPct": 0.736427
+          "name": "Sweden",
+          "weightPct": 0.728405
         },
         {
           "name": "Italy",
-          "weightPct": 0.706349
+          "weightPct": 0.719439
         },
         {
           "name": "Brazil",
-          "weightPct": 0.418247
+          "weightPct": 0.557628
         },
         {
-          "name": "Singapore",
-          "weightPct": 0.36671
+          "name": "Ireland",
+          "weightPct": 0.476371
+        },
+        {
+          "name": "Hong Kong",
+          "weightPct": 0.414749
         },
         {
           "name": "Denmark",
           "weightPct": 0.366287
         },
         {
+          "name": "South Africa",
+          "weightPct": 0.36623
+        },
+        {
+          "name": "Singapore",
+          "weightPct": 0.346071
+        },
+        {
           "name": "Cash and/or Derivatives",
           "weightPct": 0.327253
         },
         {
-          "name": "South Africa",
-          "weightPct": 0.323479
-        },
-        {
           "name": "Saudi Arabia",
           "weightPct": 0.301758
-        },
-        {
-          "name": "Belgium",
-          "weightPct": 0.293224
         },
         {
           "name": "Israel",
@@ -23795,19 +23795,27 @@
         },
         {
           "name": "Mexico",
-          "weightPct": 0.229927
+          "weightPct": 0.236933
+        },
+        {
+          "name": "Belgium",
+          "weightPct": 0.218357
         },
         {
           "name": "United Arab Emirates",
           "weightPct": 0.203426
         },
         {
-          "name": "Norway",
-          "weightPct": 0.142426
+          "name": "Luxembourg",
+          "weightPct": 0.155903
         },
         {
           "name": "Poland",
           "weightPct": 0.134981
+        },
+        {
+          "name": "Norway",
+          "weightPct": 0.134864
         },
         {
           "name": "Malaysia",
@@ -23826,16 +23834,12 @@
           "weightPct": 0.08555
         },
         {
-          "name": "Greece",
-          "weightPct": 0.073902
-        },
-        {
-          "name": "Uruguay",
-          "weightPct": 0.069653
-        },
-        {
           "name": "Chile",
-          "weightPct": 0.068995
+          "weightPct": 0.080958
+        },
+        {
+          "name": "Greece",
+          "weightPct": 0.069249
         },
         {
           "name": "Indonesia",
@@ -23848,14 +23852,6 @@
         {
           "name": "New Zealand",
           "weightPct": 0.061893
-        },
-        {
-          "name": "Luxembourg",
-          "weightPct": 0.059322
-        },
-        {
-          "name": "Bermuda",
-          "weightPct": 0.058978
         },
         {
           "name": "Turkey",
@@ -23882,20 +23878,36 @@
           "weightPct": 0.020897
         },
         {
+          "name": "Zambia",
+          "weightPct": 0.016246
+        },
+        {
           "name": "Romania",
-          "weightPct": 0.009926
+          "weightPct": 0.016052
+        },
+        {
+          "name": "Jersey",
+          "weightPct": 0.015299
+        },
+        {
+          "name": "Cayman Islands",
+          "weightPct": 0.014061
+        },
+        {
+          "name": "Macao",
+          "weightPct": 0.011593
         },
         {
           "name": "Egypt",
           "weightPct": 0.009744
         },
         {
-          "name": "Czech Republic",
-          "weightPct": 0.007571
+          "name": "Bermuda",
+          "weightPct": 0.008981
         },
         {
-          "name": "Macao",
-          "weightPct": 0.00316
+          "name": "Czech Republic",
+          "weightPct": 0.007571
         }
       ],
       "checkedAt": "2026-12-14",
@@ -23905,25 +23917,25 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE000L6ZMMC4/holdings",
-      "sha256": "643491160e16a2f0f5e7e4a1a856ee6b045a562f7f912d1de84a8d4b75f55f2e",
+      "sha256": "a689a0c18fb87145600d9bfdd6c8898447409fcd1d899ed449f0d31b5fdfa581",
       "rows": [
         {
-          "name": "APPLE INC",
+          "name": "APPLE",
           "isin": "US0378331005",
           "weightPct": 5.01632979
         },
         {
-          "name": "MICROSOFT CORP",
+          "name": "MICROSOFT",
           "isin": "US5949181045",
           "weightPct": 3.3459592
         },
         {
-          "name": "NVIDIA CORP",
+          "name": "NVIDIA",
           "isin": "US67066G1040",
           "weightPct": 3.04562295
         },
         {
-          "name": "AMAZON.COM INC",
+          "name": "AMAZON COM INC",
           "isin": "US0231351067",
           "weightPct": 2.51039268
         },
@@ -23938,22 +23950,22 @@
           "weightPct": 1.67389384
         },
         {
-          "name": "ALPHABET INC CL A",
+          "name": "ALPHABET CLASS A",
           "isin": "US02079K3059",
           "weightPct": 1.60690552
         },
         {
-          "name": "META PLATFORMS INC CLASS A",
+          "name": "META PLATFORMS CLASS A",
           "isin": "US30303M1027",
           "weightPct": 1.54660337
         },
         {
-          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
           "isin": "TW0002330008",
           "weightPct": 1.49475307
         },
         {
-          "name": "ALPHABET INC CL C",
+          "name": "ALPHABET CLASS C",
           "isin": "US02079K1079",
           "weightPct": 1.29139594
         }
@@ -24027,9 +24039,9 @@
       "amount": 6290000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BGV5VN51/pdpMetaTagsTealium",
-      "sha256": "1cdb891ae854309cb192aa0b18937e218a5c16f47c8819989d7b7ef81b8b2ebd",
+      "sha256": "31bd6a92769741660be8b30451139488cea7b2f01bdfa7e4d3d263b10c220253",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "6.29 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -24041,7 +24053,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BGV5VN51/holdings",
-      "sha256": "95ab9de4716d7c36468d2664c3931152d53ce9edc8bdd51a711f03f2a2a70dc8",
+      "sha256": "17e40592dd902d4be187f4c55aca0cd977a8fc7e894224b032e4c364231f568e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -24088,33 +24100,25 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BGV5VN51/holdings",
-      "sha256": "95ab9de4716d7c36468d2664c3931152d53ce9edc8bdd51a711f03f2a2a70dc8",
+      "sha256": "17e40592dd902d4be187f4c55aca0cd977a8fc7e894224b032e4c364231f568e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 83.606317
+          "weightPct": 85.269597
         },
         {
           "name": "Korea, Republic of",
           "weightPct": 5.870328
         },
         {
+          "name": "China",
+          "weightPct": 3.997148
+        },
+        {
           "name": "Germany",
           "weightPct": 2.363823
-        },
-        {
-          "name": "Hong Kong",
-          "weightPct": 2.273006
-        },
-        {
-          "name": "China",
-          "weightPct": 1.724142
-        },
-        {
-          "name": "Ireland",
-          "weightPct": 1.397384
         },
         {
           "name": "Japan",
@@ -24123,10 +24127,6 @@
         {
           "name": "Taiwan",
           "weightPct": 0.96035
-        },
-        {
-          "name": "Australia",
-          "weightPct": 0.265897
         },
         {
           "name": "Israel",
@@ -24152,30 +24152,30 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BGV5VN51/holdings",
-      "sha256": "95ab9de4716d7c36468d2664c3931152d53ce9edc8bdd51a711f03f2a2a70dc8",
+      "sha256": "17e40592dd902d4be187f4c55aca0cd977a8fc7e894224b032e4c364231f568e",
       "rows": [
         {
-          "name": "META PLATFORMS INC CLASS A",
+          "name": "META PLATFORMS CLASS A",
           "isin": "US30303M1027",
           "weightPct": 6.01982277
         },
         {
-          "name": "MICROSOFT CORP",
+          "name": "MICROSOFT",
           "isin": "US5949181045",
           "weightPct": 5.81808093
         },
         {
-          "name": "APPLE INC",
+          "name": "APPLE",
           "isin": "US0378331005",
           "weightPct": 5.77371697
         },
         {
-          "name": "WALMART INC",
+          "name": "WALMART",
           "isin": "US9311421039",
           "weightPct": 5.40864313
         },
         {
-          "name": "AMAZON.COM INC",
+          "name": "AMAZON COM INC",
           "isin": "US0231351067",
           "weightPct": 5.22427832
         },
@@ -24185,12 +24185,12 @@
           "weightPct": 4.42688945
         },
         {
-          "name": "PALANTIR TECHNOLOGIES INC A",
+          "name": "PALANTIR TECHNOLOGIES CLASS A",
           "isin": "US69608A1088",
           "weightPct": 4.11636224
         },
         {
-          "name": "ALPHABET INC CL A",
+          "name": "ALPHABET CLASS A",
           "isin": "US02079K3059",
           "weightPct": 3.71139542
         },
@@ -24200,7 +24200,7 @@
           "weightPct": 3.5691968
         },
         {
-          "name": "PALO ALTO NETWORKS INC",
+          "name": "PALO ALTO NETWORKS",
           "isin": "US6974351057",
           "weightPct": 3.42428658
         }
@@ -24290,7 +24290,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/pdpMetaTagsTealium",
-      "sha256": "2473435bf519d6f7b1fe9d365d86ea4fc56e2672d4a1bf42d16c660bfc8389fa",
+      "sha256": "623777d799316c851fa7dac67f15ed66a838e72935bc7dcb28acda46e2ada5dc",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "3.43 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -24302,7 +24302,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-      "sha256": "084a7837b2bd62b314d062aa65539f5b4450957486af0be36c7b9de430823a0b",
+      "sha256": "14293bba7ac764ef7be71c5b8df7e6f0398cea6579c2b2352fdae5ece6234128",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -24329,21 +24329,21 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-      "sha256": "084a7837b2bd62b314d062aa65539f5b4450957486af0be36c7b9de430823a0b",
+      "sha256": "14293bba7ac764ef7be71c5b8df7e6f0398cea6579c2b2352fdae5ece6234128",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 71.842472
+          "weightPct": 73.822349
         },
         {
           "name": "Switzerland",
-          "weightPct": 9.156478
+          "weightPct": 9.620836
         },
         {
           "name": "United Kingdom",
-          "weightPct": 4.876497
+          "weightPct": 4.412139
         },
         {
           "name": "Japan",
@@ -24362,24 +24362,20 @@
           "weightPct": 1.490034
         },
         {
-          "name": "Ireland",
-          "weightPct": 1.408629
+          "name": "Netherlands",
+          "weightPct": 1.18045
         },
         {
           "name": "Belgium",
-          "weightPct": 1.318975
-        },
-        {
-          "name": "Australia",
-          "weightPct": 0.857784
+          "weightPct": 0.499465
         },
         {
           "name": "Israel",
           "weightPct": 0.477951
         },
         {
-          "name": "Netherlands",
-          "weightPct": 0.360941
+          "name": "Australia",
+          "weightPct": 0.18077
         },
         {
           "name": "New Zealand",
@@ -24398,6 +24394,10 @@
           "weightPct": 0.114836
         },
         {
+          "name": "Ireland",
+          "weightPct": 0.105766
+        },
+        {
           "name": "Sweden",
           "weightPct": 0.103788
         },
@@ -24413,35 +24413,35 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-      "sha256": "084a7837b2bd62b314d062aa65539f5b4450957486af0be36c7b9de430823a0b",
+      "sha256": "14293bba7ac764ef7be71c5b8df7e6f0398cea6579c2b2352fdae5ece6234128",
       "rows": [
         {
-          "name": "ELI LILLY + CO",
+          "name": "ELI LILLY",
           "isin": "US5324571083",
           "weightPct": 12.27245446
         },
         {
-          "name": "JOHNSON + JOHNSON",
+          "name": "JOHNSON & JOHNSON",
           "isin": "US4781601046",
           "weightPct": 6.94908894
         },
         {
-          "name": "ABBVIE INC",
+          "name": "ABBVIE",
           "isin": "US00287Y1091",
           "weightPct": 5.73156584
         },
         {
-          "name": "MERCK + CO. INC.",
+          "name": "MERCK & CO",
           "isin": "US58933Y1055",
           "weightPct": 3.82909677
         },
         {
-          "name": "ROCHE HOLDING AG",
+          "name": "ROCHE PS PAR AG",
           "isin": "CH1499059983",
           "weightPct": 3.57688575
         },
         {
-          "name": "UNITEDHEALTH GROUP INC",
+          "name": "UNITEDHEALTH GROUP",
           "isin": "US91324P1021",
           "weightPct": 3.42032884
         },
@@ -24451,7 +24451,7 @@
           "weightPct": 3.13609154
         },
         {
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "isin": "CH0012005267",
           "weightPct": 3.12041213
         },
@@ -24461,7 +24461,7 @@
           "weightPct": 2.8483431
         },
         {
-          "name": "THERMO FISHER SCIENTIFIC INC",
+          "name": "THERMO FISHER SCIENTIFIC",
           "isin": "US8835561023",
           "weightPct": 2.76778556
         }
@@ -24581,14 +24581,14 @@
       "modifiedAt": "2026-10-22"
     },
     "aum": {
-      "amount": 546960000.0,
+      "amount": 543010000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-      "sha256": "81a972b90cc543f7ec80950936d7bfde4a6f9a722aa4604474acfcd972deffbd",
+      "sha256": "8898f1a8e89decd89ce160ac67cd8082cade25c805a368d0dc4e0b1cae2a99c5",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "546.96 M GBP",
+      "sourceReportedAmount": "543.01 M GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -24598,7 +24598,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "b206a8a055304523390d507d2c48b4a4e7eee1043b83347a3f5396fa5f82f8ea",
+      "sha256": "0343c014a2dee11aca3b409e04301b3a1a408c5725caac7319916edf0ca83898",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -24625,33 +24625,33 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "b206a8a055304523390d507d2c48b4a4e7eee1043b83347a3f5396fa5f82f8ea",
+      "sha256": "0343c014a2dee11aca3b409e04301b3a1a408c5725caac7319916edf0ca83898",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 38.297331
-        },
-        {
-          "name": "Canada",
-          "weightPct": 15.456707
+          "weightPct": 28.936637
         },
         {
           "name": "Australia",
-          "weightPct": 11.313539
+          "weightPct": 16.573407
         },
         {
-          "name": "Switzerland",
-          "weightPct": 9.278168
+          "name": "Canada",
+          "weightPct": 12.258306
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 12.032224
         },
         {
           "name": "Japan",
           "weightPct": 6.217059
         },
         {
-          "name": "United Kingdom",
-          "weightPct": 5.266258
+          "name": "Switzerland",
+          "weightPct": 5.655271
         },
         {
           "name": "France",
@@ -24662,12 +24662,20 @@
           "weightPct": 3.408639
         },
         {
-          "name": "Ireland",
-          "weightPct": 1.179357
+          "name": "Brazil",
+          "weightPct": 2.476797
+        },
+        {
+          "name": "United Kingdom",
+          "weightPct": 2.347731
         },
         {
           "name": "Luxembourg",
           "weightPct": 0.93512
+        },
+        {
+          "name": "Chile",
+          "weightPct": 0.931899
         },
         {
           "name": "Denmark",
@@ -24682,24 +24690,20 @@
           "weightPct": 0.633409
         },
         {
-          "name": "Norway",
-          "weightPct": 0.528
-        },
-        {
-          "name": "Chile",
-          "weightPct": 0.476401
+          "name": "Zambia",
+          "weightPct": 0.492941
         },
         {
           "name": "Netherlands",
           "weightPct": 0.413912
         },
         {
-          "name": "Belgium",
-          "weightPct": 0.219821
+          "name": "Norway",
+          "weightPct": 0.301166
         },
         {
-          "name": "Mexico",
-          "weightPct": 0.210617
+          "name": "Belgium",
+          "weightPct": 0.219821
         },
         {
           "name": "Italy",
@@ -24721,7 +24725,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "b206a8a055304523390d507d2c48b4a4e7eee1043b83347a3f5396fa5f82f8ea",
+      "sha256": "0343c014a2dee11aca3b409e04301b3a1a408c5725caac7319916edf0ca83898",
       "rows": [
         {
           "name": "LINDE PLC",
@@ -24734,32 +24738,32 @@
           "weightPct": 6.89673459
         },
         {
-          "name": "AIR LIQUIDE SA",
+          "name": "LAIR LIQUIDE SOCIETE ANONYME POUR",
           "isin": "FR0000120073",
           "weightPct": 4.59834618
         },
         {
-          "name": "NEWMONT CORP",
+          "name": "NEWMONT",
           "isin": "US6516391066",
           "weightPct": 4.17772646
         },
         {
-          "name": "AGNICO EAGLE MINES LTD",
+          "name": "AGNICO EAGLE MINES",
           "isin": "CA0084741085",
           "weightPct": 3.27118921
         },
         {
-          "name": "RIO TINTO PLC",
+          "name": "RIO TINTO",
           "isin": "GB0007188757",
           "weightPct": 3.12914429
         },
         {
-          "name": "SHERWIN WILLIAMS CO/THE",
+          "name": "SHERWIN WILLIAMS",
           "isin": "US8243481061",
           "weightPct": 2.92987072
         },
         {
-          "name": "ECOLAB INC",
+          "name": "ECOLAB",
           "isin": "US2788651006",
           "weightPct": 2.83438313
         },
@@ -24769,7 +24773,7 @@
           "weightPct": 2.71716401
         },
         {
-          "name": "AIR PRODUCTS + CHEMICALS INC",
+          "name": "AIR PRODUCTS AND CHEMICALS",
           "isin": "US0091581068",
           "weightPct": 2.36898574
         }
@@ -24847,14 +24851,14 @@
       "checkedAt": "2026-12-14"
     },
     "aum": {
-      "amount": 10370000000.0,
+      "amount": 10100000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BTJRMP35/pdpMetaTagsTealium",
-      "sha256": "589ff36bb00219146fd516743b288f7e11ff06c1c0fdbc86a8a81ec6c631b595",
+      "sha256": "c8925b25d650bc9780ef150f13e0dbaecc64208ffcc7c13b23f26ac47a5809e1",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "10.37 B GBP",
+      "sourceReportedAmount": "10.10 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -24864,7 +24868,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BTJRMP35/holdings",
-      "sha256": "0dcd7234bea691dcc2c819eeca09e7ad48995cd54412383f65ac96ddf11a8257",
+      "sha256": "b65c9428c3f49b89c460a38182b44f54e10907ad1041342404402154f2fd560e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -24910,7 +24914,7 @@
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 3.034456,
+          "weightPct": 3.051922,
           "label": "Consumer Staples"
         },
         {
@@ -24930,7 +24934,7 @@
         },
         {
           "name": "Unassigned",
-          "weightPct": 0.422166,
+          "weightPct": 0.4047,
           "label": "Non classé"
         }
       ],
@@ -24941,21 +24945,21 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BTJRMP35/holdings",
-      "sha256": "0dcd7234bea691dcc2c819eeca09e7ad48995cd54412383f65ac96ddf11a8257",
+      "sha256": "b65c9428c3f49b89c460a38182b44f54e10907ad1041342404402154f2fd560e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "Taiwan",
-          "weightPct": 25.239108
+          "weightPct": 25.199837
+        },
+        {
+          "name": "China",
+          "weightPct": 20.058218
         },
         {
           "name": "Korea, Republic of",
           "weightPct": 18.220633
-        },
-        {
-          "name": "China",
-          "weightPct": 16.925742
         },
         {
           "name": "India",
@@ -24963,23 +24967,19 @@
         },
         {
           "name": "Brazil",
-          "weightPct": 3.794199
+          "weightPct": 3.77793
         },
         {
           "name": "South Africa",
-          "weightPct": 2.695591
+          "weightPct": 3.074532
         },
         {
           "name": "Saudi Arabia",
           "weightPct": 2.60062
         },
         {
-          "name": "Hong Kong",
-          "weightPct": 2.592327
-        },
-        {
           "name": "Mexico",
-          "weightPct": 1.776666
+          "weightPct": 1.905522
         },
         {
           "name": "United Arab Emirates",
@@ -24998,12 +24998,8 @@
           "weightPct": 0.940359
         },
         {
-          "name": "United States",
-          "weightPct": 0.784032
-        },
-        {
           "name": "Greece",
-          "weightPct": 0.623429
+          "weightPct": 0.636663
         },
         {
           "name": "Kuwait",
@@ -25016,10 +25012,6 @@
         {
           "name": "Cash and/or Derivatives",
           "weightPct": 0.539821
-        },
-        {
-          "name": "Ireland",
-          "weightPct": 0.477985
         },
         {
           "name": "Chile",
@@ -25042,16 +25034,20 @@
           "weightPct": 0.26602
         },
         {
-          "name": "Singapore",
-          "weightPct": 0.256718
-        },
-        {
           "name": "Philippines",
           "weightPct": 0.255566
         },
         {
+          "name": "Switzerland",
+          "weightPct": 0.253961
+        },
+        {
           "name": "Non classé",
           "weightPct": 0.224228
+        },
+        {
+          "name": "Hong Kong",
+          "weightPct": 0.198112
         },
         {
           "name": "Colombia",
@@ -25062,6 +25058,10 @@
           "weightPct": 0.115725
         },
         {
+          "name": "Ireland",
+          "weightPct": 0.071621
+        },
+        {
           "name": "Luxembourg",
           "weightPct": 0.059556
         },
@@ -25070,7 +25070,7 @@
           "weightPct": 0.05613
         },
         {
-          "name": "Netherlands",
+          "name": "Romania",
           "weightPct": 0.04855
         },
         {
@@ -25078,16 +25078,12 @@
           "weightPct": 0.04309
         },
         {
-          "name": "Australia",
-          "weightPct": 0.03591
+          "name": "United States",
+          "weightPct": 0.038543
         },
         {
           "name": "Kazakhstan",
           "weightPct": 0.023177
-        },
-        {
-          "name": "Switzerland",
-          "weightPct": 0.013234
         },
         {
           "name": "Russian Federation",
@@ -25101,55 +25097,55 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BTJRMP35/holdings",
-      "sha256": "0dcd7234bea691dcc2c819eeca09e7ad48995cd54412383f65ac96ddf11a8257",
+      "sha256": "b65c9428c3f49b89c460a38182b44f54e10907ad1041342404402154f2fd560e",
       "rows": [
         {
-          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
           "isin": "TW0002330008",
           "weightPct": 14.35109143
         },
         {
-          "name": "SAMSUNG ELECTRONICS CO LTD",
+          "name": "SAMSUNG ELECTRONICS LTD",
           "isin": "KR7005930003",
           "weightPct": 5.94781483
         },
         {
-          "name": "SK HYNIX INC",
+          "name": "SK HYNIX",
           "isin": "KR7000660001",
           "weightPct": 4.76832311
         },
         {
-          "name": "TENCENT HOLDINGS LTD",
+          "name": "TENCENT HOLDINGS",
           "isin": "KYG875721634",
           "weightPct": 2.61202534
         },
         {
-          "name": "ALIBABA GROUP HOLDING LTD",
+          "name": "ALIBABA GROUP HOLDING",
           "isin": "KYG017191142",
           "weightPct": 1.80155897
         },
         {
-          "name": "MEDIATEK INC",
+          "name": "MEDIATEK",
           "isin": "TW0002454006",
           "weightPct": 1.45874535
         },
         {
-          "name": "HDFC BANK LIMITED",
+          "name": "HDFC BANK",
           "isin": "INE040A01034",
           "weightPct": 1.0280383
         },
         {
-          "name": "CHINA CONSTRUCTION BANK H",
+          "name": "CHINA CONSTRUCTION BANK CORP H",
           "isin": "CNE1000002H1",
           "weightPct": 1.01219261
         },
         {
-          "name": "ICICI BANK LTD",
+          "name": "ICICI BANK",
           "isin": "INE090A01021",
           "weightPct": 0.92360514
         },
         {
-          "name": "SAMSUNG ELECTRONICS PREF",
+          "name": "SAMSUNG ELECTRONICS NON VOTING PRE",
           "isin": "KR7005931001",
           "weightPct": 0.85800405
         }
@@ -25221,14 +25217,14 @@
       "checkedAt": "2026-12-14"
     },
     "aum": {
-      "amount": 2170000000.0,
+      "amount": 2090000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU1875395870/pdpMetaTagsTealium",
-      "sha256": "4e698296a99691a9cb19037584480571d520f75a0dd28fa787194d806b961982",
+      "sha256": "90dcc4b29bd537da6bcda2111a11edd2ede5c288c6499468df1d653127e4d538",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "2.17 B GBP",
+      "sourceReportedAmount": "2.09 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -25238,7 +25234,7 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU1875395870/holdings",
-      "sha256": "eb8347921d6ee7d8063fc6e375ea07ea0bf172456ae7b8caf7d2bbf38e688c38",
+      "sha256": "98c9f379f41d81429c2ae13b8e80d8fd4941eb72afa3c579e3b90a33f104583e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -25315,7 +25311,7 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU1875395870/holdings",
-      "sha256": "eb8347921d6ee7d8063fc6e375ea07ea0bf172456ae7b8caf7d2bbf38e688c38",
+      "sha256": "98c9f379f41d81429c2ae13b8e80d8fd4941eb72afa3c579e3b90a33f104583e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -25335,20 +25331,20 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU1875395870/holdings",
-      "sha256": "eb8347921d6ee7d8063fc6e375ea07ea0bf172456ae7b8caf7d2bbf38e688c38",
+      "sha256": "98c9f379f41d81429c2ae13b8e80d8fd4941eb72afa3c579e3b90a33f104583e",
       "rows": [
         {
-          "name": "FAST RETAILING CO LTD",
+          "name": "FAST RETAILING",
           "isin": "JP3802300008",
           "weightPct": 10.51361192
         },
         {
-          "name": "ADVANTEST CORP",
+          "name": "ADVANTEST",
           "isin": "JP3122400009",
           "weightPct": 10.03844431
         },
         {
-          "name": "TOKYO ELECTRON LTD",
+          "name": "TOKYO ELECTRON",
           "isin": "JP3571400005",
           "weightPct": 7.37279399
         },
@@ -25358,27 +25354,27 @@
           "weightPct": 4.51660035
         },
         {
-          "name": "RECRUIT HOLDINGS CO LTD",
+          "name": "RECRUIT HOLDINGS",
           "isin": "JP3970300004",
           "weightPct": 2.91465498
         },
         {
-          "name": "TDK CORP",
+          "name": "TDK",
           "isin": "JP3538800008",
           "weightPct": 2.06988955
         },
         {
-          "name": "KDDI CORP",
+          "name": "KDDI",
           "isin": "JP3496400007",
           "weightPct": 1.89477597
         },
         {
-          "name": "KONAMI GROUP CORP",
+          "name": "KONAMI GROUP",
           "isin": "JP3300200007",
           "weightPct": 1.73700295
         },
         {
-          "name": "SHIN ETSU CHEMICAL CO LTD",
+          "name": "SHIN ETSU CHEMICAL",
           "isin": "JP3371200001",
           "weightPct": 1.6186956
         },
@@ -25440,14 +25436,14 @@
       "modifiedAt": "2026-10-22"
     },
     "aum": {
-      "amount": 2170000000.0,
+      "amount": 2090000000.0,
       "currency": "GBP",
       "scope": "fund",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2196470426/pdpMetaTagsTealium",
-      "sha256": "d3d4121f08ef4d81cd5f89b791c6ba963ab31dfd405092e25c7dbac6d9e8f103",
+      "sha256": "6822a5fda674621e2dcea3f5599e4d7584219d3c66e4278c1a6704e6b3228431",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "2.17 B GBP",
+      "sourceReportedAmount": "2.09 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -25457,7 +25453,7 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2196470426/holdings",
-      "sha256": "bfc3eb7b3c38fba1f2613d119f0a5d79f2c635754f6a38bd8a622292bbe43361",
+      "sha256": "e9bf983b2143f0db4b393c1613140fcb837658433a1805e27465ba6aa2929108",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -25534,7 +25530,7 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2196470426/holdings",
-      "sha256": "bfc3eb7b3c38fba1f2613d119f0a5d79f2c635754f6a38bd8a622292bbe43361",
+      "sha256": "e9bf983b2143f0db4b393c1613140fcb837658433a1805e27465ba6aa2929108",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -25554,20 +25550,20 @@
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2196470426/holdings",
-      "sha256": "bfc3eb7b3c38fba1f2613d119f0a5d79f2c635754f6a38bd8a622292bbe43361",
+      "sha256": "e9bf983b2143f0db4b393c1613140fcb837658433a1805e27465ba6aa2929108",
       "rows": [
         {
-          "name": "FAST RETAILING CO LTD",
+          "name": "FAST RETAILING",
           "isin": "JP3802300008",
           "weightPct": 10.51361192
         },
         {
-          "name": "ADVANTEST CORP",
+          "name": "ADVANTEST",
           "isin": "JP3122400009",
           "weightPct": 10.03844431
         },
         {
-          "name": "TOKYO ELECTRON LTD",
+          "name": "TOKYO ELECTRON",
           "isin": "JP3571400005",
           "weightPct": 7.37279399
         },
@@ -25577,27 +25573,27 @@
           "weightPct": 4.51660035
         },
         {
-          "name": "RECRUIT HOLDINGS CO LTD",
+          "name": "RECRUIT HOLDINGS",
           "isin": "JP3970300004",
           "weightPct": 2.91465498
         },
         {
-          "name": "TDK CORP",
+          "name": "TDK",
           "isin": "JP3538800008",
           "weightPct": 2.06988955
         },
         {
-          "name": "KDDI CORP",
+          "name": "KDDI",
           "isin": "JP3496400007",
           "weightPct": 1.89477597
         },
         {
-          "name": "KONAMI GROUP CORP",
+          "name": "KONAMI GROUP",
           "isin": "JP3300200007",
           "weightPct": 1.73700295
         },
         {
-          "name": "SHIN ETSU CHEMICAL CO LTD",
+          "name": "SHIN ETSU CHEMICAL",
           "isin": "JP3371200001",
           "weightPct": 1.6186956
         },
@@ -27547,7 +27543,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/espo-fact-sheet.pdf",
-      "sha256": "4d11756001677ded9c87921d4baa93dfc79f8f3854eb2cb0b6ab5b1c9b65a125",
+      "sha256": "15abe30aa1e124e80145bb47ed0a1c89d681180fe5019859f9de79222c2fb982",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -27740,7 +27736,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/qntm-fact-sheet.pdf",
-      "sha256": "96a4665bfc95836480bb0c99c99e5097db6a706d2ebc6fa0f203d32f85042c37",
+      "sha256": "59b70f25582d1b2b272a4d0ede36884ca12975bcbd9c53a81c7b3849143a706f",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -27856,7 +27852,7 @@
       ],
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/en/library/fact-sheets/qntm-fact-sheet.pdf",
-      "sha256": "f5f9236f0e0aff02c58f4c2469a32a68d56ca9218c0a71d3475eadf691eeca64",
+      "sha256": "9846d4691def9fa23c8cb9efc2cddee926377d368f286859eba801d9a25c70a5",
       "months": {
         "2026-09": 0.55,
         "2026-10": -15.53,
@@ -27880,7 +27876,7 @@
         "2026-11": {
           "asOf": "2026-11-30",
           "sourceUrl": "https://www.vaneck.com/fr/en/library/fact-sheets/qntm-fact-sheet.pdf",
-          "sha256": "f5f9236f0e0aff02c58f4c2469a32a68d56ca9218c0a71d3475eadf691eeca64",
+          "sha256": "9846d4691def9fa23c8cb9efc2cddee926377d368f286859eba801d9a25c70a5",
           "checkedAt": "2026-12-14",
           "method": "Published exact-share one-month NAV total return at calendar month end"
         }
@@ -28023,7 +28019,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/nucl-fact-sheet.pdf",
-      "sha256": "2a2a708dd16ca2aeae04d138f943980b1c10ef077a06815de1d5d4a0bf38bcc3",
+      "sha256": "82123e4183962a916cd3960840bf1b0136f0bba7cba3f8d9c647aa34c27c5b56",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -28204,7 +28200,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/jedi-fact-sheet.pdf",
-      "sha256": "df1e172b300d24c288cba3f881e3993addabbb25749644038c0fc671182bc26c",
+      "sha256": "7c702119c392132110eb060b3d26430bd362a2735db99bdb78d9a7c8559194dd",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -28394,7 +28390,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/dfns-fact-sheet.pdf",
-      "sha256": "e4e69e2c041fc8a1ab021896ff478187f40657caded8e98a9013f86a8ef9c425",
+      "sha256": "e51c80b7c231e3c165df298a708e19e6c5760f91c0567cbcbcc2fbf749a7dd2d",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -28578,7 +28574,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/gdig-fact-sheet.pdf",
-      "sha256": "02b827947fcc9dc42b25536d80b4a8ff4b4317d92d10b3b3e311a95abe95be62",
+      "sha256": "d5102f38b5acb796de7dd3018a032e8705944011ae6a6f014e910d5e6b38dae3",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -28759,7 +28755,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/tret-fact-sheet.pdf",
-      "sha256": "62ccd5e5c65c132f9ad2605d5b4cd7c740706e158af84bec2b02bced8c3e7727",
+      "sha256": "eba13f551ca2852985940c81905ae65f0ae8d50756046baf4baad4491703184e",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -29016,7 +29012,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/tdiv-fact-sheet.pdf",
-      "sha256": "4766f453b82524731afcc5d3734be82eaa01e6c0113f55fea67e2746ac8e2220",
+      "sha256": "5c72e1a334e4e8efd559e0ee0d051b0d25c96a06d898f6cacbe56d39d39375cd",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -35133,7 +35129,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/MSL/EU/EN-GB/JE00B1VS3770",
       "identitySha256": "8d36e1d8891f0f7f883b95b10b294d71f1ba3c5fa51f90499bac19711b3602ff",
       "identityAsOf": "2026-10-30",
@@ -35196,7 +35192,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/WIXL/EU/EN-GB/GB00BJYDH287",
       "identitySha256": "36a0e24d9d648a4c966b5e90d3bb6cc8673956d8bfcc566855a4c33c3eb42a7a",
       "identityAsOf": "2026-10-30",
@@ -35227,7 +35223,7 @@
       "scope": "share-class",
       "asOf": "2026-12-11",
       "sourceUrl": "https://api.secondary.21shares.com/api/product_details/ABTC",
-      "sha256": "a3ab9e6a4a1bd00c2e749bc6b9744a9823b76ab7330f8b868aebd81e2060b037",
+      "sha256": "6f5b79850eccbb6c144f08f28db8bbc980c954ab57475d4d29ba1ff3efa614a1",
       "method": "Issuer product_details.total_nav; native USD product assets, not NAV-times-units",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -35235,7 +35231,7 @@
     "characteristics": {
       "terPct": 1.49,
       "sourceUrl": "https://api.secondary.21shares.com/api/product_details/ABTC",
-      "sha256": "a3ab9e6a4a1bd00c2e749bc6b9744a9823b76ab7330f8b868aebd81e2060b037",
+      "sha256": "6f5b79850eccbb6c144f08f28db8bbc980c954ab57475d4d29ba1ff3efa614a1",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -35252,7 +35248,7 @@
       },
       "asOf": "2026-12-11",
       "sourceUrl": "https://api.secondary.21shares.com/api/product_valuation_history/ABTC",
-      "sha256": "34db91df1a72d10863c7484de5f1e225132da638eb26e2e54977113762b14f91",
+      "sha256": "70afc341186aab649bd6cf1b918cd19b6bd2bf8cc1b135271af116bff502627c",
       "method": "calendar-year exact ETP USD NAV return, net of fees, issuer-adjusted for share splits; monthly issuer returns cross-checked; derived from rounded issuer NAV levels",
       "validationSources": [
         "https://api.secondary.21shares.com/api/product_details/ABTC",
@@ -35280,7 +35276,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -35288,7 +35284,7 @@
       "terPct": 0.69,
       "asOf": "2026-10-31",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -35415,7 +35411,7 @@
       "asOf": "2026-10-31",
       "method": "calendar-year exact-share NAV total return, net income reinvested, net of fees",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36114,7 +36110,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36252,7 +36248,7 @@
       "terPct": 0.49,
       "asOf": "2026-10-31",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36270,7 +36266,7 @@
       "asOf": "2026-10-31",
       "method": "calendar-year exact-share NAV total return, net income reinvested, net of fees",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36293,7 +36289,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36441,7 +36437,7 @@
       "terPct": 0.49,
       "asOf": "2026-10-31",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36459,7 +36455,7 @@
       "asOf": "2026-10-31",
       "method": "calendar-year exact-share NAV total return, net income reinvested, net of fees",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36482,7 +36478,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36625,7 +36621,7 @@
       "terPct": 0.49,
       "asOf": "2026-10-31",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36642,7 +36638,7 @@
       "asOf": "2026-10-31",
       "method": "calendar-year exact-share NAV total return, net income reinvested, net of fees",
       "sourceUrl": "https://fundcentres.landg.com/srp/api/fund-centre/47?audience=79&language=1",
-      "sha256": "97cf18f4a0d872084e339536dbf716eadfb36904bfabea2ba10335791c9aaec9",
+      "sha256": "682beb870a339db0e9890594f6370b0dd76d880cd24aeaefdc315ec5afc0e2ea",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36665,14 +36661,14 @@
       "scope": "share-class",
       "asOf": "2026-12-14",
       "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
-      "sha256": "6655e69c0361d23b2ec21eb620b688c1b18aa3716415b713d7f140803f4296fe",
+      "sha256": "826047da9f216ef8b06beec2fd36c5d1c62ddba7d03089cc8f1d04ed974ce827",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "asOf": "2026-12-14",
       "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
-      "sha256": "6655e69c0361d23b2ec21eb620b688c1b18aa3716415b713d7f140803f4296fe",
+      "sha256": "826047da9f216ef8b06beec2fd36c5d1c62ddba7d03089cc8f1d04ed974ce827",
       "terPct": 2.0,
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -36689,7 +36685,7 @@
       },
       "asOf": "2026-12-14",
       "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
-      "sha256": "6655e69c0361d23b2ec21eb620b688c1b18aa3716415b713d7f140803f4296fe",
+      "sha256": "826047da9f216ef8b06beec2fd36c5d1c62ddba7d03089cc8f1d04ed974ce827",
       "method": "calendar-year exact ETP NAV total return, net of fees",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -36718,7 +36714,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXQ89",
       "identitySha256": "42ff360b821248b69a30afc6f33607abd04cc497ec2fce0bad14a75a5d608b41",
       "identityAsOf": "2026-10-30",
@@ -36785,9 +36781,9 @@
       ],
       "nonNativeListingsExcluded": 2,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "identitySha256": "22784c898319211ad863f737e54123c203189ecda9daf9309231a11d84a7cd38",
+      "identitySha256": "5b782eb25fd1d23cede8bd4c51f226c3e3262636cea8c54923d77f034c7dfc03",
       "identityAsOf": "2026-12-11",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -36813,7 +36809,7 @@
       "asOf": "2026-12-10",
       "basis": "fund",
       "sourceUrl": "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "sha256": "22784c898319211ad863f737e54123c203189ecda9daf9309231a11d84a7cd38",
+      "sha256": "5b782eb25fd1d23cede8bd4c51f226c3e3262636cea8c54923d77f034c7dfc03",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36887,7 +36883,7 @@
       "unclassifiedWeightPct": 0.2286,
       "dateProof": "Exact rendered table reconciled to its publisher country rows; overview/NAV clock excluded",
       "sourceUrl": "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "sha256": "22784c898319211ad863f737e54123c203189ecda9daf9309231a11d84a7cd38",
+      "sha256": "5b782eb25fd1d23cede8bd4c51f226c3e3262636cea8c54923d77f034c7dfc03",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -36937,14 +36933,14 @@
       "asOf": "2026-12-10",
       "basis": "fund",
       "sourceUrl": "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "sha256": "22784c898319211ad863f737e54123c203189ecda9daf9309231a11d84a7cd38",
+      "sha256": "5b782eb25fd1d23cede8bd4c51f226c3e3262636cea8c54923d77f034c7dfc03",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
-      "sha256": "22784c898319211ad863f737e54123c203189ecda9daf9309231a11d84a7cd38",
+      "sha256": "5b782eb25fd1d23cede8bd4c51f226c3e3262636cea8c54923d77f034c7dfc03",
       "terPct": 0.4,
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -36973,7 +36969,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE000W8WMSL2",
       "identitySha256": "3dc0cf25093a6a836e6ae86598fe0fe07763d3d27d336abf73d7f1cf49853418",
       "identityAsOf": "2026-10-30",
@@ -37175,7 +37171,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BZ56SW52",
       "identitySha256": "943f52861eb24e8b0625634aec80b37a55dfa7c091f7c5075dccadf2a16c4898",
       "identityAsOf": "2026-10-30",
@@ -37489,14 +37485,14 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+      "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+      "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
       "terPct": 0.45,
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -37507,7 +37503,7 @@
         "reason": "La section de performance ne fournit pas de calendrier annuel qualifié pour la part USD distribuante. Les rendements capitalisants ou glissants ne sont pas substitués.",
         "checkedAt": "2026-12-14",
         "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-        "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+        "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
         "evidence": []
       },
       "countries": {
@@ -37515,7 +37511,7 @@
         "reason": "Aucune allocation géographique économique complète qualifiée dans la page ; les pays de commercialisation et le panier de substitution sont exclus.",
         "checkedAt": "2026-12-14",
         "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-        "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+        "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
         "evidence": []
       },
       "holdings": {
@@ -37523,7 +37519,7 @@
         "reason": "Poids différents pour les mêmes titres dans la section datée de l’indice : AAPL, AMZN, AVGO, META, MSFT, NVDA, TSLA.",
         "checkedAt": "2026-12-14",
         "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-        "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+        "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
         "evidence": [
           "Top 10 Reference Index Constituents",
           "As of 11 Dec 2026",
@@ -37549,16 +37545,6 @@
           "META",
           "Meta Platforms Inc Class A",
           "3.30",
-          "Country Supplement - Austria",
-          "Country Supplement - Denmark",
-          "Country Supplement - English (PL)",
-          "Country Supplement - Germany",
-          "Country Supplement - Luxembourg",
-          "Country Supplement - Polish",
-          "Country Supplement - Switzerland",
-          "Country Supplement - UK",
-          "German Consolidated Prospectus",
-          "Additional Documents",
           "AMD",
           "Advanced Micro Devices Inc",
           "3.20",
@@ -37607,7 +37593,7 @@
         "reason": "Table sectorielle de référence à recouper avec l’indice exact avant utilisation ; aucune allocation du panier de substitution utilisée.",
         "checkedAt": "2026-12-14",
         "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-        "sha256": "9fe6a08dfce1d38fbb44188bca03fb5b1180a9dc2969da96bd73d21c82b6707a",
+        "sha256": "a3da31f87450aea04baec7c4b62aa250125bf360ed7d35be2571a3a895da1dbc",
         "evidence": [
           "Reference Index Sector Breakdown",
           "As of 30 Nov 2026",
@@ -37679,7 +37665,7 @@
       },
       "asOf": "2026-12-11",
       "sourceUrl": "https://www-api.coinshares.com/api/v2/Widgets?ApiKey=094DA478-140C-4E3E-B394-7A19BBE8326B&names=ISIN_GRAPH_GB00BLD4ZL17%40%25,ISIN_KEYSTATS_GB00BLD4ZL17",
-      "sha256": "c284c2d797e76dde75e274ea3d10d46859d30f16b177ee738e6a4918e186fde6",
+      "sha256": "8a3b55dae76d5dc18bd19be592efba663bd31d43240f68c3976929f2ccc0c8c0",
       "method": "calendar-year exact ETP return from issuer normalized USD product series; fees and staking reflected; derived from rounded issuer levels",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -37726,7 +37712,7 @@
       },
       "asOf": "2026-12-11",
       "sourceUrl": "https://www-api.coinshares.com/api/v2/Widgets?ApiKey=094DA478-140C-4E3E-B394-7A19BBE8326B&names=ISIN_GRAPH_GB00BLD4ZM24%40%25,ISIN_KEYSTATS_GB00BLD4ZM24",
-      "sha256": "d1ea95a575048188095e14f9c6ec79a1006929bb87562d21673e09852b13e870",
+      "sha256": "197c48ed038f276e5729b1de22efb1649db427a40a3da5ae22593a1dbde7d4e7",
       "method": "calendar-year exact ETP return from issuer normalized USD product series; fees and staking reflected; derived from rounded issuer levels",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
@@ -39587,7 +39573,7 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "35dbbf144e9be33cb2bba62c947322309039992514b9aee16314ef49b0f41517",
+      "sha256": "f334b230ed35920ed37e132082b600f0f6270b8da8d1f74479d799ae6512bb5a",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BJGWQN72",
       "identitySha256": "33de878ddfb4394d52215cda44deef542af6aaaf4c41800efbb17088f8271f46",
       "identityAsOf": "2026-10-30",
@@ -40030,7 +40016,7 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf",
-      "sha256": "1fb1421485508aeb26f0787cd00cb05de6e4d95dbf73a04d0da3d3d6b4c49093",
+      "sha256": "577d79dfc5867e127ba80fdcf0c46e479a734c373b6ca3e6c7e4b3e1ff4b2010",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -40092,7 +40078,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/copx/",
-      "sha256": "ea165e3b1aad9e928ab5c2b1f7209285226e460db1f0c353d19fe5827185bd2b",
+      "sha256": "84289a1755463da2e0f416af67d7e801a65df9c3d21d471d8c6cd4badc0ecc95",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -40112,7 +40098,7 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/copx/",
-      "sha256": "ea165e3b1aad9e928ab5c2b1f7209285226e460db1f0c353d19fe5827185bd2b",
+      "sha256": "84289a1755463da2e0f416af67d7e801a65df9c3d21d471d8c6cd4badc0ecc95",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -40170,7 +40156,7 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/copx/",
-      "sha256": "ea165e3b1aad9e928ab5c2b1f7209285226e460db1f0c353d19fe5827185bd2b",
+      "sha256": "84289a1755463da2e0f416af67d7e801a65df9c3d21d471d8c6cd4badc0ecc95",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -40220,14 +40206,14 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/copx/",
-      "sha256": "ea165e3b1aad9e928ab5c2b1f7209285226e460db1f0c353d19fe5827185bd2b",
+      "sha256": "84289a1755463da2e0f416af67d7e801a65df9c3d21d471d8c6cd4badc0ecc95",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/copx/",
-      "sha256": "ea165e3b1aad9e928ab5c2b1f7209285226e460db1f0c353d19fe5827185bd2b",
+      "sha256": "84289a1755463da2e0f416af67d7e801a65df9c3d21d471d8c6cd4badc0ecc95",
       "terPct": 0.55,
       "index": "Solactive Global Copper Miners v2 Index",
       "checkedAt": "2026-12-14",
@@ -40635,7 +40621,7 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/pdpMetaTagsTealium",
-      "sha256": "ca5f8739f52bc38b4ee51b642890f972a5d1599c872dbd5ddbbef2fe64b23d26",
+      "sha256": "a9e51a82dd2f852152f7de1738fa8589b41740884405d4121c26524e18405a14",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "1.02 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -40647,7 +40633,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-      "sha256": "766e539584aa72bd43a7f58163b7f90c6192d854acb80bc868145722b738339c",
+      "sha256": "ef3b1414ab9853d670e92a012182591da0b1a5c0dfead2fa7df29160b91fbc69",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -40674,49 +40660,41 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-      "sha256": "766e539584aa72bd43a7f58163b7f90c6192d854acb80bc868145722b738339c",
+      "sha256": "ef3b1414ab9853d670e92a012182591da0b1a5c0dfead2fa7df29160b91fbc69",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 53.711571
+          "weightPct": 56.647065
         },
         {
           "name": "Japan",
           "weightPct": 12.242206
         },
         {
+          "name": "France",
+          "weightPct": 6.495017
+        },
+        {
           "name": "Germany",
           "weightPct": 5.282609
         },
         {
-          "name": "France",
-          "weightPct": 5.100625
-        },
-        {
           "name": "United Kingdom",
-          "weightPct": 4.37967
+          "weightPct": 5.006568
         },
         {
           "name": "Sweden",
           "weightPct": 3.407912
         },
         {
-          "name": "Ireland",
-          "weightPct": 3.272701
-        },
-        {
           "name": "Canada",
-          "weightPct": 3.204164
+          "weightPct": 2.728249
         },
         {
           "name": "Switzerland",
           "weightPct": 2.376017
-        },
-        {
-          "name": "Netherlands",
-          "weightPct": 1.940156
         },
         {
           "name": "Denmark",
@@ -40724,15 +40702,23 @@
         },
         {
           "name": "Australia",
-          "weightPct": 0.832137
+          "weightPct": 0.65326
         },
         {
-          "name": "Hong Kong",
-          "weightPct": 0.793255
+          "name": "Ireland",
+          "weightPct": 0.605266
         },
         {
           "name": "Italy",
           "weightPct": 0.60249
+        },
+        {
+          "name": "Netherlands",
+          "weightPct": 0.545765
+        },
+        {
+          "name": "Hong Kong",
+          "weightPct": 0.479321
         },
         {
           "name": "Finland",
@@ -40755,12 +40741,12 @@
           "weightPct": 0.174343
         },
         {
-          "name": "Cash and/or Derivatives",
-          "weightPct": 0.13865
+          "name": "China",
+          "weightPct": 0.166892
         },
         {
-          "name": "China",
-          "weightPct": 0.093122
+          "name": "Cash and/or Derivatives",
+          "weightPct": 0.13865
         },
         {
           "name": "New Zealand",
@@ -40774,15 +40760,15 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-      "sha256": "766e539584aa72bd43a7f58163b7f90c6192d854acb80bc868145722b738339c",
+      "sha256": "ef3b1414ab9853d670e92a012182591da0b1a5c0dfead2fa7df29160b91fbc69",
       "rows": [
         {
-          "name": "GENERAL ELECTRIC",
+          "name": "GE AEROSPACE",
           "isin": "US3696043013",
           "weightPct": 3.84246366
         },
         {
-          "name": "RTX CORP",
+          "name": "RTX",
           "isin": "US75513E1010",
           "weightPct": 2.98398869
         },
@@ -40792,37 +40778,37 @@
           "weightPct": 2.61459781
         },
         {
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "isin": "DE0007236101",
           "weightPct": 2.17772981
         },
         {
-          "name": "GE VERNOVA INC",
+          "name": "GE VERNOVA",
           "isin": "US36828A1016",
           "weightPct": 1.95782843
         },
         {
-          "name": "UNION PACIFIC CORP",
+          "name": "UNION PACIFIC",
           "isin": "US9078181081",
           "weightPct": 1.82729933
         },
         {
-          "name": "DEERE + CO",
+          "name": "DEERE",
           "isin": "US2441991054",
           "weightPct": 1.63868006
         },
         {
-          "name": "ROLLS ROYCE HOLDINGS PLC",
+          "name": "ROLLS-ROYCE HOLDINGS PLC",
           "isin": "GB00B63H8491",
           "weightPct": 1.63745634
         },
         {
-          "name": "HITACHI LTD",
+          "name": "HITACHI",
           "isin": "JP3788600009",
           "weightPct": 1.56173606
         },
         {
-          "name": "SCHNEIDER ELECTRIC SE",
+          "name": "SCHNEIDER ELECTRIC",
           "isin": "FR0000121972",
           "weightPct": 1.43784883
         }
@@ -40897,14 +40883,14 @@
     "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
     "provider": "DWS",
     "aum": {
-      "amount": 726480000.0,
+      "amount": 727010000.0,
       "currency": "GBP",
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
-      "sha256": "122b073069e951986c70e32157f6b9ad832039f9da5011cb4f78d1bccadaa64d",
+      "sha256": "e9b3304e96cd64eb8b44d7e06a858c596ae1d9249f375abd006379e9400d7928",
       "sourceLabel": "Total AUM of fund",
-      "sourceReportedAmount": "726.48 M GBP",
+      "sourceReportedAmount": "727.01 M GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
       "checkedAt": "2026-12-14",
@@ -40914,7 +40900,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-      "sha256": "e16febe8eda035205533e734c54a8520416431ea49039802e7b5336cb8d5626d",
+      "sha256": "afb6cb8b73d621bd4a0bd176eb087a352f84964c2acb50f85cd3befcab545fd7",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -40936,13 +40922,13 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-      "sha256": "e16febe8eda035205533e734c54a8520416431ea49039802e7b5336cb8d5626d",
+      "sha256": "afb6cb8b73d621bd4a0bd176eb087a352f84964c2acb50f85cd3befcab545fd7",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 58.032815
+          "weightPct": 57.815209
         },
         {
           "name": "Spain",
@@ -40958,7 +40944,7 @@
         },
         {
           "name": "Canada",
-          "weightPct": 4.711264
+          "weightPct": 4.928869
         },
         {
           "name": "Germany",
@@ -41020,20 +41006,20 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-      "sha256": "e16febe8eda035205533e734c54a8520416431ea49039802e7b5336cb8d5626d",
+      "sha256": "afb6cb8b73d621bd4a0bd176eb087a352f84964c2acb50f85cd3befcab545fd7",
       "rows": [
         {
-          "name": "NEXTERA ENERGY INC",
+          "name": "NEXTERA ENERGY",
           "isin": "US65339F1012",
           "weightPct": 7.53357674
         },
         {
-          "name": "IBERDROLA SA",
+          "name": "IBERDROLA",
           "isin": "ES0144580Y14",
           "weightPct": 6.91483134
         },
         {
-          "name": "SOUTHERN CO/THE",
+          "name": "SOUTHERN",
           "isin": "US8425871071",
           "weightPct": 4.79977474
         },
@@ -41048,22 +41034,22 @@
           "weightPct": 3.68580303
         },
         {
-          "name": "ENEL SPA",
+          "name": "ENEL",
           "isin": "IT0003128367",
           "weightPct": 3.58707953
         },
         {
-          "name": "CONSTELLATION ENERGY",
+          "name": "CONSTELLATION ENERGY CORP",
           "isin": "US21037T1097",
           "weightPct": 3.1607128
         },
         {
-          "name": "AMERICAN ELECTRIC POWER",
+          "name": "AMERICAN ELECTRIC POWER INC",
           "isin": "US0255371017",
           "weightPct": 2.97735724
         },
         {
-          "name": "DOMINION ENERGY INC",
+          "name": "DOMINION ENERGY",
           "isin": "US25746U1097",
           "weightPct": 2.52935732
         },
@@ -41356,14 +41342,14 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+      "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+      "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
       "terPct": 0.65,
       "index": "Solactive Global Silver Miners Total Return v2 Index",
       "checkedAt": "2026-12-14",
@@ -41375,7 +41361,7 @@
       "years": {},
       "asOf": "2026-11-30",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+      "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
       "method": "cumulative exact-share NAV total return, gross income reinvested, net of fees",
       "observations": [
         {
@@ -41427,7 +41413,7 @@
         "2026-11": {
           "asOf": "2026-11-30",
           "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-          "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+          "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
           "checkedAt": "2026-12-14",
           "method": "Published exact-share one-month NAV total return at calendar month end"
         }
@@ -41469,7 +41455,7 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+      "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -41519,7 +41505,7 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-      "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+      "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
       "checkedAt": "2026-12-14",
       "modifiedAt": "2026-12-14"
     },
@@ -41529,7 +41515,7 @@
         "asOf": "2026-12-11",
         "checkedAt": "2026-12-14",
         "sourceUrl": "https://globalxetfs.eu/funds/silv/",
-        "sha256": "99c910137ec286a5e8f710c9621cc215481ad5f074fc62cd6bee9191dc8469ba",
+        "sha256": "9753eb56ee96eaaef5f61d7753b93a920d78436a679998c4843d86f3d9ac33bb",
         "reason": "Aucun tableau sectoriel complet du fonds dans la page officielle contrôlée.",
         "evidence": {
           "datedCountryTable": true,
@@ -42560,15 +42546,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 2.090999,
+        "value": 2.123331,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 19.85019,
@@ -42950,15 +42936,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 2.266116,
+        "value": 1.548656,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=308836&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 16.03309,
@@ -45465,15 +45451,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 0.682712,
+        "value": 0.682936,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 16.77498,
@@ -45843,15 +45829,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 2.13454,
+        "value": 1.256359,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=308902&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 26.71068,
@@ -46201,15 +46187,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 1.139337,
+        "value": 0.727192,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=308909&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 29.19415,
@@ -46670,15 +46656,15 @@
         "modifiedAt": "2026-12-14"
       },
       "twelveMonTrlYld": {
-        "value": 2.031324,
+        "value": 2.072051,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "priceEarnings": {
         "value": 15.65457,
@@ -47362,15 +47348,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 1.260623,
+        "value": 1.258212,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251913&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 73.0,
@@ -47934,15 +47920,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.591178,
+        "value": 2.571155,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251912&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 25.0,
@@ -48232,15 +48218,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 4.269597,
+        "value": 4.275718,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251918&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 91.0,
@@ -48504,15 +48490,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 1.334158,
+        "value": 0.815798,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=326347&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 217.0,
@@ -48779,15 +48765,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 0.847896,
+        "value": 0.502641,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=308873&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 110.0,
@@ -49054,15 +49040,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.494921,
+        "value": 1.307863,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=308904&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 50.0,
@@ -49326,15 +49312,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 0.863358,
+        "value": 0.4632,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=326317&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 53.0,
@@ -49598,15 +49584,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 1.643097,
+        "value": 1.032398,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=326341&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 86.0,
@@ -50660,15 +50646,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 1.930369,
+        "value": 1.924974,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251940&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 31.0,
@@ -50948,15 +50934,15 @@
         "modifiedAt": "2026-11-16"
       },
       "twelveMonTrlYld": {
-        "value": 2.706282,
+        "value": 2.699708,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251737&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 29.0,
@@ -51230,15 +51216,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 3.09084,
+        "value": 3.019046,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251808&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 59.0,
@@ -51917,15 +51903,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.762105,
+        "value": 2.791359,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251967&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 29.0,
@@ -52572,15 +52558,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.313002,
+        "value": 2.298264,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251963&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 20.0,
@@ -52818,15 +52804,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 4.485208,
+        "value": 4.439761,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251952&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 8.0,
@@ -53093,15 +53079,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.103188,
+        "value": 2.085235,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251944&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 25.0,
@@ -53371,15 +53357,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 2.154994,
+        "value": 2.150386,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251959&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 12.0,
@@ -53793,15 +53779,15 @@
         "modifiedAt": "2026-11-16"
       },
       "twelveMonTrlYld": {
-        "value": 2.924127,
+        "value": 1.718976,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=258114&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 696.0,
@@ -55219,15 +55205,15 @@
     },
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 4.302752,
+        "value": 4.154838,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251787&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
         "scope": "Exact share, trailing 12 months",
         "checkedAt": "2026-12-14",
-        "modifiedAt": "2026-12-12"
+        "modifiedAt": "2026-12-14"
       },
       "numHoldings": {
         "value": 30.0,
