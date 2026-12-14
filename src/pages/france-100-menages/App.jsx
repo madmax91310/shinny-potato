@@ -13,6 +13,7 @@ import { renderHouseholdImage, HOUSEHOLD_DESIGNS } from './image.js'
 import { fields, scenarios } from './scenarios.js'
 import { comparisons, metrics } from './comparisons.js'
 import { filename, archive, catalog, edition, needsReview } from './edition.js'
+import { inPilot } from './pilot.js'
 import { renderPortrait } from './portrait.js'
 import './style.css'
 
@@ -148,8 +149,9 @@ export default function HouseholdApp() {
     data?.reference,
     data?.status,
   ])
-  const tweet = state.draft ?? data?.text ?? ''
-  const verify = state.draft != null && state.reviewed !== key
+  const sourceInDraft = inPilot(code) && /https?:|www\.|\b(?:sources?|insee|drees|eurostat|amf|banque de france|bdf)\b/i.test(state.draft ?? '')
+  const tweet = (sourceInDraft ? null : state.draft) ?? data?.text ?? ''
+  const verify = !sourceInDraft && state.draft != null && state.reviewed !== key
   const locked = !data || !!revision || verify || !tweet.trim()
   const name = design === 'edition' ? data && filename(data) : 'france-100-menages-' + id + '-' + design
   const [rendered, setRendered] = useState({})
@@ -504,12 +506,18 @@ export default function HouseholdApp() {
                     <button onClick={() => update({ reviewed: key })}>J’ai vérifié mon texte</button>
                   </div>
                 )}
+                {sourceInDraft && (
+                  <details>
+                    <summary>Brouillon avec source conservé à part. Le texte proposé est affiché.</summary>
+                    <pre>{state.draft}</pre>
+                  </details>
+                )}
                 <label className="hh-tweet-label">
                   Texte modifiable
                   <textarea
                     value={tweet}
                     onChange={(e) =>
-                      update({ draft: e.target.value, reviewed: verify ? state.reviewed : key })
+                      update({ ...(sourceInDraft ? { previous: state.draft } : {}), draft: e.target.value, reviewed: verify ? state.reviewed : key })
                     }
                   />
                 </label>

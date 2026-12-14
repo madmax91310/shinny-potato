@@ -161,6 +161,28 @@ for (const change of [
 assert(needsReview(get('N01'), []))
 assert(needsReview(get('P04'), HOUSEHOLD_STATISTICS, { S: 'révision' }))
 assert.deepEqual(get('N01').values, [1519, 1702, 1861, 2034, 2238, 2497, 2850, 3386, 4441])
+import { inPilot, salaryText } from '../src/pages/france-100-menages/pilot.js'
+const samples = catalog.filter(x => inPilot(x.code))
+assert.equal(samples.length, 15)
+const salary = scenario('N01')
+assert.match(salary.text, /95 % gagnent moins de 5 730 €\n99 % gagnent moins de 10 552 €/)
+assert.match(salary.text, /plus de 70 %/)
+assert(needsReview(get('N01'), HOUSEHOLD_STATISTICS, { N10: 'révision' }))
+for (const [index, threshold] of [[6, 3000], [6, 3100], [7, 2999], [8, 4500], [8, 4700]]) {
+  const values = salary.values.with(index, threshold)
+  const updated = edition({ ...get('N01'), values })
+  assert.doesNotMatch(updated.text, /gagner 3 000 €|Et avec 4 500 €/)
+  assert(updated.text.includes('Le seuil se situe à ' + format(values[8]) + ' €'))
+}
+for (const values of [[5730], [null, 10552], [5730, NaN], [4441, 10552], [5730, 5730]])
+  assert.throws(() => salaryText(salary, { ...get('N10'), values }, format))
+assert.throws(() => edition({ ...get('N01'), period: '2026' }))
+for (const x of samples) {
+  for (const mode of metrics[x.code] ?? [undefined]) {
+    const data = scenario(x.code, { mode })
+    assert.doesNotMatch(data.text, /insee|amf|drees|banque de france|source|https?:/i)
+  }
+}
 assert.equal(loan(12000, 0, 1).payment, 1000)
 const defaultLoan = scenario('N06')
 assert.match(defaultLoan.text, /238 €.*près de 33 000 € d’intérêts supplémentaires/)
@@ -239,7 +261,7 @@ try {
     const draw = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
       if (this.canvas.width === 1080 && this.canvas.height === 1350) {
-        if (text === 'LA FRANCE EN CHIFFRES') {
+        if (args[1] === 74 && args[0] === 1016) {
           window.bars = []
           window.ink = []
           window.art = []
@@ -276,6 +298,7 @@ try {
     await copy.click()
     assert.equal(await page.evaluate(() => window.copied), data.text)
     const art = await page.evaluate(() => window.art.join(' '))
+    assert.equal(/la\s+france\s+en\s+chiffres/i.test(art), !inPilot(item.code))
     const collisions = await page.evaluate(() =>
       window.ink.filter(([t, b]) => window.bars.some(([a, z]) => b > a && t < z)),
     )

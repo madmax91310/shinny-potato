@@ -1,3 +1,4 @@
+import { applyPilot } from './pilot.js'
 import bank from './editions.json' with { type: 'json' }
 import sources from './references.json' with { type: 'json' }
 import review from '../../data/france-edition-review.json' with { type: 'json' }
@@ -13,6 +14,7 @@ const related = { N01: ['E12', 'E13'], N12: ['E02'], N04: ['E05', 'E21', 'E22'],
 export function needsReview(item, observations = HOUSEHOLD_STATISTICS, changes = review) {
   const keys = [item.source]
   if (['E10', 'E11', 'E26', 'E29'].includes(item.code)) keys.push('X')
+  if (item.code === 'N01' && changes.N10) return 'Preuve à revoir • ' + changes.N10
   if (changes[item.code]) return 'Preuve à revoir • ' + changes[item.code]
   if (keys.some((key) => changes[key]))
     return 'La publication source a changé. Vérification du tableau nécessaire.'
@@ -198,29 +200,15 @@ export function edition(item, year, finish, options = {}) {
     if (result.years)
       Object.assign(result, history(result, year ?? result.years[0], finish ?? result.years.at(-1)))
     if (code === 'N01') {
-      const v = result.values
-      if (v.length !== 9 || !v.every((x, j) => x > 0 && (!j || x > v[j - 1])))
-        throw Error('Seuils manquants ou incohérents')
-      const sample = 3000,
-        idx = v.filter((n) => sample > n).length
-      const rank = idx
-        ? 'vous faisiez partie des ' + (100 - idx * 10) + ' % les mieux payés'
-        : 'vous ne dépassiez pas le premier seuil'
-      result.text = `💶 Avec 3 000 € nets par mois, ${rank} du privé en France en ${result.period}.
-
-Et pour atteindre le seuil des 10 % les mieux payés ? Il fallait ${format(v[8])} € par mois.
-
-Voici comment lire les chiffres de l’Insee 👇
-
-${v.map((x, j) => (j + 1) * 10 + ' % gagnent moins de ' + format(x) + ' €').join('\n')}
-
-Pour vous situer, prenez votre salaire net avant impôt sur le revenu, en équivalent temps plein. À 80 %, divisez votre net par 0,8 pour avoir un ordre de grandeur.`
+      result.table = 'Figure 4 • Ensemble • D1 à D9, P95 et P99'
       result.method =
-        'Comparaison stricte avec les neuf seuils publiés, sans interpolation de rang. L’Insee inclut les alternants, les stagiaires et les contrats aidés. L’agriculture et les salariés des particuliers employeurs sont hors champ.'
+        'Comparaison stricte avec les seuils publiés, sans interpolation de rang. Net avant impôt, en équivalent temps plein. Alternants, stagiaires et contrats aidés inclus, hors agriculture et particuliers employeurs.'
+
     }
   }
   if (!result.values.length || result.values.flat().some((v) => typeof v !== 'string' && !Number.isFinite(v)))
     throw Error('Observation manquante')
+  applyPilot(result, format, bank.find(x => x.code === 'N10'))
   result.reference = sources[result.source]
   return result
 }

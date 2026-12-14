@@ -240,7 +240,7 @@ On retient ici des taux fixes, ${costs}. Le calcul se fait sur la première mens
       ? 'près de ' + euro(extra)
       : readable(gap)
   const hook = tradeoff
-    ? `🏠 Pour alléger vos mensualités de ${readable(-monthlyGap)}, accepteriez-vous de payer ${amount}${costOnly ? ' d’intérêts supplémentaires' : ' de plus au total'} ?`
+    ? `🏠 ${readable(-monthlyGap)} de moins chaque mois, mais ${amount}${costOnly ? ' d’intérêts supplémentaires' : ' de plus au total'}. Vous signeriez ?`
     : code === 'N06'
       ? `🏠 Vous empruntez ${euro(c)}. Que changent ces deux offres pour votre budget ?`
       : r === s
@@ -541,11 +541,11 @@ Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. L’écart
     unit: 'mois',
     note: 'Sans revenus, sans frais ni intérêts',
     method: 'Réserve divisée par le budget mensuel. Durée arrondie au centième de mois.',
-    text: `Avec ${euro(cash)} de côté, combien de temps tenez-vous sans rentrée d’argent ?
+    text: `🛟 Votre salaire s’arrête demain. Combien de temps pouvez-vous tenir avec ${euro(cash)} disponibles ?
 
 ${budgets.map((b, i) => euro(b) + ' par mois → ' + fmt(v[i]) + ' mois').join('\n')}
 
-Ce calcul suppose des dépenses régulières et une épargne disponible sans frais ni intérêts. Quelle facture annuelle risquez-vous d’oublier en regardant seulement votre dernier relevé ?`,
+On suppose un budget régulier, sans frais ni intérêts.\n\nEt si votre assurance auto tombe en une seule fois en janvier ? Pour estimer votre budget mensuel, pensez à diviser les factures annuelles par douze.`,
   }
 }
 export function simulate(code, raw = {}) {
