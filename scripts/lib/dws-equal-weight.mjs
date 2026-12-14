@@ -17,15 +17,22 @@ export function dwsEqualWeight(record, identities) {
   const kind = fund.sourceAssetClass
   const excluded = p.excludedWeightPctByType
   const source = p.sourceWeightPctByType
-  if (fund.isin !== 'IE00BYQNZ507' || !['Mutual Fund','Equities'].includes(kind) ||
+  // The DWS parser keeps REIT securities in rows even when the issuer
+  // reports their aggregate separately from Equities. Do not count them twice.
+  const reit = 'Real Estate Investment Trust'
+  const hasReits = Object.hasOwn(source, reit)
+  const expected = new Set(['Cash', 'Future', kind, 'Equities'])
+  if (hasReits) expected.add(reit)
+  if (source.Equities <= 0 || (hasReits && source[reit] < 0) ||
+      fund.isin !== 'IE00BYQNZ507' || !['Mutual Fund','Equities'].includes(kind) ||
       !fund.sourceUrl.startsWith('https://download.dws.com/') || !fund.asOf || fund.asOf > p.asOf ||
       record.rows.some(r => r.isin === fund.isin) || !(fund.weightPct > 0) ||
       Object.keys(excluded).sort().join() !== ['Cash','Future',kind].sort().join() ||
-      Object.keys(source).sort().join() !== [...new Set(['Cash','Future',kind,'Equities'])].sort().join() ||
+      Object.keys(source).sort().join() !== [...expected].sort().join() ||
       excluded.Future !== 0 || source.Future !== 0 || !(excluded.Cash < 0) ||
       excluded.Cash !== source.Cash || excluded[kind] !== fund.weightPct ||
       (kind === 'Mutual Fund' && source[kind] !== fund.weightPct) ||
-      Math.abs(source.Equities - p.selectedWeightPct - (kind === 'Equities' ? fund.weightPct : 0)) > 1e-7) return ordinary
+      Math.abs(source.Equities + (source[reit] ?? 0) - p.selectedWeightPct - (kind === 'Equities' ? fund.weightPct : 0)) > 1e-7) return ordinary
   const companies = aggregateCompanies(record.rows, identities)
   const top = companies.slice(0, 10)
   const topWeight = top.reduce((s, row) => s + row.weightPct, 0)
