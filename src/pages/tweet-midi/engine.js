@@ -3,7 +3,7 @@ import { instrumentSearchText } from '../../data/asset-selection.js'
 import { anniversaryReferenceDate } from '../../lib/anniversary-reference.js'
 import { compatibleIndexReturns } from '../../lib/return-convention.js'
 import { convertPerformanceEntries, performanceCurrencies, performanceDisplayBasis } from './performanceCurrency.js'
-import { cumulativePerformance as cumulatePct, formatPerformancePct, performancePeriod } from './performanceFormat.js'
+import { cumulativePerformance as cumulatePct, formatPerformanceEntries, performancePeriod, performanceSubjects } from './performanceFormat.js'
 import { FORMATS, MODES, TODAY, SUBJECT_ALEATOIRE } from './constants.js'
 const unavailable = () => { throw new Error('Format dependency unavailable') }
 export function createFormatEngine({
@@ -429,20 +429,21 @@ function fmtEcart(pctA, pctB) {
 // obliger le lecteur à recomposer les lignes lui-même.
 
 // Même bloc pour tous les actifs, sans conclusion ni comparaison annexe.
-function buildPerformanceBlock(asset, returns) {
+let performanceSubject
+function buildPerformanceBlock({ asset, returns, annualLabels, totalLabel }) {
+  performanceSubject ??= performanceSubjects(MARKET_ASSETS.filter(a => performanceYears.get(a.id)?.length));
   return [
-    `📈 Performance ${dePhrase(asset.tweetPhrase)} ${performancePeriod(returns)} 👇`,
+    `📈 Performance ${dePhrase(performanceSubject(asset))} ${performancePeriod(returns)} 👇`,
     performanceDisplayBasis(asset, performanceBasis(asset.id)),
     "",
-    ...returns.map(({ year: annualYear, pct }) => `${pct >= 0 ? "🟢" : "🔴"} ${annualYear} : ${formatPerformancePct(pct)}`),
+    ...returns.map(({ year: annualYear, pct }, i) => `${pct >= 0 ? "🟢" : "🔴"} ${annualYear} : ${annualLabels[i]}`),
     "",
-    `Sur toute la période : ${formatPerformancePct(cumulatePct(returns))}`,
+    `Sur toute la période : ${totalLabel}`,
   ].join("\n");
 }
 
 function buildPerformanceDepuisText(item) {
-  const [{ asset, returns }] = getPerformanceEntries(item);
-  return buildPerformanceBlock(asset, returns);
+  return formatPerformanceEntries(getPerformanceEntries(item)).map(buildPerformanceBlock).join("\n\n");
 }
 
 // Both observations retain their own date and convention.
@@ -513,7 +514,7 @@ function getPerformanceCurrencies(item) {
 }
 
 function buildPerformanceDepuisComparatifText(item) {
-  return getPerformanceEntries(item).map(({ asset, returns }) => buildPerformanceBlock(asset, returns)).join("\n\n");
+  return buildPerformanceDepuisText(item);
 }
 
 function buildPouvoirAchatText(item) {

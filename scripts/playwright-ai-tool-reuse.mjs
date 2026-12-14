@@ -1,9 +1,9 @@
+import { performanceSubjectFor } from './performance-subject.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync} from 'node:fs'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {choose} from './card-selection.mjs'
-import {ASSETS as PERFORMANCE_ASSETS} from '../src/pages/tweet-midi/data/performanceHistory.js'
 import {qualifiedYearWindow} from '../src/pages/performance-rankings/selection-windows.js'
 import {ASSETS} from '../src/data/market-history.js'
 import {ALL_CATEGORIES,RANKING_ASSETS,ANNUAL_ASSETS} from '../src/pages/performance-rankings/data.js'
@@ -57,7 +57,7 @@ try{
    }
    if(route!=='calculateur-investissement'){
     await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
-    await page.waitForFunction(label=>document.querySelector('pre')?.textContent.includes(label),(route==='performance-depuis'?PERFORMANCE_ASSETS:ASSETS)[id].label)
+    await page.waitForFunction(label=>document.querySelector('pre')?.textContent.includes(label),route==='performance-depuis'?performanceSubjectFor(id):ASSETS[id].label)
     assert(!/NaN|undefined|\[à saisir\]/.test(await page.locator('pre').innerText()),`${route}/${id}`)
    }else{assert(!/NaN|undefined/.test(await page.locator('body').innerText()))}
    if(['nebius','saab-b','etfIE00B53SZB19','etfIE00B3RBWM25','etfIE00B4ND3602'].includes(id))await png(`${route}-${id}`)

@@ -717,7 +717,7 @@ async function testTweetMidi(page) {
   const performance = await page.locator('pre').innerText();
   // The final year advances every January with the collected December close.
   const lastSp500Year = getAnnualReturns('sp500', 2016).at(-1).year;
-  const minimal = performance.startsWith(`📈 Performance du S&P 500 de début 2016 à fin ${lastSp500Year} 👇\nTotal Return · USD · dividendes bruts réinvestis\n\n`)
+  const minimal = performance.startsWith(`📈 Performance du S&P 500 entre 2016 et ${lastSp500Year} 👇\nTotal Return · USD · dividendes bruts réinvestis\n\n`)
     && performance.split('\n').at(-1).startsWith('Sur toute la période : ')
     && !/💬|Livret A|Cours en dollars/u.test(performance)
     && (await page.getByRole('checkbox').count()) === 0;
