@@ -1,5 +1,6 @@
 """Collect issuer-embedded structured data for catalog shares; with optional validated application."""
 import argparse
+import re
 import copy
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
@@ -148,9 +149,11 @@ class Components(HTMLParser):
 
 
 def source_date(value, now):
+    if not re.fullmatch(r'[0-9]{8}',str(value)):
+        reject('Missing or malformed issuer economic date')
     parsed = dt.datetime.strptime(str(value), '%Y%m%d').date()
     if parsed > now.date() or (now.date() - parsed).days > 45:
-        reject('Missing, future or stale issuer snapshot')
+        reject(f'Missing, future or stale issuer snapshot: {parsed.isoformat()}, age {(now.date() - parsed).days} days')
     return parsed.isoformat()
 
 
@@ -356,13 +359,30 @@ def parse_share_with_dated_holdings(body, share, now, fetch=None):
     product and currency. No fallback after identity or financial disagreement.
     """
     try:
-        return parse_share(body, share, now)
+        primary = parse_share(body, share, now)
     except ValueError as error:
         if (str(error) != 'Signed allocation and holdings dates disagree'
                 or not isinstance(body, dict)
                 or share.get('sectorAllocationConvention') != 'signed-net-assets-reconciled-holdings'
                 or share.get('holdingsAssetClass') != 'Fixed Income'):
             raise
+    else:
+        # With field isolation, a date mismatch is recorded instead of raised.
+        failure = next((e for e in primary.get('collectionErrors', [])
+                        if e['field'] == 'sectors-primary' and e['reason'].split(';')[0]
+                        == 'Signed allocation and holdings dates disagree'), None)
+        if (not failure or share.get('holdingsAssetClass') != 'Fixed Income'
+                or share.get('sectorAllocationConvention') != 'signed-net-assets-reconciled-holdings'):
+            return primary
+        try:
+            return reconcile_dated_sectors(body, share, now, fetch)
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            failure['reason'] += f'; dated holdings failed: {error}'
+            return primary
+    return reconcile_dated_sectors(body, share, now, fetch)
+
+
+def reconcile_dated_sectors(body, share, now, fetch):
     components = body['componentsByNameMap']
     sector = components['exposureBreakdowns']['containersByNameMap']['sector']
     requested = sector['dataPointsByNameMap']['asOf']['value']
