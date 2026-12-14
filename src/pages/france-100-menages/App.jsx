@@ -1,3 +1,4 @@
+import extractUrls from 'twitter-text/dist/extractUrls.js'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
@@ -13,6 +14,7 @@ import { renderHouseholdImage, HOUSEHOLD_DESIGNS } from './image.js'
 import { fields, scenarios } from './scenarios.js'
 import { comparisons, metrics } from './comparisons.js'
 import { filename, archive, catalog, edition, needsReview } from './edition.js'
+import { containsSource } from './publication.js'
 import { renderPortrait } from './portrait.js'
 import './style.css'
 
@@ -149,8 +151,9 @@ export default function HouseholdApp() {
     data?.status,
   ])
   const tweet = state.draft ?? data?.text ?? ''
+  const sourceInDraft = containsSource(tweet) || extractUrls(tweet).length > 0
   const verify = state.draft != null && state.reviewed !== key
-  const locked = !data || !!revision || verify || !tweet.trim()
+  const locked = !data || !!revision || verify || sourceInDraft || !tweet.trim()
   const name = design === 'edition' ? data && filename(data) : 'france-100-menages-' + id + '-' + design
   const [rendered, setRendered] = useState({})
   const image = rendered.owner === data && rendered.design === design && !revision ? rendered : {}
@@ -183,6 +186,7 @@ export default function HouseholdApp() {
     navigate({ debut: null, fin: null, sujet: value })
   }
   async function copy() {
+    if (locked) return
     try {
       await copyPublicationText(tweet)
     } catch {
@@ -190,6 +194,7 @@ export default function HouseholdApp() {
     }
   }
   function exportJson() {
+    if (locked) return
     const payload = {
       ...old,
       schemaVersion: 2,
@@ -503,6 +508,9 @@ export default function HouseholdApp() {
                     </details>
                     <button onClick={() => update({ reviewed: key })}>J’ai vérifié mon texte</button>
                   </div>
+                )}
+                {sourceInDraft && (
+                  <p role="alert">Brouillon conservé. Retirez la référence du tweet pour copier ou exporter.</p>
                 )}
                 <label className="hh-tweet-label">
                   Texte modifiable
