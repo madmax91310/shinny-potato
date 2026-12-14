@@ -85,7 +85,19 @@ def parse_holdings(body, share, now):
            for w, kind in zip(weights, columns['assetClass'])):
         reject('Invalid holdings weights')
     if not 99 <= sum(weights) <= 101:
-        reject('Incomplete holdings portfolio')
+        from holdings_reconciliation import HoldingsPerimeterError
+        classes = {}
+        for kind, weight in zip(columns['assetClass'], weights):
+            if not isinstance(kind, str) or not kind or len(kind) > 80 or len(classes) > 64:
+                reject('Unqualified holdings class')
+            classes[kind] = classes.get(kind, 0) + weight
+        raise HoldingsPerimeterError('Incomplete holdings portfolio', {
+            'kind': 'signed-portfolio-outside-range', 'asOf': stamp,
+            'rowCount': size, 'signedWeightPct': math.fsum(weights),
+            'absoluteWeightPct': math.fsum(abs(w) for w in weights),
+            'negativeRows': sum(w < 0 for w in weights), 'byClassPct': classes,
+            'acceptedRangePct': [99, 101], 'financialDataQualified': False,
+            'normalizationApplied': False})
     asset_class = share.get('holdingsAssetClass', 'Equity')
     if asset_class not in ('Equity', 'Fixed Income'):
         reject('Unqualified holdings asset class')

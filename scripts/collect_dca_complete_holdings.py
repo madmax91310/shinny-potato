@@ -83,7 +83,7 @@ def collect_blackrock_complete(config,now,fetch=get_text,sleep=time.sleep):
     try:
         record,securities=parse_complete(body,config['isin'],url,now,config.get('fundAssetClass','Equity'))
     except HoldingsPerimeterError as error:
-        error.diagnostic.update(sourceUrl=url,sha256=digest,checkedAt=now.isoformat())
+        error.diagnostic.update(subjectIsin=config['isin'],sourceUrl=url,sha256=digest,checkedAt=now.isoformat())
         raise
     record['sha256']=digest
     if identity_proof:
@@ -345,7 +345,7 @@ def main():
         write_json_atomic(status_path,status)
     # Bounded proof in the ordinary producer artifact, including PR runs that
     # deliberately do not commit or publish their acquired observations.
-    observations={isin:{**{key:h[key] for key in ['weightBasis','accessAttempts','sourceAttempts','asOf','checkedAt','validatedAt','basis','scope','sourceUrl','sourceUrls','sha256','method','identitySourceUrl','identitySha256','identityAsOf','identityMethod','shareSourceUrl','shareAsOf','shareSha256','shareDiscoverySourceUrl','shareDiscoverySha256','shareDocumentAdvertisedAsOf','shareDocumentPublicationDate','shareCatalogueReferenceDate','shareSourceAttempts','settlementCashProof','qualifiedExcludedPositions','qualifiedIdentityPositions','sourcePartial','partialSourceProof','unvaluedPositions'] if key in h},
+    observations={isin:{**{key:h[key] for key in ['positionDateSource','sourceStructure','weightBasis','accessAttempts','sourceAttempts','asOf','checkedAt','validatedAt','basis','scope','sourceUrl','sourceUrls','sha256','method','identitySourceUrl','identitySha256','identityAsOf','identityMethod','shareSourceUrl','shareAsOf','shareSha256','shareDiscoverySourceUrl','shareDiscoverySha256','shareDocumentAdvertisedAsOf','shareDocumentPublicationDate','shareCatalogueReferenceDate','shareSourceAttempts','settlementCashProof','qualifiedExcludedPositions','qualifiedIdentityPositions','sourcePartial','partialSourceProof','unvaluedPositions'] if key in h},
         'economicSha256V1':economic_sha(isin,h),
         'priorEconomicSha256V1':economic_sha(isin,previous[isin]) if previous.get(isin,{}).get('rows') else None,
         'priorSourceSha256':previous.get(isin,{}).get('sha256'),
