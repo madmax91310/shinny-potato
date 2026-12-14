@@ -100,7 +100,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const availableCurrencies = supportsCurrency
     ? (runtime.engine.getPerformanceCurrencies?.(current) ?? []) : [];
   const effectiveCurrency = availableCurrencies.includes(performanceCurrency) ? performanceCurrency : 'native';
-  const publicationItem = useMemo(() => supportsCurrency
+  const baseItem = useMemo(() => supportsCurrency
     ? { ...current, currency: effectiveCurrency } : current, [current, effectiveCurrency, supportsCurrency]);
   const [copied, setCopied] = useState(false);
   const [imageState, setImageState] = useState('idle');
@@ -110,9 +110,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   // (tous formats)" sans que l'utilisateur l'ait choisi explicitement.
   const [niveauActuel, setNiveauActuel] = useState("");
   const [niveauActuelB, setNiveauActuelB] = useState("");
-  const renderPublicationImage = useCallback(() => runtime.images
-    ? runtime.images.render(publicationItem)
-    : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
   // Pouvoir d'achat : les 4 paramètres de sélection manuelle, propres à ce format (pas de sujet/
   // secondaire ici, cf. lib.js) — persistent d'une génération à l'autre comme le reste des contrôles
   // de l'app, y compris à travers un changement de format puis un retour à celui-ci.
@@ -226,6 +223,13 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const niveauActuelValide = !!observationA;
   const niveauActuelBValide = !!observationB;
   const records = useSelectedRecords(isAnniversaire ? [current.assetId, current.assetIdA, current.assetIdB] : [], runtime.records);
+  // Keep the text, preview and download on the same dated observations.
+  const publicationItem = useMemo(() => isAnniversaire && records.ready
+    ? { ...baseItem, anniversary: runtime.engine.buildAnniversaryPublication(baseItem, niveauActuel, niveauActuelB) }
+    : baseItem, [baseItem, isAnniversaire, records.ready, runtime.engine, niveauActuel, niveauActuelB]);
+  const renderPublicationImage = useCallback(() => runtime.images
+    ? runtime.images.render(publicationItem)
+    : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
   // Conserver le sélecteur de formats, même si le tirage initial propose un ETF.
   // Aucun rendu papier historique ne doit pouvoir sortir de cet atelier.
   if (studio || current.format === FORMATS.COMPARATIF_ETF) {

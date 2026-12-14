@@ -49,7 +49,7 @@ for (const item of [...singles, ...selected]) {
 // Saisies synthétiques sur les historiques figés.
 const pair = selected.find(i => i.assetIdA === 'bitcoin' && i.assetIdB === 'ethereum')
 const manual = buildTweetText(pair, { niveauActuel: '1', niveauActuelB: '5000' })
-assert.match(manual, /saisie manuelle/)
+assert.match(manual, /Saisie manuelle/)
 assert.ok(manual.indexOf('Ξ Ethereum') < manual.indexOf('₿ Bitcoin'))
 assert.match(manual, /points de pourcentage/)
 const incomplete = buildTweetText(pair, { niveauActuel: '-1' })
@@ -57,3 +57,36 @@ assert.match(incomplete, /à saisir/)
 assert.doesNotMatch(incomplete, /Écart/)
 assert.match(buildTweetText(singles[0], { niveauActuel: '0' }), /à saisir/)
 console.log(stats)
+
+// Ordre de sélection, égalité et deux baisses synthétiques sur les vrais niveaux de départ.
+const { default: engine } = await import('../src/pages/tweet-midi/engines/anniversaire.js')
+const choose = (subjectId, subjectIdB) => engine.pickForSelection({
+  format: FORMATS.ANNIVERSAIRE, mode: MODES.COMPARATIF, subjectId, subjectIdB, secondaryId: 1, history: [],
+}).item
+const reversed = choose('ethereum', 'bitcoin')
+assert.equal(reversed.assetIdA, 'ethereum')
+assert.equal(pair.assetIdA, 'bitcoin')
+const byId = Object.fromEntries(engine.buildAnniversaryPublication(reversed).rows.map(row => [row.asset.id, row]))
+const { ethereum: eth, bitcoin: btc } = byId
+for (const [left, right, first] of [[1, 1, 'ethereum'], [.5, .75, 'bitcoin'], [.75, .5, 'ethereum']]) {
+  const anniversary = engine.buildAnniversaryPublication(reversed, String(eth.hist * left), String(btc.hist * right))
+  const text = buildTweetText({ ...reversed, anniversary })
+  const [a, b] = anniversary.rows
+  assert.equal(a.asset.id, first)
+  assert.ok(text.startsWith(`⚖️ ${a.asset.label} et ${b.asset.label} sur un an`))
+  assert.ok(text.indexOf(a.asset.icon) < text.indexOf(b.asset.icon))
+  assert.doesNotMatch(text, /Aujourd’hui/)
+  assert.equal(text.match(/Saisie manuelle/g).length, 1)
+  if (left === right) assert.equal(text.match(/Stable/g).length, 2)
+  else assert.equal(text.match(/📉/g).length, 2)
+}
+const gold = choose('or', 'bitcoin')
+const mixed = engine.buildAnniversaryPublication(gold, '', '100')
+assert.deepEqual(mixed.rows.map(row => row.asset.id), ['or', 'bitcoin'])
+const mixedText = buildTweetText({ ...gold, anniversary: mixed })
+assert.match(mixedText, /Saisie manuelle/)
+assert.doesNotMatch(mixedText, /Aujourd’hui|Écart :/)
+if (mixed.rows[0].observation) {
+  assert.match(mixedText, /Moyenne de/)
+  assert.match(mixedText, /Dates de valorisation différentes/)
+}

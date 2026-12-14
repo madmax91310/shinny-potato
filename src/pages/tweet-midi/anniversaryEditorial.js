@@ -10,10 +10,6 @@ function level(asset, value) {
   return `${value.toLocaleString('fr-FR', { maximumFractionDigits: Math.min(20, digits) })} ${unit}`
 }
 
-function endpoint(observation) {
-  return observation?.manual ? 'Aujourd’hui (saisie manuelle)' : observation?.label
-}
-
 export function anniversaryResult(gain, ratio) {
   if (Math.abs(gain) < 0.05) return 'Stable à 0,1 % près'
   const trend = gain > 0 ? '📈' : '📉'
@@ -47,7 +43,7 @@ export function anniversaryText(asset, years, date, hist, observation, gain) {
     ...(asset.anniversaryVariant ? [asset.anniversaryVariant] : []),
     '',
     ...(observation ? [
-      `${endpoint(observation)} : ${level(asset, observation.value)}`,
+      `${observation.label} : ${level(asset, observation.value)}`,
       anniversaryResult(gain, observation.value / hist),
     ] : ['Niveau de comparaison à saisir.']),
     ...(asset.sourceCredit ? ['', asset.sourceCredit] : []),
@@ -57,14 +53,13 @@ export function anniversaryText(asset, years, date, hist, observation, gain) {
 export function anniversaryComparisonText(years, date, rows, note) {
   const [a, b] = rows
   const both = a.observation && b.observation
-  const shared = both && a.observation.asOf === b.observation.asOf && endpoint(a.observation) === endpoint(b.observation)
+  const shared = both && a.observation.asOf === b.observation.asOf && a.observation.label === b.observation.label
   const approx = rows.some(({ observation }) => observation?.asOf && observation.asOf.slice(5, 7) !== date.month)
   const lines = [
     `⚖️ ${a.asset.label} et ${b.asset.label} sur ${approx ? 'environ ' : ''}${duration(years)}`,
-    shared ? `${date.label[0].toUpperCase() + date.label.slice(1)} → ${endpoint(a.observation)}` : `Départ en ${date.label}`,
+    shared ? `${date.label[0].toUpperCase() + date.label.slice(1)} → ${a.observation.label}` : `Départ en ${date.label}`,
   ]
-  const ordered = both && !note && b.gain > a.gain ? [b, a] : rows
-  for (const { asset, observation, hist, gain } of ordered) {
+  for (const { asset, observation, hist, gain } of rows) {
     lines.push('', `${icon(asset)} ${asset.label}`)
     if (asset.anniversaryVariant) lines.push(asset.anniversaryVariant)
     const start = level(asset, hist)
@@ -73,7 +68,7 @@ export function anniversaryComparisonText(years, date, rows, note) {
       continue
     }
     const end = level(asset, observation.value)
-    lines.push(shared ? `${start} → ${end}` : `${start}\n${endpoint(observation)} : ${end}`, anniversaryResult(gain))
+    lines.push(shared ? `${start} → ${end}` : `${start}\n${observation.label} : ${end}`, anniversaryResult(gain))
   }
   if (note) lines.push('', `📌 ${note}`)
   else if (both) {
