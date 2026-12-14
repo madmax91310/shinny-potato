@@ -6,30 +6,31 @@
     "midday": [
       {
         "path": "/performance-depuis",
-        "note": ""
+        "schedule": "alternative"
       },
       {
         "path": "/presentations",
-        "note": ""
+        "schedule": "alternative"
       },
       {
         "path": "/france-100-menages",
-        "note": "",
-        "preferred": true
+        "schedule": "weekly"
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/tweets-factsheets",
-        "note": "Une semaine sur deux · semaine A"
+        "title": "Coulisses des indices",
+        "schedule": "A"
       },
       {
         "path": "/generateur-portefeuilles",
-        "note": "Une semaine sur deux · semaine B"
+        "schedule": "B"
       }
     ]
   },
@@ -40,31 +41,32 @@
     "midday": [
       {
         "path": "/classements-performances",
-        "note": ""
+        "title": "Classements de performances",
+        "schedule": "alternative"
       },
       {
         "path": "/fiche-lexique",
-        "note": "",
-        "preferred": true
+        "schedule": "weekly"
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/le-dca-de",
-        "note": "Au choix avec Le budget de…",
         "title": "Le DCA d’un abonné",
-        "href": "/le-dca-de?mode=dca"
+        "href": "/le-dca-de?mode=dca",
+        "schedule": "A"
       },
       {
         "path": "/le-budget-de",
-        "note": "À la place du DCA · selon tes publications"
+        "schedule": "B"
       }
     ],
-    "eveningNote": "DCA ou budget : choisis un seul format selon tes publications. Le budget peut aussi passer le vendredi soir."
+    "eveningNote": "DCA ou budget selon tes publications."
   },
   {
     "day": "Mercredi",
@@ -73,31 +75,32 @@
     "midday": [
       {
         "path": "/calculateur-investissement",
-        "note": ""
+        "schedule": "weekly"
       },
       {
         "path": "/france-100-menages",
-        "note": ""
-      },
-      {
-        "path": "/portefeuilles-publics",
-        "note": "",
-        "title": "Portefeuille de la semaine",
-        "preferred": true
+        "schedule": "alternative"
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/comparatif-courtiers",
-        "note": "Une semaine sur deux · semaine A"
+        "schedule": "A"
       },
       {
         "path": "/hey-grok",
-        "note": "Une semaine sur deux · semaine B"
+        "title": "Hey Grok",
+        "schedule": "B"
+      },
+      {
+        "path": "/fiches-etf",
+        "title": "Présentation ETF",
+        "schedule": "B"
       }
     ]
   },
@@ -108,35 +111,29 @@
     "midday": [
       {
         "path": "/classements-performances",
-        "note": "",
-        "preferred": true
-      },
-      {
-        "path": "/comparateur-indices",
-        "note": "",
-        "preferred": true
+        "title": "Classements de performances",
+        "schedule": "A"
       },
       {
         "path": "/calculateur-investissement",
-        "note": "",
-        "preferred": true
+        "schedule": "alternative"
       },
       {
         "path": "/performance-depuis",
-        "note": "",
-        "preferred": true
+        "schedule": "B"
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/banque-tweets",
-        "note": "Dans la Banque de tweets",
         "title": "Guide",
-        "href": "/banque-tweets?category=Guide%20ETF"
+        "href": "/banque-tweets?category=Guide%20ETF",
+        "schedule": "weekly"
       }
     ]
   },
@@ -147,26 +144,32 @@
     "midday": [
       {
         "path": "/fiches-etf",
-        "note": "Une semaine sur deux · semaine A",
-        "preferred": true
+        "title": "Présentation ETF",
+        "schedule": "A"
       },
       {
-        "path": "/comparatif-etf",
-        "note": "Une semaine sur deux · semaine B",
-        "preferred": true
+        "path": "/classements-performances",
+        "title": "Classements de performances",
+        "schedule": "B"
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/le-budget-de",
-        "note": "À la place de ton tweet personnel · selon tes publications"
+        "schedule": "alternative",
+        "skipIfBudgetPublishedOn": "Mardi"
       }
     ],
-    "eveningNote": "Ton tweet personnel ou Le budget de… si tu ne l’as pas publié mardi."
+    "eveningNote": "Budget seulement si non publié mardi.",
+    "eveningReminder": {
+      "title": "Tweet personnel",
+      "schedule": "weekly"
+    }
   },
   {
     "day": "Samedi",
@@ -175,13 +178,19 @@
     "midday": [
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
-    "middayPreferred": true,
-    "middayNote": "Ton bilan de la semaine",
     "evening": [],
-    "eveningNote": "Quote de ton bilan"
+    "middayReminder": {
+      "title": "Bilan de la semaine",
+      "schedule": "weekly"
+    },
+    "eveningReminder": {
+      "title": "Citation du bilan",
+      "schedule": "weekly"
+    }
   },
   {
     "day": "Dimanche",
@@ -190,36 +199,42 @@
     "midday": [
       {
         "path": "/portefeuilles-investisseurs",
-        "note": "",
-        "preferred": true
+        "title": "Investisseur connu",
+        "schedule": "weekly"
       },
       {
         "path": "/il-y-a-x-ans",
-        "note": ""
+        "schedule": "alternative",
+        "skipIfPlannedEvening": true
       },
       {
         "path": "/idees-classements",
-        "note": ""
+        "title": "Idées de classements",
+        "schedule": "alternative"
       }
     ],
     "evening": [
       {
         "path": "/banque-tweets",
-        "note": "Dans la Banque de tweets",
         "title": "Question du dimanche",
-        "href": "/banque-tweets?category=Question%20dimanche"
+        "href": "/banque-tweets?category=Question%20dimanche",
+        "schedule": "weekly"
       },
       {
         "path": "/fiches-pratiques",
-        "note": "En rotation · une fois sur trois"
+        "schedule": "rotation",
+        "offset": 0
       },
       {
         "path": "/faits-marquants-marches",
-        "note": "En rotation · une fois sur trois"
+        "title": "Faits marquants des marchés",
+        "schedule": "rotation",
+        "offset": 1
       },
       {
         "path": "/il-y-a-x-ans",
-        "note": "En rotation · une fois sur trois"
+        "schedule": "rotation",
+        "offset": 2
       }
     ]
   }

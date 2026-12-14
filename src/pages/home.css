@@ -77,11 +77,46 @@
 }
 @media(prefers-reduced-motion:reduce) { .home-tool-entry { transition:none; } }
 
-/* Selections are scoped to calendar entries; tool pages and evenings keep their colors. */
-.home-calendar .home-tool-entry--midday-selected { background:#dcfce7; border-color:#15803d; }
-.home-calendar .home-tool-entry--midday-selected:hover { background:#bbf7d0; border-color:#166534; }
-.home-calendar .home-tool-entry--midday-selected .workspace-tool-card { color:#14532d; }
-.home-calendar .home-tool-entry--midday-selected .workspace-publication-day { color:#166534; }
-.home-midday-badge { display:block; width:fit-content; margin-top:5px; color:#14532d; font-size:11px; font-weight:750; line-height:1.5; }
-.home-midday-note--selected { padding:10px 12px; border:1px solid #15803d; border-radius:10px; background:#dcfce7; color:#14532d; }
-.home-midday-note--selected .home-midday-badge { margin:0 0 3px; }
+.home-week, .home-week > div { display:flex; align-items:center; gap:6px; }
+.home-week { flex-wrap:wrap; justify-content:space-between; }
+.home-week h2 { margin:0; font-size:clamp(16px,3.8vw,22px); font-weight:750; }
+.home-week button { min-width:44px; min-height:44px; padding:0 12px; border:1px solid #abc5f8; border-radius:10px; background:white; color:#1948b6; font-size:15px; font-weight:650; cursor:pointer; }
+.home-week button:hover { background:#dce9ff; }
+.home-calendar-intro strong { color:#14532d; }
+.home-calendar .home-planned { background:#bbf7d0; border-color:#15803d; }
+.home-calendar .home-planned:hover { background:#a4efbf; border-color:#166534; }
+.home-calendar .home-planned :is(.workspace-tool-card,.workspace-publication-day,.home-favorite), .home-reminder { color:#104529; }
+.home-planned .workspace-publication-day { font-weight:750; }
+.home-reminder { padding:10px; font-size:14px; font-weight:650; }
+.home-day[data-selected=false] { display:none; }
+.home-calendar .workspace-tool-grid:empty { display:none; }
+@media(max-width:699px) {
+ .home-week { justify-content:center; }
+ .home-days b { display:block; font-size:14px; }
+ .home-days button { padding-bottom:10px; }
+ .home-period + .home-period { margin-top:12px; padding-top:10px; }
+ .home-day-band { margin-bottom:8px; }
+}
+@media(min-width:1050px) {
+ .workspace.workspace--home:has(.home-calendar) .workspace-body { max-width:1500px; }
+ .home-week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+ .home-week-grid .home-day[data-day] { display:grid; grid-row:span 3; grid-template-rows:subgrid; padding:6px; border-radius:10px; }
+ .home-day[data-selected=true] { border-color:#2458d3; }
+ .home-day-band,.home-calendar .workspace-tool-icon { display:none; }
+ .home-days { margin-bottom:6px; }
+ .home-days button { font-size:14px; }
+ .home-period + .home-period { margin:0; padding-top:6px; }
+ .home-period h3 { margin:0 0 5px; }
+ .home-period .home-day-note { padding:2px 0; font-size:12px; line-height:1.35; }
+ .home-calendar .workspace-tool-grid { grid-template-columns:1fr; gap:5px; }
+ .home-calendar .home-tool-entry { border-radius:8px; box-shadow:none; border-width:1px; }
+ .home-calendar .home-tool-entry:not(.home-planned) { background:#f7f9ff; border-color:#c3d3ee; }
+ .home-calendar .workspace-tool-card,.home-reminder { min-height:60px; padding:7px; font-size:13px; }
+ .home-calendar .workspace-publication-day { margin-top:5px; padding-right:22px; font-size:12px; }
+ .home-calendar .home-favorite { width:28px; height:28px; top:auto; bottom:0; }
+}
+.home-today-text { display:none; }
+@media(min-width:1050px) {
+ .home-today { display:block; font-size:11px; }
+ .home-today-text { display:inline; }
+}
