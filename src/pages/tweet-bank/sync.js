@@ -110,7 +110,11 @@ export async function connect({name,secret,account,backup,create=false}) {
       const mine=before.pending && before.pending===remote.operation
       const ancestor=mine ? remote.base : before.base
       const deleted=[...new Set([...before.tombstones,...remote.deleted])]
-      const merged=merge(ancestor,before.value,remote.base,before.revision ? [] : deleted)
+      // A disconnected device may have missed both creation and deletion of a
+      // record. Flag newly learned deletions even when it has an older revision.
+      const known=new Set(before.deleted)
+      const unseen=before.revision ? remote.deleted.filter(key=>!known.has(key)) : deleted
+      const merged=merge(ancestor,before.value,remote.base,unseen)
       merged.tombstones=[...new Set([...deleted,...merged.tombstones])]
       if (merged.conflicts.length) {
         await locked(async()=>{

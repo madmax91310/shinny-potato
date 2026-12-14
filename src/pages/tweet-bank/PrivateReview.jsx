@@ -77,7 +77,14 @@ export default function PrivateReview({profile,status,items,reserve,archives,rep
     finally {wait(false)}
   }
   function apply() {
-    const next=importReview(plan,items,reserve)
+    // The other device may have finished importing while this preview was open.
+    const current=planReview({schema:'private-review-1',items:plan.map(p=>p.row)},items,reserve,archives)
+    if(current.some((p,i)=>p.kind!==plan[i].kind)){
+      show(current)
+      report('Profil modifié depuis l’aperçu. Vérifiez les nouveaux compteurs avant de confirmer.')
+      return
+    }
+    const next=importReview(current,items,reserve)
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([profile.exportRaw()],{type:'application/json'}))
     a.download='avant-import-'+Date.now()+'.json'
