@@ -7395,18 +7395,6 @@
         },
         {
           "ticker": "XDWM",
-          "mic": "XLON",
-          "exchange": "London Stock Exchange",
-          "currency": "USD",
-          "symbol": "XDWM.L",
-          "excerpt": "IE00BM67HS53 | London Stock Exchange | XDWM LN | USD | XDWM.L",
-          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-14",
-          "sha256": "70663f7ea93c3e8c2927ae939e87a74b488875f6b641682382374bc470e4d131",
-          "evidenceId": "IE00BM67HS53-XLON-XDWM-USD"
-        },
-        {
-          "ticker": "XDWM",
           "mic": "ETFP",
           "exchange": "Borsa Italiana",
           "currency": "EUR",
@@ -7416,6 +7404,18 @@
           "checkedAt": "2026-12-14",
           "sha256": "70663f7ea93c3e8c2927ae939e87a74b488875f6b641682382374bc470e4d131",
           "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR"
+        },
+        {
+          "ticker": "XDWM",
+          "mic": "XLON",
+          "exchange": "London Stock Exchange",
+          "currency": "USD",
+          "symbol": "XDWM.L",
+          "excerpt": "IE00BM67HS53 | London Stock Exchange | XDWM LN | USD | XDWM.L",
+          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-14",
+          "sha256": "70663f7ea93c3e8c2927ae939e87a74b488875f6b641682382374bc470e4d131",
+          "evidenceId": "IE00BM67HS53-XLON-XDWM-USD"
         },
         {
           "ticker": "XSMW",
