@@ -42,8 +42,8 @@ export function reading(sheet, holdings, countries, sectors, weight) {
     const japan = named('Japon')
     const amount = `Sur 100 € répartis comme le World, la part de la première ligne (${line}) s’élève à ${first[1].toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €.`
     if (japan && first[1] > japan + .2 && first[0] === 'APPLE') return {
-      hook: `J’ai cherché le Japon dans le MSCI World. Pour vous donner une idée de sa place, une seule ligne pèse davantage, celle de ${line}.`,
-      detail: amount, closing: `Quand vous lisez la ligne Japon, pensez à toutes les entreprises qu’elle regroupe. Il suffit pourtant d’un seul titre américain pour la dépasser.`,
+      hook: `En comparant les premières lignes du MSCI World au poids des pays, j’ai remarqué que ${line} pèse plus que toutes les valeurs japonaises réunies.`,
+      detail: amount, closing: `Et si vous voulez savoir quelle part des ventes de ces entreprises se fait au Japon, il faudra ouvrir leurs comptes. Le drapeau indique où MSCI les classe.`,
     }
     return { detail: amount }
   }

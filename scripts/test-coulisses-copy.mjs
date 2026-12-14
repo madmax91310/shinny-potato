@@ -81,8 +81,11 @@ for (const patch of [
   assert.doesNotMatch(fallback, /Saviez-vous que TSMC|1 000 €|à elle seule|plus de la moitié/)
 }
 const japan = [['Japon', 6], ['États-Unis', 94]]
+const worldLead = render('world', { holdings: [['APPLE', 7], ['B', 1]], countries: japan })
+assert.match(worldLead, /Apple pèse plus que toutes les valeurs japonaises réunies/)
+assert.doesNotMatch(worldLead, /de Apple/)
 for (const rows of [[['APPLE', 6.01], ['B', 1]], [['APPLE', 4], ['B', 8]], [['APPLE', 5], ['B', 1]]])
-  assert.doesNotMatch(render('world', { holdings: rows, countries: japan }), /devant toutes les valeurs japonaises|une seule ligne pèse davantage/)
+  assert.doesNotMatch(render('world', { holdings: rows, countries: japan }), /toutes les valeurs japonaises|une seule ligne pèse davantage/)
 const communication = 'msci-world-communication-services'
 assert.match(render(communication, { holdings: [['ALPHABET A', 9.2], ['ALPHABET C', 5.3]] }), /14,50 %/)
 assert.doesNotMatch(render(communication, { holdings: [['ALPHABET C', 5.3]] }), /additionné/)
