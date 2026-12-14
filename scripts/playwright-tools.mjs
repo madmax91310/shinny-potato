@@ -834,7 +834,7 @@ async function testTweetBank(page) {
   await page.locator(`[data-tweet-id="${markedId}"]`).getByRole("button", {name:"Effacer la date", exact:true}).click();
   let ok = Number(totalBefore) === TWEETS.length && Number(cooldownCount) === before + 1 && badge === 1;
   const datedCard = page.locator('[data-tweet-id="43"]');
-  const copyButton = datedCard.getByRole('button', {name:'📋 Copier', exact:true});
+  const copyButton = datedCard.getByRole('button', {name:'Copier pour publication', exact:true});
   ok &&= await copyButton.isDisabled();
   const referenceDate = await page.evaluate(() => new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date()));
   await datedCard.locator('.tb-tweet-text').fill('Mon bilan actualisé : 79 000 € de patrimoine.');
@@ -847,9 +847,9 @@ async function testTweetBank(page) {
   await page.reload({waitUntil:'networkidle'});
   const savedCard = page.locator('[data-tweet-id="43"]');
   ok &&= (await savedCard.locator('.tb-tweet-text').inputValue()) === 'Mon bilan actualisé : 79 000 € de patrimoine.';
-  ok &&= await savedCard.getByRole('button', {name:'📋 Copier',exact:true}).isEnabled();
+  ok &&= await savedCard.getByRole('button', {name:'Copier pour publication',exact:true}).isEnabled();
   await savedCard.locator('.tb-tweet-text').fill('Mon bilan modifié après vérification.');
-  ok &&= await savedCard.getByRole('button', {name:'📋 Copier',exact:true}).isDisabled();
+  ok &&= await savedCard.getByRole('button', {name:'Copier pour publication',exact:true}).isDisabled();
   await savedCard.getByRole('button', {name:'Revenir au texte archivé'}).click();
   await page.getByRole('button', {name:'Pédagogie',exact:true}).click();
   const cards = page.locator('.tb-tweet');
@@ -863,7 +863,7 @@ async function testTweetBank(page) {
     const actual=await card.locator('.tb-tweet-text').inputValue();
     const item=pedagogy.find(item=>item.text===actual);
     ok &&= Boolean(item?.sources?.length) && (await card.locator('.tb-sources a').count()) === item.sources.length;
-    const copy = card.getByRole('button', {name:'📋 Copier', exact:true});
+    const copy = card.getByRole('button', {name:'Copier pour publication', exact:true});
     // A personal account may be classified as educational and still require an update.
     if (!contentValidity(item, undefined, referenceDate).ready) {
       ok &&= await copy.isDisabled() && await card.locator('.tb-review').isVisible();

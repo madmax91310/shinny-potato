@@ -1,7 +1,8 @@
+import { copyPayload, matchesReference, resumeVersion } from './versions.js'
 import BankChoice from './BankChoice.jsx'
 import { forwardRef, lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { notifyPublication } from '../../design-system/publicationActions.js'
-import { contentValidity, renderBankCopy, bankToday, reviewPolicy } from './validity.js'
+import { contentValidity, reviews, bankToday, reviewPolicy } from './validity.js'
 import { GOLD_CATEGORIES, COOLDOWN_DAYS } from './data.js'
 import { categoryLabel, publicationBadge, todayStr, isInCooldown } from './lib.js'
 import { tools,metric,matchesView } from './selection.js'
@@ -72,20 +73,40 @@ const TweetText = forwardRef(function TweetText({ text, onChange, readOnly }, re
 
 function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, lastPublished, onMarkToday, onSetDate, onClearDate, today }) {
   const textareaRef = useRef(null)
-  const [manualCopy, setManualCopy] = useState('')
-  const [copyLabel, setCopyLabel] = useState('📋 Copier')
+  const [manualCopy, setManualCopy] = useState(null)
+  const [view, setView] = useState('current')
+  const review = reviews.get(tweet.id)
+  const [reference, setReference] = useState(null)
+  useLayoutEffect(() => {
+    if (!review) return
+    let active = true
+    matchesReference(tweet.text, review.hash).catch(() => false).then(matches => {
+      if (active) setReference({ text:tweet.text, matches })
+    })
+    return () => { active = false }
+  }, [review, tweet.text])
+  const matches = !review || (reference?.text === tweet.text ? reference.matches : null)
+  const saved = draft?.savedVersions ?? []
+  const personal = draft?.text !== undefined
+  const preview = view !== 'current'
+  const version = view === 'original' ? null : view === 'proposal' ? { text:review.proposal }
+    : preview ? saved[view] : draft
+  const [acknowledged, setAcknowledged] = useState(null)
+  const blocked = view === 'proposal' || matches !== true && acknowledged !== tweet.text
+  const choose = next => { setManualCopy(null); setView(next) }
   const badge = publicationBadge(familyDate, today)
   const isQuestion = tweet.category === 'Question dimanche'
   const resting = isInCooldown(familyDate, today)
-  const validity = contentValidity(tweet, draft, today)
-  const text = draft?.text ?? tweet.text
+  const validity = contentValidity(tweet, version, today)
+  const text = version?.text ?? tweet.text
   const changeMeta = patch => tweet.recovered ? onLocalChange(tweet,patch) : onDraftChange(tweet.id,{...draft,...patch})
   const updateDraft = patch => onDraftChange(tweet.id, { ...draft, first:false, text, ...patch, checkedAt: null, verifiedText: null, verifiedAsOf: null })
 
-  async function handleCopy(override, original = false) {
-    if (isInCooldown(familyDate)) return
-    if (!tweet.recovered && !contentValidity(tweet, original ? null : draft).ready) return
-    const copyText = tweet.recovered ? tweet.text : override ?? renderBankCopy(tweet, draft)
+  async function handleCopy(publish = false, hook) {
+    const payload = copyPayload({tweet, version, familyDate, blocked}, publish)
+    if (!payload) return
+    const copyText = hook ?? payload
+    setManualCopy(null)
     let copied = false
     if (navigator.clipboard?.writeText) {
       try {
@@ -104,14 +125,10 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
     }
     if (!copied) copied = fallbackCopy(copyText)
     if (copied) {
-      notifyPublication('Texte copié.')
-      setCopyLabel('✅ Copié')
-      setTimeout(() => setCopyLabel('📋 Copier'), 1500)
+      notifyPublication(publish ? 'Texte copié.' : 'Brouillon copié')
     } else {
       notifyPublication('Copie indisponible. Sélectionne le texte pour le copier.', 'error')
-      setManualCopy(copyText)
-      setCopyLabel('Copie manuelle disponible')
-      setTimeout(() => setCopyLabel('📋 Copier'), 2200)
+      setManualCopy({ copyText, text, view, publish })
     }
   }
 
@@ -167,12 +184,26 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
       {tweet.recovered && <p>Copie de travail uniquement · en attente de validation. Enregistrez le lot pour conserver favoris et classement.</p>}
       {tweet.title && <h2 className="tb-story-title">{tweet.title}</h2>}
       {tweet.alternativeHook && <p className="tb-story-length">Post long sur X · compte autorisant plus de 280 caractères requis · {Array.from(text).length.toLocaleString('fr-FR')} caractères · {tweet.angle}</p>}
-      {draft?.text !== undefined && draft.text !== tweet.text && <details className="tb-history">
-        <summary>Original archivé</summary><p className="tb-original">{tweet.text}</p>
-        <Button type="button" disabled={resting || !contentValidity(tweet,null,today).ready} onClick={()=>handleCopy(tweet.text,true)}>Copier l’original</Button>
-      </details>}
-      {draft?.text !== undefined && draft.text !== tweet.text && <b>Actualisation locale</b>}
-      <TweetText readOnly={tweet.recovered} ref={textareaRef} text={text} onChange={value => updateDraft({ text: value })} />
+      {review && <div>
+        {review.reserve && <p>À vérifier · {review.reserve}</p>}
+        {matches === false && <strong role="alert">Référence modifiée ou empreinte indisponible. Relecture nécessaire avant publication.</strong>}
+        {matches === null && 'Contrôle de la référence…'}
+        {matches === false && <label><input type="checkbox" checked={acknowledged === tweet.text}
+          onChange={event => setAcknowledged(event.target.checked ? tweet.text : null)} /> J’ai relu la nouvelle référence.</label>}
+      </div>}
+      {!isQuestion && !tweet.recovered && (personal || review?.proposal) && <div className="tb-tweet-actions" role="group" aria-label="Texte affiché">
+        <Button type="button" aria-pressed={!personal ? !preview : view === 'original'} onClick={() => choose(personal ? 'original' : 'current')}>Original</Button>
+        {review?.proposal && matches && <Button type="button" aria-pressed={view === 'proposal'} onClick={() => choose('proposal')}>Proposition</Button>}
+        {personal && <Button type="button" aria-pressed={!preview} onClick={() => choose('current')}>Mon brouillon</Button>}
+        {saved.map((_, i) => <Button type="button" key={i} aria-pressed={view === i} onClick={() => choose(i)}>Brouillon conservé {i+1}</Button>)}
+      </div>}
+      {view === 'proposal' && <p>{review.reason} Pour publier, reprends la proposition puis vérifie son texte et sa date.</p>}
+      {review?.references?.length > 0 && <details className="tb-history"><summary>Contrôles du 14/12/2026</summary>{review.references.map(ref => <p key={ref}>{ref.startsWith('https:') ? <a href={ref} target="_blank" rel="noreferrer">{new URL(ref).hostname} ↗ </a> : ref}</p>)}</details>}
+      <TweetText readOnly={tweet.recovered || preview} ref={textareaRef} text={text} onChange={value => updateDraft({ text: value })} />
+      {preview && <Button type="button" variant="secondary" onClick={() => {
+        onDraftChange(tweet.id, resumeVersion(draft, text))
+        choose('current')
+      }}>Reprendre pour modifier{personal ? ' · conserver le brouillon actuel' : ''}</Button>}
       {isQuestion && <Suspense fallback={<p>Comptage des caractères…</p>}><QuestionCounter text={text} /></Suspense>}
       {isQuestion && draft && <Button type="button" variant="ghost" onClick={() => onDraftChange(tweet.id, tweet.personal ? { ...draft, text: tweet.text } : null)}>Revenir au texte {tweet.personal ? 'initial' : 'fourni'}</Button>}
       {tweet.image && <figure className="tb-tweet-image">
@@ -181,18 +212,18 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
         </a>
         <figcaption>{tweet.image.note && <p>{tweet.image.note}</p>}<a href={`${import.meta.env.BASE_URL}${tweet.image.src}`} download={tweet.image.filename}>Télécharger l’image PNG</a></figcaption>
       </figure>}
-      {!tweet.recovered && !isQuestion && (!validity.ready || draft?.text !== undefined) && <div className="tb-review">
+      {!tweet.recovered && !isQuestion && !preview && (!validity.ready || draft?.text !== undefined) && <div className="tb-review">
         <p>{reviewPolicy(tweet).kind === 'personal' ? 'Actualise ton bilan ou replace-le explicitement dans sa période d’origine.' : 'Vérifie les chiffres, la période, les hypothèses et les sources avant de réutiliser ce texte.'}</p>
         <label>Date de référence <input type="date" value={draft?.asOf ?? ''} max={today} onInput={event => updateDraft({ asOf: event.currentTarget.value })} /></label>
         <Button type="button" variant="secondary" onClick={() => updateDraft({ asOf: today })}>Utiliser la date d’aujourd’hui</Button>
-        <label><input type="checkbox" checked={validity.ready && Boolean(draft?.checkedAt)} disabled={!draft?.asOf || !text.trim() || draft.asOf > bankToday()} onChange={event => onDraftChange(tweet.id, { ...draft, text, checkedAt: event.target.checked ? bankToday() : null, verifiedText: event.target.checked ? text : null, verifiedAsOf: event.target.checked ? draft.asOf : null })} /> J’ai vérifié ce texte et sa date de référence.</label>
-        <small>{tweet.timeline ? 'Les preuves et la date de relecture restent séparées du récit copié.' : 'La date de référence sera ajoutée au texte copié. Les bilans et chiffres de marché sont à revérifier le jour de leur réutilisation.'}</small>
-        {draft?.text !== undefined && <Button type="button" variant="ghost" onClick={() => onDraftChange(tweet.id, draft.favorite || draft.topic || draft.subtopic ? {favorite:draft.favorite,topic:draft.topic,subtopic:draft.subtopic} : null)}>Revenir au texte archivé</Button>}
+        <label><input type="checkbox" checked={validity.ready && Boolean(draft?.checkedAt)} disabled={review?.holdOriginal && text === tweet.text || !draft?.asOf || !text.trim() || draft.asOf > bankToday()} onChange={event => onDraftChange(tweet.id, { ...draft, text, checkedAt: event.target.checked ? bankToday() : null, verifiedText: event.target.checked ? text : null, verifiedAsOf: event.target.checked ? draft.asOf : null })} /> J’ai vérifié ce texte et sa date de référence.</label>
+        <small>{tweet.timeline ? 'Les preuves et la date de relecture restent séparées du récit copié.' : 'La date de référence sera ajoutée à la copie pour publication. Les bilans et chiffres de marché sont à revérifier le jour de leur réutilisation.'}</small>
+        {personal && draft.text !== tweet.text && <Button type="button" variant="ghost" onClick={() => onDraftChange(tweet.id, resumeVersion(draft, tweet.text))}>Revenir au texte archivé</Button>}
       </div>}
       {tweet.alternativeHook && <details className="tb-sources">
         <summary>Accroche alternative</summary>
         <p>{tweet.alternativeHook}</p>
-        <Button type="button" variant="secondary" disabled={!validity.ready || resting} onClick={() => handleCopy(tweet.alternativeHook)}>Copier l’accroche alternative</Button>
+        <Button type="button" variant="secondary" disabled={!validity.ready || resting} onClick={() => handleCopy(false, tweet.alternativeHook)}>Copier l’accroche alternative</Button>
       </details>}
       {tweet.timeline && <details className="tb-sources tb-evidence">
         <summary>Dossier de preuves et limites</summary>
@@ -210,17 +241,18 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
         </li>)}</ul>
       </details>}
 
-      {resting && <p role="status">Ce sujet est encore au repos. La copie sera disponible après {COOLDOWN_DAYS} jours depuis sa dernière publication.</p>}
-      {manualCopy && !resting && <label>Texte complet à copier <textarea aria-label="Copie manuelle avec date de référence" value={manualCopy} readOnly rows={6} onFocus={event => event.target.select()} /></label>}
+      {resting && <p role="status">Ce sujet est encore au repos. La copie pour publication sera disponible après {COOLDOWN_DAYS} jours depuis sa dernière publication.</p>}
+      {manualCopy && manualCopy.text === text && manualCopy.view === view &&
+        (!manualCopy.publish || (!blocked && validity.ready && !resting && manualCopy.copyText === copyPayload({tweet, version, familyDate}, true))) &&
+        <label>Texte complet à copier <textarea aria-label="Copie manuelle" value={manualCopy.copyText} readOnly rows={6} onFocus={event => event.target.select()} /></label>}
       <div className="tb-tweet-actions">
-        <Button type="button" title={draft?.text && draft.text !== tweet.text ? 'Copier l’actualisation' : 'Copier le texte'} onClick={() => handleCopy()} disabled={(!tweet.recovered && !validity.ready) || resting}>
-          {tweet.recovered && copyLabel === '📋 Copier' ? 'Copier l’original pour relecture' : copyLabel}
-        </Button>
+        <Button type="button" variant="secondary" onClick={() => handleCopy()} disabled={!text.trim()}>Copier le brouillon</Button>
+        <Button type="button" onClick={() => handleCopy(true)} disabled={blocked || !validity.ready || resting}>Copier pour publication</Button>
         {!tweet.recovered && <>
-        {isQuestion ? <label className="tb-published"><input type="checkbox" checked={Boolean(lastPublished)} onChange={event => event.target.checked ? onMarkToday(tweet.id) : onClearDate(tweet.id)} /> Publié</label> : <Button type="button" variant="secondary" disabled={!validity.ready} onClick={() => onMarkToday(tweet.id)}>
+        {isQuestion ? <label className="tb-published"><input type="checkbox" checked={Boolean(lastPublished)} onChange={event => event.target.checked ? onMarkToday(tweet.id) : onClearDate(tweet.id)} /> Publié</label> : <Button type="button" variant="secondary" disabled={blocked || !validity.ready} onClick={() => onMarkToday(tweet.id)}>
           Marquer publié aujourd'hui
         </Button>}
-        {isQuestion && lastPublished && badge?.status === 'available' && <Button type="button" variant="secondary" disabled={!validity.ready} onClick={() => onMarkToday(tweet.id)}>Marquer republié aujourd’hui</Button>}
+        {isQuestion && lastPublished && badge?.status === 'available' && <Button type="button" variant="secondary" disabled={blocked || !validity.ready} onClick={() => onMarkToday(tweet.id)}>Marquer republié aujourd’hui</Button>}
         <input
           type="date"
           className="tb-date-input"

@@ -1,6 +1,9 @@
+import editorial from './editorial.json' with { type:'json' }
 import { ETF_GUIDES } from './etf-guides.js'
 import { MARKET_STORIES } from './market-stories.js'
 import { AUTOMATED_ETF } from '../../data/automated-etf.js'
+export const reviews = new Map(editorial.map(row => [row.id, row]))
+
 // Explicit editorial review: an archive month is never treated as a data snapshot.
 // Product guides also carry the registry's own control dates: the oldest control among the
 // shares cited in the text bounds the validity, never the hand-written review date alone (18/10/2026).
@@ -96,7 +99,9 @@ export function contentValidity(tweet, draft, today = bankToday()) {
   const policy = reviewPolicy(tweet)
   if (tweet.category === 'Question dimanche') return { ready: Boolean((draft?.text ?? tweet.text).trim()), label: (draft?.text ?? tweet.text).trim() ? 'Question prête à personnaliser' : 'Texte vide' }
   const edited = draft?.text !== undefined && draft.text !== tweet.text
-  if (draft?.text !== undefined && !draft.text.trim()) return { ready: false, label: 'Texte vide' }
+  if (!(draft?.text ?? tweet.text).trim()) return { ready: false, label: 'Texte vide' }
+  const review = reviews.get(tweet.id)
+  if (!edited && review?.holdOriginal) return { ready:false, label:'À confirmer · actualise le texte avant validation' }
   if (!edited && !draft?.checkedAt && policy.kind === 'historical' && policy.checkedAt <= today) return { ready: true, label: `Récit historique relu le ${policy.checkedAt} · pilote, ton à valider` }
   if (!edited && !draft?.checkedAt && policy.kind === 'general') return { ready: true, label: 'Texte général' }
   if (!edited && !draft?.checkedAt && policy.kind === 'reviewed' && age(policy.checkedAt, today) >= 0 && age(policy.checkedAt, today) <= policy.maxAge) return { ready: true, label: policy.evidence ? `Relu le ${policy.reviewedAt} · données contrôlées le ${policy.evidence}` : `Relu le ${policy.checkedAt}` }
