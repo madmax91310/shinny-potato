@@ -1,3 +1,4 @@
+import { isDetailedCase } from './publicationFormat.js'
 import Button from '../../design-system/Button'
 import { buildBudgetLedger, buildBudgetText } from './lib.js'
 import { budgetFinancialReference, staleBudgetText } from './completion.js'
@@ -9,6 +10,7 @@ export default function BudgetTextEditor({ record, setRecord, approved, setAppro
   const catalogue = prepared && edited ? buildBudgetText(profile) : null
   return (
     <section className="dca-simple-card dca-text-card">
+      {prepared && isDetailedCase(profile) && <small>Cas adapté</small>}
       <label htmlFor="budget-draft">{story && stale ? 'Brouillon à relire' : 'Texte prêt à publier'}</label><textarea id="budget-draft" maxLength={20000} value={text} onChange={e => { setApproved(false); setRecord({ ...record, text: e.target.value, edited: true, ...(story && stale && { reviewPending: true }) }) }}/>
       {Array.isArray(record.textCorrections) && record.textCorrections.length > 0 && <details className="dca-note" open>
         <summary>Montants corrigés dans votre texte</summary>
