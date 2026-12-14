@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
-import { ASSETS, ASSET_ORDER, LATEST_YM, getAssetMinDate } from '../src/data/calculator-history.js'
+import { ASSETS, ASSET_ORDER, LATEST_YM, MONTHS_FULL, getAssetMinDate } from '../src/data/calculator-history.js'
 import FX from '../src/data/monthly-fx.json' with { type: 'json' }
 import { qualifyHistoryWindow } from '../src/data/history-window-quality.js'
 import { derive, buildTweetText, fmtEUR, monthsBetween } from '../src/pages/investment-calculator/lib.js'
@@ -56,7 +56,18 @@ for (const [index, assetId] of ASSET_ORDER.entries()) {
           text = buildTweetText(input, d)
         }
         assert.doesNotMatch(text, /NaN|undefined|Infinity|sur Indice |\nBCE\n/)
+        assert.doesNotMatch(text, /Voilà ce que|La leçon|ma lecture|meilleur rendement|point bas|sommet|\b(?<![\d\u202f])1 versements\b|\.\.\.$/iu)
+        assert(text.includes(MONTHS_FULL[Number(end.slice(5))-1] + ' ' + end.slice(0,4)), assetId + ' ' + text)
+        assert(text.includes('Capital non garanti.'))
+        if (target !== asset.currency) assert(text.includes('BCE'), assetId)
+        if (scenario && mode === 'dca') {
+          const [a,b] = rows
+          assert(text.includes(fmtEUR(a.totalInvested - b.totalInvested, target)))
+          if (Math.abs(a.finalValue - b.finalValue) >= 1)
+            assert(text.includes(a.finalValue > b.finalValue ? 'de plus sur votre compte' : 'de moins sur votre compte'), text)
+        }
         for (const r of rows) {
+          assert(text.includes(fmtEUR(r.totalInvested, target)), assetId + ' ' + text)
           assert.equal(r.months.at(-1), end)
           assert(text.includes(fmtEUR(r.finalValue, target)), assetId + ' ' + text)
           let units = 0
