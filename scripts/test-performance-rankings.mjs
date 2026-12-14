@@ -73,7 +73,7 @@ for (const category of CATEGORIES) {
     const result = buildRanking(assets, options)
     const text = buildTweet(result, category.label, rollingRegularity(assets, 60))
     assert(!/undefined|NaN|Infinity/.test(text), text)
-    assert(text.includes('Le détail année par année dans l’image 👇'))
+    assert(text.includes(annualColumns(result).length === 1 ? 'Le classement en image 👇' : 'Le détail année par année dans l’image 👇'))
     assert(!text.includes('périodes glissantes'))
     assert(text.includes(assets.every(a => a.instrumentType === 'EQUITY' || (!a.isin && a.basis === 'adjusted')) ? '💬 Tu détiens l’une de ces actions ?' : '💬 Tu es exposé à l’un d’entre eux ?'))
   }
@@ -329,3 +329,13 @@ assert(filterComparisons(ALL_CATEGORIES, catalogSources, { family: 'etfs', query
 assert(comparisonTags(ALL_CATEGORIES.find(c => c.id === 'multi-asset'), catalogSources).includes('Obligations'))
 assert.equal(['etfs', 'stocks', 'mixed', 'general'].flatMap(family => filterComparisons(ALL_CATEGORIES, catalogSources, { family })).length, ALL_CATEGORIES.length)
 console.log('Comparison families, country/type filters and asset/ISIN search passed.')
+
+// The caption follows the visible columns, including partial periods.
+const shortPeriod = buildRanking([a, b], { mode: 'period', start: '2020-05', end: '2020-08' })
+assert.match(buildTweet(shortPeriod, 'Ma sélection'), /Le classement en image 👇/)
+assert.match(buildTweet(custom, 'Ma sélection'), /Le détail année par année/)
+assert.equal(buildTweet(years, 'Ma sélection', rollingRegularity([a, b], 60)), buildTweet(years, 'Ma sélection'))
+const convertedPair = buildRanking([annualUSD, { ...annualUSD, id: 'usd', label: 'Autre' }], { mode: 'year', startYear: 2020 })
+assert.match(buildTweet(convertedPair, 'Ma sélection'), /en USD[\s\S]*NAV : \+120,0 %/)
+const named = { ...reset, shortLabel: 'Mon allocation' }
+assert.match(buildTweet(buildRanking([drift, named], { mode: 'year', startYear: 2020 }), 'Duel'), /Mon allocation : /)
