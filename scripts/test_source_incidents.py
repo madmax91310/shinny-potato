@@ -233,6 +233,15 @@ class DatedSignedSectorSnapshots(unittest.TestCase):
         cls.share = {**cls.config, 'collectHoldings':True, 'requireFullHistory':False,
                      'distribution':'Distributing', 'sourceProof':True}
     def body(self):return json.loads(self.raw)
+    def test_live_signed_sector_contract_is_wired_for_297675(self):
+        from pathlib import Path
+        config = json.loads(Path(__file__).with_name('additional-etf-sources.json').read_text())
+        share, = [r for r in config['instruments'] if r['isin'] == 'IE00BFM6T814']
+        self.assertEqual(share['productId'], 297675)
+        self.assertEqual(share['sectorAllocationConvention'], 'signed-net-assets-reconciled-holdings')
+        self.assertEqual(share['holdingsAssetClass'], 'Fixed Income')
+        self.assertTrue(share['isolateAllocationFailures'] and share['collectHoldings'])
+
     def test_isolated_signed_sector_keeps_other_failures_and_rejects_bad_book(self):
         share = {**self.share, 'isolateAllocationFailures': True}
         body = self.body()
