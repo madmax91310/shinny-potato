@@ -203,6 +203,24 @@ const dws = full.IE00BLNMYC90
 if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
   const accepted = dwsEqualWeight(dws, identities)
   assert(accepted.available)
+  // Grouping REITs under Equities or disclosing them separately must give
+  // identical rankings for the same securities, including the signed cash.
+  const regroup = (label, amount) => {
+    const changed = structuredClone(dws)
+    const source = changed.navReconciliation.sourceWeightPctByType
+    const reit = 'Real Estate Investment Trust'
+    source.Equities += source[reit] ?? 0
+    delete source[reit]
+    if (label) {
+      source.Equities -= amount
+      source[label] = amount
+    }
+    return dwsEqualWeight(changed, identities)
+  }
+  assert.deepEqual(regroup(null), accepted)
+  assert.deepEqual(regroup('Real Estate Investment Trust', 5), accepted)
+  assert.equal(regroup('Real Estate Investment Trust', -1).available, false)
+  assert.equal(regroup('Unknown fund type', 5).available, false)
   assert(!calculateConcentration(dws, identities).available)
   assert.deepEqual(accepted.top, aggregateCompanies(dws.rows, identities).slice(0,10))
   assert.equal(accepted.topWeight + accepted.otherWeight, 100)
