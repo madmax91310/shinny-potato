@@ -19,10 +19,14 @@ export const accountLabel = (etf, separator = ' | ') => [
 // Copie éditoriale distincte des données utilisées dans les images.
 export function buildText(sourceEtf) {
   const etf = getPresentationCopy(sourceEtf)
+  return formatSheetText(etf, getAnnualPerformance(etf), commodityAllocationLines(etf.isin, { includeDate: false }))
+}
+
+// Structure de 26ab487e. Le texte déjà choisi par publication ne repasse
+// jamais dans getPresentationCopy, même pour une cotation secondaire.
+export function formatSheetText(etf, annual, commodities, now = new Date()) {
   const tickerStr = presentationTicker(etf)
   const dot = CATEGORY_EMOJI[etf.category] || '⚫'
-  const commodities = commodityAllocationLines(etf.isin, { includeDate: false })
-  const annual = getAnnualPerformance(etf)
   const percentSpacing = value => value.replace(/(\d)\s*%/g, '$1 %')
   const facts = [
     `🆔 ISIN : ${etf.isin}`,
@@ -38,7 +42,7 @@ export function buildText(sourceEtf) {
     facts,
     commodities.join('\n'),
     `🔍 Ce que tu achètes\n${etf.postWhatIs}`,
-    annual && formatTweetPerformance(annual, { annualOnly: true }),
+    annual && formatTweetPerformance(annual, { annualOnly: true, now }),
     `✅ Pourquoi s’y intéresser ?\n${etf.whyInteresting}`,
     `⚠️ Le point de vigilance\n${etf.whatToKnow}`,
     etf.closing,
