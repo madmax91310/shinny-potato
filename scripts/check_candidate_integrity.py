@@ -1,5 +1,9 @@
 """Read-only daily check. Never execute, check out or promote candidate content."""
 import hashlib
+import os
+import tempfile
+from pathlib import Path
+from restore_financial_snapshot import scope
 import json
 import re
 import subprocess
@@ -8,7 +12,8 @@ from financial_candidates import SCOPE, unique_object
 
 def git(*args):
     return subprocess.check_output(['git', '--no-replace-objects', *args],
-                                   stderr=subprocess.DEVNULL, timeout=120)
+                                   stderr=subprocess.DEVNULL, timeout=120,
+                                   env={**os.environ, "GIT_NO_LAZY_FETCH":"1"})
 
 
 def require(ok):
@@ -16,7 +21,18 @@ def require(ok):
         raise ValueError('Invalid financial archive')
 
 
-def inspect(lane, oid):
+def unpack(lane, oid, destination):
+    """Reconstruct only candidate bytes in a fresh quarantine, never read HEAD."""
+    require(not destination.exists() and not destination.is_symlink())
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        stage = Path(tmp)/'snapshot'
+        stage.mkdir()
+        result = recover(lane, oid, stage)
+        stage.rename(destination)
+        return result
+
+
+def recover(lane, oid, stage):
     def read(name):
         key = oid + ':' + name
         require(git('cat-file','-t',key).strip()==b'blob' and
@@ -29,23 +45,38 @@ def inspect(lane, oid):
             and re.fullmatch('[a-f0-9]{64}', data['rules']) and not source.get('invalidRegisters')
             and re.fullmatch('[a-f0-9]{40}',source['commit']) and str(source['run']).isdigit()
             and 0 < len(data['hashes']) <= 24)
-    restored = other = withheld = 0
+    require(isinstance(data['hashes'], dict))
+    registers = {}
+    withheld = 0
     for name, digest in data['hashes'].items():
-        require(re.fullmatch('src/data/[a-zA-Z0-9_-]+[.]json|withheld[.]json',name)
+        require(name in scope(lane) or name=='withheld.json'
                 or lane=='publication' and name=='equities.json')
         raw = read(name)
         require(hashlib.sha256(raw).hexdigest()==digest)
         body = json.loads(raw, object_pairs_hook=unique_object)
         require(isinstance(body,dict) and (body or name=='equities.json' and raw==b'{}'))
+        require(json.dumps(body, allow_nan=False))
         if name=='withheld.json':
             require(all(re.fullmatch('[a-f0-9]{64}',v) for v in body.values()))
             withheld += len(body)
         elif name!='equities.json':
-            if git('rev-parse','HEAD:'+name).strip()==git('rev-parse',oid+':'+name).strip():
-                restored += 1
-            else:
-                other += 1
-    return restored, other, withheld
+            out = stage/name
+            out.parent.mkdir(exist_ok=True, parents=True)
+            out.write_bytes(raw)
+            saved = out.read_bytes()
+            require(saved == raw and json.loads(saved, object_pairs_hook=unique_object)==body)
+            registers[name] = digest
+    return registers, withheld
+
+
+def inspect(lane, oid):
+    with tempfile.TemporaryDirectory() as tmp:
+        registers, withheld = unpack(lane, oid, Path(tmp)/'isolated')
+        # Compare identities only after reconstruction. A mismatch may be a
+        # newer, unpublished candidate. Never recover directly into master.
+        same = sum(git('rev-parse','HEAD:'+name).strip()==git('rev-parse',oid+':'+name).strip()
+                   for name in registers)
+        return same, len(registers)-same, withheld
 
 
 def main():
@@ -55,7 +86,7 @@ def main():
             if ref.startswith(prefix) and ref[len(prefix):] in SCOPE}
     require(refs)
     git('fetch','--no-tags','--depth=1','--no-write-fetch-head','origin',*(prefix+k for k in refs))
-    print('### Archives en quarantaine · intégrité uniquement, sans publication')
+    print('### Restauration hors réseau après récupération Git · sans publication')
     failed = []
     for lane in sorted(SCOPE):
         if lane not in refs:
@@ -65,7 +96,7 @@ def main():
         try:
             same, other, withheld = inspect(lane, refs[lane])
             print('-',lane,refs[lane][:12],'· identiques à master',same,'· distincts',other,'· empreintes seules',withheld)
-        except (ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError):
             print('-',lane,'· capture non vérifiable')
             failed.append(lane)
     if failed:
