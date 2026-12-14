@@ -1,425 +1,394 @@
 import { currentSavingsObservation } from '../../../data/economic-data.js'
-const livretRate = currentSavingsObservation().rate
-const rateLabel = value => value.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})
-import { REGULATORY as R, regulatoryNumber as n, regulatoryMoney as money } from '../../../data/regulatory-data.js'
-// Revue éditoriale du 11/10/2026 : définition, fonctionnement, exemple bref et vigilance.
-// Aucun vécu personnel inventé ; règles et chiffres issus du registre commun.
-// Les règles et calculs détaillés sont repris de financial-lexicon.js par le rendu.
-// Les exemples ci-dessous sont des situations pédagogiques, hors frais et fiscalité
-// sauf indication contraire. Taux fiscaux vérifiés le 05/10/2026 sur impots.gouv.fr.
-// https://www.impots.gouv.fr/particulier/questions/jai-un-plan-depargne-en-actions-pea-les-retraits-sont-ils-imposables
-// https://www.impots.gouv.fr/particulier/lassurance-vie-et-le-pea-0
-// https://www.service-public.gouv.fr/particuliers/vosdroits/F2365
-// https://bofip.impots.gouv.fr/bofip/3610-PGP.html
-export const FICHE_LEXIQUE_EDITORIAL = {
-  pea: {
-    sections: [
-      {
-        "titre": "🔎 La définition",
-        "contenu": "Le Plan d’Épargne en Actions est une enveloppe pour acheter des actions européennes et des ETF éligibles, y compris certains ETF mondiaux par réplication synthétique. Tu verses de l’argent, puis tu choisis tes investissements. Leur valeur peut monter ou baisser : le capital n’est pas garanti."
-      },
-      {
-        "titre": "💰 Le plafond",
-        "contenu": `Tu peux verser jusqu’à ${n('peaCeiling')} € sur un PEA classique. Ce plafond concerne les versements : avec les gains, ton portefeuille peut dépasser ce montant.`
-      },
-      {
-        "titre": "⏳ Pourquoi les cinq ans comptent",
-        "contenu": `Le délai commence au premier versement.\n\nAvant cinq ans, un retrait clôture généralement le PEA, sauf exceptions. Les gains sont taxés par défaut à ${n('peaTotal')} % au taux général actuellement publié : ${n('peaIncome')} % d’impôt sur le revenu et ${n('peaSocial')} % de prélèvements sociaux. Une option globale pour le barème est possible.\n\nAprès cinq ans, les gains retirés sont exonérés d’impôt sur le revenu. Les prélèvements sociaux restent dus, au taux actuel de ${n('peaSocial')} %. Un retrait partiel ne ferme plus le plan : tu peux continuer à investir et à verser dans la limite du plafond. Un retrait total le clôture.`
-      },
-      {
-        "titre": "🔁 Et si tu vends sans retirer ?",
-        "contenu": "Vendre un ETF et garder l’argent dans le PEA ne constitue pas un retrait. Tu peux réinvestir cet argent sans déclencher la fiscalité de sortie."
-      },
-      {
-        "titre": "🧮 Un exemple concret",
-        "contenu": `Tu as versé 10 000 € et ton PEA vaut 15 000 € après cinq ans. Tu retires tout : le gain est de 5 000 €. S'il est entièrement soumis au taux actuel de ${n('peaSocial')} %, tu paies 5 000 € × ${n('peaSocial')} % = ${money(5000 * R.peaSocial / 100)} € de prélèvements sociaux. Tu récupères ${money(15000 - 5000 * R.peaSocial / 100)} € nets. Tes 10 000 € versés ne sont pas taxés.`
-      }
+import { REGULATORY, regulatoryMoney as money } from '../../../data/regulatory-data.js'
+
+const number = (value) =>
+  value.toLocaleString('fr-FR', { maximumFractionDigits: 2 }).replaceAll('\u202f', ' ')
+
+// Une ligne par paragraphe. Aucun intertitre ou pied de page automatique.
+export function publications(values = REGULATORY, savings = currentSavingsObservation()) {
+  const R = { ...values, livretRate: savings?.rate }
+  const n = (key) =>
+    Number.isFinite(R[key]) ? (key.endsWith('Year') ? String(R[key]) : number(R[key])) : '⛔'
+  const posts = {
+    pea: [
+      `Vous vendez toutes vos actions et gardez les espèces sur votre PEA. Le compteur des cinq ans continue de tourner.`,
+      `Le plan d’épargne en actions accueille des titres éligibles, dont certains ETF mondiaux. Une vente à l’intérieur du plan ne constitue pas un retrait. C’est le premier versement qui lance le délai fiscal.`,
+      `Vous pouvez verser ${n('peaCeiling')} € sur un PEA classique. Si vous avez aussi un PEA-PME, les deux plafonds ne s’additionnent pas. Le total est limité à ${n('peaCombinedCeiling')} €. Les gains peuvent porter le solde au-delà.`,
+      `Avant cinq ans, un retrait entraîne en principe la clôture, sauf exceptions. Sur les gains, le forfait atteint ${n('peaTotal')} % dont ${n('peaIncome')} % d’impôt et ${n('peaSocial')} % de prélèvements sociaux. Vous pouvez opter globalement pour le barème.`,
+      `Après cinq ans, un retrait partiel laisse le plan ouvert. Prenons un retrait total qui le clôture. Sur 15 000 € dont 10 000 € versés, seuls les 5 000 € de gains supportent encore les prélèvements sociaux. À ${n('peaSocial')} %, cela fait ${money(50 * R.peaSocial)} €, soit ${money(15000 - 50 * R.peaSocial)} € nets. Certains gains anciens conservent leurs taux historiques.`,
     ],
-    ouverture: "Le PEA, c’est quoi ?\n\nJe t’explique tout ce que tu dois savoir 👇",
-    exemple: `Tu as versé 10 000 € et ton PEA vaut 15 000 € après cinq ans. Tu retires tout : le gain est de 5 000 €. S'il est entièrement soumis au taux actuel de ${n('peaSocial')} %, tu paies 5 000 € × ${n('peaSocial')} % = ${money(5000 * R.peaSocial / 100)} € de prélèvements sociaux. Tu récupères ${money(15000 - 5000 * R.peaSocial / 100)} € nets. Tes 10 000 € versés ne sont pas taxés.`,
-    definition: "Le PEA est une enveloppe pour investir en actions et en ETF éligibles, avec une fiscalité liée à son ancienneté.",
-    limite: "Un retrait trop tôt clôture en principe le PEA, sauf exceptions. L'avantage fiscal ne protège pas des baisses de marché.",
-    question: "Pour investir, tu privilégies le PEA ou une autre enveloppe ?",
-  },
-  cto: {
-    ouverture: "Le CTO, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Tu achètes pour 1 000 € de titres et les revends 1 300 €, sans autres plus-values ni moins-values à compenser. Le gain est de 300 €. Au PFU de ${n('ctoTotal')} % actuellement publié, l'impôt et les prélèvements sociaux représentent ${money(300 * R.ctoTotal / 100)} €. Tu récupères ${money(1300 - 300 * R.ctoTotal / 100)} € nets, hors frais. Tant que tu n'as pas vendu, la hausse du cours ne déclenche pas cet impôt.`,
-    definition: "Le compte-titres ordinaire permet de détenir des actions, ETF et obligations, selon les marchés proposés par ton courtier.",
-    limite: "Cette liberté vient avec une fiscalité sur les revenus et les gains réalisés. Les frais dépendent aussi du courtier.",
-  },
-  "assurance-vie": {
-    ouverture: "L'assurance-vie, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Tu as versé 10 000 € et le contrat vaut ${n('lddsCeiling')} €. Un rachat de 3 000 € contient 3 000 € × (2 000 € ÷ ${n('lddsCeiling')} €) = 500 € de gains et 2 500 € de capital. Après huit ans, si ton abattement annuel est encore disponible, ces 500 € échappent à l'impôt sur le revenu. Les prélèvements sociaux restent dus selon les supports et ceux déjà prélevés.`,
-    definition: "L'assurance-vie est un contrat d'épargne qui peut proposer un fonds en euros et des unités de compte.",
-    limite: "Les unités de compte peuvent baisser. La garantie du fonds en euros dépend du contrat, parfois hors frais de gestion.",
-    question: "Tu as déjà regardé les supports et les frais de ton contrat ?",
-  },
-  per: {
-    ouverture: "Le PER, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu déduis un versement de 1 000 € de ton revenu imposable. Si toute cette somme aurait été taxée dans une tranche à 30 %, l'économie d'impôt est de 300 €. Dans une tranche à 11 %, elle serait de 110 €. Ce n'est pas un rendement du placement : les versements déduits seront imposés au barème lors d'une sortie en capital à la retraite.",
-    definition: "Le PER sert à préparer la retraite. Les versements volontaires peuvent être déduits du revenu imposable, dans la limite du plafond disponible.",
-    limite: "L'argent est en principe immobilisé jusqu'à la retraite, sauf cas de déblocage anticipé. Les supports peuvent aussi perdre de la valeur.",
-  },
-  "livret-a": {
-    ouverture: "Le Livret A, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Au taux de ${rateLabel(livretRate)} % de la dernière publication validée, 10 000 € rémunérés pendant une année entière produiraient ${money(10000 * livretRate / 100)} € d'intérêts nets, si le taux restait constant. En pratique, les intérêts sont calculés par quinzaines : les dates de dépôt et de retrait comptent. Les intérêts peuvent porter le solde au-delà du plafond de ${n('livretCeiling')} €.`,
-    definition: "Le Livret A permet de garder une épargne disponible, avec un capital garanti et des intérêts exonérés d'impôt et de prélèvements sociaux.",
-    limite: "Son taux peut être inférieur à l'inflation : le capital reste là, mais son pouvoir d'achat peut reculer.",
-  },
-  ldds: {
-    ouverture: "Le LDDS, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Tu as ${n('livretCeiling')} € sur ton Livret A et verses ${n('lddsCeiling')} € sur ton LDDS : ${(R.livretCeiling + R.lddsCeiling).toLocaleString('fr-FR')} € d'épargne disponible, hors intérêts. Au taux de ${rateLabel(R.lddsRate)} % de la dernière publication validée, ${n('lddsCeiling')} € rémunérés pendant une année entière produiraient ${money(R.lddsCeiling * R.lddsRate / 100)} € nets si le taux restait constant. Il n'est pas nécessaire de remplir le Livret A pour ouvrir un LDDS. Les intérêts peuvent porter son solde au-delà du plafond.`,
-    definition: "Le LDDS est un livret réglementé, disponible et sans risque de perte en capital, avec son propre plafond.",
-    limite: "Il peut compléter ton épargne disponible, mais il n'assure pas de suivre l'inflation.",
-  },
-  "pee-perco": {
-    attention: "Un nouveau PERCO ne peut plus être créé depuis octobre 2020 ; les plans existants peuvent continuer à fonctionner. L'abondement ne garantit pas le capital : les fonds proposés peuvent baisser. Vérifie le barème de ton entreprise et les conditions de déblocage.",
-    ouverture: "Le PEE / PERCO, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Ton entreprise prévoit un abondement de 100 % jusqu'à 500 €. Tu verses 500 € : elle ajoute 500 € bruts, avant CSG et CRDS. Ton effort d'épargne bénéficie donc d'un complément, mais cet argent reste soumis aux règles de blocage et aux variations des fonds. Ce barème d'abondement est fictif : chaque entreprise fixe le sien.",
-    definition: "Le PEE et les anciens PERCO sont des plans d'épargne salariale. L'entreprise peut compléter tes versements par un abondement.",
-    limite: "L'épargne est en principe bloquée pour une durée définie ou jusqu'à la retraite selon le plan, sauf cas de déblocage. Les supports peuvent baisser.",
-  },
-  etf: {
-    attention: "Un ETF actions peut subir une forte baisse. La diversification ne garantit pas le capital. Une réplication synthétique ajoute un risque de contrepartie lié au swap.",
-    ouverture: "Les ETF, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu investis 1 000 € dans un ETF indiciel. Une entreprise qui pèse 5 % dans l'indice représente environ 50 € de ton exposition : les sociétés ne pèsent pas forcément toutes autant. Un TER fictif de 0,20 % correspond à environ 2 € par an pour un encours constant de 1 000 €, déjà intégrés à la valeur du fonds.",
-    definition: "Un ETF est un fonds coté en Bourse. Un ETF indiciel cherche à suivre un indice ; il existe aussi des ETF actifs.",
-    limite: "Un ETF actions peut subir une forte baisse. La diversification ne garantit pas ton capital.",
-    question: "Tu sais quelles entreprises pèsent le plus dans ton ETF ?",
-  },
-  action: {
-    attention: "Le dividende n'est pas garanti. Si l'entreprise fait faillite, tu peux perdre toute ta mise.",
-    ouverture: "Une action, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu achètes dix actions à 100 €, soit 1 000 €. Leur cours passe à 110 € et chacune te verse 2 € de dividende. Tu détiens 1 100 € d'actions et as reçu 20 € : la performance totale est de (1 100 € + 20 € − 1 000 €) ÷ 1 000 € = 12 %, avant frais et impôts. Le dividende n'est pas garanti.",
-    definition: "Une action représente une fraction du capital d'une entreprise. Son cours dépend notamment de ses résultats et des attentes du marché.",
-    limite: "Le dividende n'est pas garanti. Si l'entreprise fait faillite, tu peux perdre toute ta mise.",
-  },
-  obligation: {
-    attention: "L'émetteur peut ne pas rembourser. Avant l'échéance, une obligation à taux fixe peut baisser notamment lorsque les taux montent.",
-    ouverture: "Une obligation, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Une obligation fictive de 1 000 € de valeur nominale verse un coupon annuel de 4 %, soit 40 €. Si tu la paies 950 €, le revenu annuel rapporté au prix payé est de 40 € ÷ 950 € = 4,21 %. Ce n'est pas son rendement à l'échéance : il faut aussi tenir compte du remboursement final, de la durée, des frais et d'un éventuel défaut.",
-    definition: "Avec une obligation, tu prêtes de l'argent à un État ou à une entreprise, selon une rémunération et une échéance définies.",
-    limite: "L'émetteur peut ne pas rembourser. Avant l'échéance, le prix peut baisser, notamment quand les taux montent.",
-  },
-  fcp: {
-    ouverture: "Un fonds commun de placement, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu souscris dix parts à une valeur liquidative de 100 €, soit 1 000 €. Si la valeur de part monte à 108 €, tes parts valent 1 080 €, hors distributions. Les frais courants du fonds sont déjà intégrés à cette valeur ; d'éventuels frais de souscription ou de rachat réduisent ton résultat personnel.",
-    definition: "Un fonds commun de placement rassemble l'argent des investisseurs pour le placer selon une stratégie définie, active ou indicielle.",
-    limite: "Déléguer la gestion ne garantit pas de battre le marché après frais, ni d'éviter les pertes.",
-  },
-  scpi: {
-    attention: "Les revenus et le capital ne sont pas garantis. La revente de parts peut prendre plusieurs mois, voire davantage si les demandes de retrait s'accumulent, et le prix de la part peut baisser.",
-    ouverture: "La SCPI, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu investis 10 000 € dans une SCPI fictive qui distribue 500 € sur un an. Le revenu représente 5 % de ta mise. Mais si la valeur de tes parts descend à 9 000 €, ton résultat total est de 9 000 € + 500 € − 10 000 € = −500 €, soit −5 %, avant fiscalité et frais éventuels de sortie. Le revenu ne résume pas la performance.",
-    definition: "Une SCPI détient un patrimoine immobilier. En achetant des parts, tu délègues sa gestion et peux recevoir des revenus locatifs.",
-    limite: "Les revenus et le capital ne sont pas garantis. Revendre tes parts peut prendre du temps.",
-  },
-  opci: {
-    ouverture: "L'OPCI, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Dans un OPCI fictif composé de 60 % d'immobilier, 35 % d'actifs financiers et 5 % de liquidités, une baisse de 10 % de la poche financière ferait reculer l'ensemble d'environ 3,5 % si les autres poches restaient stables, avant frais. Les mouvements boursiers peuvent donc peser sur un placement présenté comme immobilier.",
-    definition: "Un OPCI associe de l'immobilier, des actifs financiers et des liquidités dans un même fonds.",
-    limite: "Le capital n'est pas garanti et la sortie dépend des conditions de rachat du fonds.",
-  },
-  trackers: {
-    ouverture: "Les trackers, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu lis « tracker MSCI World » dans un article et « ETF MSCI World » chez ton courtier. Vérifie l'ISIN : il peut s'agir exactement du même fonds.",
-    definition: "Le mot tracker désigne généralement un ETF indiciel, un fonds coté qui cherche à suivre un indice.",
-    limite: "Le mot est parfois employé pour d'autres produits. Vérifie ce que tu achètes : l'étiquette ne suffit pas.",
-  },
-  dca: {
-    sections: [
-      {
-        "titre": "🔎 La définition",
-        "contenu": "Le DCA consiste à investir une somme fixe à intervalles réguliers, par exemple 100 € chaque mois, sans chercher à deviner le meilleur moment pour acheter."
-      },
-      {
-        "titre": "⚙️ Le fonctionnement",
-        "contenu": "Tu gardes le même montant et le même rythme d’investissement.\n\nQuand le prix baisse, tu achètes davantage de parts. Quand il monte, tu en achètes moins. Tes achats sont ainsi répartis dans le temps."
-      },
-      {
-        "titre": "🧮 Un exemple",
-        "contenu": "Avec 100 €, tu achètes 10 parts à 10 €, puis 20 parts à 5 € le mois suivant.\n\nTu as investi 200 € pour 30 parts : ton prix d’achat moyen est de 6,67 €, hors frais."
-      },
-      {
-        "titre": "⚠️ À retenir",
-        "contenu": "Le DCA aide à installer une régularité et évite de faire dépendre tout ton investissement d’une seule date d’achat.\n\nIl ne protège pas des pertes et ne garantit pas un meilleur rendement qu’un investissement en une fois."
-      }
+    cto: [
+      `« Je n’ai rien viré sur mon compte bancaire. Pourquoi cette plus-value figure-t-elle sur ma déclaration ? »`,
+      `Sur un compte-titres ordinaire (CTO), la vente suffit. Vous pouvez y acheter des actions étrangères ou des obligations sans plafond de versement, selon l’offre de votre courtier.`,
+      `Vous achetez pour 1 000 € et revendez pour 1 300 €. Même si vous réinvestissez aussitôt, les 300 € de gain sont réalisés. Sans pertes à compenser, le forfait de ${n('ctoTotal')} % représente ${money(3 * R.ctoTotal)} €. Il vous reste ${money(1300 - 3 * R.ctoTotal)} € nets, hors frais.`,
+      `Une simple hausse du cours ne déclenche pas cet impôt. Ce forfait comprend ${n('ctoIncome')} % d’impôt et ${n('ctoSocial')} % de prélèvements sociaux. Les dividendes, eux, sont imposables dès leur perception, en principe à ${n('dividendTotal')} %. L’option pour le barème est globale.`,
     ],
-    ouverture: "Le DCA, c’est quoi ?\n\nOn en parle souvent quand on commence à investir. Je t’explique comment ça fonctionne 👇",
-    exemple: "Tu investis 200 € par mois. À 100 € la part, tu en achètes deux ; à 50 €, tu en achètes quatre. Tu gardes le même budget, même quand le prix change, hors frais.",
-    definition: "Le DCA consiste à investir une somme régulièrement, plutôt que de chercher un point d'entrée à chaque achat.",
-    limite: "Cette discipline ne garantit ni un meilleur rendement ni l'absence de pertes.",
-  },
-  "effet-levier": {
-    ouverture: "L'effet de levier, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Avec une exposition cinq fois supérieure à ta mise, une baisse de 2 % de l'actif représente environ 10 % de perte sur cette mise, avant frais et selon le produit.",
-    definition: "Le levier permet de prendre une exposition supérieure à ta mise, grâce à un emprunt ou à un produit financier.",
-    limite: "Selon le produit, la perte peut atteindre toute ta mise, voire la dépasser.",
-  },
-  diversification: {
-    sections: [
-      {
-        "titre": "🔎 La définition",
-        "contenu": "Diversifier consiste à répartir ses investissements entre plusieurs entreprises, secteurs, pays ou classes d’actifs.\n\nL’objectif est de limiter les conséquences d’une difficulté touchant un seul placement sur l’ensemble du portefeuille."
-      },
-      {
-        "titre": "⚙️ Le fonctionnement",
-        "contenu": "La diversification peut se faire à plusieurs niveaux : détenir différentes entreprises, investir dans plusieurs régions ou associer des actions et des obligations.\n\nLeur comportement peut différer, mais certains placements restent très liés entre eux."
-      },
-      {
-        "titre": "🧮 Un exemple",
-        "contenu": "Un ETF World, un S&P 500 et un Nasdaq-100 peuvent détenir plusieurs des mêmes grandes entreprises américaines.\n\nLes cumuler peut donc renforcer ton exposition à ces entreprises, même si tu possèdes trois ETF différents."
-      },
-      {
-        "titre": "⚠️ À retenir",
-        "contenu": "Avoir plusieurs placements ne suffit pas : ils peuvent détenir les mêmes entreprises. La diversification dépend aussi de leur contenu.\n\nElle réduit certains risques, mais plusieurs placements peuvent baisser en même temps."
-      }
+    'assurance-vie': [
+      `Retirer 3 000 € de votre assurance-vie peut ne mobiliser que 500 € de votre abattement fiscal.`,
+      `Dans ce contrat, vous placez votre épargne sur un fonds en euros ou des unités de compte. Vous pouvez demander un retrait, appelé rachat, avant les huit ans du contrat.`,
+      `Vous avez versé 10 000 € et le contrat vaut 12 000 €. Un sixième correspond à des gains. Votre premier rachat de 3 000 € comprend donc 500 € de gains et 2 500 € de capital.`,
+      `Après huit ans, les gains retirés bénéficient chaque année d’un abattement de ${n('avSingleAllowance')} € pour une personne seule ou ${n('avCoupleAllowance')} € pour un couple marié ou pacsé imposé ensemble. Il est partagé entre vos contrats.`,
+      `Pour les primes versées depuis le 27 septembre 2017, le taux forfaitaire d’impôt passe de ${n('avBeforeEightIncome')} % avant huit ans à ${n('avLowerIncome')} % après huit ans sur la fraction éligible, puis ${n('avHigherIncome')} % sur le surplus. Le seuil de ${n('avPremiumThreshold')} € de primes non remboursées s’apprécie tous contrats confondus. Les anciennes primes suivent d’autres règles.`,
+      `Même si l’abattement couvre vos 500 €, les prélèvements sociaux restent dus en principe à ${n('avSocial')} %, déduction faite de ceux déjà prélevés.`,
     ],
-    ouverture: "La diversification, c’est quoi ?\n\n« Ne pas mettre tous ses œufs dans le même panier » : en Bourse, ça veut dire quoi ? Je t’explique 👇",
-    exemple: "Dans un portefeuille fictif de 10 000 €, une ligne de 1 000 € représente 10 %. Si cette ligne perd 50 % et que tout le reste ne bouge pas, la perte globale est de 500 €, soit 5 %. Avec tout le portefeuille sur cette ligne, elle aurait été de 50 %. Plusieurs ETF peuvent toutefois détenir les mêmes entreprises.",
-    definition: "Diversifier, c'est répartir ses investissements entre différentes expositions : entreprises, secteurs, pays ou classes d'actifs.",
-    emojiDefinition: "🌍",
-    limite: "Même diversifié, un portefeuille peut baisser : plusieurs placements peuvent reculer en même temps.",
-  },
-  reequilibrage: {
-    ouverture: "Le rééquilibrage de portefeuille, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu vises 60 % d'actions et 40 % d'obligations. Sur 10 000 €, tu détiens désormais 7 000 € d'actions et 3 000 € d'obligations. Sans nouveau versement, vendre 1 000 € d'actions pour acheter des obligations rétablit 6 000 € / 4 000 €, avant frais et fiscalité. Tes prochains versements peuvent aussi réduire l'écart sans vente.",
-    definition: "Rééquilibrer consiste à revenir vers les proportions que tu avais fixées entre tes placements.",
-    limite: "Des arbitrages trop fréquents peuvent multiplier les frais et, selon l'enveloppe, déclencher de l'impôt.",
-  },
-  "dca-vs-lumpsum": {
-    ouverture: "DCA ou investissement en une fois : quelle différence ?\n\nJe t’explique ces deux façons d’investir 👇",
-    exemple: "Tu as déjà 6 000 €. Si tu investis tout maintenant et que le marché gagne immédiatement 10 %, tu détiens 6 600 €. Si tu n'as investi que la première tranche de 1 000 €, elle vaut 1 100 € et les 5 000 € restants sont encore en espèces : 6 100 € au total. En cas de baisse immédiate de 10 %, ce serait respectivement 5 400 € et 5 900 €. Scénario fictif, sans rémunération des espèces.",
-    definition: "Le lump sum consiste à investir d'un coup. Le DCA répartit les achats dans le temps.",
-    limite: "Étaler peut atténuer l'effet d'une baisse juste après le premier achat, mais faire manquer une partie d'une hausse. Les deux approches restent exposées aux pertes.",
-  },
-  "vente-a-decouvert": {
-    ouverture: "La vente à découvert, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu empruntes une action et la vends 100 €. Tu la rachètes 80 € pour la rendre : l'écart est de 20 € avant frais. Si tu dois la racheter 130 €, l'écart devient une perte de 30 €.",
-    definition: "Vendre à découvert consiste à vendre des titres empruntés, puis à les racheter pour les restituer, en espérant un prix plus bas.",
-    limite: "Si le cours monte, la perte potentielle n'a pas de plafond théorique.",
-  },
-  dividende: {
-    ouverture: "Le dividende, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Une action à 100 € détache un dividende de 3 €. Son cours est ajusté de ces 3 € au détachement, avant les autres mouvements du marché : tu ne passes pas automatiquement de 100 € à 103 € de patrimoine.",
-    definition: "Le dividende est une somme qu'une entreprise peut verser à ses actionnaires.",
-    limite: "Le versement peut être réduit ou supprimé. Un rendement élevé peut aussi accompagner une forte baisse de l'action.",
-  },
-  "reinvestissement-dividendes": {
-    attention: "Les revenus réinvestis restent exposés aux pertes. Un rendement constant dans un exemple n'est pas une prévision.",
-    ouverture: "Le réinvestissement des dividendes, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Avec un rendement fictif constant de 5 % par an, 1 000 € deviennent 1 050 €, puis 1 102,50 € si les gains restent investis. La deuxième année, les 50 € gagnés produisent eux aussi des gains. Après vingt ans : environ 2 653 €, hors frais et fiscalité.",
-    definition: "Réinvestir les dividendes consiste à replacer ces revenus pour qu'ils participent aux résultats futurs du portefeuille.",
-    limite: "Les sommes réinvesties restent exposées aux pertes. Avec une distribution, la fiscalité applicable et les frais d'achat comptent aussi.",
-  },
-  blockchain: {
-    ouverture: "La blockchain, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu consultes un transfert sur une blockchain publique. Le registre permet de retrouver l'opération, mais il ne te dit pas si le projet qui émet le jeton est un bon investissement.",
-    definition: "Une blockchain est un registre partagé qui garde une trace d'opérations selon les règles de son réseau.",
-    limite: "Un registre transparent ne garantit ni la fiabilité du projet ni la valeur de sa cryptomonnaie. Sur une blockchain publique, les transactions sont consultables.",
-  },
-  stablecoin: {
-    ouverture: "Le stablecoin, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu possèdes 1 000 jetons visant chacun 1 dollar. Si leur prix tombe à 0,90 dollar, tu n'as plus que 900 dollars, soit une perte de 10 %. Même si la parité de 1 dollar tient, leur valeur en euros change avec le taux euro-dollar. Un revenu proposé sur ces jetons ajoute les risques du service utilisé.",
-    definition: "Un stablecoin est un jeton qui cherche à maintenir une valeur liée à une référence, souvent une monnaie.",
-    limite: "La parité peut se rompre. Ce n'est pas une garantie bancaire, et la plateforme de conservation ajoute ses propres risques.",
-  },
-  "cold-hot-wallet": {
-    attention: "Un portefeuille matériel réduit certains risques à distance, mais ne supprime pas les erreurs de signature ni le vol de la phrase de récupération. Perdre les clés et leur sauvegarde peut rendre l'accès aux actifs impossible.",
-    ouverture: "Le cold wallet / hot wallet, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu utilises une application connectée pour tes opérations courantes et un portefeuille matériel pour conserver des clés hors ligne. Dans les deux cas, protéger la récupération de l'accès reste essentiel.",
-    definition: "Un wallet donne accès aux clés qui permettent d'utiliser tes cryptos. Un hot wallet est connecté à Internet ; un cold wallet conserve les clés hors ligne.",
-    limite: "Si tu gères toi-même tes clés, perdre la phrase de récupération peut te faire perdre l'accès. Sa conservation fait partie de la sécurité.",
-  },
-  "rendement-locatif": {
-    ouverture: "Le rendement locatif, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Un bien coûte 200 000 € et produit 10 000 € de loyers annuels : 10 000 € ÷ 200 000 € = 5 % brut, hors frais d'acquisition. Avec 3 000 € de charges non récupérables, taxe foncière, entretien et vacance, il reste 7 000 €, soit 3,5 % avant impôt et financement. Le remboursement du crédit modifie ensuite ta trésorerie.",
-    definition: "Le rendement locatif rapporte les loyers au prix du bien. Le rendement brut ne déduit pas les charges.",
-    limite: "Un rendement élevé ne dit rien, à lui seul, de la demande locative ni du risque de ne pas trouver de locataire.",
-  },
-  "effet-levier-immo": {
-    ouverture: "L'effet de levier immobilier, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Avec 20 000 € d'apport et 180 000 € empruntés, tu achètes un bien à 200 000 €. Une variation de 10 000 € de sa valeur représente la moitié de ton apport initial, avant frais et remboursement du crédit.",
-    definition: "Le levier immobilier consiste à financer une partie de l'achat par un emprunt, au-delà de ton seul apport.",
-    limite: "Le remboursement continue même si le logement reste vide, demande des travaux ou perd de la valeur.",
-  },
-  lmnp: {
-    attention: "Pour les ventes depuis le 15 février 2025, les amortissements immobiliers fiscalement déduits diminuent en principe le prix d'acquisition retenu pour la plus-value, sauf exceptions pour certaines résidences de services. Une économie d'impôt sur les loyers peut donc augmenter la plus-value taxable à la revente.",
-    ouverture: "Le LMNP, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Pour une location meublée classique éligible au micro-BIC, 10 000 € de recettes et un abattement de 50 % donnent 5 000 € de base imposable. Au réel, avec 3 000 € de charges déductibles et 4 000 € d'amortissements fiscalement admis, cette base serait de 3 000 €. L'amortissement ne peut pas créer de déficit : son excédent est reporté selon les règles applicables. Il faut aussi comparer les frais comptables et la fiscalité de revente.",
-    definition: "Le LMNP est le statut de loueur en meublé non professionnel. L'imposition dépend notamment du choix entre micro-BIC et régime réel.",
-    limite: "Les amortissements déduits peuvent modifier le calcul de la plus-value à la revente. Les règles et exceptions dépendent du bien et de la date de vente.",
-  },
-  drawdown: {
-    sections: [
-      {
-        "titre": "🔎 La définition",
-        "contenu": "Le drawdown mesure la baisse depuis un sommet jusqu’au creux qui suit. Le drawdown maximal retient la plus forte baisse sur la période étudiée."
-      },
-      {
-        "titre": "🧮 Le calcul",
-        "contenu": "Drawdown = (valeur au sommet − valeur au creux) ÷ valeur au sommet × 100.\n\nIl permet de mesurer l’ampleur d’une baisse sur une période donnée. Il faut comparer des périodes et des méthodes identiques."
-      },
-      {
-        "titre": "🧮 Un exemple",
-        "contenu": "Un placement passe d’un sommet de 1 000 € à un creux de 500 € : son drawdown est de 50 %.\n\nUne hausse de 50 % depuis ce creux ajoute 250 € et ramène sa valeur à 750 €. Pour retrouver 1 000 €, il faut une hausse de 100 % depuis les 500 €."
-      },
-      {
-        "titre": "⚠️ À retenir",
-        "contenu": "Une baisse passée ne fixe pas la limite de la prochaine et rien ne garantit le retour à l’ancien sommet."
-      }
+    per: [
+      `Vous bloquez 1 000 € jusqu’à la retraite pour économiser 300 € d’impôt cette année. Et à la sortie ?`,
+      `Le plan d’épargne retraite (PER) permet de déduire vos versements volontaires. Si les 1 000 € sont entièrement déductibles dans la tranche à 30 %, vous économisez 300 €.`,
+      `Pour un salarié, le calcul du plafond ${n('perDeductionYear')} part de ${n('perDeductionRate')} % des revenus professionnels de ${n('perRevenueYear')}, entre ${n('perMinimum')} € et ${n('perMaximum')} € avant ajustements. Vérifiez le disponible sur votre avis d’impôt.`,
+      `À la sortie en capital, les sommes déduites passent au barème, sans prélèvements sociaux sur le principal. Pour les gains à partir de ${n('perTaxYear')}, le forfait est de ${n('perTotal')} %, sauf option globale pour le barème.`,
+      `Vous pouvez renoncer à déduire à l’entrée. Le capital correspondant échappe alors à l’impôt à la sortie. Comparez vos tranches d’imposition et gardez à l’esprit les cas de déblocage anticipé, dont l’achat de votre résidence principale pour ces versements.`,
     ],
-    ouverture: "Le Drawdown, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Ton portefeuille atteint 10 000 €, puis descend à 7 000 €. Son drawdown est de 30 %. Pour retrouver 10 000 €, il doit ensuite gagner environ 43 %.",
-    definition: "Le drawdown mesure la baisse depuis un sommet jusqu'au creux qui suit. Le drawdown maximal retient la plus forte baisse sur la période étudiée.",
-    limite: "Un drawdown passé n'est pas un plafond pour la prochaine baisse, ni une promesse de récupération.",
-  },
-  volatilite: {
-    ouverture: "La Volatilité, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Deux placements passent de 100 € à 110 € sur un an. L'un a peu varié, l'autre a connu de fortes hausses et baisses : le résultat final est identique, le parcours ne l'est pas.",
-    definition: "La volatilité mesure la dispersion des variations d'un prix. Elle concerne les mouvements à la hausse comme à la baisse.",
-    limite: "La volatilité passée ne fixe pas ta perte maximale. Elle ne décrit pas non plus tous les risques du placement.",
-  },
-  "ratio-sharpe": {
-    ouverture: "Le Ratio de Sharpe, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Un portefeuille affiche un rendement de 8 %, un taux sans risque de 3 % et une volatilité de 10 % : (8 − 3) ÷ 10 = 0,5. Avec le même rendement et une volatilité de 20 %, le ratio serait de 0,25. Les périodes, devises et méthodes doivent être identiques pour comparer ces résultats.",
-    definition: "Le ratio de Sharpe rapporte le rendement au-delà d'un taux sans risque à la volatilité, sur une période donnée.",
-    limite: "Ce ratio passé ne promet rien pour demain. Il ne résume pas les pertes extrêmes ni le risque de liquidité.",
-  },
-  ter: {
-    ouverture: "Le TER (frais de gestion), c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Pour un encours constant de 1 000 €, un TER de 0,20 % représente environ 2 € sur un an. Ces frais sont intégrés à la valeur du fonds ; son TER ne couvre pas tous tes coûts, comme le courtage.",
-    definition: "Le TER indique le niveau des frais annuels du fonds. Ils sont intégrés dans la valeur de la part.",
-    limite: "Le TER ne résume pas tous les coûts : courtage, écart entre achat et vente et qualité du suivi comptent aussi.",
-    question: "Tu compares autre chose que le TER entre deux ETF ?",
-  },
-  "capitalisation-boursiere": {
-    ouverture: "La Capitalisation boursière, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Une entreprise a un million d'actions à 50 € : sa capitalisation est de 50 millions d'euros. Une autre a dix millions d'actions à 10 € : elle vaut 100 millions en Bourse malgré le prix plus bas de chaque action.",
-    definition: "La capitalisation boursière correspond au prix d'une action multiplié par le nombre d'actions en circulation.",
-    limite: "La capitalisation ne mesure ni le chiffre d'affaires ni le prix certain d'un rachat de toute l'entreprise.",
-  },
-  "indice-boursier": {
-    ouverture: "Un indice boursier, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Dans un indice fictif, une entreprise pèse 10 %. Si son cours gagne 5 % et que toutes les autres valeurs restent stables, elle contribue à environ +0,5 % pour l'indice. Une entreprise pesant 1 % aurait apporté environ +0,05 %. Un indice de cent entreprises n'a donc pas nécessairement cent poids égaux.",
-    definition: "Un indice suit un ensemble de titres sélectionnés et pondérés selon des règles définies.",
-    limite: "Pour le comparer à ton portefeuille, vérifie la période, la devise et si les dividendes sont inclus.",
-  },
-  "rendement-vs-performance": {
-    ouverture: "Rendement et performance : quelle différence ?\n\nJe t’explique ce que mesure chacun 👇",
-    exemple: "Tu achètes une action 100 €, reçois 3 € de dividende et termines la période avec une action à 90 €. Ton revenu représente 3 %, mais ta performance totale est de moins 7 %, avant frais et fiscalité.",
-    definition: "Le rendement mesure le revenu rapporté au prix. La performance totale intègre aussi l'évolution de la valeur du placement.",
-    limite: "Un revenu élevé peut être effacé par une baisse du capital. Les frais et impôts réduisent encore le résultat net.",
-  },
-  inflation: {
-    ouverture: "L'Inflation, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Un panier à 100 € passe à 102 €. Si ton épargne de 100 € n'a gagné qu'un euro, elle atteint 101 € : elle ne suffit plus à acheter le même panier.",
-    definition: "L'inflation correspond à une hausse générale des prix. Une même somme permet alors d'acheter moins.",
-    limite: "L'indice général des prix représente un panier moyen : tes dépenses peuvent évoluer autrement.",
-    question: "Tu regardes le rendement de ton épargne après inflation ?",
-  },
-  "taux-interet": {
-    ouverture: "Le Taux d'intérêt, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "À 4 % par an, 10 000 € restant entièrement dus pendant douze mois produisent 400 € d'intérêts. Sur un crédit amortissable, la base diminue au fil des remboursements.",
-    definition: "Le taux d'intérêt exprime la rémunération d'un prêt ou d'un placement, rapportée au capital sur une durée donnée.",
-    limite: "Un taux variable peut évoluer. Une hausse des taux peut aussi faire baisser le prix des obligations existantes.",
-  },
-  "taux-sans-risque": {
-    application: "En euros à très court terme, l’€STR est une référence couramment utilisée comme approximation. Pour une durée plus longue, il faut un repère de maturité comparable : un taux de court terme ne suffit pas pour juger un placement sur dix ans.",
-    ouverture: "Le Taux sans risque, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Sur une même durée et dans une même devise, une référence fictive offre 3 % et un placement risqué rapporte 7 %. Son rendement excédentaire est de 7 % − 3 % = 4 points. C'est une différence de rendement, pas une garantie que le risque pris sera rémunéré à l'avenir.",
-    definition: "Le taux sans risque est une référence théorique de rémunération pour une devise et une durée données.",
-    limite: "Une obligation d'État peut perdre de la valeur avant l'échéance. Le mot « sans risque » ne rend pas tous les placements utilisés comme repères sans danger.",
-  },
-  "flat-tax": {
-    ouverture: "La Flat tax, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Sur un gain imposable de 1 000 € soumis au PFU général actuellement publié : 1 000 € × ${n('ctoIncome')} % = ${money(1000 * R.ctoIncome / 100)} € d'impôt sur le revenu, et 1 000 € × ${n('ctoSocial')} % = ${money(1000 * R.ctoSocial / 100)} € de prélèvements sociaux. Total : ${money(1000 * R.ctoTotal / 100)} €. Il reste ${money(1000 - 1000 * R.ctoTotal / 100)} € de gain net. L'option pour le barème porte sur l'ensemble des revenus et plus-values concernés de l'année.`,
-    definition: "Le prélèvement forfaitaire unique associe impôt sur le revenu et prélèvements sociaux pour certains revenus du capital.",
-    limite: "Les règles diffèrent selon l'enveloppe et le type de revenu. Un même taux ne s'applique pas à toute ton épargne.",
-  },
-  "abattement-pea": {
-    attention: "Il s'agit d'une exonération d'impôt sur le revenu, pas d'un abattement. Les prélèvements sociaux restent dus, avec des taux historiques possibles pour certains gains anciens.",
-    titre: "l'exonération du PEA après cinq ans",
-    ouverture: "L'exonération du PEA après 5 ans, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Ton PEA, ouvert par un premier versement il y a plus de cinq ans, contient 10 000 € de versements et 5 000 € de gains. Lors d'un retrait total, si tous les gains relèvent du taux actuel de ${n('peaSocial')} %, les prélèvements sociaux sont de ${money(5000 * R.peaSocial / 100)} €, l'impôt sur le revenu de 0 € et le montant net récupéré de ${money(15000 - 5000 * R.peaSocial / 100)} €. Un nouveau versement ne relance pas le délai de cinq ans.`,
-    definition: "Après cinq ans, les gains retirés du PEA sont exonérés d'impôt sur le revenu. Il s'agit d'une exonération, pas d'un abattement sur une partie du gain.",
-    limite: "Les prélèvements sociaux restent dus sur les gains, avec un taux qui peut dépendre de leur date d'acquisition.",
-  },
-  "prelevements-sociaux": {
-    ouverture: "Les Prélèvements sociaux, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: `Sur un gain de 5 000 € soumis au taux général de ${n('ctoSocial')} %, les prélèvements sociaux représentent ${money(5000 * R.ctoSocial / 100)} €. Au taux de ${n('avSocial')} % applicable aux contrats d'assurance-vie ordinaires, ils représentent ${money(5000 * R.avSocial / 100)} €. Ce calcul porte uniquement sur les prélèvements sociaux : un impôt sur le revenu peut s'ajouter selon l'enveloppe et les conditions du retrait.`,
-    definition: "Les prélèvements sociaux regroupent notamment la CSG, la CRDS et le prélèvement de solidarité. Ils sont distincts de l'impôt sur le revenu.",
-    limite: "Le taux et le mode de perception dépendent du revenu, de l'enveloppe et parfois de la date des gains.",
-  },
-  "plus-value-imposable": {
-    ouverture: "La Plus-value imposable, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Tu achètes dix titres à 100 €, puis dix à 120 €. Le prix moyen d'acquisition est (1 000 € + 1 200 €) ÷ 20 = 110 €. Si tu revends cinq titres à 130 €, tu reçois 650 € et réalises (130 € − 110 €) × 5 = 100 € de plus-value, hors frais admissibles. Le gain ne se calcule pas uniquement à partir du dernier achat.",
-    definition: "La plus-value correspond au gain entre le prix de vente et le prix d'acquisition, en tenant compte des frais admissibles.",
-    limite: "Le gain imposable ne se confond pas avec le montant de la vente. Son traitement fiscal dépend aussi de l'enveloppe.",
-  },
-  "plus-value-immobiliere": {
-    ouverture: "La Plus-value immobilière, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "Une vente locative dégage une plus-value taxable de 20 000 €, après les ajustements du prix d'acquisition, sans exonération ni abattement de durée. L'impôt de 19 % représente 3 800 € et les prélèvements sociaux de 17,2 % représentent 3 440 €, soit 7 240 € au total. La résidence principale bénéficie en principe d'une exonération, sous conditions.",
-    definition: "La plus-value immobilière est le gain réalisé à la vente, dont le calcul fiscal tient compte des règles applicables au bien.",
-    limite: "Les abattements d'impôt sur le revenu et de prélèvements sociaux ne suivent pas le même calendrier.",
-  },
-  halving: {
-    ouverture: "Le Halving, c’est quoi ?\n\nJe t’explique comment ça fonctionne 👇",
-    exemple: "La récompense en nouveaux bitcoins par bloc est passée de 6,25 à 3,125 bitcoins lors du halving de 2024. Le rythme d'émission a diminué ; la demande n'a pas été fixée par cette règle.",
-    definition: "Le halving divise par deux la récompense en nouveaux bitcoins attribuée pour chaque bloc, selon les règles du protocole.",
-    limite: "Une baisse de la nouvelle émission ne garantit pas une hausse du prix. Les hausses passées ne promettent pas le même scénario.",
-  },
-};
+    'livret-a': [
+      `📅 Un virement crédité le 16 au lieu du 15 peut vous coûter une quinzaine d’intérêts.`,
+      `Sur le Livret A, votre épargne reste disponible et garantie. Un dépôt crédité le 15 commence à produire des intérêts le 16. Pour un dépôt crédité le 16, il faut attendre le premier jour du mois suivant.`,
+      `À ${n('livretRate')} %, si le taux restait identique sur 24 quinzaines, 10 000 € rapporteraient ${money(100 * R.livretRate)} € nets d’impôt et de prélèvements sociaux.`,
+      `Les intérêts capitalisés peuvent faire dépasser le plafond de ${n('livretCeiling')} €. Inutile de retirer le surplus pour revenir sous ce seuil.`,
+    ],
+    ldds: [
+      `Faut-il remplir votre Livret A avant d’ouvrir un LDDS ? Si vous êtes éligible aux deux, vous pouvez commencer par le second.`,
+      `Le livret de développement durable et solidaire est un livret réglementé et disponible. Son taux suit celui du Livret A. Les intérêts sont calculés par quinzaine et exonérés d’impôt et de prélèvements sociaux.`,
+      `Avec ${n('lddsCeiling')} € au plafond pendant un an au taux constant de ${n('lddsRate')} %, vous toucheriez ${money((R.lddsCeiling * R.lddsRate) / 100)} € nets. Les intérêts peuvent s’ajouter au-delà du plafond.`,
+      `Avec les ${n('livretCeiling')} € du Livret A, cela vous donne ${number(R.lddsCeiling + R.livretCeiling)} € de capacité de dépôt. Pour une dépense urgente, pensez aussi au délai de virement vers votre compte courant.`,
+    ],
+    'pee-perco': [
+      `Votre entreprise double les 500 premiers euros versés sur votre plan. Que rapporte le 501ᵉ euro ?`,
+      `Dans cet exemple, il n’obtient aucun complément. L’abondement est la somme ajoutée par l’employeur à votre épargne salariale selon un barème propre à l’entreprise.`,
+      `Sur un plan d’épargne entreprise (PEE), la limite ordinaire est de ${n('peeMultiplier')} fois votre versement et ${n('peeCeiling')} € par an, hors cas particuliers. L’argent est en principe bloqué cinq ans, contre un horizon retraite sur un ancien Perco, sauf déblocage anticipé.`,
+      `Avant de verser davantage, regardez aussi les fonds proposés. Investir en actions de votre employeur lie votre salaire et votre épargne au même risque.`,
+    ],
+    etf: [
+      `À 10 h, vous pouvez acheter une part de fonds comme une action. À quel prix exactement ?`,
+      `Un ETF est un fonds coté en Bourse. Beaucoup suivent un indice. Le prix que vous payez dépend des ordres en face, même si le portefeuille du fonds vaut un peu moins.`,
+      `Pour une part dont la valeur estimée est de 100 €, une offre à 100,40 € représente une prime de 0,4 %. Sur 50 parts, cela fait 20 € avant courtage.`,
+      `Un ordre limité vous permet de fixer un prix maximal. Si personne ne vend à ce prix, vous risquez de repartir sans vos parts.`,
+    ],
+    action: [
+      `Votre entreprise préférée vient de doubler ses ventes. Votre action peut pourtant baisser.`,
+      `Une action représente une fraction du capital. Vous participez aux résultats après paiement des charges et des créanciers, avec un éventuel dividende et souvent un droit de vote.`,
+      `Imaginez une société qui passe de 1 à 2 millions d’euros de ventes, mais dont les dépenses grimpent de 900 000 € à 2,1 millions. Son bénéfice de 100 000 € devient une perte du même montant.`,
+      `Et même des bénéfices en hausse peuvent décevoir si le prix payé supposait mieux. Quelles attentes le cours intègre-t-il déjà ?`,
+    ],
+    obligation: [
+      `Vous prêtez 1 000 € à une entreprise. Un an plus tard, personne ne veut vous racheter cette créance au même prix.`,
+      `Votre obligation verse un coupon fixe de 20 € par an. Des emprunts comparables tout neufs offrent désormais 40 € pour 1 000 €. Pour attirer un acheteur, il faudra sans doute baisser votre prix.`,
+      `Plus l’échéance est lointaine, plus cet écart de coupons pèse en général. Si vous attendez le remboursement au pair, vous récupérez les 1 000 € prévus à condition que l’émetteur honore sa dette.`,
+    ],
+    fcp: [
+      `Vous donnez un ordre à midi sans connaître le prix que vous paierez. C’est courant pour un fonds commun de placement (FCP).`,
+      `Vous détenez des parts d’un portefeuille collectif géré pour les porteurs. Avec 2 millions d’euros d’actif net pour 100 000 parts, sa valeur liquidative est de 20 €.`,
+      `Encore faut-il savoir quelle valorisation s’appliquera. Si le fonds centralise les ordres à 11 h, votre souscription de midi peut passer sur la prochaine valeur calculée. Votre intermédiaire peut même fixer une heure limite plus tôt.`,
+    ],
+    scpi: [
+      `🏢 Un locataire quitte les bureaux. Qui paie les mois de travaux avant l’arrivée du suivant ?`,
+      `En achetant des parts de société civile de placement immobilier (SCPI), vous mutualisez les loyers et les dépenses de plusieurs immeubles. La société de gestion s’occupe des locations.`,
+      `Sur dix locaux au loyer identique, un local vide six mois représente déjà 5 % du loyer annuel potentiel en moins, avant travaux. Les réserves peuvent amortir le choc sur la distribution.`,
+      `Pour juger sa solidité, comparez les revenus réellement encaissés aux sommes versées. Et prévoyez du temps pour revendre vos parts.`,
+    ],
+    opci: [
+      `Les immeubles n’ont pas été réévalués ce trimestre. Pourquoi votre placement immobilier a-t-il déjà perdu de la valeur ?`,
+      `Un organisme de placement collectif immobilier (OPCI) grand public peut aussi détenir des titres financiers et des liquidités.`,
+      `Si sa poche d’actions représente 20 % du fonds et recule de 15 %, elle enlève à elle seule 3 % à la valeur du portefeuille, tout le reste étant stable.`,
+      `La poche liquide aide à régler les rachats. En période de retraits massifs, elle peut ne pas suffire pour vous rembourser rapidement.`,
+    ],
+    trackers: [
+      `Deux trackers du même marché affichent des performances différentes. Avant de comparer leurs frais, regardez la fin du nom de leur indice.`,
+      `Un tracker cherche à reproduire une référence. Selon la version, les dividendes sont exclus, réinvestis en totalité ou réinvestis après une retenue théorique.`,
+      `Si les cours finissent l’année inchangés et qu’un dividende de 3 % est versé le dernier jour, la version hors dividendes affiche 0 %. Celle qui réinvestit le montant brut gagne 3 %.`,
+      `Vérifiez aussi la devise et la période. Vous pourriez attribuer au gérant un écart qui vient entièrement du point de comparaison.`,
+    ],
+    dca: [
+      `💰 En janvier, votre ETF vaut 100 €. En avril, il vaut toujours 100 €. Pourtant, vos 1 200 € investis depuis janvier valent désormais 1 600 €. Comment est-ce possible ?`,
+      `Vous investissez 300 € chaque mois. C’est le principe du DCA, l’investissement régulier à montant fixe.`,
+      `En janvier, à 100 €, vous achetez 3 parts. En février, à 75 €, vous en achetez 4. En mars, à 50 €, vous en obtenez 6. En avril, à 100 €, vous en ajoutez 3.`,
+      `Vous avez donc 16 parts payées en moyenne 75 €. À 100 € la part, elles valent 1 600 €.`,
+      `Et si le cours était resté à 50 € en avril ? Votre dernier achat vous aurait donné 6 parts, soit 19 au total. Elles ne vaudraient ensemble que 950 €.`,
+      `Dans cet exemple fictif, hors frais et fiscalité, le rebond fait toute la différence. Si les cours montent dès janvier et que vous disposez déjà des 1 200 €, attendre pour investir peut vous coûter une partie de la hausse.`,
+    ],
+    'effet-levier': [
+      `Deux séances, une hausse de 10 % puis une baisse de 10 %. Avec un levier quotidien de deux, combien perdez-vous ?`,
+      `L’effet de levier amplifie votre exposition. Un ETF qui vise deux fois la variation du jour transforme ici 100 € en 120 €, puis en 96 €, hors frais et écarts de suivi.`,
+      `L’indice finit à 99 pour un départ à 100. Vous perdez 4 % alors qu’il ne perd que 1 %.`,
+      `Le fonds a bien atteint son objectif chaque jour. Le piège consiste à appliquer le multiplicateur à toute la période.`,
+    ],
+    diversification: [
+      `🌍 Vous avez un ETF MSCI World, un S&P 500 et un Nasdaq-100. Combien de fois investissez-vous dans les mêmes entreprises ?`,
+      `Prenez Apple et Nvidia. Toutes deux figurent parmi les principales positions du MSCI World, du Nasdaq-100 et de l’ETF SPY qui suit le S&P 500, dans les relevés de septembre et novembre 2026. Vous achetez donc trois fois une fraction des mêmes entreprises.`,
+      `Pour mesurer le poids réel d’une société, imaginez trois fonds de même montant où elle pèse respectivement 3 %, 6 % et 9 %. Elle représente 6 % de votre portefeuille. Avec le premier fonds seul, ce serait 3 %.`,
+      `La diversification consiste à répartir les sources de risque. Renforcer ces sociétés peut être volontaire. Si vous vouliez surtout moins dépendre d’elles, additionnez les expositions avant de choisir votre prochain ETF. Même des placements différents peuvent baisser ensemble.`,
+    ],
+    reequilibrage: [
+      `Votre portefeuille de 10 000 € contient 7 000 € d’actions. Vous visiez 60 %. Combien faut-il vendre si vous comptez aussi verser 2 000 € ?`,
+      `Rien, si les cours restent stables. Après votre versement, la cible sera de 7 200 € d’actions. Vous pouvez même en acheter pour 200 € et affecter les 1 800 € restants aux obligations.`,
+      `Rééquilibrer consiste à revenir à la répartition choisie quand les marchés vous en éloignent. Utiliser vos nouveaux versements peut vous éviter des frais de vente et la réalisation d’une plus-value imposable.`,
+    ],
+    'dca-vs-lumpsum': [
+      `Recevoir 12 000 € aujourd’hui pose une question différente de celle que vous vous posez en épargnant 1 000 € par mois sur votre salaire.`,
+      `Dans le premier cas, vous pouvez tout placer immédiatement (lump sum) ou étaler les achats (DCA). Dans le second, les prochains salaires ne sont pas encore sur votre compte.`,
+      `Supposons une hausse de 10 % juste après le premier achat. En investissant tout, vous gagnez 1 200 €. Avec une première tranche de 1 000 €, vous gagnez 100 €, hors frais et intérêts sur les liquidités.`,
+      `Une chute de 10 % inverserait l’avantage. Si vous étalez les achats pour mieux dormir, sauriez-vous maintenir le prochain versement après cette chute ?`,
+    ],
+    'vente-a-decouvert': [
+      `Vous vendez une action à 50 €. Votre gain maximal est de 50 €, mais votre perte peut dépasser 100 €.`,
+      `Pour vendre à découvert, vous pouvez emprunter l’action et la vendre immédiatement. Vous devrez en rendre une, quel que soit son prix.`,
+      `Si vous la rachetez à 30 €, vous gagnez 20 € avant frais. À 160 €, vous perdez 110 €. Le cours peut monter sans plafond théorique.`,
+      `Entre-temps, les frais d’emprunt et les garanties demandées peuvent augmenter. Vous pourriez devoir solder la position avant même que votre scénario se réalise.`,
+    ],
+    dividende: [
+      `Acheter la veille du détachement, encaisser le dividende, revendre aussitôt… Où est le gain ?`,
+      `Le dividende distribue une partie des ressources de l’entreprise à ses actionnaires. Quand le droit au paiement se détache, la société vaut théoriquement d’autant moins.`,
+      `Pour une action à 50 € qui détache 2 €, le cours théorique passe à 48 €. Vous détenez alors 48 € de titres et un droit à 2 € bruts. Le marché continue évidemment de bouger.`,
+      `Sur un CTO français, le forfait général de ${n('dividendTotal')} % sur le dividende peut même laisser ${money(2 * (1 - R.dividendTotal / 100))} € nets sur ces 2 €, hors retenue étrangère et option pour le barème.`,
+    ],
+    'reinvestissement-dividendes': [
+      `Vos 100 actions vous rapportent chacune 2 € de dividende. L’année suivante, le dividende par action reste identique et vous touchez pourtant 210 €.`,
+      `Entre les deux paiements, vous avez utilisé les 200 € reçus pour racheter 5 actions à 40 €. Le réinvestissement des dividendes vous donne désormais droit au revenu de 105 actions.`,
+      `Ce calcul suppose des distributions maintenues, hors fiscalité et courtage. Si vous payez 5 € de frais et que seules les actions entières sont accessibles, vous ne pourrez en acheter que 4. Que faites-vous du solde ?`,
+    ],
+    blockchain: [
+      `Modifier une ancienne transaction Bitcoin changerait aussi l’empreinte du bloc qui la contient. Et le bloc suivant pointerait encore vers l’ancienne empreinte.`,
+      `C’est le principe de la blockchain, un registre partagé où chaque bloc fait référence au précédent. Les ordinateurs du réseau vérifient que l’ensemble respecte les règles.`,
+      `Sur Bitcoin, refaire cet historique suppose de refaire le travail de calcul puis de rattraper la chaîne concurrente. Voilà pourquoi, pour une somme importante, votre interlocuteur peut attendre plusieurs blocs avant de considérer le paiement comme acquis.`,
+    ],
+    stablecoin: [
+      `Un stablecoin peut tenir parfaitement sa promesse en dollars et vous faire perdre de l’argent en euros.`,
+      `Ce jeton vise une valeur de référence, par exemple un dollar. Si vos 1 000 jetons restent à un dollar mais que le dollar passe de 0,95 € à 0,85 €, leur valeur passe de 950 € à 850 €.`,
+      `À ce risque de change s’ajoute celui de perdre l’ancrage lui-même. Quelles réserves soutiennent le jeton et qui peut réellement demander son remboursement à l’émetteur ?`,
+    ],
+    'cold-hot-wallet': [
+      `🔑 Votre boîtier tombe à l’eau. Avez-vous perdu vos bitcoins ?`,
+      `Un portefeuille crypto gère les clés qui permettent de signer les transactions. Les bitcoins restent inscrits sur le réseau. Un hot wallet conserve les clés dans un environnement connecté. Un cold wallet les garde hors ligne.`,
+      `Avec une sauvegarde de récupération valide et les éventuels secrets complémentaires, vous pouvez retrouver l’accès sur un appareil compatible.`,
+      `À l’inverse, si quelqu’un copie tous ces secrets, le boîtier resté dans votre coffre ne l’empêchera pas de transférer vos fonds.`,
+    ],
+    halving: [
+      `Le lendemain d’un halving, les bitcoins que vous possédez sont toujours aussi nombreux.`,
+      `Ce qui est divisé par deux sur Bitcoin, tous les 210 000 blocs, c’est la création de bitcoins versée au mineur qui produit un bloc valide.`,
+      `En 2024, cette subvention est passée de 6,25 à 3,125 bitcoins par bloc. Avec 0,5 bitcoin de frais de transactions, le mineur aurait reçu 3,625 bitcoins après la réduction.`,
+      `Les frais dépendent notamment du nombre de transactions en attente. La raréfaction des nouvelles unités ne permet donc pas de déduire le futur cours.`,
+    ],
+    'rendement-locatif': [
+      `« 6 % de rendement » sur un appartement à 100 000 € loué 500 € par mois. Avez-vous compté les travaux ?`,
+      `Le rendement locatif brut rapporte ici les 6 000 € de loyers annuels au seul prix d’achat. Avec 20 000 € de frais et de travaux, vous engagez 120 000 €. Les mêmes loyers ne représentent plus que 5 %.`,
+      `Retirez encore 1 200 € de charges non récupérables par an et il reste 4 % avant crédit et impôt, si le logement reste loué.`,
+      `En location nue, le micro-foncier prévoit sous conditions un abattement de ${n('rentAllowance')} % jusqu’à ${n('rentCeiling')} € de revenus bruts fonciers annuels. Les prélèvements sociaux au taux général de ${n('rentSocial')} % portent sur le revenu imposable. Vos dépenses réelles peuvent dépasser le forfait.`,
+    ],
+    'effet-levier-immo': [
+      `🏠 Votre appartement perd 10 % de sa valeur. Votre apport, lui, vient de fondre de moitié.`,
+      `Vous avez acheté 200 000 € avec 40 000 € d’apport et 160 000 € de crédit. Si vous revendez aussitôt à 180 000 €, il reste 20 000 € après remboursement, avant frais.`,
+      `Le levier immobilier vient de là. Vous êtes exposé à la variation du prix du bien entier avec une fraction de sa valeur en fonds propres.`,
+      `Une hausse à 220 000 € porterait votre part à 60 000 €. Sur la durée, intégrez aussi les loyers, les intérêts, les travaux et le capital déjà remboursé.`,
+    ],
+    lmnp: [
+      `Un canapé et un lit suffisent-ils pour louer en meublé ? La liste obligatoire va jusqu’aux ustensiles de cuisine.`,
+      `Si vous louez un logement équipé sans remplir les conditions du statut professionnel, vous relevez du LMNP, la location meublée non professionnelle. Les recettes relèvent des bénéfices industriels et commerciaux.`,
+      `Pour une location longue durée éligible au micro-BIC, le seuil de recettes de référence pour ${n('lmnpRevenueYear')} est de ${n('lmnpCeiling')} €. Avec ${n('lmnpAllowance')} % d’abattement, 10 000 € de recettes donnent ${number(10000 - 100 * R.lmnpAllowance)} € de base imposable.`,
+      `Au réel, vous déduisez les charges admises. L’amortissement ne peut pas créer de déficit. Pour les ventes depuis le 15 février 2025, les amortissements déduits augmentent en principe la plus-value imposable, sauf exceptions. Faites aussi le calcul à la revente.`,
+    ],
+    drawdown: [
+      `📉 Votre portefeuille passe de 10 000 € à 5 000 €. Quelques mois plus tard, il reprend 50 %. Vous êtes encore à 2 500 € de votre point de départ.`,
+      `La baisse a effacé la moitié de 10 000 €. Le rebond vous rend la moitié de 5 000 €, soit 2 500 €. Pour retrouver le sommet depuis le creux, il aurait fallu gagner 100 %.`,
+      `Le drawdown mesure le recul par rapport au dernier record. À 7 500 €, il est de 25 %. Le drawdown maximal retient la pire baisse entre un sommet et le creux suivant sur la période observée. Ici, elle atteint 50 %.`,
+      `Ces calculs supposent que vous n’avez rien ajouté ni retiré. Et rien ne garantit le retour au sommet. Combien de temps pourriez-vous attendre avant d’avoir besoin de cet argent ?`,
+    ],
+    volatilite: [
+      `Un placement perd exactement 1 % par mois pendant un an. Sa volatilité mensuelle sur ces douze observations est nulle.`,
+      `La volatilité mesure la dispersion des rendements autour de leur moyenne. Ici, chaque mois ressemble au précédent. Pourtant, vos 1 000 € deviennent environ 886 €.`,
+      `À l’inverse, des mois à +2 % et à +8 % donnent de la volatilité même si vous gagnez à chaque fois. Pour apprécier le risque de perte, regardez aussi les baisses cumulées et leur durée.`,
+    ],
+    'ratio-sharpe': [
+      `Deux fonds affichent 8 % de rendement moyen annuel. Pour obtenir ce résultat, l’un vous a fait vivre des variations deux fois plus fortes.`,
+      `Avec un taux sans risque constant de 3 %, les deux dégagent 5 points de rendement supplémentaire. Le ratio de Sharpe rapporte cet excédent moyen à la volatilité des rendements excédentaires.`,
+      `À 10 % de volatilité annuelle, vous obtenez 0,5. À 20 %, vous tombez à 0,25. Le premier fonds a mieux rémunéré chaque unité de volatilité sur cette période.`,
+      `Reprenez les mêmes dates, la même devise et la même fréquence pour les deux calculs. Une perte rare peut passer inaperçue sur une fenêtre trop courte.`,
+    ],
+    ter: [
+      `Vous ne trouverez probablement jamais de débit « frais de l’ETF » sur votre relevé de compte.`,
+      `Le TER regroupe les frais courants du fonds, exprimés en pourcentage annuel de ses actifs. Ils réduisent progressivement la valeur de votre part.`,
+      `Si votre ligne vaut en moyenne 10 000 € sur l’année, un TER fictif de 0,20 % représente environ 20 €. La performance publiée par le fonds en tient déjà compte. Les retrancher une seconde fois fausserait votre calcul.`,
+      `Restent notamment le courtage et l’écart entre les prix d’achat et de vente. Pour de petits ordres fréquents, ils peuvent peser davantage.`,
+    ],
+    'capitalisation-boursiere': [
+      `Une action à 5 € peut représenter une société dix fois plus grosse qu’une action à 500 €.`,
+      `Multipliez le cours par le nombre d’actions en circulation. Avec un milliard de titres à 5 €, vous obtenez 5 milliards d’euros de capitalisation boursière. Avec un million à 500 €, seulement 500 millions.`,
+      `Si la première société divise chaque action en cinq, le cours théorique tombe à 1 €. La valeur totale reste identique. Pour juger du prix payé, rapprochez-la par exemple des bénéfices de l’entreprise.`,
+    ],
+    'indice-boursier': [
+      `Neuf actions sur dix finissent la séance dans le rouge. L’indice termine pourtant en hausse.`,
+      `Un indice boursier résume l’évolution d’un ensemble de titres selon des règles de calcul. Dans notre exemple, une seule entreprise pèse 40 % et gagne 5 %. Elle apporte 2 points de hausse.`,
+      `Les neuf autres, qui pèsent ensemble 60 %, perdent chacune 1 %. Elles coûtent 0,6 point. Bilan de la séance, +1,4 %.`,
+      `À poids égaux, les mêmes titres auraient perdu 0,4 %. Avant d’acheter un fonds indiciel, regardez ce qui détermine le poids de chaque société.`,
+    ],
+    'rendement-vs-performance': [
+      `Vous encaissez 600 € dans l’année et terminez tout de même avec 400 € de moins.`,
+      `Votre placement de 10 000 € a versé ces revenus en fin d’année. Son rendement distribué sur votre prix d’achat atteint 6 %. Mais vos parts ne valent plus que 9 000 €.`,
+      `La performance totale intègre aussi l’évolution de leur valeur. Avec les 600 € encaissés, vous avez 9 600 €, soit une perte de 4 % avant impôts et frais.`,
+      `Quand vous comparez deux placements, vérifiez si les revenus sont déjà compris dans le chiffre affiché.`,
+    ],
+    inflation: [
+      `🛒 Votre épargne gagne 3 %. Le panier qui coûtait 100 € en coûte désormais 105. Combien avez-vous perdu en pouvoir d’achat ?`,
+      `Avec 103 €, vous achetez 103 ÷ 105 du panier initial. Votre rendement réel est donc proche de −1,9 %. Soustraire les deux taux donne une bonne approximation ici.`,
+      `L’inflation mesure la hausse générale des prix. Le panier moyen peut être assez éloigné du vôtre, surtout si le logement ou les transports absorbent une grande partie de votre budget.`,
+    ],
+    'taux-interet': [
+      `Emprunter 10 000 € à 4 % sur cinq ans vous coûtera-t-il 2 000 € d’intérêts ?`,
+      `Oui si vous payez 400 € chaque année et rendez tout le capital à la fin, hors frais et assurance. Le taux d’intérêt annuel exprime le prix du crédit par rapport au capital restant dû.`,
+      `Si vous rendez 2 000 € de capital à chaque fin d’année, les intérêts passent de 400 € à 320 €, puis 240 €, 160 € et 80 €. Vous payez 1 200 € au total.`,
+      `À taux identique, le calendrier des remboursements change donc la facture, et l’effort demandé dès la première année.`,
+    ],
+    'taux-sans-risque': [
+      `Pourquoi un gérant qui gagne 4 % serait-il déçu de son année ?`,
+      `Supposons que vous pouviez placer vos euros pendant un an à 3,8 % avec un risque de défaut jugé négligeable. Le gérant n’a gagné que 0,2 point de plus en prenant des risques.`,
+      `Le taux sans risque est cette référence théorique. On l’approche par exemple avec un titre public de très bonne qualité conservé jusqu’à son échéance.`,
+      `Pour votre comparaison, alignez la devise et la durée. Un taux au jour le jour peut varier dès demain. Même un remboursement certain en euros ne garantit pas votre pouvoir d’achat.`,
+    ],
+    'flat-tax': [
+      `Sur 1 000 € de plus-value imposable, combien pouvez-vous vraiment réinvestir après impôts ?`,
+      `Au régime forfaitaire général du compte-titres, la flat tax ou prélèvement forfaitaire unique (PFU) réunit deux montants.`,
+      `L’impôt sur le revenu de ${n('ctoIncome')} % représente ${money(10 * R.ctoIncome)} €. Les prélèvements sociaux de ${n('ctoSocial')} % prennent ${money(10 * R.ctoSocial)} €. Au total, ${n('ctoTotal')} % du gain partent, soit ${money(10 * R.ctoTotal)} €. Il vous reste ${money(1000 - 10 * R.ctoTotal)} €.`,
+      `Vous envisagez le barème progressif ? Simulez l’année entière. Ce choix s’applique globalement aux revenus et gains concernés, y compris les dividendes, même si une seule vente vous a donné l’idée de changer.`,
+    ],
+    'abattement-pea': [
+      `Votre PEA a six ans. Le versement effectué hier doit-il encore attendre cinq ans pour bénéficier de l’avantage fiscal ?`,
+      `L’ancienneté du plan court depuis le premier versement. Vous bénéficiez d’une exonération d’impôt sur le revenu sur les gains retirés après cinq ans, pas d’un abattement annuel à répartir.`,
+      `Sur 15 000 € dont 5 000 € de gains, un retrait total laisse ${money(15000 - 50 * R.peaSocial)} € si tous les gains supportent ${n('peaSocial')} % de prélèvements sociaux, soit ${money(50 * R.peaSocial)} €. Des taux historiques restent possibles.`,
+      `Si vous retirez seulement une partie, vous conservez l’ancienneté du plan. Le retrait ne recrée pas de capacité de versement sous le plafond.`,
+    ],
+    'prelevements-sociaux': [
+      `Même gain de 5 000 €, deux montants différents sur le relevé fiscal. Le détail qui compte ici, c’est l’enveloppe.`,
+      `Les prélèvements sociaux regroupent plusieurs contributions sur les revenus du capital, dont la CSG et la CRDS.`,
+      `Sur une plus-value de compte-titres au taux général de ${n('ctoSocial')} %, vous payez ${money(50 * R.ctoSocial)} €. Sur des gains d’assurance-vie ordinaire soumis à ${n('avSocial')} %, cela représente ${money(50 * R.avSocial)} €.`,
+      `Sur un fonds en euros, une partie peut déjà avoir été prélevée au fil des années. Vérifiez ce point avant d’estimer le coût d’un rachat. L’impôt sur le revenu se calcule séparément.`,
+    ],
+    'plus-value-imposable': [
+      `Vous achetez dix actions à 100 €, puis dix autres à 120 €. En revendant les dix premières à 120 €, déclarez-vous 200 € de gain ?`,
+      `Pour des titres identiques sur le même compte-titres, le prix moyen pondéré d’acquisition est ici de 110 €. Chaque action vendue dégage donc 10 €, soit 100 € de plus-value sur les dix, hors frais.`,
+      `La plus-value imposable dépend encore des moins-values imputables. Rassemblez les relevés de vos différents intermédiaires avant d’appliquer un taux au gain affiché par un seul courtier.`,
+    ],
+    'plus-value-immobiliere': [
+      `Deux ventes au même prix avec le même gain peuvent donner des factures fiscales très différentes. Habitiez-vous le logement vendu ?`,
+      `La vente de votre résidence principale est en principe exonérée. Pour un logement secondaire, la plus-value immobilière se calcule à partir des prix de vente et d’acquisition corrigés, notamment de certains frais et travaux.`,
+      `Sur 20 000 € imposables en totalité, vous payez ${n('propertyIncome')} % d’impôt et ${n('propertySocial')} % de prélèvements sociaux, soit ${number(200 * (R.propertyIncome + R.propertySocial))} € au total.`,
+      `La durée de détention réduit les deux bases à des rythmes différents. Dans le régime général, l’exonération est complète après ${n('propertyIncomeYears')} ans pour l’impôt et ${n('propertySocialYears')} ans pour les prélèvements sociaux.`,
+    ],
+    'tracking-error': [
+      `Préférez-vous un ETF qui perd exactement 0,2 point sur son indice chaque année ou un autre qui tantôt le dépasse, tantôt reste derrière ?`,
+      `Sur trois ans, le premier affiche des écarts de −0,2, −0,2 et −0,2 point. Le second affiche +0,3, −0,7 puis −0,2 point. Même écart moyen, régularité très différente.`,
+      `La tracking error mesure la dispersion de ces écarts de rendement. Elle vaut zéro pour le premier sur ces observations, malgré son retard systématique. Pour comparer deux chiffres publiés, vérifiez la fréquence de mesure et l’annualisation.`,
+    ],
+    'tracking-difference': [
+      `Votre ETF facture 0,25 % par an. Pourtant, il ne cède que 0,10 point à son indice. Où sont passés les autres frais ?`,
+      `Sur un an, si le fonds gagne 7,90 % et sa référence 8 %, la tracking difference vaut −0,10 point en calculant fonds moins indice.`,
+      `Cet écart de performance inclut déjà les frais. Des recettes de prêt de titres ou une fiscalité des dividendes plus favorable que celle supposée par l’indice peuvent en compenser une partie.`,
+      `Comparez plusieurs années à indice identique. Un petit écart une année peut cacher un suivi assez irrégulier.`,
+    ],
+    'replication-etf': [
+      `Vous cherchez les grandes valeurs américaines dans l’inventaire d’un ETF S&P 500. Vous y trouvez des actions européennes. Erreur de fichier ?`,
+      `En réplication physique, le fonds achète les titres de l’indice ou un échantillon représentatif. En réplication synthétique, il peut détenir un autre panier et échanger sa performance contre celle de l’indice via un contrat appelé swap.`,
+      `Si le panier gagne 2 % et l’indice 5 %, la contrepartie doit au fonds la différence de 3 points dans cet exemple simplifié, avant coûts.`,
+      `Regardez les garanties prévues en cas de défaut de cette contrepartie. Un fonds physique peut aussi prendre un risque de contrepartie en prêtant ses titres.`,
+    ],
+    'capitalisant-distribuant': [
+      `Deux parts du même ETF valaient 100 €. L’une vaut maintenant 103 €, l’autre 100 €. Avez-vous vraiment gagné davantage avec la première ?`,
+      `Une part capitalisante conserve et réinvestit les revenus dans le fonds. Une part distribuante vous les reverse selon son calendrier.`,
+      `Si la seconde vient de verser 3 €, vous avez 103 € dans les deux cas, avant fiscalité et hors frais. Seule la répartition entre titres et espèces diffère.`,
+      `Pour comparer les performances, choisissez une série qui réintègre les distributions. Pour financer une dépense, regardez plutôt la date et le montant des versements, qui peuvent varier.`,
+    ],
+    spread: [
+      `Vous achetez un ETF et le revendez dans la seconde. Le marché n’a pas bougé. Vous avez pourtant perdu 4 €.`,
+      `Dans le carnet, des vendeurs proposent la part à 50,02 € et des acheteurs offrent 49,98 €. Les 4 centimes qui séparent ces deux prix forment le spread.`,
+      `Avec 100 parts disponibles de chaque côté, votre aller-retour coûte 4 € avant courtage. Rapporté au milieu de fourchette de 50 €, cela fait 0,08 %.`,
+      `Regardez les deux prix au moment de votre ordre. La fourchette peut s’élargir quand le marché des titres sous-jacents est fermé.`,
+    ],
+    liquidite: [
+      `À l’écran, quelqu’un est prêt à acheter vos actions à 20 €. Combien exactement ?`,
+      `Si la demande à 20 € ne porte que sur 30 actions et que les 70 suivantes trouvent preneur à 19,80 €, votre vente au marché de 100 actions rapporte 1 986 €, soit 19,86 € en moyenne hors frais.`,
+      `La liquidité, c’est la facilité avec laquelle vous pouvez négocier une quantité donnée rapidement sans trop déplacer le prix.`,
+      `Un ordre limité à 20 € protège votre prix minimal. Sur ce carnet, vous garderiez toutefois 70 actions à vendre.`,
+    ],
+    'encours-etf': [
+      `L’encours de votre ETF bondit de 100 à 110 millions d’euros. Combien les épargnants ont-ils apporté ?`,
+      `Peut-être rien. L’encours est la valeur nette de l’ensemble des parts. Si le fonds compte toujours un million de parts et que chacune passe de 100 à 110 €, la hausse du marché suffit.`,
+      `Pour approcher la collecte, regardez aussi les créations et les rachats de parts. Quand vous rachetez en Bourse la part d’un autre investisseur, elle change simplement de mains.`,
+    ],
+    'risque-change': [
+      `Votre ETF se négocie à Paris en euros. Pourquoi la baisse du dollar vous coûte-t-elle de l’argent ?`,
+      `Imaginez un portefeuille américain sans couverture qui gagne 10 % en dollars. Dans le même temps, un dollar vaut 10 % de moins en euros.`,
+      `Vos 1 000 € deviennent 1 100 € avant l’effet du change, puis 990 € après conversion. La variation du change s’applique aussi au gain. Les deux mouvements ne s’annulent donc pas.`,
+      `Le risque de change dépend de votre exposition aux devises. Pour le repérer, allez au-delà de la monnaie affichée sur l’ordre de Bourse.`,
+    ],
+    'couverture-change': [
+      `La mention « EUR Hedged » apparaît sur une seule des deux parts du fonds. À quoi renoncez-vous en la choisissant ?`,
+      `La couverture de change cherche à neutraliser les variations d’une devise, souvent avec un contrat à terme. Pour 10 000 dollars d’actifs, le gérant peut fixer dès aujourd’hui le cours auquel il vendra ces dollars dans un mois.`,
+      `Si le dollar baisse, le contrat amortit la perte. S’il monte, vous profitez moins de sa hausse.`,
+      `Entre deux ajustements, la valeur des actifs peut s’écarter des 10 000 dollars couverts. Les écarts de taux entre devises influencent aussi le résultat. Et les actions peuvent toujours baisser.`,
+    ],
+    correlation: [
+      `Deux fonds perdent de l’argent le même mois. Est-ce suffisant pour dire qu’ils sont corrélés ?`,
+      `La corrélation mesure à quel point leurs rendements évoluent ensemble de façon linéaire sur une série d’observations. Elle varie de −1 à +1.`,
+      `Si, chaque mois, le second donne exactement le double du rendement du premier, vous obtenez +1 dès que les rendements varient. Pourtant, le second bouge deux fois plus.`,
+      `Près de zéro, le lien linéaire est faible. Une chute commune reste possible, surtout si les relations changent en période de crise.`,
+    ],
+    'allocation-actifs': [
+      `Vous cherchez le meilleur ETF pour les 20 000 € destinés à votre apport immobilier. Quand le notaire aura-t-il besoin de cet argent ?`,
+      `L’allocation d’actifs consiste à répartir votre capital entre liquidités, obligations, actions et autres placements selon vos objectifs.`,
+      `Avec 8 000 € en actions et 12 000 € sur un livret, une baisse de 30 % des actions vous laisserait 17 600 € hors intérêts.`,
+      `Si vous devez signer dans six mois avec 20 000 € d’apport, le problème existe même avec un excellent ETF. Quelle part du projet pouvez-vous réellement différer ?`,
+    ],
+    'interets-composes': [
+      `La première année, vos 10 000 € rapportent 500 €. La deuxième, ils rapportent 525 € sans versement supplémentaire.`,
+      `Les 25 € de différence viennent des intérêts de la première année qui ont eux-mêmes produit 5 %. C’est le mécanisme des intérêts composés.`,
+      `Avec un taux constant de 5 % et des intérêts capitalisés chaque année pendant dix ans, vous obtenez environ 16 289 €, contre 15 000 € au total si vous mettez chaque versement d’intérêts de côté sans le rémunérer.`,
+      `Ce taux est fictif, avant frais et impôts. Une ponction annuelle réduit aussi la somme qui produira les intérêts suivants.`,
+    ],
+    'per-boursier': [
+      `Une action à 60 € se paie quinze fois ses bénéfices. Faut-il vraiment attendre quinze ans pour récupérer votre mise ?`,
+      `Le PER boursier, ou ratio cours/bénéfice, divise le cours par le bénéfice par action. À 60 € pour 4 € de bénéfice annuel par titre, il vaut 15. Aucun lien avec le plan d’épargne retraite.`,
+      `L’entreprise peut conserver ses profits et ceux-ci peuvent varier. Si le bénéfice tombe à 2 € et que le cours reste à 60 €, le PER double.`,
+      `Vérifiez surtout si le chiffre repose sur les comptes publiés ou sur les prévisions des analystes.`,
+    ],
+    'flux-tresorerie': [
+      `Une entreprise affiche 8 millions d’euros de bénéfice. Peut-elle en verser 8 à ses actionnaires sans puiser dans ses réserves ?`,
+      `Regardez ce qu’elle encaisse. Si son activité dégage 10 millions de trésorerie et qu’elle en investit 7 dans ses machines, il reste 3 millions de flux de trésorerie disponible selon la définition courante du free cash flow.`,
+      `Une partie peut encore servir à rembourser des emprunts. Et les sociétés ne calculent pas toutes ce montant de la même façon. Vérifiez le passage du tableau des flux au chiffre annoncé.`,
+    ],
+    'marge-operationnelle': [
+      `Le chiffre d’affaires grimpe de 20 %. Le résultat d’exploitation recule. Où chercher l’explication ?`,
+      `La marge opérationnelle vous indique ce que l’activité dégage pour chaque euro de ventes, avant les charges financières et l’impôt sur les bénéfices.`,
+      `Sur 100 millions d’euros de ventes, 12 millions de résultat opérationnel donnent 12 % de marge. L’année suivante, avec 120 millions de ventes et 9 millions de résultat, la marge tombe à 7,5 %.`,
+      `Regardez alors les coûts et les prix de vente. Si la direction communique une marge « ajustée », quelles dépenses a-t-elle écartées ?`,
+    ],
+    'rachat-actions': [
+      `Le bénéfice par action augmente de 11 % alors que l’entreprise n’a pas gagné un euro de plus.`,
+      `Elle a racheté et annulé 10 de ses 100 actions au début de l’exercice. À bénéfice inchangé de 900 €, la part de chaque titre passe de 9 € à 10 €, soit environ 11 % de hausse.`,
+      `Dans un rachat d’actions, la société utilise ses ressources pour reprendre ses propres titres. Si vous gardez les vôtres, votre poids augmente lorsque le nombre en circulation diminue.`,
+      `Vérifiez ce nombre après les éventuelles émissions de titres aux salariés. Et demandez-vous à quel prix l’entreprise a dépensé sa trésorerie.`,
+    ],
+    'cycles-boursiers': [
+      `Un indice chute de 100 à 70 puis rebondit de 20 %. Certains parlent déjà de marché haussier. Vous êtes pourtant encore en perte de 16 %.`,
+      `Un marché haussier désigne une période de hausse durable, un marché baissier une phase de recul prolongé. Le seuil de 20 % depuis un creux ou un sommet sert souvent de repère.`,
+      `Ici, l’indice atteint 84. Tout dépend donc du point de départ retenu. Ces étiquettes décrivent un mouvement déjà observé et ne vous disent pas combien de temps il durera.`,
+    ],
+    'correction-krach': [
+      `Perdre 15 % en une séance ou en six mois donne le même solde sur votre relevé. Auriez-vous pu réagir de la même façon ?`,
+      `On parle souvent de correction pour un recul sensible depuis un sommet. Le mot krach insiste sur la brutalité et l’ampleur de la chute. Aucune frontière universelle ne sépare les deux.`,
+      `À l’ouverture, une action qui valait 100 € peut directement trouver ses premiers acheteurs à 85 €. Un ordre de vente à seuil de déclenchement fixé à 95 € peut alors être exécuté à 85 €. Le seuil déclenche l’ordre sans garantir le prix.`,
+    ],
+    'fonds-euros': [
+      `Vous versez 10 000 €. Votre contrat annonce une garantie de 98 % du montant investi après frais d’entrée. Combien l’assureur garantit-il ?`,
+      `Un fonds en euros est un support d’assurance-vie dont la garantie en capital dépend du contrat. Avec 2 % de frais d’entrée, vous placez réellement 9 800 €. Une garantie de 98 % sur cette base couvre 9 604 € dans cet exemple fictif.`,
+      `Lisez la clause qui précise le traitement des frais de gestion. Puis regardez les conditions du taux bonifié. Il peut exiger qu’une partie de votre versement aille sur des supports exposés aux marchés.`,
+    ],
+    'unites-compte': [
+      `Sur votre relevé d’assurance-vie, le nombre de parts a diminué alors que vous n’avez rien retiré.`,
+      `Une unité de compte représente un support dont la valeur varie, par exemple un fonds d’actions. L’assureur s’engage en principe sur le nombre d’unités, sous réserve des frais et opérations. Leur valeur en euros peut chuter.`,
+      `Si le contrat prélève 1 % de frais en unités sur vos 100 parts, il vous en reste 99. À 80 € la part au lieu de 100 €, votre ligne vaut 7 920 €.`,
+      `Pour comprendre la variation, suivez séparément la valeur de la part et le nombre que vous détenez.`,
+    ],
+  }
+  for (const [id, paragraphs] of Object.entries(posts)) {
+    if (/NaN|undefined|⛔|∞/.test(paragraphs.join(' '))) posts[id] = []
+  }
+  return posts
+}
 
-
-// Rubriques adaptées aux enveloppes : les règles précèdent l’exemple,
-// sans répéter la fiscalité dans une conclusion générique.
-// Sources officielles PEA, assurance-vie, PER et LDDS revérifiées le 11/10/2026.
-const rubrique = (titre, contenu) => ({ titre, contenu });
-const adapterEnveloppe = (id, rubriques, question) => {
-  const fiche = FICHE_LEXIQUE_EDITORIAL[id];
-  fiche.sections = [
-    rubrique('🔎 La définition', fiche.definition),
-    ...rubriques,
-    rubrique('🧮 Un exemple concret', fiche.exemple),
-  ];
-  fiche.question = question;
-};
-
-adapterEnveloppe('cto', [
-  rubrique('💼 Les placements et le plafond', "Tu peux acheter des actions françaises ou étrangères, des ETF et des obligations, selon l’offre de ton courtier. Il n’y a pas de plafond de versement. Le capital n’est pas garanti : la valeur des placements peut monter ou baisser."),
-  rubrique('💰 Quand les gains sont imposés', `Une vente peut déclencher l’impôt sur la plus-value, même si tu gardes l’argent dans le CTO. Les dividendes sont imposés lorsqu’ils sont encaissés. Une hausse de cours sans vente ne déclenche pas d’impôt sur la plus-value.\n\nAu taux général actuellement publié, les plus-values réalisées relèvent du PFU de ${n('ctoTotal')} % : ${n('ctoIncome')} % d’impôt sur le revenu et ${n('ctoSocial')} % de prélèvements sociaux. Les dividendes relèvent du taux général de ${n('dividendTotal')} %. Une option globale pour le barème est possible. Les moins-values peuvent réduire les plus-values imposables selon les règles de compensation.`),
-  rubrique('🔁 Et si tu retires de l’argent ?', "Le retrait d’espèces du CTO ne déclenche pas à lui seul un nouvel impôt. C’est la vente avec une plus-value ou l’encaissement d’un revenu qui compte. Les frais de courtage et de tenue de compte dépendent du courtier."),
-], "Pour les placements absents du PEA, tu utilises un CTO ?");
-
-adapterEnveloppe('assurance-vie', [
-  rubrique('💼 Les supports et le plafond', "Tu verses de l’argent, puis tu choisis parmi les supports proposés par le contrat : fonds en euros, ETF, fonds ou SCPI. Il n’y a pas de plafond de versement. La garantie du fonds en euros dépend du contrat, parfois hors frais de gestion. Les unités de compte peuvent perdre de la valeur."),
-  rubrique('⏳ Pourquoi les huit ans comptent', `Les huit ans se comptent depuis l’ouverture du contrat. Ton argent n’est pas bloqué jusque-là : tu peux demander un retrait, appelé rachat.\n\nAprès huit ans, un abattement annuel de ${n('avSingleAllowance')} € pour une personne seule ou ${n('avCoupleAllowance')} € pour un couple marié ou pacsé imposé en commun s’applique aux gains retirés, pour l’ensemble de tes contrats. Il réduit l’impôt sur le revenu, mais pas les prélèvements sociaux.`),
-  rubrique('💰 Ce qui est taxé lors d’un retrait', `Un rachat contient une part de tes versements et une part de gains. Seuls les gains sont concernés par la fiscalité de sortie.\n\nPour les versements effectués depuis le 27 septembre 2017, le taux forfaitaire d’impôt sur le revenu est de ${n('avBeforeEightIncome')} % avant huit ans. Après huit ans et après abattement, il est de ${n('avLowerIncome')} % pour la part des gains liée aux primes n’excédant pas ${n('avPremiumThreshold')} €, ou de ${n('avHigherIncome')} % au-delà, en tenant compte de l’ensemble des contrats. Une option globale pour le barème est possible ; les versements plus anciens suivent d’autres règles. Les prélèvements sociaux des contrats ordinaires restent en principe de ${n('avSocial')} %, selon les supports et les montants déjà prélevés.`),
-  rubrique('🔁 Changer de support ou retirer ?', "Vendre un support pour en acheter un autre dans le contrat est un arbitrage, pas un rachat. Cela ne déclenche pas l’impôt sur le revenu lié à la sortie. Vérifie les frais de versement, de gestion et d’arbitrage du contrat."),
-], "Dans ton assurance-vie, tu privilégies le fonds en euros ou les unités de compte ?");
-
-adapterEnveloppe('per', [
-  rubrique('💼 Les placements', "Selon le contrat, tu peux investir dans des fonds, des ETF, un fonds en euros ou des SCPI. La gestion pilotée adapte la répartition à l’approche de la retraite ; tu peux aussi choisir la gestion libre. Les supports peuvent perdre de la valeur."),
-  rubrique('💰 Le plafond de déduction', `Tu peux déduire tes versements volontaires de ton revenu imposable dans la limite de ton plafond disponible. Tu peux aussi renoncer à cette déduction.\n\nPour un salarié, le plafond ${R.perDeductionYear} repose sur ${n('perDeductionRate')} % des revenus professionnels ${R.perRevenueYear}, avec un minimum de ${n('perMinimum')} € et un maximum de ${n('perMaximum')} € avant ajustements individuels. Ton avis d’impôt précise ton plafond personnel. Il s’agit d’un plafond de déduction fiscale, pas d’un plafond de versement.`),
-  rubrique('⏳ Quand récupérer l’argent ?', "L’épargne est en principe bloquée jusqu’à la retraite. Des déblocages anticipés existent, notamment pour l’achat de la résidence principale ou certains accidents de la vie. Les conditions dépendent de l’origine des sommes."),
-  rubrique('🔁 La fiscalité à la sortie', `Pour une sortie en capital de versements volontaires déduits, tes versements sont imposés au barème de l’impôt sur le revenu, sans prélèvements sociaux. Les gains relèvent du PFU de ${n('perTotal')} % pour les intérêts perçus à partir de ${R.perTaxYear}, avec une option globale possible pour le barème.\n\nSi tu n’as pas déduit les versements, leur remboursement n’est pas soumis à l’impôt sur le revenu ; les gains restent imposables. Une sortie en rente suit d’autres règles. L’économie d’impôt à l’entrée doit donc être comparée à la fiscalité à la sortie.`),
-], "Tu utilises le PER pour préparer ta retraite ?");
-
-adapterEnveloppe('livret-a', [
-  rubrique('💰 Le plafond', `Tu peux déposer jusqu’à ${n('livretCeiling')} € sur ton Livret A. Les intérêts peuvent porter le solde au-delà de ce plafond. Ce n’est pas un compte pour acheter des actions ou des ETF.`),
-  rubrique('🔁 Les dépôts et les retraits', "Tu peux déposer et retirer de l’argent selon tes besoins, sans pénalité de retrait. Il n’y a pas de durée minimale de détention."),
-  rubrique('📈 Les intérêts et la fiscalité', `Le taux de la dernière publication validée est de ${rateLabel(livretRate)} %. Il peut changer : ce n’est pas un rendement fixé pour toutes les années à venir. Les intérêts sont calculés par quinzaines et sont exonérés d’impôt sur le revenu et de prélèvements sociaux.\n\nLe capital est garanti, mais le taux peut être inférieur à l’inflation : ton épargne peut perdre du pouvoir d’achat.`),
-], "Tu gardes ton épargne de précaution sur un Livret A ?");
-
-adapterEnveloppe('ldds', [
-  rubrique('💰 Le plafond', `Tu peux déposer jusqu’à ${n('lddsCeiling')} € sur un LDDS. Les intérêts peuvent porter le solde au-delà de ce plafond. Tu peux détenir un LDDS et un Livret A : il n’est pas nécessaire de remplir le Livret A pour ouvrir le LDDS.`),
-  rubrique('🔁 Les dépôts et les retraits', "L’argent reste disponible, sans durée minimale de détention ni pénalité de retrait. Le LDDS reçoit des dépôts en euros, pas des actions ou des ETF."),
-  rubrique('📈 Les intérêts et la fiscalité', `Le taux de la dernière publication validée est de ${rateLabel(R.lddsRate)} %. Il suit celui du Livret A et peut changer. Les intérêts sont calculés par quinzaines et sont exonérés d’impôt sur le revenu et de prélèvements sociaux.\n\nLe capital est garanti, mais le rendement ne garantit pas de suivre l’inflation.`),
-], "Tu utilises aussi le LDDS pour ton épargne disponible ?");
-
-adapterEnveloppe('abattement-pea', [
-  rubrique('⏳ Le point de départ des cinq ans', "Le délai commence au premier versement sur le PEA. Il ne repart pas de zéro à chaque achat ou nouveau versement : un versement à la quatrième année bénéficie de l’ancienneté du plan."),
-  rubrique('💰 Ce qui reste à payer', `Après cinq ans, les gains retirés sont exonérés d’impôt sur le revenu, mais restent soumis aux prélèvements sociaux au taux actuel de ${n('peaSocial')} %. Certains gains anciens peuvent relever de taux historiques. Tes versements ne sont pas taxés. L’avantage fiscal ne garantit pas le capital.`),
-  rubrique('🔁 Retrait partiel ou total ?', "Un retrait partiel après cinq ans ne ferme pas le PEA. Tu peux continuer à investir et à verser dans la limite du plafond de versement. Un retrait total clôture le plan. Vendre un titre et garder l’argent dans le PEA ne constitue pas un retrait."),
-], "Tu savais qu’un retrait partiel après cinq ans permet de garder ton PEA ouvert ?");
+export const FICHE_LEXIQUE_EDITORIAL = publications()
