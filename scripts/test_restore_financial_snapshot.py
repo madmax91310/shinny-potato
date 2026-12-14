@@ -32,6 +32,33 @@ class Restore(unittest.TestCase):
     def restore(self):
         return recovery.restore('economic-data','a'*40,'b'*40,self.out)
 
+    def test_nav_only_publication_has_no_equity_batch(self):
+        levels = 'src/data/anniversary-levels.json'
+        files = {levels: self.old, 'equities.json': b'{}'}
+        def run():
+            self.manifest.update(family='publication', hashes={
+                k: hashlib.sha256(v).hexdigest() for k, v in files.items()})
+            def get(sha, key):
+                if key == 'capture.json':
+                    return json.dumps(self.manifest).encode()
+                if sha == 'b'*40:
+                    return self.target
+                return files[key]
+            with patch.object(recovery, 'get', get):
+                return recovery.restore('publication', 'a'*40, 'b'*40, self.out)
+        for key, raw in [(levels, b'{}'), ('equities.json', b'[]'),
+                         ('equities.json', b'{'), ('withheld.json', b'{}')]:
+            with patch.dict(files, {key: raw}), self.assertRaises(ValueError):
+                run()
+            self.assertFalse(self.out.exists())
+        self.target = self.new
+        self.assertEqual(run()['different'], [levels])
+        self.assertFalse(self.out.exists())
+        self.target = self.old
+        self.assertEqual(list(run()['restored']), [levels])
+        self.assertEqual((self.out/levels).read_bytes(), self.old)
+        self.assertFalse((self.out/'equities.json').exists())
+
     def test_interrupted_and_racing(self):
         with patch.object(Path,'rename',side_effect=InterruptedError), self.assertRaises(InterruptedError):
             self.restore()

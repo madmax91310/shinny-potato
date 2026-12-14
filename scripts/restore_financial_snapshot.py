@@ -79,6 +79,12 @@ def restore(family, oid, target, destination):
                   or (name == 'equities.json' and family == 'publication'), 'Unknown path')
             raw = get(oid, name)
             check(hashlib.sha256(raw).hexdigest() == digest, 'Corrupt payload '+name)
+            # persist() always serializes the publication equity sidecar,
+            # including {} on a cold start with only NAV/index observations.
+            # It is never a register to restore. Keep path and hash checks
+            # above, reject all other empty registers and malformed payloads.
+            if family == 'publication' and name == 'equities.json' and raw == b'{}':
+                continue
             obj = read_json(raw)
             if name == 'withheld.json':
                 check(all(re.fullmatch('[a-f0-9]{64}', h) for h in obj.values()), 'Invalid digest')
