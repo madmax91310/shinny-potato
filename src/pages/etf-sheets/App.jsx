@@ -1,3 +1,4 @@
+import {sheetClock} from './sheetClock.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
 import { annualPerformanceCurrencies } from '../../data/annual-performance-currency.js'
 import { usePublicationPreference } from '../../lib/usePublicationPreference.js'
@@ -96,7 +97,7 @@ function EtfDetails({ etf }) {
   )
 }
 
-function Lightbox({ dataUrl, filename, title, onClose }) {
+function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
   const [shareLabel, setShareLabel] = useState('📤 Partager / Enregistrer')
   const [downloadLabel, setDownloadLabel] = useState('⬇️ Télécharger')
 
@@ -111,10 +112,12 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }, [onClose])
 
   async function shareOrSave() {
+    if (!currentPreview()) return
     if (navigator.share) {
       try {
         const res = await fetch(dataUrl)
         const blob = await res.blob()
+        if (!currentPreview()) return
         let file = null
         try {
           file = new File([blob], filename, { type: 'image/png' })
@@ -129,7 +132,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
           setShareLabel('✅ Téléchargement lancé')
         }
       } catch (err) {
-        if (err?.name === 'AbortError') return
+        if (!currentPreview() || err?.name === 'AbortError') return
         triggerAnchorDownload(dataUrl, filename)
         setShareLabel('✅ Téléchargement lancé')
       }
@@ -141,6 +144,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }
 
   function download() {
+    if (!currentPreview()) return
     triggerAnchorDownload(dataUrl, filename)
     setDownloadLabel('✅ Téléchargement lancé')
     setTimeout(() => setDownloadLabel('⬇️ Télécharger'), 1800)
@@ -197,9 +201,29 @@ function EtfWorkspace({ search }) {
   const sourceEtf = readSheetRecord(currentId)
   const currencies = annualPerformanceCurrencies(getAnnualPerformance(sourceEtf))
   const effectiveCurrency = currencies.includes(currency) ? currency : 'native'
-  const currentEtf = getPresentationCopy({ ...sourceEtf, performanceCurrency: effectiveCurrency })
+  const [,refreshClock] = useState(0)
+  const {validUntil,aumExpired,historical} = sheetClock(sourceEtf,getAnnualPerformance(sourceEtf))
+  useEffect(() => {
+    if (!Number.isFinite(validUntil)) return
+    let timer
+    function check() {
+      clearTimeout(timer)
+      const delay = validUntil - Date.now()
+      if (delay < 0) refreshClock(n=>n+1)
+      else timer = setTimeout(check,Math.min(delay+1,2147483647))
+    }
+    const events = ['focus','pageshow','visibilitychange']
+    events.forEach(event=>window.addEventListener(event,check))
+    check()
+    return () => {
+      clearTimeout(timer)
+      events.forEach(event=>window.removeEventListener(event,check))
+    }
+  },[validUntil])
+  const copy = getPresentationCopy({ ...sourceEtf, performanceCurrency: effectiveCurrency })
+  const currentEtf = aumExpired ? {...copy,aum:'Indisponible'} : copy
   const postText = buildText(currentEtf)
-  const exportKey = `${currentId}:${effectiveCurrency}`
+  const exportKey = `${currentId}:${effectiveCurrency}:${validUntil}`
   selectedRef.current = exportKey
   useEffect(() => { setLightbox(null); setCopied(false) }, [exportKey])
   const performanceHref = getPerformanceHref(currentEtf.isin)
@@ -224,21 +248,30 @@ function EtfWorkspace({ search }) {
     selectETF(choice.id)
   }
 
+  function currentPreview() {
+    if (selectedRef.current !== exportKey) return false
+    if (Date.now() <= validUntil) return true
+    refreshClock(n=>n+1)
+    return false
+  }
+
   async function copyCurrent() {
+    if (!currentPreview()) return
     try {
       await copyPublicationText(postText)
+      if (!currentPreview()) return
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     } catch { setCopied(false) }
   }
 
   async function generateSummaryImage(directDownload = false) {
-    if (imageBusy) return
+    if (imageBusy || !currentPreview()) return
     setImageBusy(true)
     setImageError('')
     try {
       const canvas = await renderETFImage(currentEtf)
-      if (selectedRef.current !== exportKey) return
+      if (selectedRef.current !== exportKey || Date.now() > validUntil) return
       if (directDownload) downloadImage(canvas, `${currentEtf.id}-fiche-etf.png`)
       else setLightbox({ dataUrl: canvas.toDataURL('image/png'), filename: currentEtf.id + '-fiche-etf.png', title: currentEtf.name })
     } catch (error) {
@@ -256,7 +289,7 @@ function EtfWorkspace({ search }) {
         subtitle={`Bibliothèque de ${ETFS.length} ETF`}
       />
 
-      <ToolWorkspace renderImage={() => renderETFImage(currentEtf)} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
+      <ToolWorkspace validUntil={validUntil} renderImage={() => renderETFImage(currentEtf)} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
         <Button type="button" variant="secondary" onClick={copyCurrent}>{copied ? '✅ Copié !' : '📋 Copier le texte'}</Button>
         <Button type="button" onClick={() => generateSummaryImage(true)} disabled={imageBusy}>{imageBusy ? 'Création de l’image…' : 'Télécharger l’image'}</Button>
         <ActionMenu><Button type="button" variant="secondary" onClick={() => generateSummaryImage()} disabled={imageBusy}>🖼️ Image récapitulative</Button>
@@ -282,11 +315,13 @@ function EtfWorkspace({ search }) {
             <div className="es-post-text">{postText}</div>
             <EtfDetails key={currentId} etf={currentEtf} />
           </article>
-          <p className="es-disclaimer" style={{ marginTop: 16 }}>Données actualisées automatiquement, sans cotation en temps réel.</p>
+          <p className="es-disclaimer" style={{ marginTop: 16 }}>{historical || aumExpired
+            ? [historical && 'Performances historiques uniquement. Vérification du calendrier en attente.', aumExpired && 'Encours en attente de vérification.'].filter(Boolean).join(' ')
+            : 'Données actualisées automatiquement, sans cotation en temps réel.'}</p>
         </section>
       </ToolWorkspace>
 
-      {lightbox && <Lightbox {...lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox && <Lightbox currentPreview={currentPreview} {...lightbox} onClose={() => setLightbox(null)} />}
     </div>
   )
 }
