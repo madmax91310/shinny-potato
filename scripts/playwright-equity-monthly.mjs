@@ -41,15 +41,18 @@ try {
       await choose(picker,id)
       if(route!=='calculateur-investissement') {
         await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
+        // The text disambiguates CNY/JPY, HKD/SGD, etc. The PNG keeps its original narrow symbol.
+        const currency = ASSETS[id].currency
+        const textUnit = ['EUR','USD'].includes(currency) ? symbol : currency
         await page.waitForFunction(({label,symbol})=>{
           const text=document.querySelector('pre')?.textContent??''
           return text.includes(label)&&(!symbol||text.includes(symbol))
-        },{label:ASSETS[id].label,symbol:route==='il-y-a-x-ans'?symbol:null})
+        },{label:ASSETS[id].label,symbol:route==='il-y-a-x-ans'?textUnit:null})
         // Selected histories load asynchronously; wait for the generated text before checking its currency.
         await page.waitForFunction(()=>Boolean(document.querySelector('pre')?.textContent.trim()),{},{timeout:60000})
         const post=await page.locator('pre').innerText()
         assert(!/NaN|undefined|\[à saisir\]/.test(post),post)
-        if(route==='il-y-a-x-ans') assert(post.includes(symbol),`${id}: currency in text`)
+        if(route==='il-y-a-x-ans') assert(post.includes('\u00a0'+textUnit),`${id}: currency in text`)
       } else {
         assert(!(await page.locator('body').innerText()).includes('NaN'))
         assert((await page.locator('.ic-current-level').innerText()).includes(symbol),`${id}: currency in current level`)
