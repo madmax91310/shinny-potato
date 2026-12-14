@@ -46,7 +46,9 @@ if (!records.world.retained) {
  assert.equal(records.world.topWeight,aggregateCompanies([...source.rows].sort((a,b)=>a.isin.localeCompare(b.isin)),identities).slice(0,10).reduce((s,r)=>s+r.weightPct,0))
 }
 for(const id of Object.keys(records)) {
-  const c=getIndexConcentration(id)
+  const current=getIndexConcentration(id)
+  // Check stored weights even if publication has expired.
+  const c=current.status === 'stale' ? records[id] : current
   if(!c.available) continue
   assert.equal(c.top.length,10,id)
   assert.equal(c.topWeight+c.otherWeight,100,id)
@@ -298,4 +300,15 @@ import book from './fixtures/dws-equal-weight-20261211.json' with { type: 'json'
     assert.equal(dwsEqualWeight(invalid, identities).available, false)
   }
   console.log('DWS', p.asOf, book.rows.length, 'securities, top 10:', result.topWeight, 'of NAV')
+}
+
+for (const id of ['sp500-equal-weight', 'cac40']) {
+  const snapshot = records[id]
+  if (!snapshot.available) continue
+  const expired = getIndexConcentration(id, new Date(Date.parse(snapshot.checkedAt) + 366 * 86400000))
+  assert.equal(expired.status, 'stale')
+  assert.equal(expired.available, false)
+  assert.equal(expired.asOf, snapshot.asOf)
+  assert.equal(expired.top, undefined)
+  assert.equal(expired.topWeight, undefined)
 }
