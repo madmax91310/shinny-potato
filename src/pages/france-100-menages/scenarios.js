@@ -240,7 +240,7 @@ On retient ici des taux fixes, ${costs}. Le calcul se fait sur la première mens
       ? 'près de ' + euro(extra)
       : readable(gap)
   const hook = tradeoff
-    ? `🏠 Pour alléger vos mensualités de ${readable(-monthlyGap)}, accepteriez-vous de payer ${amount}${costOnly ? ' d’intérêts supplémentaires' : ' de plus au total'} ?`
+    ? `🏠 ${readable(-monthlyGap)} de moins chaque mois, mais ${amount}${costOnly ? ' d’intérêts supplémentaires' : ' de plus au total'}. Vous signeriez ?`
     : code === 'N06'
       ? `🏠 Vous empruntez ${euro(c)}. Que changent ces deux offres pour votre budget ?`
       : r === s
@@ -463,9 +463,9 @@ function others(code, p) {
       unit: '€',
       note: 'Variation ' + percent(change) + ' • frais de vente ' + euro(fees),
       method: 'Solde = prix de revente − dette initiale − frais de vente.',
-      text: `🏠 Vous achetez à ${euro(price)} avec ${euro(deposit)} d’apport. Que reste-t-il si vous revendez tout de suite à ${euro(sale)} ?
+      text: `🏠 Vous mettez ${euro(deposit)} d’apport dans un logement à ${euro(price)}. Combien récupérez-vous si vous le revendez aussitôt ${euro(sale)} ?
 
-Avec une variation de ${percent(change)}, il faut encore rembourser ${euro(owed)} à la banque et régler ${euro(fees)} de frais de vente.
+${change?'Le prix a varié de '+percent(change)+'.':'Le prix n’a pas bougé.'} Il reste ${euro(owed)} à rembourser à la banque${fees?' et '+euro(fees)+' de frais de vente à payer':', sans frais de vente dans cet exemple'}.
 
 ${!same(left) && left < 0 ? 'Il manque ' + precise(left) + ' pour tout régler.' : 'Il vous reste ' + precise(left) + '.'} On suppose que le crédit n’a pas encore commencé à être remboursé, hors frais d’achat et intérêts.`,
     }
@@ -481,7 +481,7 @@ ${!same(left) && left < 0 ? 'Il manque ' + precise(left) + ' pour tout régler.'
       unit: '€',
       note: euro(rent) + '/mois • variation du prix ' + percent(change),
       method: 'Coût net = frais + dépenses annuelles cumulées − plus-value. Un coût négatif indique un gain.',
-      text: `Si vous déménagez dans ${yearsLabel(years)}, que coûte un achat comptant à ${euro(price)} face à un loyer de ${euro(rent)} ?
+      text: `Vous savez déjà que vous allez déménager dans ${yearsLabel(years)}. Acheter comptant à ${euro(price)} ou louer à ${euro(rent)} par mois ?
 
 Sur ${years * 12} mois, vous versez ${euro(tenant)} de loyer. Pour l’achat, supposons ${euro(fees)} de frais à l’entrée, ${euro(annual)} par an de dépenses propres au propriétaire et une variation de prix de ${percent(change)} à la revente.
 
@@ -501,7 +501,7 @@ ${!same(owner) && owner < 0 ? 'L’achat dégage un gain net de ' + precise(owne
       method: 'Besoin = maximum entre zéro et dépenses moins revenus sur la période.',
       text: `Vous quittez votre emploi ${months} mois avant votre première pension. Avec ${euro(spend)} de dépenses mensuelles, combien faut-il avoir de côté ?
 
-Sans rentrée d’argent, il faut ${euro(months * spend)}. Si vous percevez ${euro(income)} nets par mois, ${reserve ? 'le besoin tombe à ' + euro(reserve) : 'vos revenus couvrent les dépenses'}.
+Sans rentrée d’argent, il faut ${euro(months * spend)}.${income ? ' Si vous percevez '+euro(income)+' nets par mois, '+(reserve?'le besoin tombe à '+euro(reserve):'vos revenus couvrent les dépenses')+'.':''}
 
 On suppose des montants fixes, sans rendement ni imprévu. Reste à vérifier ce que ces mois sans cotiser changeraient pour votre retraite.`,
     }
@@ -526,9 +526,9 @@ On suppose des montants fixes, sans rendement ni imprévu. Reste à vérifier ce
       method: 'Appliquer chaque rendement au solde puis retirer le montant annuel, deux fois.',
       text: `📈 ${percent(r1)} puis ${percent(r2)} sur deux ans. En inversant les années, retrouveriez-vous la même somme ?
 
-Sur ${euro(cash)} au départ, sans retrait, le résultat est identique. Retirez maintenant ${euro(w)} à chaque fin d’année après la performance.
+Avec ${euro(cash)} au départ, l’ordre ne change rien tant que vous ne touchez pas au capital. Retirez maintenant ${euro(w)} à chaque fin d’année après la performance.
 
-Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. L’écart atteint ${precise(a - b)} avec ces deux rendements fictifs nets de frais et d’impôts.`,
+Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. ${same(a-b)?'Les deux soldes coïncident.':'L’ordre des années change le résultat de '+precise(a-b)+'.'} Ces rendements sont fictifs, nets de frais et d’impôts.`,
     }
   }
   const budgets = [p.low, p.mid, p.high],
@@ -541,11 +541,11 @@ Il reste ${euro(a)} dans le premier cas et ${euro(b)} dans le second. L’écart
     unit: 'mois',
     note: 'Sans revenus, sans frais ni intérêts',
     method: 'Réserve divisée par le budget mensuel. Durée arrondie au centième de mois.',
-    text: `Avec ${euro(cash)} de côté, combien de temps tenez-vous sans rentrée d’argent ?
+    text: `🛟 Votre salaire s’arrête demain. Combien de temps pouvez-vous tenir avec ${euro(cash)} disponibles ?
 
 ${budgets.map((b, i) => euro(b) + ' par mois → ' + fmt(v[i]) + ' mois').join('\n')}
 
-Ce calcul suppose des dépenses régulières et une épargne disponible sans frais ni intérêts. Quelle facture annuelle risquez-vous d’oublier en regardant seulement votre dernier relevé ?`,
+On suppose un budget régulier, sans frais ni intérêts.\n\nEt si votre assurance auto tombe en une seule fois en janvier ? Pour estimer votre budget mensuel, pensez à diviser les factures annuelles par douze.`,
   }
 }
 export function simulate(code, raw = {}) {
