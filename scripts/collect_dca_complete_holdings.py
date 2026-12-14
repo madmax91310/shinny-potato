@@ -200,14 +200,26 @@ def attach_composition(book, allocations, method, source_url, digest):
 ACWI_ALTERNATE = ('https://www.ssga.com/ch/en_gb/institutional/etfs/'
                   'state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy')
 
+ACWI_IMI_ALTERNATE = ('https://www.ssga.com/it/en_gb/institutional/etfs/'
+                      'state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy')
+ACWI_ROUTES = {
+    'IE00B44Z5B48': ('en-CH', ACWI_ALTERNATE, 'MSCI ACWI (All Country World Index) Index', 'Accumulation'),
+    'IE00B3YLTY66': ('en-IT', ACWI_IMI_ALTERNATE,
+                     'MSCI ACWI IMI (All Country World Investable Market Index) Index', 'Thesaurierend'),
+}
+
 
 def dated_acwi_allocations(book, share, page, primary, now, fetch):
     """Only for a dated lag. Never change the book, or mix two allocation pages."""
     fields = ('countries', 'sectors')
-    if (share['isin'] != 'IE00B44Z5B48' or share['currency'] != 'USD'
+    route = ACWI_ROUTES.get(share['isin'])
+    if route is None:
+        return
+    locale, alternate, benchmark, distribution = route
+    if (share['currency'] != 'USD'
             or book.get('compositionFacts') or not book.get('complete')
-            or primary.get('index') != 'MSCI ACWI (All Country World Index) Index'
-            or primary.get('distribution') != 'Accumulation'
+            or primary.get('index') != benchmark
+            or primary.get('distribution') != distribution
             or not all(primary.get(k, {}).get('rows') and
                        primary[k].get('asOf') and primary[k]['asOf'] < book['asOf'] for k in fields)
             or primary['countries']['asOf'] != primary['sectors']['asOf']):
@@ -215,21 +227,21 @@ def dated_acwi_allocations(book, share, page, primary, now, fetch):
     from bs4 import BeautifulSoup
     from urllib.parse import urljoin
     from collect_ssga_etf import Inputs, parse_page
-    links = BeautifulSoup(page, 'html.parser').select('link[rel~=alternate][hreflang=en-CH]')
-    if len(links) != 1 or links[0].get('href') != ACWI_ALTERNATE:
+    links = BeautifulSoup(page, 'html.parser').select(f'link[rel~=alternate][hreflang={locale}]')
+    if len(links) != 1 or links[0].get('href') != alternate:
         return
-    attempt = {'url': ACWI_ALTERNATE, 'status': 'unavailable',
+    attempt = {'url': alternate, 'status': 'unavailable',
                'primaryUrl': book['identitySourceUrl'], 'primarySha256': book['identitySha256'],
                'primaryAsOf': primary['countries']['asOf']}
     book.setdefault('sourceAttempts', []).append(attempt)
     try:
-        body = fetch(ACWI_ALTERNATE, ('text/html',), 6_000_000)
+        body = fetch(alternate, ('text/html',), 6_000_000)
         attempt['sha256'] = hashlib.sha256(body.encode()).hexdigest()
         result, path = parse_page(body, {**share, 'collectComposition': True}, now)
         inputs = Inputs()
         inputs.feed(body)
-        if (not path or urljoin(ACWI_ALTERNATE, path) != book['sourceUrl']
-                or result['index'] != primary['index'] or result['distribution'] != primary['distribution']
+        if (not path or urljoin(alternate, path) != book['sourceUrl']
+                or result['index'] != primary['index'] or result['distribution'] != 'Accumulation'
                 or inputs.data['fund-quick-info']['attrs']['fund-assetclass-en']['value'] != 'Equity'
                 or not physical_ssga_page(body)):
             raise ValueError('Different ACWI identity or holdings link')
@@ -240,8 +252,8 @@ def dated_acwi_allocations(book, share, page, primary, now, fetch):
         attempt['reason'] = type(error).__name__ + ': ' + str(error)[:160]
         return
     attach_composition(book, result, 'same-date-state-street-published-allocations',
-                       ACWI_ALTERNATE, attempt['sha256'])
-    book.update(identitySourceUrl=ACWI_ALTERNATE, identitySha256=attempt['sha256'])
+                       alternate, attempt['sha256'])
+    book.update(identitySourceUrl=alternate, identitySha256=attempt['sha256'])
     attempt.update(status='validated', asOf=book['asOf'])
 
 

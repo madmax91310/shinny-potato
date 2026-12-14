@@ -245,6 +245,35 @@ class PhysicalHoldingsTest(unittest.TestCase):
                     self.assertEqual(book['identitySha256'], 'original')
                 self.assertEqual(fetch.call_count, int(case not in ('wrong-share','no-link','current','contradiction')))
 
+    def test_acwi_imi_requires_its_own_link_and_accumulating_class(self):
+        from collect_dca_complete_holdings import dated_acwi_allocations, ACWI_IMI_ALTERNATE
+        from unittest.mock import Mock
+        link = f'<link rel="alternate" hreflang="en-IT" href="{ACWI_IMI_ALTERNATE}">'
+        share = dict(isin='IE00B3YLTY66', currency='USD')
+        primary = dict(index='MSCI ACWI IMI (All Country World Investable Market Index) Index',
+                       distribution='Thesaurierend', countries=dict(asOf='2026-10-15', rows=[1]),
+                       sectors=dict(asOf='2026-10-15', rows=[2]))
+        for case in ('match', 'other-language', 'distributing', 'old-sector', 'other-index'):
+            book = dict(asOf='2026-10-16', complete=True, identitySourceUrl='primary',
+                        identitySha256='original', sourceUrl='https://www.ssga.com/imi.xlsx')
+            alt = dict(index=primary['index'], distribution='Accumulation',
+                       countries=dict(asOf=book['asOf'], basis='fund', rows=[1]),
+                       sectors=dict(asOf=book['asOf'], basis='fund', rows=[2]))
+            if case == 'other-index': alt['index'] = 'MSCI ACWI (All Country World Index) Index'
+            if case == 'distributing': alt['distribution'] = 'Distribution'
+            if case == 'old-sector': alt['sectors']['asOf'] = '2026-10-15'
+            page = link.replace('en-IT', 'en-CH') if case == 'other-language' else link
+            fetch = Mock(return_value='alternate')
+            with self.subTest(case=case), patch('collect_ssga_etf.parse_page', return_value=(alt, '/imi.xlsx')), \
+                    patch('collect_ssga_etf.Inputs') as inputs, \
+                    patch('collect_dca_complete_holdings.physical_ssga_page', return_value=True):
+                inputs.return_value.data = {'fund-quick-info': {'attrs': {'fund-assetclass-en': {'value': 'Equity'}}}}
+                dated_acwi_allocations(book, share, page, primary, NOW, fetch)
+                self.assertEqual('compositionFacts' in book, case == 'match')
+                if case == 'match':
+                    self.assertEqual(book['identitySourceUrl'], ACWI_IMI_ALTERNATE)
+                    self.assertEqual(book['sourceAttempts'][0]['primaryAsOf'], '2026-10-15')
+
     def test_excess_signed_weights_are_evidence_only(self):
         from collect_etf_holdings import parse_holdings
         fields = dict(asOfDate='20261015', issueName=['A', 'B', 'C'], isin=['A', '-', '-'],
