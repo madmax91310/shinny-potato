@@ -15,11 +15,13 @@ try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true })
   const errors = []
+  let selectedETF
   page.on('pageerror', error => errors.push(error.message))
   for (const [route, selector] of [['fiches-etf', '#es-etf-select'], ['tweets-factsheets', '#factsheet-subject'], ['duels-portefeuilles', '#pd-select'], ['comparatif-etf', '#subject-select']]) {
     await page.goto(`${base}/${route}`, { waitUntil: 'networkidle' })
     const picker = page.locator(selector)
     const second = await picker.locator('[data-option]').nth(1).getAttribute('data-value')
+    if (route === 'fiches-etf') selectedETF = second
     await choose(picker, second)
     await page.reload({ waitUntil: 'networkidle' })
     assert.equal(await picker.getAttribute('data-value'), second, `${route}: selection restored`)
@@ -40,7 +42,9 @@ try {
   await image.waitFor()
   const before = await image.getAttribute('src')
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Télécharger cet aperçu', exact: true }).click()])
-  assert.equal(download.suggestedFilename(), 'publication.png')
+  assert.ok(selectedETF)
+  assert.equal(await page.locator('#es-etf-select').getAttribute('data-value'), selectedETF)
+  assert.equal(download.suggestedFilename(), selectedETF + '-fiche-etf.png')
   assert.equal(await download.failure(), null)
   const digest = bytes => createHash('sha256').update(bytes).digest('hex')
   assert.equal(digest(await readFile(await download.path())), digest(Buffer.from(before.split(',')[1], 'base64')), 'download contains the exact displayed PNG, including Blob downloads')

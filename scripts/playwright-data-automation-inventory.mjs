@@ -78,15 +78,18 @@ try{
    const observation=report.connections.find(r=>r.id===isin&&r.field==='performance')
    const expected=observation.marketCalendar
    const card=await page.locator('.es-details').innerText()
+   const tweet=await page.locator('.es-post-text').innerText()
+   assert(tweet.includes('Performances annuelles en '),isin)
    if(observation.actionState==='current'){
-    assert(card.includes('Performances annuelles'),isin)
-    assert(!card.includes('cours ajustés, distributions réinvesties'),'The official NAV calendar must regain precedence once published: '+isin)
+    assert(card.includes('revenus réinvestis') || card.includes('Performance de la part'),isin)
+    assert(!card.includes('Cours ajusté · revenus réinvestis'),'The official NAV calendar must regain precedence once published: '+isin)
     continue
    }
-   assert(card.includes('cours ajustés, distributions réinvesties'),isin)
-   assert(card.includes(`(${expected.currency})`),isin)
+   assert(card.includes('Cours ajusté · revenus réinvestis'),isin)
+   assert(card.includes(' · '+expected.currency) && tweet.includes('Performances annuelles en '+expected.currency),isin)
    const year=Object.keys(expected.years).at(-1),value=expected.years[year]
-   assert(card.includes(`${year} : ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
+   assert(card.includes(`${year} ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
+   assert(tweet.includes(`${year} : ${value>0?'+':''}${value.toLocaleString('fr-FR',{maximumFractionDigits:2})} %`),isin)
   }
   assert.deepEqual(errors,[]);await page.close()
  }

@@ -1,3 +1,4 @@
+import {getPresentationCopy} from '../src/pages/etf-sheets/editorial.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
@@ -6,7 +7,7 @@ import {TWEETS} from '../src/pages/tweet-bank/data.js'
 import {curateTweet,groupTweetVariants} from '../src/lib/tweet-discovery.js'
 import {contentValidity,bankToday} from '../src/pages/tweet-bank/validity.js'
 import {ETFS} from '../src/data/etf-cards.js'
-import {buildText} from '../src/pages/etf-sheets/lib.js'
+import {publication} from '../src/pages/etf-sheets/publication.js'
 import {buildAnniversaireText} from '../src/pages/tweet-midi/engines/anniversaire.js'
 import {choose} from './card-selection.mjs'
 const base=process.env.TEST_BASE_URL ?? 'http://127.0.0.1:4449/shinny-potato'
@@ -77,13 +78,13 @@ try {
   const yesterday=new Date(Date.parse(bankToday())-86400000).toISOString().slice(0,10)
   await page.evaluate(({yesterday})=>{const key='pc-tweet-bank-drafts-v1';const drafts=JSON.parse(localStorage.getItem(key)||'{}');drafts['10']={text:'Ancien brouillon personnel',asOf:yesterday,checkedAt:yesterday,verifiedAsOf:yesterday,verifiedText:'Ancien brouillon personnel'};localStorage.setItem(key,JSON.stringify(drafts))},{yesterday})
   await page.reload({waitUntil:'networkidle'})
-  assert(await page.locator('[data-tweet-id=\"10\"]').getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
+  assert(await page.locator('[data-tweet-id="10"]').getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
   const sheets=['sp500','msci-world','topix-pea-hedged','support-sp500_ishares','covered-call','lifestrategy60','oblig_eur_long_ishares','new-ie00bskrjz44','technologie'].map(id=>ETFS.find(e=>e.id===id)).filter(Boolean)
   for(const etf of sheets) {
    await page.goto(base+'/fiches-etf?isin='+etf.isin,{waitUntil:'networkidle'})
    const preview=page.getByRole('button',{name:'Aperçu',exact:true});if(await preview.isVisible())await preview.click()
    await page.getByRole('button',{name:/Copier le texte|Copié !/}).click()
-   assert.equal(await page.evaluate(()=>window.__copy),buildText(etf))
+   assert.equal(await page.evaluate(()=>window.__copy),publication(getPresentationCopy(etf)).long)
    await page.getByRole('tab',{name:'Image',exact:true}).click()
    results.push(await download(page,page.getByRole('button',{name:'Télécharger l’image',exact:true}),page.locator('.studio-preview img'),`etf-${etf.id}-${width}`))
    await page.screenshot({path:`${out}/preview-etf-${etf.id}-${width}.png`})
