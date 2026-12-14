@@ -104,7 +104,7 @@ export const comparisons = {
     'La pauvreté des enfants',
     ['Moins de 18 ans'],
     [[21.9, 22.4]],
-    'Quelle part des enfants vivent sous le seuil de pauvreté en France métropolitaine ? Les revenus du ménage sont rapportés à sa taille.',
+    'Quelle part des enfants vit sous le seuil de pauvreté en France métropolitaine ? Les revenus du ménage sont rapportés à sa taille.',
     'Figure 4 • enfants',
     [2023, 2024],
     '%',
@@ -148,7 +148,7 @@ export const comparisons = {
   E21: holding(
     'Épargne retraite',
     [16.3, 17.3, 15.5, 16.4, 19.1],
-    'Combien de ménages ont ouvert un produit pour leur retraite ? On compte aussi les anciens contrats, au-delà du PER.',
+    'Quelle part des ménages détient un produit d’épargne retraite ? On compte aussi les anciens contrats, au-delà du PER.',
   ),
   E22: holding(
     'Épargne salariale',
@@ -158,7 +158,7 @@ export const comparisons = {
   E24: holding(
     'Autre logement',
     [19.2, 18.9, 18.3, 19.2, 20.5],
-    'Posséder un second logement, est-ce plus fréquent ? Il peut s’agir d’un bien loué, vacant ou réservé aux vacances.',
+    'Être propriétaire d’un logement autre que sa résidence principale, est-ce plus fréquent ? Il peut s’agir d’un bien loué, vacant ou réservé aux vacances.',
   ),
   N04: pair(
     'Livret et assurance-vie',

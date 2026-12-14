@@ -34,10 +34,22 @@ try {
           '[data-day="' + day + '"] [data-period="midday"] a[href$="/france-100-menages"]',
         )
         assert.match(await link.innerText(), /La France en chiffres/i)
+        const checkSlot = async () => {
+          assert.equal(
+            await link.locator('.workspace-publication-day').innerText(),
+            day === 0 ? '✓ Prévu' : 'Alternative',
+          )
+          assert.equal(
+            await link.evaluate((a) => a.closest('.home-tool-entry').classList.contains('home-planned')),
+            day === 0,
+          )
+        }
+        await checkSlot()
         await link.click()
         await page.locator('.hh-scope').waitFor()
         assert.match(await page.locator('.hh-scope h1').innerText(), /La France en chiffres/i)
         await view('Réglages')
+        assert.equal(await text.inputValue(), edition(catalog.find((x) => x.code === 'N01')).text)
         const code = day === 0 ? 'P18' : 'P69'
         await choose(page.getByLabel('Sujet', { exact: true }), code)
         if (day === 0) await choose(page.getByLabel('Indicateur', { exact: true }), 'Brut')
@@ -71,6 +83,12 @@ try {
           (await page.locator('.hh-scope .publication-image-stage img').getAttribute('src')).split(',')[1],
         )
         await page.getByRole('tab', { name: 'Texte', exact: true }).click()
+        const benign = 'Revenu après prélèvement à la source'
+        await text.fill(benign)
+        assert(await btn('Copier le tweet').isEnabled())
+        assert(await btn('Exporter le JSON').isEnabled())
+        await btn('Copier le tweet').click()
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), benign)
         const draft = 'Ma version\n\nSelon l’Insee, à relire.'
         await text.fill(draft)
         assert(await btn('Copier le tweet').isDisabled())
@@ -84,6 +102,18 @@ try {
         await btn('Reprendre le brouillon précédent').click()
         assert.equal(await text.inputValue(), draft)
         assert(await btn('Copier le tweet').isDisabled())
+        assert(await text.isEditable())
+        assert.equal(await page.locator('.hh-scope a[download]').count(), 0)
+        // Chaque changement de sujet ou de période ajoute une entrée dans l’historique.
+        for (let step = 0; step < 5 && new URL(page.url()).pathname.endsWith('/france-100-menages'); step++) {
+          await page.goBack()
+        }
+        await page.locator('.home-week').waitFor()
+        if (cycle === 'B' && !(await page.locator('.home-week h2').innerText()).includes('Semaine B'))
+          await btn('Semaine suivante').click()
+        await page.locator('#home-tab-' + day).click()
+        assert((await page.locator('.home-week h2').innerText()).includes('Semaine ' + cycle))
+        await checkSlot()
         assert.deepEqual(errors, [])
         console.log(width, cycle, day, code, 'OK')
         await page.close()

@@ -1,12 +1,12 @@
 import { salaryText } from './salary.js'
 
 const attribution =
-  /https?:|www\.|\b(?:sources?|insee|drees|eurostat|amf|banque de france|bdf|autorité des marchés financiers|bibliographie|références? *:|données *:|ocde|dares|banque centrale européenne|bce)\b|(?:^|\s)[\w.-]+\.(?:fr|org|com|eu)\b/i
+  /https?:|www\.|\b(?:sources?|insee|drees|eurostat|amf|banque de france|bdf|autorité des marchés financiers|bibliographie|références?(?= *:)|données(?= *:)|ocde|dares|banque centrale européenne|bce)\b|(?:^|\s)[\w.-]+\.(?:fr|org|com|eu)\b/i
 export const containsSource = (text) =>
   attribution.test(
     text
       .normalize('NFKC')
-      .replace(/prélèvement à la source/gi, '')
+      .replace(/prélèvements?\s+à\s+la\s+source\b/gi, '')
       .replace(/[\u200B-\u200D\uFEFF]/g, ''),
   )
 
@@ -35,11 +35,13 @@ ${a} €. L’autre moitié se partagerait ${b} €.
 
 C’est la répartition du patrimoine brut ${date} ${scope}. Votre maison compte pour sa valeur entière, même s’il vous reste vingt ans de crédit.`
     case 'E02':
-      return `🏠 Votre maison vaut 800 000 €. Ça suffit pour faire partie des 10 % des ménages les mieux dotés ?
+      return `🏠 Votre maison vaut 800 000 €. À elle seule, vous place-t-elle parmi les 10 % des ménages les mieux dotés en patrimoine net ?
 
 S’il vous reste 200 000 € à rembourser, elle pèse 600 000 € dans votre patrimoine net.
 
-${p}, le seuil était de ${a} € par ménage ${scope}. Avant de vous situer, pensez à ajouter vos autres biens et placements et à déduire vos autres dettes.`
+Ajoutez les autres biens et placements de votre ménage, puis déduisez vos autres dettes.
+
+C’est ce total qu’il faut comparer au seuil de ${a} € ${scope} ${date} 👇`
     case 'E03':
       return `250 000 € chez le notaire. Et combien dans votre patrimoine net ?
 
@@ -51,13 +53,13 @@ Pour comparer, ${date} ${scope}, la moitié des ménages avaient moins de ${a} �
 
 ${p}, ${a} % des ménages en détenaient un ${scope}.
 
-Et si vous avez chacun votre plan d’épargne en actions dans le couple, vous comptez pour un seul ménage. Même avec deux DCA !`
+Vous vivez en couple et chacun a son plan d’épargne en actions ? Deux plans, un seul ménage dans les chiffres.`
     case 'E05':
       return `Livret A ou assurance-vie, lequel trouve-t-on le plus souvent dans les familles ?
 
 ${p} ${scope}, ${a} % des ménages avaient un Livret A ou Bleu, contre ${b} % pour l’assurance-vie.
 
-Un ménage peut évidemment avoir les deux. Et vous, pour quel projet iriez-vous piocher dans l’assurance-vie en premier ?`
+Si vous gardez votre épargne de précaution sur le livret et préparez votre retraite avec l’assurance-vie, votre ménage figure dans les deux lignes.`
     case 'E06':
       return `🔑 Vous venez de signer chez le notaire. Vous avez les clés… et 25 ans de crédit devant vous.
 
@@ -65,11 +67,11 @@ Vous comptez déjà parmi les propriétaires.
 
 ${p}, ${a} % des ménages ${scope} étaient propriétaires ou usufruitiers de leur résidence principale. Combien avaient fini de rembourser ? Ce chiffre seul ne le dit pas.`
     case 'E07':
-      return `Plus d’un ménage sur deux rembourse un crédit en France, vous diriez ?
+      return `Votre tout dernier prélèvement de crédit passe demain. Aujourd’hui, vous faites encore partie des ménages endettés.
 
-${p}, la proportion était de ${a} % hors Mayotte.
+${p}, ${a} % des ménages ${scope} avaient au moins un emprunt en cours.
 
-Un appartement à payer pendant vingt ans et une dernière mensualité sur la voiture suffisent l’un comme l’autre pour entrer dans le calcul.`
+Que vous deviez encore 100 € ou 100 000 €, vous comptez pour un ménage.`
     case 'E08':
       return `Vous avez hérité. Votre conjoint, jamais. Votre foyer compte-t-il parmi les ménages qui ont déjà reçu un héritage ?
 
@@ -155,9 +157,9 @@ Si vous avez gardé le vôtre, c’est pour le taux ou pour un projet d’achat 
     case 'E21':
       return `Vous achetez un studio pour compléter votre pension avec les loyers. Ça compte comme de l’épargne retraite ?
 
-Dans votre projet, oui. Dans les ${a} % de ménages qui détenaient un produit d’épargne retraite ${date} ${scope}, le studio seul ne suffit pas.
+Vous préparez bien votre retraite. Mais le studio reste un placement immobilier.
 
-Et la catégorie va au-delà du seul PER.`
+${p}, ${a} % des ménages ${scope} détenaient un produit d’épargne retraite, comme un PER.`
     case 'E22':
       return `Quand votre entreprise vous verse une prime d’intéressement, vous préférez la toucher tout de suite ou la placer ?
 
@@ -169,13 +171,13 @@ Difficile d’en déduire ce que choisissent les salariés. Le calcul inclut mê
 
 ${p} ${scope}, ${a} % des ménages détenaient un compte-titres ordinaire et ${f(other('E04')[0])} % un plan d’épargne en actions.
 
-Certains ont les deux. Si c’est votre cas, qu’achetez-vous sur le compte-titres que vous ne logez pas dans le PEA ?`
+Seulement ${f(Math.abs(other('E04')[0] - v[0]))} point d’écart. Et si vous avez les deux, vous figurez des deux côtés.`
     case 'E24':
       return `Vous payez un loyer tous les mois, vous n’en touchez aucun… et vous êtes propriétaire.
 
-C’est possible si vous louez votre appartement et que vous possédez une maison de famille à la campagne.
+C’est possible si vous êtes locataire en ville et gardez votre maison de famille pour les vacances.
 
-${p}, ${a} % des ménages ${scope} possédaient un logement autre que leur résidence principale. Combien le mettaient en location ? C’est une autre question.`
+${p}, ${a} % des ménages ${scope} possédaient un logement autre que leur résidence principale.`
     case 'E25':
       return `Un prêt pour la maison, un autre pour la voiture… et un seul ménage.
 
@@ -290,7 +292,9 @@ Ces moyennes portent sur la période ${p} en France hors Alsace, Moselle et Mayo
     case 'N12':
       return `💰 Avec un million d’euros de patrimoine ${mode.toLowerCase()}, votre ménage franchit-il le seuil des 5 % les mieux dotés ?
 
-${p} ${scope}, voici les trois seuils à comparer à votre million 👇
+${v[1] > 1000000 ? 'Non, il manque encore ' + f(v[1] - 1000000) + ' €.' : v[1] === 1000000 ? 'Vous êtes exactement au seuil.' : 'Oui, vous dépassez le seuil.'}
+
+Voici les trois repères ${scope} ${date} 👇
 
 ${rows()}
 
@@ -330,15 +334,13 @@ ${f(v[2], 2)} € d’eau et de charges
 
 Et si la toiture est à refaire, c’est en plus.`
     case 'N17':
-      return `Ouvriers et employés du privé, combien d’écart sur la fiche de paie ?
+      return `Dans le privé, qui gagne le plus en moyenne, les ouvriers ou les employés ?
 
-${f(Math.abs(v[2] - v[3]))} € par mois en moyenne en France en ${p}.
+${v[2] > v[3] ? 'Les ouvriers' : 'Les employés'}, avec ${f(Math.abs(v[2] - v[3]))} € de plus par mois en France en ${p}.
 
 Pour comparer, voici les salaires mensuels ${mode === 'Net' ? 'nets avant impôt' : 'bruts'} ramenés à un temps plein 👇
 
-${rows()}
-
-Dans votre métier, les primes font-elles une grosse différence en fin de mois ?`
+${rows()}`
     case 'N18':
       return `${f(Math.abs(v[0] - v[2]))} € nets par mois séparent les salaires moyens de la fonction publique d’État et de la territoriale.
 
@@ -348,7 +350,7 @@ ${rows()}
 
 Un agent qui passe d’une mairie à un ministère ne gagne pas automatiquement la différence. Les métiers ne sont pas répartis de la même façon.`
     case 'N19':
-      return `Qui rembourse le plus souvent un crédit, les ménages les plus aisés ou les plus modestes ?
+      return `Quand on classe les ménages par niveau de vie, à quel bout du classement trouve-t-on le plus souvent un crédit en cours ?
 
 ${p} ${scope}, ${b} % des ménages parmi les 10 % les plus aisés avaient un emprunt en cours, contre ${a} % parmi les 10 % les plus modestes.
 
@@ -370,7 +372,8 @@ C’est le genre d’achat qu’on peut parfois repousser. Dans un budget mensue
     case 'N24':
       return `Avec 2 300 € par mois, êtes-vous sous le seuil de pauvreté ?
 
-Tout dépend du nombre de personnes qui vivent avec cette somme. En ${p} ${metro}, les seuils mensuels étaient d’environ…
+${v[1] <= 2300 && v[0] <= 2300 && v[2] > 2300 ? 'Pour une personne seule ou un couple sans enfant, non. Pour un couple avec un enfant de moins de 14 ans, oui.' : 'Tout dépend de la composition du foyer.'}
+ En ${p} ${metro}, les seuils mensuels étaient d’environ…
 
 ${a} € pour une personne seule
 ${b} € pour un couple
@@ -402,9 +405,9 @@ ${p} ${scope}, après aides, on arrivait à ${a} % pour les personnes seules et 
 
 On compare les ménages dont la personne de référence avait moins de 65 ans, propriétaires et locataires réunis. À deux, on partage le loyer… et souvent la facture de chauffage.`
     case 'N30':
-      return `${a} € d’écart entre les salaires médians des femmes et des hommes dans le privé. Et à l’entrée des 10 % les mieux payés ?
+      return `Dans le privé, le salaire médian des hommes dépasse celui des femmes de ${a} € nets par mois. Et à l’entrée des 10 % les mieux payés ?
 
-En France en ${p}, les deux seuils étaient séparés de ${b} € nets par mois, avant impôt et en équivalent temps plein.
+En France en ${p}, le seuil des hommes dépassait celui des femmes de ${b} € nets par mois, avant impôt et en équivalent temps plein.
 
 On compare deux classements de salaires. Les métiers et les responsabilités peuvent être très différents d’un classement à l’autre.`
     case 'N31':
@@ -414,11 +417,11 @@ On compare deux classements de salaires. Les métiers et les responsabilités pe
 
 Et pour savoir si vous êtes dans la moitié du haut ou celle du bas ? Il faudrait la médiane.`
     case 'N32':
-      return `Vous achetez des parts du même ETF une fois par mois. Au bout de six mois, vous êtes toujours un seul investisseur… mais vous avez déjà fait six transactions.
+      return `Vous achetez le même ETF une fois par mois, en une seule transaction à chaque fois. Au bout de six mois, vous êtes toujours un seul investisseur… mais vous avez déjà fait six transactions.
 
-Au ${p}, les particuliers français ont réalisé ${b} millions de transactions sur les ETF dans le périmètre suivi, contre ${a} millions sur les actions cotées dans l’Union européenne.
+Au ${p}, on a recensé ${b} millions de transactions sur ETF et ${a} millions sur actions cotées dans l’Union européenne pour les particuliers français. Seules les transactions déclarées dans le périmètre suivi sont comptées.
 
-Un DCA mensuel, ça remplit vite un historique d’ordres 😅`
+Même un seul ordre peut être exécuté en plusieurs fois.`
     case 'P01':
       return `💶 ${a} € bruts par mois. Vous sauriez dire combien ça donne en net ?
 
@@ -434,7 +437,7 @@ En ${p} dans le privé en France, ${v.filter((n) => n === max).length === 1 ? 'l
 La médiane, elle, se situe à ${f(other('E13')[0])} € avant impôt. La tranche la plus fréquentée et le milieu du classement sont deux repères différents.`
     }
     case 'P03':
-      return `Vous n’avez pas changé d’employeur ni de temps de travail depuis deux ans. À quelle hausse de salaire comparer la vôtre ?
+      return `Vous n’avez pas changé d’employeur ni de temps de travail depuis deux ans. Quel repère choisir pour comparer l’évolution de votre salaire ?
 
 Dans le privé en France en ${p}, le salaire net moyen en équivalent temps plein a varié de ${signed(v[0])} % une fois l’inflation déduite.
 
@@ -450,7 +453,7 @@ ${mode === 'Moyenne' ? 'Une poignée de très fortes augmentations peut faire bo
     case 'P05':
       return `${a} % ou ${b} % d’écart de rémunération entre femmes et hommes dans le privé ?
 
-En ${p} en France, les femmes gagnaient en moyenne ${a} % de moins que les hommes en équivalent temps plein. Quand on additionne les salaires réellement touchés sur l’année, l’écart atteint ${b} %.
+En ${p} en France, les femmes gagnaient en moyenne ${a} % de moins que les hommes en équivalent temps plein. Si on compare le revenu salarial annuel moyen par personne, l’écart atteint ${b} %.
 
 Un contrat de six mois ou un temps partiel pèse alors de tout son poids dans le calcul.`
     case 'P06':
@@ -472,13 +475,13 @@ Pour savoir ce que vous pouviez acheter avec cette heure de travail, il faudrait
 
 En ${p} ${scope}, ${a} % des indépendants hors agriculture et micro-entreprises avaient un revenu nul ou déficitaire.
 
-Si l’un d’eux a perdu 5 000 €, son revenu est ramené à zéro pour calculer la moyenne. Sa trésorerie, elle, a bien pris le coup.`
+Si l’un d’eux a perdu 5 000 €, son revenu est ramené à zéro pour calculer la moyenne. Sa perte ne vient donc pas réduire les revenus positifs des autres dans le calcul.`
     case 'P09':
       return `${b} € par mois en moyenne pour les micro-entrepreneurs. Peut-on vraiment en vivre ?
 
 En ${p} ${scope} et hors agriculture, ce montant couvre leur seule activité indépendante. Certains ont aussi un salaire à côté.
 
-Chez les autres indépendants, la moyenne atteignait ${a} € par mois, déficits ramenés à zéro. Changer de statut ne suffit évidemment pas à changer de clientèle.`
+Chez les autres indépendants, la moyenne atteignait ${a} € par mois, déficits ramenés à zéro. Là encore, un éventuel salaire vient en plus.`
     case 'P10':
       return `🩺 ${a} € par mois pour les médecins et dentistes à leur compte. Et pour les vétérinaires ?
 
@@ -548,11 +551,9 @@ En Auvergne-Rhône-Alpes en ${p}, ${a} % des actifs en emploi avaient perçu moi
       const line = (j) => (j + 1) * 10 + ' % des ménages avaient moins de ' + f(v[j]) + ' €.'
       return `🏠 Vous avez acheté à deux. Aujourd’hui, votre maison vaut 250 000 € et il vous reste 100 000 € à rembourser.
 
-Si c’est votre seul bien et que vous n’avez ni épargne ni autre dette, votre patrimoine ${mode.toLowerCase()} à deux est de ${f(sum)} €.${net ? '' : ' En brut, le crédit n’est pas déduit.'}
+Supposons que ce soit votre seul bien, sans épargne ni autre dette. Votre patrimoine brut à deux est de 250 000 €. Une fois le crédit déduit, il vous reste 150 000 € de patrimoine net.
 
-Et là, vous vous situez où par rapport aux autres ménages français ? 👇
-
-${p} ${scope}, pour le patrimoine ${mode.toLowerCase()}…
+Où vous placent ces ${f(sum)} € de patrimoine ${mode.toLowerCase()} parmi les ménages ${scope} ${date} ? 👇
 
 ${[...new Set([Math.max(0, i === -1 ? 7 : i - 1), i === -1 ? 8 : Math.max(1, i)])].map(line).join('\n')}
 
@@ -563,7 +564,7 @@ ${position}`
 
 Ils sont dans la même tranche de patrimoine brut.
 
-${p} ${scope}, parmi les ménages situés entre les 50ᵉ et 60ᵉ centiles, les dettes représentaient ${b} € pour 100 € de biens. C’est le rapport pour tout le groupe. Le calcul rapporte l’ensemble des dettes à l’ensemble des biens de cette tranche. Chez le second ménage de notre exemple, c’est zéro.`
+${p} ${scope}, parmi les ménages situés entre les 50ᵉ et 60ᵉ centiles, les dettes représentaient ${b} € pour 100 € de biens. On a additionné les dettes de toute la tranche et comparé le total à la valeur de tous ses biens. Chez le second ménage de notre exemple, c’est zéro.`
     case 'P20':
       return `Sur 100 € de patrimoine brut, combien y a-t-il d’immobilier quand on approche du milieu du classement ?
 
@@ -591,7 +592,7 @@ Impossible de le savoir avec ce chiffre. Il inclut aussi des placements de long 
 
 C’est une moyenne lissée par âge pour tout le ménage ${date} ${scope}. On retient l’âge de la personne qui gagne le plus.`
     case 'P24':
-      return `Peut-on être locataire et posséder un bien immobilier ?
+      return `${f(v[0] - v[1])} points d’écart entre posséder un bien immobilier et être propriétaire du logement où l’on vit.
 
 ${p} ${scope}, ${a} % des ménages détenaient de l’immobilier et ${b} % leur résidence principale, usufruitiers compris.
 
@@ -623,7 +624,7 @@ Un bien peut avoir plusieurs héritiers. Et une seule personne peut hériter de 
     case 'P29':
       return `🔑 Recevoir un logement en donation avant ses 31 ans, c’est fréquent ?
 
-Dans l’ancien, sur la période ${p}, ${a} % des donations concernaient un bénéficiaire de 30 ans ou moins en France hors Alsace, Moselle et Mayotte.
+Dans l’ancien, sur la période ${p}, ${a} % des donations de logements concernaient un bénéficiaire de 30 ans ou moins en France hors Alsace, Moselle et Mayotte.
 
 Un coup de pouce qui peut arriver avant même le premier achat. L’âge seul ne dit pas si le logement venait des parents ou des grands-parents.`
     case 'P30':
@@ -649,7 +650,7 @@ Un dividende vient de tomber, vous avez vendu une ligne… Qu’est-ce qui vous 
 
 Sur les ${f(v[0] + v[1])} PEA clôturés en France en ${p.slice(-4)}, ${a} avaient moins de cinq ans, hors PEA-PME.
 
-Attention au dénominateur. On regarde uniquement les plans fermés cette année-là. Tous ceux qui ont fêté leur cinquième anniversaire et continuent de tourner échappent au calcul.`
+Votre plan vient de fêter ses cinq ans et vous le gardez ? Il ne figure dans aucun des deux groupes. On regarde seulement les clôtures de l’année.`
     case 'P35':
       return `Sur un PEA-PME, vous pouvez chercher longtemps le cours du jour de certaines actions.
 
@@ -670,11 +671,11 @@ Dont ${b} comptes-titres.
 
 La différence donne-t-elle le nombre de PEA sur lesquels personne n’a passé d’ordre dans l’année ? Impossible à savoir sans regarder l’activité des plans.`
     case 'P38':
-      return `Pour acheter leurs premières actions, les particuliers français passent-ils surtout par des intermédiaires installés en France ?
+      return `Vous rachetez des actions après dix ans de pause. Vous pouvez apparaître comme un nouvel acheteur.
 
 Au ${p}, parmi les nouveaux acheteurs observés, environ ${a} sont passés par un prestataire établi en France et ${b} par un prestataire établi ailleurs dans l’Union européenne.
 
-À l’étranger, seule une partie des titres est suivie. Et un investisseur qui revient après dix ans d’absence peut apparaître comme nouveau, le suivi remontant à 2018.`
+À l’étranger, seule une partie des titres est suivie. Et l’historique des achats commence en 2018.`
     case 'P39':
       return `Vos premières actions ou votre premier ETF, par quoi avez-vous commencé ?
 
@@ -704,7 +705,7 @@ Le risque • ${a} %
 La disponibilité • ${b} %
 Le rendement • ${c} %
 
-Avec plusieurs réponses possibles, on peut très bien vouloir les trois. Vous sacrifieriez lequel en premier ?`
+Si vous avez cité les trois, vous comptez dans les trois lignes. Voilà pourquoi le total dépasse 100 %.`
     case 'P42':
       return `${a} milliards d’euros sur les comptes à vue et en espèces à la fin du ${p} en France. Combien dorment vraiment ?
 
@@ -720,12 +721,16 @@ Sur le trimestre, le flux net corrigé des variations saisonnières était de ${
             (Math.abs(n) >= 2 ? 's' : '') +
             ' d’euros ' +
             (n > 0 ? 'd’entrées nettes' : 'de sorties nettes')
-      return `Assurance-vie et épargne retraite, les ménages français ont-ils versé plus qu’ils n’ont retiré au ${p} ?
+      return `📈 Votre contrat a pris de la valeur cette année. Combien avez-vous versé dessus ?
+
+Peut-être rien du tout. Vos unités de compte ont pu progresser sans que vous ajoutiez un centime.
+
+Pour l’assurance-vie et l’épargne retraite des ménages en France, voici les flux nets au ${p} 👇
 
 Unités de compte • ${flow(v[0])}
 Supports en euros • ${flow(v[1])}
 
-${v[0] === v[1] ? 'Les deux flux sont à égalité. ' : ''}Ces montants sont corrigés des variations saisonnières. Une hausse de la Bourse peut faire grimper la valeur de votre contrat sans que vous ayez versé un centime.`
+${v[0] === v[1] ? 'Les deux flux sont à égalité. ' : ''}Ces montants sont corrigés des variations saisonnières. Ils mesurent les mouvements d’argent, pas la performance des contrats.`
     }
     case 'P44':
       return `Dépôts bancaires rémunérés ou actions cotées en direct, où les ménages français ont-ils placé le plus d’argent ?
@@ -766,9 +771,9 @@ Après les investissements et les transferts en capital, il restait ${f(v[1], 2)
 
 En France, le taux moyen des nouveaux crédits à l’habitat était de ${a} % hors renégociations et de ${b} % en les incluant.
 
-Ces moyennes provisoires mélangent les durées et excluent frais et assurance. Avant de ressortir votre offre, vérifiez quelle ligne vous allez comparer.`
+Ces moyennes provisoires mélangent les durées et excluent frais et assurance. Pour un nouvel achat, la première ligne vous rapproche des conditions des nouveaux emprunteurs.`
     case 'P52':
-      return `${a} milliards d’euros de crédits immobiliers à rembourser en France en ${p.toLowerCase()}. Et sur ce seul mois, combien de nouveaux prêts ?
+      return `${a} milliards d’euros de crédits immobiliers à rembourser en France en ${p.toLowerCase()}. Et sur ce seul mois, quelle somme a été prêtée ?
 
 ${b} milliards d’euros hors renégociations, après correction des variations saisonnières.
 
@@ -804,9 +809,9 @@ Dans ce même groupe de locataires endettés, ${a} % avaient un crédit à la co
     case 'P57':
       return `Le prêt pour la maison et celui pour la voiture, ça fait deux prélèvements à surveiller. Combien de ménages cumulent immobilier et crédit conso ?
 
-${p} ${scope}, ${c} sur 100 ménages endettés, en classant à part ceux qui avaient aussi un crédit professionnel.
+${p} ${scope}, sur 100 ménages endettés ayant déclaré un revenu positif ou nul, ${c} cumulaient ces deux types de crédit sans emprunt professionnel.
 
-Pour suivre un budget, vous préférez regrouper les prélèvements juste après la paie ou les étaler sur le mois ?`
+Ajoutez un prêt pour le matériel de votre entreprise et vous changez de ligne sur le graphique.`
     case 'P58':
       return `${a} € d’un côté, ${c} € de l’autre. Jusqu’où va l’écart entre les dettes professionnelles des ménages ?
 
@@ -818,7 +823,7 @@ Au milieu du classement, il restait ${b} € à rembourser.`
 
 ${p} ${scope}, loyer, charges, eau et énergie représentaient ensemble ${a} % de leurs revenus avant aides au logement. Après aides, on arrivait à ${b} %.
 
-Sur 2 000 € de revenus par mois, un seul point d’écart, c’est déjà 20 €.`
+L’écart est de ${f(v[0] - v[1])} points. Sur 2 000 € de revenus par mois, un seul point représente déjà 20 €.`
     case 'P60':
       return `Sur 100 € de revenus, combien reste-t-il une fois le logement payé pour les ménages les plus modestes ?
 
@@ -839,7 +844,7 @@ Au ${p} ${scope}, les premières estimations donnent sur un an…
 Appartements • ${signed(v[0], 1)} %
 Maisons • ${signed(v[1], 1)} %
 
-Et dans votre rue, à combien s’est vendue la dernière maison ?`
+${v[0] === v[1] ? 'Même évolution sur un an pour les deux.' : 'L’écart entre maisons et appartements est de ' + f(Math.abs(v[0] - v[1])) + (Math.abs(v[0] - v[1]) < 2 ? ' point.' : ' points.')} À l’échelle de votre quartier, les prix peuvent suivre une tout autre trajectoire.`
     case 'P63':
       return `${b} ventes de logements anciens en un an. Pour savoir ce qui s’est vendu en trois mois, peut-on soustraire le total précédent ?
 
@@ -859,8 +864,18 @@ En ${p}, chez les femmes retraitées de droit direct résidant en France, la pen
 
 Le calcul inclut toutes les retraitées de droit direct, même celles qui ne perçoivent aucune réversion. Pour connaître le montant moyen versé aux bénéficiaires, il faudrait compter seulement celles qui la touchent.`
     case 'P69': {
+      const tenth = (n) => (Math.sign(n) * Math.round(Math.abs(n) * 10)) / 10
+      const nominal = tenth(years ? a.at(-1) : v[0])
+      const real = tenth(years ? b.at(-1) : v[1])
+      const trend = nominal > 0 ? 'augmente' : nominal < 0 ? 'baisse' : 'reste stable'
+      const basket =
+        real > 0
+          ? 'elle permet d’acheter davantage'
+          : real < 0
+            ? 'elle permet d’acheter moins'
+            : 'son pouvoir d’achat est stable à la précision publiée'
       const line = (year, nominal, real) => {
-        const rounded = (Math.sign(real) * Math.round(Math.abs(real) * 10)) / 10
+        const rounded = tenth(real)
         const effect =
           rounded > 0
             ? 'gain de pouvoir d’achat'
@@ -870,7 +885,7 @@ Le calcul inclut toutes les retraitées de droit direct, même celles qui ne per
         return (
           year +
           ' • ' +
-          signed((Math.sign(nominal) * Math.round(Math.abs(nominal) * 10)) / 10, 1) +
+          signed(tenth(nominal), 1) +
           ' % en euros courants, ' +
           signed(rounded, 1) +
           ' % après inflation (' +
@@ -878,9 +893,9 @@ Le calcul inclut toutes les retraitées de droit direct, même celles qui ne per
           ').'
         )
       }
-      return `🧾 Votre pension augmente. Pouvez-vous acheter davantage avec ?
+      return `🧾 En ${years ? years.at(-1) : p}, la pension moyenne ${trend} en euros courants. Une fois les prix pris en compte, ${basket}.
 
-Regardez la pension brute moyenne de droit direct des retraités qui vivent en France. Sur un an, ça donne 👇
+Voici comment évolue sur un an la pension brute moyenne de droit direct des retraités qui vivent en France 👇
 
 ${years ? years.map((year, i) => line(year, a[i], b[i])).join('\n') : line(p, ...v)}
 
@@ -911,9 +926,9 @@ En Auvergne-Rhône-Alpes en ${p}, chez les ménages dont le référent fiscal av
 
 Il reste à déduire environ ${f(Math.abs(v[4]))} € d’impôts directs. Les montants sont arrondis à l’euro.`
     case 'P74':
-      return `À la retraite, ${f(Math.abs(v[0] - v[3]))} € de patrimoine séparent les anciens cadres et professions libérales des anciens employés et ouvriers. Et pour les professions intermédiaires ?
+      return `${f(Math.abs(v[0] - v[3]))} € d’écart à la retraite. C’est ce qui sépare le patrimoine ${mode.endsWith('nette') ? 'net' : 'brut'} ${mode.startsWith('Médiane') ? 'médian' : 'moyen'} des ménages d’anciens cadres et professions libérales de celui des anciens employés et ouvriers.
 
-${p} ${scope}, le patrimoine ${mode.endsWith('nette') ? 'net, dettes déduites' : 'brut, avant déduction des dettes'} des ménages de retraités donnait ces ${mode.startsWith('Médiane') ? 'médianes' : 'moyennes'} 👇
+Et pour les autres retraités ? Voici les montants ${scope} ${date}, ${mode.endsWith('nette') ? 'une fois les dettes déduites' : 'avant déduction des dettes'} 👇
 
 ${rows()}
 

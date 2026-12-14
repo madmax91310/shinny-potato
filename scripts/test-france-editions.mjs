@@ -195,6 +195,9 @@ assert.equal(
 import { containsSource } from '../src/pages/france-100-menages/publication.js'
 for (const token of [
   'Source : étude',
+  'Références : étude',
+  'Données : étude',
+  'Prélèvement à la source selon l’Insee',
   'www.exemple.fr',
   'Selon l’Insee',
   'https://exemple.net',
@@ -205,6 +208,15 @@ for (const token of [
 ])
   assert(containsSource(token))
 assert(!containsSource('Revenus après prélèvement à la source'))
+assert(!containsSource('Les prélèvements à la source et les données du ménage'))
+for (const threshold of [4499, 4500, 4501]) {
+  const text = salaryText(
+    { ...salary, period: '2026' },
+    { ...get('N10'), period: '2026', values: [threshold, 10552] },
+    format,
+  )
+  assert.equal(text.includes('Et avec 4 500 €'), threshold > 4500)
+}
 const withValues = (code, values) => edition({ ...get(code), values }).text
 for (const [real, expected] of [
   [2, 'gain de pouvoir'],
@@ -216,6 +228,14 @@ for (const [real, expected] of [
   assert(text.includes(expected) && text.includes('+4,0 %'))
   if (Math.abs(real) < 0.05) assert(text.includes(' 0,0 % après inflation'))
 }
+for (const nominal of [-2, -0.01, 0, 0.01, 2])
+  for (const real of [-1, -0.01, 0, 0.01, 1]) {
+    const hook = withValues('P69', [nominal, real]).split('\n')[0]
+    assert(hook.includes(nominal < -0.05 ? 'baisse' : nominal > 0.05 ? 'augmente' : 'reste stable'))
+    assert(
+      hook.includes(real < -0.05 ? 'moins' : real > 0.05 ? 'davantage' : 'stable à la précision publiée'),
+    )
+  }
 const pension = comparisons.P69
 assert.deepEqual(
   pension.values.map((row) => row.at(-1)),
@@ -229,12 +249,12 @@ for (const year of pension.years.slice(0, -1)) {
 for (const a of [-1, 0, 1])
   for (const b of [-1, 0, 1]) {
     const text = withValues('P43', [a, b])
+    const lines = text.split('\n').filter((line) => /^(Unités de compte|Supports en euros) •/.test(line))
+    assert.equal(lines.length, 2)
+    assert(lines[0].startsWith('Unités de compte'))
+    assert(lines[1].startsWith('Supports en euros'))
     for (const [i, n] of [a, b].entries())
-      assert(
-        text
-          .split('\n')
-          [2 + i].includes(n > 0 ? 'entrées nettes' : n < 0 ? 'sorties nettes' : 'flux net nul'),
-      )
+      assert(lines[i].includes(n > 0 ? 'entrées nettes' : n < 0 ? 'sorties nettes' : 'flux net nul'))
     assert.equal(text.includes('à égalité'), a === b)
   }
 for (const code of ['P69', 'P43', 'N10', 'P40']) {
