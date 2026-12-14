@@ -290,3 +290,38 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(state['workflows']['collect-etf-pilot.yml']['status'],'success')
 
 if __name__=='__main__':unittest.main()
+
+class ExactBTCERecovery(unittest.TestCase):
+    def setUp(self):
+        self.config=next(c for c in configurations() if c.get('symbol')=='BTCE.DE')
+        self.now=dt.datetime(2026,12,14,10,tzinfo=UTC)
+        self.meta=dict(symbol='BTCE.DE', currency='EUR', exchangeName='GER',
+                       exchangeTimezoneName='Europe/Berlin', instrumentType='EQUITY',dataGranularity='1d')
+
+    def chart(self, **fields):
+        return {'chart':{'result':[dict(meta=self.meta, **fields)],'error':None}}
+
+    @patch('time.sleep')
+    def test_exact_alternate_without_undated_price_or_fake_session(self, sleep):
+        from unittest.mock import Mock
+        session=int(dt.datetime(2026,12,11,8,tzinfo=UTC).timestamp())
+        full=self.chart(timestamp=[session], indicators={'quote':[{'close':[37.94599914550781]}]})
+        fetch=Mock(side_effect=[self.chart(),full])
+        record=collect_level(self.config,self.now,fetch)
+        self.assertEqual((record['asOf'],record['currency'],record['value']),('2026-12-11','EUR',37.94599914550781))
+        self.assertEqual(record['sourceUrl'],fetch.call_args_list[0].args[0].replace('query2.', 'query1.'))
+        self.assertEqual(record['sourceUrl'],fetch.call_args_list[1].args[0])
+        self.assertEqual(fetch.call_count,2)
+        sleep.assert_called_once_with(1)
+        fetch=Mock(return_value=self.chart())
+        with self.assertRaisesRegex(ValueError,'timeline'):collect_level(self.config,self.now,fetch)
+        self.assertEqual(fetch.call_count,2)
+
+    def test_bad_evidence_never_retried(self):
+        from unittest.mock import Mock
+        for body in [self.chart(indicators={'quote':[{'close':[1]}]}),
+                     self.chart(timestamp=[1,1], indicators={'quote':[{'close':[1,1]}]}),
+                     {'chart':{'result':[{'meta':{**self.meta,'currency':'USD'}}]}}]:
+            fetch=Mock(return_value=body)
+            with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+            fetch.assert_called_once()
