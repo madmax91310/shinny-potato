@@ -1,3 +1,4 @@
+import { performanceSubjectFor } from './performance-subject.mjs'
 import {choose} from './card-selection.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
@@ -42,7 +43,7 @@ try {
         await page.waitForFunction(({label,symbol})=>{
           const text=document.querySelector('pre')?.textContent??''
           return text.includes(label)&&(!symbol||text.includes(symbol))
-        },{label:ASSETS[id].label,symbol:route==='il-y-a-x-ans'?symbol:null})
+        },{label:route==='performance-depuis'?performanceSubjectFor(id):ASSETS[id].label,symbol:route==='il-y-a-x-ans'?symbol:null})
         const post=await page.locator('pre').innerText()
         assert(!/NaN|undefined|\[à saisir\]/.test(post),post)
         if(route==='il-y-a-x-ans') assert(post.includes(symbol),`${id}: currency in text`)

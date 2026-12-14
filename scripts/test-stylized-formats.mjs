@@ -105,7 +105,7 @@ try {
         if (!words.includes(`Cumul sur ${rows.length} an${rows.length > 1 ? 's' : ''}`)) throw new Error('Missing period summary')
         if (words.some(word => /sources?\s*:|MSCI ·|BCE|Yahoo|Les performances passées/i.test(word))) throw new Error('Source/footer returned on performance image')
         if (words.some(word => /variation du prix|conversion BCE|sans couverture de change/i.test(word))) throw new Error('Removed technical footer returned')
-        if (!words.includes(`${rows[0].year} à ${rows.at(-1).year} · EN ${(await import('/shinny-potato/src/pages/tweet-midi/lib.js')).getMarketAsset(id).currency}`)) throw new Error('Missing dates or currency')
+        if (!words.includes(`${rows.length === 1 ? rows[0].year : `${rows[0].year} à ${rows.at(-1).year}`} · EN ${(await import('/shinny-potato/src/pages/tweet-midi/lib.js')).getMarketAsset(id).currency}`)) throw new Error('Missing dates or currency')
         const { formatPerformancePct } = await import('/shinny-potato/src/pages/tweet-midi/performanceFormat.js')
         for (const row of rows) {
           const annual = formatPerformancePct(row.pct)
@@ -116,7 +116,7 @@ try {
         if (!words.includes(percent)) throw new Error('Changed performance calculation')
       }
       const { getPerformanceEntries } = await import('/shinny-potato/src/pages/tweet-midi/engines/performance.js')
-      const { formatPerformancePct } = await import('/shinny-potato/src/pages/tweet-midi/performanceFormat.js')
+      const { formatPerformanceEntries } = await import('/shinny-potato/src/pages/tweet-midi/performanceFormat.js')
       const worldYears = getAnnualReturnStartYears('msciWorld')
       const sampleYear = worldYears[Math.max(0,worldYears.length - 10)]
       const longId = ASSET_ORDER.find(id => getAnnualReturnStartYears(id).length > 10)
@@ -143,10 +143,10 @@ try {
         const before = JSON.stringify(item)
         const words = await check(name, () => renderPerformanceImage(item), true, item.assetId === 'msciWorld' && entries[0].returns.length === 10 && !item.currency ? 1600 : undefined)
         if (before !== JSON.stringify(item)) throw new Error('Selection mutated by renderer')
-        for (const {asset,returns} of entries) {
-          if (!words.includes(`${returns[0].year} à ${returns.at(-1).year} · EN ${asset.currency}`)) throw new Error('Wrong displayed currency/period')
-          if (!words.includes(formatPerformancePct(cumulativePerformance(returns)))) throw new Error('Wrong converted total')
-          for (const row of returns) if (!words.includes(String(row.year)) || !words.includes(formatPerformancePct(row.pct))) throw new Error('Wrong annual value')
+        for (const {asset,returns,annualLabels,totalLabel} of formatPerformanceEntries(entries)) {
+          if (!words.includes(`${returns.length === 1 ? returns[0].year : `${returns[0].year} à ${returns.at(-1).year}`} · EN ${asset.currency}`)) throw new Error('Wrong displayed currency/period')
+          if (!words.includes(totalLabel)) throw new Error('Wrong converted total')
+          for (const [i,row] of returns.entries()) if (!words.includes(String(row.year)) || !words.includes(annualLabels[i])) throw new Error('Wrong annual value')
           if (words.some(word => /variation du prix|conversion BCE|sans couverture de change/i.test(word))) throw new Error('Removed technical footer returned')
         }
         // Long share identities remain exact, with wrapping rather than ellipsis.
