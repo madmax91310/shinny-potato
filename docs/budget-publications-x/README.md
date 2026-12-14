@@ -1,5 +1,43 @@
 # Le budget de… · Publications X
 
+## Catalogue complet · décembre 2026
+
+Les 101 identifiants utilisent désormais le format détaillé dans `publications-x.json`. Le bloc personnalisé contient une seule question, suivi de la conclusion au singulier ou au pluriel. « Cas adapté » est affiché hors copie. Les photos financières, le relevé, le dessin et la protection des adaptations restent indépendants. Une adaptation conserve la rédaction de départ et bloque la copie et le ZIP dès qu’un montant change, y compris sans bascule de signe. Rétablir les chiffres ou relire et corriger le texte avant de le confirmer.
+
+Les titres omettent les âges absents et les drapeaux si la résidence est indéterminée. Angers permet de situer Camille. Une source francophone, un salaire en euros ou un livret ne suffisent pas à établir un lieu. Les bases des fourchettes sont précisées. Chez Timéo, le manque de 5 CHF reste signé même si sa part arrondie vaut 0 %. Chez Zoé, le loyer actuel après APL est de 287 €, malgré la mention historique de 550 € dans les notes.
+
+Pour la recette, lancer `node scripts/test-budget-publications-x.mjs`, `node scripts/audit-budget-studio.mjs` et, après compilation, `node scripts/playwright-budget-pilot.mjs` avec les variables documentées ci-dessous. Le script couvre à présent les 101 profils. Il accepte aussi les largeurs en arguments. `BUDGET_PROOF_DIR` permet de conserver les copies réellement lues dans le presse-papiers hors du site. Les comparaisons PNG exigent les mêmes polices, le même navigateur et les fichiers de référence dans `BUDGET_BASELINE`.
+
+Les sections suivantes constituent l’historique des passes précédentes.
+## Pilote du 14 décembre 2026 · en attente de relecture
+
+Base `26ab487` de master. [Inventaire individuel](inventaire-pilote.csv) des 101 cas. Sources internes consultées le 14 décembre 2026 : données assemblées par `data.js`, relevé, contexte, adaptations, textes et PNG, [#1500](https://github.com/madmax91310/shinny-potato/pull/1500), [#1502](https://github.com/madmax91310/shinny-potato/pull/1502), dossiers de [fiabilité](../budget-fiabilite/README.md), [clôture](../budget-cloture-2026-11-19/README.md) et [périmètre](../budget-perimetres-2026-11-19/README.md). Les URL du CSV renvoient aux inspirations archivées. Aucune hypothèse de marché, de rendement ou d’éligibilité ajoutée. Pas de nouvelle vérification des témoignages externes. Le contrôle porte sur les cas adaptés.
+
+### Comptes et points à revoir
+
+Le catalogue, les 101 aperçus et les champs ouverts via « Adapter ce budget » concordent. 1 547 lignes de revenus, dépenses et versements, y compris les avantages affectés. 11 déficits avant versements. Mathieu (+368 puis −40) et Hugo (+145,01 puis −4,99) portent le total à 13 après versements. 16 soldes finaux nuls. Aucun écart global avec #1500 et #1502. Un PNG regroupe parfois plusieurs lignes. Compter ses libellés sous-estimerait le détail.
+
+Les colonnes du CSV se lisent de gauche à droite. Les dépenses incluent les remboursements identifiables, assurance comprise si indissociable. Chez Clémence, 217 € dont 150 € de prêt et 67 € d’assurance. Le tiret signifie « aucun montant isolé ». Les provisions au sein des dépenses restent déduites. Les comptes affectés à des projets restent dans les versements lorsqu’ils y figurent déjà. Les placements regroupent les enveloppes financières, PEL compris, sans attester une exécution. Le financement professionnel et le montant indivisible de Séverine restent séparés. Les champs de couverture signalent des vérifications par libellé, à rapprocher du contexte et des prises en charge. Le statut fiscal reste ouvert quand le dossier ne le précise pas. Les soldes ne prouvent ni le patrimoine ni la disponibilité de chaque support.
+
+Les décisions portent sur le récit initial indépendamment du format. P1 pour un déficit ou une ambiguïté sensible, P2 pour une marge étroite, une hypothèse à contrôler ou la revue du pilote, P3 pour la relecture courante. Les rapprochements B003/009/010 (départ du domicile), B031/034 (chômage et entreprise), B052–059 (déficit suisse), B071/072 (saisonnalité) et B011/101 (différé étudiant) appellent des questions distinctes. Les distinguer par l’échéance et le financement réellement en jeu.
+
+- B004 et B011 restent à documenter. Une facture d’énergie supplémentaire chez Mathieu creuserait le déficit euro pour euro. Chez Adrien, 130 € supposent 40 € de mobilité et une provision de 450 €, sans échéance contractuelle connue.
+- B007 et B094. La clôture historique citait −124,99 € sans bonus et −850 € sans pension. Les lignes en vigueur donnent 1 071 − 1 075,99 − 150 = −154,99 et 1 146 − 2 016 − 20 = −890. Aucune réserve fictive reprise.
+- B047. Le champ historique `caveat` mentionne encore 4 800 € et 950 €. Les lignes, le relevé, le texte et le PNG donnent 8 600 − 5 200 − 2 850 = 550 €. Corriger séparément cette note obsolète éviterait une surestimation de 400 € sans effet sur les flux. La ventilation est reconstituée.
+- B076. La référence éditoriale du 18 novembre dans `noemie-reference.json` prime sur le cas qui l’a inspirée. Les 200 € de titres restent hors des 3 500 € encaissés. Les courses bancaires seules sont débitées. Le délai de 21 mois est estimé. La répartition du couple est inconnue.
+- B094. Allocations de 130 à 150 €, soit 1 136 à 1 156 € hors pension. 140 € est un milieu de fourchette calculé. « Base retenue » évite de prétendre à une moyenne observée. La pension éventuelle réduit le manque sans le résorber.
+
+### Choix des douze
+
+Deux bons récits servent de repères. Émilie doit verser exactement 18 000 € en 36 mois et Morgane doit financer huit mois creux (8 × (1 710 + 500 − 720) = 11 920 €). Les deux rythmes d’achat de Morgane donnent 6 000 € par an. Les cas difficiles incluent Noémie, Adrien, Djamila et Françoise (60 000 − 47 000 ≈ 13 000 € en titres). Nadia confronte deux provisions en CHF, Michel une panne sans marge, Nolwenn un crédit avec 450 € de sécurité, Aïcha des astreintes avec 20 à 320 € après virement, Delphine une garde alternée avec 4 800 € de réserve à reconstituer en 32 ou 24 mois. Olivier et Alice testent deux salaires, une crèche et un projet à huit ans. Âges de 24 à 72 ans. Aucun ajout au catalogue.
+
+### Contrôles
+
+Les douze identifiants de `publicationFormat.js` gardent le parcours du catalogue, les textes complets du JSON et l’alerte de relecture des adaptations. « Cas adapté » figure dans l’éditeur. Les 89 autres textes et leurs contrôles historiques sont inchangés. Pour reproduire la recette, lancer les scripts `scripts/test-budget-*.mjs`, `node scripts/audit-budget-studio.mjs`, `npm run build` puis la prévisualisation Vite. Renseigner `BUDGET_PUBLIC_BASE` (avec /shinny-potato), `CHROMIUM_PATH` et, pour le rapprochement binaire, `BUDGET_BASELINE` (PNG initiaux nommés de 1.png à 101.png dans l’ordre). Lancer `node scripts/playwright-budget-pilot.mjs`, puis les scripts d’adaptation et de portabilité.
+
+Contrôles exécutés avec Chromium à 375, 390 et 1 366 px sur le pilote. Copie réelle, égalité du texte et du ZIP, PNG et référence initiale, retour aux valeurs, rechargement et sauvegarde JSON. Sur la copie de Noémie, tester séparément salaire à 3 400 €, crédit logement à 1 100 € et premier placement à 500 €. Dans chaque cas, +80 € devient −20 €. La question reste dans le brouillon à relire et la copie et le ZIP sont bloqués. Aucune validation humaine du ton. Les sections suivantes décrivent la version antérieure au pilote.
+
+
 ## Deux lectures du même budget
 
 Dans `src/pages/budget-profiles/publications-x.json`, chaque identifiant du catalogue correspond à un texte complet, de l’accroche à la signature. La question est posée par Épargnant Libre. Les 101 cas portent la mention « Cas adapté ». Les textes ne sont pas des témoignages reçus. Ils ne sont ni assemblés à partir de phrases à trous ni raccourcis à la copie.
