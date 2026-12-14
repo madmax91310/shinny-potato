@@ -204,6 +204,24 @@ class PhysicalHoldingsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             globalx_csv(raw.replace(b'OTHER PAYABLE & RECEIVABLES', b'UNKNOWN ASSET'), NOW)
 
+    def test_amundi_unanimous_positions_without_header(self):
+        data = amundi()
+        expected = amundi_composition(data, SHARE, NOW)
+        product = data['products'][0]
+        facts = product['characteristics']
+        del facts['POSITION_AS_OF_DATE']
+        self.assertEqual(amundi_composition(data, SHARE, NOW), expected)
+        for value in (None, '', 'not-a-date', '2026-10-17', '2026-10-21', '2025-01-01'):
+            for target, key in [(facts, 'POSITION_AS_OF_DATE')] + [
+                    (row['compositionCharacteristics'], 'date')
+                    for row in product['composition']['compositionData']]:
+                with self.subTest(value=value, key=key), patch.dict(target, {key: value}):
+                    with self.assertRaises(ValueError):
+                        amundi_composition(data, SHARE, NOW)
+        del product['composition']['compositionData'][-1]['compositionCharacteristics']['date']
+        with self.assertRaises(ValueError):
+            amundi_composition(data, SHARE, NOW)
+
     def test_amundi_original_weights_and_cash(self):
         rows, stamp, excluded = amundi_composition(amundi(), SHARE, NOW)
         self.assertEqual(sum(r['weightPct'] for r in rows), 96)
