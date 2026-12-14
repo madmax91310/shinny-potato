@@ -32,6 +32,25 @@
         "path": "/generateur-portefeuilles",
         "schedule": "B"
       }
+    ],
+    "midmorning": [
+      {
+        "path": "/banque-tweets",
+        "schedule": "weekly",
+        "optional": true
+      }
+    ],
+    "afternoon": [
+      {
+        "path": "/pouvoir-achat",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/il-y-a-x-ans",
+        "schedule": "B",
+        "optional": true
+      }
     ]
   },
   {
@@ -66,7 +85,26 @@
         "schedule": "B"
       }
     ],
-    "eveningNote": "DCA ou budget selon tes publications."
+    "eveningNote": "DCA ou budget selon tes publications.",
+    "midmorning": [
+      {
+        "path": "/il-y-a-x-ans",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/pouvoir-achat",
+        "schedule": "B",
+        "optional": true
+      }
+    ],
+    "afternoon": [
+      {
+        "path": "/banque-tweets",
+        "schedule": "weekly",
+        "optional": true
+      }
+    ]
   },
   {
     "day": "Mercredi",
@@ -102,6 +140,30 @@
         "title": "Présentation ETF",
         "schedule": "B"
       }
+    ],
+    "midmorning": [
+      {
+        "path": "/faits-marquants-marches",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/idees-classements",
+        "schedule": "B",
+        "optional": true
+      }
+    ],
+    "afternoon": [
+      {
+        "path": "/idees-classements",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/faits-marquants-marches",
+        "schedule": "B",
+        "optional": true
+      }
     ]
   },
   {
@@ -134,6 +196,25 @@
         "title": "Guide",
         "href": "/banque-tweets?category=Guide%20ETF",
         "schedule": "weekly"
+      }
+    ],
+    "midmorning": [
+      {
+        "path": "/banque-tweets",
+        "schedule": "weekly",
+        "optional": true
+      }
+    ],
+    "afternoon": [
+      {
+        "path": "/presentations",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/duels-portefeuilles",
+        "schedule": "B",
+        "optional": true
       }
     ]
   },
@@ -169,7 +250,26 @@
     "eveningReminder": {
       "title": "Tweet personnel",
       "schedule": "weekly"
-    }
+    },
+    "midmorning": [
+      {
+        "path": "/pouvoir-achat",
+        "schedule": "A",
+        "optional": true
+      },
+      {
+        "path": "/presentations",
+        "schedule": "B",
+        "optional": true
+      }
+    ],
+    "afternoon": [
+      {
+        "path": "/banque-tweets",
+        "schedule": "weekly",
+        "optional": true
+      }
+    ]
   },
   {
     "day": "Samedi",
@@ -190,7 +290,14 @@
     "eveningReminder": {
       "title": "Citation du bilan",
       "schedule": "weekly"
-    }
+    },
+    "midmorning": [
+      {
+        "path": "/fiches-pratiques",
+        "schedule": "weekly",
+        "optional": true
+      }
+    ]
   },
   {
     "day": "Dimanche",

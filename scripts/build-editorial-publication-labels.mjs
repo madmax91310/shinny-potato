@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-import {EDITORIAL_WEEK,publicationLabel} from '../src/data/editorial-calendar.js'
+import {EDITORIAL_WEEK,periods,publicationLabel} from '../src/data/editorial-calendar.js'
 // Derived metadata for tool badges. The complete calendar remains canonical
 // and is loaded by Home; no independent schedule is maintained here.
-const paths=[...new Set(EDITORIAL_WEEK.flatMap(day=>[...day.morning,...day.midday,...day.evening].map(slot=>slot.path)))].sort()
+const paths=[...new Set(EDITORIAL_WEEK.flatMap(day=>periods.flatMap(([period])=>day[period]??[]).map(slot=>slot.path)))].sort()
 const labels=Object.fromEntries(paths.map(path=>[path,publicationLabel(path)]))
 const file=new URL('../src/data/editorial-publication-labels.json',import.meta.url)
 const content=JSON.stringify(labels,null,2)+'\n'
