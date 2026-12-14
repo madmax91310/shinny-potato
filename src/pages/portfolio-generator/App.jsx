@@ -1,8 +1,12 @@
+import { useLibrary, Library } from './library.jsx'
+import { compareWorld } from './comparison.js'
+import { overlapNotes } from './controls.js'
+import { displayWeights, percent } from './weights.js'
 import { useLocation } from 'react-router-dom'
 import AssetPicker from '../../design-system/AssetPicker.jsx'
 import GeneratorControls from './GeneratorControls'
 import ModelPortfolioPanel from './ModelPortfolioPanel'
-import { buildModelPortfolio } from './modelPortfolios.js'
+import { buildModelPortfolio, restorePortfolio } from './modelPortfolios.js'
 import PortfolioHistoryLinks from '../../design-system/PortfolioHistoryLinks.jsx'
 import { lazy, Suspense } from 'react'
 const PortfolioExposure = lazy(() => import('../../design-system/PortfolioExposure.jsx'))
@@ -88,7 +92,7 @@ function ProfileSelector({ selectedRisk, selectedProfile, onSelect }) {
       <div className="pg-panel-title">2. Profil d'investisseur</div>
       <div className="pg-tier-chips" role="group" aria-label="Choisir un profil d'investisseur">
         {PROFILE_CHIPS.map((p) => {
-          const disabled = p.key !== 'auto' && selectedRisk !== 'auto' && !isCompatible(p.key, selectedRisk)
+          const disabled = p.key !== 'auto' && !RISK_ORDER.some(r=>isCompatible(p.key,r) && (selectedRisk==='auto'||selectedRisk===r))
           return (
             <button
               key={p.key}
@@ -105,8 +109,8 @@ function ProfileSelector({ selectedRisk, selectedProfile, onSelect }) {
       </div>
       <p className="pg-tier-hint">
         {selectedProfile === 'auto'
-          ? 'La thèse (accroche, actifs, avertissement) est tirée parmi tous les profils compatibles.'
-          : 'Chaque génération suit la thèse narrative de ce profil, quel que soit le palier de risque choisi.'}
+          ? 'Le tirage libre conserve les sept profils historiques. Les trois derniers profils sont disponibles sur sélection, au niveau dynamique si les données le permettent.'
+          : 'Les niveaux incompatibles ou sans données suffisantes sont désactivés.'}
       </p>
     </div>
   )
@@ -175,7 +179,7 @@ function ManualComposer({
   const total = selection.reduce((sum, s) => sum + s.pct, 0)
   const maxPct = selection.reduce((max, s) => Math.max(max, s.pct), 0)
   const lineCount = selection.length
-  const totalValid = validAllocation(selection)
+  const totalValid = validAllocation(selection) && selection.every(r=>r.pct<=100)
   const canGenerate = !busy && totalValid
 
   return (
@@ -191,7 +195,7 @@ function ManualComposer({
         value={profile}
         onChange={(e) => onProfileChange(e.target.value)}
       >
-        {PROFILES.map((p) => (
+        {PROFILES.filter(p=>!p.focused).map((p) => (
           <option key={p.id} value={p.id}>
             {p.label}
           </option>
@@ -214,10 +218,10 @@ function ManualComposer({
                   type="number"
                   min="0"
                   max="100"
-                  step="0.1"
+                  step="any"
                   className="pg-manual-pct-input"
                   value={s.pct}
-                  onChange={(e) => onPctChange(s.id, Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
+                  onChange={(e) => onPctChange(s.id, Number(e.target.value))}
                   aria-label={`Pourcentage pour ${asset.name}`}
                 />
                 <span className="pg-manual-pct-sign">%</span>
@@ -259,6 +263,7 @@ function ManualComposer({
 }
 
 function AllocationList({ selection }) {
+  const weights = displayWeights(selection)
   return (
     <ul className="pg-alloc-list">
       {selection
@@ -277,7 +282,7 @@ function AllocationList({ selection }) {
               ))}
             </span>
             <span className="pg-alloc-cat">{CATEGORIES[s.cat].label}</span>
-            <span className="pg-alloc-pct">{s.pct.toLocaleString('fr-FR')}%</span>
+            <span className="pg-alloc-pct">{percent(weights.get(s))}</span>
             <div className="pg-alloc-bar-track">
               <div className="pg-alloc-bar-fill" style={{ width: `${s.pct}%`, background: CATEGORIES[s.cat].color }} />
             </div>
@@ -347,22 +352,6 @@ function PerfChart({ perf }) {
   )
 }
 
-function TweetCard({ text }) {
-  const paragraphs = text.split('\n\n')
-
-  return (
-    <article className="pg-tweet-card" aria-label="Aperçu du post X">
-      <div className="pg-tweet-body">
-        {paragraphs.map((p, i) => (
-          <p key={i} className={i === 0 ? 'pg-tweet-title' : undefined}>
-            {p}
-          </p>
-        ))}
-      </div>
-    </article>
-  )
-}
-
 export default function App(){const {search}=useLocation();return <GeneratorWorkspace key={search} search={search}/>}
 function GeneratorWorkspace({search}) {
   const requested=ASSETS.find(a=>a.id===new URLSearchParams(search).get('asset'))
@@ -388,7 +377,43 @@ function GeneratorWorkspace({search}) {
 
   const current = mode === 'manual' && manualEditing ? null
     : history.findLast(portfolio => portfolio.mode === (mode === 'models' ? 'preset' : mode === 'auto' ? 'auto' : 'manual'))
-  const tweetText = useMemo(() => current ? renderTweetText(current) : '', [current])
+  const store=useLibrary()
+  const [editing,setEditing]=useState(false)
+  const [compare,setCompare]=useState(false)
+  const [include,setInclude]=useState(false)
+  const [draft,setDraft]=useState(null)
+  const comparison=current && compare ? compareWorld(current.selection) : null
+  const generated=useMemo(()=>current?renderTweetText(current)+(include && comparison?.ok?'\n\n'+comparison.text:''):'',[current,comparison?.text,include])
+  const rows=current?.selection.map(({id,pct,isin})=>({id,pct,isin}))
+  const context=JSON.stringify([rows,current?.perf,current?.profileId,current?.riskId,current?.familyId,current?.presetId,compare,include,comparison?.text,generated])
+  const stale=draft && draft.context!==context
+  const tweetText=draft?.text??generated
+  const snapshot=current && {version:1,name:'Brouillon · '+current.title,at:Date.now(),mode:current.mode,
+    profileId:current.profileId,riskId:current.riskId,familyId:current.familyId,presetId:current.presetId,
+    recipeId:current.recipeId,hookId:current.hookId,selectedRisk,selectedProfile,rows,locks:locked.map(r=>r.id),compare,include,context,generated,text:tweetText}
+  function edit(text){
+    const key=store.write({...snapshot,text},draft?.key,draft?.saved)
+    setDraft({text,context,key,saved:{...snapshot,text}})
+    setCopyState('idle')
+  }
+  async function reopen(item){
+    try{
+      await ensurePortfolioAssets(item.rows.map(r=>r.id))
+      if(item.rows.some(r=>!getAsset(r.id)|| (getAsset(r.id).isin??null)!==(r.isin??null)))throw Error('Part absente ou modifiée. Consultez la version archivée.')
+      const p=restorePortfolio(item)
+      if(typeof item.hookId==="string")p.hookId=item.hookId
+      setHistory(h=>[...h,p])
+      setMode(p.mode==='preset'?'models':p.mode)
+      setLocked(p.mode==='auto'?p.selection.filter(r=>item.locks.includes(r.id)).map(({id,pct})=>({id,pct})):[])
+      if(p.mode==='preset'){setModelFamily(p.familyId);setModelPreset(p.presetId)}
+      if(p.mode==='manual'){setManualSelection(item.rows);setManualProfile(p.profileId);setManualEditing(false)}
+      if(p.mode==='auto'){setSelectedProfile(item.selectedProfile==='auto'?'auto':p.profileId);setSelectedRisk(item.selectedRisk==='auto'?'auto':p.riskId)}
+      setCompare(item.compare===true);setInclude(item.include===true)
+      setDraft({text:item.text,context:item.context})
+      setCopyState('idle')
+      store.warn('Version actualisée. Le texte archivé reste disponible dans la bibliothèque.')
+    }catch(error){store.warn(error.message)}
+  }
   const [imageAttempt, setImageAttempt] = useState(0)
   const { imageDataUrl, imageError } = useMemo(() => {
     // A retry rebuilds the same image for both the preview and the download.
@@ -524,9 +549,10 @@ function GeneratorWorkspace({search}) {
         </span>
       </div>
 
+      <Library store={store} snapshot={stale?null:snapshot} open={reopen}/>
       <ToolWorkspace renderImage={prepareImage} imageAlt={current ? `Répartition ${current.title}` : undefined} className="pg-main" actions={current && <>
           <div className="pg-tweet-actions">
-            <Button type="button" variant="secondary" className="w-full" onClick={handleCopy}>
+            <Button type="button" variant="secondary" className="w-full" disabled={!!stale || !tweetText.trim()} onClick={handleCopy}>
               {copyState === 'done' ? '✅ Copié !' : copyState === 'error' ? '⚠️ Copie manuelle requise' : '📋 Copier le texte'}
             </Button>
           </div>
@@ -535,7 +561,21 @@ function GeneratorWorkspace({search}) {
                 : <p role="status">Préparation du visuel…</p>}
         </>}>
         <section className="pg-tweet-col tool-preview">
-          {current ? <TweetCard text={tweetText} /> : <p role="status">Compose le portefeuille, puis génère le texte et son visuel.</p>}
+          {current ? <article className="pg-tweet-card pg-library">
+  <label><input type="checkbox" checked={compare} onChange={e=>{setCompare(e.target.checked);setInclude(false)}}/> Comparer au MSCI World</label>
+  {comparison && <><p>{comparison.text}</p>{comparison.ok && <label><input type="checkbox" checked={include} onChange={e=>setInclude(e.target.checked)}/> Inclure dans le texte</label>}</>}
+  {stale && <div role="alert">La composition, les données ou la comparaison ont changé. Votre brouillon est conservé. Relisez la nouvelle version avant de copier.
+    <pre>{generated}</pre>
+    <button onClick={()=>edit(tweetText)}>J’ai relu, conserver mon texte</button>
+  </div>}
+  <button onClick={()=>setEditing(v=>!v)}>{editing?'Voir le texte':'Modifier le texte'}</button>
+  {editing ? <label>Texte de la publication
+    <textarea rows={18} readOnly={!!stale} value={tweetText} onChange={e=>edit(e.target.value)}/>
+  </label> : <div className="pg-tweet-body">{tweetText.split('\n\n').map((part,i)=><p key={i} className={i===0?'pg-tweet-title':undefined}>{part}</p>)}</div>}
+  <p aria-live="polite">{getLengthStatus(tweetText.length).label}</p>
+  {draft && <button onClick={()=>{setDraft(null);setCopyState('idle')}}>Restaurer le texte généré</button>}
+  {!!overlapNotes(current.selection).length && <details><summary>Concentrations et risques communs</summary>{overlapNotes(current.selection).map(n=><p key={n}>{n}</p>)}</details>}
+</article> : <p role="status">Composez le portefeuille, puis générez le texte et son visuel.</p>}
 
           <textarea ref={textareaRef} className="pg-clipboard-fallback" readOnly />
         </section>
@@ -593,11 +633,6 @@ function GeneratorWorkspace({search}) {
               <p className="pg-fine-print">
                 {manualSelection.length} ligne{manualSelection.length > 1 ? 's' : ''} · profil {PROFILES.find((p) => p.id === manualProfile)?.label}
               </p>
-              {current.mode === 'manual' && (
-                <p className={`pg-manual-length pg-manual-length-${getLengthStatus(tweetText.length).level}`}>
-                  {getLengthStatus(tweetText.length).label}
-                </p>
-              )}
               <div className="pg-manual-result-actions">
                 <Button type="button" variant="secondary" className="w-full" onClick={() => setManualEditing(true)}>
                   ✏️ Modifier la composition

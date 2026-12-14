@@ -413,3 +413,17 @@
 
 .pg-model-explanation ul { margin: 0; padding-left: 20px; font-size: 0.84rem; line-height: 1.6; color: var(--ink-dim); }
 .pg-model-explanation a { overflow-wrap: anywhere; }
+
+.pg-library { min-width:0; overflow-wrap:anywhere; line-height:1.55; margin:1rem 0; }
+.pg-library details { margin:.6rem 0; border:1px solid #849aba55; border-radius:12px; padding:.8rem; }
+.pg-library summary { cursor:pointer; font-weight:650; }
+.pg-library label, .pg-library p { display:block; margin:.6rem 0; }
+.pg-library pre { white-space:pre-wrap; font:inherit; }
+.pg-library textarea, .pg-library input:not([type=checkbox]), .pg-library button {
+  max-width:100%; padding:.6rem; border:1px solid #849aba88; border-radius:9px; color:inherit; background:#8295ba12;
+}
+.pg-library textarea { width:100%; display:block; font:400 16px/1.55 system-ui; resize:vertical; margin-top:.4rem; }
+.pg-library button { cursor:pointer; margin:.3rem; }
+.pg-library button:hover { background:#7098df33; }
+.pg-library button:disabled { opacity:.55; cursor:default; }
+.pg-library [role=alert] { padding:.65rem; border-left:3px solid #d5983b; }

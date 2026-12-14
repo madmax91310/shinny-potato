@@ -344,10 +344,10 @@ async function testPortfolioGenerator(page) {
   const { YEARS: portfolioYears, getAsset: portfolioAsset } = await import('../src/data/portfolio-assets.js');
   const { annualizedReturn, formatPerformance } = await import('../src/pages/portfolio-generator/performance.js');
   const autoPerformanceOk = portfolioYears.every(year => new RegExp(`${year} : [＋+−-]?[0-9]+,[0-9] %`).test(autoTweet))
-    && /Sur la période, ça donne [＋+−-]?[0-9]+,[0-9] % par an en rendement annualisé/.test(autoTweet);
+    && /Rendement annualisé : [＋+−-]?[0-9]+,[0-9] %/.test(autoTweet);
   const performanceOrderOk = text => {
-    const simulation = text.indexOf('📈 Et voici ce que ce type de portefeuille aurait donné');
-    return simulation > text.indexOf('👇') && simulation < text.indexOf('📊 Sur la période')
+    const simulation = text.indexOf('📈 Simulation de');
+    return simulation > text.search(/\S+ \d+(?:,\d+)? % /) && simulation < text.indexOf('📊 Rendement annualisé')
       && text.trimEnd().endsWith('Pas un conseil financier.');
   };
   // Utilities legitimately uses 💡 on its weighted asset line. Only reject
@@ -394,10 +394,10 @@ async function testPortfolioGenerator(page) {
   await page.locator(".pg-manual-pct-input").fill("100");
   await page.getByRole("button", { name: "Générer le tweet", exact: true }).click();
   const manualTweet = await page.locator(".pg-tweet-body").innerText();
-  let manualEditorialOk = performanceOrderOk(manualTweet) && /100 % Fonds euros/.test(manualTweet) && /toute l’allocation/i.test(manualTweet) && !/La logique de l’ensemble/.test(manualTweet) && !/Bitcoin|Ethereum/.test(manualTweet);
+  let manualEditorialOk = performanceOrderOk(manualTweet) && /100 % Fonds euros/.test(manualTweet) && /conditions de garantie/i.test(manualTweet) && !/La logique de l’ensemble/.test(manualTweet) && !/Bitcoin|Ethereum/.test(manualTweet);
   const euroPerf = Object.fromEntries(portfolioYears.map((year, i) => [year, portfolioAsset('fonds_euros').r[i]]));
   manualEditorialOk &&= portfolioYears.every(year => manualTweet.includes(`${year} : ${formatPerformance(euroPerf[year])}`))
-    && manualTweet.includes(`Sur la période, ça donne ${formatPerformance(annualizedReturn(euroPerf))} par an en rendement annualisé.`);
+    && manualTweet.includes(`Rendement annualisé : ${formatPerformance(annualizedReturn(euroPerf))}.`);
   const manualStages = { single: manualEditorialOk };
   await page.getByRole('button', { name: /Modifier la composition/ }).click();
   await page.locator('.pg-manual-pct-input').fill('50');
@@ -431,7 +431,7 @@ async function testPortfolioGenerator(page) {
   manualEditorialOk &&= performanceOrderOk(personalTweet)
     && /60 % en fonds euros/.test(personalTweet)
     && /10 % .*Bitcoin/.test(personalTweet)
-    && /💬 Que penses-tu de ce portefeuille \?/.test(personalTweet)
+    && /pondérations rétablies chaque année/.test(personalTweet)
     && personalTweet.indexOf('60 % Fonds euros') < personalTweet.indexOf('30 % Amundi MSCI World')
     && personalTweet.indexOf('30 % Amundi MSCI World') < personalTweet.indexOf('10 % CoinShares Physical Bitcoin')
     && /60 % en fonds euros et consacre 10 % à Bitcoin/.test(personalTweet);

@@ -221,7 +221,7 @@ for (const asset of ASSETS) {
   assert.ok(p.selection[0].shortRole.split(/\s+/).length <= 45, asset.id);
   assert.ok(p.hook.length <= 200, asset.id);
   const text = renderTweetText(p);
-  assert.match(text, /^Toute l’allocation passe par un seul placement/);
+  assert.equal(text.split('\n').filter(l=>/^\S+ 100 % /.test(l)).length,1);
   assert.match(text, /100 % [^\n]+\n[^\n]+\n\n📈/);
   assert.match(text, /Pas un conseil financier\.$/);
 }
@@ -259,8 +259,8 @@ for (const [rows, hook, logic, question] of [
 ]) {
  const p=manual(rows);const text=renderTweetText(p);
  assert.match(p.hook,hook);assert.match(allocationAngle(p.selection).logic,logic);assert.match(p.cta,question);
- assert.match(text, /👇\n\n/);
- assert.match(text, /💬 Que penses-tu de ce portefeuille \?\n\nPas un conseil financier\.$/);
+ assert.match(text, /\n\n\S+ \d+ % /);
+ assert.match(text, /Pas un conseil financier\.$/);
  assert.deepEqual(p.perf,computeYearlyPerf(p.selection));
  const stale=renderTweetText({...p,hook:'🧩 Exemple de portefeuille : ancien texte',cta:'💬 Ancienne question'});
  assert.equal(stale,text);assert.doesNotMatch(stale,/ancien texte|Ancienne question/);
@@ -280,7 +280,7 @@ for (const asset of ASSETS) assert.doesNotMatch(manual([{id:asset.id,pct:100}]).
 for (const p of [example, ...PROFILES.map(profile => manual(base, profile.id))]) {
   const text = renderTweetText(p);
   for (const year of YEARS) assert(text.includes(`${year} : ${formatPerformance(p.perf[year])}`));
-  assert(text.includes(`Sur la période, ça donne ${formatPerformance(annualizedReturn(p.perf))} par an en rendement annualisé.`));
+  assert(text.includes(`Rendement annualisé : ${formatPerformance(annualizedReturn(p.perf))}.`));
   assert.doesNotMatch(text, /Simulation avec rééquilibrage annuel, sans conversion des devises\./);
 }
 const alternating = Object.fromEntries(YEARS.map((year, index) => [year, index % 2 ? -10 : 10]));
@@ -290,16 +290,16 @@ const incompleteTweet = renderTweetText({ ...example, selection: [{ ...getAsset(
 assert(incompleteTweet.includes('2020 : +0,0 %'));
 assert(incompleteTweet.includes('2021 : non disponible'));
 assert.match(incompleteTweet, /L’historique disponible ne permet pas de calculer un rendement annualisé/);
-assert.doesNotMatch(incompleteTweet, /Et voici ce que ce type de portefeuille aurait donné/);
+assert.doesNotMatch(incompleteTweet, /Simulation de/);
 assert(!/NaN|undefined/.test(incompleteTweet));
 const missing = renderTweetText({ ...example, selection: [{ ...getAsset('fonds_euros'), pct: 100, calendarReturns: {} }] });
 assert.match(missing, /L’historique disponible ne permet pas de calculer un rendement annualisé/);
-assert.doesNotMatch(missing, /2020 :|Et voici ce que ce type de portefeuille aurait donné/);
+assert.doesNotMatch(missing, /2020 :|Simulation de/);
 for (const p of [example, worldEmerging, cryptoOnly]) {
   const text = renderTweetText({ ...p, perf: { 2020: 999 }, hook: 'ancienne accroche' });
   const actual = computeYearlyPerf(p.selection);
   const years = Object.keys(actual).sort();
-  assert(text.includes(`📈 Et voici ce que ce type de portefeuille aurait donné de ${years[0]} à ${years.at(-1)} 👇`));
+  assert(text.includes(`📈 Simulation de ${years[0]} à ${years.at(-1)}`));
   assert.doesNotMatch(text, /ancienne accroche|999/);
 }
 console.log('OK : performances annuelles et annualisée dans le tweet, capitalisation géométrique, zéro et historique incomplet.');
@@ -322,7 +322,7 @@ const validatedExample = manual([{id:'msci_world_ishares',pct:50},{id:'msci_em',
 const validatedText = renderTweetText(validatedExample);
 assert.match(validatedText, /^Ce portefeuille complète son ETF World avec 20 % sur les marchés émergents/);
 assert.match(validatedText, /iShares Core MSCI World/);
-assert.doesNotMatch(validatedText, /ISIN|Simulation avec|taux BCE de fin d’année/);
+assert.doesNotMatch(validatedText, /ISIN|sans conversion des devises/);
 const imiSmall = manual([{id:'acwi_imi_spdr',pct:60},{id:'smallcap_monde',pct:40}]);
 assert.match(renderTweetText(imiSmall), /petites entreprises des pays développés déjà présentes/);
 const worldSp500 = manual([{id:'msci_world_ishares',pct:65},{id:'sp500_ishares',pct:35}]);
@@ -330,10 +330,10 @@ assert.match(renderTweetText(worldSp500), /^Avec un ETF World et du S&P 500 en p
 const postCases = [validatedExample, imiSmall, worldSp500, metalsCrypto, leverage, majority, newExposures, themeMoney];
 for (const p of postCases) {
   const text = renderTweetText(p);
-  assert(text.indexOf('👇') < text.indexOf('Et voici ce que'));
-  assert(text.indexOf('rendement annualisé.') < text.indexOf('Que penses-tu'));
-  assert(text.endsWith('💬 Que penses-tu de ce portefeuille ?\n\nPas un conseil financier.'));
-  assert.equal(text.split('Que penses-tu de ce portefeuille ?').length, 2);
+  assert(text.search(/\S+ \d+ % /) < text.indexOf('📈 Simulation de'));
+  assert(text.indexOf('Rendement annualisé') < text.indexOf('Pas un conseil'));
+  assert(text.endsWith('Pas un conseil financier.'));
+  assert.equal(text.split('Que penses-tu de ce portefeuille ?').length, 1);
   assert.deepEqual(p.perf, computeYearlyPerf(p.selection));
   assert.equal(renderTweetText({...p,hook:'Obsolète',cta:'Ancien CTA'}), text);
 }
@@ -345,13 +345,13 @@ console.log('OK : modèle public validé, noms sans ISIN, thèse après les perf
 const personalFour = manual([{id:'msci_world_ishares',pct:50},{id:'msci_em',pct:15},{id:'smallcap_monde',pct:15},{id:'oblig_global_agg_eur_hedged',pct:20}]);
 const personalText = renderTweetText(personalFour);
 assert.match(personalText, /20 % .*Aggregate Bond/);
-assert.doesNotMatch(personalText, /pondérations rétablies chaque année|hors courtage et fiscalité/);
+assert.match(personalText, /pondérations rétablies chaque année|hors courtage et fiscalité/);
 for (const year of YEARS) assert(personalText.includes(`${year} : ${formatPerformance(personalFour.perf[year])}`));
-assert(personalText.indexOf('rendement annualisé.') < personalText.indexOf('📌'));
+assert(personalText.indexOf('Rendement annualisé') < personalText.indexOf('📌'));
 const { performanceNotes } = await import('../src/pages/portfolio-generator/performance.js');
 assert.match(performanceNotes(personalFour.selection), /pondérations rétablies chaque année/);
-assert.doesNotMatch(personalText, /taux BCE de fin d’année/);
+assert.match(personalText, /taux BCE de fin d’année/);
 assert.match(performanceNotes(personalFour.selection), /taux BCE de fin d’année/);
 assert.match(renderTweetText(majority), /Historiques indicatifs/);
 assert.match(renderTweetText(moneyOnly), /Le fonds a changé d’indice/);
-console.log('OK : voix personnelle, performances conservées et méthode retirée uniquement du tweet.');
+console.log('OK : voix personnelle, performances conservées et méthode et change dans le texte final.');

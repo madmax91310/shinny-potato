@@ -1,3 +1,4 @@
+import { displayWeights, percent } from './weights.js'
 import { getAsset } from '../../data/portfolio-assets.js'
 import { dataLabels } from './compact.js'
 import { annualizedReturn, computeYearlyPerf, formatPerformance, performanceYears } from './performance.js'
@@ -13,7 +14,7 @@ const POSITIVE = '#85e5ae'
 const NEGATIVE = '#ff958e'
 const PALETTE = ['#244ca0', '#216962', '#c58e2b', '#654682', '#a84636', '#586e38', '#81554c', '#42748a', '#835a16', '#58354d']
 const TAU = Math.PI * 2
-const weightLabel = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %`
+
 const isIndicative = asset => dataLabels(asset).includes('Historique reconstitué') || ['fonds_euros', 'scpi'].includes(asset.id)
 
 function font(ctx, size, weight = 700) {
@@ -67,6 +68,7 @@ function tint(hex, target, amount) {
 }
 
 function makeSegments(selection) {
+  const weights = displayWeights(selection)
   const total = selection.reduce((sum, asset) => sum + asset.pct, 0)
   let start = -65 * Math.PI / 180
   return selection.map((asset, index) => {
@@ -77,8 +79,8 @@ function makeSegments(selection) {
       asset, start: start + gap, end: end - gap,
       middle: (start + end) / 2, color: PALETTE[index % PALETTE.length],
       textColor: index % PALETTE.length === 2 ? '#282119' : '#fff9ed',
-      name: asset.name + (isIndicative(asset) ? ' *' : ''),
-      weight: weightLabel(asset.pct),
+      name: asset.name + (asset.isin && selection.some(a => a.id !== asset.id && a.name === asset.name) ? ' '+asset.isin : '') + (isIndicative(asset) ? ' *' : ''),
+      weight: percent(weights.get(asset)),
     }
     start = end
     return segment

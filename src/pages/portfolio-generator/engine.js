@@ -1,3 +1,5 @@
+import { focusedValid, profileNote } from './focusedProfiles.js'
+import { displayWeights } from './weights.js';
 import { assetKind, constructionIssues } from './controls.js';
 import { benchmarkKey } from '../../data/asset-selection.js';
 import { portfolioPostEditorial, portfolioPostName, portfolioPostRole, postWeight } from './postEditorial.js';
@@ -65,6 +67,7 @@ function computePairUsage(history) {
 function candidatePairs(riskId, profileId) {
   const pairs = [];
   PROFILES.forEach((p) => {
+    if (p.focused && profileId !== p.id) return;
     if (profileId && profileId !== "auto" && profileId !== p.id) return;
     Object.keys(p.riskCombos).forEach((r) => {
       if (riskId && riskId !== "auto" && riskId !== r) return;
@@ -75,11 +78,7 @@ function candidatePairs(riskId, profileId) {
 }
 function pickPair(riskId, profileId, pairUsage) {
   let pairs = candidatePairs(riskId, profileId);
-  if (pairs.length === 0) {
-    // Combinaison demandée incompatible (ne devrait pas arriver depuis l'UI, qui filtre déjà) :
-    // on retombe sur l'ensemble des paires valides plutôt que de planter.
-    pairs = candidatePairs("auto", "auto");
-  }
+  if (!pairs.length) throw Error("Profil indisponible ou niveau incompatible.");
   const keys = pairs.map((p) => pairKey(p.profileId, p.riskId));
   const weights = keys.map((k) => 1 / ((pairUsage[k] || 0) + 1));
   const chosenKey = weightedPick(keys, weights);
@@ -195,6 +194,7 @@ const CRYPTO_CURIEUX_BITCOIN_BOUNDS = {
   dynamique: { min: 15, max: 30 },
 };
 function violatesProfileInvariant(profileId, selection, riskId) {
+  if (!focusedValid(profileId,selection)) return true;
   if (constructionIssues(selection, riskId).length) return true;
   if (profileId === "pro_europe") {
     const europePct = selection
@@ -463,20 +463,23 @@ export function renderTweetText(portfolio) {
     .sort((a, b) => b.pct - a.pct);
   const perf = computeYearlyPerf(rows);
   const annualized = annualizedReturn(perf);
-  const { hook, transition, remark } = portfolioPostEditorial(portfolio, rows, perf, annualized);
-  const blocks = [hook];
+  const weights = displayWeights(rows);
+  const shown = rows.map(r=>({...r,pct:weights.get(r)}));
+  const { hook, transition, remark } = portfolioPostEditorial(portfolio, shown, perf, annualized, rows);
+  const blocks = [hook,profileNote({...portfolio,selection:rows})];
   if (rows.length) {
-    blocks.push(transition, rows.map(row =>
-      `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}\n${portfolioPostRole(row, rows)}`
+    blocks.push(transition, shown.map(row =>
+      `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}${row.isin && rows.some(r=>r.id!==row.id && portfolioPostName(r)===portfolioPostName(row))?' · '+row.isin:''}\n${portfolioPostRole(row, rows)}`
     ).join('\n\n'));
   }
 
   blocks.push(performanceExcerpt(perf, annualized));
-  const notes = performanceNotes(rows, { includeMethod: false, includeFxConversion: false, includeSourceCaveats: true });
-  if (notes) blocks.push(notes);
+  const notes = performanceNotes(rows, { includeMethod: Object.values(perf).some(Number.isFinite), includeFxConversion: true, includeSourceCaveats: true });
+  if (notes) blocks.push(notes.replaceAll('ton contrat','votre contrat'));
+  if(rows.some(r=>r.distributing || ['qyld_ucits','scpi'].includes(r.id))) blocks.push('Les distributions peuvent varier et le capital peut baisser.');
   if (remark) blocks.push(`📌 ${remark}`);
-  blocks.push('💬 Que penses-tu de ce portefeuille ?', 'Pas un conseil financier.');
-  return blocks.join('\n\n');
+  blocks.push('Pas un conseil financier.');
+  return blocks.filter(Boolean).join('\n\n');
 }
 
 export { fmtPct, RISK_ORDER, RISK_LABELS, RISK_BOUNDS, PROFILES, isCompatible };
@@ -519,3 +522,21 @@ export function replacePortfolioAsset(portfolio, assetId, replacementId, history
     contextFallbackPick: null, ...buildEditorial(selection, history, portfolio.profileId, portfolio.riskId) };
 }
 
+
+// Rebuild archived allocations exclusively from current records and rules.
+export function restoreAuto(item) {
+  const {profileId,riskId,recipeId,rows}=item
+  const profile=PROFILES.find(p=>p.id===profileId)
+  const recipe=getRecipes(profileId,riskId).find(r=>r.id===recipeId)
+  const bound=RISK_BOUNDS[riskId]
+  const p=buildManualPortfolio(rows,profileId,[])
+  const worst=worstYearOf(p.perf)
+  if(!recipe || rows.length!==recipe.assets.length || !lockSlots(recipe,rows) ||
+    !withinRecipe(rows,recipe) || performanceYears(p.perf).length!==6 ||
+    !Object.values(p.perf).every(Number.isFinite) || !withinBound(worst.value,bound) ||
+    violatesProfileInvariant(profileId,p.selection,riskId)){
+    throw Error('Les contrôles actuels ne permettent plus de confirmer ce profil. L’archive reste consultable.')
+  }
+  return {...p,mode:'auto',riskId,recipeId,bound,recipeLabel:recipe.label,
+    title:profile.label+' '+RISK_LABELS[riskId],riskLabel:RISK_LABELS[riskId]}
+}

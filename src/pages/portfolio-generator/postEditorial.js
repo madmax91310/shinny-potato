@@ -1,10 +1,10 @@
+import { overlapNotes } from './controls.js'
 import { assetEditorial } from './asset-editorial.js'
 import { compactRole } from './compact.js'
 import { assetReturn } from './performance.js'
-import { shortAssetName } from '../../data/asset-selection.js'
 import { INSTRUMENT_FACTS_BY_ISIN } from '../../data/instrument-facts.js'
 
-export const portfolioPostName = asset => shortAssetName(asset.name)
+export const portfolioPostName = asset => asset.name.replace(/ UCITS ETF/gi,' ETF') + (asset.instrumentType==='EQUITY'?' · action en direct':'')
 export const postWeight = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 20 })} %`
 
 const kind = asset => assetEditorial(asset).kind
@@ -45,7 +45,7 @@ const modelCopy = {
   },
   'stock-bond': {
     '60-40': [
-      '⚖️ Le portefeuille 60/40 cherche à profiter de la croissance des entreprises tout en faisant une vraie place aux obligations.',
+      '⚖️ Dans un 60/40, les actions visent la croissance et les obligations apportent des intérêts. Rien ne garantit que les deux évolueront en sens inverse.',
       'Voici le partage entre actions des pays développés et obligations mondiales couvertes en euros 👇',
     ],
     '40-60': [
@@ -92,10 +92,7 @@ const modelCopy = {
 function allocationCopy(rows) {
   const [top, next] = rows
   if (!top) return ['Ce portefeuille est encore vide.']
-  if (!next) return [
-    `Toute l’allocation passe par un seul placement, ${portfolioPostName(top)}.`,
-    'Voici le placement retenu 👇',
-  ]
+  if (!next) return ['', '']
 
   const world = rows.find(row => worldKinds.includes(kind(row)))
   const sp500 = rows.find(row => kind(row) === 'us')
@@ -106,8 +103,15 @@ function allocationCopy(rows) {
   const euros = rows.find(row => kind(row) === 'euros')
   const dividend = rows.find(row => kind(row) === 'dividend')
   const europe = rows.find(row => kind(row) === 'europe')
-  const holding = row => `${portfolioPostName(row)} (${postWeight(row.pct)})`
-
+  const short = rows.find(r=>['oblig_etat_eur_short','oblig_0_1_ishares'].includes(r.id))
+  if (euros && short && euros.pct+short.pct>=50) return [
+    `${postWeight(euros.pct+short.pct)} entre fonds en euros et dette publique courte. Ces deux placements offrent-ils la même protection ?`,
+    'La garantie du fonds en euros dépend du contrat. Le cours des obligations, lui, peut baisser.',
+  ]
+  if (world && sp500 && rows.some(r=>kind(r)==='nasdaq')) return [
+    'Trois indices, mais combien de paris différents ?',
+    'Le S&P 500 et le Nasdaq-100 renforcent le poids des grandes sociétés américaines du fonds mondial.',
+  ]
   if (world && sp500) return [
     `Avec un ETF ${worldName(world)} et du S&P 500 en plus, ce portefeuille donne encore plus de poids aux grandes entreprises américaines.`,
     'Voici le poids de chaque placement 👇',
@@ -154,10 +158,20 @@ function allocationCopy(rows) {
     `Ce portefeuille donne ${postWeight(top.pct)} aux petites entreprises européennes, à côté d’un fonds qui suit les grands et moyens groupes européens.`,
     'Voici la place de chaque fonds dans cette allocation 👇',
   ]
-  return [
-    `Les deux plus grosses lignes de ce portefeuille sont ${holding(top)} et ${holding(next)}.`,
-    'Voici la répartition complète 👇',
-  ]
+  const bonds = rows.filter(r=>bondKinds.includes(kind(r))).reduce((n,r)=>n+r.pct,0)
+  const inflation = rows.find(row=>kind(row)==='inflation')
+  if (bonds>=40 && inflation) return [`Des obligations indexées pour ${postWeight(inflation.pct)} du portefeuille. Que couvre réellement cette indexation ?`, 'Les paiements suivent un indice de prix. Entre deux échéances, le cours peut tout de même baisser.']
+  if (bonds>=40 && short) return [`Pourquoi choisir des emprunts courts pour ${postWeight(short.pct)} du capital ?`, 'Leur cours réagit moins aux variations de taux que celui des emprunts longs. En revanche, il faut réinvestir plus souvent aux taux du moment.']
+  if (bonds>=40) return [`Avec ${postWeight(bonds)} d’obligations, quelle place reste-t-il pour les autres placements ?`, 'Le cours des obligations peut baisser quand les taux montent. Les échéances longues y sont généralement plus sensibles.']
+  if (euros===top && dividend) return [`Fonds en euros et actions à dividendes : à quel revenu pouvez-vous vous attendre ?`, 'Le taux du fonds dépend du contrat. Pour les actions, chaque entreprise décide du montant à distribuer.']
+  if (euros===top) return [`Le fonds en euros reçoit ${postWeight(top.pct)} du capital. Comment investir le reste ?`, 'La garantie prévue au contrat ne s’étend pas aux autres lignes.']
+  if (world===top) return [`Un fonds mondial pour commencer. Que change la deuxième ligne ?`, `L’indice mondial reste la première ligne avec ${postWeight(top.pct)} du capital.`]
+  if (top.pct===next.pct) return ['Des montants égaux pour les deux premières lignes. Les risques aussi ?', 'À poids égal, le placement qui varie le plus a davantage d’effet sur le résultat.']
+  if (europe===top && top.pct>50) return [`Avec ${postWeight(top.pct)} sur un fonds européen, quelle place reste-t-il aux autres régions ?`, 'Le lieu de cotation ne dit pas où les entreprises réalisent leurs ventes.']
+  if (top.id==='monetaire_xeon' && top.pct>50) return [`Que devient le rendement d’un portefeuille majoritairement monétaire quand les taux courts baissent ?`, 'Le fonds monétaire suit les taux au jour le jour. Il ne fixe donc pas votre rendement pour les années à venir.']
+  if (top.pct>50) return [`${portfolioPostName(top)} reçoit à lui seul ${postWeight(top.pct)} du capital.`, 'Une baisse de 10 % de cette ligne coûterait plus de cinq points au portefeuille si le reste ne bougeait pas.']
+  return [`Quel rôle donner à ${portfolioPostName(top)} ?`, `La première ligne représente ${postWeight(top.pct)} du capital. Les autres placements se partagent le solde.`]
+
 }
 
 const postRoles = {
@@ -174,6 +188,12 @@ const postRoles = {
 
 export function portfolioPostRole(row, rows) {
   const roleKind = kind(row)
+  if(rows.length===1){
+    if(row.id==='fonds_euros')return 'Votre capital dépend des conditions de garantie du contrat et du taux servi par l’assureur.'
+    if(roleKind==='single-stock')return 'Vous participez aux résultats et aux risques de cette entreprise, sans autre ligne pour amortir une baisse.'
+    if(roleKind==='gold')return 'Le résultat dépend du prix de l’or et des frais du produit. Le métal ne verse aucun revenu.'
+    if(roleKind==='bitcoin')return 'Vous suivez le cours du bitcoin via un produit coté, avec un risque de forte perte.'
+  }
   if (row.basis === 'fund-nav' && roleKind === 'commodity' && /cuivre/i.test(row.name)) {
     return 'Cette ligne expose le portefeuille au cuivre, avec des rendements simulés à partir de la valeur liquidative du produit.'
   }
@@ -195,35 +215,59 @@ export function portfolioPostRole(row, rows) {
   return compactRole(row, rows, { includeSingleLineIntro: false }).split(/(?<=\.)\s/)[0]
 }
 
-function portfolioRemark(rows, perf, annualized, family) {
-  const longBonds = rows.filter(row => kind(row) === 'long-bond')
-  if (family === 'all-weather' && perf[2022] < 0 &&
-      rows.some(row => worldKinds.includes(kind(row)) && assetReturn(row, 2022) < 0) &&
-      longBonds.length && longBonds.every(row => assetReturn(row, 2022) < 0)) {
-    const longWeight = longBonds.reduce((sum, row) => sum + row.pct, 0)
-    return `Ce qui a fait mal en 2022, c’est que les actions et les obligations ont baissé en même temps. Et avec ${postWeight(longWeight)} d’obligations à long terme, la hausse des taux a pesé lourd.`
-  }
-  if (rows.some(row => kind(row) === 'leverage')) {
-    return 'Le levier 2x est quotidien : sur plusieurs années, le résultat dépend aussi de l’enchaînement des hausses et des baisses.'
-  }
-  if (rows.some(row => kind(row) === 'options')) {
-    return 'Les primes d’options se paient en renonçant à une partie de la hausse, et la poche reste exposée aux baisses des actions.'
-  }
+function portfolioRemark(rows, perf, annualized) {
+  const [risk] = overlapNotes(rows)
+  if (risk) return risk
   if (annualized === null || rows.length < 2) return ''
-  const worst = Object.keys(perf).reduce((year, candidate) => perf[candidate] < perf[year] ? candidate : year)
-  if (perf[worst] >= 0) return ''
-  const contribution = row => row.pct * assetReturn(row, worst)
-  const driver = rows.reduce((biggest, row) => contribution(row) < contribution(biggest) ? row : biggest)
-  return `En ${worst}, la ligne ${portfolioPostName(driver)} a le plus pesé sur la baisse du portefeuille.`
+  const low = Math.min(...Object.values(perf))
+  if (low >= 0) return 'Aucune année civile en baisse sur cette période. Des pertes en cours d’année restent possibles.'
+  const years = Object.keys(perf).filter(y=>perf[y]===low)
+  if (years.length>1) return `Les années ${years.join(' et ')} affichent la même baisse annuelle.`
+  const year=years[0]
+  const contributions=rows.map(r=>r.pct*assetReturn(r,year))
+  const drivers=rows.filter((_,i)=>Math.abs(contributions[i]-Math.min(...contributions))<1e-10)
+  if (drivers.length>1) return `En ${year}, plusieurs lignes ont contribué à parts égales à la baisse la plus marquée de la période.`
+  return `En ${year}, la ligne ${portfolioPostName(drivers[0])} a le plus pesé sur la baisse du portefeuille.`
 }
 
-export function portfolioPostEditorial(portfolio, rows, perf, annualized) {
-  const family = portfolio.mode === 'preset'
-    ? portfolio.familyId ?? (portfolio.strategyLabel?.startsWith('All Weather') ? 'all-weather' : null)
-    : null
+export function portfolioPostEditorial(portfolio, rows, perf, annualized, raw=rows) {
+  const family = portfolio.mode==='preset' ? portfolio.familyId : null
   const model = modelCopy[family]?.[portfolio.presetId]
-  const [hook, transition] = model ?? allocationCopy(rows)
-  const variant = Number(portfolio.hookId?.match(/-(\d+)$/)?.[1] ?? 0) % 3
-  const transitions = [transition, 'Voici les placements retenus et leur poids 👇', 'Voilà comment le capital est réparti 👇']
-  return { hook, transition: model ? transition : transitions[variant], remark: portfolioRemark(rows, perf, annualized, family) }
+  let [hook, transition] = model ?? allocationCopy(rows)
+  const variant=Number(portfolio.hookId?.match(/-(\d+)$/)?.[1]??0)%3
+  if (!model && transition?.endsWith('👇')) {
+    transition=[transition,'Quelle part du capital pour chaque placement ?','Les placements, par ordre de poids décroissant 👇'][variant]
+  }
+  else if(portfolio.mode==='manual' && rows.length>1 && variant){
+    if(rows[0].pct===rows[1].pct) {
+      hook=variant===1?'Les deux premières lignes ont le même poids. Laquelle peut faire le plus varier votre portefeuille ?':'Partager la mise à parts égales ne répartit pas forcément le risque à parts égales.'
+      transition=variant===1?'Une variation de 10 % sur l’une de ces lignes a le même effet sur le portefeuille que sur l’autre. Mais leurs cours peuvent fluctuer très différemment.':'À mise identique, la ligne qui bouge le plus pèse davantage sur le résultat de l’année.'
+    } else if(variant===1) [hook,transition]=[transition,hook]
+    else transition=transition+'\n\nLes poids retenus 👇'
+  }
+  if(portfolio.mode==='auto'){
+    if(portfolio.profileId==='pea'){
+      hook='Comment répartir vos actions dans un PEA sans vous limiter aux entreprises européennes ?'
+      transition='Ces ETF suivent leurs indices par échange de performance. Leurs titres en portefeuille peuvent donc différer des actions de l’indice.'
+    }
+    if(portfolio.profileId==='moindre_us'){
+      hook='Peut-on réduire le poids des États-Unis tout en restant entièrement investi en actions ?'
+      transition='Les fonds régionaux modifient la répartition géographique du fonds mondial.'
+    }
+    if(portfolio.profileId==='minimaliste'){
+      hook=rows.length===2?'Deux ETF pour deux rôles. Quelle part donner à chacun ?':'Trois ETF pour distinguer les marchés développés, les émergents et les emprunts à court terme.'
+      transition=''
+    }
+  }
+  let remark = portfolioRemark(raw,perf,annualized)
+  if(model && family!=='stock-bond') transition='Adaptation du modèle. '+transition
+  if(family==='stock-bond' && portfolio.presetId==='60-40'){
+    const year=Object.keys(perf).find(y=>Number.isFinite(perf[y]) && raw.every(r=>assetReturn(r,y)<0))
+    if(year){
+      transition=hook
+      hook='⚖️ Que se passe-t-il quand les actions et les obligations baissent la même année ?'
+      remark=`En ${year}, les deux fonds ont reculé. La poche obligataire n’a donc pas compensé la baisse des actions.`
+    }
+  }
+  return {hook,transition,remark}
 }

@@ -1,3 +1,4 @@
+import { focusedProfiles } from './focusedProfiles.js'
 import { AUTOMATIC_FACTOR_IDS } from '../../data/portfolio-admissions.js';
 // Bibliothèque à double axe, indépendants l'un de l'autre :
 //   Axe 1 — RISK_LEVELS : la volatilité acceptée et l'horizon (Prudent → Offensif).
@@ -1965,6 +1966,8 @@ for (const profile of PROFILES) {
     }
   }
 }
+
+PROFILES.push(...focusedProfiles)
 
 export function isCompatible(profileId, riskId) {
   const profile = PROFILES.find((p) => p.id === profileId);
