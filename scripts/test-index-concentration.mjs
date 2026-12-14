@@ -206,6 +206,27 @@ if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
   assert(!calculateConcentration(dws, identities).available)
   assert.deepEqual(accepted.top, aggregateCompanies(dws.rows, identities).slice(0,10))
   assert.equal(accepted.topWeight + accepted.otherWeight, 100)
+  // Same portfolio under both DWS taxonomies. Mutate the classification
+  // in memory only, retaining the net total even for invalid variants.
+  const reit = 'Real Estate Investment Trust'
+  const classify = (key, weight) => {
+    const book = structuredClone(dws)
+    const source = book.navReconciliation.sourceWeightPctByType
+    source.Equities += source[reit] ?? 0
+    delete source[reit]
+    if (key) {
+      source.Equities -= weight
+      source[key] = weight
+    }
+    return dwsEqualWeight(book, identities)
+  }
+  const splitWeight = dws.navReconciliation.sourceWeightPctByType[reit] ?? dws.rows[0].weightPct
+  assert.deepEqual(classify(null, 0), accepted)
+  assert.deepEqual(classify(reit, splitWeight), accepted)
+  assert.equal(classify('Real Estate Fund', splitWeight).available, false)
+  assert.equal(classify(reit, -splitWeight).available, false)
+  assert.equal(classify(reit, 0).available, false)
+  assert.equal(classify(reit, 101).available, false)
   for (const corrupt of [
     b => {b.navReconciliation.normalizationApplied = true},
     b => {b.navReconciliation.excludedWeightPctByType.Cash = 0},

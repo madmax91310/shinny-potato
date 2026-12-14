@@ -17,15 +17,23 @@ export function dwsEqualWeight(record, identities) {
   const kind = fund.sourceAssetClass
   const excluded = p.excludedWeightPctByType
   const source = p.sourceWeightPctByType
+  // DWS may separate direct REIT holdings from Equities in the same
+  // dated book. collect_dws_etf includes these in the selected rows.
+  // Never add them to the rows again or treat the money fund as a REIT.
+  const reit = 'Real Estate Investment Trust'
+  const split = Object.hasOwn(source, reit)
+  const equityClasses = split ? ['Equities', reit] : ['Equities']
+  if (!(source.Equities > 0) || (split && !(source[reit] > 0))) return ordinary
+  const equityWeight = source.Equities + (split ? source[reit] : 0)
   if (fund.isin !== 'IE00BYQNZ507' || !['Mutual Fund','Equities'].includes(kind) ||
       !fund.sourceUrl.startsWith('https://download.dws.com/') || !fund.asOf || fund.asOf > p.asOf ||
       record.rows.some(r => r.isin === fund.isin) || !(fund.weightPct > 0) ||
       Object.keys(excluded).sort().join() !== ['Cash','Future',kind].sort().join() ||
-      Object.keys(source).sort().join() !== [...new Set(['Cash','Future',kind,'Equities'])].sort().join() ||
+      Object.keys(source).sort().join() !== [...new Set(['Cash','Future',kind,...equityClasses])].sort().join() ||
       excluded.Future !== 0 || source.Future !== 0 || !(excluded.Cash < 0) ||
       excluded.Cash !== source.Cash || excluded[kind] !== fund.weightPct ||
       (kind === 'Mutual Fund' && source[kind] !== fund.weightPct) ||
-      Math.abs(source.Equities - p.selectedWeightPct - (kind === 'Equities' ? fund.weightPct : 0)) > 1e-7) return ordinary
+      Math.abs(equityWeight - p.selectedWeightPct - (kind === 'Equities' ? fund.weightPct : 0)) > 1e-7) return ordinary
   const companies = aggregateCompanies(record.rows, identities)
   const top = companies.slice(0, 10)
   const topWeight = top.reduce((s, row) => s + row.weightPct, 0)
