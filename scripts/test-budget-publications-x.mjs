@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { BUDGET_PROFILES } from '../src/pages/budget-profiles/data.js'
 import publications from '../src/pages/budget-profiles/publications-x.json' with { type: 'json' }
-import { buildBudgetText, buildBudgetLedger, budgetDisplayName, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
+import { isDetailedCase } from '../src/pages/budget-profiles/publicationFormat.js'
+import { budgetExpenseColumns, budgetHeading, budgetPublicIncomeRows, buildBudgetText, buildBudgetLedger, budgetDisplayName, refreshBudgetDraft } from '../src/pages/budget-profiles/lib.js'
 import { planSocialBudget } from '../src/pages/budget-profiles/socialImage.js'
 import { reviewBudget } from '../src/pages/budget-profiles/review.js'
 import { budgetFinancialReference } from '../src/pages/budget-profiles/completion.js'
@@ -14,6 +15,8 @@ const values = text => [...spaces(text).matchAll(/(\d+(?: \d{3})*(?:,\d+)?) (€
 // Additional amounts calculated for a specific story. The detailed ledger
 // already covers documented flows, historical amounts and existing scenarios.
 const calculations = {
+  'websourd-retraite-normandie-2026-10-02': [350 - 120],
+  'editorial-morgane-saisonnier-2026-11-15': [(1710 + 500 - 720) * 8],
   'finary-cyber-24-2026-08-27': [500 + 500], // Adrien
   'finary-ingenieur-aero-2025-11-30': [368 - 2500 / 18], // Mathieu · PEA après travaux, hors intérêts
   'reddit-salarie-26-2026-01-04': [700 + 300, 24 * (700 + 300)], // Thomas
@@ -45,7 +48,6 @@ const calculations = {
   'finary-alternante-projet-2026-10-06': [650 * 12], // Apolline
   'finary-ingenieur-colocation-projet-2026-08-18': [Math.ceil(4000 / 24)], // Émilien
   'reference-couple-lille-budget-2026-01': [220 - 187], // Hugo et Océane
-  'editorial-morgane-saisonnier-2026-11-15': [(1710 + 500 - 720) * 8], // Morgane
   'editorial-lison-dorian-van-2026-11-15': [(1790 + 300) * 6], // Lison et Dorian
   'editorial-qualified-22913-2026-11-15': [600 * 12, 8000], // Rémi · borne basse de la fourchette
   'editorial-qualified-40616-2026-11-15': [180 * 60, 20000 - 9000], // Alban
@@ -54,11 +56,55 @@ const calculations = {
   'editorial-qualified-36724-2026-11-15': [60000 - 47000], // Françoise
   'editorial-qualified-28041-2026-11-15': [(60000 - 51000) / 12], // Florent
   'editorial-qualified-26933-2026-11-15': [450000 - 350000], // Esteban
-  'editorial-complementary-solo-2026-11-16': [890 - 300], // Djamila
+  'editorial-complementary-solo-2026-11-16': [890 - 300, 970 + 130 + 36, 970 + 150 + 36], // Djamila
   'editorial-complementary-belgium-2026-11-16': [250 * 12], // Ingrid et Joël
   'editorial-complementary-36718-2026-11-16': [1800], // Tristan · borne basse de la fourchette
   'editorial-roadmap-lux-one-income-2026-11-16': [3120 * 3, 1600 + 220], // Laurent et Eva
 }
+
+const variable = {
+  'prepared-lot2-02-2026-10-30': '3 200 à 3 500 €\n(moyenne 3 350 €)',
+  'editorial-morgane-saisonnier-2026-11-15': '720 à 5 760 €\n(moyenne 2 400 €)',
+  'editorial-complementary-solo-2026-11-16': '1 136 à 1 156 €\n(base retenue 1 146 € hors pension alimentaire)',
+}
+function checkDetailed(p, blocks, totals) {
+  const [title, intro, income, fixed, flexible, capacity] = blocks
+  const unit = p.currency === 'CHF' ? 'CHF' : '€'
+  const money = n => spaces(n.toLocaleString('fr-FR')).replace('-', '−') + ' ' + unit
+  const summary = n => money(n) + ' (' + String(Math.round(100 * n / totals.income)).replace('-', '−') + ' %)'
+  const flag = { France: '🇫🇷', Belgique: '🇧🇪', Suisse: '🇨🇭' }[p.country]
+  const couple = p.id === 'prepared-lot2-17-2026-10-30'
+  assert.equal(title, budgetHeading(p) + (couple ? ', 39 et 37 ans' : '') + ' ' + flag)
+  assert.match(intro, /^\p{Extended_Pictographic}.+\n📍 .+$/u)
+  assert(!blocks.join('').includes('Cas adapté'))
+  function rows(block, heading, items) {
+    assert(block.startsWith(heading + '\n'), p.id)
+    const lines = block.slice(heading.length + 1).split('\n')
+    assert.equal(lines.length, items.length)
+    items.forEach(({ label, amount }, i) => {
+      assert.match(lines[i], /^• \p{Extended_Pictographic}\S* /u)
+      assert.equal(lines[i].replace(/^• \S+ /u, '').replace(/ \([^()]+\)$/, ''), label + ' : ' + money(amount))
+    })
+  }
+  const sources = budgetPublicIncomeRows(p)
+  assert.equal(sources.filter(r => !r.inKind).reduce((s, r) => s + cents(r.amount), 0), cents(totals.income))
+  rows(income, 'Total revenus nets : ' + (variable[p.id] ?? money(totals.income)), sources)
+  if (sources.some(r => r.inKind)) assert.match(income, /Titres-restaurant : 200 € \(hors total encaissé\)/)
+  const columns = budgetExpenseColumns(p)
+  const amounts = columns.map(c => c.rows.reduce((s, r) => s + cents(r.amount), 0) / 100)
+  assert.equal(amounts[0] + amounts[1], totals.expenses)
+  rows(fixed, 'Dépenses contraintes : ' + summary(amounts[0]), columns[0].rows)
+  rows(flexible, 'Dépenses non contraintes : ' + summary(amounts[1]), columns[1].rows)
+  assert.equal(capacity, '👉 Capacité d’épargne : ' + summary(totals.income - totals.expenses))
+  assert(blocks.length >= 9 && blocks.slice(6).every(b => b && !b.includes('\n') && !b.includes('•')))
+  assert.match(blocks.at(-2), /^[^?❓]+(?:\? [^?❓]+)? ❓👀$/u)
+  assert.equal(blocks.at(-1), 'Que pensez-vous de ' + (couple ? 'leur' : 'son') + ' budget ? 🤔💬')
+  assert.deepEqual(reviewBudget(p).questions, blocks.slice(-2))
+  const narrative = values(blocks.slice(6).join(' ')).map(([n]) => n)
+  for (const row of p.savings) assert(narrative.includes(cents(row.amount)), p.id + ' ' + row.label)
+  if (totals.balance) assert(narrative.includes(Math.abs(cents(totals.balance))), p.id)
+}
+assert.equal(BUDGET_PROFILES.filter(isDetailedCase).length, 12)
 
 const questions = new Set(), openings = new Set()
 const normalize = text => text.toLowerCase().replace(/\d+(?:[ ,]\d+)*/g, '#').replace(/[^\p{L}#]+/gu, ' ').trim()
@@ -70,28 +116,38 @@ for (const p of BUDGET_PROFILES) {
   assert.equal(text, publications[id], id)
   assert.notEqual(text, ledger)
   assert(!text.includes('\n\n\n'))
-  assert.doesNotMatch(text, /^(?:💰 )?Budget d|un abonné|une abonnée|m’a confié|[Qq]ue pensez-vous de|[Vv]otre avis \?|[Ee]t vous \?/)
   const lines = text.split('\n\n')
   const hook = lines[0], question = lines.at(-2)
-  assert(lines.length >= 4 && lines.at(-1).includes(budgetDisplayName(p)), id)
-  assert.match(lines.at(-1), /^Le budget d.+ · Cas adapté$/)
-  assert.equal(text.match(/^💬 /gm)?.length, 1, id)
-  assert.match(question, /^💬 [^?]+\?$/u, id)
-  assert((hook.match(/[.!?](?=\s|$)/gu) || []).length <= 2, id)
-  assert.deepEqual(reviewBudget(p).questions, [question.slice(3)], id)
+  const { totals } = planSocialBudget(p)
+  if (isDetailedCase(p)) {
+    checkDetailed(p, lines, totals)
+  } else {
+    assert.doesNotMatch(text, /^(?:💰 )?Budget d|un abonné|une abonnée|m’a confié|[Qq]ue pensez-vous de|[Vv]otre avis \?|[Ee]t vous \?/)
+    assert(lines.length >= 4 && lines.at(-1).includes(budgetDisplayName(p)), id)
+    assert.match(lines.at(-1), /^Le budget d.+ · Cas adapté$/)
+    assert.equal(text.match(/^💬 /gm)?.length, 1, id)
+    assert.match(question, /^💬 [^?]+\?$/u, id)
+    assert((hook.match(/[.!?](?=\s|$)/gu) || []).length <= 2, id)
+    assert.deepEqual(reviewBudget(p).questions, [question.slice(3)], id)
+  }
   for (const [set, part] of [[questions, question], [openings, hook]]) {
     assert(!set.has(normalize(part)), id)
     set.add(normalize(part))
   }
 
   const unit = p.currency === 'CHF' ? 'CHF' : '€'
-  const { totals } = planSocialBudget(p)
   const money = new Set(), allowed = new Set(values(ledger).map(pair => pair.join('/')))
   for (const n of calculations[id] ?? []) allowed.add(cents(n) + '/' + unit)
   // Quentin's savings rate includes his Livret A, it is not the rate of
   // investment in equities. Other ratios already appear in the documentation.
   if (budgetDisplayName(p) === 'Quentin') allowed.add(cents(Math.round(100 * totals.savings / totals.income)) + '/%')
   if (budgetDisplayName(p) === 'Françoise') allowed.add(cents(Math.ceil((47000 / 60000) * 10) * 10) + '/%')
+  if (isDetailedCase(p)) {
+    for (const value of [totals.savings, totals.balance, ...budgetExpenseColumns(p).map(c => c.amount)])
+      allowed.add(Math.abs(cents(value)) + '/' + unit)
+    for (const n of [...budgetExpenseColumns(p).map(c => c.amount), totals.available])
+      allowed.add(cents(Math.abs(Math.round(100 * n / totals.income))) + '/%')
+  }
   for (const [amount, symbol] of values(text)) {
     assert(allowed.has(amount + '/' + symbol), id + ' — référence à vérifier ' + amount / 100 + ' ' + symbol)
     if (symbol === '%') continue
