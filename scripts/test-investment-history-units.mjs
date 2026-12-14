@@ -12,7 +12,7 @@ import {gunzipSync} from 'node:zlib'
 import {inspectSeries} from './audit-investment-history-units.mjs'
 import {validateHistoryUnitEvidence} from './lib/history-unit-proof.mjs'
 import {ASSETS,ASSET_ORDER} from '../src/data/market-history.js'
-import {derive,buildTweetText} from '../src/pages/investment-calculator/lib.js'
+import {derive,buildTweetText,fmtEUR} from '../src/pages/investment-calculator/lib.js'
 import {computeComparativeSeries} from '../src/pages/investment-calculator/videoExport.js'
 import {getHistoricalPrice,MARKET_ASSETS} from '../src/pages/tweet-midi/data/marketHistory.js'
 import {getAnnualReturns} from '../src/pages/tweet-midi/data/performanceHistory.js'
@@ -49,7 +49,7 @@ for(const id of Object.keys(before)){
   continue
  }
  const comp=computeComparativeSeries(id,d.startYm,d.endYm,1000,mode)
- assert.equal(comp.finalValue,d.result.finalValue);assert(buildTweetText(s,d).includes('Capital final'))
+ assert.equal(comp.finalValue,d.result.finalValue);assert(buildTweetText(s,d).includes(fmtEUR(d.result.finalValue,d.currency)))
  assert(Number.isFinite(d.result.finalValue));assert.equal(d.result.totalInvested,mode==='lump'?1000:d.result.months.length*1000)
  }
  assert.equal(periodReturn(a,'2026-01','2026-10'),(a.points.find(p=>p.date==='2026-10').price/a.points.find(p=>p.date==='2026-01').price-1)*100)

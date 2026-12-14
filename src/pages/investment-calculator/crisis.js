@@ -1,6 +1,8 @@
+import { investmentHistory } from './currency.js'
+import { publicationNote, subject, difference } from './lib.js'
 import { qualifyHistoryWindow } from '../../data/history-window-quality.js'
 import { ASSETS, LATEST_YM, MONTHS_FULL, getAssetMinDate, SPARSE_MONTHLY_DATA_IDS, INCONSISTENT_MONTHLY_DATA_IDS } from '../../data/calculator-history.js'
-import { computeAssetSeries, monthsBetween, fmtEUR, fmtPct, pct } from './lib.js'
+import { computeAssetSeries, monthsBetween, fmtEUR } from './lib.js'
 
 // Fixed editorial dates, shared by every asset: never optimize the entry dates
 // using that asset's future returns or present these as its exact peak/trough.
@@ -21,7 +23,7 @@ export function lossMonths(result) {
   return { total, longest, stillUnderwater: current > 0 }
 }
 
-export function compareCrisis({ assetId, crisisId, amount, mode }) {
+export function compareCrisis({ assetId, crisisId, amount, mode, currency }) {
   const asset = ASSETS[assetId], crisis = CRISES.find(c => c.id === crisisId)
   const blocked = message => ({ available: false, message })
   if (!asset || !crisis) return blocked('Choisis un actif avec un historique et une crise.')
@@ -40,11 +42,15 @@ export function compareCrisis({ assetId, crisisId, amount, mode }) {
   }
   const quality=qualifyHistoryWindow(asset, crisis.dates[0], endYm)
   if(!quality.qualified)return blocked(quality.reason)
+  let selected
+  try { selected = investmentHistory(asset, currency, crisis.dates[0], endYm) }
+  catch (error) { return blocked(error.message) }
   const entries = crisis.dates.map((startYm, i) => {
-    const result = computeAssetSeries(asset.points, startYm, endYm, amount, mode)
+    const result = computeAssetSeries(selected.points, startYm, endYm, amount, mode)
     return { label: ENTRY_LABELS[i], startYm, result, loss: lossMonths(result) }
   })
-  return { available: true, asset, assetId, crisis, amount, mode, endYm, entries }
+  if (entries.some(({result}) => ![...result.series, ...result.invested].every(Number.isFinite))) return blocked('Réduisez le montant saisi.')
+  return { available: true, asset: selected, assetId, crisis, amount, mode, endYm, entries }
 }
 
 export function crisisMethodNote(asset) {
@@ -57,22 +63,45 @@ export function crisisMethodNote(asset) {
 
 export function buildCrisisTweet(comparison) {
   if (!comparison.available) return ''
-  const { asset, crisis, amount, mode, endYm, entries } = comparison
-  const lines = [
-    `Et si tu avais commencé à investir juste avant une crise ? 👀`, '',
-    `${asset.label} · ${crisis.label}`,
-    `${fmtEUR(amount, asset.currency)}${mode === 'dca' ? ' par mois' : ' investis en une fois'} · résultats en ${crisisDateLabel(endYm)}`, '',
-  ]
-  for (const { label, startYm, result, loss } of entries) {
-    lines.push(`${label} — ${crisisDateLabel(startYm)}`,
-      `💰 Versé : ${fmtEUR(result.totalInvested, asset.currency)} → capital : ${fmtEUR(result.finalValue, asset.currency)}`,
-      `Gain/perte sur les versements : ${fmtPct(pct(result.finalValue, result.totalInvested))}`,
-      `📉 ${loss.total} mois en perte au total, dont ${loss.longest} consécutifs au maximum.${loss.stillUnderwater ? ' Encore en perte à la fin.' : ''}`, '')
+  const { asset, assetId, crisis, amount, mode, endYm, entries } = comparison
+  const [first, middle, last] = entries
+  const monthly = mode === 'dca'
+  const average = asset.historyConvention === 'monthly-average'
+  const money = n => fmtEUR(n, asset.currency)
+  const date = e => crisisDateLabel(e.startYm)
+  const when = average ? 'en' : 'fin'
+  const prefix = average ? 'En' : 'Fin'
+  const end = crisisDateLabel(endYm)
+  const name = subject(asset)
+  const capital = e => money(e.result.finalValue)
+  const paid = e => money(e.result.totalInvested)
+  const delta = (a,b) => difference(a, b, asset.currency)
+  const lines = []
+  if (monthly) {
+    const a = first.result, b = middle.result
+    const gap = a.finalValue - b.finalValue
+    const extra = a.totalInvested - b.totalInvested
+    const net = gap - extra
+    lines.push(capital(first) === capital(middle) ? 'Deux capitaux identiques à l’unité près, avec des efforts d’épargne différents.'
+      : `En commençant ${when} ${date(first)}, vous auriez fini avec ${delta(a.finalValue, b.finalValue)} de ${gap > 0 ? 'plus' : 'moins'} qu’en démarrant ${when} ${date(middle)}.`,
+      `Il y a un détail qui compte. Vous auriez aussi versé ${delta(a.totalInvested, b.totalInvested)} de plus. 👀`,
+      `Avec ${money(amount)} par mois sur ${name} ${average ? 'jusqu’en' : 'jusqu’à fin'} ${end}, ça donne quoi ?`,
+      entries.map(e => `${date(e)[0].toUpperCase() + date(e).slice(1)} → ${paid(e)} versés → ${capital(e)}`).join('\n'))
+    if (Math.abs(net) >= 1) {
+      const gain = a.finalValue >= a.totalInvested && b.finalValue >= b.totalInvested
+      lines.push(`Une fois les versements déduits, l’écart de ${gain ? 'gain' : 'résultat'} est de ${delta(gap, extra)} en faveur du départ en ${date(net > 0 ? first : middle)}.`)
+    }
+  } else {
+    const at = e => first.result.series[first.result.months.indexOf(e.startYm)]
+    const months = first.result.months.indexOf(middle.startYm)
+    lines.push(`Imaginez que vous placiez ${money(amount)} en une seule fois sur ${name} ${when} ${date(first)}.`)
+    if (at(middle) < amount && !average) {
+      lines.push(`${months === 3 ? 'Trois' : months} mois plus tard, il vous reste ${money(at(middle))}.\nFin ${date(last)}, votre capital ${at(last) > at(middle) ? 'est remonté à' : 'vaut'} ${money(at(last))}.`)
+    } else lines.push(crisis.id === 'covid' ? 'Et si vous aviez attendu le printemps 2020 ?' : 'Et si vous aviez attendu la hausse des taux de 2022 ?')
+    lines.push(`Voilà ce que vos ${money(amount)} auraient valu ${when} ${end} selon votre date de départ 👇`,
+      entries.map(e => `${prefix} ${date(e)} → ${capital(e)}`).join('\n'))
+    if (capital(first) !== capital(last)) lines.push(`À l’arrivée, ${delta(first.result.finalValue, last.result.finalValue)} séparent ces deux départs (${date(first)} et ${date(last)}).`)
   }
-  if (mode === 'dca') lines.push('Même versement mensuel, mais durées et sommes totales versées différentes.', '')
-  lines.push('Repères de départ fixes, pas les sommets ou creux exacts de cet actif. Mois en perte : capital inférieur aux versements cumulés à la clôture mensuelle.',
-    crisisMethodNote(asset))
-  if (asset.sourceCredit) lines.push(asset.sourceCredit)
-  lines.push('', '💬 Tu aurais continué à investir pendant la baisse ?', '', 'Pas un conseil financier')
-  return lines.join('\n')
+  lines.push((monthly && !average ? 'Versements en fin de mois. ' : '') + publicationNote(asset, assetId))
+  return lines.join('\n\n')
 }

@@ -198,8 +198,9 @@ async function testCalculateur(page) {
     configurable: true, value: { writeText: async text => { window.__investmentCopiedText = text; } },
   }));
   await choose(page.getByRole('group', {name:'Choisir un actif',exact:true}), "bitcoin");
+  await choose(page.getByRole('group', {name:'Devise de l’investissement',exact:true}), 'native');
   await page.getByRole('button', { name: /Copier le texte du post/ }).click();
-  let conclusionsOk = /Tu aurais gardé ce placement jusqu’au bout/.test(await page.evaluate(() => window.__investmentCopiedText));
+  let conclusionsOk = /vos|vous/i.test(await page.evaluate(() => window.__investmentCopiedText));
   conclusionsOk &&= !(await page.evaluate(() => window.__investmentCopiedText)).includes('Livret A');
   await page.waitForTimeout(150);
   const hero = await page.locator(".ic-hero-number").innerText();
@@ -226,7 +227,7 @@ async function testCalculateur(page) {
   const ethereumDcaOk = (await page.locator('.ic-mode-pill').textContent()).trim() === 'DCA mensuel';
   await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
   const monthlyTweet = await page.evaluate(() => window.__investmentCopiedText);
-  conclusionsOk &&= /Gain sur les sommes versées/.test(monthlyTweet)
+  conclusionsOk &&= /versements en fin de mois/.test(monthlyTweet) && monthlyTweet.includes(await page.locator('.ic-hero-number').innerText())
     && !/Le résultat porte sur l’ensemble des versements/.test(monthlyTweet)
     && !/sans versement supplémentaire/.test(monthlyTweet);
   septemberOk &&= monthlyTweet.includes(latestMonth('ethereum'));
@@ -244,7 +245,7 @@ async function testCalculateur(page) {
   await stoxxDca.click();
   await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
   const stoxxTweet = await page.evaluate(() => window.__investmentCopiedText);
-  septemberOk &&= stoxxTweet.includes(latestMonth('stoxx600')) && stoxxTweet.includes('sur les sommes versées')
+  septemberOk &&= stoxxTweet.includes(latestMonth('stoxx600')) && stoxxTweet.includes('versements en fin de mois')
     && (await page.locator('.ic-current-level').innerText()).includes('points')
     && (await page.locator('.ic-method-note').innerText()).includes('dividendes nets');
   await choose(page.getByRole('group', {name:'Choisir un actif',exact:true}), 'msciWorld');
@@ -253,7 +254,7 @@ async function testCalculateur(page) {
   await worldDca.click();
   await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
   const worldTweet = await page.evaluate(() => window.__investmentCopiedText);
-  septemberOk &&= worldTweet.includes(latestMonth('msciWorld')) && worldTweet.includes('sur les sommes versées')
+  septemberOk &&= worldTweet.includes(latestMonth('msciWorld')) && worldTweet.includes('versements en fin de mois')
     && (await page.locator('.ic-current-level').innerText()).includes('points')
     && (await page.locator('.ic-method-note').innerText()).includes('MSCI World Gross Return');
   for (const [id, name, variant] of [['msciEmerging', 'MSCI Emerging Markets', 'Gross Return'], ['msciWorldSmallCap', 'MSCI World Small Cap', 'Gross Return'], ['msciAcwiImi', 'MSCI ACWI IMI', 'Net Return'], ['msciAcwi', 'MSCI ACWI', 'Net Return'], ['msciWorldExUsa', 'MSCI World ex USA', 'Net Return']]) {
@@ -263,8 +264,8 @@ async function testCalculateur(page) {
     await dca.click();
     await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
     const post = await page.evaluate(() => window.__investmentCopiedText);
-    septemberOk &&= post.includes(name) && post.includes(latestMonth(id)) && post.includes(variant)
-      && post.includes('sur les sommes versées') && !/NaN|undefined/.test(post)
+    septemberOk &&= post.includes(name) && post.includes(latestMonth(id)) && post.includes(variant === 'Net Return' ? 'dividendes nets' : 'dividendes bruts')
+      && post.includes('versements en fin de mois') && !/NaN|undefined/.test(post)
       && (await page.locator('.ic-current-level').innerText()).includes('points')
       && (await page.locator('.ic-method-note').innerText()).includes(`${name} ${variant}`);
   }
@@ -287,7 +288,7 @@ async function testCalculateur(page) {
   septemberOk &&= (await page.locator('.ic-current-level').innerText()).includes(latestMonth('or'));
   await page.getByRole('button', { name: /Copier le texte du post|✓ Copié/ }).click();
   const goldPost = await page.evaluate(() => window.__investmentCopiedText);
-  septemberOk &&= goldPost.includes(`En ${latestMonth('or')}`) && goldPost.includes('moyennes mensuelles') && !goldPost.includes('clôture');
+  septemberOk &&= goldPost.includes(`En ${latestMonth('or')},`) && goldPost.includes(await page.locator('.ic-hero-number').innerText()) && goldPost.includes('moyennes mensuelles') && !goldPost.includes('clôture');
   await choose(page.getByRole('group', {name:'Choisir un actif',exact:true}), "lvmh");
   await page.waitForTimeout(150);
   const text = await page.locator("body").innerText();
@@ -300,7 +301,7 @@ async function testCalculateur(page) {
     await page.locator('.ic-method-note').filter({ hasText: 'Cours ajustés' }).waitFor();
     await page.getByRole('button', { name: /Copier le texte du post/ }).click();
     const post = await page.evaluate(() => window.__investmentCopiedText);
-    companiesOk &&= post.includes(monthlyHistoryMethod(HISTORY[id])) && post.includes('Capital final :') && post.includes(latestMonth(id)) && !/NaN|undefined/.test(post);
+    companiesOk &&= post.includes(monthlyHistoryMethod(HISTORY[id])) && post.includes(await page.locator('.ic-hero-number').innerText()) && post.includes(latestMonth(id)) && !/NaN|undefined/.test(post);
     if (id === 'airliquide') companiesOk &&= (await page.locator('.ic-method-note').innerText()).includes('Prime de fidélité exclue');
     companiesOk &&= !(await page.locator('body').innerText()).includes('DCA non disponible pour');
   }
