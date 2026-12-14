@@ -13,7 +13,7 @@ import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {anniversaryReferenceDate} from '../src/lib/anniversary-reference.js'
 import {fmtEUR} from '../src/lib/format-currency.js'
 const base=process.env.AUDIT_BASE??'http://127.0.0.1:4173/shinny-potato',out=process.env.AUDIT_OUT??'test-artifacts/investment-unit-consumers'
-mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true}),results=[]
+mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}),results=[]
 try{
  const context=await b.newContext({permissions:['clipboard-read','clipboard-write'],acceptDownloads:true}),p=await context.newPage(),errors=[]
  const now=new Date()
@@ -59,7 +59,7 @@ try{
  await p.getByRole('button',{name:'Comparatif',exact:true}).click()
  await choose(p.getByRole('group',{name:'Actif vidéo 1',exact:true}),'etfLU1829219390')
  await choose(p.getByRole('group',{name:'Actif vidéo 2',exact:true}),'etf_timber_ishares')
- const text=await p.locator('#ic-comparison-text').inputValue();assert(text.includes('sans conversion de change'));const capitals=[...text.matchAll(/Capital final : ([^\n]+)/g)].map(m=>m[1]);assert.equal(capitals.length,2);await p.evaluate(()=>{window.__painted=[]})
+ const text=await p.locator('#ic-comparison-text').inputValue();assert.match(text,/BCE/);assert.doesNotMatch(text,/sans conversion de change|\$/);const capitals=[...text.matchAll(/Capital final : ([^\n]+)/g)].map(m=>m[1]);assert.equal(capitals.length,2);assert(capitals.every(value=>value.includes('€')));await p.evaluate(()=>{window.__painted=[]})
  await p.getByRole('button',{name:/Générer la vidéo/}).click();await p.getByRole('button',{name:/Télécharger.*webm/i}).waitFor({state:'visible',timeout:90000});const wait=p.waitForEvent('download');await p.getByRole('button',{name:/Télécharger.*webm/i}).click();await(await wait).saveAs(`${out}/comparative-${width}.webm`)
  const painted=await p.evaluate(()=>window.__painted);for(const capital of capitals)assert(painted.some(value=>value.replace(/\s/g,'')===capital.replace(/\s/g,'')),`Video agrees with comparative text: ${capital}`);assert.deepEqual(await p.evaluate(()=>window.__labelOverflow),[]);results.push({key:`comparative-video-${width}`,text,painted,bytes:readFileSync(`${out}/comparative-${width}.webm`).length});writeFileSync(`${out}/results.json`,JSON.stringify({results,errors},null,2))
  }

@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict'
+import { expect } from 'playwright/test'
+
+export async function checkEditorialWeek(browser, base) {
+  const page = await browser.newPage({ timezoneId: 'America/New_York' })
+  await page.clock.install({ time: new Date('2026-12-20T22:59:00Z') })
+  await page.goto(base + '/')
+  const button = name => page.getByRole('button', { name, exact: true })
+  await button('Calendrier').click()
+  const heading = page.locator('.home-week h2')
+  const selected = page.getByRole('tab', { selected: true })
+  await expect(selected).toHaveAttribute('id', 'home-tab-6')
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const cycle of ['A', 'B']) {
+      const b = cycle === 'B'
+      if (b) await button('Semaine suivante').click()
+      await expect(heading).toContainText('Semaine ' + cycle)
+      await expect(page.locator('.home-today')).toHaveCount(b ? 0 : 1)
+      await expect(page.locator('.home-day:visible')).toHaveCount(width === 390 ? 1 : 7)
+      for (const [i, period, paths] of [
+        [2, 'evening', b ? ['hey-grok','fiches-etf'] : ['comparatif-courtiers']],
+        [4, 'midday', b ? ['classements-performances'] : ['fiches-etf']],
+      ]) {
+        await page.locator('#home-tab-' + i).click()
+        const slot = page.locator(`[data-day="${i}"] [data-period="${period}"]`)
+        await expect(slot).toBeVisible()
+        const green = await slot.locator('a').evaluateAll(cards => cards
+          .filter(card => getComputedStyle(card.parentElement).backgroundColor === 'rgb(187, 247, 208)')
+          .map(card => card.href.split('/').pop()))
+        assert.deepEqual(green, paths)
+        await expect(slot.getByText('✓ Prévu', { exact: true })).toHaveCount(paths.length)
+        const minContrast = await page.locator('.home-day:visible .home-tool-entry').evaluateAll(cards => {
+          function luminance(rgb) {
+            const [r, g, b] = rgb.match(/\d+/g).map(Number).map(n => n / 255)
+              .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+          }
+          return Math.min(...cards.flatMap(card => {
+            const style = getComputedStyle(card)
+            // Use the darker endpoint of the neutral mobile gradient.
+            const bg = style.backgroundImage === 'none' ? style.backgroundColor : 'rgb(240,247,255)'
+            return [...card.querySelectorAll('h2,.workspace-publication-day,.home-reminder')].map(text =>
+              (luminance(bg) + 0.05) / (luminance(getComputedStyle(text).color) + 0.05))
+          }))
+        })
+        assert(minContrast >= 4.5, 'Contraste des cartes : ' + minContrast)
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        await page.evaluate(() => scrollTo(0, 0))
+        if (width === 390 || i === 2) await page.screenshot({path:`test-artifacts/week/${cycle}-${width}-${i}.png`,fullPage:true})
+      }
+    }
+    await button('Semaine précédente').click()
+    await expect(heading).toContainText('Semaine A')
+    await button('Aujourd’hui').click()
+    await expect(selected).toHaveAttribute('id', 'home-tab-6')
+  }
+  await page.clock.fastForward(61000)
+  await expect(heading).toContainText('Semaine B')
+  await expect(selected).toHaveAttribute('id', 'home-tab-0')
+  await button('Semaine précédente').click()
+  await page.clock.fastForward(7 * 86400000)
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(heading).toContainText('14 au 20')
+  await button('Aujourd’hui').click()
+  await expect(heading).toContainText('28 décembre')
+  // A dated declaration, unlike a queue entry, rules out the Friday alternative.
+  const budget = page.locator('[data-day="4"] a[href$="/le-budget-de"]')
+  await expect(budget).toHaveCount(1)
+  const raw = await page.evaluate(() => {
+    const data = JSON.stringify({
+      version: 5, drafts: [], activeId: null, used: [], queued: [], scheduledDates: {},
+      published: ['test'], publicationDates: { test: '2026-12-29' },
+    })
+    localStorage.setItem('el-budget-workspace-v2', data)
+    window.dispatchEvent(new StorageEvent('storage', { key: 'el-budget-workspace-v2' }))
+    return data
+  })
+  await expect(budget).toHaveCount(0)
+  await button('Semaine précédente').click()
+  await expect(budget).toHaveCount(1)
+  assert.equal(await page.evaluate(() => localStorage.getItem('el-budget-workspace-v2')), raw)
+  await page.close()
+}

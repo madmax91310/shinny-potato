@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { HOME_TOOLS, TOOL_GROUPS } from '../src/tools.js'
-import { EDITORIAL_WEEK } from '../src/data/editorial-calendar.js'
+import { editorialWeek, parisDay, scheduleLabel } from '../src/data/editorial-calendar.js'
 
 // Shared by the home, weekly-publication and full tool suites.
 export async function checkCobaltHome(page) {
@@ -31,23 +31,26 @@ export async function checkCobaltHome(page) {
   await page.getByRole('button', {name:'Calendrier',exact:true}).click()
   assert.equal(await page.getByRole('tab').count(), 7)
   const snapshot = []
-  for (const [index, day] of EDITORIAL_WEEK.entries()) {
+  const today = parisDay(new Date(await page.evaluate(() => Date.now())))
+  const { monday, days } = editorialWeek(today)
+  assert.equal(await page.locator('.home-today').locator('..').getAttribute('id'), 'home-tab-' + (today - monday))
+  for (const [index, day] of days.entries()) {
     await page.getByRole('tab', {name:new RegExp(`^${day.day}`)}).click()
     const panel = page.getByRole('tabpanel')
     assert.equal(await panel.getAttribute('data-day'), String(index))
-    assert.equal(await panel.locator('.home-day-band h2').innerText(), day.day)
+    assert.equal(await panel.locator('.home-day-band h2').textContent(), day.day + ' ' + day.date.getUTCDate())
     for (const period of ['morning','midday','evening']) {
+      const links = day[period].filter(entry => entry.path)
       const slot = panel.locator(`[data-period="${period}"]`)
-      assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), day[period].map(entry => (entry.href ?? entry.path).slice(1)), `${day.day}: exact ${period} destinations`)
-      assert.deepEqual(await slot.locator('.workspace-tool-card h2').allTextContents(), day[period].map(entry => entry.title ?? HOME_TOOLS.find(tool => tool.to === entry.path).title))
-      assert.deepEqual(await slot.locator('.workspace-publication-day').allTextContents(), day[period].map(entry => entry.note || `${day.day} ${{morning:'matin',midday:'midi',evening:'soir'}[period]}`))
+      assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), links.map(entry => (entry.href ?? entry.path).slice(1)), `${day.day}: exact ${period} destinations`)
+      assert.deepEqual(await slot.locator('.workspace-tool-card h2').allTextContents(), links.map(entry => entry.title ?? HOME_TOOLS.find(tool => tool.to === entry.path).title))
+      assert.deepEqual(await slot.locator('a .workspace-publication-day').allTextContents(), links.map(scheduleLabel))
+      assert.deepEqual(await slot.locator('.home-reminder').allTextContents(), day[period].filter(e => !e.path).map(e => e.title + '✓ Prévu · Rappel'))
       assert.deepEqual(await slot.locator('.home-day-note').allTextContents(), day[`${period}Note`] ? [day[`${period}Note`]] : [])
-      snapshot.push([index, period, day[period].map(entry => entry.path)])
+      snapshot.push([index, period, day[period].map(entry => entry.path ?? entry.title)])
     }
   }
-  const today = new Intl.DateTimeFormat('fr-FR', {weekday:'long',timeZone:'Europe/Paris'}).format(new Date())
-  assert.equal((await page.getByRole('tab').filter({has:page.locator('.home-today')}).innerText()).replace('•','').trim().toLowerCase(), page.viewportSize().width < 700 ? `${today.slice(0,3)}.` : today)
-  assert.match(await page.locator('.home-calendar-intro').innerText(), /semaines A et B alternent/)
+  assert.match(await page.locator('.home-calendar-intro').innerText(), /✓ Prévu/)
   await page.getByRole('button', {name:'Vue d’ensemble',exact:true}).click()
   return snapshot
 }

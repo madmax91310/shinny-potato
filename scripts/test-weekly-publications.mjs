@@ -1,3 +1,4 @@
+import { editorialWeek, parisDay } from '../src/data/editorial-calendar.js'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
@@ -29,21 +30,25 @@ try {
   const snapshot = await checkCobaltHome(page)
   // Keep the explicit approved schedule as well as comparing all registry notes,
   // titles and exact hrefs in the shared check.
+  const sunday = editorialWeek(parisDay(new Date(await page.evaluate(() => Date.now())))).days[6]
+  const skipMidday = sunday.evening.some(e => e.path === '/il-y-a-x-ans' && e.planned)
   assert.deepEqual(snapshot, [
     [0,'morning',[]], [0,'midday',['/performance-depuis','/presentations','/france-100-menages','/idees-classements']], [0,'evening',['/tweets-factsheets','/generateur-portefeuilles']],
     [1,'morning',[]], [1,'midday',['/classements-performances','/fiche-lexique','/idees-classements']], [1,'evening',['/le-dca-de','/le-budget-de']],
-    [2,'morning',[]], [2,'midday',['/calculateur-investissement','/france-100-menages','/portefeuilles-publics','/idees-classements']], [2,'evening',['/comparatif-courtiers','/hey-grok']],
-    [3,'morning',[]], [3,'midday',['/classements-performances','/comparateur-indices','/calculateur-investissement','/performance-depuis','/idees-classements']], [3,'evening',['/banque-tweets']],
-    [4,'morning',[]], [4,'midday',['/fiches-etf','/comparatif-etf','/idees-classements']], [4,'evening',['/le-budget-de']],
-    [5,'morning',[]], [5,'midday',['/idees-classements']], [5,'evening',[]],
-    [6,'morning',[]], [6,'midday',['/portefeuilles-investisseurs','/il-y-a-x-ans','/idees-classements']], [6,'evening',['/banque-tweets','/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
+    [2,'morning',[]], [2,'midday',['/calculateur-investissement','/france-100-menages','/idees-classements']], [2,'evening',['/comparatif-courtiers','/hey-grok','/fiches-etf']],
+    [3,'morning',[]], [3,'midday',['/classements-performances','/calculateur-investissement','/performance-depuis','/idees-classements']], [3,'evening',['/banque-tweets']],
+    [4,'morning',[]], [4,'midday',['/fiches-etf','/classements-performances','/idees-classements']], [4,'evening',['Tweet personnel','/le-budget-de']],
+    [5,'morning',[]], [5,'midday',['Bilan de la semaine','/idees-classements']], [5,'evening',['Citation du bilan']],
+    [6,'morning',[]], [6,'midday',['/portefeuilles-investisseurs',...(skipMidday ? [] : ['/il-y-a-x-ans']),'/idees-classements']], [6,'evening',['/banque-tweets','/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
   ])
   assert.equal(await page.getByRole('link', {name:/Vrai ou faux|Cas concrets|Dilemme/}).count(), 0)
   assert.equal(await page.locator('.workspace-tool-card[href$="/tweet-midi"]').count(), 0)
   assert.equal(await page.locator('a[href$="/analyse-entreprise"]').count(), 0)
-  // The restored Thursday tool must open a real publication and export its image.
+  // The comparator remains available in the overview and must open a real publication and export its image.
   await page.getByRole('button', {name:'Calendrier',exact:true}).click()
   await page.getByRole('tab', {name:/^Jeudi/}).click()
+  assert.equal(await page.locator('.home-calendar a[href$="/comparateur-indices"]').count(), 0)
+  await page.getByRole('button', {name:'Vue d’ensemble',exact:true}).click()
   await page.locator('.workspace-tool-card[href$="/comparateur-indices"]').click()
   await page.getByRole('heading', {name:TOOLS.find(tool => tool.to === '/comparateur-indices').title,exact:true,level:1}).waitFor()
   assert((await page.locator('.xc-preview-text').textContent()).includes('💬'))

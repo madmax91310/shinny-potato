@@ -1,3 +1,4 @@
+import { checkEditorialWeek } from './check-editorial-week.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
@@ -22,6 +23,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   await page.goto(`${base}/`, {waitUntil:'networkidle'})
   await checkCobaltHome(page)
+  await checkEditorialWeek(browser, base)
   await page.setViewportSize({width:390,height:844})
   const search = page.getByRole('searchbox',{name:'Rechercher un outil',exact:true})
   for (const [query, path] of [['generateur','/generateur-portefeuilles'],['GÉNÉRATEUR','/generateur-portefeuilles'],['recouvrement','/le-dca-de']]) {
@@ -61,12 +63,12 @@ try {
   await page.getByRole('tab',{name:/^Jeudi/}).click()
   await page.locator('.workspace-tool-card[href*="category=Guide"]').click()
   const categories = page.locator('.tb-chiprow').filter({has:page.getByRole('button',{name:'Toutes catégories',exact:true})})
-  await categories.getByRole('button',{name:'Guide',exact:true}).waitFor()
-  assert.equal(await categories.locator('.tb-chip.active').innerText(),'Guide')
+  await categories.getByRole('button',{name:'Guides pratiques',exact:true}).waitFor()
+  assert.equal(await categories.locator('.tb-chip.active').innerText(),'Guides pratiques')
   assert(await page.locator('.tb-tweet').count() > 0)
-  assert((await page.locator('.tb-tag-cat').allTextContents()).every(text => text === 'Guide'))
+  assert((await page.locator('.tb-tag-cat').allTextContents()).every(text => text === 'Guides pratiques'))
   await page.reload({waitUntil:'networkidle'})
-  assert.equal(await categories.locator('.tb-chip.active').innerText(),'Guide')
+  assert.equal(await categories.locator('.tb-chip.active').innerText(),'Guides pratiques')
   await categories.getByRole('button',{name:'Toutes catégories',exact:true}).click()
   assert.equal(await categories.locator('.tb-chip.active').innerText(),'Toutes catégories')
   await page.getByRole('link',{name:'← Tous les outils',exact:true}).click()
