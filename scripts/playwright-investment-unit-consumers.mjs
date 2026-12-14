@@ -11,7 +11,7 @@ import {ASSETS} from '../src/data/market-history.js'
 import {getHistoricalPrice,ymForYearsBack} from '../src/pages/tweet-midi/data/marketHistory.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {anniversaryReferenceDate} from '../src/lib/anniversary-reference.js'
-import {fmtEUR} from '../src/lib/format-currency.js'
+import {expectedAnniversaryQuote} from './lib/anniversary-quote.mjs'
 const base=process.env.AUDIT_BASE??'http://127.0.0.1:4173/shinny-potato',out=process.env.AUDIT_OUT??'test-artifacts/investment-unit-consumers'
 mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}),results=[]
 try{
@@ -26,7 +26,7 @@ try{
   const asset=ASSETS[id],observation=resolveAnniversaryLevel(id,'',now)
   const reference=anniversaryReferenceDate([{asset,observation}],now)
   const date=ymForYearsBack(1,reference)
-  const expected=fmtEUR(getHistoricalPrice(id,date),asset.currency)
+  const expected=expectedAnniversaryQuote(getHistoricalPrice(id,date),asset.currency)
   assert(text.includes(expected),`${id} should show ${expected} for ${date}`)
  }
  const key=`${route}-${id}-${width}`,pending=p.waitForEvent('download');await p.getByRole('button',{name:/Télécharger.*image|Télécharger.*PNG/i}).click();const dl=await pending;await dl.saveAs(`${out}/${key}.png`);const hash=createHash('sha256').update(readFileSync(`${out}/${key}.png`)).digest('hex');await p.getByRole('tab',{name:'Image',exact:true}).click();await p.locator('.publication-image-stage img').waitFor({state:'visible',timeout:60000});const src=await p.locator('.publication-image-stage img').getAttribute('src');assert.equal(hash,createHash('sha256').update(Buffer.from(src.split(',')[1],'base64')).digest('hex'));await p.screenshot({path:`${out}/${key}-page.png`,fullPage:true});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));results.push({key,text,pngSha256:hash,painted:await p.evaluate(()=>window.__painted)});writeFileSync(`${out}/results.json`,JSON.stringify({results,errors},null,2));console.log(key,'PNG verified')
