@@ -189,6 +189,7 @@ class IssuerRefreshTests(unittest.TestCase):
             return collect({'instruments':[share]}, NOW,
                 lambda q: {'products':[book if 'composition' in q else product]})
         report = run()
+        self.assertEqual(report['failures'], [])
         r, = report['shares']
         self.assertEqual(r['countries']['asOf'], '2026-09-30')
         self.assertEqual(r['holdings']['asOf'], '2026-09-29')

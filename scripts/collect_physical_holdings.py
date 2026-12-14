@@ -601,8 +601,16 @@ def collect_jpm(share, now):
     from jpm_holdings import collect
     return collect(share,now)
 
-from collect_topix_holdings import collect as collect_topix
-from collect_wisdomtree_holdings import collect as collect_wisdomtree
+
+def collect_topix(share, now):
+    from collect_topix_holdings import collect
+    return collect(share, now)
+
+
+def collect_wisdomtree(share, now):
+    from collect_wisdomtree_holdings import collect
+    return collect(share, now)
+
 from invesco_economic_index import collect as collect_economic_index
 
 COLLECTORS = {'invesco-economic-index':collect_economic_index,'wisdomtree-complete':collect_wisdomtree,'jpx-topix':collect_topix,'jpm-complete':collect_jpm,'hsbc-complete':collect_hsbc,'globalx-complete': collect_globalx, 'avantis-complete': collect_avantis,
