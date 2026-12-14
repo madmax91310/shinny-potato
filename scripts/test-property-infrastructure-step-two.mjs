@@ -38,8 +38,8 @@ for (const [i,id] of ids.entries()) {
  assert.deepEqual(annual,[...series.values].reverse().map(([,v])=>v),'TR FTSE annuel altéré')
 }
 const property = SHEETS.find(s=>s.id===ids[0]), infra = SHEETS.find(s=>s.id===ids[1])
-assert.match(buildFactsheetTweet(property),/3 % pour entrer, ≥ 1 % pour rester/)
-assert.match(buildFactsheetTweet(property),/31\/08\/2026.*2 %.*contrairement aux règles/)
+assert.match(buildFactsheetTweet(property),/3 % pour entrer.*1 % suffit/)
+assert.doesNotMatch(buildFactsheetTweet(property).split('💡')[1].split('📊')[0],/31\/08\/2026|\b2 %|contrairement aux règles/)
 assert.match(buildFactsheetTweet(infra),/65 %.*55 %/)
 assert.match(buildFactsheetTweet(infra),/variante 50\/50/)
 const family = FAMILIES.find(f=>f.id==='immobilier-infrastructures'), rows = getIndexComparisonPerformance(family)
@@ -59,5 +59,5 @@ for (const index of family.indices) {
 }
 assert.match(tweet,/classifications diffèrent|classifications/i)
 assert.equal(tweet,buildTweetText({...family,perfFunds:[{key:'fake',y2025:999}]}),'Rendements indépendants de ceux des ETF')
-console.log('Immobilier / infrastructures : indices exacts, dates propres, TR USD, relevés PDF, règles divergentes explicites, ETF existants et périmètre ciblé vérifiés.')
+console.log('Immobilier / infrastructures : indices exacts, dates propres, TR USD, relevés PDF, seuils de révision distincts, ETF existants et périmètre ciblé vérifiés.')
 
