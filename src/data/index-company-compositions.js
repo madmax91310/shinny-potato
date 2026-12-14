@@ -7,7 +7,9 @@ export function getIndexConcentration(id, now = new Date()) {
   const age = value => (now - new Date(value)) / 86400000
   const rule = policy.fields[record.approximation ? 'etf.default' : 'index.facts']
   const stale = age(record.asOf) > rule.dataDays || age(record.checkedAt) > rule.checkDays
-  return { ...record, status: stale ? 'stale' : 'available' }
+  if (stale) return { available: false, status: 'stale', asOf: record.asOf, checkedAt: record.checkedAt,
+    reason: 'Composition expirée. Le visuel sera disponible après actualisation des données.' }
+  return { ...record, status: 'available' }
 }
 
 export function retainedCompositionDate(composition) {

@@ -46,7 +46,9 @@ if (!records.world.retained) {
  assert.equal(records.world.topWeight,aggregateCompanies([...source.rows].sort((a,b)=>a.isin.localeCompare(b.isin)),identities).slice(0,10).reduce((s,r)=>s+r.weightPct,0))
 }
 for(const id of Object.keys(records)) {
-  const c=getIndexConcentration(id)
+  const current=getIndexConcentration(id)
+  // Check stored weights even if publication has expired.
+  const c=current.status === 'stale' ? records[id] : current
   if(!c.available) continue
   assert.equal(c.top.length,10,id)
   assert.equal(c.topWeight+c.otherWeight,100,id)
@@ -203,6 +205,24 @@ const dws = full.IE00BLNMYC90
 if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
   const accepted = dwsEqualWeight(dws, identities)
   assert(accepted.available)
+  // Grouping REITs under Equities or disclosing them separately must give
+  // identical rankings for the same securities, including the signed cash.
+  const regroup = (label, amount) => {
+    const changed = structuredClone(dws)
+    const source = changed.navReconciliation.sourceWeightPctByType
+    const reit = 'Real Estate Investment Trust'
+    source.Equities += source[reit] ?? 0
+    delete source[reit]
+    if (label) {
+      source.Equities -= amount
+      source[label] = amount
+    }
+    return dwsEqualWeight(changed, identities)
+  }
+  assert.deepEqual(regroup(null), accepted)
+  assert.deepEqual(regroup('Real Estate Investment Trust', 5), accepted)
+  assert.equal(regroup('Real Estate Investment Trust', -1).available, false)
+  assert.equal(regroup('Unknown fund type', 5).available, false)
   assert(!calculateConcentration(dws, identities).available)
   assert.deepEqual(accepted.top, aggregateCompanies(dws.rows, identities).slice(0,10))
   assert.equal(accepted.topWeight + accepted.otherWeight, 100)
@@ -218,4 +238,77 @@ if (dws.navReconciliation?.selectedWeightPct > 100.00001) {
     corrupt(changed)
     assert.equal(dwsEqualWeight(changed, identities).available,false)
   }
+}
+
+// Frozen projection of dca-complete-holdings.json at 23e548c05, before
+// subsequent collections replace the dated DWS book. Count in 10^-8 % NAV.
+import book from './fixtures/dws-equal-weight-20261211.json' with { type: 'json' }
+{
+  const units = pct => Math.round(pct * 1e8)
+  const p = book.navReconciliation
+  const weights = new Map()
+  assert.equal(new Set(book.rows.map(row => row.isin)).size, 504)
+  for (const {isin, weightPct} of book.rows) {
+    const issuer = identities[isin]?.issuerId ?? isin
+    weights.set(issuer, (weights.get(issuer) ?? 0) + units(weightPct))
+  }
+  const sum = values => values.reduce((a,b) => a + b, 0)
+  const gross = sum([...weights.values()])
+  assert.equal(gross, 9439189071 + 563600854)
+  assert.equal(gross + 3809798 - 6599977, 9999999746)
+  const ranked = [...weights].sort((a,b) => b[1] - a[1]).slice(0,10)
+  const result = dwsEqualWeight(book, identities)
+  assert.equal(result.available, true)
+  assert.deepEqual(result.top.map(row => [row.id, units(row.weightPct)]), ranked)
+  assert.equal(units(result.topWeight), sum(ranked.map(([,weight]) => weight)))
+  assert.equal(units(result.topWeight), 286958592)
+  assert.equal(units(result.identifiedWeight), gross)
+  assert.equal(units(result.publishedNetWeight), 9999999746)
+  assert.equal(units(result.signedCash), -6599977)
+  assert.equal(units(result.excludedMoneyMarket), 3809798)
+
+  // Same 510 source positions, with both REITs and the monetary fund
+  // reported under Equities. The monetary fund is still excluded once.
+  const legacy = structuredClone(book)
+  const old = legacy.navReconciliation
+  old.sourceWeightPctByType = { Equities:100.06599723, Cash:-0.06599977, Future:0 }
+  old.excludedWeightPctByType = { Equities:0.03809798, Cash:-0.06599977, Future:0 }
+  old.qualifiedExcludedPositions[0].sourceAssetClass = 'Equities'
+  assert.deepEqual(dwsEqualWeight(legacy, identities), result)
+  for (const [isin, other] of Object.entries(full)) {
+    if (isin !== 'IE00BLNMYC90' && other.sourceUrl?.startsWith('https://etf.dws.com/')) {
+      assert.deepEqual(dwsEqualWeight(other, identities), calculateConcentration(other, identities), isin)
+    }
+  }
+  for (const corrupt of [
+    b => { b.rows[1].isin = b.rows[0].isin },
+    b => { b.rows[0].weightPct += 0.0001 },
+    b => { b.sourceUrl = b.sourceUrl.replace('IE00BLNMYC90', 'IE00BGV5VN51') },
+    b => { b.navReconciliation.sourceWeightPctByType.Other = 0 },
+    b => { b.navReconciliation.sourceWeightPctByType.Equities -= 0.001 },
+    b => { b.navReconciliation.qualifiedExcludedPositions[0].isin = b.rows[0].isin },
+    b => {
+      const nav = b.navReconciliation
+      for (const classes of [nav.sourceWeightPctByType, nav.excludedWeightPctByType]) {
+        classes.Future = 0.001
+        classes.Cash -= 0.001
+      }
+    },
+  ]) {
+    const invalid = structuredClone(book)
+    corrupt(invalid)
+    assert.equal(dwsEqualWeight(invalid, identities).available, false)
+  }
+  console.log('DWS', p.asOf, book.rows.length, 'securities, top 10:', result.topWeight, 'of NAV')
+}
+
+for (const id of ['sp500-equal-weight', 'cac40']) {
+  const snapshot = records[id]
+  if (!snapshot.available) continue
+  const expired = getIndexConcentration(id, new Date(Date.parse(snapshot.checkedAt) + 366 * 86400000))
+  assert.equal(expired.status, 'stale')
+  assert.equal(expired.available, false)
+  assert.equal(expired.asOf, snapshot.asOf)
+  assert.equal(expired.top, undefined)
+  assert.equal(expired.topWeight, undefined)
 }

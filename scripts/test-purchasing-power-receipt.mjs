@@ -1,20 +1,8 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { computeBrut, purchasingPowerStory, buildTweetText } from '../src/pages/purchasing-power/lib.js'
-import { POSTES } from '../src/data/purchasing-power.js'
-
-const d = purchasingPowerStory({ mode: 'erosion', amount: 1000, startYear: 2025 })
-assert.ok(Math.abs(d.endAmount - 1000 / computeBrut(1000, 2025).factor) < 1e-9)
-assert.ok(Math.abs(d.equivalentPct - (1 / computeBrut(1000, 2025).factor - 1) * 100) < 1e-9)
-assert.notEqual(Math.abs(d.equivalentPct), computeBrut(1000, 2025).inflationCumPct)
-assert.equal(POSTES.carburant.label, 'Énergie')
-assert.doesNotMatch(buildTweetText({ mode: 'par-poste', posteId: 'carburant', amount: 100, startYear: 2020 }), /à la pompe \?/)
-assert.throws(() => purchasingPowerStory({ mode: 'brut', amount: 0, startYear: 2020 }))
-assert.throws(() => purchasingPowerStory({ mode: 'brut', amount: 100, startYear: 2026 }))
-assert.throws(() => purchasingPowerStory({ mode: 'par-poste', posteId: 'unknown', amount: 100, startYear: 2020 }))
-for (const scene of ['courses', 'energie', 'revenu', 'loyer']) await readFile(`public/asset-art/purchasing-power/${scene}.webp`)
+import { mkdir, writeFile } from 'node:fs/promises'
+import { topics, years } from '../src/pages/purchasing-power/annual.js'
 const port = 4338, base = `http://127.0.0.1:${port}/shinny-potato/`
 const server = spawn('node', ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' })
 let browser
@@ -26,7 +14,7 @@ try {
   const result = await page.evaluate(async () => {
     const { renderPurchasingPowerImage, downloadPurchasingPowerImage } = await import('/shinny-potato/src/pages/tweet-midi/purchasingPowerImage.js')
     const { ALL_ITEMS, FORMATS, buildTweetText } = await import('/shinny-potato/src/pages/tweet-midi/lib.js')
-    const { purchasingPowerStory, fmtEUR, fmtPct } = await import('/shinny-potato/src/pages/purchasing-power/lib.js')
+    const { annualItem, euro, pct } = await import('/shinny-potato/src/pages/purchasing-power/annual.js')
     const original = CanvasRenderingContext2D.prototype.fillText
     let boxes, labels
     CanvasRenderingContext2D.prototype.fillText = function(value, x, y, ...rest) {
@@ -37,18 +25,20 @@ try {
       boxes.push(box); labels.push(String(value)); return original.call(this, value, x, y, ...rest)
     }
     const samples = [], items = ALL_ITEMS.filter(i => i.format === FORMATS.POUVOIR_ACHAT)
-    items.push({ format: FORMATS.POUVOIR_ACHAT, mode: 'brut', amount: 12345678, startYear: 2010 })
+    items.push(annualItem({ mode: 'passe', amount: 999999999.99 }), annualItem({mode:'epargne', amount:999999999.99}))
     try {
       for (const item of items) {
         boxes = []; labels = []
-        const canvas = await renderPurchasingPowerImage(item), story = purchasingPowerStory(item), text = buildTweetText(item)
-        if (!labels.includes(fmtEUR(story.endAmount)) || !text.includes(fmtEUR(story.endAmount))) throw new Error('PNG and tweet disagree')
-        if (!labels.includes(story.observation)) throw new Error('Observation date missing')
-        if (!labels.includes(`${story.period}${story.provisional ? " · provisoire" : ""} · ${fmtPct(story.erosion ? story.equivalentPct : story.pricePct)}`)) throw new Error('Percentage disagrees')
-        if (labels.filter(t => /epargnantlibre/.test(t)).length !== 1) throw new Error('Signature missing or duplicated')
-        if (labels.some(t => /POUVOIR D’ACHAT,|COMBIEN EN PLUS|Exemple fictif/.test(t))) throw new Error('Old heading or mockup data returned')
-        if (canvas.width !== 1200 || canvas.height !== 1500) throw new Error('Wrong export dimensions')
-        if (item.amount === 1000 && item.startYear === 2020) samples.push({ name: `${item.mode}-${item.posteId ?? 'general'}`, png: canvas.toDataURL(), labels })
+        const canvas = await renderPurchasingPowerImage(item), story = item.result, text = buildTweetText(item)
+        if (!labels.includes(story.note) || !labels.includes('FRANCE     /     '+story.period)) throw new Error('Missing annual reference')
+        for(const row of story.rows) {
+          const value=story.mode==='prix'?pct(row.value):euro(row.value)
+          if(story.mode==='epargne' && row.label!==story.a && row.label!==story.b) continue
+          if(!labels.includes(value) || !text.includes(value.replaceAll('\u202f','\xa0'))) throw new Error('PNG and tweet disagree '+value)
+        }
+        if(labels.filter(t=>t==='Épargnant Libre').length!==1 || !labels.includes('Source INSEE · IPC')) throw new Error('Missing signature')
+        if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error('Wrong export dimensions')
+        if (!samples.some(s=>s.name===item.mode)) samples.push({ name:item.mode, png:canvas.toDataURL(), labels })
       }
     } finally { CanvasRenderingContext2D.prototype.fillText = original }
     // Exercise the same public download function as the UI; no external artwork fetches.
@@ -62,16 +52,11 @@ try {
   }
   await page.goto(`${base}tweet-midi`)
   await page.getByRole('button', { name: "Pouvoir d'achat", exact: true }).click()
-  await page.getByLabel('Hausse de revenu testée (%)').fill('25')
-  await page.getByRole('button', { name: /Générer/ }).last().click()
-  assert.match(await page.locator('pre').innerText(), /\+25,0 %/)
-  await page.getByRole('button', { name: 'Budget inchangé', exact: true }).click()
-  await page.getByRole('button', { name: /Générer/ }).last().click()
-  await page.getByText('Même budget…', { exact: false }).waitFor()
-  await page.getByRole('button', { name: 'Par poste', exact: true }).click()
-  await page.getByRole('button', { name: /Énergie/, exact: false }).click()
-  await page.getByRole('button', { name: /Générer/ }).last().click()
-  await page.getByText('pour les prix en général.', { exact: false }).waitFor()
+  for (const {title} of Object.values(topics)) {
+    await page.getByRole('button',{name:title,exact:true}).click()
+    assert.ok((await page.locator('pre').textContent()).includes(String(years.at(-1))))
+  }
+  await page.getByRole('button',{name:'Autre suggestion'}).click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
   await page.getByRole('tab', { name: 'Image', exact: true }).click()

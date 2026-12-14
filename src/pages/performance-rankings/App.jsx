@@ -19,7 +19,7 @@ import {selectionDates as defaultDates,qualifiedYearWindow} from './selection-wi
 import PortfolioEditor from './PortfolioEditor.jsx'
 import { DEFAULT_PORTFOLIOS } from './portfolio-defaults.js'
 import { basisLabel, buildRanking, buildTweet, commonCoverage, monthIndex, rollingRegularity } from './engine.js'
-import { annualImagePercent, annualRankingColumns, contrastText } from './annualRanking.js'
+import { annualRankingColumns, contrastText } from './annualRanking.js'
 import { renderAnnualRankingImage } from './image.js'
 import { publicationDraft, selectionFilename, workingColors } from './workingSelection.js'
 import './rankings.css'
@@ -255,7 +255,7 @@ export default function App() {
           <h2>{title || 'Classement'}</h2>
           <div className="rk-table-scroll"><table className="rk-table rk-annual-table"><caption>Classement annuel · {coverage.currency} · valeurs affichées arrondies, rangs calculés avant arrondi</caption><thead><tr><th scope="col">Rang</th>{rankedColumns.map(c => <th scope="col" key={c.label} title={c.detail}>{c.label}{c.partial ? '*' : ''}</th>)}</tr></thead><tbody>{assets.map((_, index) => <tr key={index}><th scope="row">{index + 1}</th>{rankedColumns.map(c => {
             const row = c.rows[index]
-            return <td key={c.label} data-asset={row.id} data-rank={row.rank} style={{ background: row.color, color: contrastText(row.color), '--rk-color': row.color }}><strong>{row.label}</strong><span>{annualImagePercent(row.value)}</span>{row.tied && <small>{row.rank} ex æquo</small>}</td>
+            return <td key={c.label} data-asset={row.id} data-rank={row.rank} style={{ background: row.color, color: contrastText(row.color), '--rk-color': row.color }}><strong>{row.label}</strong><span>{row.percent}</span>{row.tied && <small>{row.rank} ex æquo</small>}</td>
           })}</tr>)}</tbody></table></div>
           {rankedColumns.filter(c => c.partial).map(c => <p className="rk-note" key={c.label}>* {c.label} : clôtures {c.detail} (période partielle).</p>)}
           <label className="rk-field">Texte à publier<textarea aria-label="Texte à publier" rows={16} value={text} onChange={e => setDraft({ owner: draft?.owner ?? snapshot, value: e.target.value })} /></label>

@@ -1,4 +1,4 @@
-import { annualColumns, rankRows } from './engine.js'
+import { annualColumns, rankRows, rankingLabels, displayPercents } from './engine.js'
 import { COLORS } from './palette.js'
 
 // Eligibility for historical audits that certified the original full-year format.
@@ -14,20 +14,18 @@ export function annualRankingError(result) {
 export function annualRankingColumns(result) {
   const columns = annualColumns(result)
   if (!columns.length) throw new Error('Aucune période à classer.')
-  const names = result.assets.map(asset => asset.shortLabel ?? asset.label)
-  const labels = result.assets.map((asset, i) => {
-    const name = names[i]
-    if (names.filter(other => other === name).length === 1) return name
-    const full = asset.label ?? name
-    return result.assets.filter(other => other.label === full).length > 1 ? `${full} (${asset.isin ?? asset.id})` : full
-  })
+  const labels = rankingLabels(result.assets)
   return columns.map(column => {
     if (column.rows.length !== result.assets.length || new Set(column.rows.map(row => row.id)).size !== result.assets.length) throw new Error('Performance annuelle absente ou dupliquée.')
-    return { ...column, rows: rankRows(column.rows.map(row => {
-    const order = result.assets.findIndex(asset => asset.id === row.id)
-    if (order < 0 || !Number.isFinite(row.value)) throw new Error('Performance annuelle absente ou invalide.')
-    return { ...row, order, label: labels[order], color: result.assets[order].rankingColor ?? COLORS[order] }
-    })).map((row, _, rows) => ({ ...row, tied: rows.some(other => other.id !== row.id && other.value === row.value) })) }
+    const ranked = rankRows(column.rows.map(row => {
+      const order = result.assets.findIndex(asset => asset.id === row.id)
+      if (order < 0 || !Number.isFinite(row.value)) throw new Error('Performance annuelle absente ou invalide.')
+      return { ...row, order, label: labels[order], color: result.assets[order].rankingColor ?? COLORS[order] }
+    }))
+    const percents = displayPercents(ranked, annualImagePercent, value => annualImagePercent(value, 2))
+    return { ...column, rows: ranked.map((row, i) => ({
+      ...row, percent: percents[i], tied: ranked.some(other => other.id !== row.id && other.value === row.value)
+    })) }
   })
 }
 
@@ -54,10 +52,10 @@ export function contrastText(hex) {
   return luminance > .179 ? '#101c29' : '#ffffff'
 }
 
-export function annualImagePercent(value) {
+export function annualImagePercent(value, precision = 1) {
   const magnitude = Math.abs(value), sign = value < 0 ? '−' : '+'
   if (magnitude > 0 && magnitude < .005) return `${sign}< 0,01 %`
-  const digits = magnitude > 0 && magnitude < .05 ? 2 : 1
+  const digits = magnitude > 0 && magnitude < .05 ? 2 : precision
   return `${sign}${magnitude.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`
 }
 
