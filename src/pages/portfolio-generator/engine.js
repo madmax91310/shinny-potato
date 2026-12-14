@@ -521,3 +521,21 @@ export function replacePortfolioAsset(portfolio, assetId, replacementId, history
     contextFallbackPick: null, ...buildEditorial(selection, history, portfolio.profileId, portfolio.riskId) };
 }
 
+
+// Rebuild archived allocations exclusively from current records and rules.
+export function restoreAuto(item) {
+  const {profileId,riskId,recipeId,rows}=item
+  const profile=PROFILES.find(p=>p.id===profileId)
+  const recipe=getRecipes(profileId,riskId).find(r=>r.id===recipeId)
+  const bound=RISK_BOUNDS[riskId]
+  const p=buildManualPortfolio(rows,profileId,[])
+  const worst=worstYearOf(p.perf)
+  if(!recipe || rows.length!==recipe.assets.length || !lockSlots(recipe,rows) ||
+    !withinRecipe(rows,recipe) || performanceYears(p.perf).length!==6 ||
+    !Object.values(p.perf).every(Number.isFinite) || !withinBound(worst.value,bound) ||
+    violatesProfileInvariant(profileId,p.selection,riskId)){
+    throw Error('Les contrôles actuels ne permettent plus de confirmer ce profil. L’archive reste consultable.')
+  }
+  return {...p,mode:'auto',riskId,recipeId,bound,recipeLabel:recipe.label,
+    title:profile.label+' '+RISK_LABELS[riskId],riskLabel:RISK_LABELS[riskId]}
+}

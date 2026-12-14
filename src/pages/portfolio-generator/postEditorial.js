@@ -46,7 +46,7 @@ const modelCopy = {
   },
   'stock-bond': {
     '60-40': [
-      '⚖️ Le portefeuille 60/40 cherche à profiter de la croissance des entreprises tout en faisant une vraie place aux obligations.',
+      '⚖️ Dans un 60/40, les actions visent la croissance et les obligations apportent des intérêts. Rien ne garantit que les deux évolueront en sens inverse.',
       'Voici le partage entre actions des pays développés et obligations mondiales couvertes en euros 👇',
     ],
     '40-60': [
@@ -162,7 +162,7 @@ function allocationCopy(rows) {
   const bonds = rows.filter(r=>bondKinds.includes(kind(r))).reduce((n,r)=>n+r.pct,0)
   if (bonds>=40) return [`Avec ${postWeight(bonds)} d’obligations, quelle place reste-t-il pour les autres placements ?`, 'Le cours des obligations peut baisser quand les taux montent. Les échéances longues y sont généralement plus sensibles.']
   if (euros===top) return [`Le fonds en euros reçoit ${postWeight(top.pct)} du capital. Comment investir le reste ?`, 'La garantie prévue au contrat ne s’étend pas aux autres lignes.']
-  if (world===top) return [`Que change l’ajout de ${portfolioPostName(next)} à un fonds mondial ?`, `L’indice mondial reste la première ligne avec ${postWeight(top.pct)} du capital.`]
+  if (world===top) return [`Un fonds mondial pour commencer. Que change la deuxième ligne ?`, `L’indice mondial reste la première ligne avec ${postWeight(top.pct)} du capital.`]
   if (top.pct===next.pct) return ['Des montants égaux pour les deux premières lignes. Les risques aussi ?', 'À poids égal, le placement qui varie le plus a davantage d’effet sur le résultat.']
   if (top.pct>50) return [`${portfolioPostName(top)} reçoit à lui seul ${postWeight(top.pct)} du capital.`, 'Une baisse de 10 % de cette ligne coûterait plus de cinq points au portefeuille si le reste ne bougeait pas.']
   return [`Quel rôle donner à ${portfolioPostName(top)} ?`, `La première ligne représente ${postWeight(top.pct)} du capital. Les autres placements se partagent le solde.`]
@@ -223,13 +223,17 @@ export function portfolioPostEditorial(portfolio, rows, perf, annualized, raw=ro
   const family = portfolio.mode==='preset' ? portfolio.familyId : null
   const model = modelCopy[family]?.[portfolio.presetId]
   let [hook, transition] = model ?? allocationCopy(rows)
+  if (!model && transition?.endsWith('👇')) {
+    const variant=Number(portfolio.hookId?.match(/-(\d+)$/)?.[1]??0)%3
+    transition=[transition,'Quelle part du capital pour chaque placement ?','Les placements, par ordre de poids décroissant 👇'][variant]
+  }
   let remark = portfolioRemark(raw,perf,annualized)
   if(model && family!=='stock-bond') transition='Adaptation du modèle. '+transition
   if(family==='stock-bond'){
     const year=Object.keys(perf).find(y=>Number.isFinite(perf[y]) && raw.every(r=>assetReturn(r,y)<0))
     if(year){
       transition=hook
-      hook='Que se passe-t-il quand les actions et les obligations baissent la même année ?'
+      hook='⚖️ Que se passe-t-il quand les actions et les obligations baissent la même année ?'
       remark=`En ${year}, les deux fonds ont reculé. La poche obligataire n’a donc pas compensé la baisse des actions.`
     }
   }

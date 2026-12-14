@@ -1,5 +1,5 @@
 import { ALL_WEATHER_PRESETS, ALL_WEATHER_NOTE, buildAllWeatherPortfolio } from './allWeather.js'
-import { buildManualPortfolio } from './engine.js'
+import { buildManualPortfolio, restoreAuto, PROFILES } from './engine.js'
 import { annualizedReturn } from './performance.js'
 
 // 16/10/2026: model definitions reviewed against Portfolio Charts' allocation tables.
@@ -217,4 +217,17 @@ export function buildModelPortfolio(familyId, presetId, history = []) {
   return { ...portfolio, mode: 'preset', familyId, presetId, title: preset.label,
     profileName: family.label, riskLabel: 'Allocation fixe', recipeLabel: preset.label,
     strategyLabel: preset.label, strategyEmoji: family.emoji, strategyThesis: preset.thesis }
+}
+
+export function restorePortfolio(item){
+  if(item.mode==='auto')return restoreAuto(item)
+  if(item.mode==='manual'){
+    if(!PROFILES.some(p=>!p.focused && p.id===item.profileId))throw Error('Profil manuel inconnu.')
+    return buildManualPortfolio(item.rows,item.profileId,[])
+  }
+  const p=buildModelPortfolio(item.familyId,item.presetId)
+  if(p.selection.length!==item.rows.length || p.selection.some((r,i)=>r.id!==item.rows[i].id || r.pct!==item.rows[i].pct)){
+    throw Error('La composition du modèle a changé. Consultez la version archivée.')
+  }
+  return p
 }

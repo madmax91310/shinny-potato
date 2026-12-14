@@ -50,7 +50,11 @@ export function profileNote({profileId,selection,mode}){
     const pct=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %'
     return `Part américaine des actions au ${s.date} selon les indices suivis (Amundi) : au plus ${pct(Math.ceil(s.upper*100)/100)}, contre ${pct(s.benchmark)} pour le MSCI World. Objectif de réduction d’au moins 10 points. Les poids par pays sont pondérés par ligne et tout solde est attribué aux États-Unis par prudence.`
   }
-  if(profileId==='pea')return selection.every(r=>eligible(r))?`PEA : éligibilité des parts contrôlée entre le ${selection.map(r=>PEA_REVIEWS_BY_ISIN[r.isin].checkedAt).sort()[0]} et le ${selection.map(r=>PEA_REVIEWS_BY_ISIN[r.isin].checkedAt).sort().at(-1)}. Ce cadre fiscal ne protège pas des baisses.`:'Éligibilité à revérifier.'
+  if(profileId==='pea'){
+    if(!selection.every(r=>eligible(r)))return 'Éligibilité à revérifier.'
+    const dates=[...new Set(selection.map(r=>PEA_REVIEWS_BY_ISIN[r.isin].checkedAt))].sort()
+    return `PEA : éligibilité des parts contrôlée le ${dates.join(' et le ')}. Ce cadre fiscal ne protège pas des baisses.`
+  }
   if(profileId==='minimaliste')return 'Deux ou trois ETF suffisent ici pour séparer les grandes composantes du portefeuille. Chaque ligne conserve un rôle distinct.'
   return ''
 }

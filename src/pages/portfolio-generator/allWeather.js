@@ -34,7 +34,7 @@ export function buildAllWeatherPortfolio(presetId, history = []) {
   if (!preset) throw new Error('Variante All Weather inconnue.')
   const portfolio = buildManualPortfolio(preset.assets, 'generaliste', history)
   if (annualizedReturn(portfolio.perf) === null) throw new Error('Historique commun insuffisant pour cette variante All Weather.')
-  return { ...portfolio, mode: 'preset', presetId, title: preset.label,
+  return { ...portfolio, mode: 'preset', familyId: 'all-weather', presetId, title: preset.label,
     profileName: 'All Weather', riskLabel: 'Allocation fixe', recipeLabel: preset.label,
     strategyLabel: preset.label, strategyThesis: preset.thesis }
 }
