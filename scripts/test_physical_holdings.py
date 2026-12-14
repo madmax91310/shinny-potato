@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 from holdings_reconciliation import HoldingsSourceError
 from collect_physical_holdings import (
-    amundi_composition, checked_rows, collect_globalx, collect_invesco, globalx_csv, invesco_composition, vanguard_pages, vaneck_composition, vaneck_url)
+    amundi_composition, checked_rows, collect_globalx, collect_invesco, globalx_csv, invesco_composition, vanguard_pages, vanguard_structure, vaneck_composition, vaneck_url)
 
 NOW = dt.datetime(2026, 10, 20, tzinfo=dt.timezone.utc)
 SHARE = dict(isin='IE00BK5BQT80', currency='USD', productCode=9679)
@@ -203,6 +203,55 @@ class PhysicalHoldingsTest(unittest.TestCase):
         self.assertAlmostEqual(sum(r['weightPct'] for r in rows), 99.801)
         with self.assertRaises(ValueError):
             globalx_csv(raw.replace(b'OTHER PAYABLE & RECEIVABLES', b'UNKNOWN ASSET'), NOW)
+
+    def test_excess_signed_weights_are_evidence_only(self):
+        from collect_etf_holdings import parse_holdings
+        fields = dict(asOfDate='20261015', issueName=['A', 'B', 'C'], isin=['A', '-', '-'],
+                      assetClass=['Equity', 'Cash', 'FX'], countryOfRisk=['US'] * 3,
+                      holdingPercent=[99, 3, -0.5])
+        block = dict(dataPointsByNameMap={k: dict(value=v) for k, v in fields.items()})
+        body = dict(productId=1, currencyCode='USD', componentsByNameMap=dict(
+            holdings=dict(containersByNameMap=dict(all=block))))
+        with self.assertRaises(HoldingsSourceError) as err:
+            parse_holdings(body, dict(productId=1, currency='USD'), NOW)
+        proof = err.exception.diagnostic
+        self.assertEqual(proof['signedWeightPct'], 101.5)
+        self.assertEqual(proof['absoluteWeightPct'], 102.5)
+        self.assertEqual(proof['byClassPct']['FX'], -0.5)
+        self.assertFalse(proof['financialDataQualified'])
+
+    def test_amundi_unanimous_positions_without_header(self):
+        data = amundi()
+        expected = amundi_composition(data, SHARE, NOW)
+        product = data['products'][0]
+        facts = product['characteristics']
+        del facts['POSITION_AS_OF_DATE']
+        self.assertEqual(amundi_composition(data, SHARE, NOW), expected)
+        for value in (None, '', 'not-a-date', '2026-10-17', '2026-10-21', '2025-01-01'):
+            for target, key in [(facts, 'POSITION_AS_OF_DATE')] + [
+                    (row['compositionCharacteristics'], 'date')
+                    for row in product['composition']['compositionData']]:
+                with self.subTest(value=value, key=key), patch.dict(target, {key: value}):
+                    with self.assertRaises(ValueError):
+                        amundi_composition(data, SHARE, NOW)
+        del product['composition']['compositionData'][-1]['compositionCharacteristics']['date']
+        with self.assertRaises(ValueError):
+            amundi_composition(data, SHARE, NOW)
+
+    def test_vanguard_structure_separates_cursor_order_and_content(self):
+        pages = [vanguard()]
+        old = copy.deepcopy(pages)
+        proof = vanguard_structure(pages)
+        self.assertEqual(old, pages)
+        block = pages[0]['data']['borHoldings'][0]['holdings']
+        block['lastItemKey'] = 'opaque'
+        self.assertEqual(proof, vanguard_structure(pages))
+        block['items'].reverse()
+        changed = vanguard_structure(pages)
+        self.assertNotEqual(proof['orderedRowsSha256'], changed['orderedRowsSha256'])
+        self.assertEqual(proof['unorderedRowsSha256'], changed['unorderedRowsSha256'])
+        block['items'][0]['sedol1'] = 'different'
+        self.assertNotEqual(proof['unorderedRowsSha256'], vanguard_structure(pages)['unorderedRowsSha256'])
 
     def test_amundi_original_weights_and_cash(self):
         rows, stamp, excluded = amundi_composition(amundi(), SHARE, NOW)

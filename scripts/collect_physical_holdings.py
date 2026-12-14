@@ -280,7 +280,14 @@ def amundi_composition(data, share, now):
     count = composition['totalNumberOfInstruments']
     if type(count) is not int or count != len(entries) or not 11 <= count <= 15000:
         raise ValueError('Truncated Amundi complete portfolio')
-    stamp = document_date(facts['POSITION_AS_OF_DATE'], now)
+    # Some exact shares omit the header. Require an official date on EVERY
+    # position (including cash), and unanimity with any supplied header.
+    def position_date(value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('Missing Amundi position date')
+        return document_date(value, now)
+
+    stamp = position_date(facts['POSITION_AS_OF_DATE']) if 'POSITION_AS_OF_DATE' in facts else None
     rows, excluded, total = [], {}, 0
     for entry in entries:
         item = entry['compositionCharacteristics']
@@ -291,7 +298,10 @@ def amundi_composition(data, share, now):
         minimum = -1 if kind == 'CASH' else -.01
         if weight != finite_weight(item['weight']) or not minimum <= weight <= 1:
             raise ValueError('Inconsistent Amundi weight')
-        if document_date(item['date'], now) != stamp:
+        date = position_date(item.get('date'))
+        if stamp is None:
+            stamp = date
+        if date != stamp:
             raise ValueError('Mixed-date Amundi portfolio')
         total += weight
         if kind in ('CASH', 'FUTURE', 'ETF', 'RIGHT'):
@@ -314,6 +324,8 @@ def collect_amundi(share, now):
     source_proof(share, 'amundi', body)
     rows, stamp, excluded = amundi_composition(body, share, now)
     return observation(rows, stamp, API, json.dumps(body, sort_keys=True),
+                       positionDateSource=('header-and-all-positions' if 'POSITION_AS_OF_DATE'
+                                           in body['products'][0]['characteristics'] else 'all-positions'),
                        excludedWeightPctByType=excluded)
 
 
@@ -396,6 +408,24 @@ def vanguard_pages(pages, share, now):
     return checked_rows(list(aggregated.values()), 11), dates.pop(), excluded
 
 
+def vanguard_structure(pages):
+    # Compare transport and content separately without publishing cursors or
+    # dropping any source attribute, repeated position or page from the proof.
+    clean = json.loads(json.dumps(pages))
+    batches = []
+    for page in clean:
+        block = page['data']['borHoldings'][0]['holdings']
+        block.pop('lastItemKey', None)
+        batches.append([digest(json.dumps(item, sort_keys=True)) for item in block['items']])
+    without_cursor = digest(json.dumps(clean, sort_keys=True))
+    for page in clean:
+        del page['data']['borHoldings'][0]['holdings']['items']
+    return dict(withoutCursorSha256=without_cursor, metadataSha256=digest(json.dumps(clean, sort_keys=True)),
+                orderedRowsSha256=digest(json.dumps(batches)),
+                unorderedRowsSha256=digest(json.dumps(sorted(row for batch in batches for row in batch))),
+                pageSizes=[len(batch) for batch in batches])
+
+
 def collect_vanguard(share, now):
     from collect_vanguard_etf import fetch_query, API
     pages, cursor, seen = [], None, set()
@@ -411,7 +441,8 @@ def collect_vanguard(share, now):
         seen.add(cursor)
     rows, stamp, excluded = vanguard_pages(pages, share, now)
     return observation(rows, stamp, API, json.dumps(pages, sort_keys=True),
-                       excludedWeightPctByType=excluded, pageCount=len(pages))
+                       excludedWeightPctByType=excluded, pageCount=len(pages),
+                       sourceStructure=vanguard_structure(pages))
 
 
 def invesco_composition(body, now):
