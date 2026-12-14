@@ -15,6 +15,8 @@ on:
       - 'scripts/index-automation.json'
       - 'scripts/*etf*'
       - 'scripts/update_bitcoin_monthly.py'
+      - 'scripts/*bitcoin_archive.py'
+      - 'scripts/*restore_financial_snapshot.py'
       - 'scripts/test_active_refresh.py'
       - 'src/data/automated-etf*'
       - 'src/data/bitcoin-yahoo-monthly.json'
@@ -57,6 +59,8 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_producer_report_contract.py'
       - run: npm ci
       - run: python -m unittest discover -s scripts -p 'test_active_refresh.py'
+      - run: python -m unittest discover -s scripts -p 'test_bitcoin_archive.py'
+      - run: python -m unittest discover -s scripts -p 'test_restore_financial_snapshot.py'
       - run: python -m unittest discover -s scripts -p 'test_source_incidents.py'
       - run: node scripts/export-bitcoin-baseline.mjs > "$RUNNER_TEMP/baseline.json"
       - name: "Collect observations: python scripts update_bitcoin_monthly.py --output RUNNER_TEMP observation.json --apply"

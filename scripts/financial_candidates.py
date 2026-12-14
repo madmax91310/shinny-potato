@@ -307,8 +307,21 @@ def main():
             'dca-holdings-status','dca-security-classifications','vanguard-equity-underliers',
             'dca-equity-exposures','automated-etf','qualified-listing-records')],
     }.get(family, [])
+    seed = set()
+    if family == 'bitcoin-monthly':
+        from bitcoin_archive import SERIES, SNAPSHOT, verify_closed_history
+        # Identical provider observations normally generate no Git diff.
+        # Bootstrap once from the already published register, retaining its
+        # actual control date. Never copy the raw source into this branch.
+        changed = git('diff','--name-only','HEAD','--', SERIES, SNAPSHOT)
+        if changed or not head('refs/heads/finance-candidates/bitcoin-monthly'):
+            current = verify_closed_history(load(SERIES), load(SNAPSHOT), now)
+            if changed and not current:
+                raise ValueError('Refuse an obsolete Bitcoin update')
+            if current:
+                seed = {SERIES, SNAPSHOT}
     for path in paths:
-        if not git('diff','--name-only','HEAD','--',path):
+        if path not in seed and not git('diff','--name-only','HEAD','--',path):
             continue
         p = Path(path)
         if p.is_symlink() or not p.is_file() or p.stat().st_size > 32_000_000:

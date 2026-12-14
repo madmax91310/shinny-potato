@@ -1,3 +1,4 @@
+import { isDetailedCase } from './publicationFormat.js'
 import { BUDGET_COMPLETENESS } from './data.js'
 import { analyzeBudget, buildBudgetText, budgetPublicExpenseRows, budgetPublicIncomeRows, budgetPublicSavingsRows } from './lib.js'
 
@@ -29,9 +30,12 @@ export function reviewBudget(profile) {
     return { id, label, status, rows: matched.map(row => row.label), basis: external || nonApplicable || (proven.length ? evidence.basis : ''), limits: evidence?.unknowns || [] }
   })
   const totals = analyzeBudget(profile)
+  const text = profile.kind === 'participant' ? '' : buildBudgetText(profile)
   const questions = profile.kind === 'participant'
     ? profile.question.split('\n').filter(s => s.trim())
-    : buildBudgetText(profile).split('\n').filter(line => line.startsWith('💬 ')).map(line => line.slice(3))
+    : isDetailedCase(profile) && text.startsWith('Budget ')
+      ? text.split('\n\n').slice(-2)
+      : text.split('\n').filter(line => line.startsWith('💬 ')).map(line => line.slice(3))
   const notes = []
   const labels = rows.map(row => row.label.trim().toLocaleLowerCase('fr'))
   const repeated = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))]
