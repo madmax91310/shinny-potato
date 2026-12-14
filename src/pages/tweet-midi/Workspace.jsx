@@ -106,6 +106,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const renderPublicationImage = useCallback(() => runtime.images
     ? runtime.images.render(publicationItem)
     : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
+  const [annualView, setAnnualView] = useState('settings')
   const [annual, setAnnual] = useState(initialFormat === FORMATS.POUVOIR_ACHAT ? current : null)
   const isMarketFormat = [FORMATS.ANNIVERSAIRE, FORMATS.PERFORMANCE_DEPUIS].includes(format);
   const isPouvoirAchat = format === FORMATS.POUVOIR_ACHAT;
@@ -118,6 +119,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
 
   function handleSelectFormat(nextFormat) {
     if (nextFormat === FORMATS.POUVOIR_ACHAT) {
+      setAnnualView('settings')
       selectAnnual(annual ?? pickForSelection({format: nextFormat}).item)
     }
     setFormat(nextFormat);
@@ -278,7 +280,8 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
         subtitle={description ?? "Dilemmes, Fiches lexique, Comparatifs ETF, Anniversaires de prix, Performances historiques et Pouvoir d'achat, prêts à publier pour le créneau midi — sans dépendre de l'actualité du jour."}
       />
 
-      <ToolWorkspace renderImage={current.format === FORMATS.DILEMME ? undefined : renderPublicationImage} imageDisabled={copyDisabled} imageAlt={`Visuel ${title ?? "Tweet Midi"}`}>
+      <ToolWorkspace view={isPouvoirAchat ? annualView : undefined}
+        onViewChange={isPouvoirAchat ? setAnnualView : undefined} renderImage={current.format === FORMATS.DILEMME ? undefined : renderPublicationImage} imageDisabled={copyDisabled} imageAlt={`Visuel ${title ?? "Tweet Midi"}`}>
         <div className="tool-settings">
           <Card className="flex flex-col gap-4 p-5">
             {initialFormat === FORMATS.ALEATOIRE && <div>
@@ -417,6 +420,13 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
               </div>
             )}
 
+            {isPouvoirAchat && initialFormat === FORMATS.ALEATOIRE && (
+              <Button type="button" disabled={!!current.error} onClick={(event) => {
+                selectAnnual(pickForSelection({format, pouvoirAchat: current}).item)
+                setAnnualView('preview')
+                event.currentTarget.closest('.workspace-tool-view')?.scrollIntoView({block:'start'})
+              }}>🔄 Générer</Button>
+            )}
             {!isPouvoirAchat && <Button type="button" variant="primary" onClick={handleGenerate} className="w-full">
               🔄 Générer
             </Button>}

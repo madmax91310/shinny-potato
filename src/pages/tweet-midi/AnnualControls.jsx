@@ -1,6 +1,34 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import ChoicePicker from '../../design-system/ChoicePicker'
 import Button from '../../design-system/Button'
 import { annualItem, euro, series, topics, years } from '../purchasing-power/annual.js'
+
+function YearPicker({ label, value, options, onChange }) {
+  const panel = useRef(null)
+  return (
+    <details ref={panel} className="rounded-lg border border-slate-300 p-3">
+      <summary className="cursor-pointer">
+        {label} · <strong>{value}</strong>
+      </summary>
+      <ChoicePicker
+        key={value}
+        aria-label={label}
+        value={value}
+        onChange={(event) => {
+          onChange(Number(event.target.value))
+          panel.current.open = false
+          panel.current.querySelector('summary').focus()
+        }}
+      >
+        {options.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </ChoicePicker>
+    </details>
+  )
+}
 
 export default function AnnualControls({ item, onChange, suggest }) {
   const { mode, amount, startYear, endYear } = item
@@ -36,38 +64,20 @@ export default function AnnualControls({ item, onChange, suggest }) {
           </Button>
         ))}
       </div>
-      <div className="flex gap-3">
-        {!past && (
-          <label className="flex-1">
-            Départ
-            <select
-              className={field}
-              value={startYear}
-              onChange={(e) => select({ startYear: +e.target.value })}
-            >
-              {years
-                .filter((y) => y < endYear)
-                .map((y) => (
-                  <option key={y}>{y}</option>
-                ))}
-            </select>
-          </label>
-        )}
-        <label className="flex-1">
-          Référence
-          <select
-            className={field}
-            value={endYear}
-            onChange={(e) =>
-              select({ endYear: +e.target.value, startYear: Math.min(startYear, +e.target.value - 1) })
-            }
-          >
-            {years.slice(past ? 4 : 1).map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
-      </div>
+      {!past && (
+        <YearPicker
+          label="Départ"
+          value={startYear}
+          options={years.filter((y) => y < endYear)}
+          onChange={(year) => select({ startYear: year })}
+        />
+      )}
+      <YearPicker
+        label="Référence"
+        value={endYear}
+        options={years.slice(past ? 4 : 1)}
+        onChange={(year) => select({ endYear: year, startYear: Math.min(startYear, year - 1) })}
+      />
       {topic.amounts.length > 0 && (
         <fieldset>
           <legend>
