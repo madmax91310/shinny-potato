@@ -40,25 +40,25 @@ try {
    assert.equal(await text.inputValue(),guide.text,String(guide.id))
    assert(await text.evaluate(e=>e.clientHeight>=e.scrollHeight-2))
    const ready=contentValidity(guide,null,bankToday()).ready
-   assert.equal(await card.getByRole('button',{name:'📋 Copier',exact:true}).isEnabled(),ready,String(guide.id))
-   if(ready){await card.getByRole('button',{name:'📋 Copier',exact:true}).click();assert.equal(await page.evaluate(()=>window.__copy),guide.text)}
+   assert.equal(await card.getByRole('button',{name:'Copier pour publication',exact:true}).isEnabled(),ready,String(guide.id))
+   if(ready){await card.getByRole('button',{name:'Copier pour publication',exact:true}).click();assert.equal(await page.evaluate(()=>window.__copy),guide.text)}
    if(guide.image)results.push(await download(page,card.getByRole('link',{name:'Télécharger l’image PNG'}),card.locator('figure img'),`guide-${guide.id}-${width}`))
   }
   // Recheck an unchanged restricted guide, then revoke verification by editing its date/text.
   const card=page.locator('[data-tweet-id="49"]'),source=TWEETS.find(t=>t.id===49).text
   await card.getByLabel('Date de référence',{exact:true}).fill('2026-11-01')
   await card.getByLabel('J’ai vérifié ce texte et sa date de référence.').check()
-  await card.getByRole('button',{name:'📋 Copier',exact:true}).click()
+  await card.getByRole('button',{name:'Copier pour publication',exact:true}).click()
   assert.equal(await page.evaluate(()=>window.__copy),source+'\n\n📅 Données de référence au 2026-11-01.')
   await card.getByRole('button',{name:"Marquer publié aujourd'hui",exact:true}).click()
   assert.equal(await card.getByLabel('Date de dernière publication',{exact:true}).inputValue(),bankToday())
   await page.reload({waitUntil:'networkidle'})
   assert(await card.getByLabel('J’ai vérifié ce texte et sa date de référence.').isChecked())
   await card.getByLabel('Date de référence',{exact:true}).fill('2026-11-02')
-  assert(await card.getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
+  assert(await card.getByRole('button',{name:'Copier pour publication',exact:true}).isDisabled())
   await card.getByLabel('J’ai vérifié ce texte et sa date de référence.').check()
   await card.getByLabel('Texte de la publication').fill(source+'\nBrouillon de recette.')
-  assert(await card.getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
+  assert(await card.getByRole('button',{name:'Copier pour publication',exact:true}).isDisabled())
   await card.getByRole('button',{name:'Utiliser la date d’aujourd’hui'}).click()
   await card.getByLabel('J’ai vérifié ce texte et sa date de référence.').check()
   await card.getByRole('button',{name:'Effacer la date',exact:true}).click()
@@ -72,13 +72,13 @@ try {
   assert.equal(await card.getByLabel('Date de dernière publication',{exact:true}).inputValue(),'2026-10-01')
   assert((await card.getByLabel('Texte de la publication').inputValue()).endsWith('Brouillon de recette.'))
   await card.getByRole('button',{name:'Revenir au texte archivé'}).click()
-  assert(await card.getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
+  assert(await card.getByRole('button',{name:'Copier pour publication',exact:true}).isDisabled())
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   results.push({width,guides:guides.length,dateInput:true,verification:true,copy:true,publicationTracking:true,futurePublicationDateRejected:true,persistentDraft:true})
   const yesterday=new Date(Date.parse(bankToday())-86400000).toISOString().slice(0,10)
   await page.evaluate(({yesterday})=>{const key='pc-tweet-bank-drafts-v1';const drafts=JSON.parse(localStorage.getItem(key)||'{}');drafts['10']={text:'Ancien brouillon personnel',asOf:yesterday,checkedAt:yesterday,verifiedAsOf:yesterday,verifiedText:'Ancien brouillon personnel'};localStorage.setItem(key,JSON.stringify(drafts))},{yesterday})
   await page.reload({waitUntil:'networkidle'})
-  assert(await page.locator('[data-tweet-id="10"]').getByRole('button',{name:'📋 Copier',exact:true}).isDisabled())
+  assert(await page.locator('[data-tweet-id="10"]').getByRole('button',{name:'Copier pour publication',exact:true}).isDisabled())
   const sheets=['sp500','msci-world','topix-pea-hedged','support-sp500_ishares','covered-call','lifestrategy60','oblig_eur_long_ishares','new-ie00bskrjz44','technologie'].map(id=>ETFS.find(e=>e.id===id)).filter(Boolean)
   for(const etf of sheets) {
    await page.goto(base+'/fiches-etf?isin='+etf.isin,{waitUntil:'networkidle'})

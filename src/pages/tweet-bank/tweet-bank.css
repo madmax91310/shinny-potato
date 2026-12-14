@@ -172,3 +172,7 @@
 .tb-selection {display:block;padding:12px;margin:8px 0;border-left:3px solid #8571e5;background:rgba(122,104,224,.08);line-height:1.55;overflow-wrap:anywhere}
 .tb-scope .tb-history input,.tb-scope .tb-flags select {max-width:100%;min-width:0;box-sizing:border-box}
 .tb-scope .tb-history form input {padding:9px;border:1px solid #a3a6bc;border-radius:8px;font:inherit}
+
+.tb-tweet-actions button[aria-pressed="false"] { background: transparent; color: inherit; border: 1px solid currentColor; }
+.tb-tweet-actions button { max-width: 100%; white-space: normal; min-height: 44px; }
+.tb-tweet-actions + p, .tb-tweet small { overflow-wrap: anywhere; }
