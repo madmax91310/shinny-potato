@@ -1,0 +1,23 @@
+{
+  "version": "72.2",
+  "durationHours": 72,
+  "live": ["cop", "amf"],
+  "critical": ["direct", "status", "revolut", "cop", "etf-notices"],
+  "sources": {
+    "cop": ["Service-Public.gouv.fr / DILA", 1440, "https://lecomarquage.service-public.gouv.fr/actu/3.5/part/xml/actualites/index.xml"],
+    "amf": ["AMF · Épargnants", 360, "https://www.amf-france.org/fr/flux-rss/display/22"],
+    "med": ["AMF · Médiateur", 360, "https://www.amf-france.org/fr/flux-rss/display/27"],
+    "dila": ["Service Public · DILA", 60, "https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss"],
+    "direct": ["Bourse Direct", 60, "https://groupe.boursedirect.fr/feed", "https://groupe.boursedirect.fr/feed?paged=2"],
+    "status": ["Revolut", 15, "https://www.revolut.com/fr-FR/system-status/"],
+    "revolut": ["Revolut", 30, "https://www.revolut.com/fr-FR/news/"],
+    "bourso": ["BoursoBank", 60, "https://www.boursobank-group.com/sitemap.press.xml"],
+    "ecb": ["BCE", 60, "https://www.ecb.europa.eu/rss/press.html"]
+  },
+  "budget": {"requests": 15, "responseBytes": 1000000, "privateBytes": 8000000, "spacingSeconds": 10, "timeoutSeconds": 12},
+  "minutes": {"incident":30,"bank":60,"investment":120,"education":720},
+  "major": "Incident FR actif daté et attesté, changement explicite de taux ou frais, accès PEA confirmé. Autres cas en revue.",
+  "match": "Acteur + produit + action + occurrence. Corrections liées. Double lecture indépendante et arbitrage avant comptage.",
+  "exclude": "Stock, publicité, hors France, lecture incertaine, archives, mesure courante, statut non confirmé.",
+  "gates": {"minimumSlots":70,"minimumUsable":68,"maximumConsecutiveLoss":2,"privacyIncidents":0,"minimumIndependentMajorForDescription":1}
+}

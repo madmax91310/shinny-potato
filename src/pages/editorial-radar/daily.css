@@ -1,0 +1,20 @@
+.daily-preview {
+  max-width: 42rem; margin: auto; padding: 14px; color: #152f36;
+  background: #f2f6f5; font: 15px/1.45 system-ui,sans-serif; overflow-wrap: anywhere;
+  & h1 {font: bold 26px/1.15 system-ui; margin: 8px 0}
+  & h2 {font: bold 20px/1.18 system-ui; margin: 8px 0}
+  & p {margin: 8px 0}
+  & strong, & small {font-size: 13px; color: #36585a}
+  & article {background: white; border-radius: 12px; padding: 14px; margin: 14px 0; border-top: 5px solid #67908e}
+  & .major {border-color: #bf3542}
+  & .major strong {color:#a62332}
+  & .idea {border-color: #f4c335}
+  & .idea strong {color: #755000}
+  & blockquote {margin:10px 0; background:#edf5f2; padding:12px; border-radius:8px}
+  & button, & select, & a, & summary {display:inline-flex; align-items:center; min-height:42px; max-width:100%; margin:3px 4px 0 0; font:600 14px system-ui; cursor:pointer; color:#105856}
+  & a {text-decoration:underline}
+  & button, & select {padding: 7px 10px; background:white; border:1px solid #93b4b1; border-radius:9px}
+  & button[aria-pressed=true] {background:#164a49;color:white}
+  & .warning {background:#ffedc9;padding:12px;border-radius:8px}
+}
+.daily-preview .daily-open {display:block;font-weight:600;font-size:13px;margin:6px 0}.daily-preview input {display:block;max-width:100%;font-size:13px;padding:4px 0}

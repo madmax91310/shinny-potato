@@ -12,7 +12,13 @@ const CalendarDetails = lazy(() => import('./CalendarDetails.jsx'))
 const PurchasingNews = lazy(() => import('./PurchasingNews.jsx'))
 const RadarFilters = lazy(() => import('./RadarFilters.jsx'))
 const date=value=>value?new Intl.DateTimeFormat('fr-FR',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Paris'}).format(new Date(value)):'Non documenté'
+const Daily = import.meta.env.DEV ? lazy(() => import('./Daily.jsx')) : null
 export default function App() {
+  const [params]=useSearchParams()
+  if (Daily && params.get('simulation')==='locale') return <Suspense fallback="Chargement…"><Daily /></Suspense>
+  return <StoredRadar />
+}
+function StoredRadar() {
   const [treatments,setTreatments]=useState(editorialTreatments)
   const [params]=useSearchParams()
   const subject=params.get('subject')
@@ -73,7 +79,7 @@ export default function App() {
   return <div className="radar-page">
     <PageHeader title="Radar éditorial" subtitle="Les changements concrets qui méritent un post." />
 
-    <div className="radar-status"><p>Dernier contrôle : {date(feed?.checkedAt)}. Veille automatique arrêtée. Les signaux enregistrés restent consultables ; une nouvelle collecte nécessite un lancement manuel.</p><Button onClick={() => refresh()}>Recharger les signaux enregistrés</Button></div>
+    <div className="radar-status"><p>Dernier contrôle : {date(feed?.checkedAt)}. Veille automatique arrêtée. Les signaux enregistrés restent consultables. Collecte et notifications désactivées.</p><Button onClick={() => refresh()}>Recharger les signaux enregistrés</Button></div>
     {loading && <p role="status">Chargement des derniers signaux…</p>}
     {error && <p role="alert" className="radar-warning">{error}{feed ? ' Les derniers signaux chargés restent affichés.' : ''}</p>}
     {feed && staleFeed(feed) && <p role="status" className="radar-warning">Le dernier contrôle date de plus de 36 heures. Le radar ne peut pas confirmer l’absence de nouveautés.</p>}

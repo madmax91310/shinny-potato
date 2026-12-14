@@ -400,3 +400,14 @@ console.log('All qualified ETFs monitored once; metric thresholds and same-date 
 
 // Both the existing Radar workflow and npm run test:radar exercise the offline guard.
 await import('./test-radar-lot1.mjs')
+
+// Les scénarios du laboratoire remplacent les transports dans leur propre processus.
+{
+  const {execFileSync}=await import('node:child_process')
+  const {fileURLToPath}=await import('node:url')
+  for(const name of ['discovery','simulation','integrated','pilot72','qualification']){
+    execFileSync(process.execPath,[fileURLToPath(new URL('./radar-lab/'+name+'.test.mjs',import.meta.url))],{
+      env:{},cwd:new URL('../',import.meta.url),stdio:'inherit'
+    })
+  }
+}
