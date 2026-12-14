@@ -1,3 +1,4 @@
+import { displayWeights, percent } from './weights.js'
 import { useLocation } from 'react-router-dom'
 import AssetPicker from '../../design-system/AssetPicker.jsx'
 import GeneratorControls from './GeneratorControls'
@@ -259,6 +260,7 @@ function ManualComposer({
 }
 
 function AllocationList({ selection }) {
+  const weights = displayWeights(selection)
   return (
     <ul className="pg-alloc-list">
       {selection
@@ -277,7 +279,7 @@ function AllocationList({ selection }) {
               ))}
             </span>
             <span className="pg-alloc-cat">{CATEGORIES[s.cat].label}</span>
-            <span className="pg-alloc-pct">{s.pct.toLocaleString('fr-FR')}%</span>
+            <span className="pg-alloc-pct">{percent(weights.get(s.id))}</span>
             <div className="pg-alloc-bar-track">
               <div className="pg-alloc-bar-fill" style={{ width: `${s.pct}%`, background: CATEGORIES[s.cat].color }} />
             </div>

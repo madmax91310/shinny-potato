@@ -1,3 +1,4 @@
+import { displayWeights } from './weights.js';
 import { assetKind, constructionIssues } from './controls.js';
 import { benchmarkKey } from '../../data/asset-selection.js';
 import { portfolioPostEditorial, portfolioPostName, portfolioPostRole, postWeight } from './postEditorial.js';
@@ -463,20 +464,22 @@ export function renderTweetText(portfolio) {
     .sort((a, b) => b.pct - a.pct);
   const perf = computeYearlyPerf(rows);
   const annualized = annualizedReturn(perf);
-  const { hook, transition, remark } = portfolioPostEditorial(portfolio, rows, perf, annualized);
+  const weights = displayWeights(rows);
+  const shown = rows.map(r=>({...r,pct:weights.get(r.id)}));
+  const { hook, transition, remark } = portfolioPostEditorial(portfolio, shown, perf, annualized, rows);
   const blocks = [hook];
   if (rows.length) {
-    blocks.push(transition, rows.map(row =>
-      `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}\n${portfolioPostRole(row, rows)}`
+    blocks.push(transition, shown.map(row =>
+      `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}${row.isin && rows.some(r=>r.id!==row.id && portfolioPostName(r)===portfolioPostName(row))?' · '+row.isin:''}\n${portfolioPostRole(row, rows)}`
     ).join('\n\n'));
   }
 
   blocks.push(performanceExcerpt(perf, annualized));
-  const notes = performanceNotes(rows, { includeMethod: false, includeFxConversion: false, includeSourceCaveats: true });
+  const notes = performanceNotes(rows, { includeMethod: Object.values(perf).some(Number.isFinite), includeFxConversion: true, includeSourceCaveats: true });
   if (notes) blocks.push(notes);
   if (remark) blocks.push(`📌 ${remark}`);
-  blocks.push('💬 Que penses-tu de ce portefeuille ?', 'Pas un conseil financier.');
-  return blocks.join('\n\n');
+  blocks.push('Pas un conseil financier.');
+  return blocks.filter(Boolean).join('\n\n');
 }
 
 export { fmtPct, RISK_ORDER, RISK_LABELS, RISK_BOUNDS, PROFILES, isCompatible };

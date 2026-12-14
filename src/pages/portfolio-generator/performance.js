@@ -94,9 +94,9 @@ export function performanceExcerpt(perf, annualized = annualizedReturn(perf)) {
     return years.some(year => Number.isFinite(perf[year])) ? `${unavailable}\n\n${annualLines}` : unavailable
   }
   return [
-    `📈 Et voici ce que ce type de portefeuille aurait donné de ${years[0]} à ${years.at(-1)} 👇`,
+    `📈 Simulation de ${years[0]} à ${years.at(-1)}`,
     annualLines,
-    `📊 Sur la période, ça donne ${formatPerformance(annualized)} par an en rendement annualisé.`,
+    `📊 Rendement annualisé : ${formatPerformance(annualized)}.`,
   ].join('\n\n')
 }
 

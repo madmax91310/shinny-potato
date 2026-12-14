@@ -42,6 +42,19 @@ export function constructionIssues(selection,risk) {
 }
 export function overlapNotes(selection) {
   const notes=[], metrics=constructionMetrics(selection);
+  const has = (...kinds) => selection.some(s=>kinds.includes(assetKind(s.id)))
+  const world = has('world-developed','world-all','world-imi')
+  const sp = selection.some(s=>['sp500','sp500_ishares'].includes(s.id))
+  const nasdaq = has('nasdaq')
+  if(metrics.leverage) notes.push('Le levier 2x est quotidien. Sur plusieurs jours, le résultat dépend de l’ordre et de l’ampleur des variations.')
+  if(metrics.options) notes.push('Les primes d’options limitent en contrepartie une partie de la hausse, sans supprimer le risque de baisse.')
+  if(has('bitcoin','ethereum')) notes.push('Une forte baisse des cryptoactifs peut peser sur le résultat même avec une petite mise.')
+  if(world && sp && nasdaq) notes.push('Certaines grandes sociétés américaines se retrouvent dans les trois indices. Ajouter deux ETF peut donc concentrer le risque sur les mêmes titres.')
+  else if(world && sp) notes.push('Le S&P 500 renforce la place des grandes entreprises américaines déjà présentes dans l’indice mondial.')
+  else if(world && nasdaq) notes.push('Le Nasdaq-100 redonne du poids à des sociétés technologiques déjà présentes dans l’indice mondial.')
+  if(sp && nasdaq) notes.push('Le S&P 500 et le Nasdaq-100 ont des titres en commun, même si leurs critères de sélection diffèrent.')
+  if(has('world-all','world-imi') && has('emerging')) notes.push('Les marchés émergents figurent déjà dans l’indice mondial qui inclut les pays émergents. La ligne dédiée augmente leur poids.')
+  if(selection.some(s=>s.id==='semiconducteurs_monde') && selection.some(s=>s.id.startsWith('sect_tech'))) notes.push('Technologie et semi-conducteurs partagent un risque lié à la demande de puces.')
   if(selection.some(s=>broad.has(assetKind(s.id))) && metrics.sectors)
     notes.push('Les secteurs ajoutés peuvent déjà être présents dans l’indice large : ces lignes renforcent une conviction.');
   const tech=selection.filter(s=>technologyIds.has(s.id));
