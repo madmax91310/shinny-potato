@@ -65,6 +65,7 @@ const url='https://api.github.com/repos/'+repo.full_name
 const win={isSecureContext:true}
 win.top=win
 Object.defineProperty(globalThis,'window',{value:win,configurable:true})
+Object.defineProperty(globalThis,'navigator',{value:{},configurable:true})
 Object.defineProperty(globalThis,'localStorage',{value:storage,configurable:true})
 let status=200,requests=0,writes=0
 const root=[{name:'README.md',type:'file'}]
