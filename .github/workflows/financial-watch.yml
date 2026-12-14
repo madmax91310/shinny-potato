@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/financial-watch.yml'
       - 'scripts/*financial-watch.mjs'
+      - 'scripts/check_candidate_integrity.py'
 permissions:
   contents: read
   actions: read
@@ -31,3 +32,7 @@ jobs:
           name: surveillance-financiere
           path: financial-watch.json
           retention-days: 7
+
+      - name: Vérifier les captures financières hors publication
+        if: github.event_name == 'schedule' && (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
+        run: python3 scripts/check_candidate_integrity.py >> "$GITHUB_STEP_SUMMARY"
