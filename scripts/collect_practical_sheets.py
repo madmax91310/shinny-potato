@@ -161,7 +161,7 @@ def fetch_document(url):
         except urllib.error.HTTPError as error:
             if error.code not in (429,500,502,503,504) or attempt == 2:
                 raise
-            delay = retry_delay(error, attempt)
+            delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             if attempt == 2:
                 raise

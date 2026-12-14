@@ -40,6 +40,19 @@ try{
     const window=history.qualifiedRanges.at(-1)
     await choose(page.getByRole('group',{name:'Année de départ',exact:true}),window.start.slice(0,4))
     await choose(page.getByRole('group',{name:'Mois de départ',exact:true}),String(Number(window.start.slice(5))))
+    // A qualified USD history can predate the ECB's monthly USD/EUR series.
+    if(window.start < '1999-01' && ASSETS[id].currency==='USD'){
+     const currency=page.getByRole('group',{name:'Devise de l’investissement',exact:true})
+     const result=page.locator('.ic-hero-number')
+     assert((await page.getByRole('alert').allTextContents()).some(t=>t.includes('Change BCE absent pour USD/EUR en '+window.start)),id)
+     assert.equal(await result.count(),0,id)
+     await choose(currency,'native')
+     assert.equal(await page.getByRole('alert').count(),0,id)
+     assert.match(await result.innerText(),/[$]/,id)
+     await choose(page.getByRole('group',{name:'Année de départ',exact:true}),'1999')
+     await choose(currency,'EUR')
+     assert.match(await result.innerText(),/€/,id)
+    }
     assert.equal(await page.getByRole('alert').count(),0,`${id}: compatible period must remain operational`)
    }
    if(route!=='calculateur-investissement'){

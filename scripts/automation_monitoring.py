@@ -471,12 +471,19 @@ def issue_body(monitor, repo):
     rows = sorted(monitor['active'].values(), key=lambda r: (not r['id'].startswith('finance:'), r['kind'], r['name'], r['id']))
     lines = [MARKER, f"<!-- monitor-revision:{monitor['revision']} -->", '# Fiabilité des données', '',
              f"{len(rows)} point(s) à examiner. Les retards et contradictions demandent une vérification ; ils ne prouvent pas une erreur de valeur.", '',
+             'Les contrôles après publication restent ouverts jusqu’à la preuve de reprise du même producteur. Ils ne donnent pas à eux seuls l’état actuel de Pages.', '',
              f"[Détail complet dans l’application](https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/donnees-a-revoir)", '',
              '| Type | Actif / collecte | Champ | Outils utilisant cet actif ou périmètre du collecteur | Cause |', '| --- | --- | --- | --- | --- |']
     # All incidents remain in JSON/UI; bounded digest fits GitHub's body limit.
     shown = 0
     for row in rows[:40]:
-        line = '| ' + ' | '.join(safe(value) for value in [row['kind'], row['name'], row.get('field'), ', '.join(row.get('tools', [])), row.get('cause')]) + ' |'
+        cause = row.get('cause')
+        completed = timestamp(row.get('completedAt'))
+        run = row.get('runId')
+        if row['kind'] in ('checks', 'publication') and completed and type(run) is int and run > 0:
+            # Date the failing attempt, never the latest monitor refresh.
+            cause = f"Exécution {run} du {completed:%Y-%m-%d %H:%M} UTC · {cause or ''}"
+        line = '| ' + ' | '.join(safe(value) for value in [row['kind'], row['name'], row.get('field'), ', '.join(row.get('tools', [])), cause]) + ' |'
         if row['id'].startswith('finance:'):
             line = line[:-1] + ' [Contrôle](' + safe(row['runUrl']) + ') |'
         if len(('\n'.join(lines) + line).encode()) > 45000:

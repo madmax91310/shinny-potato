@@ -49,3 +49,22 @@ assert.equal(mismatched.sectors,undefined);
 delayed.underlyingHoldingsAllocation.holdingsSha256='0'.repeat(64);
 assert.deepEqual(deriveExposureSleeves({[isin]:delayed,...children},{},{},now)[isin],{});
 console.log('LifeStrategy exact held classes, raw fund-NAV weights, same-date dependencies, partial coverage and order invariance passed.');
+
+// The exact company look-through and the independently dated top-level
+// allocation have different proofs. Only the former needs the child books.
+{
+ const {qualifyHoldings}=await import('../src/pages/dca-profiles/holdings-qualification.js')
+ const {multiAssetAllocationLines}=await import('../src/data/lifestrategy.js')
+ const books=JSON.parse(readFileSync('src/data/dca-complete-holdings.json'))
+ for(const isin of Object.keys(parents)){
+  const book=books[isin]
+  const at=(t,h=book)=>qualifyHoldings(h,{isin},{isin},new Date(t))
+  const day=86400000, checked=Date.parse(book.checkedAt.slice(0,10))
+  assert.equal(at(Date.parse(book.asOf)+day,{...book,checkedAt:book.asOf}).valid,true)
+  assert.equal(at(checked,{...book,parentPortfolioEvidence:null}).valid,false)
+  assert.equal(at(checked+8*day).valid,false)
+  assert.equal(at(checked,{...book,checkedAt:null}).valid,false)
+  assert.equal(at(checked,{...book,parentPortfolioEvidence:{...book.parentPortfolioEvidence,subjectIsin:'other'}}).valid,false)
+  assert.ok(multiAssetAllocationLines(isin).length>1)
+ }
+}

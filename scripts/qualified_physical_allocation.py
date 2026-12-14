@@ -127,8 +127,10 @@ def contract_results(configs, report):
             identity = {'id': 'qualified-yield:' + config['isin'], 'field': 'yieldToWorst'}
             metric = row.get('metrics', {}).get('yieldToWorst')
             if row.get('yieldToWorstUnavailable'):
+                reason = row.get('yieldToWorstRefusal', 'Issuer yieldToWorst absent')
+                retained = 'Last exact dated value retained.' if metric else 'No prior yield available.'
                 errors.append({**identity, 'sourceAttempted': True, 'phase': 'validation',
-                               'error': 'Issuer yieldToWorst absent. Last exact dated value retained. fxHedgedYield uses a distinct issuer method and was not substituted.'})
+                               'error': f'{reason}. {retained} fxHedgedYield uses a distinct issuer method and was not substituted.'})
             elif metric:
                 successes.append({**identity, 'sourceAttempted': True, 'checkedAt': metric['checkedAt'],
                                   'asOf': metric['asOf'], 'sourceUrl': metric['sourceUrl']})

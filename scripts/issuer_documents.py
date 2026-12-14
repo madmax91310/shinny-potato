@@ -53,7 +53,7 @@ def download(url, max_bytes=8_000_000, headers=None, url_validator=None, return_
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
-            delay = retry_delay(error, attempt)
+            delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == max_attempts - 1:
                 raise

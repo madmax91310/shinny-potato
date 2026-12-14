@@ -116,3 +116,22 @@ class RankingsBrowser(unittest.TestCase):
   self.assertNotIn('holdings',result);self.assertTrue(any(e['field']=='holdings'for e in result['collectionErrors']));self.assertNotIn('holdings',result['collectionErrors'][-1]['qualifiedFields'])
 
 if __name__=='__main__':unittest.main()
+
+class RateLimit(unittest.TestCase):
+ setUp=RankingsBrowser.setUp
+ share=RankingsBrowser.share
+ def test_wait_then_defer_other_workers_on_long_cooldown(self):
+  from unittest.mock import Mock
+  def limit(n):return urllib.error.HTTPError(URL,429,'Slow down',{'Retry-After':str(n)},None)
+  fetch=Mock(side_effect=[limit(17),raw(),limit(90)])
+  self.assertEqual(c.acquire_public_rankings(URL,fetch,{}),raw())
+  self.assertEqual(self.clock,17)
+  for _ in range(2):
+   with self.assertRaises(urllib.error.HTTPError):c.acquire_public_rankings(URL,fetch,{})
+  self.assertEqual(fetch.call_count,3)
+ def test_no_second_attempt_after_native_and_ranking_transport_exhaustion(self):
+  from wisdomtree_api_holdings import IssuerApiUnavailable
+  with patch('wisdomtree_api_holdings.collect',side_effect=IssuerApiUnavailable('timeout')) as book,patch.object(c,'collect_public_rankings',side_effect=ConnectionError('timeout')),patch.object(c,'collect_rankings',side_effect=ConnectionError('timeout'))as page:
+   with self.assertRaises(ValueError):c.collect(self.share(),NOW)
+   book.assert_called_once()
+   page.assert_called_once()

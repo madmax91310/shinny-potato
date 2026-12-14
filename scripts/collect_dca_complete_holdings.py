@@ -1,10 +1,12 @@
 """Complete physical equity holdings, kept separately from editorial top tens."""
 import argparse, datetime as dt, json, re, hashlib, copy, time
+import http.client
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, parse_qs
 from data_automation import get_json, get_text, UTC, write_json_atomic, reject
 from observation_status import holdings_status
+from holding_fingerprint import economic_sha
 from collect_etf_holdings import parse_holdings
 from collect_etf_pilot import partial_holdings_response, read_blackrock_response, published_holdings_retry_url
 from holdings_reconciliation import reconcile_positions, HoldingsPerimeterError, HoldingsSourceError
@@ -82,7 +84,7 @@ def collect_blackrock_complete(config,now,fetch=get_text,sleep=time.sleep):
     try:
         record,securities=parse_complete(body,config['isin'],url,now,config.get('fundAssetClass','Equity'))
     except HoldingsPerimeterError as error:
-        error.diagnostic.update(sourceUrl=url,sha256=digest,checkedAt=now.isoformat())
+        error.diagnostic.update(subjectIsin=config['isin'],sourceUrl=url,sha256=digest,checkedAt=now.isoformat())
         raise
     record['sha256']=digest
     if identity_proof:
@@ -195,6 +197,66 @@ def attach_composition(book, allocations, method, source_url, digest):
     return book
 
 
+ACWI_ALTERNATE = ('https://www.ssga.com/ch/en_gb/institutional/etfs/'
+                  'state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy')
+
+ACWI_IMI_ALTERNATE = ('https://www.ssga.com/it/en_gb/institutional/etfs/'
+                      'state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy')
+ACWI_ROUTES = {
+    'IE00B44Z5B48': ('en-CH', ACWI_ALTERNATE, 'MSCI ACWI (All Country World Index) Index', 'Accumulation'),
+    'IE00B3YLTY66': ('en-IT', ACWI_IMI_ALTERNATE,
+                     'MSCI ACWI IMI (All Country World Investable Market Index) Index', 'Thesaurierend'),
+}
+
+
+def dated_acwi_allocations(book, share, page, primary, now, fetch):
+    """Only for a dated lag. Never change the book, or mix two allocation pages."""
+    fields = ('countries', 'sectors')
+    route = ACWI_ROUTES.get(share['isin'])
+    if route is None:
+        return
+    locale, alternate, benchmark, distribution = route
+    if (share['currency'] != 'USD'
+            or book.get('compositionFacts') or not book.get('complete')
+            or primary.get('index') != benchmark
+            or primary.get('distribution') != distribution
+            or not all(primary.get(k, {}).get('rows') and
+                       primary[k].get('asOf') and primary[k]['asOf'] < book['asOf'] for k in fields)
+            or primary['countries']['asOf'] != primary['sectors']['asOf']):
+        return
+    from bs4 import BeautifulSoup
+    from urllib.parse import urljoin
+    from collect_ssga_etf import Inputs, parse_page
+    links = BeautifulSoup(page, 'html.parser').select(f'link[rel~=alternate][hreflang={locale}]')
+    if len(links) != 1 or links[0].get('href') != alternate:
+        return
+    attempt = {'url': alternate, 'status': 'unavailable',
+               'primaryUrl': book['identitySourceUrl'], 'primarySha256': book['identitySha256'],
+               'primaryAsOf': primary['countries']['asOf']}
+    book.setdefault('sourceAttempts', []).append(attempt)
+    try:
+        body = fetch(alternate, ('text/html',), 6_000_000)
+        attempt['sha256'] = hashlib.sha256(body.encode()).hexdigest()
+        result, path = parse_page(body, {**share, 'collectComposition': True}, now)
+        inputs = Inputs()
+        inputs.feed(body)
+        if (not path or urljoin(alternate, path) != book['sourceUrl']
+                or result['index'] != primary['index'] or result['distribution'] != 'Accumulation'
+                or inputs.data['fund-quick-info']['attrs']['fund-assetclass-en']['value'] != 'Equity'
+                or not physical_ssga_page(body)):
+            raise ValueError('Different ACWI identity or holdings link')
+        if not all(result.get(k, {}).get('asOf') == book['asOf'] and
+                   result[k].get('basis') == 'fund' and result[k].get('rows') for k in fields):
+            raise ValueError('Different ACWI allocation dates or scope')
+    except (ValueError, KeyError, TypeError, OSError, http.client.HTTPException) as error:
+        attempt['reason'] = type(error).__name__ + ': ' + str(error)[:160]
+        return
+    attach_composition(book, result, 'same-date-state-street-published-allocations',
+                       alternate, attempt['sha256'])
+    book.update(identitySourceUrl=alternate, identitySha256=attempt['sha256'])
+    attempt.update(status='validated', asOf=book['asOf'])
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--apply',action='store_true');ap.add_argument('--only',nargs='+');ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     config={**json.loads((ROOT/'scripts/dca-complete-holdings-sources.json').read_text()),**json.loads((ROOT/'scripts/generated-holdings-sources.json').read_text())};now=dt.datetime.now(UTC)
@@ -236,6 +298,7 @@ def main():
                                 # An incomplete page breakdown must not discard the validated book.
                                 pass
                     attach_composition(h, result, 'same-date-state-street-published-allocations', c['sourceUrl'], page_hash)
+                    dated_acwi_allocations(h, c, page, result, now, get_text)
                 return isin,(h,[]),None
             if c.get('parser') == 'dws':
                 from collect_dws_etf import parse_product, parse_holdings
@@ -344,7 +407,10 @@ def main():
         write_json_atomic(status_path,status)
     # Bounded proof in the ordinary producer artifact, including PR runs that
     # deliberately do not commit or publish their acquired observations.
-    observations={isin:{**{key:h[key] for key in ['weightBasis','accessAttempts','sourceAttempts','asOf','checkedAt','validatedAt','basis','scope','sourceUrl','sourceUrls','sha256','method','identitySourceUrl','identitySha256','identityAsOf','identityMethod','shareSourceUrl','shareAsOf','shareSha256','shareDiscoverySourceUrl','shareDiscoverySha256','shareDocumentAdvertisedAsOf','shareDocumentPublicationDate','shareCatalogueReferenceDate','shareSourceAttempts','settlementCashProof','qualifiedExcludedPositions','qualifiedIdentityPositions','sourcePartial','partialSourceProof','unvaluedPositions'] if key in h},
+    observations={isin:{**{key:h[key] for key in ['positionDateSource','sourceStructure','weightBasis','accessAttempts','sourceAttempts','asOf','checkedAt','validatedAt','basis','scope','sourceUrl','sourceUrls','sha256','method','identitySourceUrl','identitySha256','identityAsOf','identityMethod','shareSourceUrl','shareAsOf','shareSha256','shareDiscoverySourceUrl','shareDiscoverySha256','shareDocumentAdvertisedAsOf','shareDocumentPublicationDate','shareCatalogueReferenceDate','shareSourceAttempts','settlementCashProof','qualifiedExcludedPositions','qualifiedIdentityPositions','sourcePartial','partialSourceProof','unvaluedPositions'] if key in h},
+        'economicSha256V1':economic_sha(isin,h),
+        'priorEconomicSha256V1':economic_sha(isin,previous[isin]) if previous.get(isin,{}).get('rows') else None,
+        'priorSourceSha256':previous.get(isin,{}).get('sha256'),
         'completeFile':h.get('complete') is True,'rows':len(h['rows']),
         'publishedEquityWeightPct':sum(r['weightPct'] for r in h['rows']),
         'identifiedEquityWeightPct':sum(r['weightPct'] for r in h['rows'] if re.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}[0-9]',r.get('isin') or ''))}

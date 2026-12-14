@@ -79,6 +79,15 @@ class RussellTests(unittest.TestCase):
     self.assertEqual(reader.call_count,2)
   with patch('collect_russell_composition.read_chart',side_effect=[values,ValueError('Russell printed weight ambiguous'),[['Technology',40.52]]]):
    with self.assertRaisesRegex(ValueError,'readings disagree'):qualify_chart(None,'unused')
+ def test_truncated_20261130_chart_never_implies_a_percent(self):
+  from collect_russell_composition import printed_weight
+  for text in ['13.32...', '13.32…']:
+   with self.assertRaisesRegex(ValueError,'truncated label'):
+    printed_weight(dict(text=text,conf='95'))
+  for confidence in ('74.99','nan','101'):
+   with self.assertRaisesRegex(ValueError,'ambiguous'):
+    printed_weight(dict(text='10.22%',conf=confidence))
+  self.assertEqual(printed_weight(dict(text='10.22%',conf='75')),10.22)
  def fixture(self):
   data=json.loads((FIX/'chart-2026-09-30.json').read_text())
   return Image.open(io.BytesIO(base64.b64decode(data['png'])))

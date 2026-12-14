@@ -1,4 +1,3 @@
-import {anniversaryPriceComparisonIssue} from '../../data/anniversary-price-quality.js'
 import { useSelectedRecords } from '../../lib/use-selected-records.js'
 import { lazy, Suspense } from 'react'
 const LexiqueSources = lazy(() => import('./LexiqueSources.jsx'))
@@ -61,7 +60,7 @@ export default function App({ initialFormat = FORMATS.ALEATOIRE, title, descript
   const { search } = useLocation();
   const requested=new URLSearchParams(search).get('asset')
   const excluded=initialFormat===FORMATS.ANNIVERSAIRE?runtime.ui?.ANNIVERSAIRE_EXCLUDED_ASSETS?.find(a=>a.id===requested):null
-  const issue=excluded?.anniversaryExclusionReason??(excluded?anniversaryPriceComparisonIssue(excluded,'1900-01',runtime.ui?.resolveAnniversaryLevel?.(requested,'')?.asOf??new Date())??'Période anniversaire non qualifiée.':null)
+  const issue=excluded?.anniversaryExclusionReason??(excluded?runtime.ui.levelIssue(excluded)??'Période anniversaire non qualifiée.':null)
   if(issue)return <main><PageHeader title={title??'Il y a X ans'} /><p role="alert">{issue}</p><Link to={getSimulationHref(requested)}>Voir le rendement qualifié</Link><p><Link to="/il-y-a-x-ans">Choisir un autre support</Link></p></main>
   // A new link to the same tool must also update its controls and preview.
   return <TweetMidiWorkspace key={search} runtime={runtime} search={search} initialFormat={initialFormat} title={title} description={description} />;
@@ -70,7 +69,7 @@ export default function App({ initialFormat = FORMATS.ALEATOIRE, title, descript
 function TweetMidiWorkspace({ search, initialFormat, title, description, runtime }) {
   const [studio, setStudio] = useState(false)
   const { pickForSelection, pickNext, getSubjectsForFormat, getSecondaryOptionsForFormat, buildTweetText, getMarketAsset } = runtime.engine;
-  const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], ANNIVERSAIRE_EXCLUDED_ASSETS = [], resolveAnniversaryLevel = () => null,
+  const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], LevelDetails, useLevelClock = () => Infinity, resolveAnniversaryLevel = () => null,
     AMOUNT_PRESETS: PA_AMOUNT_PRESETS = [], YEAR_PRESETS: PA_YEAR_PRESETS = [], YEAR_MIN: PA_YEAR_MIN = 0, YEAR_MAX: PA_YEAR_MAX = -1,
     POSTES: PA_POSTES = {}, POSTE_ORDER: PA_POSTE_ORDER = [], PRICE_OBSERVATION, RENT_OBSERVATION } = runtime.ui ?? {};
   const PA_YEARS = Array.from({ length: PA_YEAR_MAX - PA_YEAR_MIN + 1 }, (_, i) => PA_YEAR_MIN + i);
@@ -224,6 +223,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const currentAssetB = isComparatifCurrent ? getMarketAsset(current.assetIdB) : null;
   const observationA = resolveAnniversaryLevel(isComparatifCurrent ? current.assetIdA : current.assetId, niveauActuel);
   const observationB = resolveAnniversaryLevel(current.assetIdB, niveauActuelB);
+  const validUntil = useLevelClock(isAnniversaire, isComparatifCurrent, observationA, observationB);
   const niveauActuelValide = !!observationA;
   const niveauActuelBValide = !!observationB;
   const records = useSelectedRecords(isAnniversaire ? [current.assetId, current.assetIdA, current.assetIdB] : [], runtime.records);
@@ -253,11 +253,12 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
       </Suspense>
     </>
   }
-  const text = records.ready ? buildTweetText(publicationItem, { niveauActuel, niveauActuelB }) : '';
+  const invalidAnniversary = isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide));
+  const text = !records.ready ? '' : invalidAnniversary
+    ? "Observation automatique indisponible ou trop ancienne."
+    : buildTweetText(publicationItem, { niveauActuel, niveauActuelB });
   const missingLexiconData = records.ready && current.format === FORMATS.FICHE_LEXIQUE && !text;
-  const copyDisabled = !records.ready || missingLexiconData ||
-    (isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide)));
-
+  const copyDisabled = !records.ready || missingLexiconData || invalidAnniversary;
 
   const status = getLengthStatus(text.length);
   const isLongFormat = current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF;
@@ -282,6 +283,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
     : [];
 
   async function handleCopy() {
+    if (copyDisabled || Date.now() > validUntil) return;
     try {
       await copyPublicationText(text);
       setCopied(true);
@@ -292,6 +294,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   }
 
   async function handleImageDownload() {
+    if (copyDisabled || Date.now() > validUntil) return;
     setImageState('loading');
     try {
       await (runtime.images
@@ -326,7 +329,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
         subtitle={description ?? "Dilemmes, Fiches lexique, Comparatifs ETF, Anniversaires de prix, Performances historiques et Pouvoir d'achat, prêts à publier pour le créneau midi — sans dépendre de l'actualité du jour."}
       />
 
-      <ToolWorkspace renderImage={current.format === FORMATS.DILEMME ? undefined : renderPublicationImage} imageDisabled={copyDisabled} imageAlt={`Visuel ${title ?? "Tweet Midi"}`}>
+      <ToolWorkspace validUntil={validUntil} renderImage={current.format === FORMATS.DILEMME ? undefined : renderPublicationImage} imageDisabled={copyDisabled} imageAlt={`Visuel ${title ?? "Tweet Midi"}`}>
         <div className="tool-settings">
           <Card className="flex flex-col gap-4 p-5">
             {initialFormat === FORMATS.ALEATOIRE && <div>
@@ -361,13 +364,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
 
             {initialFormat !== FORMATS.ALEATOIRE && hasPreciseSelection && <button type="button" onClick={handleResetSelection} className="text-xs text-teal-400 underline decoration-dotted underline-offset-2">↺ Réinitialiser (retour à Aléatoire)</button>}
 
-            {format === FORMATS.ANNIVERSAIRE && (
-              <details className="text-xs text-slate-400">
-                <summary>{ANNIVERSAIRE_ELIGIBLE_ASSETS.length} actifs disponibles · pourquoi certaines absences ?</summary>
-                <p className="mt-2">Prix, unités ou périodes non qualifiés : {ANNIVERSAIRE_EXCLUDED_ASSETS.map(a => a.label).join(', ')}.</p>
-                {ANNIVERSAIRE_EXCLUDED_ASSETS.filter(a=>a.anniversaryCorporateActions?.length||a.anniversaryExclusionReason).map(a=><p key={a.id} className="mt-2">{a.anniversaryExclusionReason??anniversaryPriceComparisonIssue(a,'1900-01',resolveAnniversaryLevel(a.id,'')?.asOf??new Date())}</p>)}
-              </details>
-            )}
+            {format === FORMATS.ANNIVERSAIRE && <LevelDetails />}
 
             {isMarketFormat && (
               <div>

@@ -28,6 +28,37 @@ class QualifiedRoadmap(unittest.TestCase):
   self.assertEqual(r['metrics']['modelOad']['asOf'],'2026-10-13')
   self.assertIn('does not include fees',r['metrics']['yieldToWorst']['method'])
   self.assertEqual(r['metrics']['twelveMonTrlYld']['scope'],'Exact share, trailing 12 months')
+ def test_isolated_invalid_yield_and_recovery(self):
+  from qualified_physical_allocation import contract_results
+  from collect_qualified_exposures import qualify_yield_update
+  old=self.collect()
+  points=self.body['componentsByNameMap']['fundamentalsAndRisk']['containersByNameMap']['default']['dataPointsByNameMap']
+  source=points['yieldToWorst']
+  for invalid in [None,{},dict(source,value=True),dict(source,asOfDate=20270101),
+                  dict(source,infoBubble='Currency-hedged yield'),dict(source,active=False),
+                  dict(source,asOfDate=20261012),dict(source,value=source['value']+1)]:
+   with self.subTest(invalid=invalid):
+    points['yieldToWorst']=invalid
+    candidate=self.collect()
+    qualify_yield_update(candidate,old,self.config)
+    self.assertTrue(candidate['yieldToWorstUnavailable'])
+    self.assertEqual(candidate['metrics'],old['metrics'])
+    self.assertEqual(candidate['countries'],old['countries'])
+    result=contract_results([self.config],{'records':[candidate],'excluded':[]})
+    self.assertEqual(result['errors'][0]['field'],'yieldToWorst')
+    self.assertEqual(result['successes'][0]['id'],self.config['isin'])
+  points.pop('yieldToWorst')
+  fresh=self.collect()
+  qualify_yield_update(fresh,None,self.config)
+  result=contract_results([self.config],{'records':[fresh],'excluded':[]})
+  self.assertIn('No prior yield',result['errors'][0]['error'])
+  self.assertNotIn('yieldToWorst',fresh['metrics'])
+  points['yieldToWorst']=source
+  renewed=self.collect()
+  qualify_yield_update(renewed,candidate,self.config)
+  self.assertNotIn('yieldToWorstUnavailable',renewed)
+  self.assertEqual(renewed['metrics'],old['metrics'])
+
  def test_missing_exact_yield_stays_failed_without_replacing_its_proof(self):
   from qualified_physical_allocation import contract_results
   old=self.collect()

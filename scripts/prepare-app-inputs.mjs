@@ -1,3 +1,4 @@
+import {generateSameDay} from './utc-input-generation.mjs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -35,11 +36,15 @@ const [mode = 'build', flag, ...extra] = process.argv.slice(2)
 if (!Object.hasOwn(plans, mode) || flag && flag !== '--list' || extra.length) {
   throw Error('Usage: node scripts/prepare-app-inputs.mjs <dev|build> [--list]')
 }
-for (const [command, ...args] of plans[mode]) {
-  const label = [command === process.execPath ? 'node' : command, ...args].join(' ')
-  if (flag === '--list') console.log(label)
-  else {
-    console.log(`Preparing app inputs: ${label}`)
-    execFileSync(command, args, { cwd: fileURLToPath(new URL('..', import.meta.url)), stdio: 'inherit' })
+function generate() {
+  for (const [command, ...args] of plans[mode]) {
+    const label = [command === process.execPath ? 'node' : command, ...args].join(' ')
+    if (flag === '--list') console.log(label)
+    else {
+      console.log(`Preparing app inputs: ${label}`)
+      execFileSync(command, args, { cwd: fileURLToPath(new URL('..', import.meta.url)), stdio: 'inherit' })
+    }
   }
 }
+if (mode === 'build' && !flag) generateSameDay(generate)
+else generate()

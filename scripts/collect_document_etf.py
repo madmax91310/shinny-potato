@@ -122,7 +122,45 @@ class Text(HTMLParser):
         if value.strip():self.parts.append(value.strip())
 
 
+def structured_swap_facts(text, share, now):
+    """Same issuer page, new component. Never import collateral as exposure."""
+    from collect_etf_pilot import Components, source_date
+    contracts = {
+        'IE0002XZSHO1': ('335178', 'MSCI World Index'),
+        'IE000DQLYVB9': ('342916', 'S&P 500 Net TR Index (EUR)'),
+    }
+    parser = Components()
+    parser.feed(text)
+    component = parser.components.get('keyFundFacts')
+    if not component or share['isin'] not in contracts:
+        reject('Wrong legacy iShares product')
+    product, index = contracts[share['isin']]
+    context = component['context']
+    facts = component['containersByNameMap']['default']['dataPointsByNameMap']
+    expected = {'isin': share['isin'], 'seriesBaseCurrencyCode': 'EUR', 'indexSeriesName': index,
+                'productStructure': 'Synthetic', 'fundMethodologyTypeCode': 'Swap',
+                'assetClass': 'Equity', 'useOfProfitsCode': 'Accumulating'}
+    if (str(share['productId']) != product or str(context['productId']) != product
+            or share['currency'] != 'EUR' or context['currencyCode'] != 'EUR'
+            or any(facts.get(key, {}).get('value') != value for key, value in expected.items())):
+        reject('Wrong structured iShares swap share or mandate')
+    aum = facts['totalNetAssets']  # totalNetAssetsFundLevel is a different scope.
+    if (aum.get('prefix') or '').strip() != 'EUR':
+        reject('Wrong structured iShares share AUM currency')
+    ter = number(facts['emeaMgt']['value'], positive=False)
+    if not 0 <= ter <= 5:
+        reject('Invalid structured iShares TER')
+    return {**share, 'characteristics': {'terPct': ter},
+            'aum': {'amount': number(aum['value']), 'currency': 'EUR', 'scope': 'share-class',
+                    'asOf': source_date(aum['asOfDate'], now)},
+            'unavailable': ['performance: separate factsheet required',
+                            'exposures: swap basket is not the tracked-index composition']}
+
+
 def parse_legacy(text,share,now):
+    if ('walrus-render-on-client' in text and 'product-data-item' not in text
+            and not re.search(r'\bvar\s+portfolioId\b', text)):
+        return structured_swap_facts(text, share, now)
     if f'var portfolioId = "{share["productId"]}";' not in text:reject('Wrong legacy iShares product')
     fields={}
     for key,body in re.findall(r'<div class="product-data-item col-([\w-]+)[^"]*">([\s\S]*?)(?=<div class="product-data-item|<script|<div class="product-data-list|</section>)',text):

@@ -70,6 +70,74 @@ class FinalGate(unittest.TestCase):
                 self.assertIn('archive="$RUNNER_TEMP/artifact.tar"',block[0])
                 self.assertIn('archive="$RUNNER_TEMP/financial-artifact/artifact.tar"',block[0])
 
+    def test_isolated_static_build_and_corrupt_bundle(self):
+        import hashlib
+        encode = lambda x: json.dumps(x).encode()
+        levels = json.loads(Path('src/data/anniversary-levels.json').read_bytes())
+        key = 'etfLU1737652823Nav'
+        # A rebuilt site with a historical NAV, never a new NAV observation.
+        now = max(dt.datetime.fromisoformat(r['checkedAt']) for r in levels.values()
+                  if r.get('checkedAt') and '+' in r['checkedAt']) + 10*gate.DAY
+        self.record['checkedAt'] = now.date().isoformat()
+        self.info['builtAt'] = now.isoformat()
+        raw = encode(self.record)
+        paths = ['global-equities','freshness-policy','anniversary-levels','non-bond-levels']
+        src = {'src/data/'+k+'.json': Path('src/data/'+k+'.json').read_bytes() for k in paths}
+        hashes = {k:gate.blob(v) for k,v in src.items()}
+        hashes['public/data/asset-field-coverage.json'] = gate.blob(raw)
+        bundle = {'index.html':'a'*64, 'assets/code.js':'b'*64}
+        files = {'build-info.json':encode(self.info), 'data/asset-field-coverage.json':raw,
+                 'data/publication-manifest.json':encode({'files':hashes}), 'bundle':bundle}
+        def verify():
+            return gate.validate(files, 'a'*40, 'b'*40, now, src.__getitem__)
+        with self.assertRaisesRegex(ValueError, 'expired'):
+            verify()
+        files['anniversary-clock.json'] = encode(dict(version=1, files=bundle,
+            levels=hashlib.sha256(src['src/data/anniversary-levels.json']).hexdigest()))
+        # Verify the simulated alert without emitting a live Actions annotation.
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertIn(key, verify())
+        self.assertIn('::warning::Automatic anniversaries suspended:', output.getvalue())
+        self.assertIn(key, output.getvalue())
+        bundle['assets/code.js'] = 'c'*64
+        with self.assertRaisesRegex(ValueError, 'runtime seal'):
+            verify()
+        bundle['assets/code.js'] = 'b'*64
+        with self.assertRaisesRegex(ValueError, 'Wrong NAV'):
+            gate.check_identity(key, dict(levels[key], currency='USD'), {}, now)
+
+    def test_calendar_outage_does_not_hide_real_alerts(self):
+        import contextlib
+        import io
+        records = json.loads(Path('src/data/automated-etf.json').read_bytes())
+        perf = records[gate.FLOT]['performance']
+        policy = json.loads(Path('src/data/freshness-policy.json').read_bytes())['fields']['etf.performance']
+        seal = dict(isin=gate.FLOT, path='sheet', digest='x', historicalOnly=True)
+        row = dict(id=gate.FLOT,field='performance',present=True,sourceUrl=perf['sourceUrl'],
+                   checkedAt=perf['checkedAt'],asOf=perf['asOf'][:4],state='current')
+        edge = dt.datetime.fromisoformat(perf['checkedAt']).replace(tzinfo=gate.UTC) + (policy['checkDays']+1)*gate.DAY
+        def scope(now):
+            return gate.annual_scope([row],now,seal,lambda _:records,{'sheet':'x'},policy)
+        self.assertFalse(scope(edge-dt.timedelta(microseconds=1)))
+        with self.assertRaisesRegex(ValueError,'not isolated'):
+            scope(edge)
+        row['state']='check-overdue'
+        self.assertTrue(scope(edge))
+        self.assertTrue(scope(edge+dt.timedelta(milliseconds=1)))
+        seal['historicalOnly']=False
+        with self.assertRaisesRegex(ValueError,'not isolated'):
+            scope(edge)
+        seal['historicalOnly']=True
+        perf['yearEvidence']['2025']['sha256']='damaged'
+        with self.assertRaisesRegex(ValueError,'evidence'):
+            scope(edge)
+        # Production must still issue an annotation on a genuine overdue result.
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            gate.warn_suspensions(True, [])
+        self.assertIn('::warning::FLOT verification overdue',output.getvalue())
+
     def test_every_production_lane(self):
         for workflow,count in [('deploy-pages',2),('publish-validated-data',1)]:
             text=Path('.github/workflows/'+workflow+'.yml').read_text()
