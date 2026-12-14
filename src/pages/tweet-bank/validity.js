@@ -1,3 +1,4 @@
+import { ETF_GUIDES } from './etf-guides.js'
 import { MARKET_STORIES } from './market-stories.js'
 import { AUTOMATED_ETF } from '../../data/automated-etf.js'
 // Explicit editorial review: an archive month is never treated as a data snapshot.
@@ -21,7 +22,10 @@ const reviewedPedagogyIds = new Set(['pedagogy:world-sp500', 'pedagogy:dividende
 const generalIds = new Set([2, 20, 28, 34, 39, 44])
 const personalIds = new Set(['story:dix-ans-moins-10000-patrimoine-79058', 'story:profil-monsieur-tout-le-monde', 'story:bitcoin-3500-reflexions-proches', 'bilan:dca-septembre-530', 'story:pea-investir-pas-casino', 'bilan:pea-presque-10000-octobre-2026', 1, 3, 6, 7, 8, 9, 11, 14, 16, 18, 19, 22, 25, 29, 30, 33, 38, 40, 42, 43, 45, 46, 47])
 const marketIds = new Set([10, 15, 17, 21, 24, 27, 32, 37])
+const guideReviews = new Map(ETF_GUIDES.map(g => [g.id, g]))
 export function reviewPolicy(tweet) {
+  const guide = guideReviews.get(tweet.id)
+  if (guide && tweet.text === guide.text) return reviewed(tweet, guide.reviewedAt)
   if (['angle:x-1', 'angle:x-2', 'angle:x-6'].includes(tweet.id)) return { kind: 'general', maxAge: null }
   if (tweet.category === 'Question dimanche') return { kind: 'general', maxAge: null }
   if ([10, 17, 21, 27, 32, 48].includes(tweet.id) && tweet.reviewedAt && tweet.dataContract?.kind === 'live-guide') {

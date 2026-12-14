@@ -1,3 +1,4 @@
+import { ETF_GUIDES } from './etf-guides.js'
 import { additions, withHistory } from './x-history.js'
 import { reviewLegacyGuide } from './guideReview.js'
 import { reviseProductGuide } from './guideProducts.js'
@@ -300,7 +301,7 @@ Il baisse ? J'accumule, sans regarder le prix.
 ]
 
 // Stable ids retain publication tracking when the catalogue order changes.
-export const TWEETS = [...ARCHIVED_TWEETS, ...additions, ...SUNDAY_QUESTIONS, ...MARKET_STORIES, ...EDITORIAL_CASES.map(item => ({
+export const TWEETS = [...ARCHIVED_TWEETS, ...ETF_GUIDES, ...additions, ...SUNDAY_QUESTIONS, ...MARKET_STORIES, ...EDITORIAL_CASES.map(item => ({
   ...item, id: `pedagogy:${item.id}`, month: 'Intemporel', category: 'Pédagogie',
   formats: ['Explication pédagogique'],
 }))].map(tweet=>{const resolved=resolveGuideFees(reviewLegacyGuide(reviseProductGuide(tweet)),AUTOMATED_ETF);return {...resolved,dataContract:reusableContract(resolved)}}).map(withHistory)
