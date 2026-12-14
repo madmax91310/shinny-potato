@@ -317,6 +317,24 @@ class ExactBTCERecovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'timeline'):collect_level(self.config,self.now,fetch)
         self.assertEqual(fetch.call_count,2)
 
+    def test_rolling_window_excludes_open_session_and_old_close(self):
+        from unittest.mock import Mock
+        from urllib.error import HTTPError
+        today=int(self.now.timestamp())
+        for days in (3, 8):
+            fetch=Mock(return_value=self.chart(timestamp=[today-days*86400,today],
+                indicators={'quote':[{'close':[37.94599914550781,999]}]}))
+            if days == 3:
+                r=collect_level(self.config,self.now,fetch)
+                self.assertEqual((r['asOf'],r['value']),('2026-12-11',37.94599914550781))
+                self.assertEqual(r['sourceUrl'],'https://query2.finance.yahoo.com/v8/finance/chart/BTCE.DE?range=1mo&interval=1d&events=splits')
+            else:
+                with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
+            fetch.assert_called_once()
+        fetch=Mock(side_effect=HTTPError('url',403,'Denied',{},None))
+        with self.assertRaisesRegex(ValueError,'403'):collect_level(self.config,self.now,fetch)
+        fetch.assert_called_once()
+
     def test_bad_evidence_never_retried(self):
         from unittest.mock import Mock
         for body in [self.chart(indicators={'quote':[{'close':[1]}]}),

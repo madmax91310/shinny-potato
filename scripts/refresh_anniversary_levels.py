@@ -53,8 +53,19 @@ def btce_daily(url, fetch, config):
             'DE000A27Z304','XETR','EUR','close'):
         reject('BTCE listing mismatch')
 
+    # Both hosts returned metadata alone for the explicit period. Use a
+    # supported rolling range, still DAILY raw closes. completed() excludes
+    # today's Berlin session and enforces the same seven-day limit.
+    url = url.split('?', 1)[0] + '?range=1mo&interval=1d&events=splits'
+
     def request(endpoint):
-        body = fetch(endpoint)
+        from urllib.error import HTTPError
+        try:
+            body = fetch(endpoint)
+        except HTTPError as exc:
+            if exc.code == 403:
+                reject('BTCE access denied (403)')
+            raise
         chart = body['chart']
         if chart.get('error') or len(chart.get('result') or []) != 1:
             reject('Ambiguous BTCE chart')
