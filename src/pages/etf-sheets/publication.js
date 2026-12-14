@@ -138,7 +138,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const issuer=d.issuer || e.name.split(' ')[0]
   const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
   const intro=story(item,rank,d,now,years,currency)
-  const example=rank && !intro.includes('→') && !intro.includes('Xylem') && e.isin!=='IE00B3XXRP09' && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
+  const example=rank && e.category!=='Obligataires' && !intro.includes('→') && !intro.includes('Xylem') && e.isin!=='IE00B3XXRP09' && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
     ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
   const adjusted=period.method.includes('cours ajustés')
   const listingSource=adjusted && period.method.split(' · ')[1].replace('cours ajustés ','')
