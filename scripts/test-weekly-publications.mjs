@@ -30,16 +30,32 @@ try {
   const snapshot = await checkCobaltHome(page)
   // Keep the explicit approved schedule as well as comparing all registry notes,
   // titles and exact hrefs in the shared check.
-  const sunday = editorialWeek(parisDay(new Date(await page.evaluate(() => Date.now())))).days[6]
+  const { cycle, days } = editorialWeek(parisDay(new Date(await page.evaluate(() => Date.now()))))
+  const sunday = days[6]
+  const b = cycle === 'B'
   const skipMidday = sunday.evening.some(e => e.path === '/il-y-a-x-ans' && e.planned)
   assert.deepEqual(snapshot, [
-    [0,'morning',[]], [0,'midday',['/performance-depuis','/presentations','/france-100-menages','/idees-classements']], [0,'evening',['/tweets-factsheets','/generateur-portefeuilles']],
-    [1,'morning',[]], [1,'midday',['/classements-performances','/fiche-lexique','/idees-classements']], [1,'evening',['/le-dca-de','/le-budget-de']],
-    [2,'morning',[]], [2,'midday',['/calculateur-investissement','/france-100-menages','/idees-classements']], [2,'evening',['/comparatif-courtiers','/hey-grok','/fiches-etf']],
-    [3,'morning',[]], [3,'midday',['/classements-performances','/calculateur-investissement','/performance-depuis','/idees-classements']], [3,'evening',['/banque-tweets']],
-    [4,'morning',[]], [4,'midday',['/fiches-etf','/classements-performances','/idees-classements']], [4,'evening',['Tweet personnel','/le-budget-de']],
-    [5,'morning',[]], [5,'midday',['Bilan de la semaine','/idees-classements']], [5,'evening',['Citation du bilan']],
-    [6,'morning',[]], [6,'midday',['/portefeuilles-investisseurs',...(skipMidday ? [] : ['/il-y-a-x-ans']),'/idees-classements']], [6,'evening',['/banque-tweets','/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
+    [0,'morning',[]], [0,'midmorning',['/banque-tweets']],
+    [0,'midday',['/performance-depuis','/presentations','/france-100-menages','/idees-classements']],
+    [0,'afternoon',[b ? '/il-y-a-x-ans' : '/pouvoir-achat']], [0,'evening',['/tweets-factsheets','/generateur-portefeuilles']],
+    [1,'morning',[]], [1,'midmorning',[b ? '/pouvoir-achat' : '/il-y-a-x-ans']],
+    [1,'midday',['/classements-performances','/fiche-lexique','/idees-classements']],
+    [1,'afternoon',['/banque-tweets']], [1,'evening',['/le-dca-de','/le-budget-de']],
+    [2,'morning',[]], [2,'midmorning',[b ? '/idees-classements' : '/faits-marquants-marches']],
+    [2,'midday',['/calculateur-investissement','/france-100-menages','/idees-classements']],
+    [2,'afternoon',[b ? '/faits-marquants-marches' : '/idees-classements']], [2,'evening',['/comparatif-courtiers','/hey-grok','/fiches-etf']],
+    [3,'morning',[]], [3,'midmorning',['/banque-tweets']],
+    [3,'midday',['/classements-performances','/calculateur-investissement','/performance-depuis','/idees-classements']],
+    [3,'afternoon',[b ? '/duels-portefeuilles' : '/presentations']], [3,'evening',['/banque-tweets']],
+    [4,'morning',[]], [4,'midmorning',[b ? '/presentations' : '/pouvoir-achat']],
+    [4,'midday',['/fiches-etf','/classements-performances','/idees-classements']],
+    [4,'afternoon',['/banque-tweets']], [4,'evening',['Tweet personnel','/le-budget-de']],
+    [5,'morning',[]], [5,'midmorning',['/fiches-pratiques']],
+    [5,'midday',['Bilan de la semaine','/idees-classements']],
+    [5,'afternoon',[]], [5,'evening',['Citation du bilan']],
+    [6,'morning',[]], [6,'midmorning',[]],
+    [6,'midday',['/portefeuilles-investisseurs',...(skipMidday ? [] : ['/il-y-a-x-ans']),'/idees-classements']],
+    [6,'afternoon',[]], [6,'evening',['/banque-tweets','/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
   ])
   assert.equal(await page.getByRole('link', {name:/Vrai ou faux|Cas concrets|Dilemme/}).count(), 0)
   assert.equal(await page.locator('.workspace-tool-card[href$="/tweet-midi"]').count(), 0)
