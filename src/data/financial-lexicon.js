@@ -1,5 +1,5 @@
 import { currentSavingsObservation } from './economic-data.js'
-const livretRate = currentSavingsObservation().rate.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+const livretRate = currentSavingsObservation()?.rate?.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})
 import { REGULATORY as R, regulatoryNumber as n, regulatoryMoney as money } from './regulatory-data.js'
 // Bibliothèque de termes du lexique financier — reprise telle quelle de la session
 // d'origine (fiches pré-rédigées à la main, vérifiées avec sources). Deux variantes :
@@ -91,7 +91,7 @@ export const TERMES = [
   pourQui:`Tu constitues ton épargne de précaution (3 à 6 mois de dépenses) avant de penser à investir.`,
   mecanismeTitre:`💼 Qu'est-ce qu'on met dedans ?`,
   mecanismeContenu:`✅ Uniquement des dépôts et retraits en euros\n✅ Plafond de dépôt : ${n('livretCeiling')}€\n✅ Disponible à tout moment, sans délai ni pénalité\n❌ Aucun placement en actions, ETF ou fonds`,
-  attention:`Le taux (${livretRate}% selon la dernière publication validée) est fixé par l'État et réévalué deux fois par an, au 1er février et au 1er août — il ne suit pas toujours l'inflation, donc ton épargne peut perdre du pouvoir d'achat certaines années.`,
+  attention:`Le taux (${livretRate ? livretRate + '% selon la dernière publication validée' : 'donnée indisponible'}) est fixé par l'État et réévalué deux fois par an, au 1er février et au 1er août — il ne suit pas toujours l'inflation, donc ton épargne peut perdre du pouvoir d'achat certaines années.`,
   fraisTitre:`💰 Fiscalité`,
   fraisContenu:`Les intérêts sont totalement exonérés d'impôt sur le revenu et de prélèvements sociaux.`,
   avantage:`Pour l’argent dont tu peux avoir besoin bientôt, sa disponibilité compte souvent davantage que quelques dixièmes de rendement.`
