@@ -50,8 +50,10 @@ for (const story of fixed) {
 assert.equal(new Set(stories.map(row => row.family)).size, 6);
 for (const fact of FACTS) {
   const text = buildTweetText(fact);
+  assert(!/\bde (avril|août|octobre)\b/.test(text), fact.id);
   assert(!/(?<![\p{L}])(?:je|mon|mes)(?![\p{L}])/iu.test(text), `Pas d'expérience personnelle attribuée : ${fact.id}`);
   assert(text.endsWith('Pas un conseil financier.'), fact.id);
+  assert.equal(text.split('Pas un conseil financier.').length, 2, fact.id);
   assert(fact.sources?.length, `Sources accessibles : ${fact.id}`);
 }
 assert(narratives.every(row => typeof row.text === 'string'), 'Chaque récit est écrit, jamais dérivé des performances');
