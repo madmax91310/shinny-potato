@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { HOME_TOOLS, TOOL_GROUPS } from '../src/tools.js'
-import { editorialWeek, parisDay, scheduleLabel } from '../src/data/editorial-calendar.js'
+import { editorialWeek, parisDay, periods, scheduleLabel } from '../src/data/editorial-calendar.js'
 
 // Shared by the home, weekly-publication and full tool suites.
 export async function checkCobaltHome(page) {
@@ -39,7 +39,7 @@ export async function checkCobaltHome(page) {
     const panel = page.getByRole('tabpanel')
     assert.equal(await panel.getAttribute('data-day'), String(index))
     assert.equal(await panel.locator('.home-day-band h2').textContent(), day.day + ' ' + day.date.getUTCDate())
-    for (const period of ['morning','midday','evening']) {
+    for (const [period] of periods) {
       const links = day[period].filter(entry => entry.path)
       const slot = panel.locator(`[data-period="${period}"]`)
       assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), links.map(entry => (entry.href ?? entry.path).slice(1)), `${day.day}: exact ${period} destinations`)
