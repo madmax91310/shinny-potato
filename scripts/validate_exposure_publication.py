@@ -195,6 +195,14 @@ def prefer_precise_rankings(candidate, previous):
     record = candidate['record']
     for key in RANKINGS:
         old, new = previous.get(key, {}), record.get(key, {})
+        # A fresh receipt of the identical API book is not a rounded
+        # product-page substitute. Keep its own verified control time.
+        if (old.get('rankClassificationID') is not None
+                and new.get('sourceUrl','').startswith('https://dataspanapi.wisdomtree.com/funddetails/rankings/?')
+                and re.fullmatch('[a-f0-9]{64}',str(new.get('sha256')))
+                and new.get('checkedAt','') > old.get('checkedAt','')
+                and {**old, 'checkedAt':new['checkedAt']} == new):
+            continue
         if (old.get('rankClassificationID') is not None and
                 old.get('asOf') == new.get('asOf') and old != new):
             candidate.setdefault('pageRankings', {})[key] = new

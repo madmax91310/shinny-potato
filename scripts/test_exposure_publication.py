@@ -411,6 +411,15 @@ if __name__=='__main__':unittest.main()
 
 
 class PairedAum(unittest.TestCase):
+ def test_verified_api_replay_is_not_rounded_html(self):
+  field=dict(sourceUrl='https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WTAI%20LN&isoCode=en-GB',
+             checkedAt='2026-12-12',asOf='2026-12-10',rankClassificationID=6,sha256='a'*64)
+  for digest in ['a'*64,'b'*64]:
+   entry=dict(field,checkedAt='2026-12-14',sha256=digest)
+   row=dict(isin='IE00BDVPNG13',record=dict(countries=entry))
+   publication.prefer_precise_rankings(row,dict(countries=field))
+   self.assertEqual(row['record']['countries'],entry if digest==field['sha256'] else field)
+
  def test_unilateral_control_or_different_observation_cannot_publish(self):
   from issuer_routes import ROUTES
   share = dict(isin='IE00BKLF1R75',sourceUrl='https://example.test/issuer')
