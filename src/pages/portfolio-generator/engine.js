@@ -1,3 +1,4 @@
+import { focusedValid, profileNote } from './focusedProfiles.js'
 import { displayWeights } from './weights.js';
 import { assetKind, constructionIssues } from './controls.js';
 import { benchmarkKey } from '../../data/asset-selection.js';
@@ -66,6 +67,7 @@ function computePairUsage(history) {
 function candidatePairs(riskId, profileId) {
   const pairs = [];
   PROFILES.forEach((p) => {
+    if (p.focused && profileId !== p.id) return;
     if (profileId && profileId !== "auto" && profileId !== p.id) return;
     Object.keys(p.riskCombos).forEach((r) => {
       if (riskId && riskId !== "auto" && riskId !== r) return;
@@ -76,11 +78,7 @@ function candidatePairs(riskId, profileId) {
 }
 function pickPair(riskId, profileId, pairUsage) {
   let pairs = candidatePairs(riskId, profileId);
-  if (pairs.length === 0) {
-    // Combinaison demandée incompatible (ne devrait pas arriver depuis l'UI, qui filtre déjà) :
-    // on retombe sur l'ensemble des paires valides plutôt que de planter.
-    pairs = candidatePairs("auto", "auto");
-  }
+  if (!pairs.length) throw Error("Profil indisponible ou niveau incompatible.");
   const keys = pairs.map((p) => pairKey(p.profileId, p.riskId));
   const weights = keys.map((k) => 1 / ((pairUsage[k] || 0) + 1));
   const chosenKey = weightedPick(keys, weights);
@@ -196,6 +194,7 @@ const CRYPTO_CURIEUX_BITCOIN_BOUNDS = {
   dynamique: { min: 15, max: 30 },
 };
 function violatesProfileInvariant(profileId, selection, riskId) {
+  if (!focusedValid(profileId,selection)) return true;
   if (constructionIssues(selection, riskId).length) return true;
   if (profileId === "pro_europe") {
     const europePct = selection
@@ -467,7 +466,7 @@ export function renderTweetText(portfolio) {
   const weights = displayWeights(rows);
   const shown = rows.map(r=>({...r,pct:weights.get(r.id)}));
   const { hook, transition, remark } = portfolioPostEditorial(portfolio, shown, perf, annualized, rows);
-  const blocks = [hook];
+  const blocks = [hook,profileNote({...portfolio,selection:rows})];
   if (rows.length) {
     blocks.push(transition, shown.map(row =>
       `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}${row.isin && rows.some(r=>r.id!==row.id && portfolioPostName(r)===portfolioPostName(row))?' · '+row.isin:''}\n${portfolioPostRole(row, rows)}`

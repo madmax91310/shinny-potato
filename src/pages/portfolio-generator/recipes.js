@@ -1,3 +1,4 @@
+import { focusedRecipes } from './focusedProfiles.js'
 import { getAsset } from '../../data/portfolio-assets.js';
 import { hasCompleteAutomaticWindow } from './performance.js';
 // Constructions : les rendements, noms et instruments restent dans la banque commune.
@@ -170,6 +171,7 @@ function protectSlots(assets, profileId) {
 export function getRecipes(profileId, riskId) {
   const base = PROFILES.find(p => p.id === profileId)?.riskCombos[riskId];
   if (!base) return [];
+  const focused=focusedRecipes(profileId); if(focused) return focused;
   // Une ligne World ne devient plus implicitement ACWI, Quality ou Momentum.
   // Les nouveaux biais factoriels et petites capitalisations ont leurs propres recettes.
   // Rebalance historical seeds before jitter: cumulative caps must already be
