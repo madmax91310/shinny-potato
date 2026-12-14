@@ -83,60 +83,180 @@ export function calculate({ mode, amount: m, startYear: a, endYear: b }, data = 
   return { ...common, rows, monthly, annual: 12 * monthly, prices: 100 * (factor - 1) }
 }
 
+// The image keeps every row. In the copy, the opening sentence can carry
+// the selected row while the other amounts remain in the comparison.
+const shortNames = {
+  [series[food]]: 'Aliments et boissons sans alcool',
+  'Habillement et chaussures': 'Vêtements et chaussures',
+  'Loisirs, sport et culture': 'Loisirs, sport, culture',
+}
+
+// These templates contain only French text, single emoji, arrows, minus and
+// euro signs. Keep the full twitter-text parser in the exhaustive test suite.
+function fits(text) {
+  return text.length + (text.match(/[€→−]/g)?.length ?? 0) <= 280
+}
+
+function annualText(d) {
+  const { mode, a, b, m, rows } = d
+  const money = euro(m)
+  const amount = (n) => euro(Math.abs(n))
+  const direction = (n) => (n > 0 ? 'de plus' : 'de moins')
+  const visible = (n) => number.format(Math.abs(n)) !== '0'
+  const dated = ({ label, value }) => label + '   ' + euro(value)
+  const parts = (...paragraphs) =>
+    [...paragraphs.filter(Boolean), 'INSEE · IPC'].join('\n\n').replaceAll('\u202f', '\xa0')
+
+  if (mode === 'prix') {
+    const trend =
+      d.inflation === 0
+        ? 'sont restés stables'
+        : !visible(d.inflation)
+          ? 'ont peu varié (< 0,01 %)'
+          : (d.inflation > 0 ? 'ont augmenté' : 'ont baissé') +
+            ' de ' +
+            number.format(Math.abs(d.inflation)) +
+            ' %'
+    const list = rows.map((r) => (shortNames[r.label] ?? r.label) + ' ' + pct(r.value)).join('\n')
+    const intro = `En France, les prix ${trend} (${a}–${b}).`
+    const full = parts(intro, list)
+    return fits(full) ? full : parts(`France, ${a}–${b} · Prix moyens ${pct(d.inflation)}`, list)
+  }
+
+  if (mode === 'epargne') {
+    const timeline = sample(rows, m >= 100000 ? 3 : 4)
+      .slice(1)
+      .map(dated)
+      .join('\n')
+    const result =
+      d.real === 0
+        ? 'Vous avez gardé le même pouvoir d’achat.'
+        : visible(d.delta)
+          ? `Vous avez ${d.delta < 0 ? 'perdu' : 'gagné'} ${amount(d.delta)} de pouvoir d’achat (${pct(d.real)}).`
+          : 'L’écart de pouvoir d’achat est inférieur à un centime.'
+    if (rows.length === 2) {
+      return parts(
+        `💰 De ${a} à ${b}, vous avez laissé ${money} sur un compte sans intérêts, sans y toucher.`,
+        `En ${b}, votre solde n’a pas bougé. Il représente ${euro(rows.at(-1).value)} en euros de ${a}.`,
+        result,
+      )
+    }
+    const full = parts(
+      `💰 Vous avez laissé ${money} sur un compte sans intérêts de ${a} à ${b}, sans y toucher.`,
+      `Votre solde reste fixe. Voici ce qu’il vaut en euros de ${a}.\n` + timeline,
+      result,
+    )
+    return fits(full)
+      ? full
+      : parts(
+          `Vos ${money} sont restés sans intérêts ni mouvements de ${a} à ${b}.\n\nEn euros de ${a}\n` +
+            timeline,
+          result,
+        )
+  }
+
+  if (mode === 'passe') {
+    const first = rows[0]
+    const full = parts(
+      `⏳ Avec ${money} nets par mois en ${b}, vous aviez le même pouvoir d’achat qu’avec ${euro(first.value)} en ${first.label}.`,
+      'Et les années suivantes ?\n' + rows.slice(1).map(dated).join('\n'),
+    )
+    return fits(full)
+      ? full
+      : parts(
+          `Vos ${money} nets par mois en ${b} équivalaient à ces revenus à pouvoir d’achat égal.`,
+          rows.map(dated).join('\n'),
+        )
+  }
+
+  const target = euro(rows.find((r) => r.label === m).value)
+  const others = rows
+    .filter((r) => r.label !== m)
+    .map((r) => number.format(r.label) + '→' + euro(r.value))
+    .join('\n')
+  if (mode === 'salaire') {
+    const gap = visible(d.monthly)
+      ? `${amount(d.monthly)} ${direction(d.monthly)}`
+      : 'moins de 0,01 € d’écart'
+    if (!visible(d.monthly) && d.prices !== 0)
+      return parts(
+        `Avec ${money} nets par mois en ${a}, il vous aurait fallu ${target} en ${b} à pouvoir d’achat égal. L’écart est inférieur à un centime.`,
+        others,
+      )
+    if (d.prices === 0)
+      return parts(
+        `Avec ${money} nets par mois en ${a}, vous gardiez le même pouvoir d’achat en ${b} sans changer de salaire. Les prix sont restés stables (0 %).`,
+        others,
+      )
+    const full = parts(
+      `💶 Avec ${money} nets par mois en ${a}, il vous aurait fallu ${target} en ${b} pour suivre les prix (${pct(d.prices)}).\n\nÇa fait ${gap} par mois.`,
+      others,
+    )
+    return fits(full)
+      ? full
+      : parts(
+          `Pour suivre les prix (${pct(d.prices)}), vos ${money} nets par mois en ${a} équivalaient à ${target} en ${b}.\n\nSoit ${gap}.`,
+          others,
+        )
+  }
+
+  const gap = visible(d.monthly)
+    ? `${amount(d.monthly)}/mois et ${amount(d.annual)}/an ${direction(d.annual)}`
+    : visible(d.annual)
+      ? `${amount(d.annual)} ${direction(d.annual)} sur l’année`
+      : 'moins de 0,01 € d’écart par an'
+  if (d.annual === 0)
+    return parts(
+      `Votre panier de ${money} par mois en ${a} aurait coûté autant en ${b}. Les prix moyens des aliments et boissons sans alcool sont restés stables.`,
+      others,
+    )
+  const full = parts(
+    `🛒 Votre panier à ${money}/mois en ${a} aurait coûté en moyenne ${target} en ${b} (aliments et boissons sans alcool).`,
+    `${gap}.`,
+    others,
+  )
+  return fits(full)
+    ? full
+    : parts(
+        `Aliments et boissons sans alcool · Vos ${money}/mois en ${a} équivalaient en moyenne à ${target} en ${b}.`,
+        `${gap}.`,
+        others,
+      )
+}
+
 function publication(d) {
   const { mode, a, b, m, rows } = d
   const period = `${a} – ${b}`
   let table = []
-  let title, subtitle, note, intro, lines, closing, columns
+  let title, subtitle, note, columns
   if (mode === 'salaire') {
     title = 'Salaires et inflation'
     subtitle = 'Prix à la consommation  ' + pct(d.prices)
     note = 'Équivalences théoriques en net par mois'
-    intro = `${euro(m)} nets par mois en ${a}. Combien en ${b} à pouvoir d’achat égal ?`
-    closing = `Prix en France ${pct(d.prices)}\nSalaires théoriques.`
   } else if (mode === 'courses') {
     title = 'Budget alimentaire'
     subtitle = 'Aliments et boissons non alcoolisées'
     note = `${change(d.monthly, '€')}/mois  ·  ${change(d.annual, '€')}/an`
-    intro = `${euro(m)}/mois en ${a}. Le même panier en ${b} ?\nAliments et boissons sans alcool.`
-    closing = `Écart ${note}`
   } else if (mode === 'epargne') {
     title = 'Pouvoir d’achat de l’épargne'
     subtitle = 'Solde fixe sans intérêts · ' + euro(m)
     note = change(d.delta, '€') + '  ·  ' + pct(d.real)
-    intro = `${euro(m)} sans intérêts ni mouvements de ${a} à ${b}.\n\nPouvoir d’achat en euros de ${a}`
-    lines = sample(rows, m > 50000 ? 3 : 5).map((r) => r.label + '   ' + euro(r.value))
-    closing = 'Variation réelle  ' + note
   } else if (mode === 'prix') {
     title = 'Sept postes de dépenses'
     subtitle = 'Variation cumulée des prix en France'
     note = 'Inflation générale   ' + pct(d.inflation)
-    intro = `Prix en France · ${a}–${b}`
-    lines = rows.map(
-      (r) =>
-        r.label.replace('Aliments et boissons non alcoolisées', 'Aliments et boissons sans alcool') +
-        ' ' +
-        pct(r.value),
-    )
-    closing = 'IPC global ' + pct(d.inflation)
   } else {
     title = 'Un salaire dans le passé'
     subtitle = `${euro(m)} nets par mois en ${b}`
     note = 'À pouvoir d’achat constant'
-    intro = `Pour ${euro(m)} nets par mois en ${b}, quel équivalent à pouvoir d’achat égal ?`
     columns = ['Année', 'Net mensuel']
     table = [...rows.map((r) => [String(r.label), euro(r.value), false]), [String(b), euro(m), true]]
-    lines = table.slice(0, -1).map(([l, r]) => l + '   ' + r)
   }
-  if (!lines) {
+  if (mode === 'salaire' || mode === 'courses') {
     table = rows.map((r) => [euro(r.label), euro(r.value), r.label === m])
-    lines = rows.map((r) => number.format(r.label) + ' → ' + euro(r.value))
   }
   columns ??= [a + ' · par mois', b + ' · par mois']
-  const text = [intro, lines.join('\n'), closing, 'INSEE · IPC']
-    .filter(Boolean)
-    .join('\n\n')
-    .replaceAll('\u202f', '\u00a0')
+  const text = annualText(d)
   return { ...d, title, subtitle, note, table, columns, text, period }
 }
 

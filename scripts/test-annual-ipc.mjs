@@ -53,3 +53,55 @@ for (const { result } of annualPool) {
   assert.ok(parseTweet(result.text).valid, result.text)
 }
 console.log(annualPool.length, 'suggestions annuelles, cinq calculs et longueur X vérifiés')
+
+// Exhaust all preset periods and selections, including the free input limits.
+let count = 0,
+  maximum = 0
+for (const [mode, topic] of Object.entries(topics)) {
+  const amounts = topic.free
+    ? [...topic.amounts, 0.01, 49999.99, 999999999.99]
+    : mode === 'prix'
+      ? [undefined]
+      : topic.amounts
+  for (const startYear of mode === 'passe' ? years.slice(0, 1) : years) {
+    for (const endYear of years) {
+      if (endYear - startYear < (mode === 'passe' ? 4 : 1)) continue
+      for (const amount of amounts) {
+        const { result } = annualItem({ mode, startYear, endYear, amount })
+        const parsed = parseTweet(result.text)
+        assert.ok(parsed.valid, result.text)
+        assert.ok(result.text.includes(startYear) && result.text.includes(endYear))
+        assert.ok(result.text.endsWith('INSEE · IPC'))
+        assert.doesNotMatch(result.text, /undefined|NaN|−0(?: |,00 )%/)
+        if (mode !== 'prix') assert.match(result.text, /\b(vos|votre|vous)\b/i)
+        maximum = Math.max(maximum, parsed.weightedLength)
+        count++
+      }
+    }
+  }
+}
+console.log(count, 'combinaisons vérifiées, maximum pondéré', maximum)
+
+function scenario(mode, level, amount) {
+  const source = Object.fromEntries(Object.keys(series).map((id) => [id, { 2010: 100, 2011: level }]))
+  const { result } = annualItem({ mode, amount }, source)
+  assert.ok(parseTweet(result.text).valid, result.text)
+  return result
+}
+for (const mode of ['prix', 'salaire', 'courses', 'epargne']) {
+  for (const level of [80, 100, 100.000001, 125, 150]) {
+    const { text } = scenario(mode, level)
+    assert.doesNotMatch(text, /−0 %|\b0 € de (moins|plus)\./)
+    if (level === 100) assert.doesNotMatch(text, /de plus|de moins|perdu|gagné|augmenté|baissé/)
+  }
+}
+assert.match(scenario('salaire', 80).text, /de moins/)
+assert.match(scenario('courses', 80).text, /de moins/)
+assert.match(scenario('epargne', 80).text, /gagné/)
+assert.match(scenario('epargne', 125, 0.01).text, /inférieur à un centime/)
+assert.match(scenario('epargne', 125).text, /perdu/)
+const ties = scenario('prix', 125)
+assert.equal(ties.rows.length, 7)
+assert.equal(ties.text.match(/\+25 %/g).length, 7)
+assert.doesNotMatch(ties.text, /en tête|plus forte/)
+assert.ok(annualItem({ mode: 'epargne', amount: 1e9 }).error)
