@@ -416,9 +416,9 @@ function buildAnniversaryPublication(item, rawA, rawB) {
   }));
   const ym = ymForYearsBack(item.yearsBack, anniversaryReferenceDate(entries, TODAY));
   const date = { label: fmtYm(ym, { monthLabels: MONTHS_FULL }), month: ym.slice(5) };
-  const rows = entries.map(({ asset, observation }) => {
+  const rows = entries.map(({ asset, observation }, index) => {
     requireAnniversaryPriceComparison(asset, ym, observation?.asOf ?? TODAY);
-    const hist = getHistoricalPrice(asset.id, ym);
+    const hist = getHistoricalPrice(ids[index], ym);
     const gain = observation ? ((observation.value - hist) / hist) * 100 : null;
     return { asset, observation, hist, gain };
   });
