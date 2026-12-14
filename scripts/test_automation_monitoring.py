@@ -518,3 +518,63 @@ class AlertCenterTests(unittest.TestCase):
         self.assertEqual(len(api.comments), 0)
 
 if __name__ == '__main__': unittest.main()
+
+class FinancialWatchTests(unittest.TestCase):
+    def test_january_utc_once_then_recover_only_with_published_proof(self):
+        key='finance:bitcoin-yahoo-monthly'
+        btc={'currency':'USD','periods':['2026-11']}
+        context={**CONTEXT,'historyChecks':{'bitcoin-yahoo-monthly':btc}}
+        self.assertNotIn(key,evaluate(STATE,context,'2027-01-09T23:59:59Z')['active'])
+        initial=evaluate(STATE,context,'2027-01-10T00:00:00Z')
+        self.assertEqual(initial['active'][key]['missingPeriods'],['2026-12'])
+        state={**STATE,'monitoring':initial}
+        repeated=evaluate(state,context,'2027-01-11T00:00:00Z')
+        self.assertTrue('update-bitcoin-monthly.yml' in issue_body(repeated,'madmax91310/shinny-potato'))
+        seen={'seen':[fingerprint(initial['active'][key])],'lastSentAt':initial['checkedAt']}
+        self.assertEqual(notification_plan(repeated,seen),([],False))
+        btc['periods'].append('2026-12')
+        self.assertIn(key,evaluate(state,context,'2027-01-11T01:00:00Z')['active'])
+        context['deliveredRegisters']=['bitcoin-yahoo-monthly']
+        self.assertNotIn(key,evaluate(state,context,'2027-01-11T02:00:00Z')['active'])
+
+    def test_group_levels_and_require_the_same_ids(self):
+        key='finance:anniversary-levels'
+        rows=[dict(field='niveau',status='créneau tardif',deadline='2026-12-18T00:00:00.001Z',id=str(i)) for i in range(185)]
+        context={**CONTEXT,'publicationWindows':rows,'deliveredRegisters':['anniversary-levels']}
+        self.assertNotIn(key,evaluate(STATE,context,'2026-12-17T17:00:00Z')['active'])
+        monitor=evaluate(STATE,context,'2026-12-17T19:00:00Z')
+        self.assertEqual(len(monitor['active'][key]['affected']),185)
+        state={**STATE,'monitoring':monitor}
+        for row in rows:row.update(status='valide',deadline='2026-12-24T00:00:00Z')
+        self.assertIn(key,evaluate(state,{**context,'publicationWindows':rows[:-1]},'2026-12-18T01:00:00Z')['active'])
+        self.assertNotIn(key,evaluate(state,context,'2026-12-18T01:00:00Z')['active'])
+
+    def test_failed_checks_and_missing_observer(self):
+        run=dict(id=42,created_at=NOW,conclusion='failure')
+        key='finance:daily'
+        monitor=evaluate(STATE,{**CONTEXT,'dailyFinance':[run,run]})
+        self.assertIn('/runs/42',monitor['active'][key]['runUrl'])
+        state={**STATE,'monitoring':monitor}
+        self.assertIn(key,evaluate(state)['active'])
+        run['conclusion']='success'
+        self.assertNotIn(key,evaluate(state,{**CONTEXT,'dailyFinance':[run]})['active'])
+        self.assertIn(key,evaluate(STATE,{**CONTEXT,'dailyFinance':[run]},'2026-10-18T08:01:00Z')['active'])
+
+    def test_candidate_check_fails_on_invalid_digest_without_publication(self):
+        import check_candidate_integrity as check
+        import hashlib
+        oid='a'*40
+        name='src/data/automated-economic.json'
+        body=b'{"ok":1}'
+        hashes={name:hashlib.sha256(body).hexdigest()}
+        manifest=dict(schema=1,family='economic-data',status='quarantined',rules='f'*64,
+                      source=dict(commit='b'*40,run='1'),hashes=hashes)
+        def read(*args):
+            if args[0]=='rev-parse':return b'blob-id'
+            self.assertEqual(args[0],'cat-file')
+            raw=body if args[2].endswith(name) else json.dumps(manifest).encode()
+            return {'-s':str(len(raw)).encode(),'-t':b'blob','blob':raw}[args[1]]
+        with patch.object(check,'git',read):
+            self.assertEqual(check.inspect('economic-data',oid),(1,0,0))
+            hashes[name]='0'*64
+            with self.assertRaises(ValueError):check.inspect('economic-data',oid)

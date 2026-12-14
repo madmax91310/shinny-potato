@@ -11,6 +11,7 @@ import ToolWorkspace from '../../../../design-system/ToolWorkspace.jsx'
 import { alias, options, subjects, themeById, themes } from './catalogue.js'
 import { publication } from './model.js'
 import { draw } from './draw.js'
+import { currentAum } from '../../../etf-sheets/sheetClock.js'
 import './comparison.css'
 
 const validSubject = key => key === 'aleatoire' || themeById.has(alias(key))
@@ -32,6 +33,26 @@ function randomTheme() {
 }
 
 function Sources({ model }) {
+  // Avoid a catalog frozen at import time in a tab kept open overnight.
+  const [, refresh] = useState(0)
+  useEffect(() => {
+    let timer
+    function update() {
+      clearTimeout(timer)
+      refresh(n => n + 1)
+      timer = setTimeout(update, 86400000 - Date.now() % 86400000)
+    }
+    const events = ['focus', 'pageshow']
+    events.forEach(event => window.addEventListener(event, update))
+    document.addEventListener('visibilitychange', update)
+    update()
+    return () => {
+      clearTimeout(timer)
+      events.forEach(event => window.removeEventListener(event, update))
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [])
+  const now = new Date()
   return <details className="ce-sources"><summary>Parts, méthodes et sources</summary>
     {model.funds?.filter(Boolean).map(f=><section key={f.isin}>
       <strong>{f.name} · {f.isin}</strong>
@@ -39,7 +60,7 @@ function Sources({ model }) {
       <p>{f.index} {f.launch && '· Lancement '+f.launch}</p>
       <p>{f.hedge === true ? 'Couverture de change' : f.hedge === false ? 'Sans couverture' : 'Couverture non documentée'}</p>
       {f.feeIssue && <p>{f.feeIssue}</p>}
-      {f.aum?.amount>0 && f.aum.asOf && <p>Encours {f.aum.scope==='share-class'?'de la part':f.aum.scope==='fund'?'du fonds':'(périmètre non précisé)'} au {f.aum.asOf} · {Math.round(f.aum.amount).toLocaleString('fr-FR')} {f.aum.currency}</p>}
+      {currentAum(f.aum, now) && <p>Encours {f.aum.scope==='share-class'?'de la part':f.aum.scope==='fund'?'du fonds':'(périmètre non précisé)'} au {f.aum.asOf} · {Math.round(f.aum.amount).toLocaleString('fr-FR')} {f.aum.currency}</p>}
       {f.urls.map(([name,url,day])=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {day}</a>)}
     </section>)}
     {model.result && <p>Années civiles complètes, revenus réinvestis et frais du fonds inclus. Le cumul compose les rendements annuels. Le taux annualisé est leur moyenne géométrique.</p>}

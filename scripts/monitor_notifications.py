@@ -23,7 +23,9 @@ def critical_incidents(monitor):
         first=stamp(row.get('firstSeenAt'))
         hours=(now-first).total_seconds()/3600 if now and first and now>=first else 0
         reason=None
-        if radar_active and identifier=='monitor:radar' and hours>=1:
+        if identifier.startswith('finance:'):
+            reason = row['cause'] + ' ' + row['runUrl']
+        elif radar_active and identifier=='monitor:radar' and hours>=1:
             reason='Flux global du Radar illisible depuis au moins une heure.'
         elif row.get('kind')=='publication' and row.get('impactScope')=='collector' and hours>=6:
             reason='Publication de la collecte durablement bloquée depuis au moins six heures.'
@@ -53,7 +55,7 @@ def notification_state(body,comments,monitor):
         state=json.loads(match[1])
         if state.get('version')!=2 or not isinstance(state.get('seen'),list):raise ValueError('Accusés techniques invalides ; envoi refusé')
     else:
-        state={'version':2,'rolloutAt':monitor['checkedAt'],'seen':[fingerprint(row) for row in critical_incidents(monitor)],'lastSentAt':None}
+        state={'version':2,'rolloutAt':monitor['checkedAt'],'seen':[fingerprint(row) for row in critical_incidents(monitor) if not row['id'].startswith('finance:')],'lastSentAt':None}
     seen=set(state['seen'])
     sent=[state.get('lastSentAt')]
     for comment in comments:
@@ -70,7 +72,8 @@ def notification_plan(monitor,state):
     fresh=[row for row in rows if fingerprint(row) not in state['seen']]
     now=stamp(monitor['checkedAt']);last=stamp(state.get('lastSentAt') or state.get('rolloutAt'))
     reminder=bool(rows and now and last and (now-last).total_seconds()>=REMINDER_HOURS*3600)
-    return fresh if fresh else rows if reminder else [], bool(reminder and not fresh)
+    repeatable = [row for row in rows if not row['id'].startswith('finance:')]
+    return fresh if fresh else repeatable if reminder else [], bool(reminder and repeatable and not fresh)
 
 def state_marker(state):
     return POLICY_MARKER+json.dumps(state,separators=(',',':'),sort_keys=True)+' -->'

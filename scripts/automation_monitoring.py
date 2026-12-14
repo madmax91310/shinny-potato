@@ -56,6 +56,59 @@ def incident_context(identifier, context, fallback):
 SOURCE_CHANGE_MARKERS = ('Qualification de publication requise', 'Clause officielle absente ou modifiée', 'Wrong contract identity')
 
 
+def financial_windows(context, current, previous):
+    """One incident per producer. No new polling or extrapolated trading days."""
+    incidents, proofs = {}, {}
+    delivered = context.get('deliveredRegisters', [])
+    for field, name, workflow, label in [
+        ('niveau', 'anniversary-levels', 'update-publication-observations.yml', 'Niveaux des anniversaires'),
+        ('performance', 'automated-etf', 'collect-etf-pilot.yml', 'Calendrier FLOT'),
+    ]:
+        key = 'finance:' + name
+        rows = [r for r in context.get('publicationWindows', []) if r['field'] == field]
+        required = set(previous.get(key, {}).get('affected', []))
+        # At six hours the last daily slot has passed. Do not alert on an
+        # ordinary weekend while there is still another scheduled opportunity.
+        affected = [r for r in rows if r['status'] in ('absent', 'bloquant') or
+                    (timestamp(r.get('deadline')) and timestamp(r['deadline']) <= current + dt.timedelta(hours=6))]
+        if affected:
+            due = min((r['deadline'] for r in affected if r.get('deadline')), default='absente')
+            ids = sorted(required | {r['id'] for r in affected})
+            incidents[key] = dict(workflow=workflow, name=label, affected=ids, deadline=due,
+                cause=f"{len(ids)} donnée(s) menacée(s) ou expirée(s), dont {', '.join(ids[:4])}. Échéance UTC {due}. Vérifier la preuve, l’écriture et Pages avant réutilisation.")
+        elif rows and name in delivered and required and required <= {r['id'] for r in rows if r['status']=='valide'}:
+            proofs[key] = dict(register=name, checkedAt=current.isoformat(), published=True)
+    name = 'bitcoin-yahoo-monthly'
+    key = 'finance:' + name
+    # The 2nd, 4th and 8th are normal collection slots. Do not wait for
+    # the 14th when the closed month is needed before the 13th.
+    history = context.get('historyChecks', {}).get(name)
+    if history and history.get('currency') == 'USD':
+        required = set(previous.get(key, {}).get('missingPeriods', []))
+        if current.day >= 10:
+            required.add((current.date().replace(day=1) - dt.timedelta(days=1)).strftime('%Y-%m'))
+        missing = sorted(required - set(history.get('periods', [])))
+        if missing:
+            deadline = (dt.date.fromisoformat(missing[0]+'-01') + dt.timedelta(days=32)).replace(day=13)
+            incidents[key] = dict(workflow='update-bitcoin-monthly.yml', name='Bitcoin USD',
+                missingPeriods=missing, deadline=deadline.isoformat(),
+                cause=f"Clôture {missing[0]} absente. Historique et duels incomplets. Contrôler les clôtures UTC mensuelle et quotidienne puis réessayer avant le {deadline} à 00 h UTC.")
+        elif required and name in delivered:
+            proofs[key] = dict(register=name, restoredPeriods=sorted(required), checkedAt=current.isoformat(), published=True)
+    daily = context.get('dailyFinance')
+    if isinstance(daily, list) and daily and all(isinstance(r,dict) for r in daily):
+        latest = daily[0]
+        stamp = timestamp(latest.get('created_at'))
+        key = 'finance:daily'
+        if stamp and (current - stamp > dt.timedelta(hours=72) or
+                      len(daily)>=2 and all(r.get('conclusion')!='success' for r in daily[:2])):
+            incidents[key] = dict(workflow='financial-watch.yml', name='Surveillance financière',
+                runId=latest.get('id'), cause='Deux contrôles quotidiens manqués ou en échec. Reprise non garantie. Vérifier les planifications et les empreintes des archives avant le prochain cycle.')
+        elif stamp and stamp <= current and latest.get('conclusion')=='success':
+            proofs[key] = dict(runId=latest.get('id'), checkedAt=stamp.isoformat())
+    return incidents, proofs
+
+
 def evaluate_monitoring(state, context, registry, now, radar=None):
     if context.get('schemaVersion') != 1 or not isinstance(context.get('alerts'), list) or not isinstance(context.get('entities'), list):
         raise ValueError('Calendrier de surveillance incomplet')
@@ -88,6 +141,14 @@ def evaluate_monitoring(state, context, registry, now, radar=None):
     workflows={name:row if isinstance(row,dict)else{}for name,row in raw_workflows.items()}
     for name,row in raw_workflows.items():
         if not isinstance(row,dict):add('monitor:workflow-format:'+name,{'kind':'monitoring','name':'Lecture du producteur '+name,'field':'Contrat du moniteur','tools':['Données à revoir'],'cause':'État individuel illisible ; autres producteurs conservés.'})
+    risks, delivered = financial_windows(context, current, old)
+    for key, risk in risks.items():
+        run = risk.get('runId') or workflows.get(risk['workflow'], {}).get('runId')
+        link = f"https://github.com/madmax91310/shinny-potato/actions/runs/{run}" if type(run) is int and run>0 else "https://github.com/madmax91310/shinny-potato/actions/workflows/"+risk['workflow']
+        add(key, {**risk, 'kind':'freshness', 'field':'Échéance de publication', 'runUrl':link})
+    for key, row in old.items():
+        if key.startswith('finance:') and key not in risks and key not in delivered:
+            add(key, row)
     for observer, failure in state.get('observerErrors', {}).items():
         add('monitor:' + observer, {**failure, 'kind': 'monitoring', 'name': 'Surveillance · ' + observer,
             'field': 'Observabilité', 'tools': ['Données à revoir'], 'cause': failure['cause'], 'to': '/donnees-a-revoir'})
@@ -251,6 +312,8 @@ def evaluate_monitoring(state, context, registry, now, radar=None):
         if withdrawal.get('retirementStatus'):return withdrawal['retirementStatus']
         return 'scope-removed' if row.get('workflow') in RETIRED_WORKFLOWS or row.get('tools') and set(row['tools']) <= REMOVED_TOOL_NAMES else 'retired-attribution'
     def resolution_proof(key, row):
+        if key.startswith('finance:'):
+            return delivered.get(key)
         workflow = workflows.get(row.get('workflow'), {})
         if key.startswith('monitor:history-window:'):
             proof=state.get('observerChecks',{}).get(key.removeprefix('monitor:'),{})
@@ -405,7 +468,7 @@ def safe(value):
 
 
 def issue_body(monitor, repo):
-    rows = sorted(monitor['active'].values(), key=lambda r: (r['kind'], r['name'], r['id']))
+    rows = sorted(monitor['active'].values(), key=lambda r: (not r['id'].startswith('finance:'), r['kind'], r['name'], r['id']))
     lines = [MARKER, f"<!-- monitor-revision:{monitor['revision']} -->", '# Fiabilité des données', '',
              f"{len(rows)} point(s) à examiner. Les retards et contradictions demandent une vérification ; ils ne prouvent pas une erreur de valeur.", '',
              f"[Détail complet dans l’application](https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/donnees-a-revoir)", '',
@@ -414,6 +477,8 @@ def issue_body(monitor, repo):
     shown = 0
     for row in rows[:40]:
         line = '| ' + ' | '.join(safe(value) for value in [row['kind'], row['name'], row.get('field'), ', '.join(row.get('tools', [])), row.get('cause')]) + ' |'
+        if row['id'].startswith('finance:'):
+            line = line[:-1] + ' [Contrôle](' + safe(row['runUrl']) + ') |'
         if len(('\n'.join(lines) + line).encode()) > 45000:
             break
         lines.append(line)
