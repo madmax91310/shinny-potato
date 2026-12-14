@@ -36,7 +36,7 @@ export function ranking(h, structure, now, sourced) {
 
 function story(item,rank,d,now,years,currency) {
   if (item.lens==='allocation' && currency==='EUR') {
-    const loss=years.find(x=>x.label==='2022')
+    const loss=years.reduce((worst,x)=>!worst || x.value<worst.value ? x : worst,null)
     if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, vous auriez terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nComment cette part a-t-elle pu perdre ${pct(-loss.value)} alors que Vanguard vise environ 80 % d’obligations ?`
   }
   if (item.lens==='income' && rank?.basis==='fund') {
@@ -46,15 +46,15 @@ function story(item,rank,d,now,years,currency) {
   }
   if (item.lens==='stress' && rank?.basis==='index') {
     const first=rank.rows[0]
-    return `Sur 1 000 € investis dans cet ETF Asie émergente, environ ${number(Math.round(first.weightPct*10))} € d’exposition à un seul titre.\n\nVoici les trois premières lignes de l’indice au ${date(rank.asOf)}.\n\n${rank.rows.slice(0,3).map(r=>r.label.replace(/^Sk Hynix Inc$/,'SK Hynix')+' → '+pct(r.weightPct)).join('\n')}\n\nSi ${first.label} perdait 10 %, cela représenterait environ ${number(first.weightPct)} € de baisse sur ces 1 000 €, hors frais, si les autres titres et les taux de change restaient stables.`
+    return `Sur 1 000 € investis dans cet ETF Asie émergente, environ ${number(Math.round(first.weightPct*10))} € d’exposition à ${first.label}.\n\nVoici les trois premières lignes de l’indice au ${date(rank.asOf)}.\n\n${rank.rows.slice(0,3).map(r=>r.label.replace(/^Sk Hynix Inc$/,'SK Hynix')+' → '+pct(r.weightPct)).join('\n')}\n\nSi ${first.label} perdait 10 %, cela représenterait environ ${number(first.weightPct)} € de baisse sur ces 1 000 €, hors frais, si les autres titres et les taux de change restaient stables.`
   }
   if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
     const matches=rank.rows.slice(0,3).filter(r=>r.isin && Array.isArray(d.peer.rows) && d.peer.rows.some(x=>x.isin===r.isin))
     if (matches.length===3 && d.peer.rows.every(x=>Number.isFinite(x.weightPct) && x.weightPct>0)) return [
-      '🌍 Vous avez déjà un ETF MSCI World dans votre PEA et vous hésitez à y ajouter du Nasdaq-100 ?',
-      `Au ${date(rank.asOf)}, sur 100 € d’exposition au MSCI World, environ ${number(Math.round(rank.weight))} € correspondaient à ces trois entreprises.`,
+      '🌍 Un MSCI World et un Nasdaq-100 dans votre PEA, ça fait deux lignes. En ouvrant les deux listes, vous allez croiser des visages familiers. 😅',
+      `Au ${date(rank.asOf)}, sur 100 € d’exposition au MSCI World, environ ${number(matches.reduce((sum,r)=>sum+r.weightPct,0))} € correspondaient à ces trois entreprises.`,
       matches.map(r=>(r.isin.startsWith('US')?'🇺🇸 ':'')+r.label+' → '+pct(r.weightPct)).join('\n'),
-      'Ces trois entreprises figurent aussi dans le Nasdaq-100. Pour savoir ce que ça change pour vous, comparez leur poids dans chaque indice et la somme que vous comptez placer sur chaque ETF.',
+      'Vous retrouvez les trois dans le Nasdaq-100. Chaque nouvel achat sur cette ligne renforce donc aussi ces positions.',
     ].join('\n\n')
   }
   if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
@@ -136,7 +136,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     series.sourceKind==='adjusted-market-price' && 'Calcul annuel sur les cours de marché ajustés des distributions et divisions.',
     series.currencyMethod==='ecb' && 'Conversion aux taux de fin d’année de la BCE.'].filter(Boolean).join('\n')
   const issuer=d.issuer || e.name.split(' ')[0]
-  const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/ Usd *[0-9.]+$/i,'').replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
+  const examples=rank?.rows.slice(0,3).map(r=>r.label.replace(/^Lair Liquide Societe Anonyme Pour$/i,'Air Liquide')
+    .replace(/^Cie Financiere Richemo-A Reg$/i,'Richemont').replace(/ Usd *[0-9.]+$/i,'').replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
   const intro=story(item,rank,d,now,years,currency)
   const example=rank && e.category!=='Obligataires' && !intro.includes('→') && !intro.includes('Xylem') && e.isin!=='IE00B3XXRP09' && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
     ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
@@ -145,6 +146,8 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const sourceCurrency=period.method.split('conversion BCE depuis ')[1] || currency
   const reference='📊 Performances cumulées en '+currency+' au '+date(period.asOf)+' sur le visuel.'+
     (adjusted?' Cours ajustés des distributions et divisions ('+listingSource+', '+sourceCurrency+', Yahoo Finance). Ils peuvent différer de la valeur liquidative.':'')+
+    (adjusted && e.isin==='IE00B3XXRP09' && listingSource.endsWith(' XLON') && place.mic!=='XLON'
+      ? ' Ces cours sont ceux de la même part à Londres en '+sourceCurrency+', même si vous la négociez ici en '+place.currency+'.':'')+
     (place.currency!==currency?' Votre résultat en '+place.currency+' peut être différent.':'')+
     (period.method.includes('conversion BCE')?' Conversion aux taux de fin de mois de la BCE.':'')+
     (['NL0011683594','NL0009690239'].includes(e.isin) && !adjusted?' Distributions brutes avant retenue néerlandaise.':'')
@@ -155,7 +158,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
       .replaceAll('dans votre PEA','dans votre portefeuille').replaceAll('Dans votre PEA','Dans votre portefeuille')
       .replaceAll('dans le PEA','en Bourse').replaceAll('en PEA','en portefeuille')
       .replaceAll('dans un PEA','dans un portefeuille').replaceAll('Dans un PEA','Dans un portefeuille')
-      .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent')
+      .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent').replaceAll('votre PEA','votre portefeuille').replaceAll('ce PEA','ce portefeuille')
   }
   const review=!e.swapFee && item.swapReview
   const swapDetail=review && review.source.startsWith('https://') && review.sha256 &&
@@ -173,6 +176,13 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     !assets && 'Encours non vérifiable.',
     series?.checkedAt && series.calendarYears && !currentEvidence(series.checkedAt,series.asOf,'etf.performance',now) && 'Performances historiques uniquement. Vérification du calendrier en attente.',
   ].filter(Boolean)
+  let question=item.question
+  if (intro.includes('→') && item.lens==='overlap')
+    question='Ceux qui ont les deux, vous cherchiez à renforcer ces entreprises ou à diversifier votre portefeuille ?'
+  if (intro.includes('→') && item.lens==='stress')
+    question='Vous imaginiez que '+rank.rows[0].label+' pouvait peser autant dans un indice régional ?'
+  if (intro.startsWith('📉') && item.lens==='allocation')
+    question='Vous vous attendiez à une telle baisse avec seulement 20 % d’actions en cible ?'
   const long=[adapt(intro),'🔵 '+e.name+' ('+place.ticker+')',
     ['🆔 ISIN : '+e.isin,'📍 '+place.exchange+' · '+place.currency,'💸 '+fee+(review?' de frais courants annuels':' de frais annuels'),
       swapDetail,
@@ -182,7 +192,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     adapt(item.what),example,basket,dividend,
     hedge==='Couverture de change' && !/couvert/i.test(intro+' '+item.what) && 'Cette part couvre une partie du risque de change. Les variations des titres restent à votre charge.',
     reference,annual,
-    '⚠️ '+adapt(item.risk),'💬 '+adapt(item.question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
+    '⚠️ '+adapt(item.risk),'💬 '+adapt(question),'Pas un conseil financier.'].filter(Boolean).join('\n\n')
   return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),
     peaUrl:pea!=='PEA à vérifier' && d.pea.source,peaEvidence:pea!=='PEA à vérifier' && issuer+' · '+d.pea.reason+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }
