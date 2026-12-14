@@ -97,7 +97,7 @@ function EtfDetails({ etf }) {
   )
 }
 
-function Lightbox({ dataUrl, filename, title, onClose }) {
+function Lightbox({ dataUrl, filename, title, onClose, currentPreview }) {
   const [shareLabel, setShareLabel] = useState('📤 Partager / Enregistrer')
   const [downloadLabel, setDownloadLabel] = useState('⬇️ Télécharger')
 
@@ -112,10 +112,12 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }, [onClose])
 
   async function shareOrSave() {
+    if (!currentPreview()) return
     if (navigator.share) {
       try {
         const res = await fetch(dataUrl)
         const blob = await res.blob()
+        if (!currentPreview()) return
         let file = null
         try {
           file = new File([blob], filename, { type: 'image/png' })
@@ -130,7 +132,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
           setShareLabel('✅ Téléchargement lancé')
         }
       } catch (err) {
-        if (err?.name === 'AbortError') return
+        if (!currentPreview() || err?.name === 'AbortError') return
         triggerAnchorDownload(dataUrl, filename)
         setShareLabel('✅ Téléchargement lancé')
       }
@@ -142,6 +144,7 @@ function Lightbox({ dataUrl, filename, title, onClose }) {
   }
 
   function download() {
+    if (!currentPreview()) return
     triggerAnchorDownload(dataUrl, filename)
     setDownloadLabel('✅ Téléchargement lancé')
     setTimeout(() => setDownloadLabel('⬇️ Télécharger'), 1800)
@@ -245,16 +248,25 @@ function EtfWorkspace({ search }) {
     selectETF(choice.id)
   }
 
+  function currentPreview() {
+    if (selectedRef.current !== exportKey) return false
+    if (Date.now() <= validUntil) return true
+    refreshClock(n=>n+1)
+    return false
+  }
+
   async function copyCurrent() {
+    if (!currentPreview()) return
     try {
       await copyPublicationText(postText)
+      if (!currentPreview()) return
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     } catch { setCopied(false) }
   }
 
   async function generateSummaryImage(directDownload = false) {
-    if (imageBusy) return
+    if (imageBusy || !currentPreview()) return
     setImageBusy(true)
     setImageError('')
     try {
@@ -309,7 +321,7 @@ function EtfWorkspace({ search }) {
         </section>
       </ToolWorkspace>
 
-      {lightbox && <Lightbox {...lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox && <Lightbox currentPreview={currentPreview} {...lightbox} onClose={() => setLightbox(null)} />}
     </div>
   )
 }

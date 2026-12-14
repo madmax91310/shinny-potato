@@ -233,6 +233,18 @@ class DatedSignedSectorSnapshots(unittest.TestCase):
         cls.share = {**cls.config, 'collectHoldings':True, 'requireFullHistory':False,
                      'distribution':'Distributing', 'sourceProof':True}
     def body(self):return json.loads(self.raw)
+    def test_isolated_signed_sector_keeps_other_failures_and_rejects_bad_book(self):
+        share = {**self.share, 'isolateAllocationFailures': True}
+        body = self.body()
+        geo = body['componentsByNameMap']['exposureBreakdowns']['containersByNameMap']['geography']
+        geo['subContainersByNameMap']['countries']['dataPointsByNameMap']['asOf']['value'] = 20000101
+        result = parse_share_with_dated_holdings(body, share, self.now, lambda *_: self.dated_raw)
+        self.assertEqual([r['weightPct'] for r in result['sectors']['rows']], [100.03, -.03])
+        self.assertEqual([e['field'] for e in result['collectionErrors']], ['countries-primary'])
+        rejected = parse_share_with_dated_holdings(body, share, self.now, lambda *_: self.raw)
+        self.assertEqual(rejected['sectors']['rows'], [])
+        self.assertIn('dated holdings failed', rejected['collectionErrors'][-1]['reason'])
+
     def test_real_dated_book_reconciles_original_sector_weights_without_redating_current_holdings(self):
         body = self.body();original = copy.deepcopy(body)
         with self.assertRaisesRegex(ValueError,'Signed allocation and holdings dates disagree'):
