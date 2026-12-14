@@ -128,7 +128,7 @@ export default function Profile({profile,change,status}) {
   </div></>
   return <><Github change={change}/><details className="tb-history">
     <summary>Profil privé local · ouvrir ou créer</summary>
-    <p>Pour conserver votre sélection, ouvrez ce profil avant le chargement. Chaque profil chiffre ses fiches, brouillons, dates et favoris sur ce navigateur. La banque sans profil conserve ses réglages d’origine. Aucun lien automatique avec Mes tweets.</p>
+    <p>Pour conserver votre sélection, ouvrez ce profil avant le chargement. Chaque profil chiffre ses fiches, brouillons, dates et favoris sur ce navigateur. La banque sans profil conserve ses réglages d’origine. Pour partager ce profil entre appareils, ouvrez-le puis activez la synchronisation GitHub.</p>
     <p>Utilisez une phrase dédiée. Perte de la phrase, effacement des données ou navigation privée peuvent rendre le profil inaccessible. Gardez un export à part et verrouillez avant de partager l’appareil.</p>
     <form className="tb-flags" onSubmit={unlock} autoComplete="off">
       <input name="name" aria-label="Nom du profil" placeholder="Nom du profil" required/>

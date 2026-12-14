@@ -22,7 +22,7 @@ export async function connect({name,secret,token,backup,offline=false}) {
   let controller=new AbortController()
   let state,raw,localSalt,closed=false,running=false,timer,failures=0,dirty=0
   const listeners=new Set()
-  let nextWrite=0
+  let nextWrite=0,reconnect=false,active=Date.now()
   const send=async body=>{
     const result=await (body.action==='read' ? github.read(controller.signal) : github.write(body,controller.signal))
     if (state && state.account!==result.account) throw Object.assign(Error(),{status:412})
@@ -68,20 +68,21 @@ export async function connect({name,secret,token,backup,offline=false}) {
     await load()
     if (!closed) return fn()
   })
-  function schedule(ms) {
+  function schedule(ms,poll=false) {
     clearTimeout(timer)
     if (document.hidden || !navigator.onLine) return
-    if (!closed && !unsaved && !offline && state.enabled && !state.conflicts.length) timer=setTimeout(run,Math.max(ms,github.resume()-Date.now()))
+    if (!reconnect && !closed && !unsaved && !offline && state.enabled && !state.conflicts.length) timer=setTimeout(()=>run(poll),Math.max(ms,github.resume()-Date.now()))
   }
   function pending() {
     if (unsaved) notify('Échec','Stockage local indisponible. Gardez cet écran ouvert.')
     else if (state.conflicts.length) notify('Conflit')
     else if (offline || !state.enabled) notify('Synchronisation désactivée')
+    else if (reconnect) notify('Reconnexion nécessaire',explanation({status:401}))
     else if (github.resume()>Date.now()) {
       notify('Échec','Reprise GitHub à '+new Date(github.resume()).toLocaleTimeString('fr-FR'))
       schedule(0)
     }
-    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(2000) }
+    else { notify(navigator.onLine?'En attente':'Hors ligne'); schedule(800) }
   }
   function merge(base,local,remote,tombstones) {
     const merged=mergeVault(base,local,remote,tombstones)
@@ -94,19 +95,28 @@ export async function connect({name,secret,token,backup,offline=false}) {
     if (!Array.isArray(decoded.tombstones) || !decoded.tombstones.every(k=>typeof k==='string')) throw Error()
     return {base:normalize(decoded.value),sha,account,revision,operation,salt,deleted:decoded.tombstones}
   }
-  async function run() {
+  async function run(poll) {
     if (running || closed || unsaved) return
     running=true
-    try { await navigator.locks.request(id+':network',exchange) }
+    try { await navigator.locks.request(id+':network',()=>exchange(poll)) }
     finally { running=false }
   }
-  async function exchange() {
-    let delay=11000
+  async function exchange(poll) {
+    let delay=Date.now()-active<180000 ? 4000 : 20000
     try {
       await locked(()=>{})
       if (closed || !state.enabled || state.conflicts.length || dirty || document.hidden) return
       if (!navigator.onLine) { notify('Hors ligne'); return }
       let before=state
+      if (poll && !session.info.queued && session.info.status==='À jour' &&
+          await github.unchanged(before.sha,controller.signal)) {
+        if (!closed && state===before && !dirty) {
+          state.last=Date.now()
+          notify('À jour')
+        }
+        return
+      }
+      notify('Synchronisation en cours')
       const result=await send({action:'read',revision:before.revision})
       if (closed || state!==before) return
       if (!Number.isSafeInteger(result.revision) || result.revision<before.revision ||
@@ -161,12 +171,18 @@ export async function connect({name,secret,token,backup,offline=false}) {
     } catch (error) {
       if (closed || !state.enabled) return
       delay=error.status===409 ? 1000 : Math.min(300000,3000*2**Math.min(++failures,7))
-      if (error.status===401) github.clear()
+      if (error.status===401) {reconnect=true;github.clear();notify('Reconnexion nécessaire',explanation(error));return}
       if (error.status===409) notify('En attente')
       else notify(navigator.onLine?'Échec':'Hors ligne',explanation(error))
-    } finally { schedule(session.info?.status==='En attente' ? Math.max(2000,nextWrite-Date.now()) : delay) }
+    } finally { schedule(session.info?.status==='En attente' ? Math.max(2000,nextWrite-Date.now()) : delay,session.info?.status==='À jour') }
+  }
+  function activity() {
+    const idle=Date.now()-active>=180000
+    active=Date.now()
+    if (idle && session.info?.status==='À jour') schedule(0)
   }
   async function refresh() {
+    active=Date.now()
     try {
       await locked(()=>pending())
       if (document.visibilityState==='visible') schedule(0)
@@ -239,6 +255,7 @@ export async function connect({name,secret,token,backup,offline=false}) {
     },
     close() {
       closed=true;github.clear();controller.abort();clearTimeout(timer);codec.clear();listeners.clear()
+      for (const type of ['pointerdown','keydown','scroll']) window.removeEventListener(type,activity)
       window.removeEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.removeEventListener(type,refresh)
       document.removeEventListener('visibilitychange',refresh)
@@ -249,6 +266,7 @@ export async function connect({name,secret,token,backup,offline=false}) {
     },
     start() {
       session.attached=true
+      for (const type of ['pointerdown','keydown','scroll']) window.addEventListener(type,activity)
       window.addEventListener('storage',onStorage)
       for (const type of ['online','offline','focus','pageshow']) window.addEventListener(type,refresh)
       document.addEventListener('visibilitychange',refresh)

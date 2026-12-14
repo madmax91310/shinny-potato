@@ -142,17 +142,6 @@ function Bank({profile,change}) {
         <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
-      {!sunday && <section className="tb-cloud" aria-label="Mes tweets">
-        <div>
-          <h2>Mes tweets · espace privé</h2>
-          <p>Sans synchronisation GitHub, vos modifications restent sur cet appareil. Connectez-vous à Mes tweets pour consulter vos textes privés.</p>
-        </div>
-        <div className="tb-cloud-actions">
-          <a href="https://epargnant-libre-mes-tweets.vvairat.chatgpt.site/?new=1">＋ Ajouter un tweet</a>
-          <a href="https://epargnant-libre-mes-tweets.vvairat.chatgpt.site/">Ouvrir la banque complète</a>
-        </div>
-      </section>}
-
       {!sunday && <div className="tb-summary">
         <div className="tb-summary-cell">
           <div className="tb-summary-num">{TWEETS.length}</div>

@@ -19,7 +19,7 @@ export function explanation({status}) {
 export function githubVault(token,profile) {
   verify(/^[a-f0-9]{64}$/.test(profile))
   const file=profile+'.json', path='/contents/'+file
-  let account
+  let account,lastCheck=0
   const pauseKey='tb-github-resume'
   const resume=()=>Number(localStorage.getItem(pauseKey))||0
   async function request(endpoint,signal,body) {
@@ -56,17 +56,29 @@ export function githubVault(token,profile) {
     const identity=repo.id+'@'+repo.default_branch
     verify(!account || account===identity)
     verify(!localStorage.getItem(pin) || localStorage.getItem(pin)===identity)
-    const entries=await request(api+'/contents?ref='+repo.default_branch,signal)
-    verify(Array.isArray(entries) && entries.length<1000 && entries.some(e=>e.name==='README.md') &&
-      entries.every(e=>e.type==='file' && (e.name==='README.md' || /^[a-f0-9]{64}\.json$/.test(e.name))))
+    const entry=await listing(repo.default_branch,signal)
     verify(!localStorage.getItem(pin) || localStorage.getItem(pin)===identity)
     if (!account) {
       localStorage.setItem(pin,identity)
       account=identity
     }
+    lastCheck=Date.now()
+    return {entry,branch:repo.default_branch}
+  }
+  async function listing(branch,signal) {
+    const entries=await request(api+'/contents?ref='+branch,signal)
+    verify(Array.isArray(entries) && entries.length<1000 && entries.some(e=>e.name==='README.md') &&
+      entries.every(e=>e.type==='file' && (e.name==='README.md' || /^[a-f0-9]{64}\.json$/.test(e.name))))
     const entry=entries.find(e=>e.name===file)
     if (entry) verify(/^[a-f0-9]{40}$/.test(entry.sha))
-    return {entry,branch:repo.default_branch}
+    return entry
+  }
+  // An unchanged directory SHA is only a hint for an idle poll. A change,
+  // explicit retry or write always goes through the full identity checks.
+  async function unchanged(sha,signal) {
+    if (!sha || !account || Date.now()-lastCheck>=60000 || localStorage.getItem(pin)!==account) return false
+    const entry=await listing(account.split('@')[1],signal)
+    return entry?.sha===sha
   }
   async function read(signal) {
     const {entry,branch}=await check(signal)
@@ -101,5 +113,5 @@ export function githubVault(token,profile) {
     if (!after.sha || after.sha!==saved.content?.sha || after.envelope!==envelope) throw failure(409)
     return after
   }
-  return {read,write,resume,clear(){token=''}}
+  return {read,write,unchanged,resume,clear(){token=''}}
 }

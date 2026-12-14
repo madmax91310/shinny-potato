@@ -82,9 +82,11 @@ try {
   for(const [from,to,tag] of [[b,a,'B'],[a,b,'C']]) {
     const start=Date.now()
     await edit(from).fill('sample-private-'+tag)
-    await waitLocal(from);await synced(from)
+    await waitLocal(from)
+    const saved=Date.now()
     await expect(edit(to)).toHaveValue('sample-private-'+tag,{timeout:42000})
-    console.log(tag==='B'?'PC → mobile':'Mobile → PC',Date.now()-start,'ms')
+    console.log(tag==='B'?'PC → mobile':'Mobile → PC','enregistrement → affichage',Date.now()-saved,'ms · saisie → affichage',Date.now()-start,'ms')
+    await synced(from)
   }
   await phone.setOffline(true)
   await edit(a).fill('sample-private-offline')
@@ -162,6 +164,7 @@ try {
   fault=401
   await click(b,'Réessayer')
   await expect(b.getByText(/Jeton expiré/)).toBeVisible()
+  await expect(b.locator('.tb-sync strong').first()).toHaveText('Reconnexion nécessaire')
   await click(b,'Verrouiller le profil')
   await expect(b.locator('.tb-sync')).toHaveCount(0)
   fault=0
@@ -179,6 +182,9 @@ try {
   await expect(edit(restored)).toHaveValue('sample-private-local-quota')
   assert(!/sample-private|fiction-private|exemple-sans-valeur|github_pat_/.test(wire.join('')))
   for (const context of [phone,pc]) assert(!/sample-private|fiction-private|exemple-sans-valeur|github_pat_/.test(JSON.stringify(await context.storageState())))
+  assert(wire.every(line=>line.startsWith(staticBase)||line.startsWith('https://api.github.com/')||line==='https://raw.githubusercontent.com/madmax91310/shinny-potato/radar-data/summary.json '))
+  assert.equal(restored.url(),base)
+  await expect(restored.locator('a[href*="chatgpt.site"]')).toHaveCount(0)
   assert.deepEqual(errors,[])
   console.log('Isolated Chromium / simulated GitHub Contents API OK')
 } finally { await browser.close() }

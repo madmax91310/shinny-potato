@@ -87,6 +87,14 @@ await assert.rejects(githubVault('ghp_'+'y'.repeat(50),profile).read(signal),{st
 await assert.rejects(client.write({...write,envelope:write.envelope.replace(/=+$/,'')+'x'.repeat(950000)},signal),{status:413})
 assert.equal(requests,0)
 assert.equal((await client.read(signal)).revision,0)
+const sha='a'.repeat(40)
+root.push({name:profile+'.json',type:'file',sha})
+const baseline=requests
+assert.equal(await client.unchanged(sha,signal),true)
+assert.equal(requests,baseline+1)
+assert.equal(await client.unchanged('b'.repeat(40),signal),false)
+root.pop()
+assert.equal(await client.unchanged(sha,signal),false)
 for (const patch of [{id:987},{owner:{...owner,id:987}},{visibility:'public'},{has_pages:true},
   {permissions:{pull:true,push:false}},{default_branch:'master'},{fork:true}]) {
   const saved={...repo}
