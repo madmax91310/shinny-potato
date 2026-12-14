@@ -44,3 +44,30 @@ assert.deepEqual((await openProfile(name,pass,false,store(),raw)).value,data)
 assert.deepEqual((await openProfile(name,pass,false,storage)).value,data)
 assert.deepEqual((await openProfile('other',pass,true,storage)).value.items,[])
 console.log('Views, coverage, missing values, local encryption, cross-tab conflicts and restore OK')
+
+// A mixed private file is validated as a unit. Only the main selection
+// reaches the catalogue, and an earlier local edit survives annotation.
+{
+  const {planReview,importReview,reviewLists}=await import('../src/pages/tweet-bank/review.js')
+  const review={title:'Exemple',theme:'Thème',warning:'',source:'Fiction',check:'Relire',state:'À relire',opinion:true}
+  const post={...row,time:'08:00:00',reason:'Fiction',category:'Débat',topic:'Test',subtopic:'Test',format:'Débat',review}
+  const doc={...post,status:second.status,text:'Autre fiction',winner:false,guide:false,action:'reserve'}
+  const file={schema:'private-review-1',items:[post,doc]}
+  const plan=(items=[],reserve=[])=>planReview(file,items,reserve,[])
+  const next=importReview(plan(),[],[])
+  assert.deepEqual(next.items,[post])
+  assert.deepEqual(next.reserve,[doc])
+  assert.deepEqual(enrichBank([],next.items,'all').map(x=>x.text),[post.text])
+  assert.ok(plan(next.items,next.reserve).every(x=>x.kind==='skip'))
+  const local={...post,review:undefined,favorite:true}
+  delete local.review
+  const annotated=importReview(plan([local]),[local],[])
+  assert.equal(annotated.items[0].favorite,true)
+  assert.deepEqual(annotated.undo(annotated.items,annotated.reserve),{items:[local],reserve:[]})
+  assert.equal(plan([{...local,text:'Modification'}])[0].kind,'conflict')
+  for(const invalid of [post,{...doc,status:123},{...doc,date:'2025-02-31'},{...doc,winner:true}])
+    assert.throws(()=>planReview({...file,items:[post,invalid]},[],[],[]))
+  const lists=reviewLists(next.items,next.reserve,{search:'theme'})
+  assert.deepEqual(lists.opinion,[post])
+  assert.deepEqual(lists.reserve,[doc])
+}

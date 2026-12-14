@@ -15,6 +15,7 @@ import { groupTweetVariants, curateTweet } from '../../lib/tweet-discovery.js'
 import { DRAFTS_KEY, LAST_PUBLICATION_KEY } from './storage.js'
 import { useBankRecord } from './useBankRecord.js'
 
+const PrivateReview = lazy(() => import('./PrivateReview.jsx'))
 const SundayPanel = lazy(() => import('./SundayPanel.jsx'))
 const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
@@ -36,18 +37,20 @@ function Bank({profile,change}) {
   const [drafts, setDrafts, draftsError] = useBankRecord(DRAFTS_KEY,profile?.value.drafts)
   function changeDraft(id, value) { setDrafts(previous => { const next = { ...previous }; if (value) next[id] = value; else delete next[id]; return next }) }
   const [items,setItems] = useState(profile?.value.items || [])
+  const [reserve,setReserve]=useState(profile?.value.reserve || [])
+  const [review,toggle]=useState(Boolean(profile?.value.reserve?.length || profile?.value.items.some(r=>r.review)))
   const [status,report]=useState('Profil local ouvert')
   useEffect(()=>{
-    if (!profile || (items===profile.value.items && drafts===profile.value.drafts && overrides===profile.value.dates)) return
+    if (!profile || (items===profile.value.items && drafts===profile.value.drafts && overrides===profile.value.dates && (!profile.value.reserve || reserve===profile.value.reserve))) return
     let active=true
     report('Enregistrement…')
-    profile.save({items,drafts,dates:overrides}).then(()=>{
+    profile.save({...profile.value,items,drafts,dates:overrides,reserve}).then(()=>{
       if(active) report('Profil enregistré sur cet appareil')
     },error=>{
       if(active) report(error.name==='Error' ? error.message : 'Échec de sauvegarde. Exportez avant de quitter.')
     })
     return ()=>{active=false}
-  },[profile,items,drafts,overrides])
+  },[profile,items,drafts,overrides,reserve])
   const [savedFilters,saveFilters] = useState(null)
   const initial = useMemo(() => [...ARCHIVES, ...Object.values(drafts).filter(d => d.question).map(d => d.question)], [drafts])
 
@@ -102,10 +105,16 @@ function Bank({profile,change}) {
     <div className={`tb-scope${sunday ? ' is-sunday' : ''}`}>
       <PageHeader
         title="Banque de tweets à recycler"
-        subtitle={`${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
+        subtitle={review ? "Archives privées · sur cet appareil uniquement" : `${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
       />
 
       <Profile profile={profile} change={change} status={status}/>
+      {profile && <Suspense fallback={<p>Ouverture des archives…</p>}>
+        <PrivateReview profile={profile} items={items} archives={initial} reserve={reserve} active={review} toggle={toggle}
+          status={status} dates={{...overrides,...lastPub}} drafts={drafts} changeDraft={changeDraft}
+          replace={next=>{setItems(next.items);setReserve(next.reserve)}}/>
+      </Suspense>}
+      {!review && <>
       <nav className="tb-flags" aria-label="Vues de la banque">
         {Object.entries({bank:'Ma banque',winners:'Mes meilleurs tweets',guides:'Guides et classements',favorites:'Favoris'}).map(([view,label])=>
           <button key={view} className={'tb-chip'+(!sunday && filters.view===view?' active':'')} aria-pressed={!sunday && filters.view===view}
@@ -174,6 +183,7 @@ function Bank({profile,change}) {
           ))}
         </div></Suspense>
       )}
+      </>}
     </div>
   )
 }
