@@ -3,7 +3,7 @@ import ImageZoom from './ImageZoom'
 import { downloadImage } from './downloadImage.js'
 
 // Keep editors mounted so switching views never discards a draft or canvas.
-export default function PublicationPreview({ children, renderImage, imageContent, imageAlt = 'Visuel prêt à publier', imageFilename = 'publication.png', imageDisabled = false, tab: controlledTab, onTabChange }) {
+export default function PublicationPreview({ children, renderImage, imageContent, imageAlt = 'Visuel prêt à publier', imageFilename = 'publication.png', validUntil = Infinity, imageDisabled = false, tab: controlledTab, onTabChange }) {
   const [localTab, setLocalTab] = useState('text')
   const tab = controlledTab ?? localTab
   const [image, setImage] = useState({ status: 'idle', url: '' })
@@ -23,7 +23,9 @@ export default function PublicationPreview({ children, renderImage, imageContent
     observer.observe(node, { childList: true, subtree: true })
     return () => observer.disconnect()
   }, [hasImage])
+  useEffect(() => { setZoom(null) }, [validUntil])
   function enlarge() {
+    if (Date.now() > validUntil) return
     const media = stage.current?.querySelector('img,canvas,svg')
     if (!media) return
     try {
@@ -40,13 +42,13 @@ export default function PublicationPreview({ children, renderImage, imageContent
     setImage({ status: 'loading', url: '' })
     Promise.resolve().then(renderImage).then(result => {
       const url = typeof result === 'string' ? result : result.toDataURL('image/png')
-      if (active) setImage({ status: 'ready', url, owner: renderImage })
+      if (active && Date.now() <= validUntil) setImage({ status: 'ready', url, owner: renderImage })
     }).catch(error => { if (active) setImage({ status: 'error', url: '', error: error.message }) })
     return () => { active = false }
-  }, [tab, renderImage, imageDisabled, attempt])
+  }, [tab, renderImage, imageDisabled, attempt, validUntil])
   const ready = image.status === 'ready' && image.owner === renderImage && !imageDisabled
   async function downloadPreview() {
-    if (!ready) return
+    if (!ready || Date.now() > validUntil) return
     try { downloadImage(image.url, imageFilename) }
     catch { setZoomError('Impossible de télécharger cette image. Réessaie.') }
   }
