@@ -1,4 +1,4 @@
-import { formatPerformancePct, cumulativePerformance } from './performanceFormat.js'
+import { formatPerformanceEntries, performancePeriod, cumulativePerformance } from './performanceFormat.js'
 import { downloadPublicationBlob } from '../../design-system/downloadBlob.js'
 import { getPerformanceEntries, MODES } from './engines/performance.js'
 
@@ -61,17 +61,16 @@ function corner(ctx, x, y, direction) {
 }
 const assetTitle = asset => (asset.label || asset.tweetPhrase).replace(/^Indice\s+/i, '')
 function panel(ctx, entry, plan) {
-  const { asset, returns } = entry
+  const { asset, returns, annualLabels, total, totalLabel } = entry
   const { x, width, compact, title, extra, layout } = plan, center = x + width / 2
   title.lines.forEach((line, i) => text(ctx, line, compact ? center : x + 25, (compact ? 90 : 155) + i * (title.size + 12), title.size,
     { width: compact ? width : width * .60, align: compact ? 'center' : 'left', weight: 800 }))
-  const period = `${returns[0].year} à ${returns.at(-1).year} · EN ${asset.currency}`
+  const period = `${performancePeriod(returns, true)} · EN ${asset.currency}`
   text(ctx, period, compact ? center : x + width - 25, (compact ? 275 : 290) + extra, compact ? 31 : 42,
     { width: compact ? width : width * .35, align: compact ? 'center' : 'right' })
   const top = (compact ? 350 : 400) + extra, bandH = compact ? 280 : 465
   roundedBox(ctx, x, top, width, bandH, compact ? 28 : 42, BLUE)
-  const total = cumulativePerformance(returns)
-  text(ctx, formatPerformancePct(total), center, top + (compact ? 40 : 60), compact ? 120 : 235,
+  text(ctx, totalLabel, center, top + (compact ? 40 : 60), compact ? 120 : 235,
     { width: width - 70, color: total < 0 ? '#ffd2dd' : PAPER, weight: 800 })
   text(ctx, `Cumul sur ${returns.length} an${returns.length > 1 ? 's' : ''}`, center, top + (compact ? 195 : 345), compact ? 36 : 65,
     { width: width - 70, color: PAPER })
@@ -83,7 +82,7 @@ function panel(ctx, entry, plan) {
     const y = layout.gridTop + extra + row * layout.rowStep
     roundedBox(ctx, left, y, cellW, layout.cellHeight, compact ? 18 : 24, '#eaf3ff')
     text(ctx, String(year), left + cellW / 2, y + (compact ? 25 : 32), compact ? 35 : 42, { width: cellW - 30 })
-    text(ctx, formatPerformancePct(pct), left + cellW / 2, y + (compact ? 83 : 113), compact ? 52 : 68,
+    text(ctx, annualLabels[i], left + cellW / 2, y + (compact ? 83 : 113), compact ? 52 : 68,
       { width: cellW - 30, color: pct < 0 ? RED : BLUE })
   })
 }
@@ -104,7 +103,7 @@ export async function renderPerformanceImage(item) {
   canvas.height = Math.max(...plans.map(plan => plan.layout.height + extra))
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, canvas.height)
   corner(ctx, 0, 0, 1); corner(ctx, W, canvas.height, -1)
-  entries.forEach((entry, i) => panel(ctx, entry, plans[i]))
+  formatPerformanceEntries(entries).forEach((entry, i) => panel(ctx, entry, plans[i]))
   text(ctx, 'Épargnant Libre', W / 2, canvas.height - 115, 46)
   return canvas
 }

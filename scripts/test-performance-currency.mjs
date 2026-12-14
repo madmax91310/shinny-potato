@@ -4,7 +4,8 @@ import annualFx from '../src/data/annual-fx.json' with { type: 'json' }
 import official from '../src/data/official-performance-currencies.json' with { type: 'json' }
 import engine from '../src/pages/tweet-midi/engines/performance.js'
 import { convertPerformanceEntries } from '../src/pages/tweet-midi/performanceCurrency.js'
-import { formatPerformancePct } from '../src/pages/tweet-midi/performanceFormat.js'
+import { createFormatEngine } from '../src/pages/tweet-midi/engine.js'
+import { formatPerformancePct, formatPerformanceEntries, performancePeriod, performanceSubjects } from '../src/pages/tweet-midi/performanceFormat.js'
 const item = { assetId: 'msciWorld', year: 2016 }
 const [native] = engine.getPerformanceEntries(item)
 const [eur] = engine.getPerformanceEntries({ ...item, currency: 'EUR' })
@@ -60,7 +61,7 @@ try {
   assert.deepEqual(engine.getPerformanceEntries({assetId:'sp500',year:2016})[0],fallbackNative)
 } finally { calendarYears[fallbackLast].asOf=finalFixing }
 const tweet = engine.buildPerformanceDepuisText({ ...item, currency: 'EUR' })
-assert.ok(tweet.includes(`de début 2016 à fin ${LAST}`), tweet)
+assert.ok(tweet.includes(`entre 2016 et ${LAST}`), tweet)
 assert.match(tweet, /Gross Return · EUR · dividendes bruts réinvestis/)
 if (worldOfficial) {
   assert.match(tweet, /série officielle, sans couverture de change/)
@@ -120,3 +121,52 @@ assert.equal(formatPerformancePct(-0.03693), '−0,04 %')
 assert.equal(formatPerformancePct(0), '+0,0 %')
 assert.match(engine.buildPerformanceDepuisText({assetId:'nasdaq100',year:2017}), /2018 : \+0,04 %/)
 console.log('Performance currencies: identity, inverse, cumulative FX, missing data, shared comparison, labels and rounding OK')
+
+// Fixed observations isolate rounding from live price and FX updates.
+const entry = (values, currency = 'USD') => ({
+  asset: { currency }, returns: values.map((pct, i) => ({ year: 2025 + i, pct })),
+})
+for (const [a,b,left,right] of [
+  [21.24,21.17,'+21,24 %','+21,17 %'],
+  [-21.24,-21.17,'−21,24 %','−21,17 %'],
+  [2.211,2.212,'+2,21 %','+2,21 %'],
+  [2.21,2.21,'+2,2 %','+2,2 %'],
+  [0,0,'+0,0 %','+0,0 %'],
+  [-0.001,-0.002,'−< 0,01 %','−< 0,01 %'],
+  [0.004,-0.005,'+< 0,01 %','−0,01 %'],
+]) {
+  const panels = formatPerformanceEntries([entry([a]),entry([b])])
+  assert.deepEqual(panels.map(p => p.annualLabels[0]), [left,right])
+  assert.deepEqual(panels.map(p => p.totalLabel), [left,right])
+}
+assert.equal(formatPerformanceEntries([entry([21.24]),entry([21.17],'EUR')])[0].totalLabel,'+21,2 %')
+const annualOnly = formatPerformanceEntries([entry([21.24,0]),entry([21.17,10])])
+assert.deepEqual(annualOnly[0].annualLabels,['+21,24 %','+0,0 %'])
+assert.equal(annualOnly[0].totalLabel,'+21,2 %')
+const totalOnly = formatPerformanceEntries([entry([10,0]),entry([0,10.03])])
+assert.deepEqual(totalOnly.map(p => p.totalLabel),['+10,00 %','+10,03 %'])
+assert.deepEqual(totalOnly[0].annualLabels,['+10,0 %','+0,0 %'])
+assert.equal(performancePeriod(entry([0]).returns,true),'2025')
+assert.equal(performancePeriod(entry([0,0]).returns,true),'2025 à 2026')
+
+const assets = ['1C','1D'].map((share,i) => ({
+  id:share, isin:share, instrumentType:'ETF', currency:'USD',
+  tweetPhrase:`Xtrackers MSCI World UCITS ETF EUR Hedged ${share} · calendrier VL`,
+  rows:entry(i ? [21.17] : [21.24,8]).returns,
+}))
+const fixture = createFormatEngine({
+  MARKET_ASSETS:assets, getAnnualReturnStartYears:() => [2025],
+  getAnnualReturns:id => assets.find(a=>a.id===id).rows,
+  performanceBasis:()=>'USD · revenus réinvestis', historyOptionLabel:id=>id,
+})
+const comparison = fixture.buildPerformanceDepuisComparatifText({mode:'comparatif',assetIdA:'1D',assetIdB:'1C',year:2025})
+assert.match(comparison,/Performance de l’ETF Xtrackers MSCI World EUR Hedged 1C en 2025 👇/)
+assert.match(comparison,/1D en 2025 👇/)
+assert.doesNotMatch(comparison,/calendrier VL|2026/)
+assert.equal(comparison.match(/\+21,24 %/g).length,2)
+assert.equal(comparison.match(/\+21,17 %/g).length,2)
+assert.match(fixture.buildPerformanceDepuisText({assetId:'1D',year:2025}),/1D en 2025 👇/)
+const twins=assets.map(a=>({...a,tweetPhrase:'Vanguard High Dividend Yield UCITS ETF'}))
+assert.equal(performanceSubjects(twins)(twins[0]),'l’ETF Vanguard High Dividend Yield (1C)')
+assert.equal(performanceSubjects([])({instrumentType:'ETC',tweetPhrase:'Physical Gold ETC · calendrier VL'}),'l’ETC Physical Gold')
+assert.equal(performanceSubjects([])({basis:'index-net',tweetPhrase:'MSCI World NETR'}),'l’indice MSCI World NETR')

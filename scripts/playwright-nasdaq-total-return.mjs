@@ -54,7 +54,7 @@ try {
   await page.getByRole('button',{name:label,exact:true}).click()
   assert.equal(await page.getByRole('button',{name:label,exact:true}).getAttribute('aria-pressed'),'true')
   const tweet=await page.locator('pre').innerText()
-  assert(tweet.includes(`de début ${START_YEAR} à fin ${LAST_YEAR}`),tweet)
+  assert(tweet.includes(`entre ${START_YEAR} et ${LAST_YEAR}`),tweet)
   assert(tweet.includes(`Gross Return · ${currency} · dividendes bruts réinvestis`),tweet)
   const totalMatch=periodTotal(tweet)
   assert(totalMatch,tweet)
