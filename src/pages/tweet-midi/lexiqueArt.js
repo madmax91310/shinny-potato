@@ -403,8 +403,8 @@ export function drawScene(c, id) {
       break
     case 'drawdown':
       dot(401, 215, 119, gold)
-      place(peak, 216, 318, 1.13)
-      place(peak, 594, 369, 0.98, 0, sea)
+      place(peak, 254, 326, 1.04)
+      place(peak, 559, 364, 0.94, 0, sea)
       path('M35 521Q225 451 399 537Q581 446 756 522Q419 654 35 521', deep)
       path('M382 530Q435 545 355 552Q279 564 439 590Q406 564 444 550Q472 537 382 530', ivory, null)
       break

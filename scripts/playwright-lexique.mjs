@@ -41,6 +41,24 @@ try {
     const img = p.locator('.publication-image-stage img')
     await img.waitFor()
     assert.equal((await img.getAttribute('src')).split(',')[1] === fs.readFileSync(file, 'base64'), true)
+    // Comparer les bords au fond de la fiche pour détecter les tracés rognés.
+    const clearMargins = await img.evaluate(async (image) => {
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      const w = (canvas.width = image.naturalWidth)
+      const h = (canvas.height = image.naturalHeight)
+      const ctx = canvas.getContext('2d')
+      ctx.drawImage(image, 0, 0)
+      const pixels = new Uint32Array(ctx.getImageData(0, 0, w, h).data.buffer)
+      for (let y = 0; y < h; y++) {
+        const edge = y < 50 || y >= h - 60 ? w : 40
+        for (let x = 0; x < edge; x++) {
+          if (pixels[y * w + x] !== pixels[0] || pixels[(y + 1) * w - x - 1] !== pixels[0]) return false
+        }
+      }
+      return true
+    })
+    assert(clearMargins, id)
     for (const width of [1366, 390]) {
       await p.setViewportSize({ width, height: 844 })
       await p.evaluate(
@@ -50,7 +68,7 @@ try {
       if (!(await img.isVisible())) await p.getByRole('button', { name: 'Aperçu', exact: true }).click()
       await img.waitFor()
       await img.evaluate((e) => e.decode())
-      await img.scrollIntoViewIfNeeded()
+      await img.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
       assert(
         await img.evaluate(
           (e) =>
