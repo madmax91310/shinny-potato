@@ -1,7 +1,10 @@
 export const THEMES = {
+  Diversification: /diversifi|reparti|exposition|allocation|plusieurs etf|concentration/,
+  Livrets: /livret|ldds|\blep\b/, Obligations: /obligatair|obligations/,
+  'Assurance vie': /assurance vie/,
   ETF: /\betf|\bworld\b|\bstoxx|\bindice|\bindices/, PEA: /\bpea\b/,
   Budget: /budget|salaire|depens|livret|epargn/, Patrimoine: /patrimoine|portefeuille|capital/,
-  Retraite: /retraite|retrait[eé]/, Bitcoin: /bitcoin|crypto|\bbtc\b/,
+  Retraite: /\bretraites?\b/, Bitcoin: /bitcoin|crypto|\bbtc\b/,
   Psychologie: /peur|panique|patience|discipline|hesit|psycholog|commencer|compare/,
   Immobilier: /immobil|logement|loyer|scpi/, Fiscalité: /fiscal|impot|taxe|flat tax|\bper\b/,
 }
@@ -71,7 +74,11 @@ export function curateTweet(tweet) {
     'guide:gold-ways': 'Quatre façons d’investir dans l’or',
     'guide:sectoriels-thematiques-pea': 'ETF sectoriels et thématiques sur PEA',
   }
-  const categories = {'8':'Simulation & chiffres','14':'Simulation & chiffres','18':'Bilan patrimoine','39':'Pédagogie','41':'Simulation & chiffres'}
+  const categories = {
+    '2':'Pédagogie', '22':'Pédagogie', '11':'Bilan patrimoine',
+    '37':'Simulation & chiffres', 'engagement:sp500-baisses-1950-2023':'Simulation & chiffres',
+    'x:2059581379117990130':'Bilan patrimoine', 'x:2058571478082150566':'Bilan patrimoine',
+    '8':'Simulation & chiffres','14':'Simulation & chiffres','18':'Bilan patrimoine','39':'Pédagogie','41':'Simulation & chiffres'}
   const familyTitles = {
     'salaire-lambda':'Un salaire ordinaire pour commencer à investir',
     'comparaison-portefeuilles':'Se comparer aux gros portefeuilles',
@@ -109,6 +116,7 @@ export function curateTweet(tweet) {
     title ||= ownTitles.find(([start]) => text.startsWith(start))?.[1]
   }
   return {...tweet, ...(title ? {title} : {}), category:categories[id] || tweet.category,
+    ...(['2','22'].includes(id) && !tweet.sources?.length ? {sources:[{label:'Budget et épargne de précaution · Banque de France',url:'https://www.mesquestionsdargent.fr/budget'}]} : {}),
     ...(id === '39' && !tweet.sources?.length ? {sources:[{label:'Méthodologie des indices MSCI',url:'https://www.msci.com/indexes/index-resources/index-methodology'}]} : {}),
     ...(id === '18' ? {formats:[...new Set([...(tweet.formats || []),'Bilan de la semaine'])]} : {}),
     ...(family ? {variantGroup:family[0], title:familyTitles[family[0]], variantPriority:family[1]} : {})}
