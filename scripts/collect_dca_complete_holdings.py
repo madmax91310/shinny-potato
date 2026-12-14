@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, parse_qs
 from data_automation import get_json, get_text, UTC, write_json_atomic, reject
 from observation_status import holdings_status
+from holding_fingerprint import economic_sha
 from collect_etf_holdings import parse_holdings
 from collect_etf_pilot import partial_holdings_response, read_blackrock_response, published_holdings_retry_url
 from holdings_reconciliation import reconcile_positions, HoldingsPerimeterError, HoldingsSourceError
@@ -345,6 +346,9 @@ def main():
     # Bounded proof in the ordinary producer artifact, including PR runs that
     # deliberately do not commit or publish their acquired observations.
     observations={isin:{**{key:h[key] for key in ['weightBasis','accessAttempts','sourceAttempts','asOf','checkedAt','validatedAt','basis','scope','sourceUrl','sourceUrls','sha256','method','identitySourceUrl','identitySha256','identityAsOf','identityMethod','shareSourceUrl','shareAsOf','shareSha256','shareDiscoverySourceUrl','shareDiscoverySha256','shareDocumentAdvertisedAsOf','shareDocumentPublicationDate','shareCatalogueReferenceDate','shareSourceAttempts','settlementCashProof','qualifiedExcludedPositions','qualifiedIdentityPositions','sourcePartial','partialSourceProof','unvaluedPositions'] if key in h},
+        'economicSha256V1':economic_sha(isin,h),
+        'priorEconomicSha256V1':economic_sha(isin,previous[isin]) if previous.get(isin,{}).get('rows') else None,
+        'priorSourceSha256':previous.get(isin,{}).get('sha256'),
         'completeFile':h.get('complete') is True,'rows':len(h['rows']),
         'publishedEquityWeightPct':sum(r['weightPct'] for r in h['rows']),
         'identifiedEquityWeightPct':sum(r['weightPct'] for r in h['rows'] if re.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}[0-9]',r.get('isin') or ''))}

@@ -63,6 +63,14 @@ def restore(family, oid, target, destination):
     allowed = scope(family)
     result = dict(family=family, snapshot=target, archive=oid, source=source,
                   status='historical-only', restored={}, withheld=[], different=[])
+    if family == 'bitcoin-monthly':
+        from bitcoin_archive import SERIES, SNAPSHOT, verify_closed_history
+        import datetime as dt
+        if SERIES in manifest['hashes']:
+            series = read_json(get(oid, SERIES))
+            # The evidence copy belongs to the pinned target, never the network.
+            proof = read_json(get(target, SNAPSHOT))
+            verify_closed_history(series, proof, dt.datetime.now(dt.timezone.utc))
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
         stage = Path(tmp)/'snapshot'
         stage.mkdir()

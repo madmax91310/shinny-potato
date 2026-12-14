@@ -1,5 +1,6 @@
 """Collect issuer-embedded structured data for catalog shares; with optional validated application."""
 import argparse
+import re
 import copy
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
@@ -148,6 +149,8 @@ class Components(HTMLParser):
 
 
 def source_date(value, now):
+    if not re.fullmatch(r'[0-9]{8}',str(value)):
+        reject('Missing or malformed issuer economic date')
     parsed = dt.datetime.strptime(str(value), '%Y%m%d').date()
     if parsed > now.date() or (now.date() - parsed).days > 45:
         reject('Missing, future or stale issuer snapshot')

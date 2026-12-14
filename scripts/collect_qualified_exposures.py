@@ -13,7 +13,7 @@ def holdings_sectors(body,as_of):
   points=body['componentsByNameMap']['holdings']['containersByNameMap']['all']['dataPointsByNameMap']
   sectors={}
   names=points['sectorName']['value'];weights=points['holdingPercent']['value'];kinds=points['assetClass']['value']
-  if len(names)!=len(weights):raise ValueError('Truncated holdings sector columns')
+  if not names or not len(names)==len(weights)==len(kinds):raise ValueError('Truncated holdings sector columns')
   for name,weight,kind in zip(names,weights,kinds):
    label=name if kind=='Equity' else 'Cash and/or Derivatives'
    if not label:raise ValueError('Missing equity sector')
@@ -47,7 +47,7 @@ def _collect_one(config,now,audit):
  published=parse_body.get('componentsByNameMap',{}).get('exposureBreakdowns',{}).get('containersByNameMap',{})
  country_points=published.get('geography',{}).get('subContainersByNameMap',{}).get('countries',{}).get('dataPointsByNameMap',{})
  if country_points and country_points.get('type',{}).get('value') is None and country_points.get('fund',{}).get('value') is None:
-  parse_body=copy.deepcopy(body)
+  parse_body=copy.deepcopy(parse_body)
   parse_body['componentsByNameMap']['exposureBreakdowns']['containersByNameMap'].pop('geography',None)
  if config.get('compositionFromHoldings'):parse_body['componentsByNameMap'].pop('exposureBreakdowns',None)
  result=parse_share_with_dated_holdings(parse_body,share,now,fetch=get_text)

@@ -307,11 +307,11 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_qualified_physical_allocation.py'
       - name: "Collect observations: collect"
         id: collect
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
         run: python scripts/collect_qualified_exposures.py --apply --output "$RUNNER_TEMP/qualified-exposures.json"
       - name: "Collect observations: equities"
         id: equities
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
         run: python scripts/collect_dca_equities.py --apply --output "$RUNNER_TEMP/dca-equities.json"
       - run: node scripts/build-automation-targets.mjs
       - name: Validate staged source qualification
@@ -337,20 +337,20 @@ jobs:
       # later complete-holdings route is refused. It reads no staged holdings.
       - name: "Collect observations: sleeves"
         id: sleeves
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
         env:
           EXPOSURE_SOURCE_PROOF_DIR: ${{ runner.temp }}/exposure-source-proofs
         run: python scripts/collect_exposure_sleeves.py --apply --output "$RUNNER_TEMP/exposure-sleeves.json"
       - name: "Collect observations: holdings"
         id: holdings
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
         env:
           WISDOMTREE_BROWSER_CAPTURE: '1'
           PHYSICAL_SOURCE_PROOF_DIR: ${{ runner.temp }}/physical-source-proofs
         run: python scripts/collect_dca_complete_holdings.py --apply --output "$RUNNER_TEMP/dca-complete-holdings.json"
       - name: "Collect observations: underliers"
         id: underliers
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
         run: python scripts/collect_vanguard_sleeves.py --apply --output "$RUNNER_TEMP/vanguard-sleeves.json"
       - run: python -m unittest discover -s scripts -p "test_exposure_sleeves.py"
       - name: Preserve financial candidates outside Pages
@@ -405,6 +405,17 @@ jobs:
             public/data/holdings-discovery.json
             ${{ runner.temp }}/**/*.contract-plan.json
           retention-days: 35
+      # Allow independent collectors to complete in PRs too. Keep this job
+      # and report-failures red on any refused or incomplete observation.
+      - name: Require all PR collectors after preserving individual evidence
+        if: >-
+          always() && github.event_name == 'pull_request' &&
+          (steps.collect.outcome != 'success' || steps.equities.outcome != 'success' ||
+           steps.sleeves.outcome != 'success' || steps.holdings.outcome != 'success' ||
+           steps.underliers.outcome != 'success' || steps.identifiers.outcome != 'success')
+        run: |
+          echo '::error::Incomplete financial collection. Inspect individual observations.'
+          exit 1
       - name: Validate collected observations
         run: echo 'Mandatory observation checks passed'
       - name: Commit validated observations
