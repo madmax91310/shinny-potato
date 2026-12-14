@@ -23,6 +23,12 @@ for (let n = -1; n < 6; n++) {
     assert.equal(cycle, b ? 'B' : 'A')
     assert.equal(monday, date - i)
     const day = days[i]
+    const optional = [...day.midmorning, ...day.afternoon]
+    assert.equal(day.midmorning.length, Number(i < 6))
+    assert.equal(day.afternoon.length, Number(i < 5))
+    assert(optional.every(e => e.optional && !e.planned && ['weekly', cycle].includes(e.schedule)))
+    assert.equal(new Set(optional.map(key)).size, optional.length)
+    if (i === 3) assert.equal(day.afternoon[0].path, b ? '/duels-portefeuilles' : '/presentations')
     assert.equal(parisDay(day.date), date)
     assert.equal(day.morningNote, 'Récap marché · hors application')
     assert.deepEqual(day.morning, [])

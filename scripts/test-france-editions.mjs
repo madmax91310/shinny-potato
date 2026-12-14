@@ -161,6 +161,116 @@ for (const change of [
 assert(needsReview(get('N01'), []))
 assert(needsReview(get('P04'), HOUSEHOLD_STATISTICS, { S: 'révision' }))
 assert.deepEqual(get('N01').values, [1519, 1702, 1861, 2034, 2238, 2497, 2850, 3386, 4441])
+import { salaryText } from '../src/pages/france-100-menages/salary.js'
+assert.equal(catalog.length, 146)
+const salary = scenario('N01')
+assert.match(salary.text, /95 % gagnent moins de 5 730 €\n99 % gagnent moins de 10 552 €/)
+assert.match(salary.text, /plus de 70 %/)
+assert(needsReview(get('N01'), HOUSEHOLD_STATISTICS, { N10: 'révision' }))
+for (const [index, threshold] of [
+  [6, 3000],
+  [6, 3100],
+  [7, 2999],
+  [8, 4500],
+  [8, 4700],
+]) {
+  const values = salary.values.with(index, threshold)
+  const updated = edition({ ...get('N01'), values })
+  assert.doesNotMatch(updated.text, /gagner 3 000 €|Et avec 4 500 €/)
+  assert(updated.text.includes('Le seuil se situe à ' + format(values[8]) + ' €'))
+}
+for (const values of [[5730], [null, 10552], [5730, NaN], [4441, 10552], [5730, 5730]])
+  assert.throws(() => salaryText(salary, { ...get('N10'), values }, format))
+assert.throws(() => edition({ ...get('N01'), period: '2026' }))
+for (const x of catalog) {
+  for (const mode of metrics[x.code] ?? [undefined]) {
+    const data = scenario(x.code, { mode })
+    assert.doesNotMatch(data.text, /insee|amf|drees|banque de france|source|https?:/i)
+  }
+}
+assert.equal(
+  salary.text,
+  (await readFile(new URL('./france-n01-2025.txt', import.meta.url), 'utf8')).replace(/\r?\n$/, ''),
+)
+import { containsSource } from '../src/pages/france-100-menages/publication.js'
+for (const token of [
+  'Source : étude',
+  'Références : étude',
+  'Données : étude',
+  'Prélèvement à la source selon l’Insee',
+  'www.exemple.fr',
+  'Selon l’Insee',
+  'https://exemple.net',
+  'Banque de France',
+  'AMF',
+  'Eurostat',
+  'Drees',
+])
+  assert(containsSource(token))
+assert(!containsSource('Revenus après prélèvement à la source'))
+assert(!containsSource('Les prélèvements à la source et les données du ménage'))
+for (const threshold of [4499, 4500, 4501]) {
+  const text = salaryText(
+    { ...salary, period: '2026' },
+    { ...get('N10'), period: '2026', values: [threshold, 10552] },
+    format,
+  )
+  assert.equal(text.includes('Et avec 4 500 €'), threshold > 4500)
+}
+const withValues = (code, values) => edition({ ...get(code), values }).text
+for (const [real, expected] of [
+  [2, 'gain de pouvoir'],
+  [-1, 'perte de pouvoir'],
+  [0, 'stable à la précision publiée'],
+  [-0.01, 'stable à la précision publiée'],
+]) {
+  const text = withValues('P69', [4, real])
+  assert(text.includes(expected) && text.includes('+4,0 %'))
+  if (Math.abs(real) < 0.05) assert(text.includes(' 0,0 % après inflation'))
+}
+for (const nominal of [-2, -0.01, 0, 0.01, 2])
+  for (const real of [-1, -0.01, 0, 0.01, 1]) {
+    const hook = withValues('P69', [nominal, real]).split('\n')[0]
+    assert(hook.includes(nominal < -0.05 ? 'baisse' : nominal > 0.05 ? 'augmente' : 'reste stable'))
+    assert(
+      hook.includes(real < -0.05 ? 'moins' : real > 0.05 ? 'davantage' : 'stable à la précision publiée'),
+    )
+  }
+const pension = comparisons.P69
+assert.deepEqual(
+  pension.values.map((row) => row.at(-1)),
+  get('P69').values,
+)
+assert.equal(String(pension.years.at(-1)), get('P69').period)
+for (const year of pension.years.slice(0, -1)) {
+  const text = edition(get('P69'), year, 2023, { history: true }).text
+  assert(text.includes('2023 • +2,4 % en euros courants, −1,2 % après inflation (perte de pouvoir'))
+}
+for (const a of [-1, 0, 1])
+  for (const b of [-1, 0, 1]) {
+    const text = withValues('P43', [a, b])
+    const lines = text.split('\n').filter((line) => /^(Unités de compte|Supports en euros) •/.test(line))
+    assert.equal(lines.length, 2)
+    assert(lines[0].startsWith('Unités de compte'))
+    assert(lines[1].startsWith('Supports en euros'))
+    for (const [i, n] of [a, b].entries())
+      assert(lines[i].includes(n > 0 ? 'entrées nettes' : n < 0 ? 'sorties nettes' : 'flux net nul'))
+    assert.equal(text.includes('à égalité'), a === b)
+  }
+for (const code of ['P69', 'P43', 'N10', 'P40']) {
+  for (const bad of [[], [1], [1, null], [1, undefined], [NaN, 1], [1, '2']])
+    assert.throws(() => withValues(code, bad))
+  assert.throws(() => edition({ ...get(code), period: 'incompatible' }))
+}
+assert.match(scenario('P18').text, /50 % et 60 %/)
+assert.match(scenario('P18', { mode: 'Brut' }).text, /patrimoine brut à deux est de 250 000 €/)
+assert.match(withValues('P18', get('P18').values.with(4, 150000)), /au seuil de 50 %/)
+assert.match(withValues('P18', get('P18').values.with(4, 180000)), /40 % et 50 %/)
+assert.throws(() => withValues('P18', get('P18').values.toReversed()))
+assert.match(withValues('N04', [10, 12, 23, 45, 56, 95]), /👇\n\nÉpargne salariale • 95 %/)
+assert.match(withValues('P02', [1, 3, 2, 3, 1]), /1 600 à 1 700 € et 1 800 à 1 900 €/)
+assert(!needsReview(get('P43'), HOUSEHOLD_STATISTICS, { P69: 'à revoir' }))
+assert.equal(new Set(catalog.map((x) => edition(x).text.split('\n').at(-1))).size, catalog.length)
 assert.equal(loan(12000, 0, 1).payment, 1000)
 const defaultLoan = scenario('N06')
 assert.match(defaultLoan.text, /238 €.*près de 33 000 € d’intérêts supplémentaires/)
@@ -209,15 +319,22 @@ try {
   page.setDefaultTimeout(9000)
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: {
-        writeText: async (text) => {
-          window.copied = text
+  const realClipboard = engine === 'chromium'
+  if (realClipboard) await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  const readClipboard = () =>
+    page.evaluate((real) => (real ? navigator.clipboard.readText() : window.copied), realClipboard)
+  if (!realClipboard)
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (text) => {
+            window.copied = text
+          },
         },
-      },
+      })
     })
+  await page.addInitScript(() => {
     const arc = CanvasRenderingContext2D.prototype.arc
     CanvasRenderingContext2D.prototype.arc = function (x, y, ...args) {
       if (this.canvas.width === 1080 && this.canvas.height === 1350) window.points?.push([x, y])
@@ -239,7 +356,7 @@ try {
     const draw = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
       if (this.canvas.width === 1080 && this.canvas.height === 1350) {
-        if (text === 'LA FRANCE EN CHIFFRES') {
+        if (args[1] === 74 && args[0] === 1016) {
           window.bars = []
           window.ink = []
           window.art = []
@@ -274,8 +391,18 @@ try {
     assert.equal(await editor.inputValue(), data.text)
     assert.equal(await year.count(), item.years ? 1 : 0)
     await copy.click()
-    assert.equal(await page.evaluate(() => window.copied), data.text)
+    assert.equal(await readClipboard(), data.text)
+    const [json] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByText('Exporter le JSON').click(),
+    ])
+    const payload = JSON.parse(await readFile(await json.path(), 'utf8'))
+    assert.equal(payload.tweet, data.text)
+    assert.equal(payload.edition.text, data.text)
+    assert.deepEqual(payload.edition.values, data.values)
+    assert.deepEqual(payload.edition.reference, data.reference)
     const art = await page.evaluate(() => window.art.join(' '))
+    assert.equal(/la\s+france\s+en\s+chiffres/i.test(art), false)
     const collisions = await page.evaluate(() =>
       window.ink.filter(([t, b]) => window.bars.some(([a, z]) => b > a && t < z)),
     )
@@ -324,7 +451,7 @@ try {
     await link.waitFor()
     assert.equal(await editor.inputValue(), data.text)
     await copy.click()
-    assert.equal(await page.evaluate(() => window.copied), data.text)
+    assert.equal(await readClipboard(), data.text)
     const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
     const file = await readFile(await download.path())
     assert.equal(
