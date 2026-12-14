@@ -47,6 +47,7 @@ case "$1" in
     node scripts/test-nasdaq-total-return.mjs
     node scripts/test-household-benchmarks.mjs
     node scripts/test-purchasing-power-editorial.mjs
+    node scripts/test-annual-ipc.mjs
     ;;
   regulatory)
     python -m unittest discover -s scripts -p 'test_regulatory*.py'
@@ -82,7 +83,7 @@ case "$1" in
   indices) git diff --exit-code HEAD -- src/data/automated-indices.json src/data/index-company-observations.json src/data/index-company-qualified.json ;;
   insurance) git diff --exit-code HEAD -- src/data/automated-insurance.json ;;
   scpi) git diff --exit-code HEAD -- src/data/automated-scpi.json ;;
-  publication) git diff --exit-code HEAD -- src/data/purchasing-power-observations.json src/data/anniversary-levels.json src/data/anniversary-index-history.json scripts/source-snapshots/anniversary-indices.json ;;
+  publication) git diff --exit-code HEAD -- src/data/annual-ipc.json src/data/purchasing-power-observations.json src/data/anniversary-levels.json src/data/anniversary-index-history.json scripts/source-snapshots/anniversary-indices.json ;;
   regulatory) git diff --exit-code HEAD -- src/data/automated-regulatory.json src/data/automated-broker-tariffs.json ;;
   holdings) git diff --exit-code HEAD -- src/data/dca-complete-holdings.json src/data/dca-holdings-status.json ;;
   non-bond) git diff --exit-code HEAD -- src/data/non-bond-etf-records.json src/data/non-bond-qualified-records.json ;;
