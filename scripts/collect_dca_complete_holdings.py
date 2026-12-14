@@ -1,5 +1,6 @@
 """Complete physical equity holdings, kept separately from editorial top tens."""
 import argparse, datetime as dt, json, re, hashlib, copy, time
+import http.client
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, parse_qs
@@ -196,6 +197,54 @@ def attach_composition(book, allocations, method, source_url, digest):
     return book
 
 
+ACWI_ALTERNATE = ('https://www.ssga.com/ch/en_gb/institutional/etfs/'
+                  'state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy')
+
+
+def dated_acwi_allocations(book, share, page, primary, now, fetch):
+    """Only for a dated lag. Never change the book, or mix two allocation pages."""
+    fields = ('countries', 'sectors')
+    if (share['isin'] != 'IE00B44Z5B48' or share['currency'] != 'USD'
+            or book.get('compositionFacts') or not book.get('complete')
+            or primary.get('index') != 'MSCI ACWI (All Country World Index) Index'
+            or primary.get('distribution') != 'Accumulation'
+            or not all(primary.get(k, {}).get('rows') and
+                       primary[k].get('asOf') and primary[k]['asOf'] < book['asOf'] for k in fields)
+            or primary['countries']['asOf'] != primary['sectors']['asOf']):
+        return
+    from bs4 import BeautifulSoup
+    from urllib.parse import urljoin
+    from collect_ssga_etf import Inputs, parse_page
+    links = BeautifulSoup(page, 'html.parser').select('link[rel~=alternate][hreflang=en-CH]')
+    if len(links) != 1 or links[0].get('href') != ACWI_ALTERNATE:
+        return
+    attempt = {'url': ACWI_ALTERNATE, 'status': 'unavailable',
+               'primaryUrl': book['identitySourceUrl'], 'primarySha256': book['identitySha256'],
+               'primaryAsOf': primary['countries']['asOf']}
+    book.setdefault('sourceAttempts', []).append(attempt)
+    try:
+        body = fetch(ACWI_ALTERNATE, ('text/html',), 6_000_000)
+        attempt['sha256'] = hashlib.sha256(body.encode()).hexdigest()
+        result, path = parse_page(body, {**share, 'collectComposition': True}, now)
+        inputs = Inputs()
+        inputs.feed(body)
+        if (not path or urljoin(ACWI_ALTERNATE, path) != book['sourceUrl']
+                or result['index'] != primary['index'] or result['distribution'] != primary['distribution']
+                or inputs.data['fund-quick-info']['attrs']['fund-assetclass-en']['value'] != 'Equity'
+                or not physical_ssga_page(body)):
+            raise ValueError('Different ACWI identity or holdings link')
+        if not all(result.get(k, {}).get('asOf') == book['asOf'] and
+                   result[k].get('basis') == 'fund' and result[k].get('rows') for k in fields):
+            raise ValueError('Different ACWI allocation dates or scope')
+    except (ValueError, KeyError, TypeError, OSError, http.client.HTTPException) as error:
+        attempt['reason'] = type(error).__name__ + ': ' + str(error)[:160]
+        return
+    attach_composition(book, result, 'same-date-state-street-published-allocations',
+                       ACWI_ALTERNATE, attempt['sha256'])
+    book.update(identitySourceUrl=ACWI_ALTERNATE, identitySha256=attempt['sha256'])
+    attempt.update(status='validated', asOf=book['asOf'])
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--apply',action='store_true');ap.add_argument('--only',nargs='+');ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     config={**json.loads((ROOT/'scripts/dca-complete-holdings-sources.json').read_text()),**json.loads((ROOT/'scripts/generated-holdings-sources.json').read_text())};now=dt.datetime.now(UTC)
@@ -237,6 +286,7 @@ def main():
                                 # An incomplete page breakdown must not discard the validated book.
                                 pass
                     attach_composition(h, result, 'same-date-state-street-published-allocations', c['sourceUrl'], page_hash)
+                    dated_acwi_allocations(h, c, page, result, now, get_text)
                 return isin,(h,[]),None
             if c.get('parser') == 'dws':
                 from collect_dws_etf import parse_product, parse_holdings

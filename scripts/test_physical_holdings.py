@@ -204,6 +204,47 @@ class PhysicalHoldingsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             globalx_csv(raw.replace(b'OTHER PAYABLE & RECEIVABLES', b'UNKNOWN ASSET'), NOW)
 
+    def test_acwi_same_workbook_and_two_same_day_allocations(self):
+        from collect_dca_complete_holdings import dated_acwi_allocations, ACWI_ALTERNATE
+        from unittest.mock import Mock
+        share = dict(isin='IE00B44Z5B48', currency='USD')
+        link = '<link rel="alternate" hreflang="en-CH" href="' + ACWI_ALTERNATE + '">'
+        def fields(stamp):
+            return dict(index='MSCI ACWI (All Country World Index) Index', distribution='Accumulation',
+                        countries=dict(asOf=stamp, basis='fund', rows=[1]),
+                        sectors=dict(asOf=stamp, basis='fund', rows=[2]))
+        original = dict(asOf='2026-10-16', complete=True, identitySourceUrl='primary',
+                        identitySha256='original', sourceUrl='https://www.ssga.com/f.xlsx')
+        for case in ('match','missing','other-book','index','sector-date','basis','timeout','wrong-share',
+                     'no-link','current','contradiction'):
+            book = original.copy()
+            alt = fields(book['asOf'])
+            primary = fields('2026-10-15')
+            fetch = Mock(return_value='alternate')
+            path = '/f.xlsx'
+            if case == 'missing': del alt['countries']
+            if case == 'other-book': path = '/other.xlsx'
+            if case == 'index': alt['index'] += ' IMI'
+            if case == 'sector-date': alt['sectors']['asOf'] = '2026-10-15'
+            if case == 'basis': alt['countries']['basis'] = 'index'
+            if case == 'timeout': fetch.side_effect = TimeoutError()
+            if case == 'current': primary = fields(book['asOf'])
+            if case == 'contradiction': primary['countries']['asOf'] = '2026-10-17'
+            with self.subTest(case=case), patch('collect_ssga_etf.parse_page', return_value=(alt, path)), \
+                    patch('collect_ssga_etf.Inputs') as inputs, \
+                    patch('collect_dca_complete_holdings.physical_ssga_page', return_value=True):
+                inputs.return_value.data = {'fund-quick-info': {'attrs': {'fund-assetclass-en': {'value': 'Equity'}}}}
+                dated_acwi_allocations(book, SHARE if case == 'wrong-share' else share,
+                                       '' if case == 'no-link' else link, primary, NOW, fetch)
+                if case == 'match':
+                    self.assertEqual(book['identitySourceUrl'], ACWI_ALTERNATE)
+                    for key in ('countries', 'sectors'):
+                        self.assertEqual(book['compositionFacts'][key]['sha256'], book['identitySha256'])
+                else:
+                    self.assertNotIn('compositionFacts', book)
+                    self.assertEqual(book['identitySha256'], 'original')
+                self.assertEqual(fetch.call_count, int(case not in ('wrong-share','no-link','current','contradiction')))
+
     def test_excess_signed_weights_are_evidence_only(self):
         from collect_etf_holdings import parse_holdings
         fields = dict(asOfDate='20261015', issueName=['A', 'B', 'C'], isin=['A', '-', '-'],
