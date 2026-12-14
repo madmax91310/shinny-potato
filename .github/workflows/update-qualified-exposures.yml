@@ -307,52 +307,73 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_qualified_physical_allocation.py'
       - name: "Collect observations: collect"
         id: collect
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: python scripts/collect_qualified_exposures.py --apply --output "$RUNNER_TEMP/qualified-exposures.json"
+      # Keep each refusal red. In PRs collect independent evidence and run
+      # the source tests even after a failed collector, but only if setup
+      # succeeded and collection actually started. Do not change master.
       - name: "Collect observations: equities"
+        if: &independentEvidence ${{ !cancelled() && (success() || (github.event_name == 'pull_request' && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure'))) }}
         id: equities
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: python scripts/collect_dca_equities.py --apply --output "$RUNNER_TEMP/dca-equities.json"
       - run: node scripts/build-automation-targets.mjs
+        if: *independentEvidence
       - name: Validate staged source qualification
+        if: *independentEvidence
         run: python -m unittest discover -s scripts -p 'test_wisdomtree_discovery.py'
       - run: python -m unittest discover -s scripts -p 'test_wisdomtree_regional_routes.py'
+        if: *independentEvidence
       - run: python -m unittest discover -s scripts -p 'test_wisdomtree_rankings_transport.py'
+        if: *independentEvidence
       - run: python -m unittest discover -s scripts -p 'test_independent_portfolio_identities.py'
+        if: *independentEvidence
       - run: node scripts/test-issuer-product-routes.mjs
+        if: *independentEvidence
       - run: python -m unittest discover -s scripts -p 'test_security_candidate_names.py' && python -m unittest discover -s scripts -p 'test_security_residual_identities.py' && python -m unittest discover -s scripts -p 'test_wisdomtree_identity_isolation.py'
+        if: *independentEvidence
       - name: Validate public holdings API identities and complete weights
+        if: *independentEvidence
         run: python -m unittest discover -s scripts -p 'test_wisdomtree_api_holdings.py' && python -m unittest discover -s scripts -p 'test_wisdomtree_complete_api.py' && python -m unittest discover -s scripts -p 'test_wisdomtree_public_rankings.py' && python -m unittest discover -s scripts -p 'test_dca_holdings_retention.py'
       - name: Validate exact native-index and dated-identity contracts
+        if: *independentEvidence
         run: python -m unittest discover -s scripts -p 'test_topix_holdings.py' && node scripts/test-native-index-compositions.mjs
       - run: python -m unittest discover -s scripts -p 'test_venue_ticker_identities.py'
+        if: *independentEvidence
       - name: Refresh exact security identifier evidence
+        if: *independentEvidence
         id: identifiers
         continue-on-error: true
         run: python scripts/security_identifier_observations.py
       - run: python -m unittest discover -s scripts -p 'test_lg_discovery.py'
+        if: *independentEvidence
       - name: Discover complete issuer portfolios without replacing qualified values on failure
+        if: *independentEvidence
         run: python scripts/discover_holdings_sources.py
       # Independent source classifier: acquire its NAV weights even when a
       # later complete-holdings route is refused. It reads no staged holdings.
       - name: "Collect observations: sleeves"
+        if: *independentEvidence
         id: sleeves
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         env:
           EXPOSURE_SOURCE_PROOF_DIR: ${{ runner.temp }}/exposure-source-proofs
         run: python scripts/collect_exposure_sleeves.py --apply --output "$RUNNER_TEMP/exposure-sleeves.json"
       - name: "Collect observations: holdings"
+        if: *independentEvidence
         id: holdings
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         env:
           WISDOMTREE_BROWSER_CAPTURE: '1'
           PHYSICAL_SOURCE_PROOF_DIR: ${{ runner.temp }}/physical-source-proofs
         run: python scripts/collect_dca_complete_holdings.py --apply --output "$RUNNER_TEMP/dca-complete-holdings.json"
       - name: "Collect observations: underliers"
+        if: *independentEvidence
         id: underliers
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: python scripts/collect_vanguard_sleeves.py --apply --output "$RUNNER_TEMP/vanguard-sleeves.json"
       - run: python -m unittest discover -s scripts -p "test_exposure_sleeves.py"
+        if: *independentEvidence
       - name: Preserve financial candidates outside Pages
         id: candidates
         continue-on-error: true
