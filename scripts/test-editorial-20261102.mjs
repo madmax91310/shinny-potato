@@ -29,9 +29,9 @@ for(const mode of ['lump','dca']) for(const price of ['50','100000']) {
   const result=derive(s),text=calculator(s,result)
   assert(!text.includes('€'))
   assert(text.includes('Au prix final saisi'))
-  assert(text.includes('📉 Capital final') === (result.result.finalValue<result.result.totalInvested))
+  assert(text.includes('La perte représente') === (result.result.finalValue<result.result.totalInvested))
   if(mode==='dca')assert(text.includes(`${result.result.months.length} versements en fin de mois`))
-  else assert(text.includes('Versement unique à la clôture de janvier 2025.'))
+  else assert(text.includes('Un seul versement') && text.includes('à la clôture de janvier 2025.'))
 }
 const s={assetId:'custom',amountRaw:'1000',mode:'lump',startYear:2025,startMonth:1,customStart:'100',customEnd:'50',customLabel:'un support de test'}
 assert(calculator(s,derive(s)).includes('sans historique de marché'))

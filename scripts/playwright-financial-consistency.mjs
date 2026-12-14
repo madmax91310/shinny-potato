@@ -23,6 +23,7 @@ for(const width of [1440,390]){
   await page.goto(base+'calculateur-investissement?asset=bitcoin')
   await page.locator('.ic-hero-number').waitFor({state:'attached'})
   await part('Réglages')
+  await choose(page.getByRole('group',{name:'Devise de l’investissement',exact:true}),'native')
   await choose(page.getByRole('group',{name:'Mois de départ',exact:true}),'12')
   await choose(page.getByRole('group',{name:'Année de départ',exact:true}),'2020')
   await page.getByRole('button',{name:'Mensuel (DCA)',exact:true}).first().click()
@@ -31,7 +32,7 @@ for(const width of [1440,390]){
   await amount.last().fill('100')
   const details=page.locator('details').filter({hasText:'Actualiser le prix'})
   if(await details.count()&&!await details.evaluate(el=>el.open))await details.locator('summary').click()
-  await page.getByPlaceholder(/Prix à jour/).fill('100000')
+  await page.getByPlaceholder(/Prix en USD/).fill('100000')
   await part('Aperçu')
   const state={assetId:'bitcoin',startYear:2020,startMonth:12,amountRaw:'100',mode:'dca',currency:'native',overridePriceRaw:'100000'}
   const d=derive(state),expected=fmtEUR(d.result.finalValue,d.currency)
