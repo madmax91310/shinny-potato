@@ -1787,6 +1787,14 @@ def main(*, financial_summary=None):
     try:
         context = json.loads(subprocess.run(['node', 'scripts/build-monitoring-context.mjs'], check=True, capture_output=True, text=True, timeout=120).stdout)
         context = qualify_consumer_bindings(context, public_manifest)
+        # Recovery requires delivery of this exact register, not only a green run.
+        context['deliveredRegisters'] = []
+        if isinstance(public_manifest, dict) and public_manifest.get('schemaVersion') == 1:
+            for name in ('anniversary-levels', 'automated-etf', 'bitcoin-yahoo-monthly'):
+                path = 'src/data/' + name + '.json'
+                blob = subprocess.check_output(['git', 'hash-object', path], text=True).strip()
+                if public_manifest.get('files', {}).get(path) == blob:
+                    context['deliveredRegisters'].append(name)
         for key in list(state.setdefault('observerErrors',{})):
             if key.startswith('consumer-binding:'):state['observerErrors'].pop(key)
         for key,cause in context.get('consumerBindingErrors',{}).items():
@@ -1795,6 +1803,11 @@ def main(*, financial_summary=None):
     except (subprocess.SubprocessError, ValueError) as error:
         state.setdefault('observerErrors', {})['context'] = {'cause': 'Projection de surveillance indisponible : ' + str(error)[:300]}
         context = {'schemaVersion': 1, 'alerts': [], 'entities': [], 'incomplete': True}
+    if args.monitor_only:
+        try:
+            context['dailyFinance'] = api('/actions/workflows/financial-watch.yml/runs?branch=master&event=schedule&status=completed&per_page=2')['workflow_runs']
+        except (OSError, http.client.IncompleteRead, ValueError, KeyError, TypeError):
+            context['dailyFinance'] = None  # Lack of evidence cannot close an incident.
     radar = None
     try:
         candidate = read_large_file(api, 'feed.json', 'radar-data')
