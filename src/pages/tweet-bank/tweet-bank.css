@@ -159,3 +159,16 @@
 
 .tb-review input[type="date"], .tb-date-input { min-height: 44px; font-size: 16px; }
 .tb-review input[type="checkbox"] { width: 20px; height: 20px; }
+.tb-flags {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0}
+.tb-flags select {max-width:100%;border:1px solid currentColor;border-radius:.6rem;padding:.6rem;background:Canvas;color:CanvasText;font:inherit}
+.tb-history { margin: .55rem 0; padding: .65rem .85rem; border: 1px solid var(--tb-border); border-radius: .8rem; background: var(--tb-surface-raised); color: var(--tb-ink); overflow-wrap:anywhere; min-width:0 }
+.tb-history summary { cursor:pointer; font-weight:600; font-size:.9rem }
+.tb-history input, .tb-history label, .tb-flags > * { min-width:0; max-width:100%; box-sizing:border-box }
+.tb-history input:not([type=checkbox]) {font:inherit; border:1px solid var(--tb-border);border-radius:.5rem;padding:.45rem}
+.tb-plan {max-height:44vh;overflow:auto; margin:.6rem 0}
+.tb-plan details {padding:.6rem 0;border-top:1px solid var(--tb-border)}
+.tb-original {white-space:pre-wrap;overflow-wrap:anywhere}
+.tb-metrics {display:block;font-size:.86rem;color:var(--tb-ink-dim);margin-top:.35rem}
+.tb-selection {display:block;padding:12px;margin:8px 0;border-left:3px solid #8571e5;background:rgba(122,104,224,.08);line-height:1.55;overflow-wrap:anywhere}
+.tb-scope .tb-history input,.tb-scope .tb-flags select {max-width:100%;min-width:0;box-sizing:border-box}
+.tb-scope .tb-history form input {padding:9px;border:1px solid #a3a6bc;border-radius:8px;font:inherit}

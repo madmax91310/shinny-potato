@@ -45,7 +45,8 @@ try {
     }
     assert.equal(d.result.months.length,83)
     assert.match(text,/mars 2020.*300\s€.*267\s€/)
-    assert.match(text,/confinement/)
+    assert.match(text,/En avril 2020, vous auriez remis 100\s€ \?/)
+    assert.doesNotMatch(text,/confinement|point bas/)
     let capital=0, interest=0, basket=0
     for (const [i,ym] of d.result.months.entries()) {
       // The first eligible fortnight is the first of the following month.
@@ -59,7 +60,7 @@ try {
       basket+=100
       if(d.inflation) close(d.inflation.series[i],basket)
     }
-    assert.match(text,/4\s856\s€ d’écart/)
+    assert.match(text,/4\s856\s€ de plus sur le MSCI World pour les mêmes versements/)
     console.log('World, Livret A, panier INSEE',d.result.finalValue,capital+interest,basket)
   }
   for(const currency of ['EUR','USD']) for(const mode of ['lump','dca']) for(const crisisId of ['covid','inflation']) {
@@ -102,4 +103,41 @@ for (const assetId of ['or', 'ethereum']) {
   assert.equal(text.match(/BCE/g)?.length, 1)
   assert.match(text, /Hors frais et fiscalité\. Change BCE, sans couverture\./)
   if (assetId === 'or') assert.match(text, /au cours moyen de janvier 2020/)
+}
+
+// Editorial fixtures use isolated results. Never edit the observed prices.
+const snapshot = derive(base)
+const story = (capital, savings, mode = 'dca') => {
+  const d = { ...snapshot, effectiveMode: mode,
+    result: { ...snapshot.result, totalInvested: 100, finalValue: capital, series: [] },
+    livretA: savings == null ? null : { finalValue: savings } }
+  return buildTweetText({ ...base, mode }, d)
+}
+assert.match(story(95, 110), /15\s€ de moins .*Livret A/)
+assert.match(story(110, 106), /4\s€ de plus .*Livret A/)
+assert.match(story(100.2, 100.1), /à l’unité près/)
+assert.match(story(100.51, 100.49), /moins de 1\s€ de plus/)
+assert.match(story(105.4, 101.6), /environ 4\s€ de plus/)
+assert.doesNotMatch(story(100.1, null, 'lump'), /gain|perdu|Livret A/)
+assert.match(story(101, null, 'lump'), /1\s€ de gain/)
+assert.doesNotMatch(story(50, null), /Livret A|Il vous restait/)
+for (const crisisId of ['covid', 'inflation']) {
+  const input = { ...base, amount: 100, crisisId, currency: 'USD' }
+  const sample = compareCrisis(input)
+  const [first, middle] = sample.entries
+  const extra = first.result.totalInvested - middle.result.totalInvested
+  assert(buildCrisisTweet(sample).includes(crisisId === 'covid' ? 'trois mois plus tôt' : 'six mois plus tôt'))
+  first.result.finalValue = 500
+  middle.result.finalValue = 500
+  const tie = buildCrisisTweet(sample)
+  assert.match(tie, /même capital/)
+  assert(tie.includes(fmtEUR(extra, 'USD')))
+  assert(tie.includes('en faveur du départ en ' + (crisisId === 'covid' ? 'mars 2020' : 'juin 2022')))
+  first.result.finalValue = 400
+  const loss = buildCrisisTweet(sample)
+  assert.match(loss, /100\s\$ de moins/)
+  assert(loss.includes(fmtEUR(extra + 100, 'USD')))
+  assert.doesNotMatch(loss, /écart de gain|meilleur rendement/)
+  first.result.finalValue = 500 + extra
+  assert.match(buildCrisisTweet(sample), /moins de 1\s\$ sépare/)
 }

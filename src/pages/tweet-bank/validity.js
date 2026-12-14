@@ -22,6 +22,7 @@ const generalIds = new Set([2, 20, 28, 34, 39, 44])
 const personalIds = new Set(['story:dix-ans-moins-10000-patrimoine-79058', 'story:profil-monsieur-tout-le-monde', 'story:bitcoin-3500-reflexions-proches', 'bilan:dca-septembre-530', 'story:pea-investir-pas-casino', 'bilan:pea-presque-10000-octobre-2026', 1, 3, 6, 7, 8, 9, 11, 14, 16, 18, 19, 22, 25, 29, 30, 33, 38, 40, 42, 43, 45, 46, 47])
 const marketIds = new Set([10, 15, 17, 21, 24, 27, 32, 37])
 export function reviewPolicy(tweet) {
+  if (['angle:x-1', 'angle:x-2', 'angle:x-6'].includes(tweet.id)) return { kind: 'general', maxAge: null }
   if (tweet.category === 'Question dimanche') return { kind: 'general', maxAge: null }
   if ([10, 17, 21, 27, 32, 48].includes(tweet.id) && tweet.reviewedAt && tweet.dataContract?.kind === 'live-guide') {
     // Existing free-text drafts of market guides retain their daily recheck rule.
@@ -87,6 +88,7 @@ export const bankToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Eur
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 const age = (date, today) => (Date.parse(today) - Date.parse(date)) / 86400000
 export function contentValidity(tweet, draft, today = bankToday()) {
+  if (tweet.recovered) return {ready:false, label:tweet.reason || 'Original à valider avant réutilisation'}
   const policy = reviewPolicy(tweet)
   if (tweet.category === 'Question dimanche') return { ready: Boolean((draft?.text ?? tweet.text).trim()), label: (draft?.text ?? tweet.text).trim() ? 'Question prête à personnaliser' : 'Texte vide' }
   const edited = draft?.text !== undefined && draft.text !== tweet.text

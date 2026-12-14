@@ -106,6 +106,7 @@ export function subject(asset) {
 // Subtract before rounding. Warn readers if rounded amounts differ by one unit.
 export function difference(a, b, currency) {
   const raw = a - b
+  if (raw !== 0 && Math.abs(raw) < 0.5) return 'moins de ' + fmtEUR(1, currency)
   const approximate = Math.round(Math.abs(raw)) !== Math.abs(Math.round(a) - Math.round(b))
   return (approximate ? 'environ ' : '') + fmtEUR(Math.abs(raw), currency)
 }
@@ -123,61 +124,77 @@ export function buildTweetText(state, d) {
   const gain = r.finalValue - r.totalInvested
   const monthly = d.effectiveMode === 'dca'
   const average = asset.historyConvention === 'monthly-average'
-  const closing = average ? 'en' : 'fin'
   const name = subject(asset)
   const label = asset.label.replace(/^Indice /, '')
   const lines = []
   const series = r.series ?? []
-  const complete = r.months?.length === series.length && !state.overridePriceRaw && series.length > 1 &&
+  const count = r.months?.length
+  const complete = count === series.length && !state.overridePriceRaw && series.length > 1 &&
     asset.points.filter(p => p.date >= startYm && p.date <= endYm).length === series.length
   const peak = complete ? series.indexOf(Math.max(...series)) : -1
-  const early = monthly && complete && !average && gain > 0
-    ? series.slice(0, Math.min(12, series.length - 1)).reduce((low, v, i) =>
-      v < r.invested[i] * 0.95 && (low < 0 || v / r.invested[i] < series[low] / r.invested[low]) ? i : low, -1) : -1
-  const count = r.months?.length
+  // Only describe an observed balance, with the contributions known at that date.
+  const early = monthly && complete && !average && gain > 0 && r.invested?.length === count
+    ? series.slice(0, Math.min(12, count - 1)).reduce((low, v, i) =>
+      v < r.invested[i] * 0.95 && money(v) !== money(r.invested[i]) &&
+      (low < 0 || v / r.invested[i] < series[low] / r.invested[low]) ? i : low, -1) : -1
   const deposit = `Un seul versement de ${amount} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
   const payments = !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
-    : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} et ${total} au total.`
-  const loss = gain < 0 && money(r.finalValue) !== total
+    : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} pour un total de ${total}.`
+  const loss = gain < 0 && final !== total
   const gap = difference(r.finalValue, r.totalInvested, currency)
   const endLabel = (average ? 'En ' : 'Fin ') + end
+  const when = (average ? 'en ' : 'fin ') + end
+  const bitcoin = state.assetId === 'bitcoin'
   if (state.overridePriceRaw) {
     lines.push(`Au prix final saisi, votre capital sur ${name} serait de ${final} en ${end}.`, monthly ? payments : deposit)
   } else if (monthly) {
+    const savings = livretA && money(livretA.finalValue)
     if (early >= 0) {
-      lines.push(`Fin ${month(r.months[early])}, vous aviez versé ${money(r.invested[early])} sur ${name}. Il vous restait ${money(series[early])}. 🫠`)
-      if (r.months[early] === '2020-03' && r.months[early + 1] === '2020-04') {
-        lines.push(`En plein confinement, vous auriez remis ${amount} en avril ?`)
-      }
-    } else if (loss) {
-      lines.push(`${total} versés sur ${name}.${livretA ? '' : ' ' + endLabel + ', il vous restait ' + final + '.'}`)
-    } else if (livretA && Math.abs(r.finalValue - livretA.finalValue) >= 1) {
-      lines.push(`Vous auriez choisi le Livret A ou ${name} pour placer ${amount} par mois ?`)
-    } else lines.push(`${amount} par mois sur ${name}, ça représente combien au bout de ${count ?? series.length} mois ?`)
-    lines.push(payments)
+      const next = month(r.months[early + 1])
+      lines.push(`${state.assetId === 'msciWorld' ? '🌍 ' : ''}Fin ${month(r.months[early])}, vous aviez versé ${money(r.invested[early])} sur ${name}. Il vous restait ${money(series[early])}.`,
+        `En ${next}, vous auriez remis ${amount} ?`,
+        `En continuant à verser ${amount} par mois jusqu’à fin ${end}, vous auriez placé ${total} au total depuis ${start}.`)
+    } else if (savings && final !== savings) {
+      const ahead = r.finalValue > livretA.finalValue
+      lines.push(`${endLabel}, vous auriez eu ${difference(r.finalValue, livretA.finalValue, currency)} de ${ahead ? 'plus' : 'moins'} sur ${name} que sur le Livret A.`, payments)
+    } else {
+      lines.push(`${endLabel}, vous auriez eu ${final} sur ${name}${final === total ? ', soit votre mise à l’unité près' : ''}.`, payments)
+    }
     if (livretA) {
-      lines.push(`${endLabel} 👇\n\n${loss ? '📉' : '📈'} ${label} → ${final}\n🏦 Livret A → ${money(livretA.finalValue)}`)
-      if (final !== money(livretA.finalValue)) lines.push(`Soit ${difference(r.finalValue, livretA.finalValue, currency)} d’écart pour les mêmes versements.`)
-    } else if (!loss) lines.push(`${endLabel}, vous auriez eu ${final}.`)
-  } else if (loss) {
-    const duration = ymIndex(endYm) - ymIndex(startYm)
-    lines.push(`Un seul versement de ${amount} ${state.assetId === 'bitcoin' ? 'en bitcoin' : 'sur ' + name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`,
-      `${endLabel}, il vous restait ${final}.`,
-      `En ${duration} mois, vous auriez perdu ${gap}.`)
-  } else if (peak > 0 && series[peak] > r.finalValue * 1.1) {
-    lines.push(`Vos ${amount} sur ${name} valaient ${money(series[peak])} en ${month(r.months[peak])}.`,
-      `${endLabel}, il vous restait ${final}. Ça fait ${difference(series[peak], r.finalValue, currency)} de moins depuis le sommet mensuel de cette simulation.`,
-      `Vous auriez vendu à quel moment ?`)
-  } else if (total === final) {
-    lines.push(`Un seul versement de ${total} sur ${name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}. ${endLabel}, vous auriez eu ${final}, à l’unité près.`)
+      lines.push(`${loss ? '📉' : '📈'} ${label} → ${final}\n🏦 Livret A → ${savings}`)
+      if (early >= 0 && final !== savings) {
+        const winner = r.finalValue > livretA.finalValue ? name : 'le Livret A'
+        lines.push(`Soit ${difference(r.finalValue, livretA.finalValue, currency)} de plus sur ${winner} pour les mêmes versements.`)
+      } else if (final === savings) lines.push('Les deux montants se rejoignent à l’unité près.')
+    } else if (early >= 0) lines.push(`${endLabel}, votre capital aurait atteint ${final}.`)
+    else if (!loss && final !== total) lines.push(`Une fois vos versements déduits, il reste ${gap} de gain.`)
   } else {
-    lines.push(`Un seul versement de ${total} sur ${name} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.
-
-${endLabel}, vous auriez eu ${final}.`,
-      `Soit un gain de ${gap}.`)
+    const placement = bitcoin ? 'en bitcoin' : 'sur ' + name
+    const purchase = average ? 'au cours moyen ' + since : 'fin ' + start
+    if (loss) {
+      const duration = ymIndex(endYm) - ymIndex(startYm)
+      lines.push(`Sur votre mise de ${amount} ${placement} ${purchase}, il vous serait resté ${final} ${when}.`,
+        `En ${duration} mois, vous auriez perdu ${gap}.`)
+      if (bitcoin && duration > 0) lines.push('Avec une mise dix fois plus élevée, auriez-vous réagi de la même façon ?')
+    } else if (final === total) {
+      lines.push(`${endLabel}, vous auriez retrouvé votre mise de ${total} sur ${name}, à l’unité près.${count === 1 ? ' L’achat et la valorisation tombent le même mois.' : ''}`)
+    } else {
+      lines.push(bitcoin ? `₿ Si vous aviez acheté pour ${amount} de bitcoin ${purchase}, vous auriez eu ${final} ${when}.`
+        : `Votre placement de ${amount} sur ${name} ${purchase} aurait valu ${final} ${when}.`)
+      if (peak > 0 && series[peak] > r.finalValue * 1.1 && money(series[peak]) !== final) {
+        lines.push(`En ${month(r.months[peak])}, votre placement valait ${money(series[peak])}. C’est ${difference(series[peak], r.finalValue, currency)} de plus qu’à la fin de la simulation.`)
+        if (bitcoin) lines.push('À quel moment auriez-vous envisagé de vendre une partie de vos bitcoins ?')
+      } else lines.push(`Soit ${gap} de gain sur votre mise.`)
+    }
   }
-  if (!monthly && !state.overridePriceRaw && peak > 0 && !loss && series[peak] > r.finalValue * 1.1) lines.push(deposit)
-  if (loss && (monthly || state.overridePriceRaw)) lines.push(`La perte représente ${fmtPct(pct(r.finalValue, r.totalInvested)).slice(1)} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)
-  lines.push(publicationNote(asset, state.assetId, livretA && monthly))
+  if (loss && (monthly || state.overridePriceRaw)) {
+    const rate = Math.abs(pct(r.finalValue, r.totalInvested))
+    const percent = rate < 0.05 ? 'moins de 0,1 %' : fmtPct(rate).slice(1)
+    lines.push(`La perte représente ${percent} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)
+  }
+  let timing = ''
+  if (!monthly && !state.overridePriceRaw) timing = `Un seul versement ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
+  if (early >= 0) timing = `${count} versements en fin de mois.`
+  lines.push([timing, publicationNote(asset, state.assetId, livretA && monthly)].filter(Boolean).join(' '))
   return lines.join('\n\n')
 }

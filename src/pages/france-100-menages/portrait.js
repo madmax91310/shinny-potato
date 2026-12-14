@@ -40,7 +40,6 @@ export function renderPortrait(item) {
   const amount = (v) => f(v) + (unit ? ' ' + unit : '')
   rect(0, 0, 1080, 1350, paper)
   ;[20, 34, 48].forEach((h, i) => rect(64 + i * 20, 94 - h, 13, h, accent))
-  write('LA FRANCE EN CHIFFRES', 145, 74, 34, accent)
   right(item.source === 'M' ? 'SIMULATION' : item.period, 74, 34, accent, 420)
   const lines = code === 'N03' ? ['Même niveau de vie,', 'deux budgets'] : split(heading, 0)
   lines.forEach((s, i) => write(s, 64, lines.length === 1 ? 230 : 184 + i * 89, 85, i ? accent : ink))

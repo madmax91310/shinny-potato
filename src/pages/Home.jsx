@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import ToolIcon from '../design-system/ToolIcon'
 import { HOME_TOOLS, TOOL_GROUPS } from '../tools'
-import { editorialWeek, parisDay, scheduleLabel } from '../data/editorial-calendar'
+import { editorialWeek, parisDay, periods, scheduleLabel } from '../data/editorial-calendar'
 import { readLocalPreference, writeLocalPreference } from '../lib/publication-preferences.js'
 import './home.css'
 import RadarNow from './RadarNow.jsx'
@@ -15,7 +15,7 @@ const validView = value => ['overview', 'calendar'].includes(value)
 const validFavorites = value => Array.isArray(value) && value.every(path => typeof path === 'string')
 
 function ToolList({ tools, favorites, toggleFavorite }) {
-  return <div className="workspace-tool-grid">{tools.map(tool => <div className={`home-tool-entry${tool.planned ? ' home-planned' : ''}`} key={tool.to ?? tool.title}>
+  return <div className="workspace-tool-grid">{tools.map(tool => <div className={`home-tool-entry${tool.planned ? ' home-planned' : tool.optional ? ' home-optional' : ''}`} key={tool.to ?? tool.title}>
     {!tool.to ? <div className="home-reminder">{tool.title}<span className="workspace-publication-day">{tool.publicationDay} · Rappel</span></div> : <>
     <Link className="workspace-tool-card" to={tool.to} title={tool.summary || tool.description}>
       <span className="workspace-tool-icon"><ToolIcon to={tool.path ?? tool.to} /></span>
@@ -28,7 +28,6 @@ function ToolList({ tools, favorites, toggleFavorite }) {
 }
 
 const range = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
-const periods = [['morning', 'Matin'], ['midday', 'Midi'], ['evening', 'Soir']]
 const readToday = () => parisDay(new Date())
 
 function Calendar({ list }) {
@@ -98,7 +97,7 @@ function Calendar({ list }) {
         <button type="button" aria-label="Semaine suivante" onClick={() => choose(selected + 7)}>→</button>
       </div>
     </div>
-    <p className="home-calendar-intro"><strong>✓ Prévu</strong> pour la semaine affichée · Publication à confirmer.</p>
+    <p className="home-calendar-intro"><strong>✓ Prévu</strong> en vert · <strong>Facultatif</strong> en bleu · Publication à confirmer.</p>
     <div className="home-days" role="tablist" aria-label="Jour de la semaine">
       {days.map(({ day, date }, i) => <button key={day} ref={node => { dayButtons.current[i] = node }}
         type="button" role="tab" id={`home-tab-${i}`} aria-controls={`home-day-${i}`}
@@ -116,10 +115,11 @@ function Calendar({ list }) {
         <div className="home-day-band"><h2>{day.day} {day.date.getUTCDate()}</h2>{monday + i === today && <span>Aujourd’hui</span>}</div>
         {periods.map(([period, label]) => <div className="home-period" data-period={period} key={period}>
           <h3>{label}</h3>
+          {!day[period].length && !day[period + 'Note'] && <p className="home-free">Libre</p>}
           {list(day[period].map(entry => {
             const tool = HOME_TOOLS.find(item => item.to === entry.path)
             return { ...tool, path: entry.path, title: entry.title ?? tool.title, to: entry.href ?? entry.path,
-              planned: entry.planned, publicationDay: scheduleLabel(entry) }
+              optional: entry.optional, planned: entry.planned, publicationDay: scheduleLabel(entry) }
           }))}
           {day[period + 'Note'] && <p className="home-day-note">{day[period + 'Note']}</p>}
         </div>)}
