@@ -286,9 +286,94 @@ def qualified_wisdomtree_fields(row, outcome, configured, checked, previous):
     return record.get('characteristicChecks') == {'terPct': expected}
 
 
+def verify_aum_pair(value, old, share, checked):
+    """Second check on the exact bytes proposed for publication."""
+    if (share['isin'] not in {'IE00BKLF1R75','IE00BDVPNG13'} or checked.date() < dt.date(2026,12,10)
+            or value.get('aum') == old.get('aum')):
+        return
+    from issuer_routes import ROUTES
+    import math
+    a = value.get('aum', {})
+    b = a.get('directoryProof', {})
+    if not (a.get('sourceUrl') == share['sourceUrl']
+            and b.get('sourceUrl') == ROUTES['wisdomtree']['fundDirectory']
+            and a.get('currency') == b.get('currency') == 'USD'
+            and a.get('scope') == b.get('scope') == 'fund'
+            and type(a.get('amount')) in (int,float) and math.isfinite(a['amount'])
+            and a['amount'] == b.get('amount') and a['amount'] > 0
+            and a.get('checkedAt') == checked.date().isoformat()
+            and a.get('asOf') == b.get('asOf')
+            and '2026-12-11' < a.get('asOf','') <= a['checkedAt']
+            and a['asOf'] >= old.get('aum',{}).get('asOf','')
+            and all(re.fullmatch('[a-f0-9]{64}', str(x.get('sha256'))) for x in (a,b))):
+        raise ValueError('Missing concordant WisdomTree AUM proofs')
+
+
+def isolated_pdf(row, outcome, configured, checked, old):
+    """Only for the two affected funds. Never promote the disputed AUM."""
+    isin = configured['isin']
+    if (isin not in {'IE00BKLF1R75','IE00BDVPNG13'} or row.get('isin') != isin
+            or outcome.get('instrument',isin) != isin or outcome.get('status') != 'failed'
+            or outcome.get('operationAttempted') is not True or outcome.get('sourceAttempted') is False):
+        return False
+    errors = row.get('collectionErrors', [])
+    aum = [e for e in errors if e.get('field')=='aum']
+    allocations = [e for e in errors if e.get('field') in RANKINGS]
+    if (len(aum)!=1 or aum[0].get('retainedPrimary') is not False
+            or aum[0].get('phase')!='validation' or len(errors)!=1+len(allocations)
+            or outcome.get('field')!=', '.join(sorted(e['field'] for e in errors))):
+        return False
+    from issuer_routes import ROUTES
+    url = ROUTES['wisdomtree']['fundDirectory']
+    attempts = row.get('sourceAttempts', [])
+    if aum[0].get('url')!=url or not any(a.get('url')==url and a.get('status')=='quarantined'
+            and a.get('fields')==['aum'] and a.get('directory') for a in attempts):
+        return False
+    value = row.get('record', {})
+    pdf = configured['factsheetUrl']
+    if (not pdf.endswith('/'+isin) or value.get('sourceUrl')!=pdf
+            or value.get('productId')!=isin or value.get('currency')!='USD'
+            or not any(a.get('url')==pdf and a.get('status')=='validated' for a in attempts)
+            or any(value.get(k)!=old.get(k) for k in (old.keys()|value.keys())
+                   - {'sourceUrl','performance','characteristicChecks',*RANKINGS})):
+        return False
+    perf=value.get('performance',{})
+    day=checked.date().isoformat()
+    if (perf.get('checkedAt')!=day or perf.get('sourceUrl')!=pdf
+            or not re.fullmatch('[a-f0-9]{64}', str(perf.get('sha256')))
+            or perf.get('currency')!='USD' or perf.get('basis')!='fund'
+            or perf.get('method')!='calendar-year exact-share NAV return, net of fees'
+            or not perf.get('years') or perf['years']!=old.get('performance',{}).get('years')):
+        return False
+    if value.get('characteristicChecks')!=old.get('characteristicChecks'):
+        fees=value.get('characteristicChecks',{})
+        fee=fees.get('terPct',{})
+        if (set(fees)!={'terPct'} or fee.get('sourceUrl')!=pdf or fee.get('checkedAt')!=day
+                or fee.get('sha256')!=perf['sha256'] or fee.get('sourceAsOf')!=perf.get('asOf')
+                or fee.get('controlMethod')!='unchanged-fee-corroboration'
+                or fee.get('asOf')!=old.get('characteristics',{}).get('asOf')):
+            return False
+    if allocations:
+        return (len(allocations)==3 and {e['field'] for e in allocations}==set(RANKINGS)
+                and all(e.get('reason')=='Missing/duplicate rankings security identifiers'
+                        and e.get('networkAttempted') is True and e.get('phase')=='validation' for e in allocations)
+                and all(value.get(k)==old.get(k) for k in RANKINGS))
+    ticker = 'VOLT' if isin=='IE00BKLF1R75' else 'WTAI'
+    api = 'https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker='+ticker+'%20LN&isoCode=en-GB'
+    books = [value.get(k,{}) for k in RANKINGS]
+    return (any(a.get('url')==api and a.get('status')=='validated' and set(a.get('fields',[]))==set(RANKINGS)
+                for a in attempts)
+            and len({(b.get('asOf'),b.get('sha256')) for b in books})==1
+            and all(b.get('sourceUrl')==api and b.get('checkedAt')==day and b.get('rows')
+                    and re.fullmatch('[a-f0-9]{64}',str(b.get('sha256')))
+                    and b.get('identitySourceUrl')==pdf and b.get('identitySha256')==perf['sha256']
+                    and b.get('identityAsOf')==perf.get('asOf') for b in books))
+
+
 def qualified_publication_fallback(row, outcome, configured, checked, previous):
     return (qualified_transport_fallback(row, outcome, configured, checked)
             or qualified_wisdomtree_fields(row, outcome, configured, checked, previous)
+            or isolated_pdf(row, outcome, configured, checked, previous)
             or qualified_pdf_with_retained_allocations(row, outcome, configured, checked, previous))
 
 
@@ -342,6 +427,7 @@ def audit(root, report, started, base, *, only=None, run_id=None, attempt=None, 
         source_success = (outcome['status'] in ('succeeded', 'unchanged-verified')
                           and outcome.get('sourceAttempted') is True
                           and not row.get('collectionErrors'))
+        verify_aum_pair(value, old, configured[isin], checked)
         fallback = qualified_publication_fallback(row, outcome, configured[isin], checked, old)
         if row.get('status') != 'validated' or not (source_success or fallback):
             raise ValueError('A missing result or cache cannot certify source success: ' + isin)

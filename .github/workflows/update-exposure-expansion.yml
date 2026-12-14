@@ -82,7 +82,7 @@ jobs:
     outputs:
       candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
-      collection_failed: ${{ steps.collect.outcome == 'failure' }}
+      collection_failed: ${{ steps.collect.outcome == 'failure' || steps.refusals.outputs.partial == 'true' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -127,6 +127,19 @@ jobs:
           github.event_name != 'pull_request' && env.FINANCIAL_CANDIDATES == 'true' &&
           (vars.FINANCIAL_CANDIDATES == '' || vars.FINANCIAL_CANDIDATES == 'true')
         run: python3 scripts/financial_candidates.py exposure-expansion
+      - name: Keep rejected fields visible after independent validation
+        id: refusals
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['RUNNER_TEMP'])/'exposure-expansion.json').read_text())
+          failed = [x for x in report['resultContract']['outcomes'] if x['status']=='failed']
+          if failed:
+              print(f'::warning::{len(failed)} incomplete exposure results. Inspect exposure-expansion-observations.')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  print('partial=true', file=output)
+          PY
       - name: Validate expanded exposures
         run: bash scripts/validate-exposure-publication.sh validate
       - name: Verify DCA holdings in browser
