@@ -1,5 +1,6 @@
 import { useSelectedRecords } from '../../lib/use-selected-records.js'
 import { lazy, Suspense } from 'react'
+const LexiqueSources = lazy(() => import('./LexiqueSources.jsx'))
 const ComparisonStudio = lazy(() => import('./formats/comparatif/App.jsx'))
 const HistoricalContext = lazy(() => import('../../design-system/HistoricalContext.jsx'))
 import { notifyPublication, copyPublicationText } from '../../design-system/publicationActions.js'
@@ -252,10 +253,13 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
       </Suspense>
     </>
   }
-  const copyDisabled = !records.ready ||
-    (isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide)));
+  const invalidAnniversary = isAnniversaire && (!niveauActuelValide || (isComparatifCurrent && !niveauActuelBValide));
+  const text = !records.ready ? '' : invalidAnniversary
+    ? "Observation automatique indisponible ou trop ancienne."
+    : buildTweetText(publicationItem, { niveauActuel, niveauActuelB });
+  const missingLexiconData = records.ready && current.format === FORMATS.FICHE_LEXIQUE && !text;
+  const copyDisabled = !records.ready || missingLexiconData || invalidAnniversary;
 
-  const text = copyDisabled && isAnniversaire && records.ready ? "Observation automatique indisponible ou trop ancienne." : records.ready ? buildTweetText(publicationItem, { niveauActuel, niveauActuelB }) : '';
   const status = getLengthStatus(text.length);
   const isLongFormat = current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF;
   // Les fiches lexique et comparatifs ETF dépassent 280 caractères par nature : le palier
@@ -698,13 +702,15 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
               {text}
             </pre>
 
+            {current.format === FORMATS.FICHE_LEXIQUE && <Suspense fallback={null}><LexiqueSources id={current.termeId} /></Suspense>}
+            {missingLexiconData && <p role="alert">Données de référence indisponibles pour cette fiche.</p>}
             <WorkspaceActions>
             <Button type="button" onClick={handleCopy} disabled={copyDisabled} className="self-start">
-              {copied ? "Copié ✓" : !records.ready ? "Chargement de l’historique…" : copyDisabled ? "Renseigne le(s) niveau(x) actuel(s) pour copier" : "Copier le texte"}
+              {copied ? "Copié ✓" : !records.ready ? "Chargement de l’historique…" : missingLexiconData ? "Copie indisponible" : copyDisabled ? "Renseigne le(s) niveau(x) actuel(s) pour copier" : "Copier le texte"}
             </Button>
             {(current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF || current.format === FORMATS.PERFORMANCE_DEPUIS || isAnniversaire || current.format === FORMATS.POUVOIR_ACHAT) && (
               <Button type="button" variant="secondary" onClick={handleImageDownload} disabled={imageState === 'loading' || copyDisabled} className="self-start">
-                {!records.ready ? 'Chargement de l’historique…' : copyDisabled ? 'Renseigne le(s) niveau(x) actuel(s) pour télécharger' : imageState === 'loading' ? 'Création du PNG…' : imageState === 'error' ? 'Réessayer le PNG' : 'Télécharger l’image PNG'}
+                {!records.ready ? 'Chargement de l’historique…' : missingLexiconData ? 'PNG indisponible' : copyDisabled ? 'Renseigne le(s) niveau(x) actuel(s) pour télécharger' : imageState === 'loading' ? 'Création du PNG…' : imageState === 'error' ? 'Réessayer le PNG' : 'Télécharger l’image PNG'}
               </Button>
             )}
             </WorkspaceActions>

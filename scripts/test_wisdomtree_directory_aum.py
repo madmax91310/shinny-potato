@@ -259,7 +259,33 @@ class DisputedSingleRoute(unittest.TestCase):
             with patch.object(module,'acquire',return_value=([], 'directory','b'*64,[])), \
                  patch.object(module,'parse',return_value={**value,'asOf':'2026-12-11'}):
                 fresh = augment_aum(dict(productId=isin,currency='USD',characteristics=identity),share,now)
-            self.assertEqual(fresh['aum']['asOf'],'2026-12-11')
+            self.assertNotIn('aum',fresh)
+            self.assertIn('quarantined',fresh['collectionErrors'][-1]['reason'])
+
+    def test_consecutive_conflicts_and_recovery(self):
+        for isin, primary, directory in [('IE00BKLF1R75',130441338,130441336),
+                                          ('IE00BDVPNG13',1160641750,1160641792)]:
+            now = dt.datetime(2026,12,14,tzinfo=dt.timezone.utc)
+            share = dict(isin=isin,currency='USD',sourceUrl='https://example.test/issuer')
+            identity = dict(asOf='2026-12-11',sourceUrl=share['sourceUrl'],sha256='a'*64)
+            def run(day, amount, page=True, offline=False):
+                result = dict(productId=isin,currency='USD',characteristics=identity)
+                value = dict(asOf=day,scope='fund',currency='USD',amount=amount)
+                if page:
+                    result['aum'] = {**identity,**value,'amount':primary}
+                with patch.object(module,'acquire',return_value=([], 'directory','b'*64,[]),
+                                  side_effect=ValueError('offline') if offline else None), patch.object(module,'parse',return_value=value):
+                    return augment_aum(result,share,now)
+            conflict=run('2026-12-11',directory)
+            self.assertNotIn('aum', conflict)
+            self.assertTrue(conflict['sourceAttempts'][0]['comparison']['amountsCompared'])
+            for result in (run('2026-12-11',primary),run('2026-12-14',primary,page=False),
+                           run('2026-12-14',primary,offline=True),run('2026-12-14',directory)):
+                self.assertNotIn('aum',result)
+                self.assertFalse(result['collectionErrors'][-1]['retainedPrimary'])
+            recovered=run('2026-12-14',primary)
+            self.assertEqual(recovered['aum']['amount'],primary)
+            self.assertEqual(recovered['aum']['directoryProof']['sha256'],'b'*64)
 
 
 if __name__=='__main__':unittest.main()
