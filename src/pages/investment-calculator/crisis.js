@@ -70,38 +70,53 @@ export function buildCrisisTweet(comparison) {
   const money = n => fmtEUR(n, asset.currency)
   const date = e => crisisDateLabel(e.startYm)
   const when = average ? 'en' : 'fin'
-  const prefix = average ? 'En' : 'Fin'
   const end = crisisDateLabel(endYm)
   const name = subject(asset)
   const capital = e => money(e.result.finalValue)
   const paid = e => money(e.result.totalInvested)
   const delta = (a,b) => difference(a, b, asset.currency)
+  const rowDate = e => date(e)[0].toUpperCase() + date(e).slice(1)
   const lines = []
+  const a = first.result, b = middle.result
+  const delay = a.months.length - b.months.length
+  const interval = delay === 3 ? 'trois' : delay === 6 ? 'six' : String(delay)
   if (monthly) {
-    const a = first.result, b = middle.result
     const gap = a.finalValue - b.finalValue
     const extra = a.totalInvested - b.totalInvested
     const net = gap - extra
-    lines.push(capital(first) === capital(middle) ? 'Deux capitaux identiques à l’unité près, avec des efforts d’épargne différents.'
-      : `En commençant ${when} ${date(first)}, vous auriez fini avec ${delta(a.finalValue, b.finalValue)} de ${gap > 0 ? 'plus' : 'moins'} qu’en démarrant ${when} ${date(middle)}.`,
-      `Il y a un détail qui compte. Vous auriez aussi versé ${delta(a.totalInvested, b.totalInvested)} de plus. 👀`,
-      `Avec ${money(amount)} par mois sur ${name} ${average ? 'jusqu’en' : 'jusqu’à fin'} ${end}, ça donne quoi ?`,
-      entries.map(e => `${date(e)[0].toUpperCase() + date(e).slice(1)} → ${paid(e)} versés → ${capital(e)}`).join('\n'))
-    if (Math.abs(net) >= 1) {
-      const gain = a.finalValue >= a.totalInvested && b.finalValue >= b.totalInvested
-      lines.push(`Une fois les versements déduits, l’écart de ${gain ? 'gain' : 'résultat'} est de ${delta(gap, extra)} en faveur du départ en ${date(net > 0 ? first : middle)}.`)
+    const same = capital(first) === capital(middle)
+    lines.push(same
+      ? `${delay} mois de versements en plus sur ${name}, pour le même capital à l’unité près.`
+      : `${delta(a.finalValue, b.finalValue)} de ${gap > 0 ? 'plus' : 'moins'} sur votre compte en commençant ${interval} mois plus tôt sur ${name}.`)
+    if (gap > extra && !same && Math.abs(net) >= 1) {
+      lines.push('Quelle part de cet écart vient de vos versements ?')
+    }
+    lines.push(`En démarrant en ${date(first)} plutôt qu’en ${date(middle)}, vous auriez versé ${delta(a.totalInvested, b.totalInvested)} de plus.`,
+      `Avec ${money(amount)} par mois ${average ? 'jusqu’en' : 'jusqu’à fin'} ${end} 👇`,
+      entries.map(e => `${rowDate(e)} → ${paid(e)} versés → ${capital(e)}`).join('\n'))
+    const bothGain = a.finalValue > a.totalInvested && b.finalValue > b.totalInvested
+    if (Math.abs(net) < 0.5) {
+      lines.push(`Une fois vos versements déduits, moins de ${money(1)} sépare les deux premiers départs.`)
+    } else {
+      const winner = net > 0 ? first : middle
+      const narrows = net > 0 && Math.round(gap) > Math.round(net)
+      lines.push(`Une fois les versements déduits, l’écart de ${bothGain ? 'gain' : 'résultat'} ${narrows ? 'tombe à' : 'est de'} ${delta(gap, extra)} en faveur du départ en ${date(winner)}.`)
     }
   } else {
-    const at = e => first.result.series[first.result.months.indexOf(e.startYm)]
-    const months = first.result.months.indexOf(middle.startYm)
-    lines.push(`Imaginez que vous placiez ${money(amount)} en une seule fois sur ${name} ${when} ${date(first)}.`)
-    if (at(middle) < amount && !average) {
-      lines.push(`${months === 3 ? 'Trois' : months} mois plus tard, il vous reste ${money(at(middle))}.\nFin ${date(last)}, votre capital ${at(last) > at(middle) ? 'est remonté à' : 'vaut'} ${money(at(last))}.`)
-    } else lines.push(crisis.id === 'covid' ? 'Et si vous aviez attendu le printemps 2020 ?' : 'Et si vous aviez attendu la hausse des taux de 2022 ?')
-    lines.push(`Voilà ce que vos ${money(amount)} auraient valu ${when} ${end} selon votre date de départ 👇`,
-      entries.map(e => `${prefix} ${date(e)} → ${capital(e)}`).join('\n'))
-    if (capital(first) !== capital(last)) lines.push(`À l’arrivée, ${delta(first.result.finalValue, last.result.finalValue)} séparent ces deux départs (${date(first)} et ${date(last)}).`)
+    const at = e => a.series[a.months.indexOf(e.startYm)]
+    const mid = at(middle), later = at(last)
+    lines.push(`${average ? 'En' : 'Fin'} ${date(first)}, vous placez ${money(amount)} en une seule fois sur ${name}.`)
+    if (Number.isFinite(mid) && Number.isFinite(later) && money(mid) !== money(amount)) {
+      const follow = mid < later && later < amount && money(later) !== money(amount) ? 'vous êtes encore à' : 'votre placement vaut'
+      lines.push(`${interval[0].toUpperCase() + interval.slice(1)} mois plus tard, ${mid < amount ? 'il vous reste' : 'votre placement vaut'} ${money(mid)}.\n${average ? 'En' : 'Fin'} ${date(last)}, ${follow} ${money(later)}.`)
+    }
+    lines.push(`Et si vous aviez attendu pour investir ces ${money(amount)} ?`,
+      `Capital ${when} ${end} selon le mois d’achat 👇\n\n` + entries.map(e => `${rowDate(e)} → ${capital(e)}`).join('\n'))
+    const months = a.months.length - last.result.months.length
+    if (capital(first) === capital(last)) lines.push(`À ${months} mois d’intervalle, les achats de ${date(first)} et de ${date(last)} donnent le même capital arrondi.`)
+    else lines.push(`Attendre ${months} mois pour investir vos ${money(amount)}, de ${date(first)} à ${date(last)}, vous aurait laissé ${delta(last.result.finalValue, a.finalValue)} de ${last.result.finalValue > a.finalValue ? 'plus' : 'moins'} à l’arrivée.`)
   }
-  lines.push((monthly && !average ? 'Versements en fin de mois. ' : '') + publicationNote(asset, assetId))
+  const timing = average ? '' : monthly ? 'Versements en fin de mois. ' : 'Achat en fin de mois. '
+  lines.push(timing + publicationNote(asset, assetId))
   return lines.join('\n\n')
 }
