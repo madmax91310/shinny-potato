@@ -569973,12 +569973,12 @@
       "qualifiedYear": 2020
     },
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular"
     ],
     "sourceCredit": "WisdomTree",
     "latestLevel": {
@@ -570003,7 +570003,7 @@
       "unitQualification": "historical-reference-only"
     },
     "nativeValuationCurrency": "USD",
-    "lastOfficialValuation": "2026-12-09",
+    "lastOfficialValuation": "2026-12-10",
     "financialConvention": "exact-share issuer income-reinvested series scaled to same-date per-share NAV; no exchange-price claim",
     "calendarProof": {
       "controlledInstrument": "GB00B15KXV33",
@@ -570029,11 +570029,11 @@
       "requestedStart": "2019-12-01",
       "incomeTreatment": "Issuer exact-product NAV (TR); no additional cash",
       "navHistoryTransport": "official-dataspan-nav-tr",
-      "dailyObservations": 1730,
-      "sourceSnapshotDate": "2026-12-09",
+      "dailyObservations": 1731,
+      "sourceSnapshotDate": "2026-12-10",
       "issuerProductInception": "2006-09-22",
       "issuerChartInception": "2006-09-22",
-      "tablePublicationDate": "2026-12-10",
+      "tablePublicationDate": "2026-12-11",
       "closedTableCalendarChecks": [
         {
           "year": 2020,
@@ -570145,7 +570145,7 @@
         "method": "Official exact-product NAV(TR) performance units anchored to independently qualified same-day per-share NAV; no raw historical price claim",
         "anchorIsFreshSourceCheck": false
       },
-      "actualNavTransport": "public-widget-http-canonical-alternative",
+      "actualNavTransport": "public-widget-http",
       "accessAttempts": [
         {
           "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
@@ -570155,38 +570155,18 @@
         {
           "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular",
           "transport": "public-widget-http",
-          "status": "unavailable",
-          "error": "HTTP403"
-        },
-        {
-          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
-          "transport": "public-widget-http",
-          "status": "received"
-        },
-        {
-          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular",
-          "transport": "public-widget-http",
           "status": "received"
         }
       ],
-      "configuredSourceUrls": [
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k",
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular"
-      ],
-      "resolvedSourceUrls": [
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k",
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular"
-      ],
-      "routeQualification": "Same official endpoint, exact entity and modes; canonical slash after HTTP403",
       "sourceRuntime": {
-        "runId": "49160069806",
+        "runId": "49378077715",
         "attempt": "1",
-        "event": "push",
-        "codeRevision": "eeb08b93c8dee45171802791d583584126bdb8b2",
+        "event": "workflow_dispatch",
+        "codeRevision": "f56198d789c41ab068db7c3d94f16ee5338f095d",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "81ad471471b40f1d892c8f683f9bf4730d6d0912eeccbc2df1855e61338e42ff",
+      "calendarRegistryPerformanceHash": "b2d429176eb1e9462d58a9ac5d67002b4262cd57f8996d14dc85aeadad9321e5",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
         "sha256": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
@@ -571040,11 +571020,11 @@
         "fxFactor": 1
       }
     ],
-    "responseSha256": "d067151fbbef9d176bfb636c5242cf3fdbc55893a82264e2b340023730b70698",
+    "responseSha256": "45a233cde16f566b6d38acbba0a9175dbbcc5aff45b5f34d14e77c71ee106a93",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=gro10k": "ad29e2acd81f16b67e5b0f3b3615246cddadfcde18f36ef9ce38f51caec47cd6",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=CRUD&mode=tabular": "a3e54c2b426d16a9cfad60861b9b1344973da17a06cdf467401456c58c487aec"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k": "a89f9d9c548486122e4c78fbb9af116c60d2ec439fd718296875c8d08cf3ab20",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular": "fafb902517d621c0b265a0661b67cc6de715673fa252f2b746750ca7136acbd3"
     }
   },
   "etc_coffeeNav": {
@@ -579937,7 +579917,7 @@
     "wisdomInception": "2006-09-22",
     "factsheetUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
@@ -579967,7 +579947,7 @@
       "unitQualification": "historical-reference-only"
     },
     "nativeValuationCurrency": "USD",
-    "lastOfficialValuation": "2026-12-10",
+    "lastOfficialValuation": "2026-12-11",
     "financialConvention": "exact-share issuer income-reinvested series scaled to same-date per-share NAV; no exchange-price claim",
     "calendarProof": {
       "controlledInstrument": "JE00BN7KB664",
@@ -579993,11 +579973,11 @@
       "requestedStart": "2021-12-01",
       "incomeTreatment": "Issuer exact-product NAV (TR); no additional cash",
       "navHistoryTransport": "official-dataspan-nav-tr",
-      "dailyObservations": 1236,
-      "sourceSnapshotDate": "2026-12-10",
+      "dailyObservations": 1237,
+      "sourceSnapshotDate": "2026-12-11",
       "issuerProductInception": "2006-09-22",
       "issuerChartInception": "2006-09-22",
-      "tablePublicationDate": "2026-12-10",
+      "tablePublicationDate": "2026-12-11",
       "closedTableCalendarChecks": [
         {
           "year": 2022,
@@ -580105,14 +580085,14 @@
         }
       ],
       "sourceRuntime": {
-        "runId": "49160069806",
+        "runId": "49378077715",
         "attempt": "1",
-        "event": "push",
-        "codeRevision": "eeb08b93c8dee45171802791d583584126bdb8b2",
+        "event": "workflow_dispatch",
+        "codeRevision": "f56198d789c41ab068db7c3d94f16ee5338f095d",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "ab213094c59daf063da0712c61049d8e8eae5657be83578548140186c3a12925",
+      "calendarRegistryPerformanceHash": "daa5d4bda5209ae10ba32c7c3594c4207460903b4e887a984fbba440b8e88082",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
         "sha256": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
@@ -580728,11 +580708,11 @@
         "fxFactor": 1
       }
     ],
-    "responseSha256": "caafd3fd1d2be04af141773268d7ba8d1d63fe089d91a01adb8afc04277b2965",
+    "responseSha256": "4413b96e227aee780cbc0159820e87bb9743d7c89be80474d5c368d42afc373c",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=gro10k": "0a2fc60c3e624c369de9ad65cea6d6e6c7d194ce4281d0c8ed77e359bdb5039c",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=tabular": "46393a97a3fb48f2590106eeef6fe7902cac9841a7ae3cdb7403ced682b7f2e6"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=gro10k": "1fc84a406c863d1f7354bb3c24706843830f31553f3df6ffe5e273386fdaa664",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=tabular": "b548274f12edd8e363935ba256f1bdc9c98f0d14271c0f2acbf675aa5af04995"
     }
   },
   "etfFR0013412269": {
@@ -643536,7 +643516,7 @@
     "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
     "workbookUrl": "https://hanetf.com/wp-content/assets/upload/NAV_history-BTCE-DE000A27Z304-all-all.xlsx",
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
@@ -643544,13 +643524,13 @@
     ],
     "sourceCredit": "Bitwise / HANetf",
     "latestLevel": {
-      "value": 41.49522441604709,
-      "asOf": "2026-12-10",
+      "value": 40.87368558398261,
+      "asOf": "2026-12-11",
       "currency": "USD",
       "isin": "DE000A27Z304",
       "parser": "official-nav",
       "valuationBasis": "fund-nav-total-return",
-      "nativeValue": 41.49522441604709,
+      "nativeValue": 40.87368558398261,
       "nativeCurrency": "USD",
       "fxAsOf": null,
       "fxFactor": 1,
@@ -643559,13 +643539,13 @@
         "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
         "https://hanetf.com/wp-content/assets/upload/NAV_history-BTCE-DE000A27Z304-all-all.xlsx"
       ],
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-14",
       "method": "Valeur liquidative officielle de la part exacte, revenus capitalisés ; conversion BCE si nécessaire",
       "maxAgeDays": 7,
-      "sha256": "67d8c9d8f6a2ec2b9c0751a6f97a78f6333aa9e98131aa693709f5c623def901"
+      "sha256": "0774ab9cc34364577ca115524e82419e73b26d253f3541e8b8b5daa38c844f7d"
     },
     "nativeValuationCurrency": "USD",
-    "lastOfficialValuation": "2026-12-10",
+    "lastOfficialValuation": "2026-12-11",
     "financialConvention": "exact-share accumulated net NAV; no exchange-price claim",
     "calendarProof": {
       "controlledInstrument": "DE000A27Z304",
@@ -643591,7 +643571,7 @@
       "workbookAcquisitionAttempts": [
         {
           "status": "workbook-parsed",
-          "sha256": "e7f973be5f989d26dbcc6157d9ec5d3298cfba3c828b6f53abc29e938c8285ca"
+          "sha256": "027456a06be412053559bef89c7112f85f91b90d6d8e1f37c99ac27c05ed8186"
         }
       ],
       "officialIncomeReinvestedChartChecks": [
@@ -644365,10 +644345,10 @@
         "fxFactor": 1
       }
     ],
-    "responseSha256": "67d8c9d8f6a2ec2b9c0751a6f97a78f6333aa9e98131aa693709f5c623def901",
+    "responseSha256": "0774ab9cc34364577ca115524e82419e73b26d253f3541e8b8b5daa38c844f7d",
     "rawSourceHashes": {
-      "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/": "41ed3d7290c979626841844f8706cd1bbe2b2c877695317282071155c3c1a1be",
-      "https://hanetf.com/wp-content/assets/upload/NAV_history-BTCE-DE000A27Z304-all-all.xlsx": "e7f973be5f989d26dbcc6157d9ec5d3298cfba3c828b6f53abc29e938c8285ca"
+      "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/": "766255f0d0f87faebb0677388510e705a9d69cfb91751c0ebcc9f124f83e8b6b",
+      "https://hanetf.com/wp-content/assets/upload/NAV_history-BTCE-DE000A27Z304-all-all.xlsx": "027456a06be412053559bef89c7112f85f91b90d6d8e1f37c99ac27c05ed8186"
     }
   }
 }
