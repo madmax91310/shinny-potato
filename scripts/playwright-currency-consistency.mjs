@@ -60,7 +60,7 @@ try {
  await go('fiches-etf?isin=IE00B4L5Y983')
  await choose(page.getByRole('group',{name:'Devise des performances',exact:true}),'EUR')
  await page.locator('.es-details summary').click()
- assert.match(await page.locator('.es-details').innerText(),/Performances annuelles \(EUR\)/)
+ assert.match(await page.locator('.es-details').innerText(),/Part · revenus réinvestis · EUR · conversion BCE/)
  await download(page.getByRole('button',{name:'Télécharger l’image',exact:true}))
  await go('comparatif-etf?subject=usa')
  const euro=page.getByRole('button',{name:'Euros (EUR)',exact:true})

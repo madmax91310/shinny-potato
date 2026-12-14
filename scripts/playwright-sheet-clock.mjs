@@ -9,7 +9,7 @@ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROM
 try {
   for (const width of [1366,390]) {
   const context=await browser.newContext({permissions:['clipboard-read','clipboard-write'],isMobile:width===390,hasTouch:width===390,viewport:{width,height:990}})
-  for(const [isin,field,key] of [['IE00BKLF1R75','aum','etf.default'],['IE00BZ048462','performance','etf.performance']]){
+  for(const [isin,field,key] of [['IE00BKLF1R75','aum','etf.default'],['IE00BZ048462','aum','etf.default']]){
     const proof=AUTOMATED_ETF[isin][field],window=policy.fields[key]
     const end=Math.min(Date.parse(proof.checkedAt)+(window.checkDays+1)*86400000,Date.parse(proof.asOf)+(window.dataDays+1)*86400000)
     const page=await context.newPage()
@@ -24,19 +24,25 @@ try {
     }
     await showPreview()
     const card=page.locator('.es-card')
-    await card.filter({hasText:isin}).waitFor()
-    await card.locator('summary').click()
-    const notice=page.getByText(field==='aum'?/Encours en attente/:/Performances historiques uniquement/)
-    assert.equal(await notice.count(),0)
-    if(field==='aum')assert((await card.innerText()).includes(proof.asOf.split('-').reverse().join('/')))
-    await page.getByRole('tab',{name:'Image',exact:true}).click()
-    await page.getByRole('button',{name:'Agrandir l’image'}).click()
-    await page.locator('dialog.publication-zoom').first().waitFor()
+    // On the new sheets a later issuer check may itself be in the future
+    // at this replay date. Verify the closed gate rather than backdating it.
+    await page.locator('.es-card, .tool-preview [role=alert]').first().waitFor()
+    if(await card.isVisible()){
+      await card.locator('summary').click()
+      assert.match(await card.innerText(),/Encours : (Fonds|Part) au/)
+      await page.getByRole('tab',{name:'Image',exact:true}).click()
+      await page.getByRole('button',{name:'Agrandir l’image'}).click()
+      await page.locator('dialog.publication-zoom').first().waitFor()
+    } else {
+      assert(await page.getByRole('button',{name:/Copier le texte/}).isDisabled())
+    }
     await page.clock.setFixedTime(new Date(end))
     await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
     await page.locator('dialog.publication-zoom').first().waitFor({state:'hidden'})
-    await page.getByRole('tab',{name:'Texte',exact:true}).click()
+    await showPreview()
+    const notice=card.getByText(/Encours non vérifiable/)
     await notice.waitFor()
+    await card.locator('summary').click()
     for(const reload of [false,true]){
       if(reload){
         await page.clock.setFixedTime(new Date(end+1))
@@ -46,11 +52,12 @@ try {
         await notice.waitFor()
       }
       const text=await card.innerText()
-      if(field==='aum')assert.match(text,/Encours\s*:\s*Indisponible/)
-      else assert(text.includes(String(Math.max(...Object.keys(proof.years).map(Number)))))
+      assert.doesNotMatch(text,/Encours : (Fonds|Part) au/)
+      assert(text.includes(isin))
+      if(isin==='IE00BZ048462')assert(text.includes('2025'))
       await page.getByRole('button',{name:/Copier le texte/}).click()
       const copied=await page.evaluate(()=>navigator.clipboard.readText())
-      assert(copied.includes(isin)&&!copied.includes('undefined'))
+      assert(copied.trim()=== (await card.locator('.es-post-text').innerText()).trim() && !copied.includes('undefined'))
       if(field==='aum')assert.doesNotMatch(copied,/140[.,]39|140385728/)
       const pending=page.waitForEvent('download')
       await page.getByRole('button',{name:/Télécharger l’image/}).first().click()

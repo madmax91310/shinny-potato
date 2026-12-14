@@ -11,7 +11,7 @@ import unittest
 import test_validated_data_commit as harness
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIMARY = ['src/data/annual-fx.json', 'src/data/official-performance-currencies.json',
+PRIMARY = ['src/data/etf-sheet-pea.json', 'src/data/etf-sheet-periods.json', 'src/data/annual-fx.json', 'src/data/official-performance-currencies.json',
            'src/data/automated-etf.json', 'src/data/automated-indices.json']
 DERIVED = ['src/data/native-fund-details.json', 'docs/automation-coverage.md', 'docs/automation-gaps.md', 'docs/automation-gaps.json',
            'docs/asset-field-coverage.md', 'public/data/asset-field-coverage.json', 'docs/app-inventory.md',
