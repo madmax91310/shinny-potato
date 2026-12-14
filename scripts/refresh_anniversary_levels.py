@@ -46,7 +46,7 @@ def completed(rows, now, timezone='UTC'):
     if (today - day).days > 7: reject('Dernière séance trop ancienne')
     return day.isoformat(), number(value)
 
-def btce_daily(url, fetch, config):
+def btce_daily(url, fetch, config, now):
     # A transport success can contain only listing metadata. Allow one
     # identical request on the normal alternate host, only for this listing.
     if (config['isin'], config['mic'], config['currency'], config['field']) != (
@@ -85,6 +85,16 @@ def btce_daily(url, fetch, config):
                 print('BTCE.DE: empty daily timeline, retry identical session window on alternate host')
                 raise ConnectionError('Empty BTCE daily timeline')
             reject('Missing BTCE daily timeline on alternate host')
+        # A rolling window can contain only today's still-open session.
+        # Validate all rows before deciding it is safe to retry once.
+        if endpoint == url:
+            rows, zone = yahoo_chart(body, config, '1d')
+            today = now.astimezone(ZoneInfo(zone)).date()
+            if len(rows) == 1 and rows[0][0] == today:
+                import time
+                time.sleep(1)
+                print('BTCE.DE: current session only, retry the same daily range once')
+                raise ConnectionError('No previous BTCE session')
         return body
 
     return chart_response(url,request)
@@ -110,7 +120,7 @@ def collect_one(config, now, json_fetch=None, byte_fetch=download, fred_fetch=xn
                 'period1':int(dt.datetime.combine(start,dt.time(),UTC).timestamp()),
                 'period2':int(dt.datetime.combine(end,dt.time(),UTC).timestamp()),'interval':'1d','events':'splits'})
             if config['symbol']=='BTCE.DE':
-                body,url=btce_daily(url,json_fetch,config)
+                body,url=btce_daily(url,json_fetch,config,now)
             else:
                 body,url=chart_response(url,json_fetch)
             rows, zone=yahoo_chart(body,config,'1d')
