@@ -290,13 +290,13 @@ jobs:
       - run: node scripts/test-review-inbox.mjs
       - run: node scripts/test-monitoring-context.mjs
       - run: node scripts/test-producer-result-contracts.mjs
-      - run: node scripts/test-format-loading.mjs
+      - run: node --max-old-space-size=4096 scripts/test-format-loading.mjs
       - run: node scripts/test-history-pool-initialization.mjs
       - run: npm run build
       # The ordinary build generates the index-company projection used by this check.
       - run: node scripts/test-index-logo-review-scope.mjs
       - run: node scripts/build-app-inventory.mjs --check
-      - run: node scripts/test-format-loading.mjs --built
+      - run: node --max-old-space-size=4096 scripts/test-format-loading.mjs --built
       - run: node scripts/test-practical-sheets.mjs
       - run: node scripts/test-performance-links.mjs
       - run: node scripts/test-deploy-scope.mjs
