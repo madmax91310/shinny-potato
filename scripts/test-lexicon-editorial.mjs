@@ -38,6 +38,10 @@ for (const id of ids) {
   const sections = getFicheLexiqueSections(id)
   assert(sections.length >= 3 && sections.every((s) => s.contenu.trim()), id)
   assert.equal(text, sections.map((s) => s.contenu).join('\n\n'))
+  const original = FICHE_LEXIQUE_EDITORIAL[id]
+  const body = id === 'ratio-sharpe' ? original.slice(1) : original
+  assert.equal(text.slice(text.indexOf('\n\n') + 2), body.join('\n\n'), id)
+  assert.match(sections[0].contenu, /(?:vous|vos|votre|regardez|comparez|vérifiez).*👇$/i, id)
   openings.add(sections[0].contenu)
   const sources = sourcesFor(id)
   assert(sources.length && sources.every((s) => s.date && new URL(s.url).protocol === 'https:'), id)
@@ -68,6 +72,7 @@ const cto = getFicheLexiqueText('cto')
 assert(cto.includes(money((300 * R.ctoTotal) / 100) + ' €'))
 assert(cto.includes(money(1300 - (300 * R.ctoTotal) / 100) + ' €'))
 const av = getFicheLexiqueText('assurance-vie')
+assert.equal(av.split('\n')[0], '🇫🇷 Si vous avez une assurance-vie ou que vous envisagez d’en ouvrir une, prenez deux minutes pour lire ce qui suit 👇')
 function checkAllowances(text, values) {
   const format = (amount) => amount.toLocaleString('fr-FR').replaceAll('\u202f', ' ')
   const expected = [
