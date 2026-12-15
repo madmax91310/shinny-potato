@@ -44,3 +44,30 @@ const closed={id:'field:gap:usage:fund:monthly',resolvedAt:'2026-10-23',resoluti
 assert(historicalResolutionProof(closed,Date.parse('2026-10-24')))
 assert(!historicalResolutionProof({...closed,resolutionEvidence:{...bindingProof,publishedFilesVerified:false}},Date.parse('2026-10-24')))
 assert(!historicalResolutionProof({...closed,id:'field:other'},Date.parse('2026-10-24')))
+
+// A condition with value zero must match an actual source observation.
+const priceId='sample', member='subscriptionFee', scope='Fonds test · subscriptionFee'
+const input={
+  observations:[{family:'scpi',entity:priceId,field:member,value:0,scope,unit:'%',period:checkedAt,checkedAt,sourceUrl:url}],
+  connections:[{...row,id:priceId,type:'scpi',field:'conditions',state:'current',asOf:null}],
+  catalog:[{id:'scpi:sample',fields:[{state:'connected',checkedAt,sourceUrls:[url],
+    coverageReference:{id:priceId,field:'conditions',state:'current',checkedAt},
+    workflows:[{path:'.github/workflows/update-scpi.yml',crons:['12 4 * * *']}]}]}],
+  records:{scpi:[{id:priceId,name:'Fonds test',checkedAt,conditions:{sourceUrl:url,subscriptionFee:0}}]}
+}
+const consumer={id:'radar:scpi:sample:subscriptionFee',fields:[{...field,sourceIdentity:priceId,key:member,members:[member],unit:'%',scope,asOf:checkedAt}]}
+const statusOf = data => connectConsumerFields([consumer],data)[0].fields[0].state
+assert.equal(statusOf(input),'connected')
+for (const mutate of [
+  d=>d.observations.pop(), d=>d.observations.push(d.observations[0]), d=>d.observations[0].value=1,
+  d=>d.observations[0].unit='€', d=>d.observations[0].scope='Fonds voisin',
+  d=>d.observations[0].period='2025', d=>d.observations[0].sourceUrl=url+'?other',
+  d=>d.connections[0].requiresAction=true, d=>d.connections[0].checkedAt='2025-01-01',
+  d=>d.catalog[0].fields[0].state='blocked', d=>d.catalog[0].fields[0].workflows=[],
+  d=>delete d.records.scpi[0].conditions.subscriptionFee,
+]) {
+  const copy=structuredClone(input)
+  mutate(copy)
+  assert.equal(statusOf(copy),'scheduled-evidence')
+  assert.equal(statusOf(input),'connected')
+}

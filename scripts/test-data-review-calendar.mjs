@@ -34,6 +34,7 @@ try {
   assert.equal(await page.getByText('Dernière modification de la donnée', { exact: true }).count(), calculatorCount)
 
   await page.reload({ waitUntil: 'networkidle' })
+  await page.locator('.data-review > .dr-list').waitFor({ state: 'attached' })
   assert.equal(await page.getByLabel('Outil', { exact: true }).getAttribute('data-value'), 'Calculateur')
   assert.equal(await page.locator('.data-review > .dr-list > .dr-item').count(), calculatorCount)
   await choose(page.getByLabel('Outil', { exact: true }), 'Présentation investisseur')
@@ -47,6 +48,7 @@ try {
   assert.equal(await page.getByLabel('Temporalité', { exact: true }).getAttribute('data-value'), 'monthly')
   assert((await page.locator('.dr-cadence').filter({ hasText: /^Mensuel/ }).innerText()).includes('Prochaine échéance'))
   await page.reload({ waitUntil: 'networkidle' })
+  await page.locator('.data-review > .dr-list').waitFor({ state: 'attached' })
   assert.equal(await page.locator('.data-review > .dr-list > .dr-item').count(), monthlyCount)
   assert.equal(await page.getByLabel('Temporalité', { exact: true }).getAttribute('data-value'), 'monthly')
   await page.locator('.dr-cadence').filter({ hasText: /^Trimestriel/ }).click()

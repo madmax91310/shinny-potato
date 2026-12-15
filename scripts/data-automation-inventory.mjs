@@ -190,7 +190,8 @@ export function buildDataAutomationInventory(){
  const certification=assetAutomation(report)
  report.summary.priorityMarkets=priorityMarkets
  report.assets=indexComparatorFundConsumers(certification.assets);report.summary.assetAutomation=certification.summary
- const externalAssets=connectConsumerFields([...externalConsumerAssets(workflows,report.generatedAt),...additionalToolConsumerAssets(workflows,report.generatedAt)],{observations:collectObservationsSync().observations,connections,etfs:AUTOMATED_ETF,metadata})
+ const externalAssets=connectConsumerFields([...externalConsumerAssets(workflows,report.generatedAt),...additionalToolConsumerAssets(workflows,report.generatedAt)],{observations:collectObservationsSync().observations,connections,etfs:AUTOMATED_ETF,metadata,
+  catalog:report.assets,records:{scpi:JSON.parse(read('src/data/automated-scpi.json')).records,insurance:JSON.parse(read('src/data/automated-insurance.json')).records}})
  const allConsumerAssets=[...report.assets,...externalAssets].map(asset=>({...asset,fields:asset.fields.map(field=>({...field,consumers:[...(field.consumers??[]),{path:'/bibliotheque-donnees'}]}))}))
  report.consumerUsage={...consumerUsage(allConsumerAssets),externalAssets}
  report.summary.consumerUsage=report.consumerUsage.summary

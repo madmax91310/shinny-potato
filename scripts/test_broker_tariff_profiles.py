@@ -12,6 +12,22 @@ TODAY='2026-10-08'
 def raws(broker,field):return {key:(FIXTURES/(key+'.txt')).read_text() for key in DOCUMENTS[broker][field]}
 
 class PeaCashOfficialAlternativeTests(unittest.TestCase):
+    def test_xtb_account_terms_and_separate_french_pea_evidence(self):
+        raw=raws('xtb','cash')
+        raw.update(xtbPea='XTB France. Plan d’épargne en actions (PEA). PEA Jeunes (18-25 ans) : 20 000 €.',
+          peaCashRules='Le compte espèces du PEA fonctionne comme un compte de dépôt. Il n’est pas rémunéré.')
+        o=parse('xtb','cash',raw,TODAY)
+        self.assertEqual([r['document'] for r in o['refs']],['xtbInterest','peaCashRules'])
+        self.assertIn('tous comptes confondus',o['copy']['full'])
+        with self.assertRaises(ValueError):parse('xtb','jeune',{'xtbPea':raw['xtbPea']},TODAY)
+        for key,old,new in [('peaCashRules','PEA','CTO'),('peaCashRules','n’est pas','est'),
+                            ('xtbInterest','90 premiers','80 premiers'),('xtbInterest','Au-delà de 100','Au-delà de 120'),
+                            ('xtbPea','PEA Jeunes','Les espèces du PEA sont rémunérées. PEA Jeunes')]:
+            changed={**raw,key:raw[key].replace(old,new)}
+            self.assertNotEqual(raw,changed)
+            with self.subTest(key=key,old=old),self.assertRaises(ValueError):
+                parse('xtb','cash',changed,TODAY)
+
     def test_service_public_exact_cash_scope(self):
         from broker_profiles import pea_cash_rule
         clause='Le compte espèces du PEA fonctionne comme un compte de dépôt. Il n’est pas rémunéré.'
@@ -223,9 +239,9 @@ class BrokerProfilesTests(unittest.TestCase):
     def test_numeric_change_reaches_copy(self):
         raw=raws('bourso','dca');raw={key:text.replace('Minimum : 10€','Minimum : 15€') for key,text in raw.items()}
         self.assertIn('15 €/fonds/mois',parse('bourso','dca',raw,TODAY)['copy']['full'])
-        raw=raws('xtb','cash');raw={key:text.replace('90 jours','60 jours').replace('100 000 EUR','120 000 EUR') for key,text in raw.items()}
+        raw=raws('xtb','cash');raw={key:text.replace('90 premiers jours','60 premiers jours').replace('90 jours','60 jours').replace('100 000 EUR','120 000 EUR') for key,text in raw.items()}
         result=parse('xtb','cash',raw,TODAY)['copy']['full']
-        self.assertIn('60 jours',result);self.assertIn('120000 €',result)
+        self.assertIn('60 premiers jours',result);self.assertIn('120000 €',result)
 
     def test_new_explicit_pea_sources_and_changed_clauses(self):
         for broker,field,key,old,new in [
