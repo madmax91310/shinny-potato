@@ -31,6 +31,8 @@ try {
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(30000)
   await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copy=text}}})})
   console.log('Bank navigation',width);await page.goto(base+'/banque-tweets?category=Guide%20ETF',{waitUntil:'networkidle'});console.log('Bank loaded',width)
+  // Network idle can precede React mounting the lazy route on a cold mobile context.
+  await page.locator('[data-tweet-id^="etf-guide:"]').first().waitFor({state:'visible'})
   assert.equal(await page.locator('.tb-tweet').count(),groupTweetVariants(TWEETS).filter(t=>t.category==='Guide ETF').length)
   const guides=TWEETS.filter(t=>curateTweet(t).category==='Guide ETF')
   const evidence=JSON.parse(await readFile('dist/data/etf-guide-review.json','utf8'))
