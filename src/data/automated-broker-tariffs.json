@@ -241,21 +241,21 @@
               "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "1c5b873db847c02eb01a3e52679227c98af20153e37d852352799c8ef26647d4",
+              "sha256": "67b6d53a8ce49b56ab2ced40cadd214a0a49bd7d4b8a5e751f8df491e352e53b",
               "kind": "page",
               "statement": "télécharger votre Imprimé Fiscal Unique"
             }
           ],
           "scope": "bourso ; ifu ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "1c5b873db847c02eb01a3e52679227c98af20153e37d852352799c8ef26647d4",
+          "sha256": "67b6d53a8ce49b56ab2ced40cadd214a0a49bd7d4b8a5e751f8df491e352e53b",
           "values": {},
           "decisiveDocument": "boursoIfu",
           "statement": "télécharger votre Imprimé Fiscal Unique",
           "checkedSources": [
             {
               "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
-              "sha256": "1c5b873db847c02eb01a3e52679227c98af20153e37d852352799c8ef26647d4"
+              "sha256": "67b6d53a8ce49b56ab2ced40cadd214a0a49bd7d4b8a5e751f8df491e352e53b"
             }
           ]
         },
@@ -281,7 +281,7 @@
           ],
           "scope": "bourso ; cash ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "30fe9b00b1cced65f7d6b8993cef5c8c6634d301e2b6ab68c1d78a79322cd870",
+          "sha256": "b38e68ef2602ac96b4eaf914797e12d3984bc9690d023a20f5f2683e198b7ae0",
           "values": {},
           "decisiveDocument": "boursoContract",
           "statement": "espèces soit toujours créditeur. Les BOURSORAMA. sommes déposées sur le compte espèces ne donnent pas lieu à rémunération",
@@ -292,7 +292,7 @@
             },
             {
               "sourceUrl": "https://www.boursobank.com/bourse/cto-compte-titres-ordinaire",
-              "sha256": "71f399b0bb4f7d5450670d2b957246523dcd4f3586d2367571a1559ac7faafbc"
+              "sha256": "f426763dcc9f2ce29ddebc831bf5143a21b7dd41184fcee095dd3c4294f5042d"
             }
           ]
         },
@@ -311,21 +311,21 @@
               "sourceUrl": "https://www.boursobank.com/bourse/boursomarkets-courtage-bourse-gratuit",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "73d9015bef8b3f113e490f33d899353ea8649e93c8bc571d3fe292cb0ed5342d",
+              "sha256": "248d478c0764a6617d5878cef3d1009c2de2c22a67591813be8807a0ebf9eeab",
               "kind": "page",
               "statement": "ou sortie ETF Amundi Oui Vide ETN Crypto-actifs CoinShares Oui Vide OPCVM BlackRock, Amundi,"
             }
           ],
           "scope": "bourso ; boursomarkets ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "73d9015bef8b3f113e490f33d899353ea8649e93c8bc571d3fe292cb0ed5342d",
+          "sha256": "248d478c0764a6617d5878cef3d1009c2de2c22a67591813be8807a0ebf9eeab",
           "values": {},
           "decisiveDocument": "boursoMarkets",
           "statement": "ou sortie ETF Amundi Oui Vide ETN Crypto-actifs CoinShares Oui Vide OPCVM BlackRock, Amundi,",
           "checkedSources": [
             {
               "sourceUrl": "https://www.boursobank.com/bourse/boursomarkets-courtage-bourse-gratuit",
-              "sha256": "73d9015bef8b3f113e490f33d899353ea8649e93c8bc571d3fe292cb0ed5342d"
+              "sha256": "248d478c0764a6617d5878cef3d1009c2de2c22a67591813be8807a0ebf9eeab"
             }
           ]
         },
@@ -821,7 +821,7 @@
     "xtb": {
       "asOf": "2026-09-30",
       "checkedAt": "2026-12-15",
-      "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+      "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
       "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
       "page": 4,
       "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
@@ -840,7 +840,7 @@
         "change": {
           "asOf": "2026-09-30",
           "checkedAt": "2026-12-15",
-          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
           "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
           "page": 4,
           "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
@@ -858,7 +858,7 @@
         "garde": {
           "asOf": "2026-09-30",
           "checkedAt": "2026-12-15",
-          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
           "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
           "page": 6,
           "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
@@ -877,7 +877,7 @@
         "sortant": {
           "asOf": "2026-09-30",
           "checkedAt": "2026-12-15",
-          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
           "sha256": "d1d59339a7a952b7c5aa123c056ae191c696cb064f2f5bac0b28d50b1a9ab020",
           "page": 6,
           "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
@@ -962,21 +962,21 @@
               "sourceUrl": "https://www.xtb.com/fr/pea",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "ef6fb04e8decc634b7304391a26655874985a4419ece17dd72436d4eaa6f0f9a",
+              "sha256": "b646a3cf3e44b53a9b6c5eee24200df3b64c6e16f8a909469331280bea78da23",
               "kind": "page",
               "statement": "PEA : ouvrir un Plan d'Épargne en Actions avec 0 % de commission | XTB"
             }
           ],
           "scope": "xtb ; pea ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "ef6fb04e8decc634b7304391a26655874985a4419ece17dd72436d4eaa6f0f9a",
+          "sha256": "b646a3cf3e44b53a9b6c5eee24200df3b64c6e16f8a909469331280bea78da23",
           "values": {},
           "decisiveDocument": "xtbPea",
           "statement": "PEA : ouvrir un Plan d'Épargne en Actions avec 0 % de commission | XTB",
           "checkedSources": [
             {
               "sourceUrl": "https://www.xtb.com/fr/pea",
-              "sha256": "ef6fb04e8decc634b7304391a26655874985a4419ece17dd72436d4eaa6f0f9a"
+              "sha256": "b646a3cf3e44b53a9b6c5eee24200df3b64c6e16f8a909469331280bea78da23"
             }
           ]
         },
@@ -1130,7 +1130,7 @@
         "inactivity": {
           "checkedAt": "2026-12-15",
           "asOf": "2026-09-30",
-          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
           "scope": "CTO · absence de position, activité et dépôt, exception PEA et compte lié",
           "values": {
             "monthly": 10,
@@ -1143,7 +1143,7 @@
         "custody": {
           "checkedAt": "2026-12-15",
           "asOf": "2026-09-30",
-          "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+          "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
           "scope": "OMI · moyenne quotidienne, prélèvement mensuel",
           "values": {
             "monthly": true
@@ -1242,7 +1242,7 @@
           "asOf": null,
           "checkedAt": "2026-12-15",
           "sourceUrl": "https://www.home.saxo/fr-fr/accounts/pea/terms-and-conditions",
-          "sha256": "3934d2ed186faa7ed86f847aa24fb1b7f78ba7bec42567797d105e02f9a487df",
+          "sha256": "60d4e6de236366743d6a1acbf3ae525068f7573373f57bef19ae6522b7b995df",
           "page": null,
           "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
           "dateStatus": "not-published",
@@ -1325,7 +1325,7 @@
               "sourceUrl": "https://www.home.saxo/fr-fr/products/autoinvest",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "23b0cee004c4382184f857586a19bc4dd5a87c248f1447ce076261de5b81fd67",
+              "sha256": "061a84cad53dc720a38e1bbc698ebd5d5f4616bda77f862f69b2102171bfecdb",
               "kind": "page",
               "statement": "Pour l'instant, notre solution n'est pas utilisable dans le cadre de votre PEA"
             },
@@ -1341,14 +1341,14 @@
           ],
           "scope": "saxo ; dca ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "da499d554f93368712ef75391f50fa1464895ee8f545c4e2e7f22bb24a122ad5",
+          "sha256": "d3ba107d41d4d4ef087a221a03e78a4c9c53aaefab6774f005ed4c7338d5a6f1",
           "values": {},
           "decisiveDocument": "saxoAutoinvest",
           "statement": "Pour l'instant, notre solution n'est pas utilisable dans le cadre de votre PEA",
           "checkedSources": [
             {
               "sourceUrl": "https://www.home.saxo/fr-fr/products/autoinvest",
-              "sha256": "23b0cee004c4382184f857586a19bc4dd5a87c248f1447ce076261de5b81fd67"
+              "sha256": "061a84cad53dc720a38e1bbc698ebd5d5f4616bda77f862f69b2102171bfecdb"
             },
             {
               "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/7392487859357-Le-Plan-Epargne-Programm%C3%A9-de-Saxo",
@@ -1437,21 +1437,21 @@
               "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "b7b21696bb2ab51a0f9b4f029d6b70722dcce36599fb62381beda49413edaba0",
+              "sha256": "7790e14383310fc8ea345fc965d5edf65462eb76acfaae1b4baa8e6432f95c3e",
               "kind": "page",
               "statement": "Saxo Banque ne propose pas de PEA assurance-vie, ni de PEA Jeune"
             }
           ],
           "scope": "saxo ; jeune ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "b7b21696bb2ab51a0f9b4f029d6b70722dcce36599fb62381beda49413edaba0",
+          "sha256": "7790e14383310fc8ea345fc965d5edf65462eb76acfaae1b4baa8e6432f95c3e",
           "values": {},
           "decisiveDocument": "saxoPeaHelp",
           "statement": "Saxo Banque ne propose pas de PEA assurance-vie, ni de PEA Jeune",
           "checkedSources": [
             {
               "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA",
-              "sha256": "b7b21696bb2ab51a0f9b4f029d6b70722dcce36599fb62381beda49413edaba0"
+              "sha256": "7790e14383310fc8ea345fc965d5edf65462eb76acfaae1b4baa8e6432f95c3e"
             }
           ]
         },
@@ -1503,21 +1503,21 @@
               "sourceUrl": "https://www.home.saxo/fr-fr/campaigns/interest-rates-cal",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "8a10b539ceb368f269f6280f52253678e547005d21de784387dd007aae4378ab",
+              "sha256": "45e80b13c413e4003f7c9189dbc1c5e22e24babb63cc1049d1f9bfa5da636cb9",
               "kind": "page",
               "statement": "Les clients VIP* peuvent percevoir des intérêts"
             }
           ],
           "scope": "saxo ; cash ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "8a10b539ceb368f269f6280f52253678e547005d21de784387dd007aae4378ab",
+          "sha256": "45e80b13c413e4003f7c9189dbc1c5e22e24babb63cc1049d1f9bfa5da636cb9",
           "values": {},
           "decisiveDocument": "saxoInterest",
           "statement": "Les clients VIP* peuvent percevoir des intérêts",
           "checkedSources": [
             {
               "sourceUrl": "https://www.home.saxo/fr-fr/campaigns/interest-rates-cal",
-              "sha256": "8a10b539ceb368f269f6280f52253678e547005d21de784387dd007aae4378ab"
+              "sha256": "45e80b13c413e4003f7c9189dbc1c5e22e24babb63cc1049d1f9bfa5da636cb9"
             }
           ]
         }
@@ -1663,7 +1663,7 @@
               "sourceUrl": "https://www.credit-agricole.fr/particulier/epargne/bourse/plan-d-epargne-boursiere.html",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "6d9d6e1cf36732285cd3cab240fc0617a359aa557090fd51bd3b92d03291a346",
+              "sha256": "1f5dc3b4616c54ce154008781ecf293d82f58faa0e0d21c076b678774ddad069",
               "kind": "page",
               "statement": "1 à 3 fonds"
             },
@@ -1679,14 +1679,14 @@
           ],
           "scope": "caidf ; dca ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "17ba82ebac82debfb199c946fe81ec91210ef704c69982d80bef88591cabdcb0",
+          "sha256": "769ff909ac1fecedf032389904c72fbbd1f73080bb2a9ccb37fae4088edf078a",
           "values": {},
           "decisiveDocument": "caPeb",
           "statement": "1 à 3 fonds",
           "checkedSources": [
             {
               "sourceUrl": "https://www.credit-agricole.fr/particulier/epargne/bourse/plan-d-epargne-boursiere.html",
-              "sha256": "6d9d6e1cf36732285cd3cab240fc0617a359aa557090fd51bd3b92d03291a346"
+              "sha256": "1f5dc3b4616c54ce154008781ecf293d82f58faa0e0d21c076b678774ddad069"
             },
             {
               "sourceUrl": "https://ca-paris.credit-agricole.fr/Reglementaire/Tarifs/2026/CADIF_tarif2026_PART/conditions_tarifaires_particuliers_caidf_04_2026.pdf",
@@ -1775,21 +1775,21 @@
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3",
+              "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b",
               "kind": "page",
               "statement": "PEA Jeune Le PEA Jeune est accessible à toute personne âgée de 18 ans à 25 ans, rattachée au foyer fiscal des ou d’un parent(s) Le plafond de versement du PEA Jeune s’élève à 20 000"
             }
           ],
           "scope": "caidf ; jeune ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3",
+          "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b",
           "values": {},
           "decisiveDocument": "caIdfPea",
           "statement": "PEA Jeune Le PEA Jeune est accessible à toute personne âgée de 18 ans à 25 ans, rattachée au foyer fiscal des ou d’un parent(s) Le plafond de versement du PEA Jeune s’élève à 20 000",
           "checkedSources": [
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
-              "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3"
+              "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b"
             }
           ]
         },
@@ -1815,7 +1815,7 @@
           ],
           "scope": "caidf ; ifu ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "c67c793daa451151977fb402c1340f563253924c9a4b71acd8e75afbb25adeb2",
+          "sha256": "99ed2a608bcdcc8181546fbbfa41abecf331bc8b4acdb0caf0851b5679cc0261",
           "values": {},
           "decisiveDocument": "caTariff",
           "statement": "Réédition de document lié à la gestion et au suivi des comptes (IFU",
@@ -1826,7 +1826,7 @@
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/particulier/epargne/bourse/offre-bourse-integral.html",
-              "sha256": "e5a1881a713c725e193a2388137f0e0e7f5f7f421447d9a9c8868c7923f54e52"
+              "sha256": "9e898314e02d3c5fac9dcfa145c6b391ae40f92e4d5bf23e5a0aaaf7fc810a1b"
             }
           ]
         },
@@ -1845,21 +1845,21 @@
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "924f1924f7c8b1148b8c6bab1768ffe8b8ec982d234503ebe537e9fea2d73ef8",
+              "sha256": "409faba84ba4718ed7768fc2952d1def19a289bca0dcfc519a7cda64f2f2a5b0",
               "kind": "page",
               "statement": "argent détenu sur ce compte espèces n’est pas rémunéré"
             }
           ],
           "scope": "caidf ; cash ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "652af67701c27573e2b8f17ee6d0bdb41b13846d6fbfd81f8eb141b712a56be8",
+          "sha256": "b8d03740e7ac8a391aafc2755801b39824bcc565f2ae76c0d3e0b268aee2c0f2",
           "values": {},
           "decisiveDocument": "caIdfPeaPme",
           "statement": "argent détenu sur ce compte espèces n’est pas rémunéré",
           "checkedSources": [
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
-              "sha256": "924f1924f7c8b1148b8c6bab1768ffe8b8ec982d234503ebe537e9fea2d73ef8"
+              "sha256": "409faba84ba4718ed7768fc2952d1def19a289bca0dcfc519a7cda64f2f2a5b0"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/relation-banque-client/CGL_CPT_FUSIONNE_PART_PDF(002).pdf",
@@ -1871,19 +1871,19 @@
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
-              "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3"
+              "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/informations/relation-banque-client/gestion-epargne.html",
-              "sha256": "e2e9d1cb3985483bb47dc3e643494a955fb0a47e9995b129b2030374c3b4d73e"
+              "sha256": "1fe8103c94e0e866027de016b56e4915261d34aa66d59fda9cca31cc066aa410"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html",
-              "sha256": "547e3f88f2d930a1a9bfa374da73536a5991b6f9f2b6689fa197a5c4218bb61b"
+              "sha256": "653f2db56ded85328b31ec695e0465b40c001a5ca711e2bec6a4520b38966520"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/offre-bourse-integral.html",
-              "sha256": "c7701785cfb364c1c7dc6cd82e4bf4808dcb6a03c5a3bbb260849884de4d805f"
+              "sha256": "7e9047c4e25a99d4747ff78f98008ab1d5599dc7d6e4b07dc24b4d4932f621be"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/fip-et-cgl/66289.1789655190953.CGL_CTO_PDF.pdf",
@@ -1921,7 +1921,7 @@
           ],
           "scope": "caidf ; change ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "d0d606387c2a597af59069cd7a55aab1515a3113ed84d4009c7abffd55549419",
+          "sha256": "57ba901459952c27de8df32ec062417719d0106660a020b3fd3bafb47395ca93",
           "values": {},
           "decisiveDocument": "caCtoContract",
           "statement": "Des opérations peuvent être réalisées dans une devise autre que l'euro. Dans ce cas, votre compte espèces associé à votre CTO est débité (en cas d’achat de titres financiers) ou crédité (en cas de vente de titres financiers) du montant en euros correspondant. Des frais peuvent s’appliquer. Ce montant en euros est calculé en appliquant le taux de change que nous pratiquons au moment de l'opération pour la devise concernée.",
@@ -1936,15 +1936,15 @@
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
-              "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3"
+              "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
-              "sha256": "924f1924f7c8b1148b8c6bab1768ffe8b8ec982d234503ebe537e9fea2d73ef8"
+              "sha256": "409faba84ba4718ed7768fc2952d1def19a289bca0dcfc519a7cda64f2f2a5b0"
             },
             {
               "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/informations/relation-banque-client/gestion-epargne.html",
-              "sha256": "e2e9d1cb3985483bb47dc3e643494a955fb0a47e9995b129b2030374c3b4d73e"
+              "sha256": "1fe8103c94e0e866027de016b56e4915261d34aa66d59fda9cca31cc066aa410"
             }
           ]
         }
@@ -1967,7 +1967,7 @@
       "asOf": null,
       "checkedAt": "2026-12-15",
       "sourceUrl": "https://www.interactivebrokers.ie/en/pricing/commissions-stocks.php",
-      "sha256": "61b0828b218371aef78341cfa4b650504f4af25908c735b2d2e96d4c5c7c8fd5",
+      "sha256": "d3176e72d9a495dc5277f49c97291a20ca8b59b351d8f0642734869c92cd0e06",
       "page": null,
       "method": "Barème officiel, marché et forfait exacts ; date de contrôle distincte de la publication",
       "dateStatus": "not-published",
@@ -2078,25 +2078,25 @@
               "sourceUrl": "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "0b9275e789a629bebc8c48d70e5d0f6016719cd7c5510efe75ec20d2578649f8",
+              "sha256": "8afb83e9cb65f853428e2b339a530c0fb10a42edc5c7e7a54f5e8ef1d8fe0425",
               "kind": "page",
               "statement": "Account must have fractional share trading enabled"
             }
           ],
           "scope": "ibkr ; dca ; portée exacte des sources publiques",
           "method": "Rapprochement de trois sources officielles : condition obligatoire d’activation des fractions pour Recurring Investments, entité IBIE éligible, et fractions interdites sur PEA ; exclusion déduite de cette incompatibilité",
-          "sha256": "166685a05b4b1cfc11ea88898f88f728f73af97347e5d69929793df2231630c8",
+          "sha256": "26661f7335860f1e0b339c98c39205fe0c32375f7bc0a23599fa5bc7e5d197c6",
           "values": {},
           "decisiveDocument": "ibkrFractionalFaq",
           "statement": "Fractional share trading is not allowed in a PEA Account",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/recurring-investments.php",
-              "sha256": "a1052c501855e51f9093b5bc993d7193efee6935e50b552fe67ea21f4a497429"
+              "sha256": "5cb7ec523663ca42230d964288c447748cf7d9c8aa4b0d7d71d85a2c0f243b75"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047475",
@@ -2108,7 +2108,7 @@
             },
             {
               "sourceUrl": "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/",
-              "sha256": "0b9275e789a629bebc8c48d70e5d0f6016719cd7c5510efe75ec20d2578649f8"
+              "sha256": "8afb83e9cb65f853428e2b339a530c0fb10a42edc5c7e7a54f5e8ef1d8fe0425"
             },
             {
               "sourceUrl": "https://www.ibkrguides.com/clientportal/adding-accounts-info.htm",
@@ -2116,19 +2116,19 @@
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php",
-              "sha256": "c6973c78e024fa54cf8c10d2e16113414ff3607626026611ee19fdc97a8214ff"
+              "sha256": "66b38ae8e7d383c50b5f82d5f8097423371b588db2442ef6bf87094ea64257f2"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/ordertypes.php",
-              "sha256": "5499a078d02ad0646c75b5432d820322ab06cdeef73da34947129d801c89632c"
+              "sha256": "f699268eaa3d3b58add16b7694ba87b9b38e5d9c91686660889c05d629747cd2"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/products-futures.php",
-              "sha256": "8eeaf1509af05ee0372c3c2b8796f19cc35c26fe600942cb5d9082bf13ea0dd7"
+              "sha256": "8d45ca20db7c7341a2d060f18ca5d70993b8f8b62de0eef65b90c36eb060a9b7"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/third-party-integration.php",
-              "sha256": "a44fa2cba5187f778f1cc382579a9860e7e04084d86849fe08614555e97e40b5"
+              "sha256": "798175c82c8b4b6e113c7901002be6fde281a655507eacf1a9d2c2c1170f6309"
             }
           ]
         },
@@ -2147,21 +2147,21 @@
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27",
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7",
               "kind": "page",
               "statement": "Ouvrir un PEA Pour ouvrir un PEA vous devez être un résident fiscal français"
             }
           ],
           "scope": "ibkr ; pea ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27",
+          "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7",
           "values": {},
           "decisiveDocument": "ibkrPea",
           "statement": "Ouvrir un PEA Pour ouvrir un PEA vous devez être un résident fiscal français",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             }
           ]
         },
@@ -2187,14 +2187,14 @@
           ],
           "scope": "ibkr ; pme ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "703b3c867e477be97b461595fa642447ad492b6cddb2e71bfa1c53c0202e1f87",
+          "sha256": "f23cbf7f340e90bce8bf64913ece62832d789ae5f4c5bef6ff0df292024b3f14",
           "values": {},
           "decisiveDocument": "ibkrPmeFaq",
           "statement": "IBKR does not offer PEA-PME Accounts",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/749793090",
@@ -2206,7 +2206,7 @@
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/products-futures.php",
-              "sha256": "8eeaf1509af05ee0372c3c2b8796f19cc35c26fe600942cb5d9082bf13ea0dd7"
+              "sha256": "8d45ca20db7c7341a2d060f18ca5d70993b8f8b62de0eef65b90c36eb060a9b7"
             }
           ]
         },
@@ -2232,14 +2232,14 @@
           ],
           "scope": "ibkr ; jeune ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "21ad511927d2f86e0c3528e821bb00411162930ca9502b0d74abf457d4c314ed",
+          "sha256": "c46e09204c9307c5f8ecd2edfde6174763471feebcaddc2214babbfb4549d179",
           "values": {},
           "decisiveDocument": "ibkrYoungFaq",
           "statement": "Any French individual tax resident over the age of 18 can open a Plan d'épargne en actions \\(PEA\\) Account, provided he or she does not already own one, and is fiscally independent",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047241",
@@ -2251,7 +2251,7 @@
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/products-futures.php",
-              "sha256": "8eeaf1509af05ee0372c3c2b8796f19cc35c26fe600942cb5d9082bf13ea0dd7"
+              "sha256": "8d45ca20db7c7341a2d060f18ca5d70993b8f8b62de0eef65b90c36eb060a9b7"
             }
           ]
         },
@@ -2270,21 +2270,21 @@
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27",
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7",
               "kind": "page",
               "statement": "Un IFU disponible pour votre PEA"
             }
           ],
           "scope": "ibkr ; ifu ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27",
+          "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7",
           "values": {},
           "decisiveDocument": "ibkrPea",
           "statement": "Un IFU disponible pour votre PEA",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             }
           ]
         },
@@ -2303,7 +2303,7 @@
               "sourceUrl": "https://www.interactivebrokers.ie/fr/index.php?f=47097",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "12912e29d9a57f1fa26cb567c3a217ea42952a5724fafa797e8b1dafa7184b81",
+              "sha256": "cedecfb431c6d3a797590e21bcdc3238f9ac1e07879b94daa56fdbfa06e5505d",
               "kind": "page",
               "statement": "Interest will not be payable on the first EUR 10,000 or USD"
             },
@@ -2312,25 +2312,25 @@
               "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "57c6bdff8f170adbfb1ee4671b86237a8ca7b91f628cdedc6d8de52a7f9180d3",
+              "sha256": "ec34767270abd15936a390c5de2d56b8ceeff597ea62595210957f7a367b4675",
               "kind": "page",
               "statement": "Le compte espèces du PEA fonctionne comme un compte de dépôt. Il n’est pas rémunéré."
             }
           ],
           "scope": "ibkr ; cash ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "b9b1cca1a970a72a4b2689ff226e6776a20f250d1ef302451a97f5e5d8ac88a4",
+          "sha256": "ab38cd77206de5c33b1e6e122ced8ddfec2edfa1e3143a3df8b383a910193ee1",
           "values": {},
           "decisiveDocument": "ibkrInterest",
           "statement": "Interest will not be payable on the first EUR 10,000 or USD",
           "checkedSources": [
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/index.php?f=47097",
-              "sha256": "12912e29d9a57f1fa26cb567c3a217ea42952a5724fafa797e8b1dafa7184b81"
+              "sha256": "cedecfb431c6d3a797590e21bcdc3238f9ac1e07879b94daa56fdbfa06e5505d"
             },
             {
               "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385",
-              "sha256": "57c6bdff8f170adbfb1ee4671b86237a8ca7b91f628cdedc6d8de52a7f9180d3"
+              "sha256": "ec34767270abd15936a390c5de2d56b8ceeff597ea62595210957f7a367b4675"
             }
           ]
         },
@@ -2358,14 +2358,14 @@
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27",
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7",
               "kind": "page",
               "statement": "Pas de frais d'ouverture du PEA, ni de frais de tenue de compte ou de frais de transfert"
             }
           ],
           "scope": "ibkr ; entrant ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "6f8671a482afa544a54bfc6cd2cdf40f9bd3e346fe0e28df51a018fd234f2539",
+          "sha256": "acc0750fa665b346b895ace9a4d7b82da38df709bd7a1e30ce76d0764e309ee4",
           "values": {},
           "decisiveDocument": "ibkrTransfer",
           "statement": "You can transfer PEA accounts held with other brokers (delivering broker/ceding broker) into your account",
@@ -2376,7 +2376,7 @@
             },
             {
               "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-              "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+              "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
             }
           ]
         },
@@ -2428,7 +2428,7 @@
             "minimumUsd": 1,
             "cap": 1
           },
-          "sha256": "56850472f3983bd23c55cd78ce787064074e63a8dae5cfaa839b98f9c5ccdb9a",
+          "sha256": "04a8c67d2e4a7d3eecb754ad6e334652fb7a2996d0e955e3e634c2c0482f45e1",
           "clauseSha256": "df0fba003c38471faa73a8b0b6f0c358045eff336c578984a3f48b2a0d50aa14"
         },
         "fractions": {
@@ -2439,7 +2439,7 @@
           "values": {
             "eligible": true
           },
-          "sha256": "da74f75e2ba988ced487c546afbe8d055e4a80eef5f5837bffe06bf1d1bb58a5",
+          "sha256": "865b5e515a5d772573a50aaee291158d0fb1164c226170fa050f187fb776ec48",
           "clauseSha256": "130d138844a1d30cafd018049f4169cdf20495328bccd1c34c7bf9b6f8b65ebf"
         },
         "cap": {
@@ -3038,11 +3038,11 @@
             "full": "Plans programmés sur PEA et CTO ; ETF de la sélection sans courtage, actions au tarif habituel."
           },
           "checkedAt": "2026-12-15",
-          "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b20d4cac688a1797313738",
+          "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b2173fe598581797354494",
           "refs": [
             {
               "document": "bdPlans",
-              "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b20d4cac688a1797313738",
+              "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b2173fe598581797354494",
               "discoveryUrl": null,
               "page": 1,
               "sha256": "1f4a01e7fcc2ae592abd85b60b46084f0379837c1029fb580ec4ebdf6ad73ac4",
@@ -3058,7 +3058,7 @@
           "statement": "les frais de courtage sont gratuits pour les ETF. Pour les actions, les frais de courtage s’appliquent selon le tarif habituel du client",
           "checkedSources": [
             {
-              "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b20d4cac688a1797313738",
+              "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b2173fe598581797354494",
               "sha256": "1f4a01e7fcc2ae592abd85b60b46084f0379837c1029fb580ec4ebdf6ad73ac4"
             }
           ]
@@ -3259,21 +3259,21 @@
               "sourceUrl": "https://www.boursedirect.fr/fr/bourse/tarifs",
               "discoveryUrl": null,
               "page": null,
-              "sha256": "642cb9f8b560b874a8a3498611da0186a9a0964228a07c09183010b7828cc463",
+              "sha256": "414aca21e399140069a83d4bacfa1fe101ea8e133325b5698311627b5e2d1829",
               "kind": "page",
               "statement": "REMBOURSÉS** * Hors bourses étrangères. ** À hauteur de 200 € pour un compte titres et 150 € pour un compte PEA"
             }
           ],
           "scope": "bd ; entrant ; portée exacte des sources publiques",
           "method": "Extraction déterministe d’une clause officielle ; absence de preuve = réponse inconnue",
-          "sha256": "642cb9f8b560b874a8a3498611da0186a9a0964228a07c09183010b7828cc463",
+          "sha256": "414aca21e399140069a83d4bacfa1fe101ea8e133325b5698311627b5e2d1829",
           "values": {},
           "decisiveDocument": "bdTariffPage",
           "statement": "REMBOURSÉS** * Hors bourses étrangères. ** À hauteur de 200 € pour un compte titres et 150 € pour un compte PEA",
           "checkedSources": [
             {
               "sourceUrl": "https://www.boursedirect.fr/fr/bourse/tarifs",
-              "sha256": "642cb9f8b560b874a8a3498611da0186a9a0964228a07c09183010b7828cc463"
+              "sha256": "414aca21e399140069a83d4bacfa1fe101ea8e133325b5698311627b5e2d1829"
             }
           ]
         }
@@ -3295,8 +3295,12 @@
   },
   "profileCollection": {
     "checkedAt": "2026-12-15",
-    "validated": 53,
+    "validated": 49,
     "failures": {
+      "tr:profile:dca": "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
+      "tr:profile:pme": "Découverte incomplète : https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
+      "tr:profile:change": "https://support.traderepublic.com/fr-fr/414?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/414?web_view=true",
+      "tr:profile:garde": "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true",
       "xtb:profile:jeune": "Clause officielle absente ou modifiée : Actuellement, XTB ne permet pas aux personnes fiscalement rattachées d'ouvrir un PEA | Aucun passage proche dans le document actuel",
       "xtb:profile:cash": "Clause officielle absente ou modifiée : (?:espèces|fonds|argent).{0,120}?(?:ne.{0,25}?intérêts|pas.{0,25}?intérêts|non rémun) | Aucun passage proche dans le document actuel",
       "bd:profile:cash": "Clause officielle absente ou modifiée : (?:espèces|liquidités).{0,100}?(?:non rémunéré|pas.{0,30}?intérêt|ne.{0,30}?intérêt) | Aucun passage proche dans le document actuel"
@@ -3316,7 +3320,7 @@
         "mode": "catalogue"
       },
       "https://www.xtb.com/fr/fichiers/table-des-frais-et-commissions_052026.pdf": {
-        "sourceUrl": "https://xas-new-cdn.xtb.com/file/0104/60/9eed09f6-8ad0-4895-bb8f-93dc9d02029f/table-des-frais-et-commissions-052026.pdf",
+        "sourceUrl": "https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf",
         "discoveryUrl": "https://www.xtb.com/fr/informations-legales",
         "mode": "catalogue"
       },
@@ -3370,16 +3374,6 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true": {
-        "sourceUrl": "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
-      "https://support.traderepublic.com/fr-fr/825-How-long-does-a-securities-account-transfer-from-Trade-Republic-to-a-third_party-custody-account-take?web_view=true": {
-        "sourceUrl": "https://support.traderepublic.com/fr-fr/825-How-long-does-a-securities-account-transfer-from-Trade-Republic-to-a-third_party-custody-account-take?web_view=true",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php": {
         "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
         "mode": "direct",
@@ -3415,21 +3409,6 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true": {
-        "sourceUrl": "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
-      "https://support.traderepublic.com/fr-fr/414?web_view=true": {
-        "sourceUrl": "https://support.traderepublic.com/fr-fr/414?web_view=true",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
-      "https://support.traderepublic.com/fr-fr/319?web_view=true": {
-        "sourceUrl": "https://support.traderepublic.com/fr-fr/319?web_view=true",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.boursedirect.fr/fr/bourse/compte-titres": {
         "sourceUrl": "https://www.boursedirect.fr/fr/bourse/compte-titres",
         "mode": "direct",
@@ -3437,6 +3416,11 @@
       },
       "https://epargne.boursedirect.fr/epargne/placements-epargne/compte-titres-dont-pea-et-pea-pme/le-pea-plan-d-epargne-en-actions": {
         "sourceUrl": "https://www.boursedirect.fr/fr/bourse/pea",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
+      "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361": {
+        "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3450,11 +3434,6 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361": {
-        "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/relation-banque-client/CGL_CPT_FUSIONNE_PART_PDF(002).pdf": {
         "sourceUrl": "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/relation-banque-client/CGL_CPT_FUSIONNE_PART_PDF(002).pdf",
         "mode": "direct",
@@ -3465,18 +3444,13 @@
         "discoveryUrl": "https://www.boursedirect.fr/fr/formulaires-en-ligne",
         "mode": "catalogue"
       },
+      "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?filename=2026_BD_CP_Plan-Investissement.pdf": {
+        "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b2173fe598581797354494",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
       "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html": {
         "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
-      "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?filename=2026_BD_CP_Plan-Investissement.pdf": {
-        "sourceUrl": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?ind=1778573829227&filename=2026_BD_CP_Plan-Investissement.pdf&wpdmdl=11579&refresh=6b20d4cac688a1797313738",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
-      "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf": {
-        "sourceUrl": "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3490,13 +3464,13 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.fortuneo.fr/bourse/ordres-intelligents": {
-        "sourceUrl": "https://www.fortuneo.fr/bourse/ordres-intelligents",
+      "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf": {
+        "sourceUrl": "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf",
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA": {
-        "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA",
+      "https://www.fortuneo.fr/bourse/ordres-intelligents": {
+        "sourceUrl": "https://www.fortuneo.fr/bourse/ordres-intelligents",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3505,13 +3479,13 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu": {
-        "sourceUrl": "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu",
+      "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA": {
+        "sourceUrl": "https://www.help.saxo/hc/fr-fr/articles/4582385514781-Le-Plan-%C3%89pargne-en-Actions-PEA",
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece": {
-        "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece",
+      "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu": {
+        "sourceUrl": "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3525,18 +3499,18 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.ibkrguides.com/clientportal/pea-transfer.htm": {
-        "sourceUrl": "https://www.ibkrguides.com/clientportal/pea-transfer.htm",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.home.saxo/fr-fr/campaigns/interest-rates-cal": {
         "sourceUrl": "https://www.home.saxo/fr-fr/campaigns/interest-rates-cal",
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf": {
-        "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+      "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece": {
+        "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
+      "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/": {
+        "sourceUrl": "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3545,8 +3519,18 @@
         "mode": "direct",
         "catalogueErrors": []
       },
+      "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf": {
+        "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
       "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047241": {
         "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047241",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
+      "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/370325745": {
+        "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/370325745",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3555,8 +3539,8 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/370325745": {
-        "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/370325745",
+      "https://www.ibkrguides.com/clientportal/pea-transfer.htm": {
+        "sourceUrl": "https://www.ibkrguides.com/clientportal/pea-transfer.htm",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3583,11 +3567,6 @@
       "https://xtb.com/fr/Informations_Generales_Concernant_XTB.pdf": {
         "sourceUrl": "https://xas-new-cdn.xtb.com/file/0103/07/9b6a22f8-38ad-4cbb-a794-c86e9708033c/informations-generales-concernant-xtb-25082023-2.pdf",
         "mode": "fallback",
-        "catalogueErrors": []
-      },
-      "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/": {
-        "sourceUrl": "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/",
-        "mode": "direct",
         "catalogueErrors": []
       },
       "https://www.xtb.com/fr/interets": {
@@ -3635,18 +3614,23 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html": {
-        "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/offre-bourse-integral.html": {
         "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/offre-bourse-integral.html",
         "mode": "direct",
         "catalogueErrors": []
       },
+      "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html": {
+        "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
       "https://www.fortuneo.fr/faq/qui-peut-ouvrir-un-compte-bourse": {
         "sourceUrl": "https://www.fortuneo.fr/faq/qui-peut-ouvrir-un-compte-bourse",
+        "mode": "direct",
+        "catalogueErrors": []
+      },
+      "https://www.fortuneo.fr/faq/comment-alimenter-un-compte-titres-ordinaire-ou-un-compte-especes": {
+        "sourceUrl": "https://www.fortuneo.fr/faq/comment-alimenter-un-compte-titres-ordinaire-ou-un-compte-especes",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3660,11 +3644,6 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.fortuneo.fr/faq/comment-alimenter-un-compte-titres-ordinaire-ou-un-compte-especes": {
-        "sourceUrl": "https://www.fortuneo.fr/faq/comment-alimenter-un-compte-titres-ordinaire-ou-un-compte-especes",
-        "mode": "direct",
-        "catalogueErrors": []
-      },
       "https://www.fortuneo.fr/faq/quelles-sont-les-valeurs-eligibles-aux-ordres-intelligents": {
         "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sont-les-valeurs-eligibles-aux-ordres-intelligents",
         "mode": "direct",
@@ -3675,8 +3654,8 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php": {
-        "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php",
+      "https://www.interactivebrokers.ie/fr/trading/third-party-integration.php": {
+        "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/third-party-integration.php",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3685,8 +3664,8 @@
         "mode": "direct",
         "catalogueErrors": []
       },
-      "https://www.interactivebrokers.ie/fr/trading/third-party-integration.php": {
-        "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/third-party-integration.php",
+      "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php": {
+        "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php",
         "mode": "direct",
         "catalogueErrors": []
       },
@@ -3719,7 +3698,7 @@
         "hubs": [
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/bourse/tarifs",
-            "sha256": "642cb9f8b560b874a8a3498611da0186a9a0964228a07c09183010b7828cc463"
+            "sha256": "414aca21e399140069a83d4bacfa1fe101ea8e133325b5698311627b5e2d1829"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/pdf/CGBDMARS24.pdf",
@@ -3727,11 +3706,11 @@
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/bourse/pea",
-            "sha256": "f1385e57b37fed48d1df2396c7482012a25018470f5dce5c869d2c64087986fa"
+            "sha256": "31cecb722fe7d73b7178f30b6a87ab354bcf9339830887f8176aa19f220646a4"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/bourse/compte-titres",
-            "sha256": "d118bd40c0d94f0ff792be61adaaa344746d15298e7435d0f448b3f4a370d7cd"
+            "sha256": "e713e1d09d78bab7e578b6451ae9d92eed0d2b72b3242c10c56edd7a667fbc6e"
           }
         ],
         "candidates": [
@@ -3743,7 +3722,7 @@
         "hubs": [
           {
             "sourceUrl": "https://www.boursobank.com/bourse/cto-compte-titres-ordinaire",
-            "sha256": "71f399b0bb4f7d5450670d2b957246523dcd4f3586d2367571a1559ac7faafbc"
+            "sha256": "f426763dcc9f2ce29ddebc831bf5143a21b7dd41184fcee095dd3c4294f5042d"
           },
           {
             "sourceUrl": "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf",
@@ -3757,15 +3736,15 @@
         "hubs": [
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
-            "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3"
+            "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b"
           },
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/informations/relation-banque-client/gestion-epargne.html",
-            "sha256": "e2e9d1cb3985483bb47dc3e643494a955fb0a47e9995b129b2030374c3b4d73e"
+            "sha256": "1fe8103c94e0e866027de016b56e4915261d34aa66d59fda9cca31cc066aa410"
           },
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
-            "sha256": "924f1924f7c8b1148b8c6bab1768ffe8b8ec982d234503ebe537e9fea2d73ef8"
+            "sha256": "409faba84ba4718ed7768fc2952d1def19a289bca0dcfc519a7cda64f2f2a5b0"
           },
           {
             "sourceUrl": "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/relation-banque-client/CGL_CPT_FUSIONNE_PART_PDF(002).pdf",
@@ -3787,15 +3766,15 @@
         "hubs": [
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html",
-            "sha256": "b8235b04119be39ab7e5803a4f3f08d671b524d388ef1a3e697c46a630d8cbf3"
+            "sha256": "c3176333a964615e46f730ef0bfed95f192bfa08b76beca211df61f5991ce81b"
           },
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions-pme.html",
-            "sha256": "924f1924f7c8b1148b8c6bab1768ffe8b8ec982d234503ebe537e9fea2d73ef8"
+            "sha256": "409faba84ba4718ed7768fc2952d1def19a289bca0dcfc519a7cda64f2f2a5b0"
           },
           {
             "sourceUrl": "https://www.credit-agricole.fr/ca-paris/particulier/informations/relation-banque-client/gestion-epargne.html",
-            "sha256": "e2e9d1cb3985483bb47dc3e643494a955fb0a47e9995b129b2030374c3b4d73e"
+            "sha256": "1fe8103c94e0e866027de016b56e4915261d34aa66d59fda9cca31cc066aa410"
           },
           {
             "sourceUrl": "https://ca-paris.credit-agricole.fr/Reglementaire/Tarifs/2026/CADIF_tarif2026_PART/conditions_tarifaires_particuliers_caidf_04_2026.pdf",
@@ -3866,11 +3845,11 @@
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-            "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+            "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/fr/trading/recurring-investments.php",
-            "sha256": "a1052c501855e51f9093b5bc993d7193efee6935e50b552fe67ea21f4a497429"
+            "sha256": "5cb7ec523663ca42230d964288c447748cf7d9c8aa4b0d7d71d85a2c0f243b75"
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047475",
@@ -3882,7 +3861,7 @@
           },
           {
             "sourceUrl": "https://www.interactivebrokers.com/campus/glossary-terms/dollar-cost-averaging-dca/",
-            "sha256": "0b9275e789a629bebc8c48d70e5d0f6016719cd7c5510efe75ec20d2578649f8"
+            "sha256": "8afb83e9cb65f853428e2b339a530c0fb10a42edc5c7e7a54f5e8ef1d8fe0425"
           }
         ],
         "candidates": [
@@ -3901,7 +3880,7 @@
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-            "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+            "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/663047241",
@@ -3921,7 +3900,7 @@
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php",
-            "sha256": "64d4f0815c7ab0fc225adefce18c8cec8011643f03ab426cdd638956f4530f27"
+            "sha256": "e0b5a0cb4036d47c18ebc4de0c4396d935fec9f7fd6f389eb5acf1e6e4e509c7"
           },
           {
             "sourceUrl": "https://www.interactivebrokers.ie/lib/cstools/faq/#/content/749793090",
@@ -3938,54 +3917,39 @@
           {
             "sourceUrl": "https://assets.traderepublic.com/assets/files/CA_FR-en-fr.pdf",
             "sha256": "cf0e28c871d43507aa603660a7773a2450d0ec40d8ebeb35226ccd4754bd690d"
-          },
-          {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true",
-            "sha256": "473b31417c13b6d2195534cf5cfefdc861b7028835ad07e6edb014e17edc8a73"
-          },
-          {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/414?web_view=true",
-            "sha256": "685f1da7455fe0d7dfcfacfcc45a3f61050f9230810d3a475d36044c2bb56052"
-          },
-          {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/319?web_view=true",
-            "sha256": "d7bf48554fba90fb6a1174b783c6b3931dd672acb83168637e5e62a1ba51cf59"
           }
         ],
         "candidates": [],
-        "errors": []
+        "errors": [
+          "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true: https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true",
+          "https://support.traderepublic.com/fr-fr/414?web_view=true: https://support.traderepublic.com/fr-fr/414?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/414?web_view=true",
+          "https://support.traderepublic.com/fr-fr/319?web_view=true: https://support.traderepublic.com/fr-fr/319?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/319?web_view=true"
+        ]
       },
       "tr:profile:garde": {
         "hubs": [
           {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
-            "sha256": "5bf112e7f5bd3cd54dcd5c404f30fe23d3990698310234c450f5fb0917720e4d"
-          },
-          {
             "sourceUrl": "https://assets.traderepublic.com/assets/files/CA_FR-en-fr.pdf",
             "sha256": "cf0e28c871d43507aa603660a7773a2450d0ec40d8ebeb35226ccd4754bd690d"
-          },
-          {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true",
-            "sha256": "473b31417c13b6d2195534cf5cfefdc861b7028835ad07e6edb014e17edc8a73"
           }
         ],
         "candidates": [],
-        "errors": []
+        "errors": [
+          "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
+          "https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true: https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/719-How-expensive-is-it-to-open-a-securities-account?web_view=true"
+        ]
       },
       "tr:profile:pme": {
         "hubs": [
           {
-            "sourceUrl": "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true",
-            "sha256": "5bf112e7f5bd3cd54dcd5c404f30fe23d3990698310234c450f5fb0917720e4d"
-          },
-          {
             "sourceUrl": "https://assets.traderepublic.com/assets/files/CA_FR-en-fr.pdf",
             "sha256": "cf0e28c871d43507aa603660a7773a2450d0ec40d8ebeb35226ccd4754bd690d"
           }
         ],
         "candidates": [],
-        "errors": []
+        "errors": [
+          "https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true: Trade Republic article heading absent or ambiguous: https://support.traderepublic.com/fr-fr/ec74b91a-a9a7-4e80-b520-dd389dfbc68f?web_view=true"
+        ]
       }
     }
   },
