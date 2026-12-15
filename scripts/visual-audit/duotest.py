@@ -2,7 +2,7 @@ from export import *
 from pathlib import Path
 async def duo(b,url,w):
  p=await b.new_page(viewport=dict(width=w,height=900))
- await freeze(p)
+ if not url.startswith('https'):await freeze(p)
  p.set_default_timeout(30000)
  k=f'4-or-colgate-{w}'
  try:
@@ -23,6 +23,8 @@ async def duo(b,url,w):
     if await target.count() or not await more.count():break
     await more.evaluate('e=>e.click()')
    await target.evaluate('e=>e.click()')
+  await p.locator('#secondary-select [data-option][data-value="2023"]').evaluate("e=>e.click()")
+  await p.wait_for_timeout(500)
   await p.get_by_role('button',name=re.compile('Générer')).first.click()
   await p.wait_for_timeout(800)
   for n in ['Aperçu','Image']:
