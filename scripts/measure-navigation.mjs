@@ -1,9 +1,6 @@
 import { chromium, webkit } from 'playwright'
-import { createServer } from 'node:http'
-import { readFileSync, appendFileSync, existsSync } from 'node:fs'
-import { gzipSync } from 'node:zlib'
-import { createHash } from 'node:crypto'
-import { extname } from 'node:path'
+import { appendFileSync } from 'node:fs'
+import { serveNavigation } from './navigation-server.mjs'
 import { TOOLS } from '../src/tools.js'
 
 const base = '/shinny-potato'
@@ -11,40 +8,16 @@ const review = '/donnees-a-revoir'
 const budget = '/le-budget-de'
 const routes = ['/',review,budget,'/?vue=ensemble','/?vue=recherche','/tweet-midi',
   ...TOOLS.map(t=>t.to).filter(path=>![budget,review].includes(path))]
-const cache = new Map()
-const mime = {js:'text/javascript',css:'text/css',json:'application/json',html:'text/html',svg:'image/svg+xml',woff2:'font/woff2'}
-function asset(path) {
-  if (!cache.has(path)) {
-    const raw = readFileSync('dist/'+path)
-    const ext = extname(path).slice(1)
-    const body = ['js','json','css','svg','html'].includes(ext) ? gzipSync(raw) : raw
-    cache.set(path,{body,headers:{
-      'Content-Type':mime[ext] || 'image/'+ext,
-      'Cache-Control':'max-age=600',
-      ETag:'"'+createHash('sha256').update(raw).digest('hex')+'"',
-      ...(body===raw?{}:{'Content-Encoding':'gzip'})
-    }})
-  }
-  return cache.get(path)
-}
 async function run(engine,width) {
-  let requests = []
-  const server = createServer((req,res)=>{
-    let path = new URL(req.url,'http://localhost').pathname.slice(base.length+1)
-    if (!extname(path)) path='index.html'
-    if (!existsSync('dist/'+path)) return res.writeHead(404).end()
-    const {body,headers}=asset(path)
-    const hit = req.headers['if-none-match']===headers.ETag
-    requests.push([path, hit?304:200, hit?0:body.length])
-    res.writeHead(hit?304:200,headers).end(hit?undefined:body)
-  })
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  const origin='http://127.0.0.1:'+server.address().port+base
-  const browser=await engine.launch()
+  const {origin, requests, server} = await serveNavigation()
+  const persistent=process.env.PERSISTENT==='1'
+  const browser=persistent?null:await engine.launch()
   try {
     for(const route of routes.slice(0,Number(process.env.LIMIT)||routes.length)){
       for(let i=0;i<Number(process.env.SERIES||5);i++){
-        const page=await browser.newPage({viewport:{width,height:width===390?844:900},locale:'fr-FR',timezoneId:'Europe/Paris'})
+        const options={viewport:{width,height:width===390?844:900},locale:'fr-FR',timezoneId:'Europe/Paris'}
+        const context=persistent?await engine.launchPersistentContext('',options):await browser.newContext(options)
+        const page=await context.newPage()
         page.setDefaultTimeout(15000)
         await page.addInitScript(()=>{
           const NativeDate = Date
@@ -58,7 +31,7 @@ async function run(engine,width) {
             ? fetchLocal(url,options) : Promise.resolve(new Response('{}',{status:503}))
         })
         async function sample(mode,path,start){
-          requests=[]
+          requests.length=0
           await page.evaluate(()=>performance.clearResourceTimings())
           const before=await page.evaluate(()=>performance.now())
           await start()
@@ -75,7 +48,7 @@ async function run(engine,width) {
               new URL(e.name).pathname.slice(15),e.initiatorType,Math.round(e.startTime-offset),e.decodedBodySize,e.encodedBodySize,e.transferSize
             ])
           }),offset)
-          appendFileSync(process.argv[2],JSON.stringify({engine:engine.name(),version:browser.version(),width,route,path,i,mode,ready,...data,requests})+'\n')
+          appendFileSync(process.argv[2],JSON.stringify({engine:engine.name(),persistent,version:context.browser()?.version(),width,route,path,i,mode,ready,...data,requests})+'\n')
         }
         try {
           await sample('cold',route,()=>page.goto(origin+route,{waitUntil:'commit'}))
@@ -90,10 +63,10 @@ async function run(engine,width) {
             }
           }
         } catch(e){ console.error(engine.name(),width,route,i,e.message.slice(0,170)) }
-        await page.close()
+        await context.close()
       }
       console.log(engine.name(),width,route)
     }
-  } finally {await browser.close();server.close()}
+  } finally {await browser?.close();server.close()}
 }
-await Promise.all([chromium,webkit].flatMap(engine=>[1440,390].map(width=>run(engine,width))))
+await Promise.all((process.env.PERSISTENT==='1'?[webkit]:[chromium,webkit]).flatMap(engine=>[1440,390].map(width=>run(engine,width))))
