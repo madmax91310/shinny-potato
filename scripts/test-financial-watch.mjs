@@ -71,3 +71,22 @@ assert.deepEqual(cycles("- cron: '40 6 2,4,8 * *'\n- cron: '40 6 14,18,22,26,30 
   .map(s=>s.slot.slice(0,10)),['2027-01-08','2027-01-04','2027-01-02','2026-12-30'])
 assert.equal(unknownReason('source-conflict'),'preuve insuffisante')
 assert.equal(cycles(daily,series,at('2027-01-01T10:00'),at('2026-12-31T12:00')).length,1)
+
+import {rollingCycles,metrics,score} from './financial-watch.mjs'
+const now=at('2026-12-15T11:00')
+const history=rollingCycles('update-scpi',"- cron: '32 4 * * *'",[
+  {...run(10,'2026-12-13T21:00'),conclusion:'success',run_attempt:2},
+  {...run(11,'2026-12-14T05:00'),conclusion:'success',run_attempt:1,updated_at:'2026-12-14T05:10Z'},
+  run(12,'2026-12-14T05:11'),run(13,'2026-12-15T05:00','workflow_dispatch')
+],now,true)
+assert.equal(history[2].slot,'2026-12-13T07:20:00.000Z')
+assert.equal(history[1].slot,'2026-12-14T04:32:00.000Z')
+const windows=metrics({scpi:history,missing:null},now)
+assert.deepEqual(windows[30].unavailable,['missing'])
+assert.equal(windows[30].observed.expected,30)
+assert.deepEqual(windows[7].observed,{status:'observé',expected:7,started:2,missing:5,
+  unknown:0,pending:0,late:1,cancelled:0,skipped:0,firstSuccess:1,rerunSuccess:1,finishedWithin2h:1})
+assert.equal(score([]).status,'non observé')
+assert.equal(score(null).status,'historique inaccessible')
+assert.equal(score(rollingCycles('x',daily,[],now,false)).unknown,30)
+assert.equal(score(rollingCycles('x',daily,[],now,true)).missing,30)
