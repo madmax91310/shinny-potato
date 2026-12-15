@@ -1,4 +1,5 @@
 """Serialize metadata requests per host and stop on explicit source refusals."""
+from email.utils import parsedate_to_datetime
 import threading
 import time
 import urllib.error
@@ -24,7 +25,15 @@ class MetadataTransport:
                 state['failures']=0
                 return result
             except urllib.error.HTTPError as error:
-                if error.code in (403,429):state.update(blockedUntil=self.clock()+self.cooldown,code=f'HTTP {error.code}')
+                value=(error.headers or {}).get('Retry-After','').strip()
+                try:
+                    seconds=int(value) if value.isascii() and value.isdigit() else parsedate_to_datetime(value).timestamp()-time.time()
+                except (TypeError, ValueError, OverflowError, OSError):
+                    seconds=0
+                # A deferred server must not be queried early for the next ISIN.
+                if seconds>0 and error.code in (403,408,429,500,502,503,504):
+                    state.update(blockedUntil=self.clock()+max(seconds,self.cooldown),code=f'HTTP {error.code}')
+                elif error.code in (403,429):state.update(blockedUntil=self.clock()+self.cooldown,code=f'HTTP {error.code}')
                 elif 500<=error.code<600:
                     state['failures']+=1
                     if state['failures']>=3:state.update(blockedUntil=self.clock()+self.cooldown,code=f'HTTP {error.code}')
