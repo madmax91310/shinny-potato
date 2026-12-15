@@ -135,6 +135,8 @@ jobs:
           retention-days: 35
           if-no-files-found: error
       - name: Qualify the six failed Radar sources (read-only)
+        # Independent evidence is still required if the BDF check failed.
+        if: ${{ !cancelled() }}
         run: node scripts/check-radar-source-recovery.mjs "$RUNNER_TEMP/radar-source-recovery"
       - uses: actions/upload-artifact@v7.0.1
         if: always()

@@ -1,3 +1,4 @@
+import abtc from './fixtures/abtc-calendar-20261215.json' with {type:'json'}
 import {checkDatedLevel} from './check-dated-level.mjs'
 import assert from 'node:assert/strict'
 import {ASSETS,ASSET_ORDER} from '../src/data/market-history.js'
@@ -10,14 +11,14 @@ import FX from '../src/data/monthly-fx.json' with {type:'json'}
 const id='etfCH0454664001Nav',a=ASSETS[id]
 assert(a&&ASSET_ORDER.includes(id));assert.equal(a.isin,'CH0454664001');assert.equal(a.currency,'EUR')
 assert.equal(a.historyConvention,'fund-nav-total-return');assert(!a.ticker&&!a.mic)
-for(const year of [2024,2025]){
+for(const year of Object.keys(abtc.years).map(Number)){
  const start=`${year-1}-12`,end=`${year}-12`
  assert(qualifyHistoryWindow(a,start,end).qualified)
- const official=year===2024?114.17:-4.71
+ const official=abtc.years[year]
  const expected=((1+official/100)*FX.months[start].rates.USD/FX.months[end].rates.USD-1)*100
  assert(Math.abs(periodReturn(a,start,end)-expected)<.006)
  assert(Math.abs(getAnnualReturns(id,year)[0].pct-periodReturn(a,start,end))<1e-9)
- assert(RANKING_ASSETS[id]);assert(!qualifyHistoryWindow(ASSETS.etfCH0454664001,start,end).qualified,'Original quotation remains refused')
+ assert(RANKING_ASSETS[id]);if(year===2024||year===2025)assert(!qualifyHistoryWindow(ASSETS.etfCH0454664001,start,end).qualified,'Original quotation remains refused')
 }
 assert(!qualifyHistoryWindow(a,'2019-02','2020-12').qualified,'No month before qualified history')
 for(const mode of ['lump','dca']){

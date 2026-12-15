@@ -19,26 +19,26 @@ export default function App() {
   const [sourceOpen,setSourceOpen] = useState(false), [filtersOpen,setFiltersOpen]=useState(false), [calendarOpen,setCalendarOpen]=useState(false), [coverageOpen,setCoverageOpen]=useState(false)
   const [view, setView] = useState(subject ? 'history' : 'selection')
   const [feed, setFeed] = useState(null), [error, setError] = useState(''), [loading, setLoading] = useState(true)
-  const refreshSequence = useRef(0)
+  const { current: requests } = useRef({ sequence: 0 })
   const [family, setFamily] = useState('all'), [topic, setTopic] = useState('all'), [mode, setMode] = useState('all'), [search, setSearch] = useState(''), [read, setRead] = useState(readIds), [message, setMessage] = useState('')
   const refresh = useCallback(async (signal) => {
-    const sequence = ++refreshSequence.current
+    const sequence = ++requests.sequence
     try {
       const next = await fetchRadar(signal)
-      if (signal?.aborted || sequence !== refreshSequence.current) return
+      if (signal?.aborted || sequence !== requests.sequence) return
       cacheSignalGroups(next.selection.ready.map(group=>group.readIds))
       setFeed(next); setError('')
     }
-    catch (e) { if (sequence === refreshSequence.current && e.name !== 'AbortError') setError(e.message) }
-    finally { if (sequence === refreshSequence.current && !signal?.aborted) setLoading(false) }
-  }, [])
+    catch (e) { if (sequence === requests.sequence && e.name !== 'AbortError') setError(e.message) }
+    finally { if (sequence === requests.sequence && !signal?.aborted) setLoading(false) }
+  }, [requests])
   useEffect(() => {
     const controller = new AbortController()
     const updateRead = () => {setRead(readIds());setTreatments(editorialTreatments())}
     refresh(controller.signal)
     window.addEventListener(EDITORIAL_EVENT,updateRead); window.addEventListener(READ_EVENT, updateRead); window.addEventListener('storage', updateRead)
-    return () => { ++refreshSequence.current; controller.abort(); window.removeEventListener(EDITORIAL_EVENT,updateRead); window.removeEventListener(READ_EVENT, updateRead); window.removeEventListener('storage', updateRead) }
-  }, [refresh])
+    return () => { ++requests.sequence; controller.abort(); window.removeEventListener(EDITORIAL_EVENT,updateRead); window.removeEventListener(READ_EVENT, updateRead); window.removeEventListener('storage', updateRead) }
+  }, [refresh, requests])
   useEffect(() => {
     if (!subject || !feed) return
     const frame=requestAnimationFrame(()=>{

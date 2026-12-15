@@ -1,0 +1,59 @@
+{
+  "isin": "CH0454664001",
+  "sourceCurrency": "USD",
+  "sources": [
+    {
+      "url": "https://api.secondary.21shares.com/api/product_details/ABTC",
+      "updatedAt": "2026-12-15T06:10:25.497Z",
+      "sha256": "86e0046e3931288d18c1b7305fad9f8e4e5041d3a7bb424225bba1c924adc70f"
+    },
+    {
+      "url": "https://api.secondary.21shares.com/api/product_valuation_history/ABTC",
+      "updatedAt": "2026-12-15T06:11:21.775Z",
+      "sha256": "bc8ffd78e284a1678ec862203157dd74117a719e4702dc9a0a4e489953956a7a"
+    },
+    {
+      "url": "https://api.secondary.21shares.com/api/product_performance_metrics/ABTC",
+      "updatedAt": "2026-12-15T06:11:21.879Z",
+      "sha256": "e3de814dcee8c8394f427b0b009cb89b23891ddab15d47571752c830d54a6e0f"
+    }
+  ],
+  "years": {
+    "2020": 277.83,
+    "2021": 65.01,
+    "2022": -65.41,
+    "2023": 151.84,
+    "2024": 114.16,
+    "2025": -4.71
+  },
+  "endpoints": [
+    {
+      "date": "2019-12-30",
+      "nav": 2.67
+    },
+    {
+      "date": "2020-12-30",
+      "nav": 10.088
+    },
+    {
+      "date": "2021-12-30",
+      "nav": 16.646
+    },
+    {
+      "date": "2022-12-30",
+      "nav": 5.758
+    },
+    {
+      "date": "2023-12-29",
+      "nav": 14.501
+    },
+    {
+      "date": "2024-12-30",
+      "nav": 31.056
+    },
+    {
+      "date": "2025-12-30",
+      "nav": 29.594
+    }
+  ]
+}
