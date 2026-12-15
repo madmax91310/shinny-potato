@@ -21,6 +21,16 @@ Aucune décision du script n'autorise une suppression.
 
 ## Résultat
 
+**Lot exclu des économies validées.** Le [contrôle GitHub](https://github.com/madmax91310/shinny-potato/actions/runs/49481171371/job/152324887053)
+échoue dans `test-remainder-nav-consumers.mjs:75`. Même échec sur les deux
+copies et sur `32a6387` avec le lot. Pour `etfCH0454664001Nav`, de décembre
+2019 à décembre 2020, le moteur retourne 245,8981786 % contre 245,9591755 %
+d'après les bornes archivées. L'écart dépasse la tolérance de 0,00001 point.
+Il existe déjà sur le témoin. Les onze autres scripts de cette étape passent
+localement. Conserver les preuves, faire qualifier cet écart séparément et
+rejouer le contrôle complet avant migration. Les 606 722 octets restaurés
+ne comptent pas dans le gain validé, qui reste nul.
+
 Au commit `12bd8d32828eedbd108365f0c73149d040d2cad3`, les 9 617 chemins
 totalisent 2 126 583 072 octets, dont 1 646 424 088 dans `reports/` (77,42 %).
 Le clone superficiel contient un commit, 670 arbres et 9 193 blobs distincts
@@ -64,8 +74,8 @@ Les deux démarrages incomplets (module bs4 absent, Vite encore indisponible)
 ont nécessité les contraintes Python du workflow réglementaire et une attente
 HTTP avant Chromium. Les 84 parcours par copie et les contrôles D4 ont réussi.
 Les exports sont identiques. Deux captures d’interface diffèrent sur le bord
-du bouton d’agrandissement, sans cause certaine. Le gain vérifié porte uniquement
-sur la taille de l’arbre de travail simulé.
+du bouton d’agrandissement, sans cause certaine. La différence de taille concerne
+uniquement l’arbre de travail simulé.
 
 ## Reprise locale
 
