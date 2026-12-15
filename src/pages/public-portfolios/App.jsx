@@ -1,6 +1,6 @@
 import { Field, Check } from "./fields.jsx";
 import ChoicePicker from "../../design-system/ChoicePicker.jsx";
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useEffectEvent, useRef, lazy, Suspense } from "react";
 import PageHeader from "../../design-system/PageHeader";
 import { copyPublicationText } from "../../design-system/publicationActions.js";
 import { PLATFORMS, STATUSES, NATURES } from "./data.js";
@@ -106,9 +106,11 @@ export default function App() {
     [history, setHistory] = useState(null),
     [pubDate, setPubDate] = useState(today),
     [postUrl, setPostUrl] = useState("");
-  useEffect(() => {
+  // Only refresh on mount. Editing a record must never trigger a new fetch.
+  const refreshOnMount = useEffectEvent(() => {
     if (!db.error) void refreshAll();
-  }, []);
+  });
+  useEffect(() => { refreshOnMount(); }, []);
   async function refreshAll() {
     if (
       s ||

@@ -110,3 +110,21 @@ assert.equal(new Set(calls.filter(url=>Object.hasOwn(backlog,url))).size,2,'Unre
 assert.deepEqual(replay.state.documents[bad.url],congested.documents[bad.url],'A targeted recovery does not certify the unattempted archive')
 assert.equal(replay.sources.find(s=>s.id===source.id).checkedAt,earlier,'Document recovery must not invent a new listing check')
 console.log('BDF congested queue: latest two real documents recovered before eight older failures, two background attempts retained, old contradiction unattempted and not certified.')
+
+// A denied listing is a failed qualification with a usable diagnostic.
+// No document was checked, and a 403 must not trigger a retry.
+{
+ const {spawnSync}=await import('node:child_process')
+ const {tmpdir}=await import('node:os')
+ const {join}=await import('node:path')
+ const out=fs.mkdtempSync(join(tmpdir(),'bdf-denied-'))
+ try{
+  const stub='globalThis.fetch=async()=>new Response(null,{status:403})'
+  const child=spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(stub),'scripts/check-radar-bdf-debt.mjs',out])
+  assert.equal(child.status,1)
+  const report=JSON.parse(fs.readFileSync(join(out,'report.json')))
+  assert.equal(report.status,'failed')
+  assert.deepEqual(report.requests,[{url:source.url,stage:'listing.html',attempts:1,httpStatus:403}])
+  assert.deepEqual(report.sourceChecks,[])
+ }finally{fs.rmSync(out,{recursive:true,force:true})}
+}

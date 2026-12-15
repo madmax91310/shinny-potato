@@ -2,7 +2,7 @@ export function notifyPublication(message, kind = 'success') {
   window.dispatchEvent(new CustomEvent('publication-feedback', { detail: { message, kind } }))
 }
 
-export async function copyPublicationText(text) {
+export async function copyPublicationText(text, signal) {
   let copied = false
   if (navigator.clipboard?.writeText) {
     let timer
@@ -15,6 +15,8 @@ export async function copyPublicationText(text) {
     } catch { /* Try the browser fallback below. */ }
     finally { clearTimeout(timer) }
   }
+  // Never run the fallback or confirm a superseded draft.
+  signal?.throwIfAborted()
   if (!copied) {
     const previous = document.activeElement
     const selection = typeof previous?.selectionStart === 'number' ? [previous.selectionStart, previous.selectionEnd] : null

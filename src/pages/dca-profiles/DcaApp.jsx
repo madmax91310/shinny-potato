@@ -1,3 +1,4 @@
+import useCopyRequest from '../../design-system/useCopyRequest.js'
 import { publicationBasis, changedFields } from './review.js'
 import { newSubscriberProfile, subscriberId, subscriberSignature, saveSubscriberProfile } from './subscriber-profiles.js'
 import { validManualIdentity } from './placements.js'
@@ -63,14 +64,15 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
    localStorage.setItem(draftKey,JSON.stringify({profile,draft,field,draftEdited:draftEdited.current,reviewed:draftEdited.current?reviewed:null,subscriberSession}))
    if(initial.error)setDraftError('L’ancien brouillon est conservé à part. Le nouveau brouillon est enregistré automatiquement.')
   }catch{setFeedback('Le brouillon ne peut pas être enregistré sur cet appareil.')}
- },[profile,draft,field,initial.error,subscriberSession,reviewed])
+ },[profile,draft,field,initial.error,initial.damagedDraft,subscriberSession,reviewed])
  const records=useSelectedRecords(profile.lines.map(line=>line.asset),exposureRecords)
  const a=analyzeProfile(profile)
  const total=profile.lines.reduce((sum,line)=>sum+(Number.isFinite(line.weight)?line.weight:0),0)
  const totalHint=total<100?`Il manque ${pct(100-total)} dans l’allocation.`:`${pct(total-100)} en trop dans l’allocation.`
  const reason=!records.ready?(records.error?'Les expositions n’ont pas pu être chargées.':'Chargement des expositions…'):a.errors.map(error=>error.includes('totaliser 100')?totalHint:error).join(' ')
  const image=useImageExport(profile,field,!reason)
- const refreshImage=useCallback(()=>{setProfile(current=>({...current,approved:false}));image.retry()},[image.retry])
+ const {retry}=image
+ const refreshImage=useCallback(()=>{setProfile(current=>({...current,approved:false}));retry()},[retry])
  const filtered=filterProfiles(profiles,filters,used)
  const setFilter=(key,value)=>setFilters({...filters,[key]:value})
  function update(next){setSaveFeedback('');setProfile({...next,approved:false});if(!draftEdited.current){const text=buildTweetText(next);if(text)setDraft(text)}setFeedback('')}
@@ -116,7 +118,12 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
    subscriberSaved(record);setSaveFeedback('Profil sauvegardé. Retrouve-le dans « Profils sauvegardés ».')
   }catch(error){setSaveFeedback(error.message||'Sauvegarde impossible. Ton profil reste ouvert.')}
  }
- async function copy(){if(changes.length||a.errors.length)return;try{await copyPublicationText(draft);setFeedback('Texte copié.')}catch{setFeedback('Copie impossible. Sélectionne le texte.')}}
+ const beginCopy=useCopyRequest(profile,draft)
+ async function copy(){
+  if(changes.length||a.errors.length)return
+  const signal=beginCopy()
+  try{await copyPublicationText(draft,signal);if(!signal.aborted)setFeedback('Texte copié.')}
+  catch{if(!signal.aborted)setFeedback('Copie impossible. Sélectionne le texte.')}}
  return <div className="dca-profiles-scope dca-simple">
  <PageHeader title={subscriberMode?"Profils sauvegardés":"Le DCA d’un abonné"} subtitle={subscriberMode?"Enregistre les profils reçus et retrouve-les pour préparer leur publication.":"Choisis un profil ou saisis une participation, puis récupère le texte et l’image."}/>
  {draftError&&<p role="alert">{draftError}</p>}
