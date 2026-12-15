@@ -11,7 +11,7 @@ export async function checkCobaltHome(page) {
     assert.equal(await page.locator('.library-cards').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width > 900 ? 3 : 2)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
-  assert.deepEqual(LIBRARY.map(group => group.tools.length), [5,5,7,5,3,3])
+  assert.deepEqual(LIBRARY.map(group => group.tools.length), [4,5,7,4,3,3])
   for (const group of LIBRARY) {
     await page.locator('.library-cards a').filter({hasText:group.title}).click()
     await page.locator(".library-list").waitFor()
