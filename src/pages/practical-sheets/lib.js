@@ -177,3 +177,15 @@ export function buildTweet(sheet) {
  const blocks=practicalTweetBlocks(sheet,editorial)
  return [editorial.hook+' 👇','🔖 Sauvegarde ce tweet',...blocks,PRACTICAL_EXAMPLES[sheet.id],editorial.closing,...sheet.notes].filter(Boolean).join('\n\n')
 }
+
+
+// Only consider the sources retained by the selected sheet.
+export function publicationIssues(sources) {
+ return sources.flatMap(source=>{
+  const blocked=!source.url || !source.checkedAt
+  const reason=blocked ? [!source.url && 'source manquante', !source.checkedAt && 'date inconnue'].filter(Boolean).join(', ')
+   : source.status==='error' ? 'dernier contrôle en échec, observation conservée'
+   : source.reviewRequired ? 'source modifiée, explication à vérifier' : ''
+  return reason ? [{source,blocked,reason}] : []
+ })
+}

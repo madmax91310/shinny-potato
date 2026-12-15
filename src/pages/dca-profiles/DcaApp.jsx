@@ -180,7 +180,7 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
    <section className="dca-simple-card dca-text-card">
-    <label htmlFor="dca-draft">Texte prêt à publier</label><textarea id="dca-draft" value={draft} onChange={e=>{if(!draftEdited.current)setReviewed(basis);draftEdited.current=e.target.value!==buildTweetText(profile);setFeedback('');setDraft(e.target.value);setProfile({...profile,approved:false})}}/>
+    <label htmlFor="dca-draft">Texte à relire</label><textarea id="dca-draft" value={draft} onChange={e=>{if(!draftEdited.current)setReviewed(basis);draftEdited.current=e.target.value!==buildTweetText(profile);setFeedback('');setDraft(e.target.value);setProfile({...profile,approved:false})}}/>
     {changes.length>0&&<div className="dca-review" role="alert">
      <p>Ton texte est conservé. À vérifier avant copie : {changes.join(', ')}.</p>
      <Button variant="secondary" disabled={!!a.errors.length||!draft.trim()} onClick={()=>{setReviewed(basis);setFeedback('Relecture confirmée.')}}>J’ai vérifié le texte</Button>
