@@ -27,6 +27,13 @@ try {
   assert.deepEqual(requested, new Set([...initialFiles, ...homeFiles]), 'Home fetched unrelated deferred code')
   await page.getByRole('heading', { name: 'Planning' }).waitFor()
 
+  for (const retired of ['flux-etf', 'portefeuilles-publics']) {
+    await page.goto(`${base}/${retired}`)
+    await page.waitForURL(`${base}/`)
+    await page.getByRole('heading', { name: 'Planning' }).waitFor()
+    assert.equal(await page.locator(`a[href$="/${retired}"]`).count(), 0)
+  }
+
   // Hold a tool's JS to prove that Suspense leaves the shell visible and usable.
   let release
   let requestedTool
