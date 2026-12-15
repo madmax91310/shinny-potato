@@ -72,9 +72,9 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     ? 'Identité, frais ou structure à confirmer auprès de l’émetteur.'
     : !recent(d.checkedAt,now,93) ? 'Actualisez les caractéristiques auprès de l’émetteur.'
     : !place?.sourced || !recent(place.checkedAt,now,93) ? 'Choisissez une cotation vérifiée depuis moins de 94 jours.' : ''
-  if (blocked) return {blocked}
+  if (blocked) return {blocked, blockField:blocked.startsWith('Choisissez') ? 'Cotation' : 'Caractéristiques'}
   if (Number(e.ter.replace(/[%\s]/g,'').replace(',','.'))!==d.fee || d.fee<0)
-    return {blocked:'Les frais ne concordent pas avec la preuve de la part.'}
+    return {blockField:'Frais', blocked:'Les frais ne concordent pas avec la preuve de la part.'}
   const rank=ranking(d.holdings,d.structure,now,d.sourced)
   const scope=rank?.basis==='index'?'de l’indice':'du fonds'
   const type=rank?.companies?'entreprises':e.category==='Multi-actifs'?'fonds sous-jacents':e.category==='Obligataires'?'lignes obligataires':'lignes'
@@ -116,13 +116,13 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   const currency=series?.currency || e.shareCurrency
   let period=d.periods?.[currency]
   if (!period?.method || !Array.isArray(period.values) || period.values.length!==3 || !period.values.some(Number.isFinite) || period.values.some(v=>v!=null && (!Number.isFinite(v) || v < -100)) || period.currency!==currency || period.checkedAt<period.asOf || !recent(period.asOf,now,62) || !recent(period.checkedAt,now,62))
-    return {blocked:'Rendements de la part indisponibles ou périmés en '+currency+'. Vérifiez la source avant publication.'}
+    return {blockField:'Rendements', periodDate:period?.checkedAt, blocked:'Rendements de la part indisponibles ou périmés en '+currency+'. Vérifiez la source avant publication.'}
   const unavailable=period.values.map((value,i)=>{
     const end=new Date(period.asOf)
     const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1-[1,3,12][i],0))
     return !Number.isFinite(value) || Boolean(launch && Date.parse(launch)>start.getTime())
   })
-  if(unavailable.every(Boolean)) return {blocked:'Aucune durée vérifiable depuis la création de cette part.'}
+  if(unavailable.every(Boolean)) return {blockField:'Rendements', periodDate:period.checkedAt, blocked:'Aucune durée vérifiable depuis la création de cette part.'}
   period={...period,values:period.values.map((value,i)=>unavailable[i]?null:value)}
   const missing=['1 mois','3 mois','1 an'].flatMap((label,i)=>{
     if (Number.isFinite(period.values[i])) return []

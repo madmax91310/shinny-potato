@@ -1,5 +1,7 @@
 import { BROKER_TARIFFS } from '../../data/broker-tariffs.js'
 
+import snapshot from '../../data/automated-broker-tariffs.json' with {type:'json'}
+
 const names = {
   fortuneo: ['Fortuneo', 'FORTUNEO', 'Starter'],
   saxo: ['Saxo', 'SAXO BANQUE', 'Classic'],
@@ -46,9 +48,13 @@ function frenchFee(id, v, fields) {
   }
 }
 
-function details(id, o, today, blocks) {
+function details(id, o, today, blocks, checks) {
   const name = names[id][0]
   const p = o?.profile ?? {}, fields = o?.fields ?? {}, v = o?.values
+  function block(source, reason) {
+    blocks.push(name + " — " + reason)
+    checks.push({blocked:true, output:'Texte', field:name, reason, date:source?.checkedAt <= today ? source.checkedAt : null, url:source?.sourceUrl})
+  }
   const current = r => fresh(r, today)
   const confirmed = r => current(r) && r.available === true
   // The text templates apply only to the terms explicitly confirmed for this offer.
@@ -58,17 +64,17 @@ function details(id, o, today, blocks) {
       && [record.sha256, record.clauseSha256].every(hash => /^[a-f0-9]{64}$/.test(hash))
       && Object.entries(values).every(([k,v]) => record.values?.[k] === v)
   }
-  if (!proof('cap',{rate:.5})) blocks.push(name + ' — plafond PEA et exécution dématérialisée non reconfirmés')
-  if (id === 'bourso' && !proof('minimum',{pea:100,cto:20})) blocks.push(name + ' — minimums d’achat PEA et CTO non reconfirmés')
-  if (id === 'xtb' && !proof('inactivity',{monthly:10,tradingDays:365,depositDays:90})) blocks.push(name + ' — frais et exceptions d’inactivité non reconfirmés')
+  if (!proof('cap',{rate:.5})) block(o?.duel?.cap, 'plafond PEA et exécution dématérialisée non reconfirmés')
+  if (id === 'bourso' && !proof('minimum',{pea:100,cto:20})) block(o?.duel?.minimum, 'minimums d’achat PEA et CTO non reconfirmés')
+  if (id === 'xtb' && !proof('inactivity',{monthly:10,tradingDays:365,depositDays:90})) block(o?.duel?.inactivity, 'frais et exceptions d’inactivité non reconfirmés')
   const row = {}
-  if (!confirmed(p.pea)) blocks.push(name + ' — accès au PEA non documenté à jour')
+  if (!confirmed(p.pea)) block(p.pea, 'accès au PEA non documenté à jour')
   else row.accounts = ['CTO', 'PEA', confirmed(p.pme) && 'PEA-PME', confirmed(p.jeune) && 'PEA Jeune'].filter(Boolean).join(', ') + '.'
-  if (!current(o)) blocks.push(name + ' — barème non vérifié depuis le ' + (o?.checkedAt ?? 'dernier contrôle'))
+  if (!current(o)) block(o, 'barème non vérifié depuis le ' + (o?.checkedAt ?? 'dernier contrôle'))
   const direct = fields.directPrice
-  if (id === 'tr' && !current(direct)) blocks.push(name + ' — frais Direct Price non vérifiés à jour')
+  if (id === 'tr' && !current(direct)) block(direct, 'frais Direct Price non vérifiés à jour')
   if (!valid(v, ...rateKeys[id]) || (id === 'tr' && !valid(direct?.values, 'fee'))) {
-    blocks.push(name + ' — tarif ou frais de place incomplets')
+    block(o, 'tarif ou frais de place incomplets')
   } else row.paris = frenchFee(id, v, fields)
   if (confirmed(p.ifu)) row.tax = ({
     tr: 'Fourni pour l’offre française après migration du compte.',
@@ -119,11 +125,11 @@ function details(id, o, today, blocks) {
   return row
 }
 
-export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Paris'}).format(new Date())) {
+export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Paris'}).format(new Date()), failures = snapshot.profileCollection?.failures) {
   if (ids.length !== 2 || ids[0] === ids[1] || !ids.every(id => Object.hasOwn(names,id)))
     return {text:'', blocks:['Sélectionnez deux courtiers distincts.'], omitted:[]}
-  const blocks = [], omitted = []
-  const rows = ids.map(id => details(id, observations[id], today, blocks))
+  const blocks = [], omitted = [], checks = []
+  const rows = ids.map(id => details(id, observations[id], today, blocks, checks))
   // TR ne documente ici que le CTO, IBKR uniquement le PEA.
   if (ids.includes('tr') && ids.includes('ibkr')) rows.forEach(row => delete row.custody)
   const [a,b] = ids.map(id => names[id][0])
@@ -140,6 +146,17 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
       : label
     const lines = ids.map((id,i) => {
       const [name,,formula] = names[id]
+      const profile = observations[id]?.profile
+      const used = {plan:['dca'], tax:['ifu'], accounts:['pea','pme','jeune']}[field] ?? []
+      for (const key of used) {
+        const entry = profile?.[key]
+        if (key === 'pme' && !rows[i].accounts.includes('PEA-PME')) continue
+        if (key === 'jeune' && !rows[i].accounts.includes('PEA Jeune')) continue
+        if (!failures?.[id+':profile:'+key]) continue
+        const label = {dca:'plan programmé',ifu:'IFU',pea:'PEA',pme:'PEA-PME',jeune:'PEA Jeune'}[key]
+        checks.push({output:'Texte', field:name+' · '+label, reason:'Dernière collecte en échec, ancienne observation conservée',
+          date:entry.checkedAt, url:entry.sourceUrl, line:rows[i][field]})
+      }
       const mention = formula && ['paris','us'].includes(field) ? ` (${formula})` : ''
       return `${markers[i]} ${name}${mention} — ${rows[i][field]}`
     })
@@ -163,5 +180,5 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
     ids.includes('xtb') && '🤝 Je suis affilié à XTB. Ce comparatif est réalisé de ma propre initiative, sans rémunération pour ce post ni lien affilié.',
     `💬 Vous êtes chez ${a} ou ${b} ? ${question}`,
   ].filter(Boolean).join('\n\n')
-  return {text, blocks, omitted}
+  return {text, blocks, omitted, checks}
 }
