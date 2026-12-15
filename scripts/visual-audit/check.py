@@ -5,7 +5,7 @@ base=os.getenv('BASE','http://127.0.0.1:8765/shinny-potato/')
 routes.append('tweet-midi')
 async def freeze(p):
  await p.clock.set_fixed_time('2026-12-15T11:00:00Z')
- await p.add_init_script('let auditSeed=7351;Math.random=()=>((auditSeed=Math.imul(1664525,auditSeed)+1013904223>>>0)/4294967296)')
+ await p.add_init_script('let auditSeed=7351;Math.random=()=>window.fixedLexique?0.364:((auditSeed=Math.imul(1664525,auditSeed)+1013904223>>>0)/4294967296)')
 async def info(p,k):
  d=await p.evaluate("""()=>[document.documentElement.scrollWidth,Array.from(document.querySelectorAll('button,a[download],summary')).filter(e=>e.offsetWidth).map(e=>(e.disabled?'!':'')+(e.innerText||e.ariaLabel||e.title||'').trim().slice(0,55)),Array.from(document.querySelectorAll('input,select,textarea')).filter(e=>e.offsetWidth).map(e=>[e.type,e.value.slice(0,45)]),document.body.innerText.slice(-2500)]""")
  open('info/'+k,'w').write(json.dumps(d,ensure_ascii=False))

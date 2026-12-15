@@ -6,6 +6,7 @@ async def test(b,i,w,tag='',acts=[],query='',nth=0):
   k=f'{i}-{tag or "base"}-{w}'
   p=await b.new_page(viewport=dict(width=w,height=900),permissions=['clipboard-write','clipboard-read'])
   await freeze(p)
+  if i==9:await p.add_init_script("window.fixedLexique=true")
   p.set_default_timeout(18000)
   if i==21 and tag.startswith('page'):await p.add_init_script("localStorage.setItem('el-public-portfolios-v1',"+json.dumps(open('fixture.json').read())+")")
   p.on('response',lambda r:print(k,r.status,r.url[:125]) if r.status>=400 else None)
@@ -36,7 +37,7 @@ async def test(b,i,w,tag='',acts=[],query='',nth=0):
     await act("^Image$")
     await p.wait_for_timeout(600)
    import base64,io
-   raw=await p.evaluate("""index=>{let e=document.querySelectorAll(".tb-tweet-image img")[index]||[...document.querySelectorAll('img,canvas')].find(x=>x.offsetWidth>150&&(x.naturalWidth||x.width)>=800);if(!e)return '';let c=document.createElement('canvas');c.width=e.naturalWidth||e.width;c.height=e.naturalHeight||e.height;c.getContext('2d').drawImage(e,0,0);return c.toDataURL()}""",nth)
+   raw=await p.evaluate("""index=>{let e=document.querySelectorAll(".pp-images canvas")[index]||document.querySelectorAll(".tb-tweet-image img")[index]||[...document.querySelectorAll('img,canvas')].find(x=>x.offsetWidth>150&&(x.naturalWidth||x.width)>=800);if(!e)return '';let c=document.createElement('canvas');c.width=e.naturalWidth||e.width;c.height=e.naturalHeight||e.height;c.getContext('2d').drawImage(e,0,0);return c.toDataURL()}""",nth)
    dl=p.locator('button:visible:enabled,a[download]:visible').filter(has_text=re.compile('Télécharger.*(image|PNG|aperçu)',re.I)).nth(nth)
    await dl.wait_for()
    await dl.evaluate("e=>e.scrollIntoView({block:'center'})")
