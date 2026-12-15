@@ -7,7 +7,7 @@ import pathlib
 import time
 import urllib.error
 import urllib.request
-from data_automation import UTC, number, reject, write_json_atomic
+from data_automation import stagger, retry_delay, UTC, number, reject, write_json_atomic
 from apply_etf_collection import apply_valid_shares as apply
 from collect_etf_pilot import source_date
 
@@ -39,10 +39,14 @@ def fetch_api(payload):
                 if len(body) > 6_000_000:
                     reject('Amundi response too large')
                 return json.loads(body, parse_constant=lambda x: reject('Invalid JSON number'))
-        except (urllib.error.URLError, TimeoutError):
+        except urllib.error.HTTPError as error:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(stagger(retry_delay(error, attempt, defer_long=True)))
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == 2:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(stagger(2 ** attempt))
 
 
 def published_date(value, now):

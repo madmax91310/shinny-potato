@@ -113,7 +113,8 @@ class AutomationTests(unittest.TestCase):
             return JsonResponse(b'{"ok": true}')
         self.assertEqual(get_json(BASE, opener, waits.append), {'ok': True})
         self.assertEqual(len(calls), 3)
-        self.assertEqual(waits, [1, 2])
+        self.assertEqual(len(waits), 2)
+        self.assertTrue(1 <= waits[0] <= 1.5 and 2 <= waits[1] <= 2.5)
         with self.assertRaises(ValueError):
             get_json(BASE, lambda request, timeout: JsonResponse(b'<html>blocked</html>', 'text/html'))
         with self.assertRaises(ValueError):
@@ -134,7 +135,8 @@ class AutomationTests(unittest.TestCase):
             calls.append(request.full_url)
             return JsonResponse(b'<html><head><title>503 Service Temporarily Unavailable</title></head></html>' if len(calls) < 3 else b'{"ok": true}')
         self.assertEqual(get_json(BASE, opener, waits.append), {'ok': True})
-        self.assertEqual(waits, [1, 2])
+        self.assertEqual(len(waits), 2)
+        self.assertTrue(1 <= waits[0] <= 1.5 and 2 <= waits[1] <= 2.5)
         self.assertEqual(len(calls), 3)
 
     def test_upstream_error_exhausts_retries_but_bad_json_is_not_retried(self):
@@ -160,7 +162,9 @@ class AutomationTests(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError):get_json(BASE,opener,waits.append)
             else:self.assertEqual(get_json(BASE,opener,waits.append,max_attempts=budget),{'ok':True})
             self.assertEqual(len(calls),expected)
-            self.assertEqual(waits,[1,2] if budget==3 else [1,2,4,8])
+            self.assertEqual(len(waits),budget-1)
+            for i,delay in enumerate(waits):
+                self.assertTrue(2**i <= delay <= 2**i + 0.5)
         for budget in [0,6,True,3.5]:
             with self.assertRaises(ValueError):get_json(BASE,max_attempts=budget)
 

@@ -9,6 +9,7 @@ from urllib.error import HTTPError
 
 import collect_qualified_exposures as collector
 from collect_vanguard_etf import fetch_query
+from collect_amundi_etf import fetch_api as amundi
 from data_automation import get_json, get_text
 from test_ibonds_country_recovery import BODY, CONFIG, NOW, ROOT
 
@@ -65,9 +66,9 @@ class Outages(unittest.TestCase):
             self.assertNotEqual(old['checkedAt'], next_date)
 
     def test_throttle_and_terminal_errors(self):
-        for code, header, delays in [(403, '', []), (429, '120', []), (503, '120', []),
+        for code, header, delays in [(403, '', []), (404, '', []), (408, '', [1, 2]), (429, '120', []), (503, '120', []),
                                       (429, '5', [5, 5]), (502, '', [1, 2])]:
-            for transport in ['json', 'text', 'vanguard']:
+            for transport in ['json', 'text', 'vanguard', 'amundi']:
                 with self.subTest(code=code, transport=transport):
                     url = 'https://issuer.test/data'
                     op = Mock(side_effect=HTTPError(url, code, '', {'Retry-After': header}, None))
@@ -77,7 +78,28 @@ class Outages(unittest.TestCase):
                             get_json(url, opener=op, sleep=waits.append)
                         elif transport == 'text':
                             get_text(url, ['application/json'], opener=op, sleep=waits.append)
+                        elif transport == 'amundi':
+                            amundi({})
                         else:
                             fetch_query('', {}, '')
                     self.assertEqual(op.call_count, 1 + len(delays))
-                    self.assertEqual(waits, delays)
+                    self.assertEqual(len(waits), len(delays))
+                    for actual, minimum in zip(waits, delays):
+                        self.assertTrue(minimum <= actual <= minimum + 0.5)
+
+    def test_amundi_retries_a_transient_read_once_then_checks_content(self):
+        reply = Mock()
+        reply.headers.get_content_type.return_value = 'application/json'
+        reply.read.return_value = b'{"products":[]}'
+        from contextlib import nullcontext
+        with patch('urllib.request.urlopen', side_effect=[TimeoutError(), nullcontext(reply)]) as op, \
+                patch('data_automation.random.uniform', return_value=0.25), patch('time.sleep') as wait:
+            self.assertEqual(amundi({}), {'products': []})
+            wait.assert_called_once_with(1.25)
+            self.assertEqual(op.call_count, 2)
+        for body in (b'', b'<html>denied</html>'):
+            reply.read.return_value = body
+            with patch('urllib.request.urlopen', return_value=nullcontext(reply)), patch('time.sleep') as wait:
+                with self.assertRaises(ValueError):
+                    amundi({})
+                wait.assert_not_called()

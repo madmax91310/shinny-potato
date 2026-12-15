@@ -5,6 +5,7 @@ import json
 import math
 import os
 import pathlib
+import random
 import re
 import time
 import urllib.error
@@ -34,6 +35,11 @@ def retry_delay(error, attempt, now=None, *, defer_long=False):
     return min(30, max(2 ** attempt, seconds if math.isfinite(seconds) else 0))
 
 
+def stagger(delay):
+    """Positive jitter only. Never shorten the server's accepted wait."""
+    return min(30, delay + random.uniform(0, 0.5))
+
+
 def get_text(url, content_types, max_bytes=2_000_000, opener=urllib.request.urlopen, sleep=time.sleep):
     """Bounded, typed downloads for SDMX XML and issuer HTML with embedded JSON."""
     request = urllib.request.Request(url, headers={
@@ -49,14 +55,14 @@ def get_text(url, content_types, max_bytes=2_000_000, opener=urllib.request.urlo
                     reject('Response exceeds the size limit')
                 return body.decode('utf-8-sig')
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
             delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == 2:
                 raise
             delay = 2 ** attempt
-        sleep(delay)
+        sleep(stagger(delay))
 
 
 def get_json(url, opener=urllib.request.urlopen, sleep=time.sleep, max_attempts=3):
@@ -90,14 +96,14 @@ def get_json(url, opener=urllib.request.urlopen, sleep=time.sleep, max_attempts=
             if error.code == 429 and (error.headers or {}).get('Retry-After') and url.startswith(('https://query2.finance.yahoo.com/v8/finance/chart/',
                                                      'https://query1.finance.yahoo.com/v8/finance/chart/')):
                 raise
-            if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
             delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == max_attempts - 1:
                 raise
             delay = 2 ** attempt
-        sleep(delay)
+        sleep(stagger(delay))
     raise RuntimeError('Retries exhausted')
 
 
