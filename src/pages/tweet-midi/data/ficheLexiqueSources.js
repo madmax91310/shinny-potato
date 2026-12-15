@@ -10,7 +10,10 @@ const references = {
   cto: [
     'https://www.impots.gouv.fr/particulier/questions/jai-realise-une-plus-value-mobiliere-comment-est-elle-imposee',
   ],
-  'assurance-vie': ['https://www.impots.gouv.fr/particulier/lassurance-vie-et-le-pea-0'],
+  'assurance-vie': [
+    'https://www.economie.gouv.fr/particuliers/assurance-vie',
+    'https://www.impots.gouv.fr/particulier/lassurance-vie-et-le-pea-0',
+  ],
   per: ['https://www.service-public.fr/particuliers/vosdroits/F34982'],
   'livret-a': [
     'https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/epargne/livret-a',
@@ -177,7 +180,7 @@ const references = {
   'unites-compte': ['https://www.economie.gouv.fr/particuliers/assurance-vie'],
 }
 export function sourcesFor(id) {
-  const sources = (references[id] ?? []).map((url) => ({ url, date: '2026-12-14' }))
+  const sources = (references[id] ?? []).map((url) => ({ url, date: '2026-12-15' }))
   if (id === 'diversification') {
     const dates = ['2026-11-30', '2026-09-30', '2026-09-30']
     sources.slice(-3).forEach((source, i) => {

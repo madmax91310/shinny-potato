@@ -4,8 +4,10 @@ import {
   FICHE_LEXIQUE_SUBJECTS as groups,
   getFicheLexiqueText as tweet,
 } from '../src/pages/tweet-midi/data/ficheLexique.js'
+import { titles } from '../src/pages/tweet-midi/data/ficheLexiqueCatalogue.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+const viewportWidth = process.env.LEXIQUE_MOBILE === '1' ? 390 : 1366
 const dir = process.argv[2] ?? 'test-artifacts/lexique'
 fs.mkdirSync(dir, { recursive: true })
 const data = groups.flatMap((g) => g.items.map((i) => ({ ...i, category: g.categorie, text: tweet(i.id) })))
@@ -16,13 +18,34 @@ try {
   const errors = []
   p.on('pageerror', (error) => errors.push(error.message))
   p.setDefaultTimeout(60000)
+  await p.addInitScript(() => {
+    const draw = CanvasRenderingContext2D.prototype.fillText
+    const lines = new WeakMap()
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      if (this.canvas.width === 1080 && this.canvas.height === 1350) {
+        if (!lines.has(this)) lines.set(this, [])
+        const title = lines.get(this)
+        if (text === 'Épargnant Libre') window.lexiqueTitle = title.join(' ')
+        else title.push(text)
+      }
+      return draw.call(this, text, ...args)
+    }
+  })
   await p.goto((process.env.BASE_URL ?? 'http://localhost:5173/shinny-potato') + '/fiche-lexique')
   for (const { id, text } of data) {
     console.log(id)
-    await p.setViewportSize({ width: 1366, height: 900 })
+    await p.setViewportSize({ width: viewportWidth, height: 844 })
     await choose(p.locator('#subject-select'), id)
     await p.getByRole('button', { name: '🔄 Générer', exact: true }).click()
-    assert.equal(await p.locator('pre').innerText(), text)
+    const preview = p.getByRole('button', { name: 'Aperçu', exact: true })
+    if (await preview.isVisible()) await preview.click()
+    await p.locator('pre').waitFor()
+    const publication = p.locator('pre')
+    assert.equal(await publication.innerText(), text, id)
+    assert(await publication.evaluate((node) =>
+      ['pre-wrap', 'break-spaces', 'pre-line'].includes(getComputedStyle(node).whiteSpace) &&
+      node.scrollWidth <= node.clientWidth + 1
+    ), id)
     await p
       .locator('details')
       .filter({ hasText: 'Sources internes' })
@@ -37,6 +60,7 @@ try {
     ])
     const file = dir + '/' + id + '.png'
     await d.saveAs(file)
+    assert.equal(await p.evaluate(() => window.lexiqueTitle), titles[id], id)
     await p.getByRole('tab', { name: 'Image', exact: true }).click()
     const img = p.locator('.publication-image-stage img')
     await img.waitFor()
@@ -59,7 +83,7 @@ try {
       return true
     })
     assert(clearMargins, id)
-    for (const width of [1366, 390]) {
+    for (const width of viewportWidth === 390 ? [390] : [1366, 390]) {
       await p.setViewportSize({ width, height: 844 })
       await p.evaluate(
         () =>
@@ -81,7 +105,7 @@ try {
       if (['pea', 'reinvestissement-dividendes'].includes(id))
         await p.screenshot({ path: dir + '/' + width + id + '.jpg' })
     }
-    await p.setViewportSize({ width: 1366, height: 900 })
+    await p.setViewportSize({ width: viewportWidth, height: 844 })
     await p.getByRole('tab', { name: 'Texte', exact: true }).click()
   }
   console.log('OK', data.length)
