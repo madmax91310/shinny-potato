@@ -4,8 +4,6 @@ import Layout from './design-system/Layout'
 import ComingSoon from './pages/ComingSoon'
 import { TOOLS } from './tools'
 
-const PublicPortfolios = lazy(() => import('./pages/public-portfolios/App'))
-const EtfFlows = lazy(() => import('./pages/etf-flows/App'))
 const IndexComparator = lazy(() => import('./pages/index-comparator/App'))
 
 const Home = lazy(() => import('./pages/Home'))
@@ -45,8 +43,6 @@ const FORMAT_COMPONENTS = {
 // Individual publication routes load their own engine and sources.
 // The old /tweet-midi URL remains available for saved links.
 const TOOL_ELEMENTS = {
-  '/portefeuilles-publics': <PublicPortfolios />,
-  '/flux-etf': <EtfFlows />,
   '/comparateur-indices': <IndexComparator />,
   '/idees-classements': <RankingIdeas />,
   '/hey-grok': <HeyGrok />,
@@ -82,6 +78,8 @@ export default function App() {
             element={tool.format ? <FormatRoute tool={tool} /> : TOOL_ELEMENTS[tool.to] ?? <ComingSoon title={tool.title} description={tool.description} />}
           />
         ))}
+        <Route path="flux-etf/*" element={<Navigate to="/" replace />} />
+        <Route path="portefeuilles-publics/*" element={<Navigate to="/" replace />} />
         <Route path="impact-frais/*" element={<Navigate to="/" replace />} />
         <Route path="simulateur-patrimoine/*" element={<Navigate to="/" replace />} />
         <Route path="portefeuilles-ia/*" element={<Navigate to="/" replace />} />

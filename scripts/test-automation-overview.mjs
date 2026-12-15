@@ -100,9 +100,14 @@ try {
 
 // Historical qualification runs carry no collection evidence.
 {
- const id='update-etf-flows.yml'
- assert.equal(registry[id].publishes,true)
- assert.deepEqual(registry[id].collectionSteps,['Collect and verify ETFIQ flows'])
+ const id='update-investor-13f.yml'
  const row=automationOverview({schemaVersion:1,workflows:{[id]:{name:registry[id].name,status:'success',collectionStatus:'not-applicable',validationStatus:'success',completedAt:now.toISOString()}}},now).find(row=>row.id===id)
  assert.equal(row.state,'unknown');assert.equal(row.collectionStatus,'not-applicable');assert.equal(row.lastCollectionSuccessAt,undefined)
+}
+
+for (const id of ['update-etf-flows.yml','refresh-public-portfolios.yml']) {
+  assert(!Object.hasOwn(registry,id))
+  assert(Object.hasOwn(retired.workflows,id))
+  const historical={schemaVersion:1,workflows:{[id]:{name:id,status:'failure',completedAt:now.toISOString()}}}
+  assert(!automationOverview(historical,now).some(row=>row.id===id))
 }
