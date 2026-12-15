@@ -40,7 +40,7 @@ export default function SimpleExposure({isin}){
     <ImageOptions multiImage={multiImage} onMultiImageChange={setMultiImage} field={field} onFieldChange={setField} limit={exposureLimit} onLimitChange={setExposureLimit} showCompanies={showCompanies} onCompaniesChange={setShowCompanies}/>
     <Portfolios profile={profile} field={field} onLoad={item=>{setMultiImage(item.profile.multiImage===true);setLines(confirmLines(item.profile.lines));setExposureLimit(item.profile.exposureLimit||4);setField(item.field);setShowCompanies(item.profile.showCompanies===true);setAnalysisView(item.profile.analysisView)}}/>
    </section>
-   <ImageExport image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
+   <ImageExport analysis={analysis} image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
   </div>

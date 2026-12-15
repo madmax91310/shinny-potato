@@ -36,7 +36,7 @@ FRENCH_LABELS = {
 }
 
 FRENCH_COUNTRIES = {
-    'Afrique du Sud': 'South Africa', 'Allemagne': 'Germany', 'Australie': 'Australia',
+    'France': 'France', 'Canada': 'Canada', 'Portugal': 'Portugal', 'Inde': 'India', 'Afrique du Sud': 'South Africa', 'Allemagne': 'Germany', 'Australie': 'Australia',
     'Autre/Espèces': 'Other/Cash', 'Brésil': 'Brazil', 'Chine': 'China',
     'Corée du Sud': 'South Korea', 'Espagne': 'Spain', 'États-Unis': 'United States',
     'Finlande': 'Finland', 'Israël': 'Israel', 'Italie': 'Italy', 'Japon': 'Japan',
@@ -146,6 +146,9 @@ def parse_document(body,share,now):
             m=re.match(r'\s*([^\d%]+?)\s{2,}(\d+\.\d+)%\s*$',line)
             if m:
                 label = m[1].strip()
+                # Reject clipped words and text from a neighbouring column.
+                if (french and label not in FRENCH_COUNTRIES) or re.search(r'  |^Pour\b|^For\b', label, re.I):
+                    reject('Unknown VanEck country or displaced column: ' + label)
                 country.append({'name':FRENCH_COUNTRIES.get(label,label) if french else label,'weightPct':float(m[2])})
         validated_rows(country)
         result['countries']={'asOf':stamp,'basis':'fund','sourceUrl':share['sourceUrl'],'rows':country}

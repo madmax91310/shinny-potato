@@ -1,7 +1,7 @@
 import { shortDonutName, holdingColor, holdingPercentage } from './donut-layout.js'
 import { fitImageCanvas } from './image-canvas.js'
 import { exposureRecords } from './records.js'
-import { exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
+import { publicationIssue, exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
 import { profilePositionLimit, analyzeProfile, prepareProfile, euro, pct, references } from './engine.js'
 import { publicLabel, incomeLabel, sortHoldings, sortContributions } from './lib.js'
 import { portfolioAnalytics, analyzedLines, analysisView, selectConcentrationGroup } from './analytics.js'
@@ -30,6 +30,13 @@ export function integerPercentages(rows){
 export function donutData(analysis,field='countries',limit=4){
  const view=exposureView(analysis[field]),{group}=view
  if(!view.eligible)return {...view,group:null,rows:[{name:'Sans objet',weight:100,color:'#57718e'}]}
+ const publishable=group?.indicative&&!publicationIssue(analysis[field])
+ if(publishable){
+  const coverage=view.coverage
+  const base=coverage>=99.5&&coverage<100-1e-9?'< 100':coverage>0&&coverage<.5?'< 1':'≈ '+Math.round(coverage)
+  view.scope=(field==='countries'?'Pays':'Secteurs')+' · '+base+' % du portefeuille'+
+   (group.observations.some(x=>x.adjustment)?' · titres positifs':'')
+ }
  const count=[3,4,6].includes(Number(limit))?Number(limit):4
  const known=view.rows.filter(r=>r.weight>0)
  const named=known.filter(r=>!/^autres?$|^other$/i.test(r.name))
@@ -38,7 +45,7 @@ export function donutData(analysis,field='countries',limit=4){
  if(rest>1e-9)rows.push({name:'Autres expositions',weight:rest,color:'#aec8df'})
  const total=rows.reduce((s,r)=>s+r.weight,0)
  const missing=Math.max(0,100-total)
- if(missing>=MIN_VISIBLE_MISSING_EXPOSURE)rows.push({name:'Non ventilé ici',weight:missing,color:'#57718e'})
+ if(!publishable&&missing>=MIN_VISIBLE_MISSING_EXPOSURE)rows.push({name:'Non ventilé ici',weight:missing,color:'#57718e'})
  else if(missing>0)return {...view,group,rows:rows.map(row=>({...row,weight:100*row.weight/total}))}
  return {...view,group,rows}
 }
@@ -230,6 +237,8 @@ export async function renderDcaImage(input,field='countries',maxPositions=profil
  await Promise.all([...new Set(p.lines.map(line=>line.asset))].map(id=>exposureRecords.load(id)))
  const a=analyzeProfile(p,maxPositions)
  if(a.errors.length)throw Error(a.errors.join(' '))
+ const issue=imageIssue(a,field)
+ if(issue)throw Error(issue)
  const dense=field==='all'?denseAllocationPlan(document.createElement('canvas').getContext('2d'),p):null
  const flowCount=sortContributions(p.lines).length
  const flowHeight=!p.imageOnly&&['countries','sectors'].includes(field)&&flowCount>8?560+flowCount*112:1067
@@ -286,4 +295,20 @@ export async function renderDcaImage(input,field='countries',maxPositions=profil
 
  if(!includeCompanies)centered(ctx,'Épargnant Libre',800,baseHeight-32,1472,36)
  return finish()
+}
+
+export function imageIssue(analysis,id){
+ const axes=['both','all','complete'].includes(id)?['countries','sectors']:[id]
+ return axes.filter(axis=>['countries','sectors'].includes(axis)).map(axis=>publicationIssue(analysis[axis])).find(Boolean)
+}
+
+export async function renderCompanies(profile){
+ const canvas=document.createElement('canvas')
+ canvas.width=1600
+ canvas.height=300
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle=C.navy
+ ctx.fillRect(0,0,1600,300)
+ await companiesPanel(ctx,profile,0)
+ return canvas
 }

@@ -30,7 +30,7 @@ export function useImageExport(profile, field, enabled, maxPositions=profilePosi
         ])
         if (!active) return
         const images=pages.map(({blob,...page})=>{const url=URL.createObjectURL(blob);urls.push(url);return {...page,url}})
-        setResult({request,images,url:images[0].url})
+        setResult({request,images,url:images[0]?.url})
       } catch {
         if (active) setResult({ request, error: 'L’image n’a pas pu être préparée. Réessaie.' })
       } finally { clearTimeout(timer) }

@@ -37,7 +37,7 @@ export function compareExposures(before,after,field) {
  // A published synthesis deliberately combines source labels. Its group name is
  // not a method certificate: compare the actual observation contracts instead.
  const contract=group=>{
-  if(!group?.observations?.length)return null
+  if(!group?.observations?.length||group.observations.some(o=>o.adjustment))return null
   const methods=group.observations.map(o=>o.classification&&o.basis?JSON.stringify([o.classification,o.basis,o.method||o.classification]):null)
   return methods.every(method=>method&&method===methods[0])?methods[0]:null
  }

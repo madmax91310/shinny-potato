@@ -176,7 +176,7 @@ export default function DcaApp({subscriberMode=false,onShowSaved}){
   </section>
   <div className="dca-publication-column" ref={preview} tabIndex={-1}>
    <div className="dca-buttons dca-jump"><Button variant="secondary" onClick={()=>{setExpanded(true);jump(composer)}}>Retour à la saisie</Button></div>
-   <ImageExport image={image} reason={reason} filename={`dca-${profile.id}.png`} alt={profile.imageOnly?'Expositions du portefeuille':`Portefeuille et versements de ${profile.name}`}>
+   <ImageExport analysis={a} image={image} reason={reason} filename={`dca-${profile.id}.png`} alt={profile.imageOnly?'Expositions du portefeuille':`Portefeuille et versements de ${profile.name}`}>
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
    <section className="dca-simple-card dca-text-card">

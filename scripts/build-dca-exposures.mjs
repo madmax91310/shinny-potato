@@ -51,7 +51,8 @@ const records = Object.fromEntries(Object.entries(allMapping).map(([asset,isin])
   // Use the shared qualified contract; issuer identity alone never proves GICS
   // or country-of-risk equivalence. Fund/index scopes remain separate.
   const compatibility=observation.compatibility||`${observation.classificationMetadata?.id || `${field}-support-${isin}`}:${observation.basis}`
-  record[field]={asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:observation.rows.map(r=>({name:r.label||r.name,weightPct:r.weightPct}))}
+  const proof=source?.signedProof?.[field]
+  record[field]={...(proof?{signedProof:proof}:{}),asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:observation.rows.map(r=>({name:r.label||r.name,weightPct:r.weightPct}))}
  }
  const equityCharts=!synthetic&&equityChartObservations(complete)
  if(equityCharts&&!record.outsideClassification)Object.assign(record,equityCharts)

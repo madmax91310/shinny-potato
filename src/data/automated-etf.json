@@ -19670,6 +19670,43 @@
         "checkedAt": "2026-12-15",
         "modifiedAt": "2026-12-15"
       }
+    },
+    "signedProof": {
+      "sectors": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all&locale=en_GB&portfolioId=345953&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true&asOfDate=20261211",
+        "sha256": "099607f3c7dce69d562cd06c52e6bec23ce2310659a67c5273a974c905c930d8",
+        "rows": [
+          [
+            "Information Technology",
+            66.34
+          ],
+          [
+            "Communication",
+            20.04
+          ],
+          [
+            "Industrials",
+            5.82
+          ],
+          [
+            "Consumer Discretionary",
+            5.36
+          ],
+          [
+            "Materials",
+            2.45
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.01
+          ]
+        ],
+        "negativeCash": [
+          -1e-05,
+          -1.35744
+        ]
+      }
     }
   },
   "IE00BG0J4C88": {
@@ -23156,6 +23193,116 @@
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
         "asOf": null
       }
+    },
+    "signedProof": {
+      "countries": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "c3c87c25ceefdad983f1f2099f1140cd8bb3b047b6359fd8c37c1e4d6c8b48a2",
+        "rows": [
+          [
+            "United States",
+            97.879521
+          ],
+          [
+            "Ireland",
+            1.212428
+          ],
+          [
+            "Netherlands",
+            0.22969
+          ],
+          [
+            "Bermuda",
+            0.214942
+          ],
+          [
+            "Hong Kong",
+            0.207368
+          ],
+          [
+            "Canada",
+            0.194025
+          ],
+          [
+            "Singapore",
+            0.128023
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.066
+          ]
+        ],
+        "negativeCash": [
+          -3.789e-05,
+          -0.00076594,
+          -0.0702503
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "c3c87c25ceefdad983f1f2099f1140cd8bb3b047b6359fd8c37c1e4d6c8b48a2",
+        "rows": [
+          [
+            "Industrials",
+            16.97289
+          ],
+          [
+            "Financials",
+            14.722398
+          ],
+          [
+            "Information Technology",
+            13.786276
+          ],
+          [
+            "Health Care",
+            13.011542
+          ],
+          [
+            "Consumer Discretionary",
+            10.101045
+          ],
+          [
+            "Consumer Staples",
+            7.056106
+          ],
+          [
+            "Immobilier",
+            6.055557
+          ],
+          [
+            "Utilities",
+            5.970935
+          ],
+          [
+            "Materials",
+            4.651014
+          ],
+          [
+            "Communication",
+            3.994612
+          ],
+          [
+            "Energy",
+            3.705525
+          ],
+          [
+            "Non classé",
+            0.038098
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.066
+          ]
+        ],
+        "negativeCash": [
+          -3.789e-05,
+          -0.00076594,
+          -0.0702503
+        ]
+      }
     }
   },
   "IE0006WW1TQ4": {
@@ -24802,6 +24949,124 @@
         "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
         "asOf": null
+      }
+    },
+    "signedProof": {
+      "countries": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
+        "sha256": "affc7a558c3983235394e3c94f90c393c9cbd1254093da324221d687a4bc39d3",
+        "rows": [
+          [
+            "United States",
+            28.1758
+          ],
+          [
+            "Canada",
+            15.456707
+          ],
+          [
+            "Ireland",
+            12.032224
+          ],
+          [
+            "Australia",
+            11.313539
+          ],
+          [
+            "Switzerland",
+            8.546832
+          ],
+          [
+            "Japan",
+            6.217059
+          ],
+          [
+            "United Kingdom",
+            5.476875
+          ],
+          [
+            "France",
+            4.598346
+          ],
+          [
+            "Germany",
+            3.408639
+          ],
+          [
+            "Luxembourg",
+            0.93512
+          ],
+          [
+            "Denmark",
+            0.835262
+          ],
+          [
+            "Sweden",
+            0.686109
+          ],
+          [
+            "Finland",
+            0.633409
+          ],
+          [
+            "Norway",
+            0.528
+          ],
+          [
+            "Chile",
+            0.476401
+          ],
+          [
+            "Netherlands",
+            0.413912
+          ],
+          [
+            "Belgium",
+            0.219821
+          ],
+          [
+            "Italy",
+            0.127179
+          ],
+          [
+            "Israel",
+            0.119395
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.200631
+          ]
+        ],
+        "negativeCash": [
+          -0.0004672,
+          -0.01577975,
+          -0.27246791
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
+        "sha256": "affc7a558c3983235394e3c94f90c393c9cbd1254093da324221d687a4bc39d3",
+        "rows": [
+          [
+            "Materials",
+            99.789314
+          ],
+          [
+            "Non classé",
+            0.411316
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.200631
+          ]
+        ],
+        "negativeCash": [
+          -0.0004672,
+          -0.01577975,
+          -0.27246791
+        ]
       }
     }
   },
@@ -27654,7 +27919,7 @@
           "weightPct": 0.21
         },
         {
-          "name": "Pour",
+          "name": "Singapore",
           "weightPct": 0.17
         },
         {
@@ -28308,7 +28573,7 @@
           "weightPct": 4.94
         },
         {
-          "name": "Pour",
+          "name": "Singapore",
           "weightPct": 3.19
         },
         {

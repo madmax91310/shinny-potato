@@ -78,7 +78,14 @@ class FieldCompletion(unittest.TestCase):
                 {'name':'Other/Cash','weightPct':6.33}])
             self.assertEqual(len(result['holdings']['rows']), 10)
             self.assertNotIn('complete', result['holdings'])
-            pages[(0,185)] = pages[(0,185)].replace('Autre/Espèces    6,33%', '')
+            original = pages[(0,185)]
+            for value in ('3,19', '0,17'):
+                pages[(0,185)] = original.replace('France    45,70%', 'France    42,51%\nPour    ' + value + '%')
+                with self.assertRaisesRegex(ValueError, 'VanEck country'):
+                    parse_document(b'%PDF-fixture', share, now)
+            pages[(0,185)] = original.replace('France', 'Singapour')
+            self.assertEqual(parse_document(b'%PDF-fixture', share, now)['countries']['rows'][1]['name'], 'Singapore')
+            pages[(0,185)] = original.replace('Autre/Espèces    6,33%', '')
             with self.assertRaisesRegex(ValueError, 'Truncated official composition'):
                 parse_document(b'%PDF-fixture', share, now)
         other = {**share, 'isin':'IE00BQQP9F84'}
