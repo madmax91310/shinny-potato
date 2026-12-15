@@ -6,6 +6,7 @@ import datetime as dt
 import base64
 import json
 import re
+from pathlib import Path
 
 UTC = dt.timezone.utc
 DELAYS = (900, 3600, 14400)
@@ -25,6 +26,30 @@ def stamp(value):
         return None
 
 
+def transient_failures(row):
+    # The monitor retains unresolved incidents from earlier runs. A new success
+    # must not spend the retry budget again on one of those historical errors.
+    for key, failure in row.get('dataFailures', {}).items():
+        if failure.get('runUrl') and row.get('runUrl') and failure['runUrl'] != row['runUrl']:
+            continue
+        cause = str(failure.get('cause', ''))
+        if TRANSIENT.search(cause) and not REVIEW.search(cause):
+            yield key
+
+
+def exposure_scope(row):
+    config = json.loads(Path(__file__).with_name('exposure-etf-expansion.json').read_text())
+    known = {item['isin'] for item in config['instruments']}
+    ids = set()
+    for key in transient_failures(row):
+        match = re.fullmatch(r'etf-exposure-expansion-([A-Z]{2}[A-Z0-9]{9}[0-9])', key)
+        if not match or match[1] not in known:
+            return None
+        ids.add(match[1])
+    if ids:
+        return {'inputs': {'isins': ','.join(sorted(ids))}, 'count': len(ids)}
+
+
 def recovery_reason(row, config, now):
     if config.get('automatic') is False:
         return None
@@ -36,10 +61,8 @@ def recovery_reason(row, config, now):
     # A new dispatch re-collects AND revalidates; it does not rebase old output.
     if row.get('recordingStatus') == 'failure' and any(f.get('step') == 'Commit validated observations' for f in failures):
         return 'recording-failed'
-    for failure in row.get('dataFailures', {}).values():
-        cause = str(failure.get('cause', ''))
-        if TRANSIENT.search(cause) and not REVIEW.search(cause):
-            return 'transient-source'
+    if any(True for _ in transient_failures(row)):
+        return 'transient-source'
     if row.get('status') == 'failure' and any(TRANSIENT.search(str(f)) and not REVIEW.search(str(f)) for f in failures):
         return 'transient-run'
     if completed and (now - completed).total_seconds() > config['maxAgeHours'] * 3600:
@@ -163,6 +186,11 @@ def plan_recovery(state, registry, now, active_runs):
             continue
         attempt = {'at': now.isoformat(), 'reason': reason, 'sourceRunId': row.get('runId'), 'status': 'reserved', 'ref': 'master'}
         scope = monthly_recording_scope(state, row, reason) if workflow == 'update-market-monthly.yml' else None
+        if workflow == 'update-exposure-expansion.yml' and reason == 'transient-source':
+            scope = exposure_scope(row)
+            if not scope:
+                entry.update(status='scope-unverified', nextAttemptAt=None)
+                continue
         if scope:
             attempt['inputs'] = scope['inputs']
             entry['dispatchScope'] = {k: v for k, v in scope.items() if k != 'inputs'}

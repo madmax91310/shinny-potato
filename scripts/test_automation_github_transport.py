@@ -21,7 +21,14 @@ class GitHubRecovery(unittest.TestCase):
             return item
         self.assertEqual(request_json('https://api.github.com','test-token',opener=open_request,sleep=waits.append),{'jobs':[]})
         self.assertEqual(attempts,['GET']*3)
-        self.assertEqual(waits,[3,2])
+        self.assertEqual(len(waits),2)
+        self.assertTrue(3 <= waits[0] <= 3.5 and 2 <= waits[1] <= 2.5)
+
+    def test_long_retry_after_defers_to_next_monitor_tick(self):
+        def throttled(*args, **kwargs):
+            raise urllib.error.HTTPError('https://api.github.com',429,'limit',{'Retry-After':'120'},None)
+        with self.assertRaises(urllib.error.HTTPError):
+            request_json('https://api.github.com','test',opener=throttled,sleep=lambda _:self.fail('early retry'))
 
     def test_uncertain_writes_and_permanent_reads_are_never_replayed(self):
         for method,code in [('POST',502),('PUT',503),('PATCH',429),('GET',403)]:

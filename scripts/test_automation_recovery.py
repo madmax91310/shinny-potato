@@ -22,6 +22,24 @@ class RecoveryTests(unittest.TestCase):
     def plan(self, state, now=NOW, runs=None, registry=REGISTRY):
         return plan_recovery(state, registry, now, {'update-test.yml': runs or []})
 
+    def test_only_current_registered_exposure_timeouts_are_dispatched(self):
+        workflow = 'update-exposure-expansion.yml'
+        registry = {workflow: {'maxAgeHours': 48}}
+        failures = {'etf-exposure-expansion-IE00BKLF1R75': {'runUrl':'old','cause':'timeout'},
+                    'etf-exposure-expansion-IE00BDVPNG13': {'runUrl':'current','cause':'HTTP Error 403'}}
+        row = self.state(runUrl='current', dataFailures=failures)['workflows']['update-test.yml']
+        state = {'workflows': {workflow:row}}
+        self.assertEqual(plan_recovery(state, registry, NOW, {})[1], [])
+        failures['etf-exposure-expansion-DE0002635307'] = {'runUrl':'current','cause':'HTTP 503'}
+        ledger, plans = plan_recovery(state, registry, NOW, {})
+        calls = []
+        dispatch_recovery(lambda *args:calls.append(args), ledger, plans)
+        self.assertEqual(calls, [('/actions/workflows/'+workflow+'/dispatches','POST',
+                                {'ref':'master','inputs':{'isins':'DE0002635307'}})])
+        self.assertEqual(len(failures),3)
+        failures['etf-exposure-expansion-DE0000000000'] = {'runUrl':'current','cause':'timeout'}
+        self.assertEqual(plan_recovery(state, registry, NOW, {})[1], [])
+
     def test_manual_radar_never_recovers_even_with_old_reservations(self):
         root = Path(__file__).resolve().parents[1]
         registry = json.loads((root / 'src/data/automation-workflows.json').read_text())
