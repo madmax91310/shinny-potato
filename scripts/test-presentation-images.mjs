@@ -33,8 +33,10 @@ try {
       for(const c of result.calls)assert(c.left>=55 && c.right<=1545 && c.top>=45 && c.bottom<result.height-15,`${record.id}: overflowing text ${c.value}`)
       for(const c of result.calls.filter(c=>/^[≤>]?[ \d ,]+(?:%|€)/.test(c.value)))assert(parseFloat(c.font.match(/([\d.]+)px/)[1])>=56,`${record.id}: figures too small ${c.value}`)
       // Check the actual row boundaries of each layout, including long sector labels.
-      const labelTop=kind==='scpi'?831:797, qualifierTop=kind==='scpi'?887:875, footerTop=kind==='scpi'?940:952
-      for(const c of result.calls.filter(c=>c.top>=640 && c.top<labelTop)) assert(c.bottom<labelTop,`${record.id}: metric value overlaps label`)
+      const labelTop=kind==='scpi'?831:kind==='insurance'?712:797
+      const qualifierTop=kind==='scpi'?887:kind==='insurance'?793:875
+      const footerTop=kind==='scpi'||kind==='insurance'?940:952, metricTop=kind==='insurance'?608:640
+      for(const c of result.calls.filter(c=>c.top>=metricTop && c.top<labelTop)) assert(c.bottom<labelTop,`${record.id}: metric value overlaps label`)
       for(const c of result.calls.filter(c=>c.top>=labelTop && c.top<qualifierTop)) assert(c.bottom<(kind==='scpi'&&c.top===831&&c.left>550?footerTop:qualifierTop),`${record.id}: metric label overlaps conditions`)
       for(const c of result.calls.filter(c=>c.top>=qualifierTop && c.top<footerTop)) assert(c.bottom<footerTop,`${record.id}: conditions overlap footer`)
       const copy=result.calls.map(c=>c.value).join(' ').replace(/\s+/g,' ')

@@ -19,6 +19,7 @@ export function resumeVersion(draft, text) {
 export function copyPayload({tweet, version, familyDate, blocked}, publish, today = bankToday()) {
   const text = version?.text ?? tweet.text
   if (!text.trim()) return null
+  if (tweet.archivedFees) return publish ? null : "ARCHIVE · FRAIS NON VALIDÉS\n\n" + text
   if (!publish) return text
   if (blocked || isInCooldown(familyDate, today) || !contentValidity(tweet, version, today).ready) return null
   return renderBankCopy(tweet, version, today)

@@ -55,7 +55,10 @@ try {
       const model=publication(etf)
       if(!model.family || !model.long?.endsWith('Pas un conseil financier.') || /🆕|Nouveau/.test(model.long)) throw new Error('Invalid publication '+id)
       if (/🆕|Nouveau/.test(buildText(etf))) throw new Error(`New label in tweet: ${etf.id}`)
-      await check(`etf-${etf.id}`, () => renderETFImage(model), (labels, text) => !/PRÉSENTATION|Nouveau|\d{2}\/\d{2}\/\d{4}/.test(text) && labels.includes(etf.isin) && labels.includes('Épargnant Libre'))
+      const cutoff = 'Au ' + model.period.asOf.split('-').reverse().join('/')
+      await check(`etf-${etf.id}`, () => renderETFImage(model), (labels, text) =>
+        labels.includes(cutoff) && !/PRÉSENTATION|Nouveau|\d{2}\/\d{2}\/\d{4}/.test(text.replace(cutoff, ''))
+        && labels.includes(etf.isin) && labels.includes('Épargnant Libre'))
 
     }
     const { SHEETS } = await module('data/index-factsheets.js')

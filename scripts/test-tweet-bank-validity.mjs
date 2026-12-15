@@ -1,3 +1,4 @@
+import { copyPayload } from '../src/pages/tweet-bank/versions.js'
 import assert from 'node:assert/strict'
 import { TWEETS } from '../src/pages/tweet-bank/data.js'
 import { contentValidity, evidenceCheckedAt, reviewPolicy, renderBankCopy } from '../src/pages/tweet-bank/validity.js'
@@ -51,6 +52,16 @@ console.log(`${guides.length} product guides bounded by registry control dates; 
 for (const tweet of TWEETS.filter(tweet => tweet.category === 'Guide ETF' && reviewPolicy(tweet).kind !== 'general')) {
   const today = '2030-01-10'
   const draft = { text: tweet.text, asOf: today, checkedAt: today, verifiedText: tweet.text, verifiedAsOf: today }
+  if ([49, 50].includes(tweet.id)) {
+    assert.equal(contentValidity(tweet, draft, today).ready, false)
+    assert.throws(() => renderBankCopy(tweet, draft, today))
+    for (const text of [tweet.text, "édition"]) {
+      const version = {...draft, text, verifiedText:text}
+      assert.equal(copyPayload({tweet,version}, true, today), null)
+      assert.match(copyPayload({tweet,version}, false, today), /^ARCHIVE · FRAIS NON VALIDÉS/)
+    }
+    continue
+  }
   assert.equal(contentValidity(tweet, draft, today).ready, true, `${tweet.id}: explicit guide review unlocks copy`)
   assert.equal(contentValidity(tweet, { ...draft, checkedAt: null }, today).ready, false)
   assert.equal(contentValidity(tweet, { ...draft, text: tweet.text + ' édition' }, today).ready, false)

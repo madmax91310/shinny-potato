@@ -313,8 +313,11 @@ export async function render(d, signal) {
     let { name: tk, p, size: sz } = e.box,
       ps = layout.ps
     let y0 = y - (e.other ? 16 : 0)
-    let fs = txt(tk, x, y0 - ps / 2 - 1, sz, 800, ink, 'center', w)
-    let fp = txt(p, x, y0 + sz / 2 + 1, ps, 850, green, 'center', w)
+    const lines = e.box.lines || [tk]
+    const extra = (lines.length - 1) * (sz + 4)
+    const fs = Math.min(...lines.map((line, i) =>
+      txt(line, x, y0 - ps / 2 - 1 - extra / 2 + i * (sz + 4), sz, 800, ink, 'center', w)))
+    const fp = txt(p, x, y0 + (sz + extra) / 2 + 1, ps, 850, green, 'center', w)
     if (e.other)
       txt(
         meta.otherTitles.toLocaleString('fr-FR') + ' titres',

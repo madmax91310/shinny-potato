@@ -45,7 +45,7 @@ try {
    if(guide.image)results.push(await download(page,card.getByRole('link',{name:'Télécharger l’image PNG'}),card.locator('figure img'),`guide-${guide.id}-${width}`))
   }
   // Recheck an unchanged restricted guide, then revoke verification by editing its date/text.
-  const card=page.locator('[data-tweet-id="49"]'),source=TWEETS.find(t=>t.id===49).text
+  const card=page.locator('[data-tweet-id="guide:active-etfs"]'),source=TWEETS.find(t=>t.id==='guide:active-etfs').text
   await card.getByLabel('Date de référence',{exact:true}).fill('2026-11-01')
   await card.getByLabel('J’ai vérifié ce texte et sa date de référence.').check()
   await card.getByRole('button',{name:'Copier pour publication',exact:true}).click()
