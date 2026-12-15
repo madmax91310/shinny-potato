@@ -31,7 +31,17 @@ def collect_amundi(share, now):
     config = {**share, 'replication': share.get('replication', facts['FUND_REPLICATION_METHODOLOGY'])}
     if share.get('expectedIndex') and facts['BENCHMARK_NAME'] != share['expectedIndex']:
         raise ValueError('Amundi benchmark changed')
-    result = parse_product(product, config, now)
+    def fetch_book():
+        from collect_physical_holdings import amundi_payload
+        book = fetch_api(amundi_payload(share, now))
+        if (len(book['products']) != 1 or not facts.get('BENCHMARK_NAME')
+                or book['products'][0]['characteristics'].get('BENCHMARK_NAME') != facts['BENCHMARK_NAME']):
+            raise ValueError('Amundi composition benchmark changed')
+        return book
+
+    # parse_product only requests the separate book for an undated physical
+    # top ten. Never copy a breakdown date onto the summary weights.
+    result = parse_product(product, config, now, fetch_book=fetch_book)
     if config['replication'] == 'Indirect(Swap Based)' and share['isin'] != 'FR0013346681':
         from collect_amundi_index_exposure import collect_one
         extra = collect_one({**share, 'expectedIndex': facts['BENCHMARK_NAME']}, now)
