@@ -1,9 +1,9 @@
+import useCopyRequest from '../../design-system/useCopyRequest.js'
 import { MODEL_INVESTORS, investorModel, modelNatureLabel } from '../../data/investor-models.js'
 const PortfolioDetails = lazy(() => import('./PortfolioDetails.jsx'))
 import {
   notifyPublication,
   copyPublicationText,
-  startPublicationDownload,
 } from '../../design-system/publicationActions.js'
 import { downloadImage } from '../../design-system/downloadImage.js'
 import { session } from './d4/session.js'
@@ -18,7 +18,6 @@ import { lazy, Suspense, useEffect, useState, useRef, useMemo, useLayoutEffect }
 import PageHeader from '../../design-system/PageHeader'
 import Button from '../../design-system/Button'
 import { ATTRIBUTION, buildTweet, dateFR, holdingName, INVESTORS, loadPortfolio, percentage } from './data.js'
-import { portraitCredits } from './media.js'
 import {
   INVESTOR_PROFILES,
   investorIntroduction as profileIntroduction,
@@ -121,7 +120,6 @@ export default function InvestorPortfolio() {
       active = false
     }
   }, [model, tweetLength])
-  const portrait = portfolio && !model ? portraitCredits(portfolio) : null
   const issue = useMemo(() => publicationIssue(portfolio), [portfolio])
   const ready = portfolio && !loading && !issue && !error
   const review = useMemo(
@@ -137,7 +135,8 @@ export default function InvestorPortfolio() {
   const canCopy = ready && Boolean(draft.trim()) && !needsReview
   const plan = legacy && ready && !model ? publicationPlan(portfolio) : null
   const shown = plan?.entries || portfolio?.holdings.slice(0, model ? undefined : 8) || []
-  const job = useMemo(() => session(portfolio, byTitle, legacy), [portfolio, byTitle, loading, retry])
+  const selected = !loading && portfolio?.identity.slug === slug ? portfolio : null
+  const job = useMemo(() => session(selected, byTitle, legacy), [selected, byTitle])
   useLayoutEffect(() => {
     if (job.controller.signal.aborted) job.controller = new AbortController()
     setExporting(false)
@@ -172,61 +171,22 @@ export default function InvestorPortfolio() {
     setStorageFailed(!writePreference(draftKey(slug), record, validDraft))
   }
 
+  const beginCopy = useCopyRequest(slug, draft)
   async function copy(text, short = false) {
+    const signal = beginCopy()
     setCopyError('')
     setCopied(false)
     try {
-      await copyPublicationText(text)
+      await copyPublicationText(text, signal)
+      if (signal.aborted) return
       if (short) notifyPublication('Version courte copiée.')
       else setCopied(true)
     } catch {
+      if (signal.aborted) return
       setCopyError('Copie impossible. Sélectionne le texte à copier.')
     }
   }
 
-  function save(content, type, suffix) {
-    const url = URL.createObjectURL(new Blob([content], { type })),
-      link = document.createElement('a')
-    link.href = url
-    link.download = `portefeuille-${slug}-${portfolio.snapshot.periodEnd}.${suffix}`
-    startPublicationDownload(link)
-    setTimeout(() => URL.revokeObjectURL(url), 30000)
-  }
-  async function downloadData(format) {
-    setError('')
-    try {
-      const { detailedExport, detailedCSV } = await import('./exports.js')
-      job.controller.signal.throwIfAborted()
-      save(
-        format === 'json' ? JSON.stringify(detailedExport(portfolio), null, 2) : detailedCSV(portfolio),
-        format === 'json' ? 'application/json' : 'text/csv;charset=utf-8',
-        format,
-      )
-    } catch (problem) {
-      if (!job.controller.signal.aborted) notifyPublication(problem.message, 'error')
-    }
-  }
-  async function downloadDetails() {
-    setExporting(true)
-    setError('')
-    try {
-      const [{ detailedExport, detailedCSV, renderDetailedPages }, { zipStore, dataURLBytes }] =
-        await Promise.all([import('./exports.js'), import('../../lib/zip-store.js')])
-      const pages = await renderDetailedPages(portfolio)
-      const files = pages.map((png, i) => ({ name: `detail-${i + 1}.png`, bytes: dataURLBytes(png) }))
-      const encode = (value) => new TextEncoder().encode(value)
-      files.push(
-        { name: 'positions.json', bytes: encode(JSON.stringify(detailedExport(portfolio), null, 2)) },
-        { name: 'positions.csv', bytes: encode(detailedCSV(portfolio)) },
-      )
-      job.controller.signal.throwIfAborted()
-      save(zipStore(files), 'application/zip', 'zip')
-    } catch (problem) {
-      if (!job.controller.signal.aborted) notifyPublication(problem.message, 'error')
-    } finally {
-      if (!job.controller.signal.aborted) setExporting(false)
-    }
-  }
   async function download() {
     setExporting(true)
     setPngError('')
@@ -476,34 +436,8 @@ export default function InvestorPortfolio() {
                 <>
                   <details open={legacy || undefined}>
                     <summary>Sources, crédits et méthode</summary>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      disabled={!ready}
-                      onClick={() => downloadData('json')}
-                    >
-                      Télécharger le détail JSON et les crédits
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      disabled={!ready}
-                      onClick={() => downloadData('csv')}
-                    >
-                      Télécharger toutes les positions CSV
-                    </Button>
-                    {legacy && (
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={downloadDetails}
-                        disabled={exporting || !ready}
-                      >
-                        Télécharger les PNG détaillés (ZIP)
-                      </Button>
-                    )}
                     <Suspense fallback={<p>Chargement du détail…</p>}>
-                      <PortfolioDetails {...{ portfolio, portrait, plan }} />
+                      <PortfolioDetails {...{ portfolio, plan, job, ready, legacy, exporting, setExporting, setError }} />
                     </Suspense>
                   </details>
                 </>

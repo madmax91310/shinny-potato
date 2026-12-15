@@ -187,7 +187,7 @@ export function drawBudget(p, deferPages = false) {
   const segments = budgetSegments(p)
   const kpis = [['Revenus', I, green], ['Dépenses', E, blue], ...(has ? [[pay, T, teal]] : [])]
   const step = W / kpis.length
-  kpis.forEach(([l, n, col], i) => {
+  kpis.forEach(([l, n], i) => {
     let x = m + step * i + (i ? 10 : 0),
       max = step - (i === kpis.length - 1 ? 10 : i ? 38 : 29)
     if (i) rectangle(x - 19, H + 26, 2, 83, rule)

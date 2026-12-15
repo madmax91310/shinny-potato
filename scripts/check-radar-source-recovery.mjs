@@ -8,7 +8,7 @@ import {planNotifications} from './lib/radar-notifications.mjs'
 const output=resolve(process.argv[2]??'test-artifacts/radar-source-recovery')
 await mkdir(output,{recursive:true})
 const ids=['revolut-news','lbp-bank','hanetf','wisdomtree','drees','dares']
-const results=await Promise.all(ids.map(async id=>{
+const passes=await Promise.allSettled(ids.map(async id=>{
  const source=PUBLICATION_SOURCES.find(s=>s.id===id),path=join(output,id+'-state.json')
  const first=await collectPublications(new Date(),fetch,{},[source],2)
  await writeFile(path,JSON.stringify(first.state))
@@ -25,4 +25,9 @@ const results=await Promise.all(ids.map(async id=>{
  console.log(id,report.status,report.failureKind??'',report.discovered??0,'discovered;',rows.length,'extracted')
  return {id,source:report,passes:[first,second].map(r=>({metrics:r.metrics,errors:r.errors})),examples:rows,observationPreservationVerified:true,initialNotificationCount:0}
 }))
+const results=passes.map((pass,index)=>{
+ if(pass.status==='fulfilled')return pass.value
+ process.exitCode=1
+ return {id:ids[index],status:'failed',reason:String(pass.reason?.message??pass.reason)}
+})
 await writeFile(join(output,'report.json'),JSON.stringify({checkedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID??null,sourceRevision:process.env.GITHUB_SHA??null,method:'Two real bounded collection passes, disk reload, local notification planning and simulated outage preservation. External failures remain visible; not a scheduled-production or mobile-delivery proof.',sources:results},null,2)+'\n')

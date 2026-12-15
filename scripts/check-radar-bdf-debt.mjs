@@ -7,9 +7,12 @@ import {requestRadarSource} from './lib/radar-source-health.mjs'
 const source=PUBLICATION_SOURCES.find(s=>s.id==='bdf-debt'),out=process.argv[2]
 if(!out)throw Error('Output directory required')
 await fs.mkdir(out,{recursive:true})
-const report={sourceId:source.id,attemptedAt:new Date().toISOString(),runtime:{runId:process.env.GITHUB_RUN_ID??null,attempt:process.env.GITHUB_RUN_ATTEMPT??null,event:process.env.GITHUB_EVENT_NAME??null,codeRevision:process.env.GITHUB_SHA??null},expectedFields:['households:debt-to-gdp','households:financial-assets-to-gdp','snf:leverage','snf:debt-to-gdp'],sourceChecks:[],status:'failed'}
+const report={sourceId:source.id,attemptedAt:new Date().toISOString(),runtime:{runId:process.env.GITHUB_RUN_ID??null,attempt:process.env.GITHUB_RUN_ATTEMPT??null,event:process.env.GITHUB_EVENT_NAME??null,codeRevision:process.env.GITHUB_SHA??null},expectedFields:['households:debt-to-gdp','households:financial-assets-to-gdp','snf:leverage','snf:debt-to-gdp'],requests:[],sourceChecks:[],status:'failed'}
 async function acquire(url,name){
- const response=await requestRadarSource(fetch,url,{headers:{'User-Agent':'EpargnantLibre-Radar/2.0',Accept:'text/html'},signal:AbortSignal.timeout(25000)},()=>{})
+ const request={url,stage:name,attempts:0}
+ report.requests.push(request)
+ const response=await requestRadarSource(fetch,url,{headers:{'User-Agent':'EpargnantLibre-Radar/2.0',Accept:'text/html'},signal:AbortSignal.timeout(25000)},()=>{request.attempts++})
+ request.httpStatus=response.status
  if(!response.ok)throw Error(`HTTP ${response.status}`)
  if(response.url&&new URL(response.url).hostname!==source.host)throw Error('Unexpected issuer redirect')
  const raw=Buffer.from(await response.arrayBuffer())
