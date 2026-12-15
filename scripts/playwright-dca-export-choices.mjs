@@ -38,8 +38,12 @@ try{
   return {names,weights}
  })
  await page.reload()
- await preview.getByRole('button',{name:'Répartition des actifs',exact:true}).waitFor({timeout:90000})
- await download('Répartition des actifs','allocation-15'.replace('-15',''))
+ await preview.locator('img').waitFor({timeout:90000})
+ assert.equal(await preview.locator('nav').count(),0)
+ assert.equal(await preview.getByText(/PNG indisponible/).count(),2)
+ const pendingAllocation=page.waitForEvent('download')
+ await preview.getByRole('button',{name:'Télécharger le PNG',exact:true}).click()
+ assert.match((await pendingAllocation).suggestedFilename(),/-allocation\.png$/)
  // Keep a distinct proof rather than overwrite the initial five-line fixture.
  const imageData=await preview.locator('img').evaluate(async img=>{
   const response=await fetch(img.src),blob=await response.blob();return Array.from(new Uint8Array(await blob.arrayBuffer()))
@@ -64,8 +68,9 @@ try{
    allocationCanvases.push((await renderImageSeries(saved.profile,'all')).find(p=>p.id==='allocation').canvas)
    const longEight={...saved.profile,lines:Array.from({length:8},(_,i)=>newManualLine({label:`Placement ${i} — `+'Libellé long '.repeat(15),category:'Fonds en euros',weight:12.5,amount:10}))}
    const pages=await renderImageSeries(longEight,'all')
-   allocationCanvases.push(pages[1].canvas)
-   if(pages[1].canvas.height<=1000)throw Error('Long labels must expand the individual image')
+   if(pages.length!==1||pages[0].id!=='allocation')throw Error('Neutral holdings must only export the allocation')
+   allocationCanvases.push(pages[0].canvas)
+   if(pages[0].canvas.height<=1000)throw Error('Long labels must expand the individual image')
   }finally{CanvasRenderingContext2D.prototype.fillText=original}
   const inRing=texts.filter(d=>d.canvas===allocationCanvases[0]&&d.text.includes('%'))
   if(inRing.length!==saved.profile.lines.filter(l=>l.weight>0).length)throw Error('Every positive holding needs a percentage')
@@ -73,7 +78,7 @@ try{
   return {height:plan.height,width:plan.width,count:plan.labels.length,collisions,centerText:texts.filter(d=>allocationCanvases.includes(d.canvas)&&['100 %','du patrimoine','du portefeuille'].includes(d.text)).map(d=>d.text),names:plan.labels.map(l=>l.name),fiftyPages:fiftyPages.map(p=>p.id)}
  })
  assert.equal(audit.count,15);assert.deepEqual(audit.collisions,[]);assert.deepEqual(audit.centerText,[])
- assert.deepEqual(new Set(audit.names),new Set(fixture.names));assert.deepEqual(audit.fiftyPages,['complete','allocation','countries','sectors'])
+ assert.deepEqual(new Set(audit.names),new Set(fixture.names));assert.deepEqual(audit.fiftyPages,['allocation'])
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:1050})
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))

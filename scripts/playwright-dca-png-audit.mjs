@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto'
 import {chromium} from 'playwright'
 import {staticBrowser,staticBase} from './static-browser.mjs'
 import {ALL_PROFILES} from '../src/pages/dca-profiles/data.js'
-import {prepareProfile} from '../src/pages/dca-profiles/engine.js'
+import {prepareProfile,references} from '../src/pages/dca-profiles/engine.js'
 import {newManualLine} from '../src/pages/dca-profiles/placements.js'
-import {shortDonutName,holdingPercentage} from '../src/pages/dca-profiles/donut-layout.js'
+import {shortDonutName,holdingPercentage,individualColor,holdingColor} from '../src/pages/dca-profiles/donut-layout.js'
 const out=process.env.DCA_PNG_ARTIFACTS||'test-artifacts/dca-png-audit'
 const base=process.env.DCA_PNG_BASE_URL||staticBase
 const seed=prepareProfile(ALL_PROFILES[0])
@@ -58,12 +58,17 @@ for(const width of [1440,390]){
     await page.goto(base+'le-dca-de?mode=dca')
    }
    const preview=page.getByRole('region',{name:'Image des expositions',exact:true}).filter({visible:true})
-   await preview.locator('nav').waitFor({timeout:90000})
+   await preview.locator('img').waitFor({timeout:90000})
+   const neutral=profile.lines.every(l=>l.manual||references[l.asset]?.outsideClassification)
+   if(neutral){
+    assert.equal(await preview.locator('nav').count(),0)
+    assert.equal(await preview.getByText(/Aucun support éligible/).count(),2)
+   }else await preview.locator('nav').waitFor({timeout:90000})
    const actual=await page.evaluate(()=>JSON.parse(localStorage.getItem('el-dca-draft-v1')).profile)
    assert.equal(actual.name,profile.name,'The requested profile must actually be restored')
    const audits={}
-   for(const [label,id] of choices){
-    await preview.getByRole('button',{name:label,exact:true}).click()
+   for(const [label,id] of neutral?[choices[1]]:choices){
+    if(!neutral)await preview.getByRole('button',{name:label,exact:true}).click()
     const image=preview.locator('img');await image.evaluate(img=>img.decode())
     const state=await image.evaluate(async img=>({audit:window.pngAudit[img.src],sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await(await fetch(img.src)).arrayBuffer()))).map(b=>b.toString(16).padStart(2,'0')).join('')}))
     assert(state.audit,`${profile.id}/${id}: export audit missing`)
@@ -90,12 +95,22 @@ for(const width of [1440,390]){
     results.push({profile:profile.id,width,image:id,filename,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),size})
     if(width===390&&(targeted.some(p=>p.id===profile.id)||['julien','debate-jeanbaptiste'].includes(profile.id)))await viewer.screenshot({path:`${out}/opened-${profile.id}-${id}-390.png`,fullPage:true})
    }
-   const sort=slices=>slices.map(s=>({color:s.color,weight:Math.round(s.weight*10)/10})).sort((a,b)=>a.color.localeCompare(b.color)||a.weight-b.weight)
-   const global=sort(audits.complete),individual=sort(audits.allocation)
-   assert.deepEqual(global.map(s=>s.color),individual.map(s=>s.color),'Holding colours differ between global and individual')
-   for(let i=0;i<global.length;i++)assert(Math.abs(global[i].weight-individual[i].weight)<.2,'Holding geometry differs')
+   const weights=actual.lines.filter(l=>l.weight>0).map(l=>l.weight).sort((a,b)=>b-a)
+   for(const [id,slices] of Object.entries(audits)){
+    const palette=id==='allocation'?individualColor:holdingColor
+    const colors=await page.evaluate(colors=>{
+     const ctx=document.createElement('canvas').getContext('2d')
+     return colors.map(color=>{ctx.fillStyle=color;return ctx.fillStyle})
+    },weights.map((_,i)=>palette(i)))
+    assert.equal(slices.length,weights.length)
+    slices.sort((a,b)=>colors.indexOf(a.color)-colors.indexOf(b.color))
+    for(const [i,slice] of slices.entries()){
+     assert.equal(slice.color,colors[i],id+' palette '+i)
+     assert(Math.abs(slice.weight-weights[i])<.000001,id+' holding geometry '+i)
+    }
+   }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-   console.log(`${width}: ${profile.id}: 4 PNG saved, reopened and checked`)
+   console.log(`${width}: ${profile.id}: ${neutral?1:4} PNG saved, reopened and checked`)
   }
   if(profiles.at(-1)?.id==='mixed'){
   // Rapid real edits: the old image disappears, then each new export contains the new identity and data.
