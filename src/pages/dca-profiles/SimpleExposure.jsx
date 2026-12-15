@@ -46,7 +46,7 @@ export default function SimpleExposure({isin}){
   </div>
     {!analysis.errors.length&&<details className="dca-note">
      <summary>Détails des données · pays {pct(exposureDisplay(analysis.countries).coverage)} · secteurs {pct(exposureDisplay(analysis.sectors).coverage)}</summary>
-     <p>Synthèse indicative des répartitions publiées. Les méthodes des sources peuvent différer ; les ETF synthétiques utilisent une exposition d’indice documentée, sans leur panier de substitution. Les donuts sont rapportés au périmètre pays/secteurs indiqué. Les supports d’épargne, fonds en euros, métaux, cryptos et supports explicitement obligataires ou monétaires restent dans l’allocation, hors de ces donuts. Les données manquantes gardent leur poids dans les donuts ; elles ne sont pas redistribuées.</p>
+     <p>Synthèse indicative des répartitions publiées. Les méthodes des sources peuvent différer. Les ETF synthétiques utilisent une exposition d’indice documentée, sans leur panier de substitution. Chaque graphique indique la part du portefeuille analysée. Les pourcentages du graphique portent sur les positions identifiées. Les supports d’épargne, fonds en euros, métaux, cryptos et supports explicitement obligataires ou monétaires restent dans l’allocation, hors de ces donuts. Un support éligible sans données valides bloque l’image de l’axe concerné. Son poids reste dans le périmètre. La couverture mesure la part documentée et ne garantit pas l’exactitude des classements.</p>
      {['countries','sectors'].map(f=>{const e=analysis[f],d=exposureDisplay(e);return <div key={f}>
       <strong>{f==='countries'?'Géographie':'Secteurs'} : {pct(d.coverage)} ventilés{e.neutralWeight>0?` · ${pct(e.neutralWeight)} hors classification`:''}{d.missing>=MIN_VISIBLE_MISSING_EXPOSURE?` · ${pct(d.missing)} non ventilés`:''}</strong>
       {d.omitted.map((o,i)=><p key={`${o.asset}-${i}`}>{o.label||o.asset} : {o.reason} ({pct(o.weight)}).</p>)}
@@ -61,8 +61,8 @@ export default function SimpleExposure({isin}){
       <h3>{f==='countries'?'Pays':'Secteurs'}</h3><p>{v.scope}</p>
       {v.eligible>0?<table><thead><tr><th>Exposition</th><th>Part du périmètre</th><th>Part du portefeuille</th></tr></thead><tbody>
        {v.rows.map(row=><tr key={row.name}><td>{row.name}</td><td>{pct(row.weight)}</td><td>{pct(row.portfolioWeight)}</td></tr>)}
-       {v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<tr><td>Non ventilé ici</td><td>{pct(v.missing)}</td><td>{pct(v.portfolioMissing)}</td></tr>}
       </tbody></table>:<p>La géographie et les secteurs ne s’appliquent pas à ces actifs.</p>}
+      {v.eligible>0&&v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<p>Écart de couverture · {pct(v.missing)} du périmètre, soit {pct(v.portfolioMissing)} du portefeuille.</p>}
       {!!v.excludedAssets.length&&<p>Hors de ce donut : {v.excludedAssets.map(r=>`${r.name} (${pct(r.weight)} du portefeuille)`).join(', ')}.</p>}
      </section>})}
     </details>}

@@ -80,3 +80,22 @@ assert.equal(geography.rows.filter(x=>['Royaume-Uni','Britain'].includes(x.name)
 assert.deepEqual(geography.group.observations.map(x=>x.asset).sort(),leon.lines.map(x=>x.asset).sort())
 assert.equal(thomas.lines.filter(l=>l.isin?.length===12).reduce((n,l)=>n+l.weight,0),89)
 assert(thomas.lines.some(l=>l.label==='Or physique'&&l.weight===8&&l.amount===0))
+
+// Every combined export must honour both independent axis decisions.
+for(const [asset,ref] of Object.entries(references)){
+ const position=[{asset,isin:ref.isin||'',label:ref.name,weight:100}]
+ const a=Object.fromEntries(['countries','sectors'].map(field=>[field,publishedExposure(position,references,field)]))
+ const issue=publicationIssue(a.countries)||publicationIssue(a.sectors)
+ for(const id of ['complete','all','both'])assert.equal(Boolean(imageIssue(a,id)),Boolean(issue),asset+' '+id)
+ assert.equal(imageIssue(a,'allocation'),undefined)
+ for(const axis of ['countries','sectors']){
+  assert.equal(Boolean(imageIssue(a,axis)),Boolean(publicationIssue(a[axis])))
+  if(!imageIssue(a,axis))assert(!donutData(a,axis).rows.some(row=>/non ventilé/i.test(row.name)),asset)
+  const table=ref[axis]
+  if(table?.signedProof){
+   assert(table.rows.some(r=>r.weightPct<0))
+   assert.equal(table.signedProof.asOf,table.asOf)
+   assert.deepEqual(table.signedProof.rows,table.rows.map(r=>[r.name,r.weightPct]))
+  }
+ }
+}
