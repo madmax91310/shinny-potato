@@ -95,6 +95,16 @@ const collect = classification => createEdition(period, weekly, daily, classific
 assert.deepEqual(collect(v3).groups, qualified.groups)
 assert.throws(() => collect({...v3, version: 4}), /Photographie/)
 assert.throws(() => collect({...v3, asOf:'2026-11-28', generated:'2026-11-28T01:00:00Z'}), /hors période/)
+assert.throws(() => collect({...v3, generated: to + 'Tinvalid'}), /hors période/)
+const unknownStatus = structuredClone(v3)
+unknownStatus.funds.USF.status = 'unknown'
+assert.throws(() => collect(unknownStatus), /Statut de classification/)
+const unknownGroup = structuredClone(v3)
+unknownGroup.funds.USF.group = 'unknown-stocks'
+assert.throws(() => collect(unknownGroup), /Groupe actions/)
+const extraGroup = structuredClone(v3)
+extraGroup.taxonomy[0].groups.push({id:'other-stocks', segments:[]})
+assert.throws(() => collect(extraGroup), /Groupe actions/)
 v3.funds.USF.segment = 'sector-technology'
 assert.throws(() => collect(v3), /Affectation/)
 const reversed = structuredClone(weekly)
