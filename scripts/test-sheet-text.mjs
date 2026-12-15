@@ -91,3 +91,17 @@ for(const source of ETFS){
   }
 }
 console.log(frozen.length,'témoins historiques, 4 mutations rejetées,',total,'textes vérifiés')
+
+import { sheetChecks } from '../src/pages/etf-sheets/checks.js'
+const sampleSheet = getPresentationCopy(ETFS[0])
+const sampleData = ETF_PUBLICATION_DATA[sampleSheet.isin]
+const sampleDay = new Date(sampleData.checkedAt)
+function inspectSheet(data) {
+  const model = publication(sampleSheet,sampleSheet.listing,sampleDay,data)
+  return sheetChecks(sampleSheet,sampleSheet.listing,model,sampleDay,data)
+}
+assert(inspectSheet({...sampleData,fee:sampleData.fee+1}).some(c=>c.blocked && c.field==='Frais'))
+assert(inspectSheet({...sampleData,listings:[]}).some(c=>c.blocked && !c.date))
+assert(inspectSheet({...sampleData,checkedAt:'2000-01-01'}).some(c=>c.blocked && c.date==='2000-01-01'))
+assert(!inspectSheet({...sampleData,pea:undefined}).some(c=>c.field==='PEA'))
+assert(!inspectSheet(sampleData).some(c=>c.blocked))
