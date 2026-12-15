@@ -104,7 +104,20 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
   const updateDraft = patch => onDraftChange(tweet.id, { ...draft, first:false, text, ...patch, checkedAt: null, verifiedText: null, verifiedAsOf: null })
 
   async function handleCopy(publish = false, hook) {
-    const payload = copyPayload({tweet, version, familyDate, blocked}, publish)
+    let checked = tweet
+    if (publish && String(tweet.id).startsWith('etf-guide:')) {
+      try {
+        const {readChecks, attachCheck} = await import('./guideChecks.js')
+        const report = await readChecks()
+        if (tweet.guideCheck?.checkedAt > report.run) throw Error()
+        checked = await attachCheck(tweet, report, bankToday())
+        if (!contentValidity(checked, version).ready) throw Error()
+      } catch {
+        notifyPublication('Contrôle indisponible ou guide suspendu. Actualise la Banque avant de copier.', 'error')
+        return
+      }
+    }
+    const payload = copyPayload({tweet:checked, version, familyDate, blocked}, publish)
     if (!payload) return
     const copyText = hook ? copyPayload({tweet, version:{text:hook}}, false) : payload
     setManualCopy(null)

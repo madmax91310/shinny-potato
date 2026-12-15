@@ -28,7 +28,7 @@ const marketIds = new Set([10, 15, 17, 21, 24, 27, 32, 37])
 const guideReviews = new Map(ETF_GUIDES.map(g => [g.id, g]))
 export function reviewPolicy(tweet) {
   const guide = guideReviews.get(tweet.id)
-  if (guide && tweet.text === guide.text) return reviewed(tweet, guide.reviewedAt)
+  if (guide && tweet.text === guide.text) return reviewed(tweet, tweet.guideCheck?.checkedAt ?? guide.reviewedAt)
   if (['angle:x-1', 'angle:x-2', 'angle:x-6'].includes(tweet.id)) return { kind: 'general', maxAge: null }
   if (tweet.category === 'Question dimanche') return { kind: 'general', maxAge: null }
   if ([10, 17, 21, 27, 32, 48].includes(tweet.id) && tweet.reviewedAt && tweet.dataContract?.kind === 'live-guide') {
@@ -95,6 +95,8 @@ export const bankToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Eur
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 const age = (date, today) => (Date.parse(today) - Date.parse(date)) / 86400000
 export function contentValidity(tweet, draft, today = bankToday()) {
+  if (tweet.guideCheck?.blocked) return {ready:false, label:tweet.guideCheck.reason}
+  if (tweet.guideCheck?.expires && tweet.guideCheck.expires < today) return {ready:false, label:'Justificatifs du guide à renouveler'}
   if (tweet.missingShareProof) return {ready:false, label:'Fiche en attente de preuve émetteur'}
   if (tweet.id === 'etf-guide:replication') {
     const fields = tweet.dataContract?.fields ?? []
