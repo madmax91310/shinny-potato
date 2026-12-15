@@ -74,7 +74,11 @@ def public_page(url, content_types=('text/html',), max_bytes=12_000_000):
 
 def pdf_text(body, crop=None, raw=False):
     if not body.startswith(b'%PDF-'):
-        reject('Expected official PDF, received another document')
+        # Keep a fingerprint for cross-run comparison without logging the response body.
+        prefix = body.lstrip()[:64].lower()
+        kind = 'HTML' if prefix.startswith((b'<!doctype html', b'<html')) else (
+            'JSON-like' if prefix.startswith((b'{', b'[')) else 'unknown format')
+        reject(f'Expected official PDF, received another document ({kind}, {len(body)} bytes, sha256={proof(body)})')
     with tempfile.TemporaryDirectory() as folder:
         path = pathlib.Path(folder) / 'source.pdf'
         path.write_bytes(body)
@@ -98,6 +102,8 @@ def document_date(value, now=None, max_age=75):
     months = {m.lower(): i for i, m in enumerate(['January','February','March','April','May','June',
               'July','August','September','October','November','December'], 1)}
     months.update({k[:3]: v for k, v in list(months.items())})
+    if not isinstance(value, str) or not value.strip():
+        reject('Missing official document date')
     value = value.strip().replace(',', '')
     parts = value.split()
     if len(parts) == 3 and parts[1].lower() in months:
@@ -108,8 +114,11 @@ def document_date(value, now=None, max_age=75):
         result = dt.datetime.strptime(value, '%d/%m/%Y').date()
     else:
         result = dt.date.fromisoformat(value)
-    if result > now.date() or (now.date() - result).days > max_age:
-        reject('Official document date is missing, future or stale')
+    age = (now.date() - result).days
+    if age < 0 or age > max_age:
+        issue = 'future' if age < 0 else 'stale'
+        reject(f'Official document date is missing, future or stale ({issue}: asOf={result}, '
+               f'control={now.date()}, age={age} days, limit={max_age} days)')
     return result.isoformat()
 
 

@@ -116,24 +116,37 @@ function exposureKey(classification) {
   return null
 }
 
+function calendarDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
+}
+
 function checkTaxonomy(taxonomy, end) {
   const date = taxonomy.cite?.as_of
   checkCite(taxonomy.cite, date)
-  requireData(/^\d{4}-\d{2}-\d{2}$/.test(date) && date >= end && date <= shift(end, 7)
-    && [2, 3].includes(taxonomy.version) && taxonomy.funds && typeof taxonomy.funds === 'object'
+  requireData(calendarDate(date) && date >= end && date <= shift(end, 7)
+    && [2, 3].includes(taxonomy.version) && taxonomy.funds && typeof taxonomy.funds === 'object' && !Array.isArray(taxonomy.funds)
     && Array.isArray(taxonomy.taxonomy), 'Photographie des catégories ETFIQ indisponible pour cette semaine.')
   if (taxonomy.version === 3) {
     // v3 dates the classification book separately from the cited market data.
-    requireData(/^\d{4}-\d{2}-\d{2}$/.test(taxonomy.asOf) && taxonomy.asOf >= date
-      && taxonomy.asOf <= shift(end, 7) && taxonomy.generated?.slice(0, 10) === taxonomy.asOf,
+    requireData(calendarDate(taxonomy.asOf) && taxonomy.asOf >= date && taxonomy.asOf <= shift(end, 7)
+      && typeof taxonomy.generated === 'string' && taxonomy.generated.slice(0, 10) === taxonomy.asOf
+      && /^T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(taxonomy.generated.slice(10))
+      && Date.parse(taxonomy.generated) <= Date.now(),
     'Photographie v3 des catégories ETFIQ hors période.')
+    requireData(Object.values(taxonomy.funds).every(row => ['classified', 'partial', 'desk'].includes(row?.status)),
+      'Statut de classification ETFIQ inconnu.')
     const stocks = taxonomy.taxonomy.filter(row => row.id === 'stocks')
     requireData(stocks.length === 1, 'Classification actions ETFIQ ambiguë.')
-    for (const id of ['us-stocks', 'international-stocks', 'sector-stocks']) {
+    const stockGroups = ['us-stocks', 'international-stocks', 'sector-stocks']
+    requireData(matches(stocks[0].groups?.map(group => group.id).sort(), [...stockGroups].sort())
+      && Object.values(taxonomy.funds).every(row => row.status !== 'classified' || row.category !== 'stocks'
+        || stockGroups.includes(row.group)), 'Groupe actions ETFIQ inconnu ou ambigu.')
+    for (const id of stockGroups) {
       const groups = stocks[0].groups.filter(group => group.id === id)
       requireData(groups.length === 1, 'Groupe ETFIQ absent ou dupliqué : ' + id)
       const segments = groups[0].segments.map(row => row.id)
-      requireData(segments.length && new Set(segments).size === segments.length
+      requireData(segments.length && segments.every(id => typeof id === 'string' && id.trim()) && new Set(segments).size === segments.length
         && Object.values(taxonomy.funds).every(row => row.status !== 'classified' || row.group !== id
           || (row.category === 'stocks' && typeof row.segment === 'string' && segments.includes(row.segment))),
       'Affectation ETFIQ incohérente : ' + id)
