@@ -260,25 +260,25 @@
     "isin": "IE00BK5BQW10",
     "checkedAt": "2026-12-15",
     "sourceUrl": "https://fund-docs.vanguard.com/FTSE_North_America_UCITS_ETF_USD_Accumulating_9680_FR_INT_EN.pdf",
-    "documentSha256": "07576d51eaad5533c3a0056b5c8e8c54fa88c3a3cea5241e5786975b31f32a27",
+    "documentSha256": "d8133b370c116cd74ec4fe36055b1edd7eba19e7791b6cdb466a8928dfc38c43",
     "countries": {
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "method": "FTSE Country of Risk",
-      "sha256": "f13e2bd6c1dd41f24b93656bc499b57eaa18f47a767b471f0d7eb93ce46e6e59",
+      "sha256": "7efca1d83c9d56b09725094b9208743442e6153c5c44aef22cae9e9a30790d1a",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 95.3216642596
+          "weightPct": 95.32715
         },
         {
           "name": "Canada",
-          "weightPct": 4.6783357404
+          "weightPct": 4.59885
         },
         {
           "name": "United Kingdom",
-          "weightPct": 0
+          "weightPct": 0.074
         },
         {
           "name": "Other",
@@ -287,37 +287,37 @@
       ]
     },
     "sectors": {
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://fund-docs.vanguard.com/FTSE_North_America_UCITS_ETF_USD_Accumulating_9680_FR_INT_EN.pdf",
       "rows": [
         {
           "name": "Technology",
-          "weightPct": 41.1
+          "weightPct": 39.3
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 3.6
+          "weightPct": 3.7
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 11.8
+          "weightPct": 12.9
         },
         {
           "name": "Utilities",
-          "weightPct": 2.3
+          "weightPct": 2.4
         },
         {
           "name": "Financials",
-          "weightPct": 11.1
+          "weightPct": 11.3
         },
         {
           "name": "Telecommunications",
-          "weightPct": 2.0
+          "weightPct": 2.1
         },
         {
           "name": "Industrials",
-          "weightPct": 10.8
+          "weightPct": 11.1
         },
         {
           "name": "Basic Materials",
@@ -325,15 +325,15 @@
         },
         {
           "name": "Health Care",
-          "weightPct": 9.1
+          "weightPct": 9.3
         },
         {
           "name": "Real Estate",
-          "weightPct": 1.6
+          "weightPct": 1.7
         },
         {
           "name": "Energy",
-          "weightPct": 4.6
+          "weightPct": 4.2
         }
       ]
     },
