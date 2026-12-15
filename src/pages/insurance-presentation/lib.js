@@ -4,7 +4,7 @@ export const fundGuarantee = fund => fund.guarantee != null ? `Garantie annuelle
 const accessExpired = (fund, today) => fund.accessValidUntil && fund.accessValidUntil < today
 const todayIso = () => new Date().toISOString().slice(0, 10)
 function presentationHook({ name }) {
-  return `💶 ${name} : quel budget à l’ouverture, quels placements et quels frais ? 👇`
+  return `💶 ${name}, combien faut-il verser au départ et quels frais vas-tu payer ? 👇`
 }
 // Keep contractual detail in the data and UI; publish only decision-relevant conditions.
 function shortFundAccess(fund) {

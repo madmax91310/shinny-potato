@@ -50,7 +50,7 @@ export const PRACTICAL_EDITORIAL = {
  ['💻 Le poids des secteurs', 'Avec un ETF tech en complément, tu peux donner encore plus de place à un secteur déjà important dans tes autres ETF.'],
  ['⚖️ La répartition de ton argent', 'Un ETF qui représente 5 % de ton portefeuille n’a pas le même effet qu’une ligne à 50 %.'],
  ], 'La diversification dépend des actifs détenus et de leurs poids dans le portefeuille entier, pas du seul nombre d’ETF.'),
- 'portfolio-case': copy('Tu vois un portefeuille d’ETF et tu te demandes s’il te conviendrait ?\n\nSon objectif, sa composition et son suivi doivent correspondre à tes besoins', [
+ 'portfolio-case': copy('Ce portefeuille d’ETF te plaît. Est-ce qu’il te convient pour autant ?\n\nSon objectif, sa composition et son suivi doivent correspondre à tes besoins', [
  ['🎯 L’usage de cet argent', 'Quand en auras-tu besoin ? Quelle baisse pourrais-tu supporter ? Ces questions passent avant le choix des ETF.'],
  ['🧩 Le rôle de chaque ligne', 'Le placement principal et les compléments n’ont pas le même rôle. Chaque ETF doit avoir une raison d’être là.'],
  ['🔎 Les entreprises en commun', 'Les indices et les pays couverts révèlent les premiers recoupements. Les principales entreprises peuvent se retrouver dans plusieurs lignes.'],
@@ -70,20 +70,20 @@ export const PRACTICAL_EDITORIAL = {
  'bonds-term': copy('Ton ETF obligataire affiche une année dans son nom. Cela garantit-il ce que tu récupéreras à la fin ?\n\nCette date décrit la durée prévue du fonds, pas une promesse de remboursement', null, 'La date indique quand le fonds prévoit de se terminer. Elle ne garantit pas le capital récupéré et ne supprime pas le risque de défaut des émetteurs.'),
  'livret-euro': copy('Livret A ou fonds euros pour garder une épargne disponible ?\n\nLes conditions de retrait comptent aussi', null, 'Le contrat précise le délai de rachat et les conditions de garantie. Pouvoir retirer son argent et pouvoir le récupérer immédiatement sont deux choses différentes.'),
  'euro-monetary': copy('Un fonds euros et un ETF monétaire peuvent sembler proches quand tu cherches de la stabilité.\n\nLa garantie du capital est pourtant une différence essentielle', null, 'Une garantie dépend de celui qui la porte et de ses conditions. Un ETF monétaire reste un placement sans garantie du capital, même si ses variations sont faibles.'),
- 'pea-provider': copy('Deux établissements proposent un PEA, mais lequel correspond à tes achats ?\n\nVoici les différences à comparer', [
+ 'pea-provider': copy('Tu compares deux PEA. Le prix de l’ordre suffit-il pour choisir ?\n\nVoici les différences à comparer', [
  ['💶 Le coût des ordres', 'Le tarif dépend du montant de chaque ordre. Le prix mis en avant ne correspond pas forcément à tes achats habituels.'],
  ['📋 Les frais du compte', 'Les droits de garde et les frais d’inactivité peuvent s’ajouter au courtage. Certaines offres les suppriment sous conditions.'],
  ['🔎 Les placements accessibles', 'L’ISIN et la place de cotation identifient l’ETF accessible. Un PEA ne donne pas automatiquement accès à tous les ETF éligibles.'],
  ['🤝 Les services', 'Les modalités de versement, de passage d’ordres, d’assistance et de transfert changent selon l’établissement.'],
  ], 'Les règles fiscales du PEA restent les mêmes. Les différences viennent des établissements et du coût de tes opérations.'),
- 'multiple-av': copy('Ouvrir plusieurs assurances-vie : qu’est-ce que cela peut t’apporter ?\n\nFrais, assureurs et supports disponibles sont à comparer avant de multiplier les contrats', null, 'Un contrat supplémentaire peut donner accès à d’autres supports, tarifs ou assureurs. Ouvrir plusieurs contrats ne multiplie pas l’abattement annuel sur les gains retirés.'),
+ 'multiple-av': copy('Tu as déjà une assurance-vie. Quel intérêt d’en ouvrir une autre ?\n\nFrais, assureurs et supports disponibles sont à comparer avant de multiplier les contrats', null, 'Un contrat supplémentaire peut donner accès à d’autres supports, tarifs ou assureurs. Ouvrir plusieurs contrats ne multiplie pas l’abattement annuel sur les gains retirés.'),
  'before-etf': copy('Tu vas acheter ton premier ETF ?\n\nVoici les points à vérifier avant de passer l’ordre', [
  ['🏢 L’indice suivi', 'L’indice détermine les entreprises ou les actifs détenus. Le nom de l’ETF ne suffit pas toujours à comprendre son contenu.'],
  ['🔎 La bonne part', 'L’ISIN identifie la part et permet de vérifier son accès dans ton enveloppe. Deux parts d’un même fonds peuvent avoir des caractéristiques différentes.'],
  ['💶 Les frais', 'Les frais annuels du fonds, le coût de l’ordre et l’écart entre prix d’achat et de vente, appelé spread, réduisent le résultat.'],
  ['📉 Le risque', 'La baisse supportable et la date à laquelle tu auras besoin de l’argent comptent dans ce choix.'],
  ], 'Le document d’informations clés, le DIC, présente le produit et ses risques. Un point incompris mérite d’être éclairci avant l’achat.'),
- 'transfer-pea': copy('Tu veux déplacer ton PEA vers un autre établissement ?\n\nVoici les vérifications utiles pour préparer le transfert', [
+ 'transfer-pea': copy('Tu transfères ton PEA. Tous tes titres peuvent-ils te suivre ?\n\nVoici les vérifications utiles pour préparer le transfert', [
  ['🔎 Les titres acceptés', 'Le nouvel établissement doit pouvoir recevoir chaque ligne. Les ISIN évitent les confusions entre parts.'],
  ['⏳ Les opérations en cours', 'Des opérations non terminées peuvent retarder le transfert. Leur état doit être clarifié avant la demande.'],
  ['💶 Le compte espèces', 'Les frais éventuels doivent pouvoir être réglés avec le montant disponible sur le compte espèces.'],
@@ -115,14 +115,14 @@ export const PRACTICAL_EDITORIAL = {
  ], 'L’avis de l’émetteur décrit les changements réels. Un nouveau nom, à lui seul, ne suffit pas à décider.'),
  'same-world': copy('Deux ETF suivent le MSCI World. Comment les départager ?\n\nLe choix se joue aussi sur la part exacte et sur le coût de tes achats', null, 'La part exacte et le coût des achats peuvent faire la différence. Les frais annuels du fonds comptent, mais ils ne résument pas à eux seuls le choix.'),
  'change-etf': copy('Un ETF moins cher vient de sortir. Est-ce que vendre le tien vaut le coût ?\n\nCalculons le temps nécessaire pour amortir la vente et le nouvel achat', null, 'L’économie attendue doit être rapportée au coût de la vente et du nouvel achat. Sur CTO, la fiscalité d’une éventuelle plus-value doit aussi être examinée avant de décider.'),
- 'where-savings': copy('Tu sais que tu auras bientôt besoin de ton épargne ?\n\nLa disponibilité et la garantie du capital comptent avant le rendement', [
+ 'where-savings': copy('Tu auras bientôt besoin de ton épargne. Pourras-tu la récupérer à temps ?\n\nLa disponibilité et la garantie du capital comptent avant le rendement', [
  ['📅 La date du projet', 'La date d’utilisation de l’argent fixe l’horizon. Une marge permet de ne pas dépendre d’un retrait au dernier moment.'],
  ['⏳ Le délai pour récupérer l’argent', 'Les délais de retrait, de vente et de règlement doivent correspondre à la date du projet.'],
  ['🔒 La garantie', 'La garantie précise ce qui est couvert, par qui et sous quelles conditions.'],
  ['💶 Le rendement réellement reçu', 'Le rendement reçu dépend des frais, des impôts et des conditions annoncées pour l’obtenir.'],
  ], 'Une bonne performance passée n’empêche pas de devoir vendre en perte au moment du projet. Le placement doit correspondre à la date prévue d’utilisation.'),
  'fees-euros': copy('Un écart de frais paraît petit en pourcentage. Combien représente-t-il en euros sur la durée ?\n\nCette simulation garde le même rendement supposé pour isoler leur effet', null, 'La simulation fait varier les frais en gardant le même rendement supposé. Cela permet de voir leur effet, sans prétendre prévoir la performance du placement.'),
- 'delay-invest': copy('Que change le fait d’attendre avant d’investir une somme ?\n\nCette simulation compare les durées investies avec une même hypothèse de rendement', null, 'Le rendement est une hypothèse. Si les marchés baissent pendant l’attente, investir plus tard peut donner un meilleur résultat : ce calcul ne dit pas ce qui va se passer.'),
+ 'delay-invest': copy('Combien pourrait te coûter le fait d’attendre avant d’investir ?\n\nCette simulation compare les durées investies avec une même hypothèse de rendement', null, 'Le rendement est une hypothèse. Si les marchés baissent pendant l’attente, investir plus tard peut donner un meilleur résultat : ce calcul ne dit pas ce qui va se passer.'),
  'under-index': copy('Ton ETF affiche +8 %, mais tu vois +12 % pour son indice.\n\nLes méthodes de calcul peuvent expliquer une partie de cet écart', [
  ['💱 La devise', 'Un indice affiché en dollars et un ETF mesuré en euros peuvent donner des résultats différents.\n\nLe taux de change peut creuser l’écart, même si l’ETF suit correctement son indice.'],
  ['💰 Les dividendes', 'Certains graphiques montrent uniquement l’évolution des cours. D’autres intègrent les dividendes réinvestis.\n\nLa comparaison demande le même traitement des revenus des deux côtés.'],
@@ -135,7 +135,7 @@ export const PRACTICAL_EDITORIAL = {
  ['🧾 Les frais et les impôts', 'Ils réduisent le gain net et doivent être déduits du résultat.'],
  ['📈 La performance totale', 'La valeur du placement et les revenus cumulés se mesurent sur les mêmes dates. Cela permet de comparer avec un autre support.'],
  ], 'Le taux de distribution indique un revenu versé. Il ne suffit pas à mesurer le gain du placement.'),
- 'personal-performance': copy('Ton ETF a monté, mais ton compte affiche un autre pourcentage ?\n\nLes dates et les montants de tes achats peuvent expliquer la différence', null, 'La période et la méthode du courtier peuvent différer. Le rendement de tes versements et celui d’une part détenue sur toute la période ne mesurent pas la même chose.'),
+ 'personal-performance': copy('Pourquoi ton compte n’affiche-t-il pas la même performance que ton ETF ?\n\nLes dates et les montants de tes achats peuvent expliquer la différence', null, 'La période et la méthode du courtier peuvent différer. Le rendement de tes versements et celui d’une part détenue sur toute la période ne mesurent pas la même chose.'),
  'tracking': copy('Deux ETF suivent le même indice, mais leurs performances diffèrent.\n\nVoici les différences à comparer pour comprendre l’écart', [
  ['💱 La part et la devise', 'Une comparaison cohérente demande la même exposition, la même couverture contre le change et des rendements exprimés dans la même devise.'],
  ['💰 Les revenus', 'Les distributions doivent être prises en compte de la même façon. Une performance avec dividendes réinvestis ne se compare pas à un simple graphique de cours.'],

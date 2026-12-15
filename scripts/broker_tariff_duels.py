@@ -85,7 +85,11 @@ def qualify(rule, doc, day, effect, previous):
         raise ValueError('source finale différente de la source officielle attendue')
     hosts = {'fortuneo': ('www.fortuneo.fr',), 'bourso': ('www.boursobank.com',),
              'saxo': ('www.home.saxo',), 'xtb': ('www.xtb.com','xtb.com','xas-new-cdn.xtb.com')}
-    if not rule.url and (urlsplit(url).scheme!='https' or urlsplit(url).hostname not in hosts[rule.broker]):
+    if not rule.url and rule.broker == 'xtb' and urlsplit(url).hostname == 'document-assets.xtb.com':
+        from broker_document_sources import xtb_tariff_url
+        if not xtb_tariff_url(url):
+            raise ValueError('URL tarifaire invalide')
+    elif not rule.url and (urlsplit(url).scheme!='https' or urlsplit(url).hostname not in hosts[rule.broker]):
         raise ValueError('URL tarifaire invalide')
     if effect and (effect>day or effect<(previous.get('asOf') or '')):
         raise ValueError('date future ou régression de la grille')

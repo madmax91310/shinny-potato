@@ -1,6 +1,7 @@
+import { loadCondensed } from "./fonts.js"
 // Measure the entire list before drawing. Prefer complete groups and a shared
 // heading when a first category has to cross the column break.
-export function planColumns({ rows, W, gap, dense, space, width, wrap }) {
+export async function planColumns({ rows, W, gap, dense, space, width, wrap }) {
   function layout(s, f, one, tight = false) {
     const area = one ? W : (W - gap) / 2,
       hh = s + (tight ? 6 : dense ? 9 : 16),
@@ -35,6 +36,7 @@ export function planColumns({ rows, W, gap, dense, space, width, wrap }) {
     for (let s = 40; s >= 34 && !lay; s--) {
       for (const f of ['W', 'N', 'R']) {
         if (f === 'R' && s > 34) continue
+        if (f === 'R') await loadCondensed()
         lay = layout(s, f, false)
         if (lay) break
       }
@@ -44,6 +46,7 @@ export function planColumns({ rows, W, gap, dense, space, width, wrap }) {
     for (let q = lay.s; q >= Math.max(lay.s - 2, 34) && lay.split; q--)
       for (const font of ['W', 'N', 'R']) {
         if (font === 'R' && q > 34) continue
+        if (font === 'R') await loadCondensed()
         let alt = layout(q, font, false)
         if (alt && !alt.split) {
           lay = alt
@@ -51,5 +54,6 @@ export function planColumns({ rows, W, gap, dense, space, width, wrap }) {
         }
       }
   // Engines disagree on a few word widths. Spend row padding before paginating.
+  if (!lay && rows.length) await loadCondensed()
   return lay || (rows.length ? layout(34, 'R', rows.length < 2, true) : null)
 }

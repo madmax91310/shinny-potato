@@ -14,6 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from bs4 import BeautifulSoup
+from data_automation import retry_delay, stagger
 from publication_periods import completed_year, annual_status
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -32,6 +33,10 @@ def fetch(url, headers=None):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 data = response.read(MAX_PUBLICATION_BYTES + 1)
+                # A bounded read can return short without raising IncompleteRead.
+                length = getattr(response, 'headers', {}).get('Content-Length')
+                if length is not None and (not re.fullmatch(r'[0-9]+', length) or int(length) != len(data)):
+                    raise ValueError('Official publication length mismatch: ' + url)
             if len(data) > MAX_PUBLICATION_BYTES:
                 raise ValueError('Official publication exceeds size limit: ' + url)
             if not data:
@@ -40,10 +45,12 @@ def fetch(url, headers=None):
         except urllib.error.HTTPError as error:
             if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
+            delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             if attempt == 2:
                 raise
-        time.sleep(attempt + 1)
+            delay = 2 ** attempt
+        time.sleep(stagger(delay))
 
 
 def pdf_text(data, layout=True):
