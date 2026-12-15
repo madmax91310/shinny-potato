@@ -44,6 +44,13 @@ for (const [isin, record] of Object.entries(records)) {
     { ...source, performance: withCurrentStrategyYears(isin, source.performance) })
  }
 }
+// Keep the dated source in its registry. A retained index ranking cannot
+// override an outstanding conflict, including via the previous UI details.
+for (const [isin, record] of Object.entries(records)) {
+  if (record.fieldQualification?.holdings?.status === 'source-conflict' && record.holdings) {
+    records[isin] = {...record, holdings: null}
+  }
+}
 export const AUTOMATED_ETF = records;
 export const AUTOMATED_AUM = Object.fromEntries(Object.entries(records).filter(([, r]) => r.aum).map(([isin, r]) => {
   const a = r.aum;
@@ -67,6 +74,7 @@ export function refreshFundDetails(isin, previous = {}) {
     ...(previous.holdings?.length ? { holdingsAsOf: previous.holdingsAsOf ?? previous.asOf } : {}),
     ...(r.holdings && !unqualifiedFundRankingWeights(r.holdings) ? { holdings: r.holdings.rows.map(p => [p.name, p.weightPct]), holdingsAsOf: r.holdings.asOf, holdingsWeightBasis: r.holdings.weightBasis, holdingsSource: r.holdings.sourceUrl ?? r.sourceUrl, holdingsCheckedAt: r.holdings.checkedAt, holdingsBasis: r.holdings.basis === 'index' ? 'tracked-index' : (r.holdings.basis ?? 'fund'), basis: r.holdings.basis === 'index' ? 'tracked-index' : (r.holdings.basis ?? 'fund') } : {}),
     ...(unqualifiedFundRankingWeights(r.holdings) ? {holdings: [], holdingsAsOf: r.holdings.asOf, holdingsSource: r.holdings.sourceUrl ?? r.sourceUrl, holdingsWeightBasis: 'issuer-fund-ranking-unqualified-nav-denominator'} : {}),
+    ...(r.fieldQualification?.holdings?.status === 'source-conflict' ? {holdings: []} : {}),
     ...(r.sectors ? { sectors: r.sectors.rows.map(p => [p.label, p.weightPct]), sectorsAsOf: r.sectors.asOf,
       sectorsSource: r.sectors.sourceUrl ?? r.sourceUrl, sectorsCheckedAt: r.sectors.checkedAt, sectorsBasis: r.sectors.basis === 'index' ? 'tracked-index' : (r.sectors.basis ?? 'fund'), basis: r.sectors.basis === 'index' ? 'tracked-index' : (r.sectors.basis ?? 'fund') } : {}),
     ...(r.countries ? { countries: r.countries.rows.map(p => [p.name, p.weightPct]), countriesAsOf: r.countries.asOf, countriesSource: r.countries.sourceUrl ?? r.sourceUrl,

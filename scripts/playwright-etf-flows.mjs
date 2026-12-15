@@ -1,3 +1,4 @@
+import {lastWeekMonday} from '../src/pages/etf-flows/weekly.js'
 import assert from 'node:assert/strict'
 import {readFileSync, mkdirSync} from 'node:fs'
 import {spawn} from 'node:child_process'
@@ -19,7 +20,7 @@ let browser
 try {
  if(server) await waitPreview(server,base)
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH}:{})})
- for(const width of [1280,390,320]) {
+ for(const width of [1366,1280,390,320]) {
   const context=await browser.newContext({viewport:{width,height:950},permissions:['clipboard-read','clipboard-write'],reducedMotion:'reduce'})
   console.log('ETF flow viewport',width)
   const page=await context.newPage(), errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message))
@@ -30,8 +31,14 @@ try {
     await expect(page.getByText('Dernière édition validée', {exact:false})).toBeVisible()
     const text = weekly.post
     assert.equal(await page.locator('.flows-weekly-text').first().textContent(), text)
-    await page.getByRole('button',{name:'Copier le post',exact:true}).first().click()
-    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),text)
+    const copy = page.getByRole('button',{name:'Copier le post',exact:true}).first()
+    if (weekly.monday === lastWeekMonday()) {
+      await copy.click()
+      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),text)
+    } else {
+      await expect(copy).toBeDisabled()
+      await expect(page.getByText(/Copie suspendue/)).toBeVisible()
+    }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Automatic post overflow')
   } else {
     await expect(page.getByText('La première édition est en attente de données vérifiées.')).toBeVisible()

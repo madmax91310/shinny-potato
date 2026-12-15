@@ -14,7 +14,8 @@ const recoveryLabel = value => ({ reserved: 'Relance réservée', dispatched: 'R
 const publicationLabel = value => ({ success: 'Réussie', unverified:'Non démontrée', failure: 'En échec', 'not-run': 'Non exécutée', 'not-applicable': 'Sans objet' }[value] ?? 'Non documentée')
 const date = value => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat('fr-FR', {dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris'}).format(new Date(value)) : 'Non documenté'
 export default function AutomationFailures({review}) {
-  const [monitorExecutionError,setMonitorExecutionError]=useState('Vérification indépendante du moniteur en cours.')
+  const [monitorExecutionError,setMonitorExecutionError]=useState(null)
+  const [checking,setChecking]=useState(true)
   const [fullStatus,setFullStatus]=useState(null)
   const [monitor, setMonitor] = useState(null)
   const [alerts, setAlerts] = useState([])
@@ -40,14 +41,18 @@ export default function AutomationFailures({review}) {
       finally { clearTimeout(timeout) }
     }
     async function checkMonitor(){try{const error=await fetchMonitorExecutionHealth({signal:AbortSignal.timeout(12000)});if(active)setMonitorExecutionError(error)}catch{if(active)setMonitorExecutionError('Contrôle indépendant du moniteur indisponible ; son bon fonctionnement reste à démontrer.')}}
-    checkMonitor()
-    refresh()
-    const timer = setInterval(()=>{refresh();checkMonitor()}, 300000)
+    async function checkAll() {
+      setChecking(true)
+      await Promise.all([refresh(), checkMonitor()])
+      if (active) setChecking(false)
+    }
+    checkAll()
+    const timer = setInterval(checkAll, 300000)
     return () => { active = false; clearInterval(timer); controller?.abort() }
   }, [])
-  const observed = overview?.map(row=>(unavailable||monitorExecutionError||!monitorHealth(fullStatus).ok)&&row.state==='success'?{...row,state:'unknown'}:row)??[]
+  const observed = overview?.map(row=>(checking||unavailable||monitorExecutionError||!monitorHealth(fullStatus).ok)&&row.state==='success'?{...row,state:'unknown'}:row)??[]
   const rows=observed.filter(row=>filter==='all'||row.state===filter)
-  return <><ReviewInbox status={fullStatus} transportError={unavailable?'Lecture du moniteur échouée':monitorExecutionError} review={review}/><details className="dr-reminders" onToggle={e=>setSourcesOpen(e.currentTarget.open)}><summary>Documents sources : moniteur, producteurs et couverture par champ</summary><p>Vues complémentaires des signalements déjà rapprochés dans le centre de suivi. Leurs compteurs suivent des exécutions ou des champs propres à chaque document ; ils ne s’additionnent pas aux points concernés.</p>{sourcesOpen&&<><ReviewBoundary name="Historique des incidents"><Suspense fallback={<p>Chargement du document moniteur…</p>}><MonitoringIncidents monitor={monitor} /></Suspense></ReviewBoundary><section className="dr-automation" aria-label="Bilan des collectes automatiques">
+  return <><ReviewInbox checking={checking} status={fullStatus} transportError={unavailable?'Lecture du moniteur échouée':monitorExecutionError} review={review}/><details className="dr-reminders" onToggle={e=>setSourcesOpen(e.currentTarget.open)}><summary>Documents sources : moniteur, producteurs et couverture par champ</summary><p>Vues complémentaires des signalements déjà rapprochés dans le centre de suivi. Leurs compteurs suivent des exécutions ou des champs propres à chaque document ; ils ne s’additionnent pas aux points concernés.</p>{sourcesOpen&&<><ReviewBoundary name="Historique des incidents"><Suspense fallback={<p>Chargement du document moniteur…</p>}><MonitoringIncidents monitor={monitor} /></Suspense></ReviewBoundary><section className="dr-automation" aria-label="Bilan des collectes automatiques">
     <h2>Producteurs et contrôles automatiques</h2>
     <p className="dr-note">Les dates ci-dessous suivent les exécutions des collecteurs. Une collecte réussie peut conserver une valeur inchangée ; elle ne change pas la date de la donnée. La publication de l’application est suivie séparément. Les champs indisponibles figurent dans les réserves de cette page.</p>
     {!overview && !unavailable && <p role="status" className="dr-note">Chargement du bilan des collectes…</p>}

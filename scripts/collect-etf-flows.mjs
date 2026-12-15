@@ -17,6 +17,9 @@ const sectors = {
   'sector-real-estate-global': 'Immobilier mondial', 'sector-technology': 'Technologie', 'sector-utilities': 'Services aux collectivités',
 }
 const fundLabels = {
+  IWR: 'Actions américaines de taille moyenne', SGOV: 'Bons du Trésor américain de 0 à 3 mois',
+  URTH: 'Actions des marchés développés', MBB: 'Titres adossés à des créances hypothécaires',
+  QUAL: 'Actions américaines de qualité', EMB: 'Obligations des marchés émergents en dollars',
   TCAF: 'Actions à appréciation du capital', TLT: 'Bons du Trésor américain à 20 ans et plus',
   FNOV: 'Actions américaines avec protection partielle (novembre)', BAI: 'Intelligence artificielle et technologie',
   DYNF: 'Actions américaines à rotation factorielle', SOXX: 'Semi-conducteurs', QQQ: 'Nasdaq-100',
@@ -76,7 +79,7 @@ function dailyMap(daily, date, opens) {
     && daily.total?.funds > 0 && Number.isSafeInteger(daily.total.flowUsd),
   `Relevé ETFIQ partiel ou invalide pour le ${date}.`)
   const rows = new Map(), seen = new Set()
-  let publishedFunds = 0, publishedFlow = 0
+  let publishedFunds = 0, publishedFlow = 0, inflows = 0, outflows = 0
   for (const row of daily.funds) {
     requireData(typeof row.ticker === 'string' && /^[A-Z0-9][A-Z0-9.-]*$/.test(row.ticker) && !seen.has(row.ticker),
       `Ticker invalide ou dupliqué le ${date}.`)
@@ -87,10 +90,16 @@ function dailyMap(daily, date, opens) {
       `Flux USD invalide pour ${row.ticker} le ${date}.`)
     publishedFunds++
     publishedFlow += row.flowUsd
+    inflows += Math.max(row.flowUsd, 0)
+    outflows += Math.min(row.flowUsd, 0)
     if (row.navDate === opens) rows.set(row.ticker, row)
   }
   requireData(publishedFunds === daily.total.funds && publishedFlow === daily.total.flowUsd,
     `Le détail du relevé ETFIQ ne correspond pas au total du ${date}.`)
+  if ('inflowsUsd' in daily.total || 'outflowsUsd' in daily.total) {
+    requireData(inflows === daily.total.inflowsUsd && outflows === daily.total.outflowsUsd,
+      `Entrées ou sorties USD incohérentes le ${date}.`)
+  }
   requireData(rows.size > 0, `Aucun relevé de séance exploitable le ${date}.`)
   return rows
 }
@@ -111,8 +120,25 @@ function checkTaxonomy(taxonomy, end) {
   const date = taxonomy.cite?.as_of
   checkCite(taxonomy.cite, date)
   requireData(/^\d{4}-\d{2}-\d{2}$/.test(date) && date >= end && date <= shift(end, 7)
-    && taxonomy.version === 2 && taxonomy.funds && typeof taxonomy.funds === 'object'
+    && [2, 3].includes(taxonomy.version) && taxonomy.funds && typeof taxonomy.funds === 'object'
     && Array.isArray(taxonomy.taxonomy), 'Photographie des catégories ETFIQ indisponible pour cette semaine.')
+  if (taxonomy.version === 3) {
+    // v3 dates the classification book separately from the cited market data.
+    requireData(/^\d{4}-\d{2}-\d{2}$/.test(taxonomy.asOf) && taxonomy.asOf >= date
+      && taxonomy.asOf <= shift(end, 7) && taxonomy.generated?.slice(0, 10) === taxonomy.asOf,
+    'Photographie v3 des catégories ETFIQ hors période.')
+    const stocks = taxonomy.taxonomy.filter(row => row.id === 'stocks')
+    requireData(stocks.length === 1, 'Classification actions ETFIQ ambiguë.')
+    for (const id of ['us-stocks', 'international-stocks', 'sector-stocks']) {
+      const groups = stocks[0].groups.filter(group => group.id === id)
+      requireData(groups.length === 1, 'Groupe ETFIQ absent ou dupliqué : ' + id)
+      const segments = groups[0].segments.map(row => row.id)
+      requireData(segments.length && new Set(segments).size === segments.length
+        && Object.values(taxonomy.funds).every(row => row.status !== 'classified' || row.group !== id
+          || (row.category === 'stocks' && typeof row.segment === 'string' && segments.includes(row.segment))),
+      'Affectation ETFIQ incohérente : ' + id)
+    }
+  }
   const sectorSegments = taxonomy.taxonomy.find(row => row.id === 'stocks')?.groups?.find(group => group.id === 'sector-stocks')?.segments
   requireData(sectorSegments && matches(sectorSegments.map(row => row.id).sort(), Object.keys(sectors).sort()),
     'Les catégories sectorielles ETFIQ ont changé.')
@@ -123,6 +149,9 @@ export function createEdition(period, weekly, daily, taxonomy, sources) {
   checkWeekly(weekly, period)
   checkTaxonomy(taxonomy, sessions.at(-1))
   const maps = sessions.map((date, index) => dailyMap(daily[index], date, index === 0 ? opens : sessions[index - 1]))
+  requireData(weekly.funds.inflows.every(row => Number.isSafeInteger(row.flow) && row.flow > 0)
+    && weekly.funds.outflows.every(row => Number.isSafeInteger(row.flow) && row.flow < 0),
+  'Signe ou montant USD invalide dans le classement hebdomadaire ETFIQ.')
   const published = new Map()
   for (const row of [...weekly.funds.inflows, ...weekly.funds.outflows]) {
     requireData(typeof row.t === 'string' && !published.has(row.t), 'Ticker dupliqué dans l’édition hebdomadaire ETFIQ.')
@@ -157,7 +186,8 @@ export function createEdition(period, weekly, daily, taxonomy, sources) {
     'Couverture insuffisante pour valider les trois blocs, dont les États-Unis.')
   const {inflows, outflows} = rankRows(funds)
   return {
-    monday: period.monday, sessions, currency: 'USD', sources: {...sources, taxonomyDate: taxonomy.cite.as_of},
+    monday: period.monday, sessions, currency: 'USD', sources: {...sources, taxonomyDate: taxonomy.cite.as_of,
+      ...(taxonomy.version === 3 ? {taxonomyVersion: 3, taxonomyBookDate: taxonomy.asOf} : {})},
     coverage: {universe: weekly.coverage.universe, verifiedFunds: funds.length, ...exclusions,
       dailyFunds: maps.map(map => map.size),
       geographyFunds: [...sums.geography.values()].reduce((sum, row) => sum + row.fundCount, 0),
