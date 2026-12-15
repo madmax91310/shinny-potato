@@ -26,8 +26,9 @@ CUSTOM_COLLECTOR = 'scripts/collect_exposure_expansion.py'
 # The collector checks the publication fallback before staging its record.
 # The check only reads the collected receipts, the original record and issuer
 # routes. Precision reconciliation reads only the two in-memory records.
+# Amundi book recovery reads only the same share configuration and issuer API.
 # The independent paths above are still outside acquisition.
-CUSTOM_SHA256 = '24e0cf80b2b2ab67e2f678a7ffa28202bdf72ca51a815da17b22e76535cbe605'
+CUSTOM_SHA256 = '774ae398546ceaf0f0fd5768b52b6079974df5f7208943aaaa44c807f08dc47a'
 
 
 def git_bytes(root, ref, path):

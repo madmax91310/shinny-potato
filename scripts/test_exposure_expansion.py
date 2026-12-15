@@ -8,6 +8,47 @@ from collect_dws_etf import parse_holdings
 from collect_invesco_allocations import parse_allocations
 
 class Expansion(unittest.TestCase):
+    def test_amundi_missing_header_uses_only_complete_dated_book(self):
+        import gzip
+        from unittest.mock import patch
+        from collect_exposure_expansion import collect_amundi
+        root = Path(__file__).parent
+        # Official ProductAPI response to amundi_payload on 2026-12-15.
+        book = json.loads(gzip.decompress((root/'fixtures/amundi-fr0007054358-20261215.json.gz').read_bytes()))
+        share = next(s for s in json.loads((root/'exposure-etf-expansion.json').read_text())['instruments']
+                     if s['isin'] == 'FR0007054358')
+        now = dt.datetime(2026,12,15,tzinfo=dt.timezone.utc)
+        summary = copy.deepcopy(book)
+        del summary['products'][0]['composition']
+        def replay(source):
+            with patch('collect_amundi_etf.fetch_api', side_effect=[summary,source]) as fetch:
+                result = collect_amundi(share, now)
+                self.assertIn('composition', fetch.call_args.args[0])
+                qualify(result, share)
+                return result
+        result = replay(book)
+        self.assertEqual(result['countries']['asOf'], '2026-12-11')
+        holdings = result['holdings']
+        self.assertEqual(holdings['asOf'], '2026-12-10')
+        self.assertEqual(holdings['sourceComponent'], 'compositionData')
+        self.assertEqual(len(holdings['rows']), 10)
+        self.assertEqual(holdings['rows'][0]['isin'], 'NL0010273215')
+        self.assertAlmostEqual(holdings['rows'][0]['weightPct'], 8.200006, places=6)
+        for field in ('date','count','benchmark','duplicate'):
+            broken = copy.deepcopy(book)
+            product = broken['products'][0]
+            rows = product['composition']['compositionData']
+            if field == 'date':
+                rows[-1]['compositionCharacteristics']['date'] = '2026-12-11'
+            elif field == 'count':
+                rows.pop()
+            elif field == 'benchmark':
+                product['characteristics']['BENCHMARK_NAME'] = 'other'
+            else:
+                rows[1]['compositionCharacteristics']['isin'] = 'NL0010273215'
+            with self.assertRaises(ValueError):
+                replay(broken)
+
     def test_explicit_recovery_selects_only_requested_existing_instruments(self):
         from collect_exposure_expansion import selected_instruments
         config=json.loads((Path(__file__).parent/'exposure-etf-expansion.json').read_text())['instruments']
@@ -94,11 +135,16 @@ class Expansion(unittest.TestCase):
                 'sector':{'asOfDate':20261028,'dataPointsByNameMap':{
                     'type':{'value':['Industrie','Sonstige']},'weight':{'value':[17.23,0.01]}}},
                 'geography':{'subContainersByNameMap':{'countries':{'dataPointsByNameMap':{
-                    'type':{'value':['Deutschland']},'weight':{'value':[12.34]}}}}}}},
+                    'type':{'value':['Deutschland','Georgien']},'weight':{'value':[12.34,0.07]}}}}}}},
             'holdings':{'containersByNameMap':{'all':{'dataPointsByNameMap':{
-                'countryOfRisk':{'value':['Deutschland']},'assetClass':{'value':['Aktien']}}}}}}}
+                'countryOfRisk':{'value':['Georgien']},'assetClass':{'value':['Aktien']}}}}}}}
         original=copy.deepcopy(body)
         result=normalize(body)
+        components=result['componentsByNameMap']
+        countries=components['exposureBreakdowns']['containersByNameMap']['geography']['subContainersByNameMap']['countries']['dataPointsByNameMap']
+        self.assertEqual(countries['type']['value'],['Germany','Georgia'])
+        self.assertEqual(countries['weight']['value'],[12.34,0.07])
+        self.assertEqual(components['holdings']['containersByNameMap']['all']['dataPointsByNameMap']['countryOfRisk']['value'],['Georgia'])
         sector=result['componentsByNameMap']['exposureBreakdowns']['containersByNameMap']['sector']
         self.assertEqual(sector['dataPointsByNameMap']['type']['value'],['Industrials','Other'])
         self.assertEqual(sector['dataPointsByNameMap']['weight']['value'],[17.23,0.01])
