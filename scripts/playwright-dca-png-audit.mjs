@@ -23,6 +23,16 @@ const profiles=(process.env.DCA_PNG_SAMPLE_ONLY?[seed,...targeted]:[...ALL_PROFI
 const choices=[['Vue complète','complete'],['Répartition des actifs','allocation'],['Exposition géographique','countries'],['Exposition sectorielle','sectors']]
 const squash=s=>s.replace(/\s/g,'')
 await mkdir(out,{recursive:true})
+// Use transformed glyph rectangles. Axis-aligned bounds falsely intersect
+// when two small labels follow different radii.
+function overlap(a,b){
+ return [a,b].every(box=>[box[1],box[2]].every(p=>{
+  const dx=p.x-box[0].x,dy=p.y-box[0].y
+  const project=q=>q.x*dx+q.y*dy
+  const u=a.map(project),v=b.map(project)
+  return Math.min(Math.max(...u),Math.max(...v))-Math.max(Math.min(...u),Math.min(...v))>2*Math.hypot(dx,dy)
+ }))
+}
 const results=[]
 for(const width of [1440,390]){
  let browser,page
@@ -39,7 +49,7 @@ for(const width of [1440,390]){
   proto.beginPath=function(...a){paths.set(this,[]);return begin.apply(this,a)}
   proto.arc=function(...a){paths.get(this)?.push(a);return arc.apply(this,a)}
   proto.fill=function(...a){const arcs=paths.get(this)||[];if(arcs.length===2&&arcs[0][2]>=100)rec(this).slices.push({color:this.fillStyle,weight:(arcs[0][4]-arcs[0][3])*100/(2*Math.PI)});return fill.apply(this,a)}
-  proto.fillText=function(value,x,y,...a){const m=this.measureText(value),t=this.getTransform();const points=[[x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent],[x+m.actualBoundingBoxRight,y-m.actualBoundingBoxAscent],[x-m.actualBoundingBoxLeft,y+m.actualBoundingBoxDescent],[x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent]].map(([x,y])=>({x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f}));rec(this).texts.push({value:String(value),font:this.font,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))});return fillText.call(this,value,x,y,...a)}
+  proto.fillText=function(value,x,y,...a){const m=this.measureText(value),t=this.getTransform();const points=[[x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent],[x+m.actualBoundingBoxRight,y-m.actualBoundingBoxAscent],[x-m.actualBoundingBoxLeft,y+m.actualBoundingBoxDescent],[x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent]].map(([x,y])=>({x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f}));rec(this).texts.push({points,value:String(value),font:this.font,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))});return fillText.call(this,value,x,y,...a)}
   HTMLCanvasElement.prototype.toBlob=function(callback,...a){const r=records.get(this)||{texts:[],slices:[]};return toBlob.call(this,b=>{if(b)blobs.set(b,{...r,width:this.width,height:this.height});callback(b)},...a)}
   URL.createObjectURL=function(b){const u=url.call(this,b);if(blobs.has(b))window.pngAudit[u]=blobs.get(b);return u}
  })
@@ -84,7 +94,7 @@ for(const width of [1440,390]){
     assert.deepEqual(size,[state.audit.width,state.audit.height])
     const a=state.audit,text=squash(a.texts.map(t=>t.value).join(' '))
     for(const t of a.texts){assert(t.left>=-1&&t.right<=a.width+1&&t.top>=-1&&t.bottom<=a.height+1,`${profile.id}/${id}: clipped ${t.value}`)}
-    for(let i=0;i<a.texts.length;i++)for(const b of a.texts.slice(i+1)){const t=a.texts[i];assert(!(Math.min(t.right,b.right)-Math.max(t.left,b.left)>2&&Math.min(t.bottom,b.bottom)-Math.max(t.top,b.top)>2),`${profile.id}/${id}: overlap ${t.value} / ${b.value}`)}
+    for(let i=0;i<a.texts.length;i++)for(const b of a.texts.slice(i+1)){const t=a.texts[i];assert(!overlap(t.points,b.points),`${profile.id}/${id}: overlap ${t.value} / ${b.value}`)}
     assert(!text.includes('dupatrimoine'));assert(!text.includes('autrespositions'))
     if(['complete','allocation'].includes(id)){
      const held=actual.lines.filter(l=>l.weight>0).sort((a,b)=>b.weight-a.weight)
