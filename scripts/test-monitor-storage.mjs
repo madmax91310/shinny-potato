@@ -44,3 +44,40 @@ for(const suffix of [Buffer.from('trailing'),gzipSync(Buffer.from('{}'))]) {
  const bad=structuredClone(archivedScopes);bad.reportScopeArchives[scopeKey].data=Buffer.concat([Buffer.from(scopeEntry.data,'base64'),suffix]).toString('base64');await assert.rejects(decodeMonitorStorage(envelope(bad)))
 }
 console.log('Scope archives: exact Python-compatible scopes, partial/cache status, incidents and clocks; corrupt, unknown, mixed, oversized and trailing records rejected.')
+
+const {fetchMonitorSegment}=await import('../src/lib/monitor-segments.js')
+const originalFetch=globalThis.fetch
+try {
+  const signal=new AbortController().signal
+  let calls=0
+  globalThis.fetch=async()=>++calls===1 ? new Response('',{status:503}) : Response.json({data:'recovered'})
+  assert.deepEqual(await fetchMonitorSegment('https://example.test/one', signal),{data:'recovered'})
+  assert.equal(calls,2)
+} finally { globalThis.fetch=originalFetch }
+const {monitorReader}=await import('../src/lib/monitor-segments.js')
+try {
+  for (const [status, seconds, expected] of [[403,'',1],[404,'',1],[429,'120',1],[503,'',3],[429,'2',3]]) {
+    let calls=0
+    const delays=[]
+    globalThis.fetch=async()=>{ calls++; return new Response('',{status,headers:{'Retry-After':seconds}}) }
+    const read=monitorReader(undefined, async ms=>delays.push(ms))
+    await assert.rejects(read('https://example.test/one'))
+    assert.equal(calls,expected)
+    if(seconds==='2') assert(delays.some(ms=>ms>1000))
+    if(seconds==='120') {
+      await assert.rejects(read('https://example.test/two'))
+      assert.equal(calls,1)
+    }
+  }
+  let calls=0
+  globalThis.fetch=async()=>{calls++;throw new TypeError('offline')}
+  const read=monitorReader(undefined,async()=>{})
+  for(let i=0;i<3;i++) await assert.rejects(read('https://example.test/'+i))
+  assert.equal(calls,7)
+  const controller=new AbortController()
+  await assert.rejects(monitorReader(controller.signal,async()=>controller.abort())('https://example.test'))
+  assert.equal(calls,8)
+  globalThis.fetch=async()=>new Response('not json')
+  await assert.rejects(fetchMonitorSegment('https://example.test'), SyntaxError)
+} finally { globalThis.fetch=originalFetch }
+console.log('Monitor reads: transient recovery, shared budget, Retry-After, refusal, cancellation and invalid JSON checked.')
