@@ -2,7 +2,6 @@ import { INVESTOR_MODELS, MODEL_ASSET_CLASSES, modelNatureLabel } from './invest
 import { COMPANY_INDEX_IDS } from './index-company-facts.js'
 import { QUALIFIED_METRICS } from './qualified-exposure-metrics.js';
 import { marketCalendarPerformance } from './market-calendar-performance.js';
-import { QUALIFIED_EXPOSURE_SHEETS } from './qualified-exposure-sheets.js'
 import practicalReferences from './automated-practical-sheets.json' with { type: 'json' };
 import { TOPICS as PRACTICAL_TOPICS, FUND_GROUPS as PRACTICAL_FUND_GROUPS } from './practical-sheet-topics.js';
 import { REGULATORY_OBSERVATIONS, REGULATORY_LEXICON_SOURCES } from './regulatory-data.js';

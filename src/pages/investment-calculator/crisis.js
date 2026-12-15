@@ -63,7 +63,7 @@ export function crisisMethodNote(asset) {
 
 export function buildCrisisTweet(comparison) {
   if (!comparison.available) return ''
-  const { asset, assetId, crisis, amount, mode, endYm, entries } = comparison
+  const { asset, assetId, amount, mode, endYm, entries } = comparison
   const [first, middle, last] = entries
   const monthly = mode === 'dca'
   const average = asset.historyConvention === 'monthly-average'
