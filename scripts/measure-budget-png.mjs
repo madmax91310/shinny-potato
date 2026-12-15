@@ -70,12 +70,16 @@ for (const engine of [chromium, webkit]) {
       const immediate = createHash('sha256')
         .update(readFileSync(await first.path()))
         .digest('hex')
-      for (let i = 0; i < (process.env.DENSE || process.env.RETRY ? 1 : 10); i++) {
+      // Count the immediate click in Chromium's ten-download burst limit.
+      // Its bytes must match the decoded and layout-checked preview below.
+      results.files.push(immediate)
+      const count = process.env.DENSE || process.env.RETRY ? 2 : 10
+      for (let i = 1; i < count; i++) {
         const bytes = await verifyBudgetPng(page, profile)
         const hash = createHash('sha256').update(bytes).digest('hex')
         assert.equal(hash, immediate)
         results.files.push(hash)
-        if (!i) writeFileSync(name + '.png', bytes)
+        if (i === 1) writeFileSync(name + '.png', bytes)
       }
       results.fonts = await page.evaluate(() =>
         performance
