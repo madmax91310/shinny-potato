@@ -13,6 +13,29 @@ FIXTURES = pathlib.Path(__file__).parent / 'fixtures/scpi'
 TODAY = dt.date(2026, 10, 8)
 
 class ScpiTests(unittest.TestCase):
+    def test_partial_body_cannot_replace_the_last_document(self):
+        partial = io.BytesIO(b'%PDF')
+        partial.headers = {'Content-Length': '1200'}
+        with patch('collect_scpi.urllib.request.urlopen', return_value=partial):
+            with self.assertRaisesRegex(ValueError, 'length'):
+                fetch('https://official.test/doc')
+
+    def test_respect_retry_after_or_defer_to_next_collection(self):
+        url = 'https://official.test/doc'
+        for code in (429, 503):
+            error = urllib.error.HTTPError(url, code, 'busy', {'Retry-After':'12'}, None)
+            with patch('collect_scpi.urllib.request.urlopen', side_effect=[error, io.BytesIO(b'ok')]), patch('collect_scpi.time.sleep') as wait:
+                self.assertEqual(fetch(url), b'ok')
+                wait.assert_called_once()
+                self.assertTrue(12 <= wait.call_args.args[0] <= 12.5)
+            error = urllib.error.HTTPError(url, code, 'busy', {'Retry-After':'120'}, None)
+            with patch('collect_scpi.urllib.request.urlopen', side_effect=[error, io.BytesIO(b'next cycle')]) as read, patch('collect_scpi.time.sleep') as wait:
+                with self.assertRaises(urllib.error.HTTPError):
+                    fetch(url)
+                self.assertEqual(read.call_count, 1)
+                wait.assert_not_called()
+                self.assertEqual(fetch(url), b'next cycle')
+
     def assert_retained_financial(self,result,previous):
         clean=copy.deepcopy(result)
         for record in clean['records']:record.pop('collectionStatus',None)
