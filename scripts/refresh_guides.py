@@ -11,7 +11,7 @@ import urllib.error
 from zoneinfo import ZoneInfo
 from data_automation import write_json_atomic, ResponseFormatError
 from issuer_documents import download
-from guide_claims import digest, extract, evidence, share
+from guide_claims import digest, extract, evidence, share, index_method
 from guide_calculations import validate
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def inspect(key, today, fetch=download):
         body = fetch(url.split("#")[0], max_bytes=10_000_000)
         if len(body) < 500:
             raise ResponseFormatError("Document incomplet")
-        text = extract(body)
+        text = index_method(body, key) if key in ("3", "63") else extract(body)
         if int(key) in (40, 41):
             values = share(text, int(key), today)
         else:
@@ -36,6 +36,11 @@ def inspect(key, today, fetch=download):
             if digest(passage) != contract["approved"]:
                 raise ValueError("Passage officiel modifié")
             values = {"claims": contract["passages"], "passageHash": digest(passage)}
+        if key in ("3", "63"):
+            values.update(
+                dateBasis="Méthode indicielle, aucun poids courant ou rendement de la part",
+                issuerProduct="US46137V3574" if key == "3" else "US78462F1030",
+            )
         if key in ("30", "31", "18", "61", "62", "20"):
             from guide_claims import edition
 
@@ -49,7 +54,7 @@ def inspect(key, today, fetch=download):
         subprocess.SubprocessError,
     ) as error:
         return dict(url=url, issue="indisponible", reason=str(error)[:150])
-    except (ValueError, KeyError, IndexError) as error:
+    except (ValueError, KeyError, IndexError, AttributeError, TypeError) as error:
         return dict(url=url, issue="revue", reason=str(error)[:150])
 
 

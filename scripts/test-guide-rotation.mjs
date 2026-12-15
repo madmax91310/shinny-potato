@@ -1,3 +1,4 @@
+import {AUTOMATED_ETF} from '../src/data/automated-etf.js'
 import assert from 'node:assert/strict'
 import {readFileSync, writeFileSync} from 'node:fs'
 import { ETF_GUIDES } from '../src/pages/tweet-bank/etf-guides.js'
@@ -34,30 +35,72 @@ assert.equal(copyPayload({tweet:expiry},true,'2026-12-20'),null)
 assert.equal(selection([verified],{[sample.id]:'2026-11-03'},{},'2026-12-17').selected,undefined)
 assert.equal(selection([verified],{[sample.id]:'2026-11-02'},{},'2026-12-17').selected,sample.id)
 assert.equal(selection([verified],{},{[sample.id]:{text:''}},'2026-12-17').selected,undefined)
+const paris = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'})
+for(const [instant,local] of [['2027-03-28T00:59Z','2027-03-28'],['2027-03-28T01:01Z','2027-03-28'],
+  ['2027-10-31T00:59Z','2027-10-31'],['2027-10-31T01:01Z','2027-10-31'],['2026-12-31T23:00Z','2027-01-01']]){
+  assert.equal(paris.format(new Date(instant)),local)
+}
 const results = {}
-for (const mode of ['initial','daily','incident','outage','exhausted']) {
-  const dates = {}, events = []
-  for(let week=0;week<52;week++){
-    const when = stamp(Date.parse('2026-12-17') + week*7*86400000)
-    const control = mode==='initial' ? day : mode==='outage' && week>=3 && week<14 ? '2026-12-31' : when
-    const blocked = mode==='exhausted' && week===6 ? activeIds :
-      mode==='incident' && (week===5 || week===6) ? [activeIds[5]] : []
-    const rows = ETF_GUIDES.map(g=>({...g,guideCheck:{checkedAt:control,blocked:blocked.includes(g.id)},
-      ...(g.dataContract ? {dataContract:{...g.dataContract,fields:g.dataContract.fields.map(f=>({...f,checkedAt:control}))}}:{})}))
-    const pick = selection([...rows,{id:'archive',category:'Guide ETF',text:'archive'}],dates,{},when)
-    if(pick.selected) {
-      assert.ok(activeIds.includes(pick.selected))
-      assert.ok(!dates[pick.selected])
+const sp = new Set(ETF_GUIDES.filter(t=>t.sources.some(s=>s.url.includes('ticker=RSP'))).map(t=>t.id))
+assert.equal(sp.size,4)
+const all = [...sp,'etf-guide:replication']
+const expected = {initial:5,daily:52,incident:52,outage:45,exhausted:51,combined:47,silent:45}
+const registry = AUTOMATED_ETF.IE0002XZSHO1.characteristicChecks.terPct
+const original = registry.checkedAt
+// Horloges fictives exclusivement en mémoire dans ce processus de test.
+try {
+ for(const mode of Object.keys(expected)){
+  results[mode]={}
+  for(const withHistory of [true,false]){
+   const dates={},events=[]
+   let earlierAlert=''
+   for(let ms=Date.parse(day);ms<Date.parse('2027-12-14');ms+=86400000){
+    const when=paris.format(new Date(ms+12*3600000))
+    if(thursday(when)!==when)continue
+    const week=events.length
+    const outage=(mode==='outage'||mode==='silent') && week>=3 && week<14
+    const control=mode==='initial'?day:outage?'2026-12-31':when
+    const suspended=mode==='exhausted' && week===6 ? activeIds :
+      mode==='incident' && (week===5||week===6)?[activeIds[5]]:[]
+    const checked=id=>mode==='combined' && all.includes(id) ? day : control
+    registry.checkedAt=checked('etf-guide:replication')
+    const rows=ETF_GUIDES.map(g=>{
+      const checkedAt=checked(g.id)
+      const expires=mode==='combined' && g.id==='etf-guide:replication'?'2027-01-03':stamp(Date.parse(checkedAt)+30*86400000)
+      return {...g,guideCheck:{checkedAt,expires,blocked:suspended.includes(g.id)},
+        ...(g.dataContract?{dataContract:{...g.dataContract,fields:g.dataContract.fields.map(f=>({...f,checkedAt}))}}:{})}
+    })
+    const before=JSON.stringify(dates)
+    const pick=selection([...rows,{id:'archive',category:'Guide ETF',text:'archive'}],dates,{},when)
+    const blocked=rows.filter(t=>!contentValidity(t,undefined,when).ready).map(t=>t.id)
+    const eligible=activeIds.filter(id=>!dates[id]&&!blocked.includes(id))
+    const published=Object.keys(dates)
+    assert.equal(Boolean(pick.selected),eligible.length>0)
+    if(pick.selected){
+      assert.ok(eligible.includes(pick.selected))
       const tweet=rows.find(t=>t.id===pick.selected)
       assert.equal(copyPayload({tweet},true,when),tweet.text)
-      dates[pick.selected]=when
+      if(!withHistory && mode==='daily')assert.equal(pick.scheduled,pick.selected)
     }
-    events.push({...pick,blocked:rows.filter(t=>!contentValidity(t,undefined,when).ready).map(t=>t.id)})
+    assert.equal(JSON.stringify(dates),before)
+    if(withHistory && pick.selected)dates[pick.selected]=when
+    const alert=mode==='silent' && outage?'Planificateur interrompu':suspended.length?'Revue':blocked.length?'Échéance dépassée':''
+    events.push({...pick,blocked,published,stock:eligible.length,recorded:withHistory && !!pick.selected,
+      alert,notification:alert===earlierAlert?'':alert||'Retour à la normale',uncovered:!pick.selected})
+    earlierAlert=alert
+   }
+   assert.equal(events.length,52)
+   const half=events.filter(e=>e.when<'2027-06-15')
+   assert.equal(half.length,26)
+   const count=events.filter(e=>e.selected).length
+   if(withHistory){
+    assert.equal(count,expected[mode],mode)
+    assert.equal(new Set(events.map(e=>e.selected).filter(Boolean)).size,count)
+    if(mode==='incident')assert.equal(events[7].selected,activeIds[5])
+   }else assert.deepEqual(dates,{})
+   results[mode][withHistory?'published':'unopened']=events
+   console.log(mode,withHistory?'published':'unopened',half.filter(e=>e.selected).length+'/26',count+'/52',events.filter(e=>e.substitute).length,'substitutions')
   }
-  results[mode]=events
-  const total = Object.keys(dates).length
-  assert.equal(total, {initial:5,daily:52,incident:52,outage:45,exhausted:51}[mode])
-  if(mode==='incident') assert.equal(events[7].selected,activeIds[5])
-  console.log(mode,total,'jeudis,',events.filter(e=>e.substitute).length,'substitutions')
-}
-if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(results,null,2))
+ }
+} finally {registry.checkedAt=original}
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(results,null,2))

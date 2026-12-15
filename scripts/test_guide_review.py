@@ -118,3 +118,37 @@ class GuideTests(unittest.TestCase):
             obs = idx.collect_one(cfg, now, previous=dict(returns=candidate))
             self.assertTrue(obs["errors"][0]["qualifiedAlternativeAvailable"])
             self.assertEqual(obs["returns"], candidate)
+
+
+class OfficialIndexMethods(unittest.TestCase):
+    def test_published_definitions_bound_to_issuer_products(self):
+        import html
+
+        rsp = r.SOURCES["3"]["passages"][0]
+        spy = r.SOURCES["63"]["passages"][0]
+
+        def page(text):
+            model = {
+                "pageProps": {"productMetadata": {"isin": "US46137V3574", "cusip": "46137V357"}},
+                "faq": {":type": "invesco/components/content/richtext", "text": text},
+            }
+            return '<div data-model-json="' + html.escape(json.dumps(model)) + '"></div>'
+
+        def inspect(k, text):
+            return r.inspect(k, DAY, lambda *args, **kw: (text + " " * 550).encode())
+
+        for key, text, part, change in [
+            ("3", page(rsp), "0.20%", "0.30%"),
+            ("3", page(rsp), "quarterly", "weekly"),
+            ("3", page(rsp), "US46137V3574", "US46137V3570"),
+            ("63", "US78462F1030 " + spy + " Fund Information", "float-adjusted", "price"),
+        ]:
+            with self.subTest(key=key, part=part):
+                self.assertEqual(inspect(key, text)["passageHash"], r.SOURCES[key]["approved"])
+                self.assertEqual(inspect(key, text.replace(part, change))["issue"], "revue")
+                self.assertEqual(inspect(key, "<h1>Access Denied</h1>" + text)["issue"], "indisponible")
+        self.assertEqual(inspect("3", page(rsp) * 2)["issue"], "revue")
+        self.assertEqual(
+            {k for k, g in ITEMS.items() if 3 in g["references"] and 63 in g["references"]},
+            {"equiponderation", "poids", "flottant", "contribution"},
+        )

@@ -132,3 +132,52 @@ def edition(key, text, today):
     if phrase not in text:
         raise ValueError("Nouvelle édition réglementaire à relire, vérifier la date d’effet")
     return dict(asOf=date, dateBasis="Publication ou révision de la référence, hors date d’effet")
+
+
+def index_method(body, key):
+    """Match the issuer's benchmark definition, never a fee or portfolio weight."""
+    import json
+    from data_automation import ResponseFormatError
+
+    visible = extract(body)
+    if re.search(
+        r"access denied|request blocked|captcha|temporarily unavailable|forbidden|service unavailable|page not found",
+        visible[:550],
+        re.I,
+    ):
+        raise ResponseFormatError("Page d’erreur au lieu du document de l’émetteur")
+    if key == "63":
+        start = "About this Benchmark The S&P 500"
+        if "US78462F1030" not in visible or visible.count(start) != 1:
+            raise ValueError("Identité SPY ou définition du S&P 500 ambiguë")
+        return visible[visible.index(start) :].split("Fund Information", 1)[0].strip()
+
+    # Invesco publishes the RSP FAQ in the embedded page model. Parse only
+    # the rich-text entry belonging to that product, not generic navigation.
+    class Model(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag == "div" and "data-model-json" in dict(attrs):
+                models.append(json.loads(dict(attrs)["data-model-json"]))
+
+    models = []
+    Model().feed(body.decode("utf-8-sig"))
+    if len(models) != 1:
+        raise ValueError("Modèle Invesco absent ou ambigu")
+    meta = models[0]["pageProps"]["productMetadata"]
+    if (meta["isin"], meta["cusip"]) != ("US46137V3574", "46137V357"):
+        raise ValueError("Identité RSP incorrecte")
+
+    def paragraphs(item):
+        if isinstance(item, dict):
+            if item.get(":type") == "invesco/components/content/richtext":
+                yield extract(item["text"].encode())
+            for child in item.values():
+                yield from paragraphs(child)
+        if isinstance(item, list):
+            for child in item:
+                yield from paragraphs(child)
+
+    entries = [p for p in paragraphs(models[0]) if "RSP tracks the S&P 500 Equal Weight Index" in p]
+    if len(entries) != 1:
+        raise ValueError("Définition RSP absente ou contradictoire")
+    return entries[0]

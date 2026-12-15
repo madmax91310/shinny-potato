@@ -3,7 +3,8 @@ import guides from './etf-guides.json' with { type: 'json' }
 // Guides pédagogiques du jeudi. Les exemples sont fictifs, les références restent hors copie.
 const reviewedAt = '2026-12-15'
 const sources = {
-  3: { label: 'S&P DJI · Equal Weight', url: 'https://www.spglobal.com/spdji/en/documents/education/faq-sp-500-equal-weight-index.pdf', checkedAt: reviewedAt },
+  3: { label: 'Invesco · RSP et pondération égale', url: 'https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=RSP', checkedAt: reviewedAt },
+  63: { label: 'State Street · SPY et pondération par le flottant', url: 'https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy', checkedAt: reviewedAt },
   4: { label: 'MSCI · Investissement factoriel', url: 'https://www.msci.com/documents/1296102/1336482/Foundations_of_Factor_Investing.pdf#page=5', checkedAt: reviewedAt },
   5: { label: 'Banque de France · €STR', url: 'https://webstat.banque-france.fr/fr/catalogue/estr/', checkedAt: reviewedAt },
   8: { label: 'FINRA · Duration', url: 'https://syndication.finra.org/content/duration-what-interest-rate-hike-could-do-your-bond-portfolio', checkedAt: reviewedAt },

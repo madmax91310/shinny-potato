@@ -19,8 +19,7 @@ export default function GuideMonitor({today}) {
   const guide = id => report?.guides?.[id?.slice(10)]
   const pick = rotation(next,()=>false)
   const scheduled = guide(pick.scheduled)
-  const first = (Date.parse(next)-Date.parse(pick.cycle))/604800000
-  const alternative = rotation(next,(id,cycle,index)=>index >= first && !guide(id)?.blocked && guide(id)?.expires >= next)
+  const alternative = rotation(next,id=> !guide(id)?.blocked && guide(id)?.expires >= next)
   const recovered = entries.filter(row=>row.recovered === report.run)
   return <section>
     <h2>Guides ETF du jeudi</h2>
@@ -28,7 +27,7 @@ export default function GuideMonitor({today}) {
     {report && <><p>Contrôle du {report.run} · {entries.length-actions.length} guides à jour avant repos · {actions.length} à traiter</p>
       <p>Jeudi {next} · {scheduled?.title}. {alternative.substitute
         ? 'Le prochain guide disponible dans le calendrier est '+guide(alternative.selected).title
-        : !alternative.selected && 'Jeudi découvert avant prochaine collecte.'}</p>
+        : !alternative.selected && <span role="alert">Jeudi découvert avant prochaine collecte.</span>}</p>
       {Object.entries(grouped).map(([reason,rows])=><p key={reason} role="alert">{reason} · {rows.map(t=>t.title).join(' · ')}. Vérifier les sources avant reprise.</p>)}
       {!!recovered.length && <p>Retour à la normale · {recovered.length} guides.</p>}
       <details><summary>Échéances et contrôles des sources</summary>

@@ -5,6 +5,7 @@ import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {TWEETS} from '../src/pages/tweet-bank/data.js'
 import {curateTweet,groupTweetVariants} from '../src/lib/tweet-discovery.js'
+import {attachCheck} from '../src/pages/tweet-bank/guideChecks.js'
 import {contentValidity,bankToday} from '../src/pages/tweet-bank/validity.js'
 import {ETFS} from '../src/data/etf-cards.js'
 import {publication} from '../src/pages/etf-sheets/publication.js'
@@ -32,6 +33,7 @@ try {
   console.log('Bank navigation',width);await page.goto(base+'/banque-tweets?category=Guide%20ETF',{waitUntil:'networkidle'});console.log('Bank loaded',width)
   assert.equal(await page.locator('.tb-tweet').count(),groupTweetVariants(TWEETS).filter(t=>t.category==='Guide ETF').length)
   const guides=TWEETS.filter(t=>curateTweet(t).category==='Guide ETF')
+  const evidence=JSON.parse(await readFile('dist/data/etf-guide-review.json','utf8'))
   for(const guide of guides) {
    console.log('Guide',width,guide.id)
    let card=page.locator(`[data-tweet-id="${guide.id}"]`)
@@ -39,9 +41,14 @@ try {
    const text=card.getByRole('textbox',{name:'Texte de la publication',exact:true})
    assert.equal(await text.inputValue(),guide.text,String(guide.id))
    assert(await text.evaluate(e=>e.clientHeight>=e.scrollHeight-2))
-   const ready=contentValidity(guide,null,bankToday()).ready
+   const ready=contentValidity(await attachCheck(guide,evidence,bankToday()),null,bankToday()).ready
    assert.equal(await card.getByRole('button',{name:'Copier pour publication',exact:true}).isEnabled(),ready,String(guide.id))
-   if(ready){await card.getByRole('button',{name:'Copier pour publication',exact:true}).click();assert.equal(await page.evaluate(()=>window.__copy),guide.text)}
+   if(ready){
+    await page.evaluate(()=>{window.__copy=null})
+    await card.getByRole('button',{name:'Copier pour publication',exact:true}).click()
+    await page.waitForFunction(()=>window.__copy!==null)
+    assert.equal(await page.evaluate(()=>window.__copy),guide.text)
+   }
    if(guide.image)results.push(await download(page,card.getByRole('link',{name:'Télécharger l’image PNG'}),card.locator('figure img'),`guide-${guide.id}-${width}`))
   }
   // Recheck an unchanged restricted guide, then revoke verification by editing its date/text.

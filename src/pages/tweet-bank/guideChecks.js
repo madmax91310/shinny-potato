@@ -52,8 +52,8 @@ export function selection(rows, dates, drafts, when) {
   const pick = rotation(when,(id,cycle) => {
     const used = dates[id] >= cycle || isInCooldown(dates[id],when)
     const t = index.get(id)
-    return t && !used && t.category === 'Guide ETF' && !t.recovered &&
+    return t?.guideCheck && !used && t.category === 'Guide ETF' && !t.recovered &&
       (drafts[id]?.text === undefined || drafts[id].text === t.text) && contentValidity(t,drafts[id],when).ready
-  })
+  },dates)
   return {...pick,title:index.get(pick.selected)?.title}
 }
