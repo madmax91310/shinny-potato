@@ -9,71 +9,71 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Health Care",
-          "weightPct": 21.759348,
+          "weightPct": 21.916996,
           "label": "Health Care"
         },
         {
           "name": "Financials",
-          "weightPct": 18.684106,
+          "weightPct": 18.577337,
           "label": "Financials"
         },
         {
           "name": "Industrials",
-          "weightPct": 13.314668,
+          "weightPct": 13.554291,
           "label": "Industrials"
         },
         {
           "name": "Information Technology",
-          "weightPct": 12.66504,
+          "weightPct": 12.626301,
           "label": "Information Technology"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 9.739045,
+          "weightPct": 9.832013,
           "label": "Consumer Discretionary"
         },
         {
-          "name": "Energy",
-          "weightPct": 6.15048,
-          "label": "Energy"
-        },
-        {
           "name": "Real Estate",
-          "weightPct": 6.090355,
+          "weightPct": 6.138751,
           "label": "Immobilier"
         },
         {
+          "name": "Energy",
+          "weightPct": 5.834083,
+          "label": "Energy"
+        },
+        {
           "name": "Others",
-          "weightPct": 4.771517,
+          "weightPct": 4.666776,
           "label": "Autres"
         },
         {
           "name": "Materials",
-          "weightPct": 3.758625,
+          "weightPct": 3.81521,
           "label": "Materials"
         },
         {
           "name": "Utilities",
-          "weightPct": 3.066816,
+          "weightPct": 3.038241,
           "label": "Utilities"
         }
       ],
       "sourceComponent": "INDEX_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
@@ -83,74 +83,74 @@
         }
       ],
       "sourceComponent": "INDEX_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "GLAUKOS CORP",
-          "weightPct": 0.527214,
+          "weightPct": 0.530894,
           "isin": "US3773221029"
         },
         {
           "name": "JFROG LTD",
-          "weightPct": 0.418262,
+          "weightPct": 0.407294,
           "isin": "IL0011684185"
         },
         {
           "name": "BRIGHTSPRING HEALTH SERVICES",
-          "weightPct": 0.410461,
+          "weightPct": 0.400165,
           "isin": "US10950A1060"
         },
         {
           "name": "BRIGHT HORIZON ENERGY CORP",
-          "weightPct": 0.385463,
+          "weightPct": 0.387973,
           "isin": "US0921131092"
         },
         {
-          "name": "KYMERA THERAPEUTICS INC",
-          "weightPct": 0.357708,
-          "isin": "US5015751044"
-        },
-        {
-          "name": "TG THERAPEUTICS INC",
-          "weightPct": 0.352725,
-          "isin": "US88322Q1085"
-        },
-        {
-          "name": "MOOG INC-CL A",
-          "weightPct": 0.338782,
-          "isin": "US6153942023"
-        },
-        {
-          "name": "RYMAN HOSPITALITY PROP",
-          "weightPct": 0.336803,
-          "isin": "US78377T1079"
-        },
-        {
           "name": "PRAXIS PRECISION MEDICINES I",
-          "weightPct": 0.332011,
+          "weightPct": 0.348314,
           "isin": "US74006W2070"
         },
         {
+          "name": "KYMERA THERAPEUTICS INC",
+          "weightPct": 0.344852,
+          "isin": "US5015751044"
+        },
+        {
+          "name": "RYMAN HOSPITALITY PROP",
+          "weightPct": 0.343471,
+          "isin": "US78377T1079"
+        },
+        {
+          "name": "MOOG INC-CL A",
+          "weightPct": 0.34145,
+          "isin": "US6153942023"
+        },
+        {
+          "name": "TG THERAPEUTICS INC",
+          "weightPct": 0.338876,
+          "isin": "US88322Q1085"
+        },
+        {
           "name": "CARETRUST REIT INC",
-          "weightPct": 0.331498,
+          "weightPct": 0.336778,
           "isin": "US14174T1079"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.35,
       "index": "Russell 2000 Net 30% Total Ret",
       "distribution": "Capitalisation",
       "replicationMethod": "Indirect(Swap Based)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -165,27 +165,27 @@
         "2024": 18.57,
         "2025": -1.04
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -201,160 +201,160 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Real Estate",
-          "weightPct": 99.819905,
+          "weightPct": 99.82139,
           "label": "Immobilier"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 0.180095,
+          "weightPct": 0.17861,
           "label": "Consumer Discretionary"
         }
       ],
       "sourceComponent": "INDEX_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 31.66457
+          "weightPct": 31.638928
         },
         {
           "name": "France",
-          "weightPct": 14.775048
+          "weightPct": 14.820478
         },
         {
           "name": "Sweden",
-          "weightPct": 13.607154
+          "weightPct": 13.754871
         },
         {
           "name": "Switzerland",
-          "weightPct": 13.528983
+          "weightPct": 13.482814
         },
         {
           "name": "Germany",
-          "weightPct": 11.550341
+          "weightPct": 11.545312
         },
         {
           "name": "Belgium",
-          "weightPct": 8.380316
+          "weightPct": 8.338109
         },
         {
           "name": "Spain",
-          "weightPct": 3.380706
+          "weightPct": 3.331731
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.041456
+          "weightPct": 1.039519
         },
         {
           "name": "Finland",
-          "weightPct": 0.654641
+          "weightPct": 0.65255
         },
         {
           "name": "Norway",
-          "weightPct": 0.42851
+          "weightPct": 0.422581
         },
         {
           "name": "Ireland",
-          "weightPct": 0.356609
+          "weightPct": 0.352588
         },
         {
           "name": "Austria",
-          "weightPct": 0.267193
+          "weightPct": 0.263936
         },
         {
           "name": "Greece",
-          "weightPct": 0.230356
+          "weightPct": 0.222426
         },
         {
           "name": "Italy",
-          "weightPct": 0.134118
+          "weightPct": 0.134156
         }
       ],
       "sourceComponent": "INDEX_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "SEGRO PLC",
-          "weightPct": 7.493161,
+          "weightPct": 7.458311,
           "isin": "GB00B5ZN1N88"
         },
         {
           "name": "VONOVIA SE",
-          "weightPct": 6.701001,
+          "weightPct": 6.686277,
           "isin": "DE000A1ML7J1"
         },
         {
           "name": "SWISS PRIME SITE",
-          "weightPct": 5.783683,
+          "weightPct": 5.769998,
           "isin": "CH0008038389"
         },
         {
           "name": "UNIBAIL-RODAMCO-WESTFIELD /PARIS",
-          "weightPct": 5.509104,
+          "weightPct": 5.52744,
           "isin": "FR0013326246"
         },
         {
           "name": "KLEPIERRE",
-          "weightPct": 4.322223,
+          "weightPct": 4.321947,
           "isin": "FR0000121964"
         },
         {
           "name": "PSP SWISS PROPERTY",
-          "weightPct": 3.667409,
+          "weightPct": 3.659767,
           "isin": "CH0018294154"
         },
         {
           "name": "LAND SECURITIES GROUP PLC",
-          "weightPct": 3.471117,
+          "weightPct": 3.498245,
           "isin": "GB00BYW0PQ60"
         },
         {
           "name": "AEDIFICA",
-          "weightPct": 3.111918,
+          "weightPct": 3.08601,
           "isin": "BE0003851681"
         },
         {
           "name": "BRITISH LAND CO  ORD 25P",
-          "weightPct": 2.62519,
+          "weightPct": 2.621639,
           "isin": "GB0001367019"
         },
         {
           "name": "LONDONMETRIC PROPERTY PLC",
-          "weightPct": 2.589093,
+          "weightPct": 2.601451,
           "isin": "GB00B4WFW713"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.4,
       "index": "FTSE EPRA/NAREIT Developed Europe Net Return Index",
       "distribution": "Capitalisation",
       "replicationMethod": "Indirect(Swap Based)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -369,27 +369,27 @@
         "2024": -3.82,
         "2025": 5.54
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -405,7 +405,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -413,7 +413,7 @@
       "index": "Solactive ESTR Overnight Total Return Index",
       "distribution": "Capitalisation",
       "replicationMethod": "Indirect(Swap Based)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -428,27 +428,27 @@
         "2024": 2.31,
         "2025": 2.26
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -464,7 +464,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
@@ -519,7 +519,7 @@
         }
       ],
       "sourceComponent": "FUND_SECTORS",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -589,7 +589,7 @@
         }
       ],
       "sourceComponent": "FUND_COUNTRIES",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -648,7 +648,7 @@
           "isin": "FR0000073272"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -656,27 +656,27 @@
       "index": "Euronext European Strategic Autonomy NR",
       "distribution": "Capitalisation",
       "replicationMethod": "Direct(Physical)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -692,7 +692,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
@@ -707,7 +707,7 @@
         }
       ],
       "sourceComponent": "FUND_SECTORS",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -761,7 +761,7 @@
         }
       ],
       "sourceComponent": "FUND_COUNTRIES",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -820,7 +820,7 @@
           "isin": "ES0140609019"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -828,7 +828,7 @@
       "index": "EURO STOXX Banks Net Return EUR",
       "distribution": "Capitalisation",
       "replicationMethod": "Direct(Physical)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -843,27 +843,27 @@
         "2024": 31.24,
         "2025": 89.81
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -1095,212 +1095,212 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Financials",
-          "weightPct": 28.574106,
+          "weightPct": 28.167832,
           "label": "Financials"
         },
         {
           "name": "Industrials",
-          "weightPct": 16.230468,
+          "weightPct": 16.180662,
           "label": "Industrials"
         },
         {
           "name": "Health Care",
-          "weightPct": 15.349347,
+          "weightPct": 15.468241,
           "label": "Health Care"
         },
         {
           "name": "Information Technology",
-          "weightPct": 8.772024,
+          "weightPct": 8.867981,
           "label": "Information Technology"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 8.236612,
+          "weightPct": 8.349271,
           "label": "Consumer Staples"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 7.398785,
+          "weightPct": 7.484237,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Utilities",
-          "weightPct": 5.337127,
+          "weightPct": 5.315208,
           "label": "Utilities"
         },
         {
           "name": "Materials",
-          "weightPct": 5.297338,
+          "weightPct": 5.310265,
           "label": "Materials"
         },
         {
           "name": "Communication Services",
-          "weightPct": 3.23839,
+          "weightPct": 3.292449,
           "label": "Communication"
         },
         {
           "name": "Others",
-          "weightPct": 1.565802,
+          "weightPct": 1.563854,
           "label": "Autres"
         }
       ],
       "sourceComponent": "FUND_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 20.381699
+          "weightPct": 20.400117
         },
         {
           "name": "Switzerland",
-          "weightPct": 16.38591
+          "weightPct": 16.472332
         },
         {
           "name": "Germany",
-          "weightPct": 14.069842
+          "weightPct": 13.966691
         },
         {
           "name": "France",
-          "weightPct": 13.67005
+          "weightPct": 13.700873
         },
         {
           "name": "Netherlands",
-          "weightPct": 8.209481
+          "weightPct": 8.338447
         },
         {
           "name": "Spain",
-          "weightPct": 6.438282
+          "weightPct": 6.393299
         },
         {
           "name": "Italy",
-          "weightPct": 5.41732
+          "weightPct": 5.390504
         },
         {
           "name": "Sweden",
-          "weightPct": 5.231953
+          "weightPct": 5.21926
         },
         {
           "name": "Denmark",
-          "weightPct": 3.048496
+          "weightPct": 3.043892
         },
         {
           "name": "Finland",
-          "weightPct": 1.998462
+          "weightPct": 1.982833
         },
         {
           "name": "Belgium",
-          "weightPct": 1.651344
+          "weightPct": 1.653811
         },
         {
           "name": "Norway",
-          "weightPct": 1.030144
+          "weightPct": 1.008092
         },
         {
           "name": "Ireland",
-          "weightPct": 0.668045
+          "weightPct": 0.660964
         },
         {
           "name": "Austria",
-          "weightPct": 0.621093
+          "weightPct": 0.607973
         },
         {
           "name": "Poland",
-          "weightPct": 0.49618
+          "weightPct": 0.494666
         },
         {
           "name": "Greece",
-          "weightPct": 0.372649
+          "weightPct": 0.359925
         },
         {
           "name": "Portugal",
-          "weightPct": 0.309049
+          "weightPct": 0.30632
         }
       ],
       "sourceComponent": "FUND_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "ASML HOLDING NV",
-          "weightPct": 4.112185,
+          "weightPct": 4.234316,
           "isin": "NL0010273215"
         },
         {
           "name": "ROCHE HOLDING AG - GENUSSS CHF",
-          "weightPct": 2.65887,
+          "weightPct": 2.670551,
           "isin": "CH1499059983"
         },
         {
           "name": "NOVARTIS AG-REG",
-          "weightPct": 2.408358,
+          "weightPct": 2.412035,
           "isin": "CH0012005267"
         },
         {
           "name": "ASTRAZENECA GBP",
-          "weightPct": 2.377513,
+          "weightPct": 2.401758,
           "isin": "GB0009895292"
         },
         {
           "name": "HSBC HOLDINGS PLC",
-          "weightPct": 2.29238,
+          "weightPct": 2.251473,
           "isin": "GB0005405286"
         },
         {
           "name": "NESTLE SA-REG",
-          "weightPct": 2.134823,
+          "weightPct": 2.175811,
           "isin": "CH0038863350"
         },
         {
           "name": "SIEMENS AG-REG",
-          "weightPct": 1.744211,
+          "weightPct": 1.714386,
           "isin": "DE0007236101"
         },
         {
           "name": "SAP SE / XETRA",
-          "weightPct": 1.67894,
+          "weightPct": 1.654945,
           "isin": "DE0007164600"
         },
         {
           "name": "ALLIANZ SE-REG",
-          "weightPct": 1.572667,
+          "weightPct": 1.54378,
           "isin": "DE0008404005"
         },
         {
           "name": "BANCO SANTANDER SA MADRID",
-          "weightPct": 1.41663,
+          "weightPct": 1.394867,
           "isin": "ES0113900J37"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.18,
       "index": "STOXX Europe 600 ESG+",
       "distribution": "Capitalisation",
       "replicationMethod": "Direct(Physical)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -1315,27 +1315,27 @@
         "2024": 8.94,
         "2025": 18.68
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -1351,328 +1351,328 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 28.383958,
+          "weightPct": 28.474902,
           "label": "Information Technology"
         },
         {
           "name": "Financials",
-          "weightPct": 17.082114,
+          "weightPct": 16.946736,
           "label": "Financials"
         },
         {
           "name": "Industrials",
-          "weightPct": 10.282395,
+          "weightPct": 10.288002,
           "label": "Industrials"
         },
         {
           "name": "Health Care",
-          "weightPct": 9.774634,
+          "weightPct": 9.806028,
           "label": "Health Care"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 9.166128,
+          "weightPct": 9.259001,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Communication Services",
-          "weightPct": 7.975287,
+          "weightPct": 8.081725,
           "label": "Communication"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 5.353321,
+          "weightPct": 5.360702,
           "label": "Consumer Staples"
         },
         {
           "name": "Others",
-          "weightPct": 4.363559,
+          "weightPct": 4.34534,
           "label": "Autres"
         },
         {
           "name": "Energy",
-          "weightPct": 4.215005,
+          "weightPct": 4.054426,
           "label": "Energy"
         },
         {
           "name": "Materials",
-          "weightPct": 3.4036,
+          "weightPct": 3.38314,
           "label": "Materials"
         }
       ],
       "sourceComponent": "FUND_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 62.396702
+          "weightPct": 62.855907
         },
         {
           "name": "Japan",
-          "weightPct": 5.885178
+          "weightPct": 5.745215
         },
         {
           "name": "United Kingdom",
-          "weightPct": 3.257076
+          "weightPct": 3.241007
         },
         {
           "name": "Canada",
-          "weightPct": 3.139309
+          "weightPct": 3.148019
         },
         {
           "name": "Taiwan",
-          "weightPct": 3.009611
+          "weightPct": 2.852527
         },
         {
           "name": "China",
-          "weightPct": 2.381789
-        },
-        {
-          "name": "South Korea",
-          "weightPct": 2.180836
+          "weightPct": 2.392156
         },
         {
           "name": "France",
-          "weightPct": 2.107701
+          "weightPct": 2.109808
+        },
+        {
+          "name": "South Korea",
+          "weightPct": 2.047589
         },
         {
           "name": "Switzerland",
-          "weightPct": 1.96623
+          "weightPct": 1.977292
         },
         {
           "name": "Germany",
-          "weightPct": 1.831903
+          "weightPct": 1.816639
         },
         {
           "name": "India",
-          "weightPct": 1.733857
+          "weightPct": 1.757726
         },
         {
           "name": "Australia",
-          "weightPct": 1.607565
+          "weightPct": 1.573305
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.016917
+          "weightPct": 1.032439
         },
         {
           "name": "Sweden",
-          "weightPct": 0.878913
+          "weightPct": 0.87785
         },
         {
           "name": "Spain",
-          "weightPct": 0.783437
+          "weightPct": 0.777798
         },
         {
           "name": "Italy",
-          "weightPct": 0.68603
+          "weightPct": 0.680179
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.469713
+          "weightPct": 0.464991
         },
         {
           "name": "Brazil",
-          "weightPct": 0.435017
+          "weightPct": 0.437696
         },
         {
           "name": "Denmark",
-          "weightPct": 0.387606
+          "weightPct": 0.386731
         },
         {
           "name": "Singapore",
-          "weightPct": 0.366891
+          "weightPct": 0.359959
         },
         {
           "name": "Israel",
-          "weightPct": 0.338504
+          "weightPct": 0.341161
         },
         {
           "name": "South Africa",
-          "weightPct": 0.306956
+          "weightPct": 0.307657
         },
         {
           "name": "Saudi Arabia",
-          "weightPct": 0.304041
+          "weightPct": 0.305409
         },
         {
           "name": "Finland",
-          "weightPct": 0.248599
+          "weightPct": 0.246236
         },
         {
           "name": "Belgium",
-          "weightPct": 0.238303
+          "weightPct": 0.238459
         },
         {
           "name": "Mexico",
-          "weightPct": 0.232163
+          "weightPct": 0.231302
         },
         {
           "name": "Thailand",
-          "weightPct": 0.208816
-        },
-        {
-          "name": "Norway",
-          "weightPct": 0.201837
+          "weightPct": 0.207211
         },
         {
           "name": "UAE",
-          "weightPct": 0.19474
+          "weightPct": 0.196082
+        },
+        {
+          "name": "Norway",
+          "weightPct": 0.195946
         },
         {
           "name": "Malaysia",
-          "weightPct": 0.161153
+          "weightPct": 0.160247
         },
         {
           "name": "Poland",
-          "weightPct": 0.141806
+          "weightPct": 0.140519
         },
         {
           "name": "Ireland",
-          "weightPct": 0.122092
+          "weightPct": 0.123385
         },
         {
           "name": "Austria",
-          "weightPct": 0.103554
+          "weightPct": 0.100917
         },
         {
           "name": "Greece",
-          "weightPct": 0.0818
-        },
-        {
-          "name": "Indonesia",
-          "weightPct": 0.077052
+          "weightPct": 0.079246
         },
         {
           "name": "Kuwait",
-          "weightPct": 0.075125
+          "weightPct": 0.07546
         },
         {
-          "name": "Turkey",
-          "weightPct": 0.073879
+          "name": "Indonesia",
+          "weightPct": 0.07538
         },
         {
           "name": "New Zealand",
-          "weightPct": 0.073753
+          "weightPct": 0.07355
+        },
+        {
+          "name": "Turkey",
+          "weightPct": 0.073454
         },
         {
           "name": "Qatar",
-          "weightPct": 0.067604
+          "weightPct": 0.067905
         },
         {
           "name": "Chile",
-          "weightPct": 0.054013
+          "weightPct": 0.054706
         },
         {
           "name": "Portugal",
-          "weightPct": 0.046818
+          "weightPct": 0.046105
         },
         {
           "name": "Hungary",
-          "weightPct": 0.038433
+          "weightPct": 0.037834
         },
         {
           "name": "Philippines",
-          "weightPct": 0.031859
+          "weightPct": 0.031566
         },
         {
           "name": "Colombia",
-          "weightPct": 0.0293
+          "weightPct": 0.030001
         },
         {
           "name": "Czech Republic",
-          "weightPct": 0.014872
+          "weightPct": 0.014754
         },
         {
           "name": "Egypt",
-          "weightPct": 0.010647
+          "weightPct": 0.010674
         }
       ],
       "sourceComponent": "FUND_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "APPLE INC",
-          "weightPct": 5.152408,
+          "weightPct": 5.11988,
           "isin": "US0378331005"
         },
         {
           "name": "MICROSOFT CORP",
-          "weightPct": 3.397919,
+          "weightPct": 3.391158,
           "isin": "US5949181045"
         },
         {
           "name": "NVIDIA CORP",
-          "weightPct": 3.053825,
+          "weightPct": 3.107212,
           "isin": "US67066G1040"
         },
         {
           "name": "AMAZON.COM INC",
-          "weightPct": 2.528672,
+          "weightPct": 2.55868,
           "isin": "US0231351067"
         },
         {
-          "name": "ALPHABET INC CL A",
-          "weightPct": 1.660893,
-          "isin": "US02079K3059"
-        },
-        {
-          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
-          "weightPct": 1.606706,
-          "isin": "TW0002330008"
-        },
-        {
           "name": "BROADCOM INC",
-          "weightPct": 1.586516,
+          "weightPct": 1.728061,
           "isin": "US11135F1012"
         },
         {
+          "name": "ALPHABET INC CL A",
+          "weightPct": 1.644807,
+          "isin": "US02079K3059"
+        },
+        {
           "name": "META PLATFORMS INC-CLASS A",
-          "weightPct": 1.503723,
+          "weightPct": 1.594658,
           "isin": "US30303M1027"
         },
         {
+          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "weightPct": 1.529932,
+          "isin": "TW0002330008"
+        },
+        {
           "name": "ALPHABET INC CL C",
-          "weightPct": 1.450115,
+          "weightPct": 1.433624,
           "isin": "US02079K1079"
         },
         {
           "name": "ELI LILLY & CO",
-          "weightPct": 1.212761,
+          "weightPct": 1.219325,
           "isin": "US5324571083"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.07,
       "index": "Solactive GBS Global Markets Large & Mid Cap USD Index NTR",
       "distribution": "Capitalisation",
       "replicationMethod": "Direct(Physical)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -1682,27 +1682,27 @@
       "years": {
         "2025": 22.79
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -1718,328 +1718,328 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 28.383958,
+          "weightPct": 28.474902,
           "label": "Information Technology"
         },
         {
           "name": "Financials",
-          "weightPct": 17.082114,
+          "weightPct": 16.946736,
           "label": "Financials"
         },
         {
           "name": "Industrials",
-          "weightPct": 10.282395,
+          "weightPct": 10.288002,
           "label": "Industrials"
         },
         {
           "name": "Health Care",
-          "weightPct": 9.774634,
+          "weightPct": 9.806028,
           "label": "Health Care"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 9.166128,
+          "weightPct": 9.259001,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Communication Services",
-          "weightPct": 7.975287,
+          "weightPct": 8.081725,
           "label": "Communication"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 5.353321,
+          "weightPct": 5.360702,
           "label": "Consumer Staples"
         },
         {
           "name": "Others",
-          "weightPct": 4.363559,
+          "weightPct": 4.34534,
           "label": "Autres"
         },
         {
           "name": "Energy",
-          "weightPct": 4.215005,
+          "weightPct": 4.054426,
           "label": "Energy"
         },
         {
           "name": "Materials",
-          "weightPct": 3.4036,
+          "weightPct": 3.38314,
           "label": "Materials"
         }
       ],
       "sourceComponent": "FUND_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 62.396702
+          "weightPct": 62.855907
         },
         {
           "name": "Japan",
-          "weightPct": 5.885178
+          "weightPct": 5.745215
         },
         {
           "name": "United Kingdom",
-          "weightPct": 3.257076
+          "weightPct": 3.241007
         },
         {
           "name": "Canada",
-          "weightPct": 3.139309
+          "weightPct": 3.148019
         },
         {
           "name": "Taiwan",
-          "weightPct": 3.009611
+          "weightPct": 2.852527
         },
         {
           "name": "China",
-          "weightPct": 2.381789
-        },
-        {
-          "name": "South Korea",
-          "weightPct": 2.180836
+          "weightPct": 2.392156
         },
         {
           "name": "France",
-          "weightPct": 2.107701
+          "weightPct": 2.109808
+        },
+        {
+          "name": "South Korea",
+          "weightPct": 2.047589
         },
         {
           "name": "Switzerland",
-          "weightPct": 1.96623
+          "weightPct": 1.977292
         },
         {
           "name": "Germany",
-          "weightPct": 1.831903
+          "weightPct": 1.816639
         },
         {
           "name": "India",
-          "weightPct": 1.733857
+          "weightPct": 1.757726
         },
         {
           "name": "Australia",
-          "weightPct": 1.607565
+          "weightPct": 1.573305
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.016917
+          "weightPct": 1.032439
         },
         {
           "name": "Sweden",
-          "weightPct": 0.878913
+          "weightPct": 0.87785
         },
         {
           "name": "Spain",
-          "weightPct": 0.783437
+          "weightPct": 0.777798
         },
         {
           "name": "Italy",
-          "weightPct": 0.68603
+          "weightPct": 0.680179
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.469713
+          "weightPct": 0.464991
         },
         {
           "name": "Brazil",
-          "weightPct": 0.435017
+          "weightPct": 0.437696
         },
         {
           "name": "Denmark",
-          "weightPct": 0.387606
+          "weightPct": 0.386731
         },
         {
           "name": "Singapore",
-          "weightPct": 0.366891
+          "weightPct": 0.359959
         },
         {
           "name": "Israel",
-          "weightPct": 0.338504
+          "weightPct": 0.341161
         },
         {
           "name": "South Africa",
-          "weightPct": 0.306956
+          "weightPct": 0.307657
         },
         {
           "name": "Saudi Arabia",
-          "weightPct": 0.304041
+          "weightPct": 0.305409
         },
         {
           "name": "Finland",
-          "weightPct": 0.248599
+          "weightPct": 0.246236
         },
         {
           "name": "Belgium",
-          "weightPct": 0.238303
+          "weightPct": 0.238459
         },
         {
           "name": "Mexico",
-          "weightPct": 0.232163
+          "weightPct": 0.231302
         },
         {
           "name": "Thailand",
-          "weightPct": 0.208816
-        },
-        {
-          "name": "Norway",
-          "weightPct": 0.201837
+          "weightPct": 0.207211
         },
         {
           "name": "UAE",
-          "weightPct": 0.19474
+          "weightPct": 0.196082
+        },
+        {
+          "name": "Norway",
+          "weightPct": 0.195946
         },
         {
           "name": "Malaysia",
-          "weightPct": 0.161153
+          "weightPct": 0.160247
         },
         {
           "name": "Poland",
-          "weightPct": 0.141806
+          "weightPct": 0.140519
         },
         {
           "name": "Ireland",
-          "weightPct": 0.122092
+          "weightPct": 0.123385
         },
         {
           "name": "Austria",
-          "weightPct": 0.103554
+          "weightPct": 0.100917
         },
         {
           "name": "Greece",
-          "weightPct": 0.0818
-        },
-        {
-          "name": "Indonesia",
-          "weightPct": 0.077052
+          "weightPct": 0.079246
         },
         {
           "name": "Kuwait",
-          "weightPct": 0.075125
+          "weightPct": 0.07546
         },
         {
-          "name": "Turkey",
-          "weightPct": 0.073879
+          "name": "Indonesia",
+          "weightPct": 0.07538
         },
         {
           "name": "New Zealand",
-          "weightPct": 0.073753
+          "weightPct": 0.07355
+        },
+        {
+          "name": "Turkey",
+          "weightPct": 0.073454
         },
         {
           "name": "Qatar",
-          "weightPct": 0.067604
+          "weightPct": 0.067905
         },
         {
           "name": "Chile",
-          "weightPct": 0.054013
+          "weightPct": 0.054706
         },
         {
           "name": "Portugal",
-          "weightPct": 0.046818
+          "weightPct": 0.046105
         },
         {
           "name": "Hungary",
-          "weightPct": 0.038433
+          "weightPct": 0.037834
         },
         {
           "name": "Philippines",
-          "weightPct": 0.031859
+          "weightPct": 0.031566
         },
         {
           "name": "Colombia",
-          "weightPct": 0.0293
+          "weightPct": 0.030001
         },
         {
           "name": "Czech Republic",
-          "weightPct": 0.014872
+          "weightPct": 0.014754
         },
         {
           "name": "Egypt",
-          "weightPct": 0.010647
+          "weightPct": 0.010674
         }
       ],
       "sourceComponent": "FUND_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "APPLE INC",
-          "weightPct": 5.152408,
+          "weightPct": 5.11988,
           "isin": "US0378331005"
         },
         {
           "name": "MICROSOFT CORP",
-          "weightPct": 3.397919,
+          "weightPct": 3.391158,
           "isin": "US5949181045"
         },
         {
           "name": "NVIDIA CORP",
-          "weightPct": 3.053825,
+          "weightPct": 3.107212,
           "isin": "US67066G1040"
         },
         {
           "name": "AMAZON.COM INC",
-          "weightPct": 2.528672,
+          "weightPct": 2.55868,
           "isin": "US0231351067"
         },
         {
-          "name": "ALPHABET INC CL A",
-          "weightPct": 1.660893,
-          "isin": "US02079K3059"
-        },
-        {
-          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
-          "weightPct": 1.606706,
-          "isin": "TW0002330008"
-        },
-        {
           "name": "BROADCOM INC",
-          "weightPct": 1.586516,
+          "weightPct": 1.728061,
           "isin": "US11135F1012"
         },
         {
+          "name": "ALPHABET INC CL A",
+          "weightPct": 1.644807,
+          "isin": "US02079K3059"
+        },
+        {
           "name": "META PLATFORMS INC-CLASS A",
-          "weightPct": 1.503723,
+          "weightPct": 1.594658,
           "isin": "US30303M1027"
         },
         {
+          "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+          "weightPct": 1.529932,
+          "isin": "TW0002330008"
+        },
+        {
           "name": "ALPHABET INC CL C",
-          "weightPct": 1.450115,
+          "weightPct": 1.433624,
           "isin": "US02079K1079"
         },
         {
           "name": "ELI LILLY & CO",
-          "weightPct": 1.212761,
+          "weightPct": 1.219325,
           "isin": "US5324571083"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.07,
       "index": "Solactive GBS Global Markets Large & Mid Cap USD Index NTR",
       "distribution": "Distribution",
       "replicationMethod": "Direct(Physical)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -2049,27 +2049,27 @@
       "years": {
         "2025": 22.79
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -2086,19 +2086,19 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
-      "sha256": "f35f24f7038ea72e28267e4d5c5e9cc192efde357906db277e1fe3cf81837942",
+      "sha256": "c86d30382aec06f5a70ce0309d6dbcf4a1a129daced9f46b9d9ca79ab618f77f",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "9.97 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/holdings",
-      "sha256": "9a82e0964790ce842f77f7d041a740fa89139eefa16e6143c5f1b61b47d216f6",
+      "sha256": "e45d05e074268f9e9377d89dd57e7a88405652a69e00269cbadcba83e2768972",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -2163,20 +2163,20 @@
           "label": "Cash and/or Derivatives"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/holdings",
-      "sha256": "9a82e0964790ce842f77f7d041a740fa89139eefa16e6143c5f1b61b47d216f6",
+      "sha256": "e45d05e074268f9e9377d89dd57e7a88405652a69e00269cbadcba83e2768972",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "France",
-          "weightPct": 30.441513
+          "weightPct": 33.058603
         },
         {
           "name": "Germany",
@@ -2184,7 +2184,7 @@
         },
         {
           "name": "Netherlands",
-          "weightPct": 15.027715
+          "weightPct": 13.062611
         },
         {
           "name": "Spain",
@@ -2195,12 +2195,16 @@
           "weightPct": 8.579318
         },
         {
-          "name": "Belgium",
-          "weightPct": 3.260398
-        },
-        {
           "name": "Finland",
           "weightPct": 2.121607
+        },
+        {
+          "name": "Belgium",
+          "weightPct": 1.701331
+        },
+        {
+          "name": "China",
+          "weightPct": 0.907081
         },
         {
           "name": "Cash and/or Derivatives",
@@ -2211,68 +2215,68 @@
           "weightPct": 0.206185
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/holdings",
-      "sha256": "9a82e0964790ce842f77f7d041a740fa89139eefa16e6143c5f1b61b47d216f6",
+      "sha256": "e45d05e074268f9e9377d89dd57e7a88405652a69e00269cbadcba83e2768972",
       "rows": [
         {
-          "name": "ASML HOLDING NV",
+          "name": "ASML HOLDING",
           "isin": "NL0010273215",
           "weightPct": 8.38908616
         },
         {
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "isin": "DE0007236101",
           "weightPct": 4.39525373
         },
         {
-          "name": "SAP SE",
+          "name": "SAP",
           "isin": "DE0007164600",
           "weightPct": 4.34306811
         },
         {
-          "name": "TOTALENERGIES SE",
+          "name": "TOTALENERGIES",
           "isin": "FR0000120271",
           "weightPct": 4.14918917
         },
         {
-          "name": "ALLIANZ SE REG",
+          "name": "ALLIANZ",
           "isin": "DE0008404005",
           "weightPct": 4.04107906
         },
         {
-          "name": "BANCO SANTANDER SA",
+          "name": "BANCO SANTANDER",
           "isin": "ES0113900J37",
           "weightPct": 3.60226793
         },
         {
-          "name": "IBERDROLA SA",
+          "name": "IBERDROLA",
           "isin": "ES0144580Y14",
           "weightPct": 3.29652625
         },
         {
-          "name": "SCHNEIDER ELECTRIC SE",
+          "name": "SCHNEIDER ELECTRIC",
           "isin": "FR0000121972",
           "weightPct": 2.96656861
         },
         {
-          "name": "BANCO BILBAO VIZCAYA ARGENTA",
+          "name": "BANCO BILBAO VIZCAYA ARGENTARIA",
           "isin": "ES0113211835",
           "weightPct": 2.75494905
         },
         {
-          "name": "UNICREDIT SPA",
+          "name": "UNICREDIT",
           "isin": "IT0005239360",
           "weightPct": 2.69245154
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.09,
@@ -2281,7 +2285,7 @@
       "domicile": "Luxembourg",
       "replicationMethod": "Direct Replication (physically)",
       "inceptionDate": "2008-08-29",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -2300,37 +2304,37 @@
         "2024": 11.54,
         "2025": 21.78
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0380865021/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -2347,19 +2351,19 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
-      "sha256": "1f55a00a5dc6c645090979d29a660b8f5e34b58a23a86aeb77a4909eb81358ba",
+      "sha256": "799f8f6b90050c4ce8e4692a25ccc4a87b587f6eb26f49f0f07db804c5450904",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "4.88 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/holdings",
-      "sha256": "dcd3f8881cfbcf18265731064c0323f81cb55170f98fcdd36f795a170821b0aa",
+      "sha256": "639ddf39e80dff127dd200a6e2cb20f0c6f92f6834963759385d77ecc6a9ac73",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -2429,28 +2433,28 @@
           "label": "Cash and/or Derivatives"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/holdings",
-      "sha256": "dcd3f8881cfbcf18265731064c0323f81cb55170f98fcdd36f795a170821b0aa",
+      "sha256": "639ddf39e80dff127dd200a6e2cb20f0c6f92f6834963759385d77ecc6a9ac73",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 22.271538
+          "weightPct": 19.902502
         },
         {
           "name": "Switzerland",
-          "weightPct": 15.291904
+          "weightPct": 14.913603
         },
         {
           "name": "France",
-          "weightPct": 13.656463
+          "weightPct": 14.507902
         },
         {
           "name": "Germany",
@@ -2458,7 +2462,7 @@
         },
         {
           "name": "Netherlands",
-          "weightPct": 8.099306
+          "weightPct": 9.304377
         },
         {
           "name": "Spain",
@@ -2466,7 +2470,7 @@
         },
         {
           "name": "Italy",
-          "weightPct": 5.006611
+          "weightPct": 5.088652
         },
         {
           "name": "Sweden",
@@ -2477,20 +2481,24 @@
           "weightPct": 2.72396
         },
         {
-          "name": "Belgium",
-          "weightPct": 2.055
-        },
-        {
           "name": "Finland",
           "weightPct": 1.80024
         },
         {
-          "name": "Ireland",
-          "weightPct": 1.287705
+          "name": "Belgium",
+          "weightPct": 1.549132
         },
         {
           "name": "Norway",
-          "weightPct": 1.196888
+          "weightPct": 1.106735
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 0.981314
+        },
+        {
+          "name": "Australia",
+          "weightPct": 0.979525
         },
         {
           "name": "Poland",
@@ -2502,11 +2510,15 @@
         },
         {
           "name": "Greece",
-          "weightPct": 0.487317
+          "weightPct": 0.457686
         },
         {
           "name": "Luxembourg",
-          "weightPct": 0.378441
+          "weightPct": 0.350953
+        },
+        {
+          "name": "China",
+          "weightPct": 0.294357
         },
         {
           "name": "Portugal",
@@ -2521,28 +2533,32 @@
           "weightPct": 0.196725
         },
         {
+          "name": "Singapore",
+          "weightPct": 0.180728
+        },
+        {
+          "name": "Jersey",
+          "weightPct": 0.121624
+        },
+        {
+          "name": "Bermuda",
+          "weightPct": 0.105216
+        },
+        {
           "name": "Chile",
           "weightPct": 0.100466
         },
         {
-          "name": "Bermuda",
-          "weightPct": 0.057717
-        },
-        {
-          "name": "South Africa",
-          "weightPct": 0.044849
-        },
-        {
-          "name": "Mexico",
-          "weightPct": 0.039271
+          "name": "Brazil",
+          "weightPct": 0.042655
         },
         {
           "name": "United States",
           "weightPct": 0.031082
         },
         {
-          "name": "Jersey",
-          "weightPct": 0.026267
+          "name": "Jordan",
+          "weightPct": 0.023874
         },
         {
           "name": "Georgia",
@@ -2553,11 +2569,7 @@
           "weightPct": 0.020358
         },
         {
-          "name": "Peru",
-          "weightPct": 0.011556
-        },
-        {
-          "name": "Czech Republic",
+          "name": "Ukraine",
           "weightPct": 0.009727
         },
         {
@@ -2565,27 +2577,27 @@
           "weightPct": 0.0
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/holdings",
-      "sha256": "dcd3f8881cfbcf18265731064c0323f81cb55170f98fcdd36f795a170821b0aa",
+      "sha256": "639ddf39e80dff127dd200a6e2cb20f0c6f92f6834963759385d77ecc6a9ac73",
       "rows": [
         {
-          "name": "ASML HOLDING NV",
+          "name": "ASML HOLDING",
           "isin": "NL0010273215",
           "weightPct": 3.48069462
         },
         {
-          "name": "ROCHE HOLDING AG",
+          "name": "ROCHE PS PAR AG",
           "isin": "CH1499059983",
           "weightPct": 2.25888398
         },
         {
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "isin": "CH0012005267",
           "weightPct": 1.99881306
         },
@@ -2600,33 +2612,33 @@
           "weightPct": 1.87667399
         },
         {
-          "name": "SHELL PLC",
+          "name": "SHELL",
           "isin": "GB00BP6MXD84",
           "weightPct": 1.84499876
         },
         {
-          "name": "NESTLE SA REG",
+          "name": "NESTLE SA",
           "isin": "CH0038863350",
           "weightPct": 1.78168404
         },
         {
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "isin": "DE0007236101",
           "weightPct": 1.42592664
         },
         {
-          "name": "SAP SE",
+          "name": "SAP",
           "isin": "DE0007164600",
           "weightPct": 1.4090029
         },
         {
-          "name": "TOTALENERGIES SE",
+          "name": "TOTALENERGIES",
           "isin": "FR0000120271",
           "weightPct": 1.34653314
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.2,
@@ -2635,7 +2647,7 @@
       "domicile": "Luxembourg",
       "replicationMethod": "Direct Replication (physically)",
       "inceptionDate": "2009-01-20",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -2654,37 +2666,37 @@
         "2024": 8.97,
         "2025": 20.02
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -2700,7 +2712,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-12"
     },
     "sectors": {
@@ -2763,7 +2775,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -2803,7 +2815,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countriesRisk": {
@@ -2857,7 +2869,7 @@
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -2916,7 +2928,7 @@
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -2931,7 +2943,7 @@
         "fundMethodologyTypeCode": "Replicated"
       },
       "productStructure": "Physical",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-24"
     },
     "performance": {
@@ -2950,47 +2962,47 @@
         "2024": 11.53,
         "2025": 21.77
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -3004,7 +3016,7 @@
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251781&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "modifiedAt": "2026-12-14"
       }
     }
@@ -3019,7 +3031,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-12"
     },
     "sectors": {
@@ -3082,7 +3094,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -3130,7 +3142,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countriesRisk": {
@@ -3192,7 +3204,7 @@
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -3251,7 +3263,7 @@
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -3266,7 +3278,7 @@
         "fundMethodologyTypeCode": "Replicated"
       },
       "productStructure": "Physical",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-06"
     },
     "performance": {
@@ -3285,47 +3297,47 @@
         "2024": 8.07,
         "2025": 17.3
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -3339,7 +3351,7 @@
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251929&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "modifiedAt": "2026-12-14"
       }
     }
@@ -3354,7 +3366,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-12"
     },
     "sectors": {
@@ -3422,7 +3434,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.sector",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -3478,7 +3490,7 @@
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countriesRisk": {
@@ -3568,7 +3580,7 @@
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -3627,7 +3639,7 @@
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -3642,7 +3654,7 @@
         "fundMethodologyTypeCode": "Optimised"
       },
       "productStructure": "Physical",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-24"
     },
     "performance": {
@@ -3661,47 +3673,47 @@
         "2024": 8.87,
         "2025": 19.67
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "asOf": null
       }
@@ -3715,7 +3727,7 @@
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251860&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "scope": "Fund portfolio",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "modifiedAt": "2026-12-14"
       }
     }
@@ -3730,7 +3742,7 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -3794,7 +3806,7 @@
           "label": "Industrials"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -3813,7 +3825,7 @@
           "weightPct": 0
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -3862,14 +3874,14 @@
           "weightPct": 1.5
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.07,
       "index": "S&P 500",
       "distribution": "Distributing",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -3886,22 +3898,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "9da89729b05603c16f8826089ed7fe93c976315855eb9d55935867f137e04f85",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Distributing_9503_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Distributing_9503_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Distributing_9503_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -3913,12 +3925,12 @@
     "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-europe-ucits-etf-ero-fp",
     "provider": "State Street",
     "aum": {
-      "amount": 384544283.47,
+      "amount": 383530731.73,
       "currency": "EUR",
       "scope": "fund",
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-12"
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-11",
@@ -3980,7 +3992,7 @@
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -4048,7 +4060,7 @@
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -4108,7 +4120,7 @@
         }
       ],
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-ero-fp.xlsx",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -4116,7 +4128,7 @@
       "index": "MSCI Europe Index",
       "distribution": "Accumulation",
       "inceptionDate": "2014-12-05",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -4135,27 +4147,27 @@
         "2024": 8.81,
         "2025": 19.51
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-europe-ucits-etf-ero-fp",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-europe-ucits-etf-ero-fp",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-europe-ucits-etf-ero-fp",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-europe-ucits-etf-ero-fp",
         "asOf": null
       }
@@ -4167,12 +4179,12 @@
     "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-world-ucits-etf-acc-sppw-gy",
     "provider": "State Street",
     "aum": {
-      "amount": 20105202164.44,
+      "amount": 19886673785.39,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-12"
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-11",
@@ -4234,7 +4246,7 @@
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -4334,7 +4346,7 @@
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "holdings": {
@@ -4394,7 +4406,7 @@
         }
       ],
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-sppw-gy.xlsx",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
@@ -4402,7 +4414,7 @@
       "index": "MSCI World Index",
       "distribution": "Accumulation",
       "inceptionDate": "2019-02-28",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -4417,27 +4429,27 @@
         "2024": 18.91,
         "2025": 21.24
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-world-ucits-etf-acc-sppw-gy",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-world-ucits-etf-acc-sppw-gy",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-world-ucits-etf-acc-sppw-gy",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.ssga.com/fr/en_gb/institutional/etfs/state-street-spdr-msci-world-ucits-etf-acc-sppw-gy",
         "asOf": null
       }
@@ -4453,7 +4465,7 @@
       "currency": "USD",
       "scope": "fund",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
@@ -4514,7 +4526,7 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
       "method": "Published allocation of the exact physical ETF factsheet",
       "sha256": "9e880a86b3e4b6a7f56cc7980d7adffead918782175de5b75018ee430fd77bb6",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -4565,14 +4577,14 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
       "method": "Published allocation of the exact physical ETF factsheet",
       "sha256": "9e880a86b3e4b6a7f56cc7980d7adffead918782175de5b75018ee430fd77bb6",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "terPct": 0.15,
       "index": "FTSE All-World",
       "distribution": "Accumulating",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -4583,22 +4595,22 @@
         "2025": 22.53,
         "2024": 17.6
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
         "asOf": null
       }
@@ -4651,7 +4663,7 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en.pdf",
       "method": "Ten leading holdings published for the exact physical ETF share; not complete holdings",
       "sha256": "9e880a86b3e4b6a7f56cc7980d7adffead918782175de5b75018ee430fd77bb6",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     }
   },
@@ -4665,7 +4677,7 @@
       "currency": "USD",
       "scope": "fund",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
@@ -4726,7 +4738,7 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
       "method": "Published allocation of the exact physical ETF factsheet",
       "sha256": "c68d1fc07cd8000efb0114ee0304761b276e49557357ad3ab7ee7525f41a88ee",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "countries": {
@@ -4777,14 +4789,14 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
       "method": "Published allocation of the exact physical ETF factsheet",
       "sha256": "c68d1fc07cd8000efb0114ee0304761b276e49557357ad3ab7ee7525f41a88ee",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "characteristics": {
       "terPct": 0.15,
       "index": "FTSE All-World",
       "distribution": "Distributing",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -4795,22 +4807,22 @@
         "2025": 22.53,
         "2024": 17.6
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
         "asOf": null
       }
@@ -4863,7 +4875,7 @@
       "sourceUrl": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0000QLH0G6_factsheet_en.pdf",
       "method": "Ten leading holdings published for the exact physical ETF share; not complete holdings",
       "sha256": "c68d1fc07cd8000efb0114ee0304761b276e49557357ad3ab7ee7525f41a88ee",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     }
   },
@@ -5289,12 +5301,12 @@
       "asOf": "2026-10-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75",
       "sha256": "ed0ee4147e6ff8650c341a87da0ae28a448e568ccf79c342793e671b46036277",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-22"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "asOf": "2026-12-10",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BKLF1R75",
         "sourceAsOf": "2026-10-30",
@@ -5319,9 +5331,9 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "rows": [
@@ -5364,9 +5376,9 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "rows": [
@@ -5414,9 +5426,9 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "rows": [
@@ -5464,18 +5476,18 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
       "terPct": 0.5,
       "index": "Indxx Global Robotics & Artificial Intelligence Thematic v2 Index",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "performance": {
       "currency": "USD",
@@ -5510,7 +5522,7 @@
       ],
       "asOf": "2026-11-30",
       "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-      "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
+      "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
       "note": "",
       "method": "cumulative exact-share NAV total return, gross income reinvested, net of fees",
       "months": {
@@ -5536,22 +5548,22 @@
         "2026-11": {
           "asOf": "2026-11-30",
           "sourceUrl": "https://globalxetfs.eu/funds/botz/",
-          "sha256": "662afdc121f1e9b0f1fcc5ecf6170c86d5e35fdf1a58a3059c648e876de7472c",
-          "checkedAt": "2026-12-14",
+          "sha256": "0806a5399748e76c64efd7bc8cd7fe2d0a777e745e318614a4e6ecf426dcf562",
+          "checkedAt": "2026-12-15",
           "method": "Published exact-share one-month NAV total return at calendar month end"
         }
       },
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/botz/",
         "asOf": "2026-12-11"
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/botz/",
         "asOf": "2026-12-11"
       }
@@ -5568,9 +5580,9 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "rows": [
@@ -5603,9 +5615,9 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "rows": [
@@ -5657,9 +5669,9 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "rows": [
@@ -5707,18 +5719,18 @@
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
       "terPct": 0.65,
       "index": "Solactive Global Uranium & Nuclear Components Total Return v2 Index",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "performance": {
       "currency": "USD",
@@ -5753,7 +5765,7 @@
       ],
       "asOf": "2026-11-30",
       "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-      "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
+      "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
       "note": "",
       "method": "cumulative exact-share NAV total return, gross income reinvested, net of fees",
       "months": {
@@ -5779,22 +5791,22 @@
         "2026-11": {
           "asOf": "2026-11-30",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
-          "sha256": "8fb2552576b7099aa2599ca769cd6807a14aa5dd9f0e3918e935e0b351f1f56d",
-          "checkedAt": "2026-12-14",
+          "sha256": "f0d07262805c0dadd0f4f5e2c713893bdae9e30ac8a2d34ecfb5786ebb523d4f",
+          "checkedAt": "2026-12-15",
           "method": "Published exact-share one-month NAV total return at calendar month end"
         }
       },
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
         "asOf": "2026-12-11"
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/urnu/",
         "asOf": "2026-12-11"
       }
@@ -5811,9 +5823,9 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "rows": [
@@ -5831,9 +5843,9 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "rows": [
@@ -5861,68 +5873,68 @@
       "asOf": "2026-11-30",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "rows": [
         {
           "name": "FORTINET INC",
-          "weightPct": 6.85
+          "weightPct": 6.74
         },
         {
           "name": "PALO ALTO NETWORKS INC",
-          "weightPct": 6.79
-        },
-        {
-          "name": "ZSCALER INC",
-          "weightPct": 6.15
+          "weightPct": 6.71
         },
         {
           "name": "CLOUDFLARE INC - CLASS A",
-          "weightPct": 6.14
+          "weightPct": 6.25
+        },
+        {
+          "name": "ZSCALER INC",
+          "weightPct": 6.11
         },
         {
           "name": "OKTA INC",
-          "weightPct": 5.54
+          "weightPct": 5.62
         },
         {
           "name": "NETSKOPE INC-CL A",
-          "weightPct": 5.32
+          "weightPct": 5.27
         },
         {
           "name": "SENTINELONE INC -CLASS A",
-          "weightPct": 5.28
-        },
-        {
-          "name": "CROWDSTRIKE HOLDINGS INC - A",
-          "weightPct": 5.17
+          "weightPct": 5.21
         },
         {
           "name": "AKAMAI TECHNOLOGIES INC",
-          "weightPct": 5.11
+          "weightPct": 5.14
+        },
+        {
+          "name": "CROWDSTRIKE HOLDINGS INC - A",
+          "weightPct": 5.13
         },
         {
           "name": "SAILPOINT INC",
           "weightPct": 4.87
         }
       ],
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "asOf": "2026-12-11",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
       "terPct": 0.5,
       "index": "Indxx Cybersecurity v2 Index",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "performance": {
       "currency": "USD",
@@ -5957,7 +5969,7 @@
       ],
       "asOf": "2026-11-30",
       "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-      "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
+      "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
       "note": "",
       "method": "cumulative exact-share NAV total return, gross income reinvested, net of fees",
       "months": {
@@ -5983,22 +5995,22 @@
         "2026-11": {
           "asOf": "2026-11-30",
           "sourceUrl": "https://globalxetfs.eu/funds/bug/",
-          "sha256": "139bd3bf4e455aef0b46dafdc0ddcb54602d6c3aa3a43c35b0f9a50c94d3f386",
-          "checkedAt": "2026-12-14",
+          "sha256": "e0b571bb04d847bed7f32db5e12d5fe661ec1f0ad21f86c7f6f77f5c556add98",
+          "checkedAt": "2026-12-15",
           "method": "Published exact-share one-month NAV total return at calendar month end"
         }
       },
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/bug/",
         "asOf": "2026-12-11"
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://globalxetfs.eu/funds/bug/",
         "asOf": "2026-12-11"
       }
@@ -6015,19 +6027,19 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
-      "sha256": "75949fa5cd3d81fdd4eecbefe4e7f432b81fcf502ba7cb3d8e5ee392f9fee970",
+      "sha256": "6aec858395167e2ddb3dcb053e42e06896a542fb0074b636f0e78e7b707c259a",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "7.28 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/holdings",
-      "sha256": "0b516d018be742b709c596a38df027068d3ba16d664ddb4d021a44a55687144a",
+      "sha256": "017fabc64463cfd08d60bd54ee23378a31298d3e4e25ee75033e06f67f59ea3e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -6097,76 +6109,84 @@
           "label": "Cash and/or Derivatives"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/holdings",
-      "sha256": "0b516d018be742b709c596a38df027068d3ba16d664ddb4d021a44a55687144a",
+      "sha256": "017fabc64463cfd08d60bd54ee23378a31298d3e4e25ee75033e06f67f59ea3e",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 22.160732
+          "weightPct": 19.375976
         },
         {
           "name": "Switzerland",
-          "weightPct": 16.129896
+          "weightPct": 15.73062
         },
         {
           "name": "France",
-          "weightPct": 13.448283
+          "weightPct": 14.39412
         },
         {
           "name": "Germany",
-          "weightPct": 13.311819
+          "weightPct": 13.303629
         },
         {
           "name": "Netherlands",
-          "weightPct": 8.731802
+          "weightPct": 10.13802
         },
         {
           "name": "Spain",
           "weightPct": 5.747771
         },
         {
-          "name": "Sweden",
-          "weightPct": 5.463672
+          "name": "Italy",
+          "weightPct": 4.869581
         },
         {
-          "name": "Italy",
-          "weightPct": 4.783626
+          "name": "Sweden",
+          "weightPct": 4.755962
         },
         {
           "name": "Denmark",
           "weightPct": 2.648227
         },
         {
-          "name": "Belgium",
-          "weightPct": 1.991314
-        },
-        {
           "name": "Finland",
           "weightPct": 1.672464
         },
         {
-          "name": "Ireland",
-          "weightPct": 1.2244
+          "name": "Belgium",
+          "weightPct": 1.432267
+        },
+        {
+          "name": "Australia",
+          "weightPct": 1.071681
+        },
+        {
+          "name": "Luxembourg",
+          "weightPct": 1.054747
         },
         {
           "name": "Norway",
-          "weightPct": 1.015326
+          "weightPct": 0.969268
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 0.944261
         },
         {
           "name": "Austria",
           "weightPct": 0.541356
         },
         {
-          "name": "Luxembourg",
-          "weightPct": 0.373124
+          "name": "China",
+          "weightPct": 0.304959
         },
         {
           "name": "Portugal",
@@ -6177,43 +6197,55 @@
           "weightPct": 0.231694
         },
         {
+          "name": "Singapore",
+          "weightPct": 0.190995
+        },
+        {
           "name": "Chile",
           "weightPct": 0.097798
+        },
+        {
+          "name": "Jersey",
+          "weightPct": 0.088001
         },
         {
           "name": "Cash and/or Derivatives",
           "weightPct": 0.087411
         },
         {
-          "name": "Mexico",
-          "weightPct": 0.04434
+          "name": "Brazil",
+          "weightPct": 0.046058
+        },
+        {
+          "name": "Korea, Republic of",
+          "weightPct": 0.00819
         },
         {
           "name": "United Arab Emirates",
           "weightPct": 0.0
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-08",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/holdings",
-      "sha256": "0b516d018be742b709c596a38df027068d3ba16d664ddb4d021a44a55687144a",
+      "sha256": "017fabc64463cfd08d60bd54ee23378a31298d3e4e25ee75033e06f67f59ea3e",
       "rows": [
         {
-          "name": "ASML HOLDING NV",
+          "name": "ASML HOLDING",
           "isin": "NL0010273215",
           "weightPct": 3.83987511
         },
         {
-          "name": "ROCHE HOLDING AG",
+          "name": "ROCHE PS PAR AG",
           "isin": "CH1499059983",
           "weightPct": 2.49194436
         },
         {
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "isin": "CH0012005267",
           "weightPct": 2.13002047
         },
@@ -6223,7 +6255,7 @@
           "weightPct": 2.12791296
         },
         {
-          "name": "SHELL PLC",
+          "name": "SHELL",
           "isin": "GB00BP6MXD84",
           "weightPct": 2.09796653
         },
@@ -6233,28 +6265,28 @@
           "weightPct": 2.06543414
         },
         {
-          "name": "NESTLE SA REG",
+          "name": "NESTLE SA",
           "isin": "CH0038863350",
           "weightPct": 1.965515
         },
         {
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "isin": "DE0007236101",
           "weightPct": 1.55026526
         },
         {
-          "name": "SAP SE",
+          "name": "SAP",
           "isin": "DE0007164600",
           "weightPct": 1.4705114
         },
         {
-          "name": "ALLIANZ SE REG",
+          "name": "ALLIANZ",
           "isin": "DE0008404005",
           "weightPct": 1.44628026
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.12,
@@ -6263,7 +6295,7 @@
       "domicile": "Luxembourg",
       "replicationMethod": "Direct Replication (physically)",
       "inceptionDate": "2007-01-10",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -6282,37 +6314,37 @@
         "2024": 2.02,
         "2025": 35.77
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -6328,7 +6360,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -6392,7 +6424,7 @@
           "label": "Consumer Discretionary"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -6479,7 +6511,7 @@
           "weightPct": 0
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -6528,14 +6560,14 @@
           "weightPct": 1.3
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.1,
       "index": "FTSE Developed Europe",
       "distribution": "Accumulating",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -6552,22 +6584,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "273b013eea3999dd4e987507c09be23143d2750a8765b7b47395cebe84670340",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Accumulating_9681_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Accumulating_9681_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Accumulating_9681_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -6583,7 +6615,7 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -6647,7 +6679,7 @@
           "label": "Consumer Discretionary"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -6734,7 +6766,7 @@
           "weightPct": 0
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -6783,14 +6815,14 @@
           "weightPct": 1.3
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.1,
       "index": "FTSE Developed Europe",
       "distribution": "Distributing",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -6807,22 +6839,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "48e5bc3f83ef1a83cb61608aeb8d7d79db7f3e1d45eeffbab6186ebdc62a45d9",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Distributing_9520_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Distributing_9520_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_Europe_UCITS_ETF_EUR_Distributing_9520_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -6838,7 +6870,7 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -6902,7 +6934,7 @@
           "label": "Energy"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -7117,7 +7149,7 @@
           "weightPct": 0
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -7166,14 +7198,14 @@
           "weightPct": 1.1
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.14,
       "index": "FTSE All-World",
       "distribution": "Distributing",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -7190,22 +7222,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "54a0b668e78fa1859e7198c20f4ac233a90b6f869774ac8f301bfd64159adf86",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Distributing_9505_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Distributing_9505_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Distributing_9505_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -7221,7 +7253,7 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -7285,7 +7317,7 @@
           "label": "Energy"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -7404,7 +7436,7 @@
           "weightPct": 0.01432
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -7453,14 +7485,14 @@
           "weightPct": 1.1
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.12,
       "index": "FTSE Developed World",
       "distribution": "Accumulating",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -7477,22 +7509,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "23181efcec25acd1ac8b8d9b7e054a9519ee8111b993513a05deb1a0eef672b1",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_World_UCITS_ETF_USD_Accumulating_9675_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_World_UCITS_ETF_USD_Accumulating_9675_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/FTSE_Developed_World_UCITS_ETF_USD_Accumulating_9675_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -7508,7 +7540,7 @@
       "currency": "USD",
       "scope": "share-class",
       "asOf": "2026-10-31",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "sectors": {
@@ -7572,7 +7604,7 @@
           "label": "Industrials"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "countries": {
@@ -7591,7 +7623,7 @@
           "weightPct": 0
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "holdings": {
@@ -7640,14 +7672,14 @@
           "weightPct": 1.5
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-11-16"
     },
     "characteristics": {
       "terPct": 0.07,
       "index": "S&P 500",
       "distribution": "Accumulating",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "performance": {
@@ -7664,22 +7696,22 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "239fb8e944d57ea241c05eea88f6008f5a685b944666ec1df6847bcddff1ef2f",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-02"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Accumulating_9694_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Accumulating_9694_EU_INT_UK_EN.pdf",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Accumulating_9694_EU_INT_UK_EN.pdf",
         "asOf": null
       }
@@ -7695,7 +7727,7 @@
       "currency": "USD",
       "scope": "fund",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "sectors": {
@@ -7717,7 +7749,7 @@
           "label": "Other/Cash"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "countries": {
@@ -7750,7 +7782,7 @@
           "weightPct": 0.01
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "holdings": {
@@ -7799,7 +7831,7 @@
           "weightPct": 3.88
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "characteristics": {
@@ -7810,9 +7842,9 @@
       "replicationMethod": "Physical (Full replication)",
       "asOf": "2026-11-30",
       "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/smh-fact-sheet.pdf",
-      "sha256": "d917f378eea0d59ebc62ce6e82ac00c92345fac5d79cb6f3b5ac65dad3ed64de",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "sha256": "ebb12f22bc61d9a00d1798e2a03b48be6e141569497364b7ced200b8270799e3",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "performance": {
       "currency": "USD",
@@ -7825,12 +7857,12 @@
         "2024": 23.2,
         "2025": 50.1
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/smh-fact-sheet.pdf",
         "asOf": "2026-11-30"
       },
@@ -7840,17 +7872,17 @@
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/smh-fact-sheet.pdf",
         "asOf": "2026-11-30"
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/smh-fact-sheet.pdf",
         "asOf": "2026-11-30"
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/smh-fact-sheet.pdf",
         "asOf": "2026-11-30"
       }
@@ -7867,19 +7899,19 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
-      "sha256": "b3a3e6432754524fb38a9c4561f5cec881c3fe7e53f7118682d0e9160e3407c4",
+      "sha256": "00c5886bfa694a0617ec6b2fd7c51d080e053f1c7a83f17db425be6f27a005a5",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "23.03 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/holdings",
-      "sha256": "d22fd491c3e307916a7bfbb1e5fd806e9d89f8374192d9a2d88f0c2e43ff7af4",
+      "sha256": "1f0dda4d21da6e46c6de2b461f0c88f6fc81a782f5ad991b6de88ae6373fb91d",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -7949,72 +7981,72 @@
           "label": "Non classé"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/holdings",
-      "sha256": "d22fd491c3e307916a7bfbb1e5fd806e9d89f8374192d9a2d88f0c2e43ff7af4",
+      "sha256": "1f0dda4d21da6e46c6de2b461f0c88f6fc81a782f5ad991b6de88ae6373fb91d",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 71.012308
+          "weightPct": 71.715888
         },
         {
           "name": "Japan",
           "weightPct": 5.58349
         },
         {
-          "name": "United Kingdom",
-          "weightPct": 3.639397
+          "name": "Canada",
+          "weightPct": 3.360785
         },
         {
-          "name": "Canada",
-          "weightPct": 3.460602
+          "name": "United Kingdom",
+          "weightPct": 3.124823
         },
         {
           "name": "Switzerland",
-          "weightPct": 2.767746
+          "weightPct": 2.456868
         },
         {
           "name": "France",
-          "weightPct": 2.111905
+          "weightPct": 2.266826
         },
         {
           "name": "Germany",
-          "weightPct": 2.074592
-        },
-        {
-          "name": "Australia",
-          "weightPct": 1.581207
+          "weightPct": 2.074578
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.454734
+          "weightPct": 1.653996
+        },
+        {
+          "name": "Australia",
+          "weightPct": 1.635375
         },
         {
           "name": "Spain",
           "weightPct": 0.891801
         },
         {
-          "name": "Ireland",
-          "weightPct": 0.877007
+          "name": "Italy",
+          "weightPct": 0.765334
         },
         {
           "name": "Sweden",
-          "weightPct": 0.851487
+          "weightPct": 0.740262
         },
         {
-          "name": "Italy",
-          "weightPct": 0.751669
+          "name": "Ireland",
+          "weightPct": 0.621849
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.487208
+          "weightPct": 0.442421
         },
         {
           "name": "Denmark",
@@ -8022,11 +8054,7 @@
         },
         {
           "name": "Singapore",
-          "weightPct": 0.370018
-        },
-        {
-          "name": "Belgium",
-          "weightPct": 0.309265
+          "weightPct": 0.396726
         },
         {
           "name": "Israel",
@@ -8041,24 +8069,28 @@
           "weightPct": 0.261228
         },
         {
+          "name": "Belgium",
+          "weightPct": 0.221659
+        },
+        {
+          "name": "Luxembourg",
+          "weightPct": 0.164023
+        },
+        {
+          "name": "Brazil",
+          "weightPct": 0.157627
+        },
+        {
           "name": "Norway",
-          "weightPct": 0.154638
+          "weightPct": 0.147216
+        },
+        {
+          "name": "China",
+          "weightPct": 0.095687
         },
         {
           "name": "Austria",
           "weightPct": 0.083153
-        },
-        {
-          "name": "Uruguay",
-          "weightPct": 0.078576
-        },
-        {
-          "name": "Bermuda",
-          "weightPct": 0.05811
-        },
-        {
-          "name": "Luxembourg",
-          "weightPct": 0.056624
         },
         {
           "name": "New Zealand",
@@ -8070,43 +8102,55 @@
         },
         {
           "name": "Chile",
-          "weightPct": 0.015233
+          "weightPct": 0.029931
         },
         {
-          "name": "China",
-          "weightPct": 0.009949
+          "name": "Cayman Islands",
+          "weightPct": 0.017599
         },
         {
-          "name": "Mexico",
-          "weightPct": 0.006717
+          "name": "Zambia",
+          "weightPct": 0.016323
+        },
+        {
+          "name": "Jersey",
+          "weightPct": 0.013176
+        },
+        {
+          "name": "Macao",
+          "weightPct": 0.010007
+        },
+        {
+          "name": "Korea, Republic of",
+          "weightPct": 1.4e-05
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/holdings",
-      "sha256": "d22fd491c3e307916a7bfbb1e5fd806e9d89f8374192d9a2d88f0c2e43ff7af4",
+      "sha256": "1f0dda4d21da6e46c6de2b461f0c88f6fc81a782f5ad991b6de88ae6373fb91d",
       "rows": [
         {
-          "name": "APPLE INC",
+          "name": "APPLE",
           "isin": "US0378331005",
           "weightPct": 5.89206472
         },
         {
-          "name": "MICROSOFT CORP",
+          "name": "MICROSOFT",
           "isin": "US5949181045",
           "weightPct": 3.6987003
         },
         {
-          "name": "NVIDIA CORP",
+          "name": "NVIDIA",
           "isin": "US67066G1040",
           "weightPct": 3.48005551
         },
         {
-          "name": "AMAZON.COM INC",
+          "name": "AMAZON COM INC",
           "isin": "US0231351067",
           "weightPct": 2.9216892
         },
@@ -8116,22 +8160,22 @@
           "weightPct": 1.89591025
         },
         {
-          "name": "ALPHABET INC CL A",
+          "name": "ALPHABET CLASS A",
           "isin": "US02079K3059",
           "weightPct": 1.88163514
         },
         {
-          "name": "META PLATFORMS INC CLASS A",
+          "name": "META PLATFORMS CLASS A",
           "isin": "US30303M1027",
           "weightPct": 1.80788885
         },
         {
-          "name": "ALPHABET INC CL C",
+          "name": "ALPHABET CLASS C",
           "isin": "US02079K1079",
           "weightPct": 1.48448316
         },
         {
-          "name": "ELI LILLY + CO",
+          "name": "ELI LILLY",
           "isin": "US5324571083",
           "weightPct": 1.31086443
         },
@@ -8141,8 +8185,8 @@
           "weightPct": 1.19321193
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.12,
@@ -8151,7 +8195,7 @@
       "domicile": "Ireland",
       "replicationMethod": "Direct Replication (physically)",
       "inceptionDate": "2014-07-22",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -8170,37 +8214,37 @@
         "2024": 18.69,
         "2025": 21.17
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -8217,19 +8261,19 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
-      "sha256": "541b2d1c9491c794c44a1661710bd65f868c0e06dab6023ec938364e1dde808b",
+      "sha256": "8a7809f575fa20fd43b7017567240151bc599262c92d451ba97e77b7bc3a6194",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "23.03 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/holdings",
-      "sha256": "e86a474f0bdc453efbf3420cd9da7a9da72aa8103c92dca623e946bdcd49554a",
+      "sha256": "0b8907c2de933b023d66a52ae33d0ed6a3f30da3b5ae058484b33c62e47c9ac2",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
@@ -8299,72 +8343,72 @@
           "label": "Non classé"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/holdings",
-      "sha256": "e86a474f0bdc453efbf3420cd9da7a9da72aa8103c92dca623e946bdcd49554a",
+      "sha256": "0b8907c2de933b023d66a52ae33d0ed6a3f30da3b5ae058484b33c62e47c9ac2",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 71.012308
+          "weightPct": 71.715888
         },
         {
           "name": "Japan",
           "weightPct": 5.58349
         },
         {
-          "name": "United Kingdom",
-          "weightPct": 3.639397
+          "name": "Canada",
+          "weightPct": 3.360785
         },
         {
-          "name": "Canada",
-          "weightPct": 3.460602
+          "name": "United Kingdom",
+          "weightPct": 3.124823
         },
         {
           "name": "Switzerland",
-          "weightPct": 2.767746
+          "weightPct": 2.456868
         },
         {
           "name": "France",
-          "weightPct": 2.111905
+          "weightPct": 2.266826
         },
         {
           "name": "Germany",
-          "weightPct": 2.074592
-        },
-        {
-          "name": "Australia",
-          "weightPct": 1.581207
+          "weightPct": 2.074578
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.454734
+          "weightPct": 1.653996
+        },
+        {
+          "name": "Australia",
+          "weightPct": 1.635375
         },
         {
           "name": "Spain",
           "weightPct": 0.891801
         },
         {
-          "name": "Ireland",
-          "weightPct": 0.877007
+          "name": "Italy",
+          "weightPct": 0.765334
         },
         {
           "name": "Sweden",
-          "weightPct": 0.851487
+          "weightPct": 0.740262
         },
         {
-          "name": "Italy",
-          "weightPct": 0.751669
+          "name": "Ireland",
+          "weightPct": 0.621849
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.487208
+          "weightPct": 0.442421
         },
         {
           "name": "Denmark",
@@ -8372,11 +8416,7 @@
         },
         {
           "name": "Singapore",
-          "weightPct": 0.370018
-        },
-        {
-          "name": "Belgium",
-          "weightPct": 0.309265
+          "weightPct": 0.396726
         },
         {
           "name": "Israel",
@@ -8391,24 +8431,28 @@
           "weightPct": 0.261228
         },
         {
+          "name": "Belgium",
+          "weightPct": 0.221659
+        },
+        {
+          "name": "Luxembourg",
+          "weightPct": 0.164023
+        },
+        {
+          "name": "Brazil",
+          "weightPct": 0.157627
+        },
+        {
           "name": "Norway",
-          "weightPct": 0.154638
+          "weightPct": 0.147216
+        },
+        {
+          "name": "China",
+          "weightPct": 0.095687
         },
         {
           "name": "Austria",
           "weightPct": 0.083153
-        },
-        {
-          "name": "Uruguay",
-          "weightPct": 0.078576
-        },
-        {
-          "name": "Bermuda",
-          "weightPct": 0.05811
-        },
-        {
-          "name": "Luxembourg",
-          "weightPct": 0.056624
         },
         {
           "name": "New Zealand",
@@ -8420,43 +8464,55 @@
         },
         {
           "name": "Chile",
-          "weightPct": 0.015233
+          "weightPct": 0.029931
         },
         {
-          "name": "China",
-          "weightPct": 0.009949
+          "name": "Cayman Islands",
+          "weightPct": 0.017599
         },
         {
-          "name": "Mexico",
-          "weightPct": 0.006717
+          "name": "Zambia",
+          "weightPct": 0.016323
+        },
+        {
+          "name": "Jersey",
+          "weightPct": 0.013176
+        },
+        {
+          "name": "Macao",
+          "weightPct": 0.010007
+        },
+        {
+          "name": "Korea, Republic of",
+          "weightPct": 1.4e-05
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-11",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/holdings",
-      "sha256": "e86a474f0bdc453efbf3420cd9da7a9da72aa8103c92dca623e946bdcd49554a",
+      "sha256": "0b8907c2de933b023d66a52ae33d0ed6a3f30da3b5ae058484b33c62e47c9ac2",
       "rows": [
         {
-          "name": "APPLE INC",
+          "name": "APPLE",
           "isin": "US0378331005",
           "weightPct": 5.89206472
         },
         {
-          "name": "MICROSOFT CORP",
+          "name": "MICROSOFT",
           "isin": "US5949181045",
           "weightPct": 3.6987003
         },
         {
-          "name": "NVIDIA CORP",
+          "name": "NVIDIA",
           "isin": "US67066G1040",
           "weightPct": 3.48005551
         },
         {
-          "name": "AMAZON.COM INC",
+          "name": "AMAZON COM INC",
           "isin": "US0231351067",
           "weightPct": 2.9216892
         },
@@ -8466,22 +8522,22 @@
           "weightPct": 1.89591025
         },
         {
-          "name": "ALPHABET INC CL A",
+          "name": "ALPHABET CLASS A",
           "isin": "US02079K3059",
           "weightPct": 1.88163514
         },
         {
-          "name": "META PLATFORMS INC CLASS A",
+          "name": "META PLATFORMS CLASS A",
           "isin": "US30303M1027",
           "weightPct": 1.80788885
         },
         {
-          "name": "ALPHABET INC CL C",
+          "name": "ALPHABET CLASS C",
           "isin": "US02079K1079",
           "weightPct": 1.48448316
         },
         {
-          "name": "ELI LILLY + CO",
+          "name": "ELI LILLY",
           "isin": "US5324571083",
           "weightPct": 1.31086443
         },
@@ -8491,8 +8547,8 @@
           "weightPct": 1.19321193
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.12,
@@ -8501,7 +8557,7 @@
       "domicile": "Ireland",
       "replicationMethod": "Direct Replication (physically)",
       "inceptionDate": "2015-02-23",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -8520,37 +8576,37 @@
         "2024": 18.77,
         "2025": 21.21
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -8567,13 +8623,13 @@
       "scope": "fund",
       "asOf": "2026-12-11",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
-      "sha256": "559ff5357006426adf12544ab396a7b5e5802e66927e4ab4069aee01cf566f1b",
+      "sha256": "4a6ba7d6be8cc7bdcaff2b3c800bd80bbed54889ef6e59311b3476cbfcb6c2c9",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "772.61 M GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
       "method": "DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-11-30",
@@ -8639,7 +8695,7 @@
           "label": "Immobilier"
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "countries": {
@@ -8675,7 +8731,7 @@
           "weightPct": 21.09
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "holdings": {
@@ -8727,7 +8783,7 @@
           "weightPct": 1.21
         }
       ],
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-03"
     },
     "characteristics": {
@@ -8737,7 +8793,7 @@
       "domicile": "Luxembourg",
       "replicationMethod": "Hybrid Replication",
       "inceptionDate": "2024-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-22"
     },
     "performance": {
@@ -8747,37 +8803,37 @@
       "years": {
         "2025": 22.63
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/LU2903252349/pdpMetaTagsTealium",
         "asOf": null
       }
@@ -8789,12 +8845,12 @@
     "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
     "provider": "iShares",
     "aum": {
-      "amount": 9517129591.15,
+      "amount": 9494579356.6,
       "currency": "EUR",
       "scope": "share-class",
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-12"
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "sectors": {
       "asOf": "2026-12-11",
@@ -8863,10 +8919,10 @@
       "sourceComponent": "exposureBreakdowns.sector",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
       "basis": "fund",
-      "sha256": "5a07042b7bea9db2e6945c0ccc314a2ad04c5b57ce4bf8f5334ebd07068d2bd8",
+      "sha256": "7ecbad5f6a3d999c8a825b520d20d3f63d438802c128513e460be6f6cc111074",
       "translation": "Explicit German-to-English labels; published weights unchanged",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
       "asOf": "2026-12-11",
@@ -8923,10 +8979,10 @@
       "sourceComponent": "exposureBreakdowns.geography.countries",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
       "basis": "fund",
-      "sha256": "5a07042b7bea9db2e6945c0ccc314a2ad04c5b57ce4bf8f5334ebd07068d2bd8",
+      "sha256": "7ecbad5f6a3d999c8a825b520d20d3f63d438802c128513e460be6f6cc111074",
       "translation": "Explicit German-to-English labels; published weights unchanged",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countriesRisk": {
       "asOf": "2026-12-11",
@@ -9015,10 +9071,10 @@
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
       "basis": "fund",
-      "sha256": "5a07042b7bea9db2e6945c0ccc314a2ad04c5b57ce4bf8f5334ebd07068d2bd8",
+      "sha256": "7ecbad5f6a3d999c8a825b520d20d3f63d438802c128513e460be6f6cc111074",
       "translation": "Explicit German-to-English labels; published weights unchanged",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
       "asOf": "2026-12-11",
@@ -9076,10 +9132,10 @@
         }
       ],
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
-      "sha256": "5a07042b7bea9db2e6945c0ccc314a2ad04c5b57ce4bf8f5334ebd07068d2bd8",
+      "sha256": "7ecbad5f6a3d999c8a825b520d20d3f63d438802c128513e460be6f6cc111074",
       "translation": "Explicit German-to-English labels; published weights unchanged",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.2,
@@ -9093,7 +9149,7 @@
         "fundMethodologyTypeCode": "Replikation"
       },
       "productStructure": "Physisch",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-24"
     },
     "performance": {
@@ -9112,47 +9168,47 @@
         "2024": 8.96,
         "2025": 20.02
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-16"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "domicile": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "replicationMethodRaw": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       },
       "productStructure": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&includeConfig=true&excludeContent=true",
         "asOf": null
       }
@@ -9168,180 +9224,180 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-14"
     },
     "sectors": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 71.075134,
+          "weightPct": 71.467531,
           "label": "Information Technology"
         },
         {
           "name": "Communication Services",
-          "weightPct": 15.61586,
+          "weightPct": 15.323837,
           "label": "Communication"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 5.194445,
+          "weightPct": 5.182537,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Health Care",
-          "weightPct": 3.63765,
+          "weightPct": 3.604064,
           "label": "Health Care"
         },
         {
           "name": "Industrials",
-          "weightPct": 1.452157,
+          "weightPct": 1.440238,
           "label": "Industrials"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 1.125828,
+          "weightPct": 1.115227,
           "label": "Consumer Staples"
         },
         {
           "name": "Materials",
-          "weightPct": 0.920354,
+          "weightPct": 0.908369,
           "label": "Materials"
         },
         {
           "name": "Utilities",
-          "weightPct": 0.578161,
+          "weightPct": 0.558804,
           "label": "Utilities"
         },
         {
           "name": "Energy",
-          "weightPct": 0.219798,
+          "weightPct": 0.216863,
           "label": "Energy"
         },
         {
           "name": "Others",
-          "weightPct": 0.180614,
+          "weightPct": 0.182529,
           "label": "Autres"
         }
       ],
       "sourceComponent": "INDEX_SECTORS",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 97.972263
+          "weightPct": 97.973377
         },
         {
           "name": "Ireland",
-          "weightPct": 1.626825
+          "weightPct": 1.617281
         },
         {
           "name": "Netherlands",
-          "weightPct": 0.24007
+          "weightPct": 0.239252
         },
         {
           "name": "Singapore",
-          "weightPct": 0.160843
+          "weightPct": 0.17009
         }
       ],
       "sourceComponent": "INDEX_COUNTRIES",
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "basis": "index",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "rows": [
         {
           "name": "APPLE INC",
-          "weightPct": 17.103775,
+          "weightPct": 16.85709,
           "isin": "US0378331005"
         },
         {
           "name": "NVIDIA CORP",
-          "weightPct": 14.234649,
+          "weightPct": 14.365291,
           "isin": "US67066G1040"
         },
         {
           "name": "MICROSOFT CORP",
-          "weightPct": 13.144416,
+          "weightPct": 13.011198,
           "isin": "US5949181045"
         },
         {
           "name": "ALPHABET INC CL A",
-          "weightPct": 8.171741,
+          "weightPct": 8.026549,
           "isin": "US02079K3059"
         },
         {
           "name": "ALPHABET INC CL C",
-          "weightPct": 7.111152,
+          "weightPct": 6.972906,
           "isin": "US02079K1079"
         },
         {
-          "name": "TESLA INC",
-          "weightPct": 4.718927,
-          "isin": "US88160R1014"
-        },
-        {
           "name": "MICRON TECHNOLOGY INC",
-          "weightPct": 4.659273,
+          "weightPct": 4.936216,
           "isin": "US5951121038"
         },
         {
+          "name": "TESLA INC",
+          "weightPct": 4.706569,
+          "isin": "US88160R1014"
+        },
+        {
           "name": "ADVANCED MICRO DEVICES",
-          "weightPct": 3.716745,
+          "weightPct": 3.809504,
           "isin": "US0079031078"
         },
         {
           "name": "CISCO SYSTEMS INC",
-          "weightPct": 2.207553,
+          "weightPct": 2.22192,
           "isin": "US17275R1023"
         },
         {
           "name": "INTEL CORP",
-          "weightPct": 2.002624,
+          "weightPct": 2.041111,
           "isin": "US4581401001"
         }
       ],
-      "checkedAt": "2026-12-14",
-      "modifiedAt": "2026-12-14"
+      "checkedAt": "2026-12-15",
+      "modifiedAt": "2026-12-15"
     },
     "characteristics": {
       "terPct": 0.3,
       "index": "Solactive ISS ESG US Tech 100 Index",
       "distribution": "Capitalisation and/or distribution",
       "replicationMethod": "Indirect(Swap Based)",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-14",
+        "checkedAt": "2026-12-15",
         "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "asOf": null
       }
@@ -9358,7 +9414,7 @@
         "2024": 38.07,
         "2025": 10.12
       },
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "modifiedAt": "2026-10-29"
     }
   }
