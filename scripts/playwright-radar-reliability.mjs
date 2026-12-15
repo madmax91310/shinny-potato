@@ -3,7 +3,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {publicationSelection} from '../src/lib/radar-editorial.js'
-import {makeRadarOverview,overviewUnread} from '../src/lib/radar-overview.js'
+import {makeRadarOverview} from '../src/lib/radar-overview.js'
 import {RADAR_URL} from '../src/pages/editorial-radar/client.js'
 const now=new Date('2026-10-26T16:00:00Z'),output='test-artifacts/radar-reliability',url='http://127.0.0.1:4338/shinny-potato/'
 const capture=JSON.parse(await readFile('scripts/fixtures/radar-publication/cases.json','utf8')),real=JSON.parse(await readFile('scripts/fixtures/radar-composition-2026-10-28.json','utf8'))
@@ -22,10 +22,10 @@ try{
   page.setDefaultTimeout(15000);await page.clock.setFixedTime(now);page.on('pageerror',e=>errors.push(e.message))
   await context.route(RADAR_URL,r=>r.fulfill({contentType:'application/json',body:JSON.stringify(feed)}))
   await context.route('https://raw.githubusercontent.com/madmax91310/shinny-potato/radar-data/summary.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(summary)}))
-  await page.goto(url);await page.locator('.home-radar-now li').first().waitFor()
-  const unread=overviewUnread(summary)
-  await page.getByLabel(`${unread} sujets exploitables non lus`,{exact:true}).first().waitFor({state:'attached'})
-  assert.doesNotMatch(await page.locator('.home-radar-now').innerText(),/liquidités et dérivés|Cash and\/or/)
+  await page.goto(url);await page.locator('.quick-access small').first().waitFor()
+  const unread=summary.selection.length
+  await page.locator('.quick-access').getByText(new RegExp(`^${unread} priorité`)).waitFor()
+  assert.doesNotMatch(await page.locator('.quick-access').innerText(),/liquidités et dérivés|Cash and\/or/)
   const other=await context.newPage();await other.clock.setFixedTime(now);await other.goto(url+'radar-editorial?subject='+salaryId)
   let card=other.locator('#subject-'+salaryId);await card.waitFor()
   await card.locator('.radar-draft > summary').click();await card.getByRole('textbox',{name:/Brouillon/}).fill('Mon brouillon conservé après traitement')
@@ -33,12 +33,12 @@ try{
   const readBefore=await other.evaluate(()=>localStorage.getItem('epargnantlibre-radar-read-v1'))
   await card.getByRole('button',{name:'Écarter ce sujet',exact:true}).click()
   assert.equal(await other.evaluate(()=>localStorage.getItem('epargnantlibre-radar-read-v1')),readBefore,'Discard is not reading')
-  await page.getByLabel(`${unread-1} sujets exploitables non lus`,{exact:true}).first().waitFor({state:'attached'})
-  assert.equal(await page.locator(`.home-radar-now a[href$="${salaryId}"]`).count(),0)
+  await page.locator('.quick-access').getByText(new RegExp(`^${unread-1} priorité`)).waitFor()
+  assert.equal(await page.locator(`.quick-access a[href$="${salaryId}"]`).count(),0)
   await other.reload();await other.getByRole('button',{name:'Sujets écartés',exact:true}).click();await other.locator('#subject-'+salaryId).waitFor()
   await other.screenshot({path:`${output}/${device}-discarded.png`,fullPage:true})
   await other.locator('#subject-'+salaryId).getByRole('button',{name:'Annuler le traitement',exact:true}).click()
-  await page.getByLabel(`${unread} sujets exploitables non lus`,{exact:true}).first().waitFor({state:'attached'})
+  await page.locator('.quick-access').getByText(new RegExp(`^${unread} priorité`)).waitFor()
   await other.getByRole('button',{name:'Historique complet',exact:true}).click();card=other.locator('#subject-'+salaryId)
   await card.locator('.radar-draft > summary').click();assert.equal(await card.getByRole('textbox',{name:/Brouillon/}).inputValue(),'Mon brouillon conservé après traitement')
   await card.getByRole('button',{name:'Sujet exploité',exact:true}).click();await other.getByRole('button',{name:'Sujets exploités',exact:true}).click();await other.locator('#subject-'+salaryId).waitFor()

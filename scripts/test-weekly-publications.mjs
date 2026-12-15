@@ -61,10 +61,11 @@ try {
   assert.equal(await page.locator('.workspace-tool-card[href$="/tweet-midi"]').count(), 0)
   assert.equal(await page.locator('a[href$="/analyse-entreprise"]').count(), 0)
   // The comparator remains available in the overview and must open a real publication and export its image.
-  await page.getByRole('button', {name:'Calendrier',exact:true}).click()
+  await page.locator('.library-nav a:visible').filter({hasText:'Planning'}).click()
   await page.getByRole('tab', {name:/^Jeudi/}).click()
   assert.equal(await page.locator('.home-calendar a[href$="/comparateur-indices"]').count(), 0)
-  await page.getByRole('button', {name:'Vue d’ensemble',exact:true}).click()
+  await page.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
+  await page.locator('.library-back').click()
   await page.locator('.workspace-tool-card[href$="/comparateur-indices"]').click()
   await page.getByRole('heading', {name:TOOLS.find(tool => tool.to === '/comparateur-indices').title,exact:true,level:1}).waitFor()
   assert((await page.locator('.xc-preview-text').textContent()).includes('💬'))
@@ -79,8 +80,8 @@ try {
   await page.reload({waitUntil:'networkidle'})
   await page.getByRole('heading', {name:TOOLS.find(tool => tool.to === '/comparateur-indices').title,exact:true,level:1}).waitFor()
   await page.setViewportSize({width:1280,height:900})
-  await page.goto(base+'/?vue=ensemble', {waitUntil:'networkidle'})
-  await page.getByRole('button', {name:'Calendrier',exact:true}).click()
+  await page.goto(base+'/?vue=ensemble&groupe=tous', {waitUntil:'networkidle'})
+  await page.locator('.library-nav a:visible').filter({hasText:'Planning'}).click()
   await page.getByRole('tab', {name:/^Mardi/}).click()
   // Scheduled DCA links open the publication, including after reload. Switching
   // modes updates the URL so browser back restores the selected tool.
@@ -95,7 +96,7 @@ try {
   await page.getByRole('heading', {name:'Le DCA d’un abonné',exact:true,level:1}).waitFor()
   // The Sunday shortcut opens the real filtered bank, including after reload.
   await page.goto(base+'/', {waitUntil:'networkidle'})
-  await page.getByRole('button', {name:'Calendrier',exact:true}).click()
+  await page.locator('.library-nav a:visible').filter({hasText:'Planning'}).click()
   await page.getByRole('tab', {name:/^Dimanche/}).click()
   await page.locator('[data-day="6"] [data-period="morning"] .workspace-tool-card[href*="category=Question%20dimanche"]').click()
   assert.equal(new URL(page.url()).searchParams.get('category'), 'Question dimanche')
@@ -110,10 +111,10 @@ try {
     await page.goto(base+path, {waitUntil:'networkidle'})
     await page.getByRole('heading', {name:tool.title,exact:true,level:1}).waitFor()
     assert.equal(await page.locator('.workspace-sidebar').getByRole('link',{name:tool.title,exact:true,includeHidden:true}).count(),1)
-    assert.equal(await page.locator('.workspace-mobile-menu').getByRole('link',{name:tool.title,exact:true,includeHidden:true}).count(),1)
+    assert.equal(await page.locator('.library-menu a[href$="?vue=ensemble"]').count(),1)
     assert.equal(await page.locator('a[href$="/analyse-entreprise"]').count(),0)
   }
-  await page.goto(base+'/?vue=ensemble',{waitUntil:'networkidle'})
+  await page.goto(base+'/?vue=ensemble&groupe=tous',{waitUntil:'networkidle'})
   // Short screens and enlarged text must grow cards instead of overlapping labels.
   for (const [width, height, enlarged] of [[320, 568, false], [360, 640, false], [390, 700, false], [390, 844, true]]) {
     await page.setViewportSize({ width, height })
@@ -135,7 +136,7 @@ try {
   await page.screenshot({ path: 'test-artifacts/weekly-publications/home-desktop.png', fullPage: true })
   await page.setViewportSize({ width: 390, height: 844 })
   for (const [path, title, badge] of formats) {
-    await page.goto(`${base}/?vue=ensemble`, { waitUntil: 'networkidle' })
+    await page.goto(`${base}/?vue=ensemble&groupe=tous`, { waitUntil: 'networkidle' })
     await page.locator(`.workspace-tool-card[href$="${path}"]`).click()
     await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor()
     assert.equal(await page.getByText('Étape 1 — Format', { exact: true }).count(), 0)
@@ -151,6 +152,7 @@ try {
   // Switching between routes backed by the same component must remount its state.
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(`${base}/dilemme`, { waitUntil: 'networkidle' })
+  await page.locator('.library-groups summary').filter({ hasText: 'Comparaisons' }).click()
   await page.locator('.workspace-sidebar').getByRole('link', { name: 'Comparatif ETF', exact: true }).click()
   await page.getByRole('heading', { name: 'Comparatif ETF', exact: true, level: 1 }).waitFor()
   assert.equal(await page.locator('.tool-preview').getByText('Comparatif ETF', { exact: true }).count(), 1)

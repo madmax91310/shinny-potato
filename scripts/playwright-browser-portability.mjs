@@ -135,8 +135,10 @@ for(const engine of ['chromium','firefox','webkit']){
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile page fits viewport')
   await page.screenshot({path:`${dir}/${engine}-mobile.png`,fullPage:true})
   // Real SPA navigation releases the previous tool's preview resource.
-  await page.locator('.workspace-mobile-menu > summary').click()
-  await page.locator('.workspace-mobile-menu a[href$="/fiches-etf"]').click()
+  await page.locator('.library-menu > summary').click()
+  await page.locator('.library-menu a').filter({hasText:'Outils'}).click()
+  await page.locator('.library-cards a').filter({hasText:'Pédagogie'}).click()
+  await page.locator('.library-list a[href$="/fiches-etf"]').click()
   await page.getByLabel('Plus d’actions',{exact:true}).click()
   await page.getByRole('button',{name:'🖼️ Image récapitulative',exact:true}).click()
   const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible()

@@ -6,7 +6,7 @@ export async function checkEditorialWeek(browser, base) {
   await page.clock.install({ time: new Date('2026-12-20T22:59:00Z') })
   await page.goto(base + '/')
   const button = name => page.getByRole('button', { name, exact: true })
-  await button('Calendrier').click()
+  await page.locator('.home-calendar').waitFor()
   const heading = page.locator('.home-week h2')
   const selected = page.getByRole('tab', { selected: true })
   await expect(selected).toHaveAttribute('id', 'home-tab-6')

@@ -40,8 +40,10 @@ for(const width of [1440,390]){
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prefix+'simple-exposure-draft'),'{broken')
   await page.goto(base)
   await page.evaluate(()=>localStorage.setItem('epargnant-libre:home-favorites',JSON.stringify(['/radar-editorial','/older-route'])))
-  await page.reload();await page.getByRole('heading',{name:'Mes outils',exact:true}).waitFor()
-  await page.locator('[data-favorite-path="/le-dca-de"]').first().click()
+  await page.reload();await page.getByRole('heading',{name:'Planning',exact:true}).waitFor()
+  await page.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
+  await page.locator('.library-back').click()
+  await page.locator('[data-star="/le-dca-de"]').first().click()
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('epargnant-libre:home-favorites')).includes('/le-dca-de'))
   assert((await page.evaluate(()=>JSON.parse(localStorage.getItem('epargnant-libre:home-favorites')))).includes('/older-route'))
   // A committed favorite must survive an immediate reload, without waiting on storage.
@@ -49,7 +51,7 @@ for(const width of [1440,390]){
   for(let attempt=0;attempt<6;attempt++){
    const active=await favorite.getAttribute('aria-pressed')==='true'
    await favorite.click()
-   assert.equal(await page.locator('.home-favorites a[href$="/comparatif-courtiers"]').count(),active?0:1)
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('epargnant-libre:home-favorites')).includes('/comparatif-courtiers')), !active)
    await page.reload({waitUntil:'networkidle'})
    assert.equal(await favorite.getAttribute('aria-pressed'),String(!active))
   }
