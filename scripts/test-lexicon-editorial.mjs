@@ -34,6 +34,7 @@ for (const id of ids) {
     /undefined|\bNaN\b|https?:|@|(?<!\p{L})(tu|ton|toi|tes|ta)(?!\p{L})|\d[%€]|Je vous explique|^La définition|À retenir/iu,
     id,
   )
+  assert.doesNotMatch(text, /\n{3}|[ \t]+\n|\r|^\s|\s$/)
   const sections = getFicheLexiqueSections(id)
   assert(sections.length >= 3 && sections.every((s) => s.contenu.trim()), id)
   assert.equal(text, sections.map((s) => s.contenu).join('\n\n'))
@@ -67,10 +68,23 @@ const cto = getFicheLexiqueText('cto')
 assert(cto.includes(money((300 * R.ctoTotal) / 100) + ' €'))
 assert(cto.includes(money(1300 - (300 * R.ctoTotal) / 100) + ' €'))
 const av = getFicheLexiqueText('assurance-vie')
-for (const rule of [/500 € de gains/, /2 500 € de capital/, /déjà prélevés/]) assert.match(av, rule)
-for (const key of ['avSingleAllowance', 'avCoupleAllowance', 'avSocial', 'avLowerIncome', 'avHigherIncome'])
-  assert(av.includes(n(key)))
-assert.equal(3000 * (2000 / 12000), 500)
+function checkAllowances(text, values) {
+  const format = (amount) => amount.toLocaleString('fr-FR').replaceAll('\u202f', ' ')
+  const expected = [
+    format(values.avSingleAllowance) + ' € pour une personne seule',
+    format(values.avCoupleAllowance) + ' € pour un couple marié ou pacsé imposé ensemble',
+  ].join('\n')
+  assert(text.includes('impôt sur le revenu. Il s’apprécie tous contrats confondus.\n\n' + expected))
+}
+checkAllowances(av, R)
+const changed = { ...R, avSingleAllowance: 4321, avCoupleAllowance: 8642 }
+const updated = publications(changed)['assurance-vie'].join('\n\n')
+checkAllowances(updated, changed)
+assert.throws(() => checkAllowances(updated.replace('4 321 €', '4 320 €'), changed), assert.AssertionError)
+assert.match(av, /Les prélèvements sociaux restent applicables/)
+assert.doesNotMatch(av, /27 septembre 2017|%|500 € de gains|150 000 €|3 000 € de retrait/)
+assert.match(av, /enveloppe d’épargne souscrite auprès d’un assureur/)
+assert.deepEqual(publications(R, { rate: 3, expiresAt: '2000-01-01' })['livret-a'], [])
 assert.match(getFicheLexiqueText('per'), /tranche à 30 %.*300 €/)
 assert(getFicheLexiqueText('ldds').includes(money((R.lddsCeiling * R.lddsRate) / 100) + ' €'))
 assert.match(getFicheLexiqueText('ratio-sharpe'), /0,5.*0,25/s)
@@ -101,4 +115,34 @@ assert.match(
   /10 000 €.*5 000 €.*50 %.*2 500 €.*100 %.*25 %.*maximal.*50 %.*rien ne garantit/s,
 )
 assert.match(getFicheLexiqueText('per-boursier'), /ratio cours.bénéfice.*plan d’épargne retraite/s)
+
+
+for (const [id, topic] of Object.entries({
+  pea: 'plan d’épargne en actions',
+  cto: 'compte-titres ordinaire',
+  'assurance-vie': 'L’assurance-vie',
+  per: 'plan d’épargne retraite',
+  'livret-a': 'compte d’épargne',
+  ldds: 'livret de développement durable et solidaire',
+  'pee-perco': 'épargne salariale',
+  etf: 'Exchange Traded Fund',
+})) {
+  const introduction = getFicheLexiqueSections(id).find(({ contenu }) => contenu.includes('.'))
+  assert(introduction.contenu.split('.')[0].includes(topic), id)
+}
+assert.match(av, /fonds en euros.*unités de compte.*arbitrage.*abattement/is)
+assert.match(av, /5 000 € sur un fonds.*3 000 € sur un ETF.*2 000 € sur des SCPI/s)
+for (const missing of [null, undefined, NaN, Infinity]) {
+  assert.deepEqual(publications(R, { rate: missing })['livret-a'], [])
+  for (const [id, key] of Object.entries({
+    pea: 'peaSocial',
+    'assurance-vie': 'avSingleAllowance',
+    ldds: 'lddsCeiling',
+    per: 'perTotal',
+    lmnp: 'lmnpAllowance',
+  })) {
+    assert.deepEqual(publications({ ...R, [key]: missing })[id], [], key)
+  }
+}
+assert(publications({ ...R, peaSocial: 20 }).pea.join(' ').includes('14 000,00 €'))
 console.log(ids.length, 'publications, sources et variations vérifiées')

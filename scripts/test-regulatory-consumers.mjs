@@ -10,6 +10,21 @@ import {BROKER_EVIDENCE} from '../src/pages/broker-comparator/evidence.js'
 import {brokerTariffCopy, BROKER_TARIFFS} from '../src/data/broker-tariffs.js'
 import {DATA_CATALOG} from '../src/data/catalog.js'
 const terms=Object.fromEntries(TERMES.map(t=>[t.id,t]))
+// Le détail fiscal reste dans le registre commun, hors du texte d’initiation.
+const tax = terms['assurance-vie'].fraisContenu
+for (const key of ['avBeforeEightIncome', 'avSocial', 'avLowerIncome', 'avHigherIncome']) {
+ assert(tax.includes(n(key) + '%'), key)
+}
+for (const key of ['avSingleAllowance', 'avCoupleAllowance', 'avPremiumThreshold']) {
+ assert(tax.includes(n(key) + '€'), key)
+}
+const withdrawal = 3000
+const gains = withdrawal * ((12000 - 10000) / 12000)
+assert.equal(gains, 500)
+assert.equal(withdrawal - gains, 2500)
+// Estimation pour des gains soumis au taux courant, hors fractions déjà prélevées.
+const socialDue = (gain, alreadyPaid) => gain * R.avSocial / 100 - alreadyPaid
+assert.equal(socialDue(gains, 20), 5 * R.avSocial - 20)
 assert(terms.pea.mecanismeContenu.includes(n('peaCeiling')))
 assert(terms.cto.fraisContenu.includes(n('ctoTotal')) && terms.cto.fraisContenu.includes(n('dividendTotal')))
 assert(getFicheLexiqueText('pea').includes(money(15000-5000*R.peaSocial/100)))
