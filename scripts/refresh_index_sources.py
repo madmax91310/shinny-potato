@@ -6,7 +6,7 @@ import datetime as dt
 import json
 import os
 import pathlib
-from data_automation import UTC, write_json_atomic
+from data_automation import UTC, ResponseFormatError, write_json_atomic
 from issuer_documents import download, pdf_text, proof, document_date
 from collect_index_documents import msci_composition, msci_returns, ftse_composition, ftse_returns
 
@@ -31,9 +31,23 @@ def _collect_one(config, now, fetch=download):
         from collect_remaining_indices import collect_one as remaining
         return remaining(config, now, fetch)
     cache = {}
+    rejected_documents = {}
     def load(url):
+        # Both fields must use the same document, even on a failed response.
+        if url in rejected_documents:
+            raise ValueError(rejected_documents[url])
         if url not in cache:
-            body = fetch(url); cache[url] = (pdf_text(body), proof(body))
+            try:
+                body = fetch(url)
+            except ResponseFormatError as error:
+                rejected_documents[url] = str(error)
+                raise
+            if config['parser'] == 'msci' and not body.startswith(b'%PDF-'):
+                kind = 'HTML' if body.lstrip().startswith(b'<') else 'non-PDF'
+                rejected_documents[url] = (f'Expected official PDF, received {kind} '
+                                           f'({len(body)} bytes, SHA-256 {proof(body)})')
+                raise ValueError(rejected_documents[url])
+            cache[url] = (pdf_text(body), proof(body))
             if config.get('sectorScope') and url == config['sourceUrl']:
                 cache['countryText'] = pdf_text(body, (295, 300))
         return cache[url]
