@@ -53,19 +53,24 @@ class TestInventory(unittest.TestCase):
                 'commit', '-m', 'fixture')
             (folder / 'copie').write_bytes(b'modified')
             (root / 'hors index').touch()
+            linked = Path(tmp) / 'linked'
+            run('git', 'worktree', 'add', '--detach', linked, 'HEAD')
             output = Path(tmp) / 'out.json'
             cmd = (sys.executable, SCRIPT)
             run(*cmd, output)
             audit = json.loads(output.read_text())
             self.assertEqual(len(audit['files']), 6)
             self.assertEqual(audit['duplicateBytes'], 6)
+            self.assertEqual(audit['reportDuplicateBytes'], 6)
+            self.assertEqual(audit['reportBytes'], 9)
+            self.assertEqual(audit['trackedFiles'], 6)
             self.assertEqual(audit['top20'][0][1], 9)
             rows = {r['path']: r for r in audit['files']}
             self.assertEqual(rows['lien']['mode'], '120000')
             self.assertEqual(rows['lien']['sha256'], hashlib.sha256(b'reports').hexdigest())
             self.assertEqual(rows['reports/été 2026/témoin 1.txt']['references'], ['doc.md'])
             self.assertEqual(len(audit['duplicates'][hashlib.sha256(b'abc').hexdigest()]), 3)
-            for target in (output, root / 'out', root / 'lien/out'):
+            for target in (output, root / 'out', root / 'lien/out', linked / 'out'):
                 self.assertNotEqual(run(*cmd, target, check=False).returncode, 0)
             self.assertFalse((folder.parent / 'out').exists())
 

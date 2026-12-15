@@ -129,21 +129,34 @@ def inventory():
         stats['bytes'] += row['bytes']
         stats['files'] += 1
         stats['decisions'][decision] += 1
+    # Distinguer les copies internes des doublons avec le reste du dépôt.
+    # Les chemins et les groupes sont stables dans l'ordre de ls-tree.
+    report_duplicates = {}
+    report_excess = 0
+    for digest, members in groups.items():
+        reports = [name for name in members if name.startswith('reports/')]
+        if len(reports) > 1:
+            report_duplicates[digest] = reports
+            report_excess += (len(reports) - 1) * paths[reports[0]]['bytes']
     duplicates = {k: v for k, v in groups.items() if len(v) > 1}
     total = sum(r['bytes'] for r in rows)
     return dict(commit=commit, shallow=git('rev-parse', '--is-shallow-repository').strip() == b'true',
                 commits=int(git('rev-list', '--count', commit)), trackedBytes=total,
                 uniqueBlobs=len(unique), blobBytes=sum(unique.values()),
                 duplicateBytes=total-sum(unique.values()), duplicates=duplicates,
+                reportDuplicateBytes=report_excess, reportDuplicates=report_duplicates,
+                reportBytes=directories['reports'], trackedFiles=len(rows),
                 top20=directories.most_common(20), families=families, files=rows)
 
 
 def main(target):
-    root = Path(os.fsdecode(git('rev-parse', '--show-toplevel').rstrip(b'\n'))).resolve()
+    roots = [Path(os.fsdecode(field[9:])).resolve()
+             for field in git('worktree', 'list', '--porcelain', '-z').split(b'\0')
+             if field.startswith(b'worktree ')]
     target = Path(target)
     parent = target.parent.resolve(strict=True)
     common = Path(os.fsdecode(git('rev-parse', '--git-common-dir').rstrip(b'\n'))).resolve()
-    if parent.is_relative_to(root) or parent.is_relative_to(common):
+    if any(parent.is_relative_to(root) for root in [common, *roots]):
         raise ValueError('Destination externe obligatoire')
     result = inventory()
     with (parent / target.name).open('x', encoding='utf8') as out:
