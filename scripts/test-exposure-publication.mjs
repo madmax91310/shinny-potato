@@ -29,6 +29,9 @@ for(const pairs of [[['France',55],['Japan',46],['Cash and/or Derivatives',-1]],
 }
 const translated=check({rows:['Britain','GB','Großbritannien','Royaume-Uni'].map(name=>({name,weightPct:25}))})
 assert.deepEqual(translated.groups[0].rows.map(x=>[x.name,x.weight]),[['Royaume-Uni',100]])
+const ssga=check({rows:[{name:'Malysia',weightPct:.139557},{name:'Kanada',weightPct:99.860443}]})
+assert.equal(ssga.groups[0].rows[1].name,'Malaisie')
+assert.equal(ssga.groups[0].rows[1].weight,.139557)
 assert(publicationIssue(check({rows:[{name:'Pour',weightPct:100}]})))
 assert(publicationIssue(check({rows:[{name:'France',weightPct:99.999}]})))
 assert.equal(imageIssue({countries:check(),sectors:check({rows:[]})},'countries'),undefined)

@@ -8,7 +8,8 @@ for(const language of ['fr','en','de']){
  for(const code of regions)for(const label of [code,names.of(code)])codes.set(key(label),code)
 }
 for(const [code,labels] of Object.entries({
- TT:["Trinidad and Tobago"],US:['USA','United States of America'],GB:['Britain','Great Britain','UK','Großbritannien'],
+ // State Street, 2026-12-14, German and English tables (same ISIN and 0.139557%).
+ MY:['Malysia'],TT:["Trinidad and Tobago"],US:['USA','United States of America'],GB:['Britain','Great Britain','UK','Großbritannien'],
  KR:['Korea','Korea (South)','Korea, Republic of','Republic of Korea'],CZ:['Czech Republic','République tchèque','Tschechische Republik'],
  KY:['Cayman Island'],CI:["Cote D'Ivoire (Ivory Coast)"],HR:['Croatia (Hrvatska)'],MO:['Macau','Macao'],HK:['Hong Kong'],
  TW:['Taiwan Region'],SK:['Slovak Republic'],RU:['Russian Federation'],AE:['VAE','UAE'],TR:['Turkey'],
