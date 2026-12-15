@@ -31,9 +31,18 @@ def _collect_one(config, now, fetch=download):
         from collect_remaining_indices import collect_one as remaining
         return remaining(config, now, fetch)
     cache = {}
+    rejected_documents = {}
     def load(url):
+        # Both fields must use the same document, even on a failed response.
+        if url in rejected_documents:
+            raise ValueError(rejected_documents[url])
         if url not in cache:
-            body = fetch(url); cache[url] = (pdf_text(body), proof(body))
+            try:
+                body = fetch(url)
+                cache[url] = (pdf_text(body), proof(body))
+            except ValueError as error:
+                rejected_documents[url] = str(error)
+                raise
             if config.get('sectorScope') and url == config['sourceUrl']:
                 cache['countryText'] = pdf_text(body, (295, 300))
         return cache[url]

@@ -235,7 +235,11 @@ def benchmark_page_returns(body, config, now):
         if len(rows) != 1 or len(rows[0]) != len(table[0]): reject('Missing exact Index calendar row')
         # The performance block gives the same dated Index observation in its discrete table.
         dates = [r[0].split('as of ', 1)[1].replace('/', '-') for t in page.tables for r in t['rows'] if r and r[0].startswith('Index (%) as of ')]
-        stamp = document_date(unique(dates, 'BlackRock index performance date'), now)
+        observed = unique(dates, 'BlackRock index performance date')
+        try:
+            stamp = document_date(observed, now)
+        except ValueError as error:
+            raise ValueError(f'TOPIX / BlackRock Index (%) as of {observed}: {error}') from error
         if len(set(header)) != len(header) or any(int(y) >= now.year for y in header): reject('Invalid TOPIX completed calendar years')
         years = [[int(y), bounded_return(float(v))] for y, v in zip(header, rows[0][1:])]
     if not all(y in [p[0] for p in years] for y in range(max(2021, config.get('firstYear', 2020)), now.year)):

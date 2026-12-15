@@ -16,7 +16,11 @@ def nasdaq_returns(text, config, now):
     dates = re.findall(r'All Information as of (\d{2}/\d{2}/20\d{2})\.', text)
     if not dates or len(set(dates)) != 1: reject('Missing or inconsistent Nasdaq factsheet date')
     # Nasdaq dates are explicitly MM/DD/YYYY, unlike the European documents.
-    stamp = document_date(dt.datetime.strptime(dates[0], '%m/%d/%Y').date().isoformat(), now)
+    observed = dt.datetime.strptime(dates[0], '%m/%d/%Y').date().isoformat()
+    try:
+        stamp = document_date(observed, now)
+    except ValueError as error:
+        raise ValueError(f'Nasdaq XNDX as of {observed}: {error}') from error
     blocks = re.findall(r'PERFORMANCE\(TR Version\)\s+CALENDER YEAR\s+(.*?)All Information as of', text, re.S)
     if len(blocks) != 1: reject('Missing or ambiguous Nasdaq calendar table')
     pairs = re.findall(r'^\s*(20\d{2})\s+(-?\d+\.\d+)%\s*$', blocks[0], re.M)
