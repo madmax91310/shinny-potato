@@ -1,4 +1,4 @@
-import { logoIdentity } from './media.js'
+import { logoIdentity } from './logoIdentity.js'
 import { monetaryStatus, portfolioOwner, weightLabel } from './publication.js'
 import { dateFR, editorialCopy } from './editorial.js'
 import { investorModel } from '../../data/investor-models.js'
@@ -87,7 +87,7 @@ export function portfolioCompanies(holdings) {
 
 export function buildTweet(portfolio, intro = '') {
   if (portfolio.kind === 'model') return buildModelTweet(portfolio, intro, percentage)
-  const { identity, snapshot } = portfolio
+  const { snapshot } = portfolio
   if (portfolio.problem) return `Portefeuille de ${portfolioOwner(portfolio)} :\n\nPositions au ${dateFR(snapshot.periodEnd)}\n\nDonnées incomplètes : ${portfolio.problem}`
   return editorialCopy(portfolio).text
 }
