@@ -11,13 +11,23 @@ const pct = value => value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
 const revisedIds = new Set([10, 17, 21, 27, 32, 48])
 export function reviseProductGuide(tweet) {
   if (!revisedIds.has(tweet.id)) return tweet
+  try {
+    return buildProductGuide(tweet)
+  } catch (error) {
+    // Une preuve manquante doit suspendre la seule archive concernée.
+    if (!(error instanceof MissingEvidence)) throw error
+    return {...tweet, missingShareProof:true, reviewNotes:[error.message]}
+  }
+}
+class MissingEvidence extends Error {}
+function buildProductGuide(tweet) {
   const sources = [], fields = []
   const add = (label, url, checkedAt) => { if (url && !sources.some(s => s.url === url)) sources.push({ label, url, checkedAt }) }
   function product(isin, { pea = false } = {}) {
     const r = AUTOMATED_ETF[isin], proof = r?.characteristicChecks?.terPct
-    if (!Number.isFinite(r?.characteristics?.terPct) || !proof?.checkedAt || !proof?.sourceUrl) throw new Error(`Frais du guide non qualifiés : ${isin}`)
+    if (!Number.isFinite(r?.characteristics?.terPct) || !proof?.checkedAt || !proof?.sourceUrl) throw new MissingEvidence(`Frais du guide non qualifiés : ${isin}`)
     const facts = getInstrumentFacts(isin), status = getInstrumentPeaStatus(isin), peaProof = PEA_REVIEWS_BY_ISIN[isin]
-    if (pea && status !== true) throw new Error(`PEA du guide non qualifié : ${isin}`)
+    if (pea && (status !== true || !peaProof?.sourceUrl || !peaProof.checkedAt || !peaProof.eligible)) throw new MissingEvidence(`PEA du guide non qualifié : ${isin}`)
     add(`${isin} · frais et caractéristiques de la part`, proof.sourceUrl, proof.checkedAt)
     fields.push({ isin, field: 'terPct', checkedAt: proof.checkedAt, sourceUrl: proof.sourceUrl })
     if (peaProof?.sourceUrl) {

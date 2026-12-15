@@ -95,6 +95,14 @@ export const bankToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Eur
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 const age = (date, today) => (Date.parse(today) - Date.parse(date)) / 86400000
 export function contentValidity(tweet, draft, today = bankToday()) {
+  if (tweet.missingShareProof) return {ready:false, label:'Fiche en attente de preuve émetteur'}
+  if (tweet.id === 'etf-guide:replication') {
+    const fields = tweet.dataContract?.fields ?? []
+    if (!['pea', 'terPct'].every(key => fields.some(field => field.field === key)) ||
+        fields.some(({checkedAt}) => !validDate(checkedAt) || checkedAt > today || age(checkedAt, today) > 30)) {
+      return {ready:false, label:'Actualise les preuves de la part avant copie'}
+    }
+  }
   if (tweet.archivedFees) return {ready:false, label:'Archive · frais non validés'}
   if (tweet.recovered) return {ready:false, label:tweet.reason || 'Original à valider avant réutilisation'}
   const policy = reviewPolicy(tweet)

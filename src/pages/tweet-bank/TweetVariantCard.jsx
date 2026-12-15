@@ -238,6 +238,7 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
         <summary>Sources de ce texte</summary>
         <ul>{tweet.sources.map((source, index) => <li key={`${source.url}-${index}`}>
           <a href={source.url} target="_blank" rel="noreferrer">{source.id ? `${source.id} · ` : ''}{source.label} ↗</a>
+          {!source.note && source.checkedAt && <span> · consulté le {source.checkedAt}</span>}
           {source.note && <p>{source.note} Document : {source.publishedAt} · consulté le {source.checkedAt}.</p>}
         </li>)}</ul>
       </details>}
