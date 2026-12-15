@@ -1,3 +1,4 @@
+import { comparisonPool } from './comparisonPool.js'
 import {requireAnniversaryPriceComparison,anniversaryPriceComparisonIssue} from '../../data/anniversary-price-quality.js'
 import { instrumentSearchText } from '../../data/asset-selection.js'
 import { anniversaryReferenceDate } from '../../lib/anniversary-reference.js'
@@ -81,62 +82,9 @@ const POOL_PERFORMANCE_DEPUIS = MARKET_ASSETS.flatMap((asset) =>
 // bas, et l'ordre d'affichage final est décidé à la génération selon la performance) × la valeur
 // (années en arrière / année de départ) réellement valide pour LES DEUX actifs à la fois, jamais
 // pour un seul (contrainte du brief).
-let anniversaryComparisons
-function getAnniversaryComparisons() {
-  if (anniversaryComparisons) return anniversaryComparisons
-const POOL_ANNIVERSAIRE_COMPARATIF = [];
-for (let i = 0; i < ANNIVERSAIRE_ELIGIBLE_ASSETS.length; i++) {
-  const yearsBackA = new Set(anniversaryYears.get(ANNIVERSAIRE_ELIGIBLE_ASSETS[i].id));
-  for (let j = i + 1; j < ANNIVERSAIRE_ELIGIBLE_ASSETS.length; j++) {
-    const a = ANNIVERSAIRE_ELIGIBLE_ASSETS[i];
-    const b = ANNIVERSAIRE_ELIGIBLE_ASSETS[j];
-    anniversaryYears.get(b.id).forEach((yearsBack) => {
-      if (yearsBackA.has(yearsBack)) {
-        POOL_ANNIVERSAIRE_COMPARATIF.push({
-          id: `anniversaire-cmp:${a.id}:${b.id}:${yearsBack}`,
-          format: FORMATS.ANNIVERSAIRE,
-          mode: MODES.COMPARATIF,
-          assetIdA: a.id,
-          assetIdB: b.id,
-          yearsBack,
-        });
-      }
-    });
-  }
-}
-  return anniversaryComparisons = POOL_ANNIVERSAIRE_COMPARATIF
-}
-// Depuis la refonte du 29/08/2026 (détail annuel des deux actifs, cf. buildPerformanceDepuisComparatifText),
-// une année de départ n'est valide pour la paire que si elle l'est pour CHAQUE actif pris seul
-// (cf. getAnnualReturnStartYears) — même exigence que le mode Simple, jamais la condition plus
-// faible "au moins un point la même année" d'avant la refonte.
-let performanceComparisons
-function getPerformanceComparisons() {
-  if (performanceComparisons) return performanceComparisons
-const POOL_PERFORMANCE_DEPUIS_COMPARATIF = [];
-for (let i = 0; i < MARKET_ASSETS.length; i++) {
-  const yearsA = new Set(performanceYears.get(MARKET_ASSETS[i].id));
-  for (let j = i + 1; j < MARKET_ASSETS.length; j++) {
-    const a = MARKET_ASSETS[i];
-    const b = MARKET_ASSETS[j];
-    if (!compatibleIndexReturns([a, b])) continue;
-    performanceYears.get(b.id).forEach((year) => {
-      if (yearsA.has(year)) {
-        POOL_PERFORMANCE_DEPUIS_COMPARATIF.push({
-          id: `perf-depuis-cmp:${a.id}:${b.id}:${year}`,
-          format: FORMATS.PERFORMANCE_DEPUIS,
-          mode: MODES.COMPARATIF,
-          assetIdA: a.id,
-          assetIdB: b.id,
-          year,
-        });
-      }
-    });
-  }
-}
-
-  return performanceComparisons = POOL_PERFORMANCE_DEPUIS_COMPARATIF
-}
+const anniversary = comparisonPool(ANNIVERSAIRE_ELIGIBLE_ASSETS, anniversaryYears, FORMATS.ANNIVERSAIRE, 'anniversaire-cmp', 'yearsBack')
+const performance = comparisonPool(MARKET_ASSETS, performanceYears, FORMATS.PERFORMANCE_DEPUIS, 'perf-depuis-cmp', 'year', compatibleIndexReturns)
+const comparisons = format => format === FORMATS.ANNIVERSAIRE ? anniversary : performance
 
 const POOL_POUVOIR_ACHAT = annualPool
 
@@ -147,7 +95,7 @@ function allItems() {
   return allItemsCache ??= [
     ...POOL_DILEMME, ...POOL_FICHE_LEXIQUE, ...POOL_COMPARATIF_ETF,
     ...POOL_ANNIVERSAIRE, ...POOL_PERFORMANCE_DEPUIS,
-    ...getAnniversaryComparisons(), ...getPerformanceComparisons(),
+    ...anniversary.all(), ...performance.all(),
     ...POOL_POUVOIR_ACHAT,
   ]
 }
@@ -156,8 +104,8 @@ function poolForFormat(format, mode = MODES.SIMPLE) {
   if (format === FORMATS.DILEMME) return POOL_DILEMME;
   if (format === FORMATS.FICHE_LEXIQUE) return POOL_FICHE_LEXIQUE;
   if (format === FORMATS.COMPARATIF_ETF) return POOL_COMPARATIF_ETF;
-  if (format === FORMATS.ANNIVERSAIRE) return mode === MODES.COMPARATIF ? getAnniversaryComparisons() : POOL_ANNIVERSAIRE;
-  if (format === FORMATS.PERFORMANCE_DEPUIS) return mode === MODES.COMPARATIF ? getPerformanceComparisons() : POOL_PERFORMANCE_DEPUIS;
+  if (format === FORMATS.ANNIVERSAIRE) return mode === MODES.COMPARATIF ? anniversary.all() : POOL_ANNIVERSAIRE;
+  if (format === FORMATS.PERFORMANCE_DEPUIS) return mode === MODES.COMPARATIF ? performance.all() : POOL_PERFORMANCE_DEPUIS;
   if (format === FORMATS.POUVOIR_ACHAT) return POOL_POUVOIR_ACHAT;
   return allItems();
 }
@@ -195,11 +143,10 @@ function getSubjectsForFormat(format) {
 //   "Aléatoire") — cf. matchesPair. La combinaison finale est de toute façon revalidée au tirage
 //   (pickForSelection), donc une option listée ici reste toujours atteignable.
 function getSecondaryOptionsForFormat(format, mode, subjectId, subjectIdB) {
+  if (mode === MODES.COMPARATIF && (format === FORMATS.ANNIVERSAIRE || format === FORMATS.PERFORMANCE_DEPUIS))
+    return comparisons(format).options(it => matchesPair(it, subjectId, subjectIdB))
   const pool = poolForFormat(format, mode);
-  const isComparatif = mode === MODES.COMPARATIF;
-  const filtered = isComparatif
-    ? pool.filter((it) => matchesPair(it, subjectId, subjectIdB))
-    : subjectId && subjectId !== SUBJECT_ALEATOIRE
+  const filtered = subjectId && subjectId !== SUBJECT_ALEATOIRE
       ? pool.filter((it) => matchesSubject(it, subjectId))
       : pool;
   if (format === FORMATS.ANNIVERSAIRE) return [...new Set(filtered.map((it) => it.yearsBack))].sort((a, b) => a - b);
@@ -254,17 +201,18 @@ const ALEATOIRE_BUCKETS = [
   () => POOL_FICHE_LEXIQUE,
   () => POOL_COMPARATIF_ETF,
   () => POOL_ANNIVERSAIRE,
-  getAnniversaryComparisons,
+  () => anniversary,
   () => POOL_PERFORMANCE_DEPUIS,
-  getPerformanceComparisons,
+  () => performance,
   ...(annualPool.length ? [() => annualPool] : []),
 ];
 
 function pickNext(format, history, mode = MODES.SIMPLE) {
   if (format === FORMATS.ALEATOIRE) {
     const bucket = ALEATOIRE_BUCKETS[Math.floor(Math.random() * ALEATOIRE_BUCKETS.length)]();
-    return pickFromPoolWithHistory(bucket, history);
+    return Array.isArray(bucket) ? pickFromPoolWithHistory(bucket, history) : bucket.pick(history);
   }
+  if (mode === MODES.COMPARATIF && (format === FORMATS.ANNIVERSAIRE || format === FORMATS.PERFORMANCE_DEPUIS)) return comparisons(format).pick(history)
   return pickFromPoolWithHistory(poolForFormat(format, mode), history);
 }
 
@@ -316,13 +264,10 @@ function pickForSelection({ format, mode = MODES.SIMPLE, subjectId, subjectIdB, 
       const item = pickNext(format, history, mode);
       return { item, addToHistory: true };
     }
-    const pool = poolForFormat(format, mode);
     if (format === FORMATS.PERFORMANCE_DEPUIS && hasA && hasB && !compatibleIndexReturns([findAsset(subjectId), findAsset(subjectIdB)])) throw new Error('Choisis deux indices avec la même convention de dividendes : nets ou bruts.');
-    const byPair = pool.filter((item) => matchesPair(item, subjectId, subjectIdB));
-    const bySecondary = hasSecondary ? byPair.filter((item) => matchesSecondary(item, secondaryId)) : byPair;
-    if(!bySecondary.length)rejectHistorySelection(format,[subjectId,subjectIdB].filter(id=>!getSecondaryOptionsForFormat(format,MODES.SIMPLE,id).some(y=>!hasSecondary||y===+secondaryId)),secondaryId)
-    const selection = manualSelection(bySecondary);
-    const { item } = selection;
+    const item = comparisons(format).pick([], it => matchesPair(it, subjectId, subjectIdB), hasSecondary ? secondaryId : null)
+    if (!item) rejectHistorySelection(format,[subjectId,subjectIdB].filter(id=>!getSecondaryOptionsForFormat(format,MODES.SIMPLE,id).some(y=>!hasSecondary||y===+secondaryId)),secondaryId)
+    const selection = { item, addToHistory: false };
     // The pool stores each pair once. Restore input order without mutating that pool.
     if (format === FORMATS.ANNIVERSAIRE && ((hasA && item.assetIdB === subjectId) || (hasB && item.assetIdA === subjectIdB))) {
       selection.item = { ...item, assetIdA: item.assetIdB, assetIdB: item.assetIdA };
