@@ -350,6 +350,20 @@ class ExactBTCERecovery(unittest.TestCase):
         with self.assertRaises(ValueError):collect_level(self.config,self.now,fetch)
         self.assertEqual(fetch.call_count,2)
 
+    @patch('time.sleep')
+    def test_null_daily_bars_can_only_recover_a_real_prior_close(self, sleep):
+        from unittest.mock import Mock
+        today=int(self.now.timestamp())
+        blank=self.chart(timestamp=[today-3*86400,today],indicators={'quote':[{'close':[None,None]}]})
+        prior=self.chart(timestamp=[today-3*86400],indicators={'quote':[{'close':[37.94]}]})
+        fetch=Mock(side_effect=[blank,prior])
+        record=collect_level(self.config,self.now,fetch)
+        self.assertEqual((record['asOf'],record['value']),('2026-12-11',37.94))
+        self.assertEqual(fetch.call_count,2)
+        fetch=Mock(return_value=blank)
+        with self.assertRaisesRegex(ValueError,'Aucune séance'):collect_level(self.config,self.now,fetch)
+        self.assertEqual(fetch.call_count,2)
+
     def test_bad_evidence_never_retried(self):
         from unittest.mock import Mock
         for body in [self.chart(indicators={'quote':[{'close':[1]}]}),

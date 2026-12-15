@@ -103,6 +103,19 @@ def bnp_document_evidence(result, published):
     }
 
 
+def check_dws_revision(previous, incoming):
+    # A classification edit at a fixed valuation date requires review.
+    # Row order, translated labels and document formatting are immaterial.
+    for field in ('countries', 'sectors'):
+        old, new = previous.get(field, {}), incoming.get(field, {})
+        if not old.get('asOf') or old['asOf'] != new.get('asOf'):
+            continue
+        def weights(table):
+            return sorted((row['name'], row['weightPct']) for row in table['rows'])
+        if weights(old) != weights(new):
+            raise ValueError(f"DWS {field} revised on {old['asOf']}; review issuer classification before replacing the dated book")
+
+
 def refresh(config,current,baseline,now=None,collect=collect_one):
     now=now or dt.datetime.now(UTC)
     def one(share):
@@ -110,6 +123,8 @@ def refresh(config,current,baseline,now=None,collect=collect_one):
         try:
             result=collect(share,now)
             documents = result.pop('_dwsDocuments', None)
+            if documents and share['parser'] == 'dws':
+                check_dws_revision(current.get(share['isin'], {}), result)
             for field in share.get('requiredFields', []):
                 observation = result.get(field, {})
                 if not observation or (field in ('countries', 'sectors', 'holdings') and not observation.get('rows')):

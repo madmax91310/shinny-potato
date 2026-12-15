@@ -36,10 +36,12 @@ function Coverage({axis,exposure}){
   {issue&&<p role="status">{title} · PNG indisponible · {issue}</p>}
   <details><summary>{title} · {pct(v.coverage)} ventilés sur {pct(v.eligible)} éligibles</summary>
    <p>Portefeuille {pct(exposure.total)} · hors périmètre {pct(exposure.neutralWeight)} · écart {pct(v.portfolioMissing)}</p>
+   {!issue&&<p>Le graphique rapporte les poids à la part identifiée ({pct(v.coverage)} du portefeuille). Après regroupement, les pourcentages entiers sont répartis selon les plus forts restes. À reste égal, la première catégorie affichée passe en priorité.</p>}
+   {v.group?.observations.some(x=>x.sourceUrl?.startsWith('https://etf.dws.com/'))&&axis==='countries'&&<p>Pour DWS, le pays est celui du tableau « Country » de l’émetteur. Son équivalence avec le pays de risque ou d’immatriculation reste à confirmer.</p>}
    {v.excludedAssets.map((x,i)=><p key={i}>{x.name} · {pct(x.weight)} hors périmètre {x.asOf}</p>)}
    {v.omitted.map((x,i)=><p key={i}>{x.label||x.asset} · {x.asOf} · {pct(x.weight)} · {x.reason}</p>)}
    {v.group?.observations.map(x=><p key={x.asset}>
-    <a href={x.sourceUrl} target="_blank" rel="noreferrer">{x.label||x.asset} · {x.asOf}</a> · {pct(x.weight)} · {x.method}
+    <a href={x.sourceUrl} target="_blank" rel="noreferrer">{x.label||x.asset} · {x.asOf}</a> · {pct(x.weight)} · {x.method?.startsWith('Full physical securities portfolio; registration country')?'Portefeuille physique DWS · pays et industrie publiés, solde net conservé':x.method}
     {x.adjustment!=null&&<> · titres positifs {pct(x.gross)} · trésorerie et dérivés {pct(x.adjustment)} · <a href={x.proof.sourceUrl} target="_blank" rel="noreferrer">Positions datées</a></>}
     {' · total source '}{pct(x.net)} {x.issue}
    </p>)}

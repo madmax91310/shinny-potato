@@ -59,6 +59,7 @@ export default function SimpleExposure({isin}){
      <summary>Tous les pays et secteurs</summary>
      {['countries','sectors'].map(f=>{const v=exposureView(analysis[f]);return <section key={f}>
       <h3>{f==='countries'?'Pays':'Secteurs'}</h3><p>{v.scope}</p>
+      {v.eligible>0&&<p>La part du périmètre inclut les données manquantes dans sa base de calcul. Le graphique, quand il est disponible, utilise la seule part identifiée et arrondit après regroupement.</p>}
       {v.eligible>0?<table><thead><tr><th>Exposition</th><th>Part du périmètre</th><th>Part du portefeuille</th></tr></thead><tbody>
        {v.rows.map(row=><tr key={row.name}><td>{row.name}</td><td>{pct(row.weight)}</td><td>{pct(row.portfolioWeight)}</td></tr>)}
       </tbody></table>:<p>La géographie et les secteurs ne s’appliquent pas à ces actifs.</p>}

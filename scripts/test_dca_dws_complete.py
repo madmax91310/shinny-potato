@@ -60,3 +60,17 @@ class CompleteDws(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify(funds, now, documents={url: json.dumps(damaged)})
             self.assertEqual(first, verify(funds, now, documents=documents))
+
+    def test_revision_never_replaces_same_date_classification(self):
+        from refresh_additional_etf import check_dws_revision
+        for axis in ('countries', 'sectors'):
+            a = {axis: {'asOf': '2026-12-14', 'rows': [
+                {'name': 'A', 'weightPct': 60}, {'name': 'B', 'weightPct': 40}]}}
+            b = copy.deepcopy(a)
+            b[axis]['rows'].reverse()
+            check_dws_revision(a, b)
+            b[axis]['rows'][0]['name'] = 'C'
+            with self.assertRaisesRegex(ValueError, 'revised'):
+                check_dws_revision(a, b)
+            b[axis]['asOf'] = '2026-12-15'
+            check_dws_revision(a, b)

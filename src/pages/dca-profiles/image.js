@@ -19,10 +19,15 @@ export const exposurePercentage = (weight,rounded) => weight>0&&weight<1?'< 1 %'
 function rule(ctx,x,y,width){ctx.strokeStyle='#304d70';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
 // Largest-remainder display rounding: true geometry is untouched, labels sum to 100.
 export function integerPercentages(rows){
+ // A partial table is never a 100-point apportionment. Allow only the
+ // accumulated arithmetic error of summing a partition in binary64.
+ const total=rows.reduce((n,r)=>n+r.weight,0)
+ if(rows.some(r=>!Number.isFinite(r.weight)||r.weight<0))throw Error('Pondération invalide')
+ if(Math.abs(total-100)>Number.EPSILON*100*(rows.length+1))return rows.map(r=>Math.round(r.weight))
  const values=rows.map(r=>Math.floor(r.weight))
  const order=rows.map((r,i)=>({i,fraction:r.weight-values[i]})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i)
  const remaining=100-values.reduce((s,v)=>s+v,0)
- for(let i=0;i<remaining;i++)values[order[i%order.length].i]++
+ for(let i=0;i<remaining;i++)values[order[i].i]++
  return values
 }
 // Most-covered compatible synthesis, preserving the actual source date range.

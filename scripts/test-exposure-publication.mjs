@@ -1,3 +1,4 @@
+import "./test-dca-rounding.mjs"
 import assert from 'node:assert/strict'
 import {references,analyzeProfile,prepareProfile} from '../src/pages/dca-profiles/engine.js'
 import {ALL_PROFILES} from '../src/pages/dca-profiles/data.js'
