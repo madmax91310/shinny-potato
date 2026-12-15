@@ -214817,7 +214817,7 @@
       ]
     ],
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-15",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
@@ -214877,7 +214877,7 @@
       "sourceSnapshotDate": "2026-12-10",
       "issuerProductInception": "2006-09-22",
       "issuerChartInception": "2006-09-22",
-      "tablePublicationDate": "2026-12-11",
+      "tablePublicationDate": "2026-12-14",
       "closedTableCalendarChecks": [
         {
           "year": 2020,
@@ -215003,14 +215003,14 @@
         }
       ],
       "sourceRuntime": {
-        "runId": "49378077715",
+        "runId": "49512383233",
         "attempt": "1",
-        "event": "workflow_dispatch",
-        "codeRevision": "f56198d789c41ab068db7c3d94f16ee5338f095d",
+        "event": "push",
+        "codeRevision": "072a874bcb98a792549ac115c6c0f9ba24428d9e",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "b2d429176eb1e9462d58a9ac5d67002b4262cd57f8996d14dc85aeadad9321e5",
+      "calendarRegistryPerformanceHash": "bc113b77ecce0fedd19fc160daf202f321ac35ecc417752335f5496eb6e1d344",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
         "sha256": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
@@ -215106,11 +215106,11 @@
       ]
     },
     "historyUnqualifiedReturnWindows": [],
-    "responseSha256": "45a233cde16f566b6d38acbba0a9175dbbcc5aff45b5f34d14e77c71ee106a93",
+    "responseSha256": "b90abcdb7bcda0aa24b03e99d5ce36c4443a800abf1829f26bdc308a0e83ddb7",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33": "60536f1d4d51d78bbe91391acdd1a356ee1d9e946b42af9cc13777d941f4a4ac",
       "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=gro10k": "a89f9d9c548486122e4c78fbb9af116c60d2ec439fd718296875c8d08cf3ab20",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular": "fafb902517d621c0b265a0661b67cc6de715673fa252f2b746750ca7136acbd3"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=CRUD&mode=tabular": "cd5b1755d38c2003f94f75ffebb4e1d84a17e6b543f2f5b52b7c12a51e8fc03d"
     }
   },
   "etc_coffeeNav": {
@@ -217965,12 +217965,12 @@
       ]
     ],
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-15",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=gro10k",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=tabular"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=gro10k",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=tabular"
     ],
     "sourceCredit": "WisdomTree",
     "latestLevel": {
@@ -217995,7 +217995,7 @@
       "unitQualification": "historical-reference-only"
     },
     "nativeValuationCurrency": "USD",
-    "lastOfficialValuation": "2026-12-10",
+    "lastOfficialValuation": "2026-12-14",
     "financialConvention": "exact-share issuer income-reinvested series scaled to same-date per-share NAV; no exchange-price claim",
     "calendarProof": {
       "controlledInstrument": "IE00BDVPNG13",
@@ -218021,11 +218021,11 @@
       "requestedStart": "2018-12-01",
       "incomeTreatment": "Issuer exact-product NAV (TR); no additional cash",
       "navHistoryTransport": "official-dataspan-nav-tr",
-      "dailyObservations": 1978,
-      "sourceSnapshotDate": "2026-12-10",
+      "dailyObservations": 1980,
+      "sourceSnapshotDate": "2026-12-14",
       "issuerProductInception": "2018-11-30",
       "issuerChartInception": "2018-12-05",
-      "tablePublicationDate": "2026-12-10",
+      "tablePublicationDate": "2026-12-14",
       "closedTableCalendarChecks": [
         {
           "year": 2019,
@@ -218149,43 +218149,28 @@
         "method": "Official exact-product NAV(TR) performance units anchored to independently qualified same-day per-share NAV; no raw historical price claim",
         "anchorIsFreshSourceCheck": false
       },
-      "actualNavTransport": "public-widget-http-canonical-alternative",
+      "actualNavTransport": "public-widget-http",
       "accessAttempts": [
         {
           "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=gro10k",
           "transport": "public-widget-http",
-          "status": "unavailable",
-          "error": "HTTP403"
-        },
-        {
-          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=gro10k",
-          "transport": "public-widget-http",
           "status": "received"
         },
         {
-          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=tabular",
+          "url": "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=tabular",
           "transport": "public-widget-http",
           "status": "received"
         }
       ],
-      "configuredSourceUrls": [
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=gro10k",
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=tabular"
-      ],
-      "resolvedSourceUrls": [
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=gro10k",
-        "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=tabular"
-      ],
-      "routeQualification": "Same official endpoint, exact entity and modes; canonical slash after HTTP403",
       "sourceRuntime": {
-        "runId": "49177257763",
+        "runId": "49512383233",
         "attempt": "1",
-        "event": "workflow_dispatch",
-        "codeRevision": "c7c35b97c955e1df220c3cfaf9cae1268176de30",
+        "event": "push",
+        "codeRevision": "072a874bcb98a792549ac115c6c0f9ba24428d9e",
         "kind": "github"
       },
       "calendarRegistry": "src/data/exposure-etf-expansion-records.json",
-      "calendarRegistryPerformanceHash": "8ef8035a7e68ccff2410709b8f76d682bf8a1b99f248ff1f9be8b8e446863220",
+      "calendarRegistryPerformanceHash": "e6d88312e4d4a6e1f35359bf9d1e59ab4b6b0c4e517f0dd265f05e80a004d655",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13",
         "sha256": "e8fae0708294433d3235932001c187463c053c83f060d8747fb3e843d3ecdcf9",
@@ -218289,11 +218274,11 @@
       ]
     },
     "historyUnqualifiedReturnWindows": [],
-    "responseSha256": "9f5b93aa95f8961f4aedd73a929779d33867146bdbddd9bad24b9e23b13d56ca",
+    "responseSha256": "c43e8ed4fedbac386e1adf0e8785b6d24714c5852900255ca207ef0a9a727980",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13": "e8fae0708294433d3235932001c187463c053c83f060d8747fb3e843d3ecdcf9",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=gro10k": "abccfc93b53890c3560dbfde951087c7165b321e77befb7dffee9b9ffc0f4a2a",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance/?entity=WTAI&mode=tabular": "0b6745d17d6f3090eec97ea43d0126de30c7d4640f81e7d597cfc46ea8825908"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=gro10k": "6ba44b5c524676b5bc6b802498309d013e8ba97123ecb72484e02c18e46ea0c2",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WTAI&mode=tabular": "1f4b000f477606b03c4215486843076aed4f79be96612fb83f9c1e0b5a39f84e"
     }
   },
   "etfCloudWisdomtreeNav": {
@@ -220833,7 +220818,7 @@
       ]
     ],
     "anniversaryAvailable": false,
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-15",
     "periodEnd": "2026-11",
     "sourceUrls": [
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
@@ -220893,7 +220878,7 @@
       "sourceSnapshotDate": "2026-12-11",
       "issuerProductInception": "2006-09-22",
       "issuerChartInception": "2006-09-22",
-      "tablePublicationDate": "2026-12-11",
+      "tablePublicationDate": "2026-12-14",
       "closedTableCalendarChecks": [
         {
           "year": 2022,
@@ -221001,14 +220986,14 @@
         }
       ],
       "sourceRuntime": {
-        "runId": "49378077715",
+        "runId": "49512383233",
         "attempt": "1",
-        "event": "workflow_dispatch",
-        "codeRevision": "f56198d789c41ab068db7c3d94f16ee5338f095d",
+        "event": "push",
+        "codeRevision": "072a874bcb98a792549ac115c6c0f9ba24428d9e",
         "kind": "github"
       },
       "calendarRegistry": "src/data/non-bond-etf-records.json",
-      "calendarRegistryPerformanceHash": "daa5d4bda5209ae10ba32c7c3594c4207460903b4e887a984fbba440b8e88082",
+      "calendarRegistryPerformanceHash": "697c2b638579973d44429a9177e96890eff7d0d3e07a7f7bae791fcaf3f0e6d9",
       "calendarSource": {
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
         "sha256": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
@@ -221082,11 +221067,11 @@
       ]
     },
     "historyUnqualifiedReturnWindows": [],
-    "responseSha256": "4413b96e227aee780cbc0159820e87bb9743d7c89be80474d5c368d42afc373c",
+    "responseSha256": "453370bf67334c9442425eb4f0cb4603804f9f9fc82266f3d6ab75dd2db98f22",
     "rawSourceHashes": {
       "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664": "3bff195fecd675d9dbe2f35872e25bf60c52f8a9b87c3c0c1c314c5e9834f280",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=gro10k": "1fc84a406c863d1f7354bb3c24706843830f31553f3df6ffe5e273386fdaa664",
-      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=tabular": "b548274f12edd8e363935ba256f1bdc9c98f0d14271c0f2acbf675aa5af04995"
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=gro10k": "8c518b63925cd31ae50f788fe2113d8572bc8ff42ea43a8488840e0513d01d51",
+      "https://dataspanapi.wisdomtree.com/funddetails/historical_performance?entity=WEAT&mode=tabular": "67c708f7c836c7100771154c0da1959f51573a1a1d99551d8256930a470e0105"
     }
   },
   "etfFR0013412269": {

@@ -2270,7 +2270,7 @@
     },
     "etfDE000A27Z304": {
       "status": "failed",
-      "checkedAt": "2026-12-15T03:12:26.144426+00:00",
+      "checkedAt": "2026-12-15T10:05:00.521097+00:00",
       "reason": "Incomplete/stale Yahoo history"
     },
     "etfGB00BLD4ZL17": {
@@ -4710,9 +4710,11 @@
       "responseSha256": "b4478fb6f037c4f31a0d707aa6c14fd2df3e8ba970cd2460923dbdd9a25c8551"
     },
     "etc_wti_crude_oilNav": {
-      "status": "failed",
-      "checkedAt": "2026-12-15T03:12:26.144426+00:00",
-      "reason": "Ordinary public browser performance failed: file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29\n if(landing?.status()!==200||landing.url()!==source.sourceUrl)throw Error(`Official product page unavailable: ${landing?.status()}`)\n                                                                    ^\n\nError: Official product page unavailable: 403\n    at collectPublicPerformance (file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29:69)\n    at async file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:95:39\n\nNode.js v20.20.2\n"
+      "status": "validated",
+      "checkedAt": "2026-12-15T10:05:00.521097+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2019-12",
+      "responseSha256": "b90abcdb7bcda0aa24b03e99d5ce36c4443a800abf1829f26bdc308a0e83ddb7"
     },
     "etc_coffeeNav": {
       "status": "validated",
@@ -4743,9 +4745,11 @@
       "responseSha256": "8c7097d114059679940bc400b377380c949e18e01db899834de3ec11c880b4a3"
     },
     "etfIE00BDVPNG13Nav": {
-      "status": "failed",
-      "checkedAt": "2026-12-15T03:12:26.144426+00:00",
-      "reason": "Ordinary public browser performance failed: file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29\n if(landing?.status()!==200||landing.url()!==source.sourceUrl)throw Error(`Official product page unavailable: ${landing?.status()}`)\n                                                                    ^\n\nError: Official product page unavailable: 403\n    at collectPublicPerformance (file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29:69)\n    at async file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:95:39\n\nNode.js v20.20.2\n"
+      "status": "validated",
+      "checkedAt": "2026-12-15T10:05:00.521097+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2018-12",
+      "responseSha256": "c43e8ed4fedbac386e1adf0e8785b6d24714c5852900255ca207ef0a9a727980"
     },
     "etfCloudWisdomtreeNav": {
       "status": "validated",
@@ -4769,9 +4773,11 @@
       "responseSha256": "b8c28047ff20a91d0feb1c9c7484ef0d231d9fd3a651d11f97cca29d35ae592d"
     },
     "etc_wheatNav": {
-      "status": "failed",
-      "checkedAt": "2026-12-15T03:12:26.144426+00:00",
-      "reason": "Ordinary public browser performance failed: file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29\n if(landing?.status()!==200||landing.url()!==source.sourceUrl)throw Error(`Official product page unavailable: ${landing?.status()}`)\n                                                                    ^\n\nError: Official product page unavailable: 403\n    at collectPublicPerformance (file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:29:69)\n    at async file:///home/runner/work/shinny-potato/shinny-potato/scripts/download-wisdomtree-performance.mjs:95:39\n\nNode.js v20.20.2\n"
+      "status": "validated",
+      "checkedAt": "2026-12-15T10:05:00.521097+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2021-12",
+      "responseSha256": "453370bf67334c9442425eb4f0cb4603804f9f9fc82266f3d6ab75dd2db98f22"
     },
     "etfFR0013412269": {
       "status": "validated",
@@ -5013,7 +5019,7 @@
     },
     "etfIE00B4K6B022Nav": {
       "status": "failed",
-      "checkedAt": "2026-12-15T03:12:26.144426+00:00",
+      "checkedAt": "2026-12-15T10:05:00.521097+00:00",
       "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  47 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <p>For example, HSBC Fixed Rate Green Bond for Retai…</p> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n"
     },
     "etfDE000A27Z304Paris": {
