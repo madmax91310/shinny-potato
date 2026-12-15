@@ -26528,7 +26528,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-15",
-        "sha256": "65ae363b645addd4c072348fd98e34aa6859b5f5e9a74037dbb6e19ac5485071",
+        "sha256": "0851225babbccbe85ca523d5e0c7778aa47433fe0dfadfac5ee1fc7196466541",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -26835,7 +26835,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-15",
-        "sha256": "e885dc88120c3a29fcae39dca59567b58d3f7d1c91c5cccf6b77452dfff61029",
+        "sha256": "56876240f023e6923ef1d89b912f4465a4e37af1f6c4c38e5fb8b53446ab98c3",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -27003,7 +27003,7 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-15",
-        "sha256": "c7b2556c08b2fda91a0ee1a0af82876a865229aa63727e8304c5cd99f2195118",
+        "sha256": "ef4dda458069b8383e3a1babf8a239da3cfefbd9c4c27bcc22f6569bcb861043",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
@@ -32742,7 +32742,7 @@
   },
   "eurostoxx50": {
     "returns": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "currency": "EUR",
       "variant": "NET",
       "values": [
@@ -32776,13 +32776,13 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-15",
-        "sha256": "3c75bc815df99f4921b8253cc1097b0ac18d18627984a92a5c1f562ab360a20f",
+        "sha256": "ac0cd3259cd1822766257e51e8155d1c8b5b4b38a7227cf4628a0262bed9f22f",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
         "kind": "indice",
         "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
-        "date": "2026-12-14"
+        "date": "2026-12-15"
       }
     },
     "returnsHistory": {
@@ -34632,6 +34632,50 @@
           "kind": "indice",
           "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
           "date": "2026-12-14"
+        }
+      },
+      "2026-12-15": {
+        "asOf": "2026-12-15",
+        "currency": "EUR",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            21.2
+          ],
+          [
+            2024,
+            11.01
+          ],
+          [
+            2023,
+            22.23
+          ],
+          [
+            2022,
+            -9.49
+          ],
+          [
+            2021,
+            23.34
+          ],
+          [
+            2020,
+            -3.21
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://stoxx.com/index/sx5t/",
+          "checkedAt": "2026-12-15",
+          "sha256": "ac0cd3259cd1822766257e51e8155d1c8b5b4b38a7227cf4628a0262bed9f22f",
+          "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "EURO STOXX 50, en EUR, dividendes nets réinvestis",
+          "date": "2026-12-15"
         }
       }
     },

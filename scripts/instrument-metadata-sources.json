@@ -7384,18 +7384,6 @@
       "listings": [
         {
           "ticker": "XDWM",
-          "mic": "XETR",
-          "exchange": "Xetra",
-          "currency": "EUR",
-          "symbol": "XDWM.DE",
-          "excerpt": "IE00BM67HS53 | XETRA | XDWM GY | EUR | XDWM.DE",
-          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-15",
-          "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
-          "evidenceId": "IE00BM67HS53-XETR-XDWM-EUR"
-        },
-        {
-          "ticker": "XDWM",
           "mic": "ETFP",
           "exchange": "Borsa Italiana",
           "currency": "EUR",
@@ -7405,6 +7393,18 @@
           "checkedAt": "2026-12-15",
           "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
           "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR"
+        },
+        {
+          "ticker": "XDWM",
+          "mic": "XETR",
+          "exchange": "Xetra",
+          "currency": "EUR",
+          "symbol": "XDWM.DE",
+          "excerpt": "IE00BM67HS53 | XETRA | XDWM GY | EUR | XDWM.DE",
+          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-15",
+          "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
+          "evidenceId": "IE00BM67HS53-XETR-XDWM-EUR"
         },
         {
           "ticker": "XDWM",
@@ -10572,7 +10572,7 @@
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-15",
           "excerpt": "DE000A27Z304 | Euronext PAR EUR Ticker BTCE FP Listing date: 01.06.21 ISIN DE000A27Z304 WKN - Valoren - BTCE FP SEDOL BN0ZB02 RIC BTCE.PA",
-          "sha256": "5896176f58b6be7c8f0ca64a0fa6956270f3efa1b115e40863253e8a99cad48c"
+          "sha256": "bd7ebc43d29947d3c555ce0870b5a46bed99e0024b3b5ea9b15a0e5769414d2f"
         },
         {
           "ticker": "BTCF",
@@ -10706,7 +10706,7 @@
         "checkedAt": "2026-12-15"
       },
       "urls": [
-        "https://www.wisdomtree.com/ie/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
+        "https://www.wisdomtree.com/nl/products/equities/wisdomtree-europe-defence-ucits-etf---eur-acc",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98/",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE0002Y8CX98",
         "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE0002Y8CX98"
