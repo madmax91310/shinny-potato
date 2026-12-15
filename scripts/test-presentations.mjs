@@ -90,6 +90,19 @@ for (const id of ['bricks','enerfip','hectarea','matis']) {
 }
 
 const ceased=byId('tudigo')
+// Access to the platform and recovery of funds are distinct. Only the
+// dated issuer notice can establish the former, never a static exit clause.
+assert(!ceased.liquidity.includes('accès ne sont pas encore ouverts'))
+assert(!ceased.liquidity.includes('accès à Run Off sont désormais ouverts'))
+assert(buildActorTweet(ceased).includes(ceased.activity.notice))
+assert(buildActorTweet(ceased).includes(ceased.activity.checkedAt.split('-').reverse().join('/')))
+for (const notice of ['Les accès ne sont pas encore ouverts.', 'Les accès sont ouverts. Migration en cours.', 'Statut non communiqué.']) {
+  const simulated = {...ceased, activity: {...ceased.activity, notice}, mechanism: notice}
+  const text = buildActorTweet(simulated)
+  assert(text.includes(notice))
+  assert(!text.replace(notice,'').includes('accès'))
+  assert(!text.includes(ceased.selectedOffer.fields.fees.value))
+}
 assert.equal(ceased.activity.status,'ceased')
 assert(buildActorTweet(ceased).includes('cessé son activité'))
 assert(!buildActorTweet(ceased).includes('Souscription :'))

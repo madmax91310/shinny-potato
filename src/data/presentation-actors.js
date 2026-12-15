@@ -166,10 +166,10 @@ export function applyActorOffer(record, offerId = record.offers?.[0]?.id) {
     intro:`${record.name} annonce avoir cessé son activité. Le jugement de liquidation est daté du ${activity.judgmentAt.split('-').reverse().join('/')}.`,
     vehicle:'Investissements déjà souscrits, selon leurs contrats',
     distinction:'Cet avis de cessation ne décrit aucune nouvelle offre et ne garantit pas la récupération des sommes investies.',
-    mechanism:activity.notice,
+    mechanism:`Avis contrôlé le ${activity.checkedAt.split('-').reverse().join('/')} — ${activity.notice}`,
     access:'La plateforme a mis fin à ses activités. Les anciennes modalités de souscription sont conservées uniquement en archive.',
     income:'Le devenir des investissements existants reste à suivre dans leurs documents et auprès de leur gestionnaire.',
-    liquidity:'Le transfert vers Run Off est annoncé ; les accès ne sont pas encore ouverts selon l’avis contrôlé. Aucun délai de récupération ni montant remboursé n’est établi.',
+    liquidity:'Le suivi des investissements ne garantit aucun remboursement. Le délai et le montant d’une éventuelle récupération restent inconnus.',
     highlights:[['Statut','Activité cessée'],['Jugement',activity.judgmentAt.split('-').reverse().join('/')],['Suivi','Gestion extinctive']],
   })
   const cache = offerCache.get(record) ?? new Map()
