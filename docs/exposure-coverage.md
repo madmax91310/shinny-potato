@@ -1,6 +1,6 @@
 # Couverture des expositions
 
-Contrôle automatique : 2026-12-14T15:52:31.220Z.
+Contrôle automatique : 2026-12-15T04:20:01.212Z.
 
 708 actifs distincts ; 636 avec au moins 99,5 % de pays et secteurs ; 64 hors classification ; 8 à compléter. Les alias d’un même ISIN sont comptés une fois.
 
@@ -15,4 +15,4 @@ Les actifs hors classification ne sont pas des lacunes. Une date expirée, une t
 | Xtrackers MSCI World Materials UCITS ETF | IE00BM67HS53 | 0.00 % | 0.00 % | Poids signés incompatibles avec un donut |
 | Xtrackers S&P 500 Equal Weight UCITS ETF 1C | IE00BLNMYC90 | 0.00 % | 0.00 % | Poids signés incompatibles avec un donut |
 | iShares Quantum Computing UCITS ETF | IE000C6ITGC8 | 100.00 % | 0.00 % | Poids signés incompatibles avec un donut |
-| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.32 % | 100.00 % | Table partielle |
+| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.20 % | 100.00 % | Table partielle |
