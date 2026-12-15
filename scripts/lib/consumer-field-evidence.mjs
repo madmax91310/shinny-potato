@@ -1,3 +1,4 @@
+import {presentationProof} from './radar-presentation-proof.mjs'
 // A consumer may inherit a field certificate, never an asset-wide success.
 // The Radar reader is left untouched: compare its actual observations with the
 // exact shared registry and the existing field's validation/freshness contract.
@@ -15,12 +16,16 @@ function observedValue(o,record,metadata){
  }
  if(field==='countries'||field==='sectors')return record[field]?.rows?.find(r=>(r.name??r.label)===suffix.join(':'))?.weightPct
 }
-export function connectConsumerFields(assets,{observations,connections,etfs,metadata={}}){
+export function connectConsumerFields(assets,{observations,connections,etfs,metadata={},catalog=[],records}){
  const coverage=new Map(connections.map(r=>[r.id+':'+r.field,r]))
  const groups=new Map()
  for(const o of observations){const key=`radar:${o.family}:${o.entity}:${o.field.split(':')[0]}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)}
  return assets.map(asset=>({...asset,fields:asset.fields.map(f=>{
   if(f.state!=='scheduled-evidence')return f
+  if(records && /^radar:(scpi|assurance):/.test(asset.id)){
+   const proof=presentationProof(asset,f,groups.get(asset.id)??[],connections,catalog,records)
+   if(proof)return proof
+  }
   if(!asset.id.startsWith('radar:etf:')||!fields[f.key])return f.reason?f:{...f,reason:`Lecture déclarée dans ${f.consumerCode??'le consommateur'} ; le contrat de ${f.label??f.key} ne référence pas de certificat source ciblé et publié. Une source et un contrôle affichés ne suffisent pas à démontrer cette liaison.`,qualificationBlock:'targeted-field-certificate-unlinked',nextAction:'Rapprocher les valeurs effectivement lues du certificat de la même identité, du même champ, de la même période et des fichiers publiés ; conserver leurs dates propres.'}
   const obs=groups.get(asset.id)??[],id=f.sourceIdentity,field=fields[f.key]
   if(!field)return f
