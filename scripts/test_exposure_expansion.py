@@ -94,11 +94,16 @@ class Expansion(unittest.TestCase):
                 'sector':{'asOfDate':20261028,'dataPointsByNameMap':{
                     'type':{'value':['Industrie','Sonstige']},'weight':{'value':[17.23,0.01]}}},
                 'geography':{'subContainersByNameMap':{'countries':{'dataPointsByNameMap':{
-                    'type':{'value':['Deutschland']},'weight':{'value':[12.34]}}}}}}},
+                    'type':{'value':['Deutschland','Georgien']},'weight':{'value':[12.34,0.07]}}}}}}},
             'holdings':{'containersByNameMap':{'all':{'dataPointsByNameMap':{
-                'countryOfRisk':{'value':['Deutschland']},'assetClass':{'value':['Aktien']}}}}}}}
+                'countryOfRisk':{'value':['Georgien']},'assetClass':{'value':['Aktien']}}}}}}}
         original=copy.deepcopy(body)
         result=normalize(body)
+        components=result['componentsByNameMap']
+        countries=components['exposureBreakdowns']['containersByNameMap']['geography']['subContainersByNameMap']['countries']['dataPointsByNameMap']
+        self.assertEqual(countries['type']['value'],['Germany','Georgia'])
+        self.assertEqual(countries['weight']['value'],[12.34,0.07])
+        self.assertEqual(components['holdings']['containersByNameMap']['all']['dataPointsByNameMap']['countryOfRisk']['value'],['Georgia'])
         sector=result['componentsByNameMap']['exposureBreakdowns']['containersByNameMap']['sector']
         self.assertEqual(sector['dataPointsByNameMap']['type']['value'],['Industrials','Other'])
         self.assertEqual(sector['dataPointsByNameMap']['weight']['value'],[17.23,0.01])
