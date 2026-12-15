@@ -3,7 +3,7 @@ import guides from './etf-guides.json' with { type: 'json' }
 // Guides pédagogiques du jeudi. Les exemples sont fictifs, les références restent hors copie.
 const reviewedAt = '2026-12-15'
 const sources = {
-  3: { label: 'S&P DJI · Equal Weight', url: 'https://www.spglobal.com/spdji/en/education/article/sp-500-equal-weight-index-faq/', checkedAt: reviewedAt },
+  3: { label: 'S&P DJI · Equal Weight', url: 'https://www.spglobal.com/spdji/en/documents/education/faq-sp-500-equal-weight-index.pdf', checkedAt: reviewedAt },
   4: { label: 'MSCI · Investissement factoriel', url: 'https://www.msci.com/documents/1296102/1336482/Foundations_of_Factor_Investing.pdf#page=5', checkedAt: reviewedAt },
   5: { label: 'Banque de France · €STR', url: 'https://webstat.banque-france.fr/fr/catalogue/estr/', checkedAt: reviewedAt },
   8: { label: 'FINRA · Duration', url: 'https://syndication.finra.org/content/duration-what-interest-rate-hike-could-do-your-bond-portfolio', checkedAt: reviewedAt },
@@ -14,8 +14,8 @@ const sources = {
   20: { label: 'AMF · Risque et DIC', url: 'https://www.amf-france.org/fr/espace-epargnants/savoir-bien-investir/cadrer-son-projet/risques-et-rendements-des-placements/document-dinformations-cles-comprendre-linformation-sur-le-risque-du-placement', checkedAt: reviewedAt },
   22: { label: 'Investor.gov · Frais et fourchette de cotation', url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24', checkedAt: reviewedAt },
   26: { label: 'Investor.gov · Effet de levier quotidien', url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec', checkedAt: reviewedAt },
-  30: { label: 'MSCI · World (30/11/2026)', url: 'https://www.msci.com/documents/10199/178e6643-6ae6-47b9-82be-e1fc565ededb', checkedAt: reviewedAt },
-  31: { label: 'MSCI · Emerging Markets (30/11/2026)', url: 'https://www.msci.com/documents/10199/c0db0a48-01f2-4ba9-ad01-226fd5678111', checkedAt: reviewedAt },
+  30: { label: 'MSCI · World (30/11/2026)', url: 'https://www.msci.com/documents/10199/255599/msci-world-index.pdf', checkedAt: reviewedAt },
+  31: { label: 'MSCI · Emerging Markets (30/11/2026)', url: 'https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-usd-net.pdf', checkedAt: reviewedAt },
   32: { label: 'FINRA · Fonds et produits cotés', url: 'https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products', checkedAt: reviewedAt },
   33: { label: 'SEC · Types d’ordres', url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14', checkedAt: reviewedAt },
   34: { label: 'FINRA · Obligations, rendement et risques', url: 'https://www.finra.org/investors/investing/investment-products/bonds', checkedAt: reviewedAt },

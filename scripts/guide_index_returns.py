@@ -4,7 +4,7 @@ import datetime as dt
 import json
 from pathlib import Path
 from issuer_documents import document_date, bounded_return, proof
-from refresh_monthly_history import collect_fred
+from nasdaq_fred import collect_fred
 
 
 def xndx(config, now, collect=collect_fred):
