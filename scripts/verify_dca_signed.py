@@ -23,8 +23,8 @@ def weights(rows):
     return [(x['name'], x['weightPct']) for x in rows]
 
 
-def verify(funds, now):
-    cache, proofs = {}, {}
+def verify(funds, now, *, documents=None):
+    cache, proofs = dict(documents or {}), {}
     for isin, fund in funds.items():
         for field in ('countries', 'sectors'):
             observation = fund.get(field, {})
@@ -36,6 +36,8 @@ def verify(funds, now):
             if fund['provider'] == 'DWS':
                 if url != f'https://etf.dws.com/api/pdp/en-gb/etf/{isin}/holdings':
                     raise ValueError('Wrong DWS share')
+                if documents is not None and url not in cache:
+                    raise ValueError("Missing original DWS document")
                 body = fetch(url, cache)
                 parsed = parse_holdings(body, fund, now, url)[field]
                 if parsed['sha256'] != observation['sha256']:

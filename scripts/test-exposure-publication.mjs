@@ -60,3 +60,23 @@ const expired=check({},{equitySleeve:parent,assetAllocation})
 assert.equal(expired.coverage,0)
 assert(Math.abs(exposureView(expired).portfolioMissing-19.62)<1e-9)
 assert.equal(check({},{equitySleeve:parent}).neutralWeight,0)
+
+// Removing a source must close only its own axis, even when other funds remain.
+for(const [id,asset,weight] of [['karim','equalweight',68],['laurent','equalweight',69],['debate-rachid','materials',21]]){
+ const profile=prepareProfile(ALL_PROFILES.find(x=>x.id===id))
+ assert.equal(profile.lines.find(x=>x.asset===asset).weight,weight)
+ for(const field of ['countries','sectors']){
+  const damaged={...references,[asset]:{...references[asset],[field]:undefined}}
+  const unavailable=publishedExposure(profile.lines,damaged,field)
+  assert(publicationIssue(unavailable))
+  assert(exposureView(unavailable).portfolioMissing>=weight-1e-8)
+  const other=field==='countries'?'sectors':'countries'
+  assert.deepEqual(publishedExposure(profile.lines,damaged,other),publishedExposure(profile.lines,references,other))
+ }
+}
+const leon=prepareProfile(ALL_PROFILES.find(x=>x.id==='debate-leon'))
+const geography=exposureView(analyzeProfile(leon).countries)
+assert.equal(geography.rows.filter(x=>['Royaume-Uni','Britain'].includes(x.name)).length,1)
+assert.deepEqual(geography.group.observations.map(x=>x.asset).sort(),leon.lines.map(x=>x.asset).sort())
+assert.equal(thomas.lines.filter(l=>l.isin?.length===12).reduce((n,l)=>n+l.weight,0),89)
+assert(thomas.lines.some(l=>l.label==='Or physique'&&l.weight===8&&l.amount===0))

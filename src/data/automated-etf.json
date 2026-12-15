@@ -22973,7 +22973,7 @@
       "scope": "fund",
       "asOf": "2026-12-14",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
-      "sha256": "0560dd87d40f378a66fe708da1c29c3406c9e24011f6ca815ef2a3f7590d4baa",
+      "sha256": "6ab0e8efc4510f123c99b6275f4b633e5c82d83ff900007c29e3468a6acc0239",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "12.65 B GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -22982,76 +22982,76 @@
       "modifiedAt": "2026-12-15"
     },
     "sectors": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "b124552b4fece47a2f0f6d8f08cdeea37400ee51dd055d313d973a2de9330695",
+      "sha256": "da53c2b18e21e25f9f7c6d3e1acd7412c3f27f16aec78ad7538f730bd86dd531",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "Industrials",
-          "weightPct": 16.97289,
+          "weightPct": 16.681309,
           "label": "Industrials"
         },
         {
           "name": "Financials",
-          "weightPct": 14.722398,
+          "weightPct": 14.661484,
           "label": "Financials"
         },
         {
           "name": "Information Technology",
-          "weightPct": 13.786276,
+          "weightPct": 14.045184,
           "label": "Information Technology"
         },
         {
           "name": "Health Care",
-          "weightPct": 13.011542,
+          "weightPct": 13.048533,
           "label": "Health Care"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 10.101045,
+          "weightPct": 10.051313,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 7.056106,
+          "weightPct": 7.095168,
           "label": "Consumer Staples"
         },
         {
           "name": "Real Estate",
-          "weightPct": 6.055557,
+          "weightPct": 6.097992,
           "label": "Immobilier"
         },
         {
           "name": "Utilities",
-          "weightPct": 5.970935,
+          "weightPct": 6.069801,
           "label": "Utilities"
         },
         {
           "name": "Materials",
-          "weightPct": 4.651014,
+          "weightPct": 4.868461,
           "label": "Materials"
         },
         {
-          "name": "Communication Services",
-          "weightPct": 3.994612,
-          "label": "Communication"
-        },
-        {
           "name": "Energy",
-          "weightPct": 3.705525,
+          "weightPct": 3.704256,
           "label": "Energy"
         },
         {
+          "name": "Communication Services",
+          "weightPct": 3.701523,
+          "label": "Communication"
+        },
+        {
           "name": "Unassigned",
-          "weightPct": 0.038098,
+          "weightPct": 0.038396,
           "label": "Non classé"
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": -0.066,
+          "weightPct": -0.063422,
           "label": "Cash and/or Derivatives"
         }
       ],
@@ -23059,104 +23059,104 @@
       "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "b124552b4fece47a2f0f6d8f08cdeea37400ee51dd055d313d973a2de9330695",
+      "sha256": "da53c2b18e21e25f9f7c6d3e1acd7412c3f27f16aec78ad7538f730bd86dd531",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 97.879521
+          "weightPct": 96.26972
         },
         {
           "name": "Ireland",
-          "weightPct": 1.212428
+          "weightPct": 1.656162
         },
         {
-          "name": "Netherlands",
-          "weightPct": 0.22969
+          "name": "United Kingdom",
+          "weightPct": 0.67418
+        },
+        {
+          "name": "Switzerland",
+          "weightPct": 0.62093
         },
         {
           "name": "Bermuda",
-          "weightPct": 0.214942
+          "weightPct": 0.430038
         },
         {
-          "name": "Hong Kong",
-          "weightPct": 0.207368
+          "name": "Netherlands",
+          "weightPct": 0.22106
         },
         {
           "name": "Canada",
-          "weightPct": 0.194025
-        },
-        {
-          "name": "Singapore",
-          "weightPct": 0.128023
+          "weightPct": 0.19133
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": -0.066
+          "weightPct": -0.063422
         }
       ],
       "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "sha256": "b124552b4fece47a2f0f6d8f08cdeea37400ee51dd055d313d973a2de9330695",
+      "sha256": "da53c2b18e21e25f9f7c6d3e1acd7412c3f27f16aec78ad7538f730bd86dd531",
       "rows": [
         {
-          "name": "MODERNA",
+          "name": "MODERNA INC",
           "isin": "US60770K1079",
-          "weightPct": 0.35163554
+          "weightPct": 0.3425659
         },
         {
-          "name": "PTC",
+          "name": "PTC INC",
           "isin": "US69370C1009",
-          "weightPct": 0.30863669
+          "weightPct": 0.31157525
         },
         {
-          "name": "APPLOVIN CLASS A",
-          "isin": "US03831W1080",
-          "weightPct": 0.2985334
-        },
-        {
-          "name": "BIOGEN",
+          "name": "BIOGEN INC",
           "isin": "US09062X1037",
-          "weightPct": 0.28937908
+          "weightPct": 0.29029387
         },
         {
-          "name": "IDEXX LABORATORIES",
+          "name": "APPLOVIN CORP CLASS A",
+          "isin": "US03831W1080",
+          "weightPct": 0.28985052
+        },
+        {
+          "name": "IDEXX LABORATORIES INC",
           "isin": "US45168D1046",
-          "weightPct": 0.27880762
+          "weightPct": 0.27396606
         },
         {
-          "name": "ACCENTURE PLC CLASS A",
+          "name": "ACCENTURE PLC CL A",
           "isin": "IE00B4BNMY34",
-          "weightPct": 0.2762778
+          "weightPct": 0.27274078
         },
         {
-          "name": "HASBRO",
+          "name": "HASBRO INC",
           "isin": "US4180561072",
-          "weightPct": 0.27014606
+          "weightPct": 0.26980356
         },
         {
-          "name": "CHARTER COMMUNICATIONS CLASS A",
+          "name": "CHARTER COMMUNICATIONS INC A",
           "isin": "US16119P1084",
-          "weightPct": 0.26693995
+          "weightPct": 0.26728554
         },
         {
-          "name": "PALO ALTO NETWORKS",
-          "isin": "US6974351057",
-          "weightPct": 0.26595128
+          "name": "METTLER TOLEDO INTERNATIONAL",
+          "isin": "US5926881054",
+          "weightPct": 0.26401958
         },
         {
-          "name": "CARNIVAL CORPORATION LTD",
-          "isin": "BMG2004J1036",
-          "weightPct": 0.2632785
+          "name": "REGENERON PHARMACEUTICALS",
+          "isin": "US75886F1075",
+          "weightPct": 0.26279316
         }
       ],
       "checkedAt": "2026-12-15",
@@ -23196,111 +23196,109 @@
     },
     "signedProof": {
       "countries": {
-        "asOf": "2026-12-11",
+        "asOf": "2026-12-14",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-        "sha256": "c3c87c25ceefdad983f1f2099f1140cd8bb3b047b6359fd8c37c1e4d6c8b48a2",
+        "sha256": "cb6fbc0e6a5fe6bd4b38c061196ed040fca3b1cf4f501a643a84c916a1c996d6",
         "rows": [
           [
             "United States",
-            97.879521
+            96.26972
           ],
           [
             "Ireland",
-            1.212428
+            1.656162
           ],
           [
-            "Netherlands",
-            0.22969
+            "United Kingdom",
+            0.67418
+          ],
+          [
+            "Switzerland",
+            0.62093
           ],
           [
             "Bermuda",
-            0.214942
+            0.430038
           ],
           [
-            "Hong Kong",
-            0.207368
+            "Netherlands",
+            0.22106
           ],
           [
             "Canada",
-            0.194025
-          ],
-          [
-            "Singapore",
-            0.128023
+            0.19133
           ],
           [
             "Cash and/or Derivatives",
-            -0.066
+            -0.063422
           ]
         ],
         "negativeCash": [
-          -3.789e-05,
-          -0.00076594,
-          -0.0702503
+          -6.041e-05,
+          -0.06843266
         ]
       },
       "sectors": {
-        "asOf": "2026-12-11",
+        "asOf": "2026-12-14",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-        "sha256": "c3c87c25ceefdad983f1f2099f1140cd8bb3b047b6359fd8c37c1e4d6c8b48a2",
+        "sha256": "cb6fbc0e6a5fe6bd4b38c061196ed040fca3b1cf4f501a643a84c916a1c996d6",
         "rows": [
           [
             "Industrials",
-            16.97289
+            16.681309
           ],
           [
             "Financials",
-            14.722398
+            14.661484
           ],
           [
             "Information Technology",
-            13.786276
+            14.045184
           ],
           [
             "Health Care",
-            13.011542
+            13.048533
           ],
           [
             "Consumer Discretionary",
-            10.101045
+            10.051313
           ],
           [
             "Consumer Staples",
-            7.056106
+            7.095168
           ],
           [
             "Immobilier",
-            6.055557
+            6.097992
           ],
           [
             "Utilities",
-            5.970935
+            6.069801
           ],
           [
             "Materials",
-            4.651014
-          ],
-          [
-            "Communication",
-            3.994612
+            4.868461
           ],
           [
             "Energy",
-            3.705525
+            3.704256
+          ],
+          [
+            "Communication",
+            3.701523
           ],
           [
             "Non classé",
-            0.038098
+            0.038396
           ],
           [
             "Cash and/or Derivatives",
-            -0.066
+            -0.063422
           ]
         ],
         "negativeCash": [
-          -3.789e-05,
-          -0.00076594,
-          -0.0702503
+          -6.041e-05,
+          -0.06843266
         ]
       }
     }
@@ -24658,17 +24656,6 @@
       "listings": [
         {
           "ticker": "XDWM",
-          "exchange": "Borsa Italiana",
-          "mic": "ETFP",
-          "currency": "EUR",
-          "symbol": "XDWM.MI",
-          "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-15",
-          "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR",
-          "excerpt": "IE00BM67HS53 | Borsa Italiana | XDWM | EUR | XDWM.MI"
-        },
-        {
-          "ticker": "XDWM",
           "exchange": "Xetra",
           "mic": "XETR",
           "currency": "EUR",
@@ -24677,6 +24664,17 @@
           "checkedAt": "2026-12-15",
           "evidenceId": "IE00BM67HS53-XETR-XDWM-EUR",
           "excerpt": "IE00BM67HS53 | XETRA | XDWM | EUR | XDWM.DE"
+        },
+        {
+          "ticker": "XDWM",
+          "exchange": "Borsa Italiana",
+          "mic": "ETFP",
+          "currency": "EUR",
+          "symbol": "XDWM.MI",
+          "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-15",
+          "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR",
+          "excerpt": "IE00BM67HS53 | Borsa Italiana | XDWM | EUR | XDWM.MI"
         },
         {
           "ticker": "XDWM",
@@ -24727,7 +24725,7 @@
       "scope": "fund",
       "asOf": "2026-12-14",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-      "sha256": "c783cef3ec8046b3bb5dd3b73284fa4a92ad4dc8adb72357eff2112ba9eb8d20",
+      "sha256": "14878f72672df11de59eb466790882e2abfa11702a3352eaa513f08d486ab56f",
       "sourceLabel": "Total AUM of fund",
       "sourceReportedAmount": "536.45 M GBP",
       "issuerCurrencyConversion": "Conversion in GBP with 4 PM Reuters Fixing",
@@ -24736,179 +24734,183 @@
       "modifiedAt": "2026-12-15"
     },
     "sectors": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "4eba03043506d8a704cd092c8203ad87e2438539ea668333bcd3287c3df19ce0",
+      "sha256": "1862f0fffe8843f9c7a8f7135a9b27e1327a9f480e8e2bdea15f7fb553e88d0d",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "Materials",
-          "weightPct": 99.789314,
+          "weightPct": 99.796263,
           "label": "Materials"
         },
         {
-          "name": "Unassigned",
-          "weightPct": 0.411316,
-          "label": "Non classé"
+          "name": "Cash and/or Derivatives",
+          "weightPct": 0.159278,
+          "label": "Cash and/or Derivatives"
         },
         {
-          "name": "Cash and/or Derivatives",
-          "weightPct": -0.200631,
-          "label": "Cash and/or Derivatives"
+          "name": "Unassigned",
+          "weightPct": 0.044458,
+          "label": "Non classé"
         }
       ],
       "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "4eba03043506d8a704cd092c8203ad87e2438539ea668333bcd3287c3df19ce0",
+      "sha256": "1862f0fffe8843f9c7a8f7135a9b27e1327a9f480e8e2bdea15f7fb553e88d0d",
       "complete": true,
       "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 28.1758
+          "weightPct": 38.275492
         },
         {
           "name": "Canada",
-          "weightPct": 15.456707
-        },
-        {
-          "name": "Ireland",
-          "weightPct": 12.032224
+          "weightPct": 15.171529
         },
         {
           "name": "Australia",
-          "weightPct": 11.313539
+          "weightPct": 11.424496
         },
         {
           "name": "Switzerland",
-          "weightPct": 8.546832
+          "weightPct": 9.337367
         },
         {
           "name": "Japan",
-          "weightPct": 6.217059
+          "weightPct": 6.366523
         },
         {
           "name": "United Kingdom",
-          "weightPct": 5.476875
+          "weightPct": 5.136691
         },
         {
           "name": "France",
-          "weightPct": 4.598346
+          "weightPct": 4.659117
         },
         {
           "name": "Germany",
-          "weightPct": 3.408639
+          "weightPct": 3.438287
         },
         {
           "name": "Luxembourg",
-          "weightPct": 0.93512
+          "weightPct": 0.92963
         },
         {
           "name": "Denmark",
-          "weightPct": 0.835262
+          "weightPct": 0.863737
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 0.804369
         },
         {
           "name": "Sweden",
-          "weightPct": 0.686109
+          "weightPct": 0.682
         },
         {
           "name": "Finland",
-          "weightPct": 0.633409
+          "weightPct": 0.652379
         },
         {
           "name": "Norway",
-          "weightPct": 0.528
+          "weightPct": 0.539402
         },
         {
           "name": "Chile",
-          "weightPct": 0.476401
+          "weightPct": 0.470877
         },
         {
           "name": "Netherlands",
-          "weightPct": 0.413912
+          "weightPct": 0.416685
         },
         {
           "name": "Belgium",
-          "weightPct": 0.219821
+          "weightPct": 0.22275
         },
         {
-          "name": "Italy",
-          "weightPct": 0.127179
-        },
-        {
-          "name": "Israel",
-          "weightPct": 0.119395
+          "name": "Mexico",
+          "weightPct": 0.203285
         },
         {
           "name": "Cash and/or Derivatives",
-          "weightPct": -0.200631
+          "weightPct": 0.159278
+        },
+        {
+          "name": "Italy",
+          "weightPct": 0.126765
+        },
+        {
+          "name": "Israel",
+          "weightPct": 0.119341
         }
       ],
       "checkedAt": "2026-12-15",
       "modifiedAt": "2026-12-15"
     },
     "holdings": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "basis": "fund",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "sha256": "4eba03043506d8a704cd092c8203ad87e2438539ea668333bcd3287c3df19ce0",
+      "sha256": "1862f0fffe8843f9c7a8f7135a9b27e1327a9f480e8e2bdea15f7fb553e88d0d",
       "rows": [
         {
           "name": "LINDE PLC",
           "isin": "IE000S9YS762",
-          "weightPct": 8.62255535
+          "weightPct": 8.70595359
         },
         {
           "name": "BHP GROUP LTD",
           "isin": "AU000000BHP4",
-          "weightPct": 6.89673459
+          "weightPct": 6.96903939
         },
         {
-          "name": "LAIR LIQUIDE SOCIETE ANONYME POUR",
+          "name": "AIR LIQUIDE SA",
           "isin": "FR0000120073",
-          "weightPct": 4.59834618
+          "weightPct": 4.65911713
         },
         {
-          "name": "NEWMONT",
+          "name": "NEWMONT CORP",
           "isin": "US6516391066",
-          "weightPct": 4.17772646
+          "weightPct": 4.06563208
         },
         {
-          "name": "AGNICO EAGLE MINES",
+          "name": "AGNICO EAGLE MINES LTD",
           "isin": "CA0084741085",
-          "weightPct": 3.27118921
+          "weightPct": 3.18110636
         },
         {
-          "name": "RIO TINTO",
+          "name": "RIO TINTO PLC",
           "isin": "GB0007188757",
-          "weightPct": 3.12914429
+          "weightPct": 3.06096872
         },
         {
-          "name": "SHERWIN WILLIAMS",
+          "name": "SHERWIN WILLIAMS CO/THE",
           "isin": "US8243481061",
-          "weightPct": 2.92987072
+          "weightPct": 2.90907938
         },
         {
-          "name": "ECOLAB",
+          "name": "ECOLAB INC",
           "isin": "US2788651006",
-          "weightPct": 2.83438313
+          "weightPct": 2.87316358
         },
         {
           "name": "FREEPORT MCMORAN INC",
           "isin": "US35671D8570",
-          "weightPct": 2.71716401
+          "weightPct": 2.64223378
         },
         {
-          "name": "AIR PRODUCTS AND CHEMICALS",
+          "name": "AIR PRODUCTS + CHEMICALS INC",
           "isin": "US0091581068",
-          "weightPct": 2.36898574
+          "weightPct": 2.39114085
         }
       ],
       "checkedAt": "2026-12-15",
@@ -24949,124 +24951,6 @@
         "checkedAt": "2026-12-15",
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
         "asOf": null
-      }
-    },
-    "signedProof": {
-      "countries": {
-        "asOf": "2026-12-11",
-        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-        "sha256": "affc7a558c3983235394e3c94f90c393c9cbd1254093da324221d687a4bc39d3",
-        "rows": [
-          [
-            "United States",
-            28.1758
-          ],
-          [
-            "Canada",
-            15.456707
-          ],
-          [
-            "Ireland",
-            12.032224
-          ],
-          [
-            "Australia",
-            11.313539
-          ],
-          [
-            "Switzerland",
-            8.546832
-          ],
-          [
-            "Japan",
-            6.217059
-          ],
-          [
-            "United Kingdom",
-            5.476875
-          ],
-          [
-            "France",
-            4.598346
-          ],
-          [
-            "Germany",
-            3.408639
-          ],
-          [
-            "Luxembourg",
-            0.93512
-          ],
-          [
-            "Denmark",
-            0.835262
-          ],
-          [
-            "Sweden",
-            0.686109
-          ],
-          [
-            "Finland",
-            0.633409
-          ],
-          [
-            "Norway",
-            0.528
-          ],
-          [
-            "Chile",
-            0.476401
-          ],
-          [
-            "Netherlands",
-            0.413912
-          ],
-          [
-            "Belgium",
-            0.219821
-          ],
-          [
-            "Italy",
-            0.127179
-          ],
-          [
-            "Israel",
-            0.119395
-          ],
-          [
-            "Cash and/or Derivatives",
-            -0.200631
-          ]
-        ],
-        "negativeCash": [
-          -0.0004672,
-          -0.01577975,
-          -0.27246791
-        ]
-      },
-      "sectors": {
-        "asOf": "2026-12-11",
-        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-        "sha256": "affc7a558c3983235394e3c94f90c393c9cbd1254093da324221d687a4bc39d3",
-        "rows": [
-          [
-            "Materials",
-            99.789314
-          ],
-          [
-            "Non classé",
-            0.411316
-          ],
-          [
-            "Cash and/or Derivatives",
-            -0.200631
-          ]
-        ],
-        "negativeCash": [
-          -0.0004672,
-          -0.01577975,
-          -0.27246791
-        ]
       }
     }
   },
