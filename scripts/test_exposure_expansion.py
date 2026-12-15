@@ -8,6 +8,26 @@ from collect_dws_etf import parse_holdings
 from collect_invesco_allocations import parse_allocations
 
 class Expansion(unittest.TestCase):
+    def test_vanguard_discovery_failure_requires_fresh_document_and_api(self):
+        from unittest.mock import patch, Mock
+        from urllib.error import HTTPError
+        from collect_vanguard_etf import collect_one
+        url='https://fund-docs.vanguard.com/Example_1234_EU_INT_UK_EN.pdf'
+        share=dict(pageUrl='https://www.vanguard.co.uk/product',productCode=1234,previousDocumentUrl=url)
+        denied=HTTPError(share['pageUrl'],403,'Forbidden',{},None)
+        fetch=Mock(side_effect=[denied,b'fresh document'])
+        with patch('collect_vanguard_etf.parse_document', return_value={'documentSha256':'abc'}) as pdf, patch('collect_vanguard_etf.parse_api', return_value={'unavailable':[]}) as api:
+            r=collect_one(share,None,fetch,lambda code: 'live')
+            self.assertEqual(fetch.call_args.args,(url,))
+            self.assertEqual(pdf.call_args.args[0],b'fresh document')
+            self.assertEqual(api.call_args.args[0],'live')
+            self.assertEqual(r['sourceAttempts'][0]['status'],'failed')
+        for bad in [url.replace('1234','4567'),url.replace('vanguard.com','example.org')]:
+            with self.assertRaises(HTTPError):
+                collect_one(dict(share,previousDocumentUrl=bad),None,Mock(side_effect=denied))
+        with self.assertRaises(ValueError):
+            collect_one(share,None,Mock(side_effect=[denied,b'not a PDF']))
+
     def test_amundi_missing_header_uses_only_complete_dated_book(self):
         import gzip
         from unittest.mock import patch

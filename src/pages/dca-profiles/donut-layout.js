@@ -33,6 +33,7 @@ export function radialDonutLayout(rows,measure) {
  const labels=ordered.map(row=>{
   const mid=angle+row.weight/100*Math.PI;angle+=row.weight/100*Math.PI*2
   const anchor=Math.cos(mid)>=0?'left':'right',lines=wrapDonutLabel(measure,shortDonutName(row.name),labelWidth)
+  if(row.externalPercent)lines.push(row.percentage)
   return {...row,angle:mid,lines,anchor,height:lines.length*gap,width:Math.max(0,...lines.map(measure)),font,gap}
  })
  const sides=['left','right'].map(anchor=>labels.filter(l=>l.anchor===anchor).sort((a,b)=>Math.sin(a.angle)-Math.sin(b.angle)))

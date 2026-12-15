@@ -15,7 +15,7 @@ function text(ctx,value,x,y,width,size,color=C.ivory,weight=700,family='Arial'){
  while(ctx.measureText(value).width>width && size>10)ctx.font=`${weight} ${--size}px ${family}`
  ctx.fillStyle=color;ctx.fillText(value,x,y)
 }
-export const exposurePercentage = (weight,rounded) => weight>0&&weight<1?'< 1 %':`${rounded} %`
+export const exposurePercentage = (weight,rounded) => weight>0&&weight<1?'< 1 %':rounded===100&&weight<100-1e-9?'> 99 %':`${rounded} %`
 function rule(ctx,x,y,width){ctx.strokeStyle='#304d70';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
 // Largest-remainder display rounding: true geometry is untouched, labels sum to 100.
 export function integerPercentages(rows){
@@ -33,7 +33,7 @@ export function donutData(analysis,field='countries',limit=4){
  const publishable=group?.indicative&&!publicationIssue(analysis[field])
  if(publishable){
   const coverage=view.coverage
-  const base=coverage>=99.5&&coverage<100-1e-9?'< 100':coverage>0&&coverage<.5?'< 1':'≈ '+Math.round(coverage)
+  const base=coverage>=99.5&&coverage<100-1e-9?'> 99':coverage>0&&coverage<.5?'< 1':'≈ '+Math.round(coverage)
   view.scope=(field==='countries'?'Pays':'Secteurs')+' · '+base+' % du portefeuille'+
    (group.observations.some(x=>x.adjustment)?' · titres positifs':'')
  }

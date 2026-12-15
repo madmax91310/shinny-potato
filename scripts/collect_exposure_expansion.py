@@ -169,7 +169,11 @@ def main():
     current=json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     def gather(share):
         try:
-            result=collect(share, now)
+            request = share
+            if share.get('parser') == 'vanguard':
+                previous = current.get(share['isin'], {})
+                request = {**share, 'previousDocumentUrl':previous.get('sourceUrl') or ''}
+            result=collect(request, now)
             retained=qualify_refresh(result, share, current.get(share['isin'], {}), now)
             return share, result, retained, None
         except Exception as error:
