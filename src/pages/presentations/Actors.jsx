@@ -1,3 +1,4 @@
+import { actorCheck } from './actorChecks'
 import { notifyPublication, copyPublicationText } from '../../design-system/publicationActions.js'
 import { useState } from 'react'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
@@ -14,6 +15,7 @@ export default function Actors({ family }) {
   const actor = records.find(row => row.id === id.split(':')[0])
   const record = applyActorOffer(actor, id.split(':')[1] ?? actor.offers[0]?.id)
   const text = draft ?? buildActorTweet(record)
+  const check = actorCheck(record, text)
   const [message, setMessage] = useState('')
   const [exporting, setExporting] = useState(false)
   const renderImage = () => renderPresentationImage(record, 'actor')
@@ -29,6 +31,10 @@ export default function Actors({ family }) {
   }
   return <div className="scpi-presentation actor-presentation">
     <ToolWorkspace renderImage={renderImage} imageAlt={`Visuel de ${record.name}`} actions={<>
+      {check && <span role="alert">
+        <strong>Texte à corriger avant publication</strong> · {check.reason} Dernière preuve du {dateLabel(check.source.checkedAt)}.{' '}
+        <a href={check.url ?? check.source.sourceUrl} target="_blank" rel="noreferrer">Contrôler la source</a>
+      </span>}
       <Button onClick={copy}>Copier le texte</Button>
       <Button onClick={download} disabled={exporting}>{exporting ? 'Préparation…' : 'Télécharger l’image'}</Button>
       <Button variant="secondary" onClick={() => { setDraft(null); setMessage('Texte d’origine rétabli.'); notifyPublication('Texte d’origine rétabli.') }}>Rétablir le texte</Button>

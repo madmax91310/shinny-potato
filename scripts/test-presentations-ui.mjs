@@ -30,9 +30,17 @@ try {
       assert.equal(original,buildActorTweet(record))
       assert.doesNotMatch(original,/accès ne sont pas encore ouverts|8 à 12 % sur les fermages/)
     }
+    const warning = page.locator('.workspace-actions [role=alert]')
+    if (record.id === 'france-valley') assert.match(await warning.innerText(), /DIC du 20.04.2026/)
+    if (record.id === 'tudigo' || record.id === 'hectarea') {
+      assert.equal(await warning.count(),0)
+      await page.locator('#actor-draft').fill(record.id === 'tudigo' ? 'Les accès ne sont pas encore ouverts' : '8 à 12 % sur les fermages')
+      await warning.waitFor()
+    }
     await page.locator('#actor-draft').fill(`Retouche ${record.id}`)
     await page.getByRole('button',{name:'Copier le texte',exact:true}).click()
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),`Retouche ${record.id}`)
+    assert.equal(await warning.count(),0)
     await page.getByRole('tab',{name:'Image',exact:true}).click()
     const img=page.getByRole('img',{name:`Visuel de ${record.name}`,exact:true});await img.waitFor()
     const url=await img.getAttribute('src')
