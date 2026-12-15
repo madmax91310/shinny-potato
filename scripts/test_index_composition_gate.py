@@ -29,7 +29,7 @@ class CompositionGateTests(unittest.TestCase):
                 self.assertEqual(calls, [self.config[key]['sourceUrl']])
                 self.assertEqual({e['field'] for e in result['errors']}, {'composition', 'returns'})
                 for error in result['errors']:
-                    self.assertIn('received HTML', error['reason'])
+                    self.assertIn('another document (HTML', error['reason'])
                 self.assertEqual(merge_records(self.records, [result], now=NOW), self.records)
 
     def check_recorded_composition(self, record, config):
