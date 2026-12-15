@@ -1,3 +1,4 @@
+import { imageDate } from '../../lib/imageDate.js'
 import { roundedComposition } from '../../data/index-concentration-core.js'
 import { INDEX_RIBBON_ART } from './visualIdentity.js'
 import { factsheetCurrency } from './performanceCurrency.js'
@@ -320,6 +321,11 @@ export async function renderCompositionImage(sheet, composition) {
     row.cells.forEach((entry,i)=>{
       const x=margin+i*(columnW+gap)
       ctx.fillStyle=entry.color;ctx.beginPath();ctx.roundRect(x,y+5,8,row.height-30,4);ctx.fill()
+      if(entry.other){
+        const dateX=margin+columnW+gap+24
+        draw(ctx,block(ctx,'Composition au',columnW-48,32,500),dateX,y+3,'left',C.navy)
+        draw(ctx,block(ctx,imageDate(composition.asOf),columnW-48,41,700),dateX,y+48,'left',C.navy)
+      }
       if(!entry.other)logoSupport(ctx,entry.image,entry.name,x+20,y+13,68)
       draw(ctx,entry.valueBlock,x+104,y+3,'left',C.navy)
       draw(ctx,entry.label,x+104,y+entry.valueBlock.height+12,'left',C.navy)

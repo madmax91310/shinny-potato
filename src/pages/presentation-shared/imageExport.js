@@ -153,6 +153,7 @@ export async function renderPresentationImage(record,kind) {
     fittedText(ctx,record.name,800,570,1280,36,28,model.brand.light,500,SERIF)
   }
   ctx.fillStyle=shade;ctx.fillRect(0,590,1600,410)
+  const insurance=kind==='insurance'
   const metricWidth=450
   for(let i=0;i<model.highlights.length;i++) {
     const r=model.highlights[i],x=80+i*500
@@ -160,13 +161,13 @@ export async function renderPresentationImage(record,kind) {
     // Long qualitative values keep their complete wording above the label.
     font(ctx,56,600,SERIF)
     const twoLines=wrap(ctx,r.value,metricWidth).length>1
-    fittedText(ctx,r.value,x,twoLines?640:688,metricWidth,twoLines?56:90,56,'#ffffff',600,SERIF,twoLines?2:1)
-    fittedText(ctx,r.label,x,797,metricWidth,30,26,'#dbe9ef',400,SANS,2)
-    if(i<2){ctx.fillStyle=model.brand.light+'60';ctx.fillRect(x+470,706,1,105)}
+    fittedText(ctx,r.value,x,insurance?608:twoLines?640:688,metricWidth,twoLines?56:insurance?78:90,56,'#ffffff',600,SERIF,twoLines?2:1)
+    fittedText(ctx,r.label,x,insurance?712:797,metricWidth,30,26,'#dbe9ef',400,SANS,2)
+    if(i<2){ctx.fillStyle=model.brand.light+'60';ctx.fillRect(x+470,insurance?630:706,1,105)}
   }
   ctx.textAlign='left'
-  fittedText(ctx,model.qualifier,80,875,1440,30,28,'#bed0dc',400,SANS,2)
-  text(ctx,model.compactFooter,80,952,1180,28,'#bed0dc')
+  fittedText(ctx,model.qualifier,80,insurance?793:875,1440,insurance?38:30,28,'#bed0dc',400,SANS,insurance?3:2)
+  text(ctx,model.compactFooter,80,952,1180,insurance?34:28,'#bed0dc')
   ctx.textAlign='right';font(ctx,24,400,SERIF);ctx.fillStyle='#e1edf3';ctx.fillText('Épargnant Libre',1520,952)
   return canvas
 }

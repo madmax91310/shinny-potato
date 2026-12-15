@@ -32,7 +32,19 @@ for (const width of [1440, 390]) {
     }
     // Guides previously kept copy disabled after checking an unchanged text.
     await page.goto(base + 'banque-tweets?category=Guide%20ETF')
-    const guide = page.locator('[data-tweet-id="49"]')
+    await context.grantPermissions(["clipboard-read","clipboard-write"])
+    for (const archiveId of [49,50]) {
+      const archive = page.locator(`[data-tweet-id="${archiveId}"]`)
+      await archive.locator("figure img").waitFor()
+      assert(await archive.getByRole("button",{name:"Copier pour publication"}).isDisabled())
+      assert.equal(await archive.getByLabel("Date de référence", {exact:true}).count(), 0)
+      await archive.getByRole("button",{name:"Copier le brouillon"}).click()
+      assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^ARCHIVE · FRAIS NON VALIDÉS/)
+      const link = archive.locator("figure a[download]")
+      assert.match(await link.getAttribute("download"), /^archive-non-validee-/)
+      assert.equal(await link.getAttribute("href"), await archive.locator("figure img").getAttribute("src"))
+    }
+    const guide = page.locator('[data-tweet-id="guide:active-etfs"]')
     await guide.getByLabel('Date de référence', {exact:true}).fill(bankToday())
     await guide.getByLabel('J’ai vérifié ce texte et sa date de référence.').check()
     assert(await guide.getByRole('button', {name:'Copier pour publication', exact:true}).isEnabled())

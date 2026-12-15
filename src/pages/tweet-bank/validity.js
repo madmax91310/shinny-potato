@@ -95,6 +95,7 @@ export const bankToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Eur
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 const age = (date, today) => (Date.parse(today) - Date.parse(date)) / 86400000
 export function contentValidity(tweet, draft, today = bankToday()) {
+  if (tweet.archivedFees) return {ready:false, label:'Archive · frais non validés'}
   if (tweet.recovered) return {ready:false, label:tweet.reason || 'Original à valider avant réutilisation'}
   const policy = reviewPolicy(tweet)
   if (tweet.category === 'Question dimanche') return { ready: Boolean((draft?.text ?? tweet.text).trim()), label: (draft?.text ?? tweet.text).trim() ? 'Question prête à personnaliser' : 'Texte vide' }
