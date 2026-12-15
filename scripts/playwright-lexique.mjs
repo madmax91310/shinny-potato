@@ -40,7 +40,12 @@ try {
     const preview = p.getByRole('button', { name: 'Aperçu', exact: true })
     if (await preview.isVisible()) await preview.click()
     await p.locator('pre').waitFor()
-    assert.equal(await p.locator('pre').innerText(), text)
+    const publication = p.locator('pre')
+    assert.equal(await publication.innerText(), text, id)
+    assert(await publication.evaluate((node) =>
+      ['pre-wrap', 'break-spaces', 'pre-line'].includes(getComputedStyle(node).whiteSpace) &&
+      node.scrollWidth <= node.clientWidth + 1
+    ), id)
     await p
       .locator('details')
       .filter({ hasText: 'Sources internes' })

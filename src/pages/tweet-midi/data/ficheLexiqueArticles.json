@@ -1,11 +1,14 @@
 {
   "etf": [
-    "Un ETF (Exchange Traded Fund) est un fonds dont les parts s’achètent et se vendent en Bourse. Avec une seule part, vous pouvez suivre un indice, un chiffre qui résume par exemple l’évolution d’un ensemble d’actions.",
-    "Si l’indice baisse de 10 %, un fonds qui le suit simplement cherche à reproduire cette baisse aussi. Le capital est à risque. Les frais de gestion et la façon de suivre l’indice peuvent créer un écart.",
+    "Un ETF (Exchange Traded Fund) est un fonds dont vous achetez des parts en Bourse. Une seule part peut vous permettre d’investir dans des centaines d’entreprises.",
+    "📊 Comment suit-il le marché ?",
+    "Beaucoup de ces fonds cherchent à reproduire un indice. Imaginez un panier d’actions dont on suit la valeur au fil du temps. L’indice résume son évolution en un chiffre.",
+    "Si l’indice gagne 10 %, le fonds cherche à gagner autant. Si l’indice perd 10 %, il suit aussi la baisse. Vous pouvez donc perdre de l’argent.",
+    "Les frais de gestion et la façon de reproduire l’indice peuvent créer un écart.",
     "🛒 À quel prix achetez-vous une part ?",
     "Vous passez un ordre chez votre courtier. Le prix dépend des vendeurs disponibles à cet instant.",
-    "Pour une part dont la valeur estimée est de 100 €, une offre à 100,40 € représente une prime de 0,4 %. Sur 50 parts, cela fait 20 € avant courtage.",
-    "Un ordre limité vous permet de fixer un prix maximal. Si personne ne vend à ce prix, vous risquez de repartir sans vos parts."
+    "Imaginez une part estimée à 100 €. Si le premier vendeur demande 100,40 €, vous payez 40 centimes de plus par part, soit 20 € pour 50 parts, avant les frais du courtier.",
+    "Avec un ordre à cours limité, vous fixez le prix maximal que vous acceptez de payer. Si personne ne vend à ce prix, votre ordre peut rester en attente."
   ],
   "action": [
     "Une action est une petite part d’une entreprise. En l’achetant, vous pouvez profiter d’une hausse de sa valeur et recevoir une partie des bénéfices sous forme de dividendes.",
@@ -15,16 +18,17 @@
     "Et même des bénéfices en hausse peuvent décevoir si le prix payé supposait mieux. Quelles attentes le cours intègre-t-il déjà ?"
   ],
   "obligation": [
-    "Une obligation est un titre qui représente une part d’un emprunt. En l’achetant par votre banque ou votre courtier, vous détenez un droit au remboursement par une entreprise ou un État, généralement assorti d’intérêts.",
+    "Une obligation est une part d’un emprunt émis par une entreprise ou un État. Vous pouvez l’acheter auprès de votre banque ou de votre courtier pour percevoir des intérêts et récupérer, à la date prévue, la somme que l’emprunteur s’est engagé à rembourser.",
     "Imaginez que vous investissiez 1 000 € dans une obligation d’entreprise.",
     "📉 Pourquoi le prix de revente peut-il baisser ?",
-    "Votre obligation verse un coupon fixe de 20 € par an. Des emprunts comparables tout neufs offrent désormais 40 € pour 1 000 €. Pour attirer un acheteur, il faudra sans doute baisser votre prix.",
+    "Votre obligation verse 20 € d’intérêts par an. C’est le coupon. De nouveaux emprunts comparables offrent désormais 40 € pour 1 000 €. Pour attirer un acheteur, il faudra sans doute baisser votre prix.",
     "Plus le remboursement est lointain, plus le prix est généralement sensible aux taux. À l’échéance prévue ici, vous récupérez les 1 000 € si l’entreprise paie sa dette. Pour comparer avec une revente immédiate, déduisez aussi les frais de transaction."
   ],
   "fcp": [
     "Un fonds commun de placement (FCP) réunit l’argent de plusieurs épargnants dans un portefeuille géré par des professionnels. Vous pouvez ainsi investir dans de nombreux titres en achetant des parts auprès de votre banque.",
     "Vos parts suivent les gains et les pertes du portefeuille, après frais de gestion. Avec 2 millions d’euros une fois les dettes déduites et 100 000 parts, chaque part vaut 20 €. C’est la valeur liquidative.",
-    "🕒 À quel prix achetez-vous ? Si le fonds regroupe les ordres à 11 h, celui transmis à midi peut attendre le calcul suivant. Vérifiez l’heure limite de votre banque et les éventuels frais d’entrée."
+    "🕒 À quel prix achetez-vous ?",
+    "Si le fonds regroupe les ordres à 11 h, celui transmis à midi peut attendre le calcul suivant. Vérifiez l’heure limite de votre banque et les éventuels frais d’entrée."
   ],
   "scpi": [
     "Une société civile de placement immobilier (SCPI) achète et loue des immeubles. En achetant des parts, vous pouvez percevoir une fraction des loyers sans gérer les locataires.",
@@ -66,7 +70,7 @@
   "diversification": [
     "La diversification consiste à répartir votre argent entre des placements qui réagissent différemment aux mêmes événements. Vous limitez ainsi les dégâts si une entreprise connaît des difficultés.",
     "🔎 Trois fonds, trois fois les mêmes actions ?",
-    "Trois fonds suivant les indices MSCI World (pays développés), S&P 500 (grandes entreprises américaines) et Nasdaq-100 peuvent détenir les mêmes actions. Apple et Nvidia figurent par exemple dans les trois références étudiées à l’automne 2026.",
+    "Trois fonds suivant les indices MSCI World (pays développés), S&P 500 (grandes entreprises américaines) et Nasdaq-100 peuvent détenir les mêmes actions. Apple et Nvidia figurent par exemple dans les relevés de ces trois marchés de septembre et novembre 2026.",
     "Pour mesurer le poids réel d’une société, imaginez trois fonds de même montant où elle pèse respectivement 3 %, 6 % et 9 %. Elle représente 6 % de votre portefeuille. Avec le premier fonds seul, ce serait 3 %.",
     "Renforcer ces sociétés peut être volontaire. Si vous vouliez surtout moins dépendre d’elles, additionnez leurs poids dans vos placements en tenant compte des montants investis. Même des placements différents peuvent baisser ensemble."
   ],
@@ -147,9 +151,11 @@
     "À l’inverse, des mois à +2 % et à +8 % donnent de la volatilité même si vous gagnez à chaque fois. Pour apprécier le risque de perte, regardez aussi les baisses cumulées et leur durée."
   ],
   "ratio-sharpe": [
-    "Le ratio de Sharpe mesure le rendement supplémentaire obtenu par rapport à un placement considéré sans risque, pour une unité de volatilité. Il aide à comparer deux fonds dont les résultats fluctuent plus ou moins fortement.",
+    "Deux fonds ont gagné autant. Lequel vous a le mieux rémunéré pour les fluctuations que vous avez supportées ?",
+    "Le ratio de Sharpe compare le rendement obtenu en plus d’un placement considéré sans risque à l’ampleur des fluctuations de ce supplément de rendement.",
     "⚖️ Deux fonds, un même rendement",
-    "Imaginons deux fonds qui gagnent en moyenne 8 % par an et une référence sans risque à 3 % constants. Vous divisez les 5 points supplémentaires par la volatilité, qui mesure la dispersion des rendements au-delà de cette référence autour de leur moyenne.",
+    "Les deux fonds gagnent en moyenne 8 % par an. Le placement de référence rapporte 3 % chaque année. Il reste donc 5 points de rendement supplémentaire.",
+    "Divisez ces 5 points par la volatilité annuelle, qui mesure ici à quel point les rendements s’écartent de leur moyenne.",
     "À 10 % de volatilité annuelle, vous obtenez 0,5. À 20 %, vous tombez à 0,25. Le premier fonds a mieux rémunéré chaque unité de volatilité sur cette période.",
     "Reprenez les mêmes dates, la même devise et la même fréquence pour les deux calculs. Une perte rare peut passer inaperçue sur une fenêtre trop courte."
   ],
@@ -203,14 +209,14 @@
   "plus-value-imposable": [
     "La plus-value imposable est la partie d’un gain de vente sur laquelle l’impôt est calculé. Pour déclarer vos ventes d’actions sur un compte-titres ordinaire en France, il faut d’abord retrouver leur prix d’achat fiscal.",
     "🧮 Vous achetez dix actions à 100 €, puis dix autres à 120 €. En revendant dix actions à 120 €, déclarez-vous 200 € de gain ?",
-    "Pour des titres identiques sur le même compte-titres, le prix moyen pondéré d’acquisition est ici de 110 €. Chaque action vendue dégage donc 10 €, soit 100 € de plus-value sur les dix, hors frais.",
+    "Pour des titres identiques sur le même compte-titres, vous avez dépensé 2 200 € pour 20 actions. Le prix moyen est donc de 110 €. Chaque action vendue dégage donc 10 €, soit 100 € de plus-value sur les dix, hors frais.",
     "Les pertes déductibles peuvent encore réduire le gain imposable. Rassemblez les relevés de vos différents intermédiaires avant d’appliquer un taux au gain affiché par un seul courtier."
   ],
   "tracking-error": [
     "La tracking error mesure l’irrégularité des écarts de performance entre un fonds et l’indice boursier qu’il suit. Elle vous aide à voir lequel de deux fonds suit son indice avec le plus de constance.",
     "🧮 Trois années de comparaison",
     "Chaque année, soustrayez le résultat de l’indice de celui du fonds. Sur trois ans, le premier fonds affiche des écarts de −0,2, −0,2 et −0,2 point. Le second affiche +0,3, −0,7 puis −0,2 point. Même écart moyen, régularité très différente.",
-    "On mesure la dispersion autour de cette moyenne par l’écart type. Il vaut zéro pour le premier fonds, malgré son retard systématique. Pour comparer deux chiffres publiés, vérifiez la fréquence de mesure et leur conversion sur une base annuelle."
+    "Pour mesurer cette irrégularité, on calcule l’écart type, un chiffre qui augmente quand les écarts s’éloignent de leur moyenne. Il vaut zéro pour le premier fonds, malgré son retard systématique. Pour comparer deux chiffres publiés, vérifiez la fréquence de mesure et leur conversion sur une base annuelle."
   ],
   "tracking-difference": [
     "La tracking difference est la différence de performance entre un fonds et l’indice qu’il cherche à reproduire sur une période donnée. Elle vous indique combien le fonds a gagné ou perdu par rapport à son objectif, frais de gestion compris.",
@@ -259,7 +265,7 @@
     "💱 Une hausse en dollars, une perte en euros",
     "Imaginez un portefeuille américain qui gagne 10 % en dollars, sans protection contre les variations de devises. Dans le même temps, un dollar vaut 10 % de moins en euros.",
     "Vos 1 000 € deviennent 1 100 € avant l’effet du change, puis 990 € après conversion. La variation du change s’applique aussi au gain. Les deux mouvements ne s’annulent donc pas.",
-    "Même si vous achetez un fonds en euros à Paris, vérifiez dans quelles monnaies sont libellés ses placements et si le fonds protège votre part contre les variations de change."
+    "Une part de fonds achetée en euros à Paris peut contenir des actions américaines. Vérifiez les devises auxquelles le fonds est exposé et si votre part bénéficie d’une protection contre les variations de change."
   ],
   "couverture-change": [
     "La couverture de change est une technique qui compense tout ou partie des variations d’une monnaie étrangère. Vous pouvez ainsi investir en actions américaines en limitant l’effet du dollar sur votre épargne en euros.",
@@ -271,7 +277,7 @@
   "correlation": [
     "La corrélation mesure à quel point les variations de deux placements vont de pair. Elle vous aide à vérifier si les réunir pourrait atténuer les fluctuations de votre épargne.",
     "📊 Comment lire ce chiffre ?",
-    "Comparez leurs résultats mois par mois, chacun par rapport à sa moyenne. Le coefficient va de −1 pour des écarts parfaitement proportionnels et opposés à +1 pour des écarts parfaitement proportionnels dans le même sens.",
+    "Regardez chaque mois si les deux placements font mieux ou moins bien que leur moyenne respective. Le coefficient va de −1 à +1. À −1, les écarts sont exactement proportionnels et de sens opposé.",
     "Si, chaque mois, le second donne exactement le double du rendement du premier, vous obtenez +1 dès que les rendements varient. Pourtant, le second bouge deux fois plus.",
     "Près de zéro, le lien linéaire est faible. Une chute commune reste possible, surtout si les relations changent en période de crise."
   ],
@@ -298,7 +304,7 @@
     "Vérifiez surtout si le chiffre repose sur les comptes publiés ou sur les prévisions des analystes."
   ],
   "flux-tresorerie": [
-    "Le flux de trésorerie disponible est, dans sa définition courante, l’argent dégagé par l’activité qui reste après les investissements matériels et immatériels. Il aide à juger si une entreprise peut rembourser ses dettes ou verser un dividende sans puiser dans ses réserves.",
+    "Le flux de trésorerie disponible est l’argent qui reste à une entreprise après avoir payé ses dépenses courantes et ses investissements, par exemple de nouvelles machines. Il vous aide à estimer ce qu’elle peut consacrer au remboursement de ses dettes ou aux dividendes.",
     "💰 Où est passé le bénéfice ?",
     "Une entreprise affiche 8 millions d’euros de bénéfice. Si son activité dégage 10 millions de trésorerie et qu’elle en investit 7 dans ses machines, il ne reste que 3 millions disponibles.",
     "Une partie peut encore servir à rembourser des emprunts. Et les sociétés ne calculent pas toutes ce montant de la même façon. Vérifiez le passage du tableau des flux au chiffre annoncé."
