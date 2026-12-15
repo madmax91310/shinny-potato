@@ -11,8 +11,61 @@ export function monitorSegmentPath(digest) {
   return `monitor-segments/${digest.slice(0, 2)}/${digest}.json`
 }
 
-export async function fetchMonitorSegment(url, signal) {
-  const response = await fetch(url, { signal })
+function pause(ms, signal) {
+  return new Promise((resolve, reject) => {
+    signal?.throwIfAborted()
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', abort)
+      resolve()
+    }, ms)
+    function abort() {
+      clearTimeout(timer)
+      reject(signal.reason)
+    }
+    signal?.addEventListener('abort', abort, { once: true })
+  })
+}
+
+// A projection may contain dozens of immutable segments. Limit recovery across
+// the whole projection, and never retry schema or digest failures.
+export function monitorReader(signal, wait = pause) {
+  let remaining = 4
+  let resumeAt = 0
+  return async (url, options = {}) => {
+    for (let attempt = 0; ; attempt++) {
+      signal?.throwIfAborted()
+      const deadline = resumeAt
+      const delay = deadline - Date.now()
+      if (delay > 10000) throw Error('Lecture différée par le fournisseur')
+      if (delay > 0) await wait(delay, signal)
+      if (resumeAt > deadline) throw Error("Nouvelle limitation du fournisseur")
+      signal?.throwIfAborted()
+      const timeout = AbortSignal.timeout(12000)
+      let response
+      try {
+        response = await fetch(url, { ...options, signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
+      } catch (error) {
+        if (signal?.aborted || !(error instanceof TypeError || timeout.aborted)) throw error
+      }
+      if (response?.ok) return response
+      if (response) {
+        const value = response.headers.get('Retry-After')
+        await response.body?.cancel()
+        if (![408,429,500,502,503,504].includes(response.status)) throw Error('HTTP ' + response.status)
+        if (value) {
+          const until = /^\d+$/.test(value) ? Date.now() + Number(value) * 1000 : Date.parse(value)
+          if (!Number.isNaN(until)) resumeAt = Math.max(resumeAt, until)
+        }
+      }
+      if (attempt >= 2 || remaining <= 0 || resumeAt - Date.now() > 10000) throw Error('Moniteur indisponible')
+      remaining--
+      await wait(500 * 2 ** attempt + Math.random() * 250, signal)
+    }
+  }
+}
+
+export async function fetchMonitorSegment(url, signal, read = monitorReader(signal)) {
+  const response = await read(url)
   if (!response.ok || !response.body) throw new Error('Segment du moniteur indisponible')
   const reader = response.body.getReader()
   const chunks = []
