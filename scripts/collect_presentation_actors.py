@@ -149,9 +149,33 @@ def parse(id_, documents, today):
   offers=[offer('projets','Projets Enerfip — convention investisseur','Règles de la plateforme ; taux, émetteur et échéance restent propres à chaque opération.',{'access':f'Minimum fixé par chaque levée, plancher de {fmt(ticket)} € dans la convention.','fees':f'Pas de frais directs ordinaires annoncés, avec exceptions contractuelles : {fmt(wallet)} € possible par virement entrant inférieur à 100 € ; 1 € possible pour un bulletin signé d’au moins 2 500 € non libéré en fin de levée. Frais indirects possibles si une société interposée les supporte ; détail sur demande.','duration':'Échéance du titre indiquée dans les termes et conditions de la levée ; aucune durée commune qualifiée.','income':'Intérêts ou résultat des titres souscrits ; taux et échéancier à lire dans la fiche de l’opération.','exit':'Remboursement dépendant de l’émetteur ; présence d’Enerdeal ne garantit ni acquéreur ni prix de revente.'},['Projet précis : FICI, émetteur, taux, échéance et frais indirects'],[['Plancher plateforme',f'{fmt(ticket)} €'],['Instrument','Selon projet'],['Durée','Selon titre']])]
  elif id_=='hectarea':
   ticket=val(r'Vous pouvez investir à partir de ([\d ]+)€ avec Hectarea',texts[2])
-  a,b=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% au moment de l’investissement',t.replace("l'investissement",'l’investissement')).groups())
-  c,d=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% sur les fermages',t).groups())
-  required(r'sur la plus-value lors du rachat',t)
+  fees_page=t.replace("’","'")
+  revised='revente du terrain, notre commission' in fees_page or 'Hectarea perçoit' in fees_page
+  if revised:
+   def rates(pattern,page=fees_page):
+    matches=re.findall(pattern,page)
+    if len(matches)!=1:raise ValueError('Missing or ambiguous Hectarea fee: '+pattern[:50])
+    return tuple(map(number,matches[0]))
+   spread=r'([\d,.]+) ?% à ([\d,.]+) ?%'
+   a,b=rates(r"commission de "+spread+r" au moment de l'investissement")
+   c,d=rates(r"sur certains projets, nous prenons une commission de "+spread+r" sur les fermages")
+   gain=val(r"À la revente du terrain, notre commission est de ([\d,.]+) % de la plus-value ?, seulement s'il y en a une",fees_page)
+   required(r'payée par le projet et comprise dans le montant collecté',t)
+   required(r'Les loyers annoncés en sont déjà nets',t)
+   required(r'Nous ne prenons aucun frais sur les montants sous gestion',t)
+   if ((a,b)!=rates('Le taux de commission est de '+spread)
+       or (c,d)!=rates('sur certains projets seulement, '+spread+' des fermages')
+       or gain!=val(r"Lors de la revente du terrain, Hectarea perçoit ([\d,.]+) % de la plus-value, seulement s'il y en a une",fees_page)
+       or fees_page.count('de la plus-value')!=2 or 'sur la plus-value lors du rachat' in fees_page):
+    raise ValueError('Conflicting Hectarea commissions')
+   bounded(gain,0,100,'Hectarea resale commission')
+   cutoff,cost=rates(r"offert dès ([\d,.]+) €, ([\d,.]+) € TTC de frais en de-çà",texts[1])
+   if (cutoff,cost)!=rates(r"montant inférieur à ([\d,.]+)€ \(([\d,.]+) € TTC de frais\)",texts[1]) or not 0<cost<cutoff or cost!=round(cost,2):
+    raise ValueError('Conflicting Hectarea withdrawal costs')
+  else:
+   a,b=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% au moment de l’investissement',t.replace("l'investissement",'l’investissement')).groups())
+   c,d=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% sur les fermages',t).groups())
+   required(r'sur la plus-value lors du rachat',t)
   if not 0<=a<=b<=100 or not 0<=c<=d<=100:raise ValueError('Inconsistent Hectarea commissions')
   threshold=val(r'Retrait.*?montant inférieur à ([\d,.]+)€',texts[1])
   required(r'versés systématiquement et mensuellement',texts[1])
@@ -159,6 +183,16 @@ def parse(id_, documents, today):
   offers=[offer('obligations-foncieres','Obligations foncières Hectarea','Offre obligataire dès 100 € ; exclut l’achat direct de terres dès 100 K€.',{'access':f'Obligations dès {fmt(ticket)} € annoncés ; émission et conditions propres au terrain.','fees':f'Structuration initiale : {fmt(a)} à {fmt(b)} %. Commissions de {fmt(c)} à {fmt(d)} % sur les fermages et la plus-value de rachat. Pas de frais sur les montants sous gestion annoncés. Retraits du portefeuille inférieurs à {fmt(threshold)} € : frais possibles, montant non chiffré sur la page.','duration':'Durée de l’obligation et calendrier de rachat propres au projet ; l’exemple de calcul de TRI ne fixe pas une durée commune.','income':'Fermages versés mensuellement sur le portefeuille ; démarrage parfois différé après le financement. Plus-value de rachat éventuelle, non garantie.','exit':'Le retrait des sommes disponibles du portefeuille ne constitue pas une revente des obligations ; conditions de sortie propres au titre.'},['Projet précis : échéance, émetteur, coupon et tarif de petit retrait'],[['Accès annoncé',f'{fmt(ticket)} €'],['Structuration',f'{fmt(a)}–{fmt(b)} %'],['Frais loyers / gain',f'{fmt(c)}–{fmt(d)} %']])]
   offers[0]['fields']['income']['sourceUrl']=urls[1]
   offers[0]['fields']['fees']['sourceUrls']=urls
+  offers[0]['fields']['access']['sourceUrl']=urls[2]
+  if revised:
+   if threshold!=cutoff:raise ValueError('Conflicting Hectarea withdrawal threshold')
+   amount=f'{cost:.2f}'.replace('.',',')
+   offers[0]['fields']['fees']['value']=(
+    f'Structuration initiale payée par le projet et incluse dans la collecte : {fmt(a)} à {fmt(b)} %. '
+    f'Sur certains projets, commission de {fmt(c)} à {fmt(d)} % sur les fermages, déjà déduite des loyers annoncés. '
+    f'À la revente, {fmt(gain)} % de la plus-value uniquement en cas de gain. '
+    f'Pas de frais sur les montants sous gestion. Retrait inférieur à {fmt(cutoff)} € : {amount} € TTC.')
+   offers[0]['highlights'][2]=['Fermages selon projet',f'{fmt(c)}–{fmt(d)} %']
  elif id_=='bricks':
   ticket=val(r'à partir de ([\d ]+) euros')
   required(r'pas de frais d’entrée, ni frais de gestion',t);free=val(r'retraits \((\d+) gratuits par an\)')
@@ -236,7 +270,7 @@ def parse(id_, documents, today):
   for o in offers:
    o['scopeType']='platform'
    o['projectRequirements']=project_requirements[id_]
-   o['missing']=['Montant des frais de petits retraits non publié.'] if id_=='hectarea' else []
+   o['missing']=['Montant des frais de petits retraits non publié.'] if id_=='hectarea' and not revised else []
  if effective and dt.date.fromisoformat(effective)>today:raise ValueError('Future source terms')
  for o in offers:
   for f in o['fields'].values():
@@ -316,6 +350,8 @@ def refresh(previous,adapters,today):
    if record['id']!=id_ or record['checkedAt']!=today.isoformat() or not record['offers']:raise ValueError('Wrong actor or collection date')
    if len(record['offers'])!=len({o['id'] for o in record['offers']}):raise ValueError('Duplicate offer identities')
    old=previous.get(id_,{})
+   if id_=='hectarea' and old.get('offers') and not old['offers'][0]['missing'] and record['offers'][0]['missing']:
+    raise ValueError('Hectarea withdrawal evidence lost')
    if record['checkedAt']<old.get('checkedAt',''):raise ValueError('Regressing collection date')
    old_offers={o['id']:o for o in old.get('offers',[])};new={o['id']:o for o in record['offers']}
    if not old_offers.keys()<=new.keys():raise ValueError('Qualified offer disappeared')

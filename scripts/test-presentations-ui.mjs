@@ -19,8 +19,8 @@ try {
     if (record.selectedOffer.scopeType === 'platform') {
       await page.getByRole('heading',{name:'Fonctionnement de la plateforme',exact:true}).waitFor()
       await page.getByRole('heading',{name:'Conditions propres à chaque projet',exact:true}).waitFor()
-      assert.equal(await page.getByRole('heading',{name:'Informations à compléter',exact:true}).count(),record.id === 'hectarea' ? 1 : 0)
-      if (record.id === 'hectarea') await page.getByText('Montant des frais de petits retraits non publié.',{exact:true}).waitFor()
+      assert.equal(await page.getByRole('heading',{name:'Informations à compléter',exact:true}).count(),0)
+      if (record.id === 'hectarea') await page.locator('.scpi-evidence').getByText(/1,20 € TTC/).waitFor()
     }
     await page.getByRole('tab',{name:'Texte',exact:true}).click()
     assert.equal(await page.locator('#actor-draft').inputValue(),buildActorTweet(record))

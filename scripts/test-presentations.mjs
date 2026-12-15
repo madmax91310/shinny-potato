@@ -45,7 +45,9 @@ const {DATA_CATALOG}=await import('../src/data/catalog.js')
 const {buildReview}=await import('../src/pages/data-review/lib.js')
 const review=buildReview('2026-10-09')
 assert.equal(DATA_CATALOG.filter(record=>record.type==='actor').length,11)
-assert.equal(review.items.filter(item=>item.id.startsWith('qualification:actor:')).length,10)
+assert.deepEqual(review.items.filter(item=>item.id.startsWith('qualification:actor:'))
+  .map(item=>item.id.split(':')[2]).sort(),
+  ['anaxago','anaxago','bacchus','france-valley','france-valley','france-valley','fundora','fundora','mymarguerit'])
 assert.equal(review.items.filter(item=>item.id.startsWith('qualification:insurance:')).length,1)
 
 const anaxago=byId('anaxago'), partB=applyActorOffer(anaxago,'axclimat-i-b')
@@ -84,7 +86,13 @@ for (const id of ['bricks','enerfip','hectarea','matis']) {
   assert.equal(offer.scopeType,'platform')
   assert(buildActorTweet(record).includes('Fiche générale'))
   assert(offer.projectRequirements.length > 0)
-  assert.equal(Boolean(offer.missing.length),id === 'hectarea')
+  assert.equal(offer.missing.length,0)
+  if (id === 'hectarea') {
+    const text=buildActorTweet(record)
+    for (const clause of ['sur les fermages','de la plus-value uniquement en cas de gain','1,20 € TTC']) assert(text.includes(clause))
+    assert(!text.includes('et la plus-value de rachat'))
+    assert.equal(record.highlights[2][0],'Fermages selon projet')
+  }
   const catalog=DATA_CATALOG.find(row=>row.id === `actor:${id}`)
   assert(catalog.fields.some(row=>row.label?.includes('Conditions variables') || row.name?.includes('Conditions variables')))
 }

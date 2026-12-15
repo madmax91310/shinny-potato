@@ -704,20 +704,20 @@
   },
   "hectarea": {
     "id": "hectarea",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-15",
     "verification": "public-terms",
     "sources": [
       {
         "url": "https://www.hectarea.io/aide/fonctionnement",
-        "sha256": "a9f06eafda9717d3963c9c6c27c3bd067cb50c2e29aeee6fd6c0286e5b1f3522"
+        "sha256": "1fa5359ac3a4655ffc61ced1aef59c9435815770be4a4b6f4af4b23816b2c768"
       },
       {
         "url": "https://www.hectarea.io/aide/portefeuille",
-        "sha256": "ffffd0bc61d8526416ecadd57270b3f4f150094d4647d823a919d368341954a6"
+        "sha256": "2ee0c8e0370cbc46efd06728d6edc4b51b5c8f3e0158c815521561894bb5c464"
       },
       {
         "url": "https://www.hectarea.io/aide/investir",
-        "sha256": "cd9d7f9a72999d35c155f05335060a3e9841607c343be57f68879a8acbaa7cb4"
+        "sha256": "548c00b8dda5874804c717f333016c6ed9dd8a9758af693c8555a1da0289a20e"
       }
     ],
     "offers": [
@@ -729,47 +729,45 @@
           "access": {
             "label": "Accès",
             "value": "Obligations dès 100 € annoncés ; émission et conditions propres au terrain.",
-            "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
-            "checkedAt": "2026-12-14",
+            "sourceUrl": "https://www.hectarea.io/aide/investir",
+            "checkedAt": "2026-12-15",
             "effectiveAt": "2026-07-22"
           },
           "fees": {
             "label": "Frais publiés",
-            "value": "Structuration initiale : 8 à 10 %. Commissions de 8 à 12 % sur les fermages et la plus-value de rachat. Pas de frais sur les montants sous gestion annoncés. Retraits du portefeuille inférieurs à 50 € : frais possibles, montant non chiffré sur la page.",
+            "value": "Structuration initiale payée par le projet et incluse dans la collecte : 8 à 10 %. Sur certains projets, commission de 5 à 12 % sur les fermages, déjà déduite des loyers annoncés. À la revente, 10 % de la plus-value uniquement en cas de gain. Pas de frais sur les montants sous gestion. Retrait inférieur à 50 € : 1,20 € TTC.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
             "sourceUrls": [
               "https://www.hectarea.io/aide/fonctionnement",
               "https://www.hectarea.io/aide/portefeuille",
               "https://www.hectarea.io/aide/investir"
             ],
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-15",
             "effectiveAt": "2026-07-22"
           },
           "duration": {
             "label": "Durée",
             "value": "Durée de l’obligation et calendrier de rachat propres au projet ; l’exemple de calcul de TRI ne fixe pas une durée commune.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-15",
             "effectiveAt": "2026-07-22"
           },
           "income": {
             "label": "Revenus",
             "value": "Fermages versés mensuellement sur le portefeuille ; démarrage parfois différé après le financement. Plus-value de rachat éventuelle, non garantie.",
             "sourceUrl": "https://www.hectarea.io/aide/portefeuille",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-15",
             "effectiveAt": "2026-07-22"
           },
           "exit": {
             "label": "Sortie",
             "value": "Le retrait des sommes disponibles du portefeuille ne constitue pas une revente des obligations ; conditions de sortie propres au titre.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-15",
             "effectiveAt": "2026-07-22"
           }
         },
-        "missing": [
-          "Montant des frais de petits retraits non publié."
-        ],
+        "missing": [],
         "highlights": [
           [
             "Accès annoncé",
@@ -780,8 +778,8 @@
             "8–10 %"
           ],
           [
-            "Frais loyers / gain",
-            "8–12 %"
+            "Fermages selon projet",
+            "5–12 %"
           ]
         ],
         "warnings": [],
@@ -1015,7 +1013,7 @@
     "activity": {
       "status": "ceased",
       "judgmentAt": "2026-10-12",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-15",
       "sourceUrl": "https://www.tudigo.com/frais-investissement",
       "sha256": "c1934dc6cc00ad3c4ffd8c790c81bd5c4cf6445698397d8755422ad01d4e2061",
       "sources": [
@@ -1029,9 +1027,9 @@
         }
       ],
       "runoffAccess": "open",
-      "runoffAccessCheckedAt": "2026-12-14",
+      "runoffAccessCheckedAt": "2026-12-15",
       "runoffDataMigration": "in-progress",
-      "runoffMigrationCheckedAt": "2026-12-14",
+      "runoffMigrationCheckedAt": "2026-12-15",
       "notice": "La plateforme annonce sa cessation d’activité et une liquidation judiciaire par jugement du tribunal de commerce de Bordeaux. Run Off, solution de gestion extinctive opérée par Capsens, assure la gestion annoncée par cet avis. L’avis indique que les accès à Run Off sont désormais ouverts. La migration des données reste en cours et certaines informations peuvent manquer. Cet avis ne démontre ni la récupération ni les résultats des investissements."
     }
   },
