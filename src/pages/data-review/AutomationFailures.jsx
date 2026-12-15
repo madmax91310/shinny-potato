@@ -29,15 +29,17 @@ export default function AutomationFailures({review}) {
       controller?.abort()
       controller = new AbortController()
       const request = controller
-      const timeout = setTimeout(() => request.abort(), 12000)
+      const timeout = setTimeout(() => request.abort(), 45000)
       try {
-        const response = await fetch(AUTOMATION_STATUS_URL, {cache: 'no-store', signal: request.signal})
+        const { monitorReader, fetchMonitorSegment } = await import('../../lib/monitor-segments.js')
+        const read = monitorReader(request.signal)
+        const response = await read(AUTOMATION_STATUS_URL, {cache: 'no-store'})
         if (!response.ok) throw new Error('Statut indisponible')
-        const status = await decodeMonitorStorage(await response.json(), { url: AUTOMATION_STATUS_URL, signal: request.signal })
+        const status = await decodeMonitorStorage(await response.json(), path => fetchMonitorSegment(new URL(path, AUTOMATION_STATUS_URL), request.signal, read))
         const rows = automationOverview(status)
         const next = automationFailures(status)
         if (active && controller === request) { setFullStatus(status); setAlerts(next); setOverview(rows); setMonitor(status.monitoring ?? null); setUnavailable(false) }
-      } catch { if (active && controller === request) setUnavailable(true) }
+      } catch { request.abort(); if (active && controller === request) setUnavailable(true) }
       finally { clearTimeout(timeout) }
     }
     async function checkMonitor(){try{const error=await fetchMonitorExecutionHealth({signal:AbortSignal.timeout(12000)});if(active)setMonitorExecutionError(error)}catch{if(active)setMonitorExecutionError('Contrôle indépendant du moniteur indisponible ; son bon fonctionnement reste à démontrer.')}}
