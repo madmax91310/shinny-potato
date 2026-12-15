@@ -101,4 +101,34 @@ assert.match(
   /10 000 €.*5 000 €.*50 %.*2 500 €.*100 %.*25 %.*maximal.*50 %.*rien ne garantit/s,
 )
 assert.match(getFicheLexiqueText('per-boursier'), /ratio cours.bénéfice.*plan d’épargne retraite/s)
+
+
+for (const [id, topic] of Object.entries({
+  pea: 'plan d’épargne en actions',
+  cto: 'compte-titres ordinaire',
+  'assurance-vie': 'contrat d’épargne',
+  per: 'plan d’épargne retraite',
+  'livret-a': 'compte d’épargne',
+  ldds: 'livret de développement durable et solidaire',
+  'pee-perco': 'épargne salariale',
+  etf: 'Exchange Traded Fund',
+})) {
+  const introduction = getFicheLexiqueSections(id).find(({ contenu }) => contenu.includes('.'))
+  assert(introduction.contenu.split('.')[0].includes(topic), id)
+}
+assert.match(av, /fonds en euros.*unités de compte.*arbitrage.*abattement/is)
+assert.match(av, /5 000 € sur un fonds.*3 000 € sur un ETF.*2 000 € en parts/s)
+for (const missing of [null, undefined, NaN, Infinity]) {
+  assert.deepEqual(publications(R, { rate: missing })['livret-a'], [])
+  for (const [id, key] of Object.entries({
+    pea: 'peaSocial',
+    'assurance-vie': 'avLowerIncome',
+    ldds: 'lddsCeiling',
+    per: 'perTotal',
+    lmnp: 'lmnpAllowance',
+  })) {
+    assert.deepEqual(publications({ ...R, [key]: missing })[id], [], key)
+  }
+}
+assert(publications({ ...R, peaSocial: 20 }).pea.join(' ').includes('14 000,00 €'))
 console.log(ids.length, 'publications, sources et variations vérifiées')
