@@ -1,4 +1,4 @@
-import { validBudget } from './lib.js'
+import { validBudget } from './validation.js'
 import { validPublicationDate } from './publication.js'
 import { budgetFinancialReference } from './completion.js'
 

@@ -26,6 +26,11 @@ for (const [key, chunk] of toolChunks) {
 // Collected data grows every month without any code change. Size limits therefore apply to
 // code; data bytes are reported, never budgeted (data-bytes-plugin.mjs splits the two).
 const sizes = JSON.parse(await readFile('dist/.vite/data-bytes.json', 'utf8'))
+const catalog = Object.keys(sizes).filter(file => sizes[file].budgetCatalog)
+assert(catalog.length, 'Budget catalogue missing from the module report')
+for (const file of catalog) {
+  assert(!initialFiles.has(file) && !homeFiles.has(file), 'Budget catalogue loaded before use: ' + file)
+}
 const share = file => {
   const { code = 0, data = 0 } = sizes[file] ?? {}
   return code + data ? code / (code + data) : 1
