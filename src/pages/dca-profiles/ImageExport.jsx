@@ -36,7 +36,7 @@ function Coverage({axis,exposure}){
   {issue&&<p role="status">{title} · PNG indisponible · {issue}</p>}
   <details><summary>{title} · {pct(v.coverage)} ventilés sur {pct(v.eligible)} éligibles</summary>
    <p>Portefeuille {pct(exposure.total)} · hors périmètre {pct(exposure.neutralWeight)} · écart {pct(v.portfolioMissing)}</p>
-   {v.excludedAssets.map((x,i)=><p key={i}>{x.name} · {pct(x.weight)} hors périmètre</p>)}
+   {v.excludedAssets.map((x,i)=><p key={i}>{x.name} · {pct(x.weight)} hors périmètre {x.asOf}</p>)}
    {v.omitted.map((x,i)=><p key={i}>{x.label||x.asset} · {x.asOf} · {pct(x.weight)} · {x.reason}</p>)}
    {v.group?.observations.map(x=><p key={x.asset}>
     <a href={x.sourceUrl} target="_blank" rel="noreferrer">{x.label||x.asset} · {x.asOf}</a> · {pct(x.weight)} · {x.method}

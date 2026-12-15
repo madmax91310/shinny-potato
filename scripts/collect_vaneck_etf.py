@@ -36,7 +36,7 @@ FRENCH_LABELS = {
 }
 
 FRENCH_COUNTRIES = {
-    'France': 'France', 'Canada': 'Canada', 'Portugal': 'Portugal', 'Inde': 'India', 'Afrique du Sud': 'South Africa', 'Allemagne': 'Germany', 'Australie': 'Australia',
+    'Mexico': 'Mexico', 'France': 'France', 'Canada': 'Canada', 'Portugal': 'Portugal', 'Inde': 'India', 'Afrique du Sud': 'South Africa', 'Allemagne': 'Germany', 'Australie': 'Australia',
     'Autre/Espèces': 'Other/Cash', 'Brésil': 'Brazil', 'Chine': 'China',
     'Corée du Sud': 'South Korea', 'Espagne': 'Spain', 'États-Unis': 'United States',
     'Finlande': 'Finland', 'Israël': 'Israel', 'Italie': 'Italy', 'Japon': 'Japan',
@@ -103,6 +103,33 @@ def parse_calendar_performance(text,share,now):
     return None,{}
 
 
+def aligned_country(body, percentage):
+    """Resolve a footer collision on the same PDF page, never from a weight lookup."""
+    import xml.etree.ElementTree as ET
+    result = subprocess.run(['pdftotext', '-bbox', '-', '-'], input=body,
+                            capture_output=True, timeout=20, check=True)
+    if len(result.stdout) > 4000000:
+        reject('Unexpected VanEck document size')
+    words = [(float(w.get('xMin')), float(w.get('yMin')), float(w.get('yMax')), w.text or '')
+             for w in ET.fromstring(result.stdout).find('.//{*}page').iterfind('.//{*}word')]
+    headers = [y for x, y, _, text in words if x < 150 and text == 'pays']
+    if len(headers) != 1:
+        reject('Ambiguous VanEck country header')
+    matches = []
+    for x, y, bottom, value in words:
+        if not (150 <= x < 190 and y > headers[0] and value.replace(',', '.') == percentage + '%'):
+            continue
+        # The glossary and final country can occupy the same vertical band.
+        # Only the table text shares BOTH font bounds with its percentage.
+        cells = sorted((left, text) for left, top, end, text in words
+                       if left < 150 and abs(top-y) < .05 and abs(end-bottom) < .05)
+        if cells and cells[0][0] < 25:
+            matches.append(' '.join(t for _, t in cells))
+    if len(matches) != 1 or matches[0] not in FRENCH_COUNTRIES:
+        reject('Ambiguous VanEck country row')
+    return matches[0]
+
+
 def parse_document(body,share,now):
     text=pdf_text(body)
     french = french_document(text)
@@ -146,6 +173,8 @@ def parse_document(body,share,now):
             m=re.match(r'\s*([^\d%]+?)\s{2,}(\d+\.\d+)%\s*$',line)
             if m:
                 label = m[1].strip()
+                if french and label == 'Pour':
+                    label = aligned_country(body, m[2])
                 # Reject clipped words and text from a neighbouring column.
                 if (french and label not in FRENCH_COUNTRIES) or re.search(r'  |^Pour\b|^For\b', label, re.I):
                     reject('Unknown VanEck country or displaced column: ' + label)

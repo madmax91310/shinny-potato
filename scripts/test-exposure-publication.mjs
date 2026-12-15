@@ -51,3 +51,9 @@ for(const p of [thomas,...ALL_PROFILES.map(x=>prepareProfile(x))]){
 }
 for(const r of Object.values(references))assert(!r.countries?.rows.some(x=>/^pour$/i.test(x.name)))
 console.log('Publication DCA · rapprochement signé, refus indépendants, conservation et invariance des versements')
+const parent={asOf:'2026-09-30',method:'Same-date complete parent fund-NAV positions',weightPct:20.3,sourceUrl}
+const assetAllocation={asOf:'2026-10-31',sourceUrl,basis:'fund',rows:[{name:'Actions',weightPct:19.62},{name:'Obligations',weightPct:80.37},{name:'Liquidités',weightPct:.01}]}
+const expired=check({},{equitySleeve:parent,assetAllocation})
+assert.equal(expired.coverage,0)
+assert(Math.abs(exposureView(expired).portfolioMissing-19.62)<1e-9)
+assert.equal(check({},{equitySleeve:parent}).neutralWeight,0)

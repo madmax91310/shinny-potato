@@ -18,6 +18,21 @@ CONFIG = json.loads((ROOT/'scripts/additional-etf-sources.json').read_text())['i
 
 
 class FieldCompletion(unittest.TestCase):
+    def test_country_footer_collision(self):
+        from collect_vaneck_etf import aligned_country
+        from types import SimpleNamespace
+        for value in ('0,17', '3,19'):
+            xml = f"""<doc><page>
+              <word xMin="89" yMin="691" yMax="701">pays</word>
+              <word xMin="11" yMin="812.36" yMax="818.90">Pour</word>
+              <word xMin="11" yMin="811.51" yMax="819.14">Singapour</word>
+              <word xMin="164" yMin="811.51" yMax="819.14">{value}%</word>
+            </page></doc>"""
+            with patch('subprocess.run', return_value=SimpleNamespace(stdout=xml.encode())):
+                self.assertEqual(aligned_country(b'pdf', value.replace(',', '.')), 'Singapour')
+                with self.assertRaises(ValueError):
+                    aligned_country(b'pdf', '6.00')
+
     def test_vaneck_disconnected_transport_tries_only_sanctioned_same_document(self):
         import http.client
         from collect_vaneck_etf import download_document
@@ -81,7 +96,11 @@ class FieldCompletion(unittest.TestCase):
             original = pages[(0,185)]
             for value in ('3,19', '0,17'):
                 pages[(0,185)] = original.replace('France    45,70%', 'France    42,51%\nPour    ' + value + '%')
-                with self.assertRaisesRegex(ValueError, 'VanEck country'):
+                with patch('collect_vaneck_etf.aligned_country', return_value='Singapour'):
+                    if value == '3,19':
+                        result = parse_document(b'%PDF-fixture', share, now)
+                        self.assertEqual(result['countries']['rows'][2], {'name':'Singapore','weightPct':3.19})
+                with patch('collect_vaneck_etf.aligned_country', side_effect=ValueError('Ambiguous VanEck country row')), self.assertRaisesRegex(ValueError, 'VanEck country'):
                     parse_document(b'%PDF-fixture', share, now)
             pages[(0,185)] = original.replace('France', 'Singapour')
             self.assertEqual(parse_document(b'%PDF-fixture', share, now)['countries']['rows'][1]['name'], 'Singapore')

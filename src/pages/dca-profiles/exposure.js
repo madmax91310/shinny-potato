@@ -14,6 +14,18 @@ function stamp(date){
  const n=Date.parse(date+'T00:00:00Z')
  return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===date?n:NaN
 }
+// A recent, independently observed asset allocation can describe the scope
+// even when the exact underlying book has expired. Never infer its contents.
+function currentSleeve(r,today){
+ const sleeve=r.equitySleeve
+ if(!sleeve.method?.startsWith('Same-date complete parent fund-NAV')||(today-stamp(sleeve.asOf))/day<=75)return sleeve
+ const a=r.assetAllocation
+ const age=(today-stamp(a?.asOf))/day
+ if(!Number.isFinite(age)||age<0||age>75||a.basis!=='fund'||!a.sourceUrl||!Array.isArray(a.rows)||
+    a.rows.length!==3||!['Actions','Obligations','Liquidités'].every(name=>a.rows.some(x=>x?.name===name))||
+    a.rows.some(x=>!Number.isFinite(x.weightPct)||x.weightPct<0)||Math.abs(a.rows.reduce((s,x)=>s+x.weightPct,0)-100)>1e-8)return {}
+ return {...a,weightPct:a.rows.find(x=>x.name==='Actions').weightPct,scopeOnly:true}
+}
 // Approximation from recent compatible observations; each source keeps its actual date.
 // This is intentionally local to DCA, not a relaxation of historical comparison rules.
 export function dcaExposure(lines,references,field,now=new Date(),{synthesis=false}={}){
@@ -24,8 +36,13 @@ export function dcaExposure(lines,references,field,now=new Date(),{synthesis=fal
   if(outside){neutralRows.push({name:outside,weight:l.weight});continue}
   const r=isManualLine(l)?undefined:references[l.asset],o=r?.[field]
   if(r?.equitySleeve&&l.isin===r.isin){
-   const sleeve=r.equitySleeve,age=(today-stamp(sleeve.asOf))/day
+   const sleeve=currentSleeve(r,today),age=(today-stamp(sleeve.asOf))/day
    if(Number.isFinite(age)&&age>=0&&age<=EXPOSURE_MAX_AGE_DAYS&&sleeve.sourceUrl&&Number.isFinite(sleeve.weightPct)&&sleeve.weightPct>=0&&sleeve.weightPct<=100){
+    if(sleeve.scopeOnly){
+     for(const row of sleeve.rows.filter(x=>x.name!=='Actions'))neutralRows.push({name:row.name+' · '+(l.label||r.name),weight:l.weight*row.weightPct/100,asOf:sleeve.asOf,sourceUrl:sleeve.sourceUrl})
+     excluded.push({asset:l.asset,label:l.label,weight:l.weight*sleeve.weightPct/100,asOf:r.equitySleeve.asOf,reason:'Positions des fonds sous-jacents trop anciennes'})
+     continue
+    }
     neutralRows.push({name:'Obligations et liquidités · '+(l.label||r.name),weight:l.weight*(100-sleeve.weightPct)/100})
     l={...l,weight:l.weight*sleeve.weightPct/100}
    }else{excluded.push({asset:l.asset,label:l.label,weight:l.weight,reason:'Allocation actions trop ancienne ou non qualifiée'});continue}
