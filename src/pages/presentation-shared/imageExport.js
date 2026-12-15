@@ -167,7 +167,7 @@ export async function renderPresentationImage(record,kind) {
   }
   ctx.textAlign='left'
   fittedText(ctx,model.qualifier,80,insurance?793:875,1440,insurance?38:30,28,'#bed0dc',400,SANS,insurance?3:2)
-  text(ctx,model.compactFooter,80,952,1180,insurance?34:28,'#bed0dc')
+  text(ctx,model.compactFooter,80,insurance?940:952,1180,insurance?34:28,'#bed0dc')
   ctx.textAlign='right';font(ctx,24,400,SERIF);ctx.fillStyle='#e1edf3';ctx.fillText('Épargnant Libre',1520,952)
   return canvas
 }

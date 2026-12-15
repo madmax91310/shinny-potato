@@ -87,7 +87,7 @@ try {
   }
   if(id===10){
     const first=last(/^Fonds euros/),next=last(/^Gestion des UC :/)
-    assert(first[3]>=36 && next[2]-first[2]>first[3] && next[2]+next[3]<952)
+    assert(first[3]>=36 && next[2]-first[2]>first[3] && next[2]+next[3]<940)
   }
   if(id===12){
     const date=last(/^\d{2}\/\d{2}\/\d{4}$/)
