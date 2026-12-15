@@ -49,17 +49,7 @@ export function buildTweetText(family, perfValues = {}) {
     if (facts?.targetConstituents) return `${detailedLabels ? rows[i].label : index.name} : ${facts.targetConstituents.toLocaleString('fr-FR')} sociétés visées`
     return `${index.name} : ${index.indexFacts ? 'nombre de titres non documenté' : 'exposition à un seul actif'}`
   }).join('\n')
-  const names = family.indices.map(index => index.indexFacts?.index ?? index.name)
-  const openings = {
-    'dividendes-pea': '🇪🇺 Avant d’acheter un ETF Dividend Aristocrats sur votre PEA, vérifiez les pays couverts',
-    'or-argent': '🪙 Si vous hésitez entre l’or et l’argent, comparez la place que chaque métal peut prendre dans votre portefeuille',
-    crypto: 'Si vous investissez dans le Bitcoin ou l’Ethereum sur votre CTO, comparez aussi les produits cotés',
-    'immobilier-infrastructures': '🏗️ Si vous hésitez entre immobilier coté et infrastructures, regardez ce que vous achetez dans chaque cas',
-  }
-  const opening = family.pairPositions && !openings[family.id]
-    ? `${names[0]} ou ${names[1]} : si vous hésitez, comparez leur composition`
-    : openings[family.id] ?? editorial.hook
-  return [opening, ...(family.id === 'dividendes-pea' ? [editorial.hook] : []), editorial.intro, exposures,
+  return [editorial.hook, editorial.intro, exposures,
     `📊 Pour situer la taille de chaque panier :\n\n${size}`,
     editorial.insight,
     editorial.fundTransition,

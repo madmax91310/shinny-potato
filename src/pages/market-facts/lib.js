@@ -8,7 +8,7 @@ export function buildTweetText(fact) {
   // L’habillage est local à cette page. Les mesures restent calculées à chaque génération.
   const copy = fact.kind === 'measured-reference' ? monthlyCopy[fact.id] : undefined;
   const lines = [
-    ...(copy ? [`📉 Si vous suivez ${fact.indices[0]}, regardez la baisse entre le sommet et le creux 👇`, "", copy.intro, ""] : []),
+    ...(copy ? [copy.intro, ""] : []),
     fact.hook,
     "",
     // Élision locale des mois, sans modifier la série ni sa notice partagée.

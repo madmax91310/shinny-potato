@@ -1,4 +1,3 @@
-import { withOpening } from '../../lib/x-opening.js'
 import { investmentHistory } from './currency.js'
 import { ASSETS, MONTHS_FULL } from '../../data/calculator-history.js'
 import { fmtEUR, fmtPct, pct, monthsBetween, difference } from './lib.js'
@@ -71,5 +70,5 @@ export function buildComparisonTweet(comparison) {
   lines.push(...notes)
   for (const credit of new Set(sides.map(side => side.asset.sourceCredit).filter(Boolean))) lines.push('', 'Source : ' + credit)
   lines.push('', 'Simulation historique, capital non garanti.')
-  return withOpening(lines.join('\n'), '⚖️ Si vous hésitez entre ces deux placements, comparez les résultats sur la même période 👇')
+  return lines.join('\n')
 }

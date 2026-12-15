@@ -235,7 +235,6 @@ export function buildActorTweet(record) {
     `Avis officiel contrôlé le ${record.activity.checkedAt.split('-').reverse().join('/')} : ${record.activity.sourceUrl}`,
   ].join('\n\n')
   return [
-    `📄 Si vous envisagez d’investir avec ${record.name}, regardez les frais et les conditions de sortie 👇`,
     `${record.intro} 👇`,
     offer?.scopeType === 'platform' ? `📄 Fiche générale : ${record.name}. Conditions selon le projet et ses documents.` : `📄 L’offre présentée : ${record.offer}.`,
     offer?.availability?.status === 'closed' ? `📌 Souscriptions clôturées le ${offer.availability.asOf.split('-').reverse().join('/')}.` : '',

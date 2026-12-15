@@ -466,12 +466,7 @@ export function renderTweetText(portfolio) {
   const weights = displayWeights(rows);
   const shown = rows.map(r=>({...r,pct:weights.get(r)}));
   const { hook, transition, remark } = portfolioPostEditorial(portfolio, shown, perf, annualized, rows);
-  const opening = rows.length === 1
-    ? '🔎 Si vous envisagez de tout placer sur un seul support, regardez ses résultats année par année 👇'
-    : portfolio.mode === 'preset'
-      ? '🧭 Avant de suivre ce modèle, regardez comment votre argent serait réparti 👇'
-      : '⚖️ Si vous composez votre portefeuille, regardez le rôle de chaque placement dans cet exemple 👇'
-  const blocks = [opening, hook,profileNote({...portfolio,selection:rows})];
+  const blocks = [hook,profileNote({...portfolio,selection:rows})];
   if (rows.length) {
     blocks.push(transition, shown.map(row =>
       `${row.emoji} ${postWeight(row.pct)} ${portfolioPostName(row)}${row.isin && rows.some(r=>r.id!==row.id && portfolioPostName(r)===portfolioPostName(row))?' · '+row.isin:''}\n${portfolioPostRole(row, rows)}`

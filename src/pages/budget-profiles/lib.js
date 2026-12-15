@@ -217,9 +217,7 @@ export function buildBudgetText(profile) {
         budgetFinancialReference(current) === budgetFinancialReference(profile))
       return publications[profile.id]
   }
-  const ledger = buildBudgetLedger(profile)
-  if (profile.kind === "participant") return ledger
-  return `💶 Si vous faites vos comptes, comparez vos principaux postes de dépenses avec ceux de ce budget 👇\n\n${ledger}`
+  return buildBudgetLedger(profile)
 }
 
 // Detailed reconstruction for financial reviews, manual records and new profiles.

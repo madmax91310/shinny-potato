@@ -14,7 +14,7 @@ const topics = {
  'world-energie-propre-ou-allworld-infrastructure': ['World avec énergies propres ou All-World avec infrastructures', 'Tu choisirais les énergies propres à côté du World ou les infrastructures à côté de l’All-World ?'],
 }
 
-export function duelEditorial(duel, forTweet = false) {
+export function duelEditorial(duel) {
  const {a,b,years}=duel
  const gap=Math.abs(b.final-a.final)
  const same=Math.abs(b.final-a.final)<.5
@@ -34,11 +34,7 @@ export function duelEditorial(duel, forTweet = false) {
   : portfolio.assets.map(allocation).join(' et ')
  const sameBase=a.assets.length>1 && b.assets.length>1 && a.assets[0].role==='base' && b.assets[0].role==='base' && a.assets[0].id===b.assets[0].id && a.assets[0].pct===b.assets[0].pct
  const extra=portfolio=>portfolio.assets.slice(1).map(allocation).join(' et ')
- const hookQuestion=forTweet
-  ? sameBase
-    ? `Si vous gardez ${allocation(a.assets[0])}, comparez le résultat avec ${extra(a)} ou ${extra(b)} pour un placement de 10 000 €`
-    : `Si vous avez 10 000 € à investir, comparez ces deux répartitions du capital`
-  : sameBase
+ const hookQuestion=sameBase
   ? `Avec 10 000 € investis et ${allocation(a.assets[0])} dans les deux cas, aurais-tu gagné davantage avec ${extra(a)} ou ${extra(b)} ?`
   : `Avec 10 000 € investis, lequel de ces portefeuilles t’aurait rapporté le plus : ${describe(a)} ou ${describe(b)} ?`
  const hook=`${hookQuestion}\n\nVoici la comparaison entre début ${years[0]} et fin ${years.at(-1)}, sans versement supplémentaire 👇`

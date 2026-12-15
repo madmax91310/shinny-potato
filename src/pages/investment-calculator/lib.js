@@ -1,4 +1,3 @@
-import { withOpening } from '../../lib/x-opening.js'
 import { requireHistoryWindow } from '../../data/history-window-quality.js'
 import { LIVRET_A, INFLATION } from '../../data/history-parameters.js'
 import { investmentHistory } from './currency.js'
@@ -120,7 +119,7 @@ export function buildTweetText(state, d) {
   const amount = money(d.amount), total = money(r.totalInvested), final = money(r.finalValue)
   const start = month(startYm), end = month(endYm)
   const since = (/^[ao]/.test(start) ? 'd’' : 'de ') + start
-  if (isCustom) return withOpening(`Avec les deux prix saisis, vos ${total} seraient devenus ${final}.\n\n${state.customLabel || 'Placement personnalisé'} · ${start} → ${end}\n\nSimulation sans historique de marché, hors frais et fiscalité.`, '🧮 Comparez vos prix d’achat et de vente 👇')
+  if (isCustom) return `Avec les deux prix saisis, vos ${total} seraient devenus ${final}.\n\n${state.customLabel || 'Placement personnalisé'} · ${start} → ${end}\n\nSimulation sans historique de marché, hors frais et fiscalité.`
 
   const gain = r.finalValue - r.totalInvested
   const monthly = d.effectiveMode === 'dca'
@@ -197,8 +196,5 @@ export function buildTweetText(state, d) {
   if (!monthly && !state.overridePriceRaw) timing = `Un seul versement ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
   if (early >= 0) timing = `${count} versements en fin de mois.`
   lines.push([timing, publicationNote(asset, state.assetId, livretA && monthly)].filter(Boolean).join(' '))
-  const opening = monthly
-    ? '📅 Si vous investissez chaque mois, regardez comment vos versements auraient évolué 👇'
-    : '💶 Si vous envisagez d’investir en une fois, voici ce qu’aurait donné ce placement 👇'
-  return withOpening(lines.join('\n\n'), opening)
+  return lines.join('\n\n')
 }

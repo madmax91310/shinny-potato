@@ -1,4 +1,3 @@
-import { withOpening } from '../../lib/x-opening.js'
 import {requireAnniversaryPriceComparison,anniversaryPriceComparisonIssue} from '../../data/anniversary-price-quality.js'
 import { instrumentSearchText } from '../../data/asset-selection.js'
 import { anniversaryReferenceDate } from '../../lib/anniversary-reference.js'
@@ -355,32 +354,8 @@ function dePhrase(tweetPhrase) {
   return "de " + tweetPhrase;
 }
 
-const dilemmaOpenings = {
-  'credit-vs-investir': 'Si vous avez un crédit en cours, comparez un remboursement anticipé et un investissement',
-  'securite-vs-rendement': 'Si vous mettez de l’argent de côté, comparez sécurité et rendement',
-  'court-vs-long-terme': 'Avant de placer votre épargne, regardez quand vous en aurez besoin',
-  'simplicite-vs-optimisation': 'Si vous voulez simplifier vos placements, comparez ces deux stratégies',
-  'liquidite-vs-blocage': 'Si vous envisagez de bloquer votre épargne, pesez ces deux options',
-  'diversification-vs-conviction': 'Si vous croyez beaucoup à un placement, regardez le risque que vous prenez en le privilégiant',
-  'pea-vs-cto': 'Si vous hésitez entre un PEA et un compte-titres, comparez ces deux possibilités',
-  'immobilier-vs-bourse': 'Si vous hésitez entre la pierre et la Bourse, regardez ce que chaque choix implique',
-  'crypto-vs-traditionnel': 'Avant de consacrer une partie de votre épargne aux cryptos, comparez ces deux options',
-  'dca-vs-lumpsum': 'Si vous avez une somme à placer, comparez un achat immédiat et des versements étalés',
-  'gestion-pilotee-vs-libre': 'Si vous hésitez à déléguer la gestion de votre épargne, regardez ce que ça change',
-  'scpi-frais-entree-vs-sans-frais': 'Avant d’acheter des parts de SCPI, comparez les frais dans ces deux cas',
-  'value-vs-croissance': 'Si vous sélectionnez vos actions, comparez ces deux façons de les choisir',
-  'residence-principale-vs-locatif': 'Si vous envisagez d’acheter un logement, comparez les options pour y vivre ou le louer',
-  'un-seul-courtier-vs-plusieurs': 'Si vous investissez en Bourse, comparez les avantages d’avoir un ou plusieurs courtiers',
-  'dividendes-vs-capitalisation': 'Si vous investissez pour toucher des dividendes, regardez aussi l’option de les réinvestir',
-  'rembourser-pret-etudes-vs-investir': 'Si vous remboursez un prêt étudiant, comparez ces deux usages de votre épargne',
-  'versement-en-baisse': 'Si vous investissez tous les mois, regardez vos options quand les cours baissent',
-  'profiter-vs-investir': 'Si vous hésitez entre dépenser et investir, comparez ces deux choix',
-  'reequilibrer-vs-laisser': 'Si vos placements ont changé de poids, regardez ce qu’un rééquilibrage implique'
-}
-
 function buildDilemmeText(item) {
-  const opening = dilemmaOpenings[item.situationId]
-  return [...(opening ? [opening, ''] : []), item.contexteTexte, '', `${item.choix} 👇`, '', `🅰️ ${item.optionA}`, '',
+  return [item.contexteTexte, '', `${item.choix} 👇`, '', `🅰️ ${item.optionA}`, '',
     `🅱️ ${item.optionB}`, '', item.tension, '', `💬 ${item.question}`].join('\n');
 }
 
@@ -484,26 +459,15 @@ function buildTweetText(item, extra = {}) {
   if (item.format === FORMATS.DILEMME) return buildDilemmeText(item);
   if (item.format === FORMATS.FICHE_LEXIQUE) return getFicheLexiqueText(item.termeId);
   if (item.format === FORMATS.COMPARATIF_ETF) return getComparatifEtfText(item.themeId, item.currency);
-  if (item.format === FORMATS.ANNIVERSAIRE) {
-    return item.mode === MODES.COMPARATIF
-      ? withOpening(buildAnniversaireComparatifText(item, niveauActuel ?? "", niveauActuelB ?? ""), '⚖️ Si vous suivez ces deux actifs, comparez leurs cours à la même date 👇')
-      : withOpening(buildAnniversaireText(item, niveauActuel ?? ""), '📅 Si vous suivez cet actif, comparez son cours à celui de l’époque 👇')
+  if (item.format === FORMATS.ANNIVERSAIRE && item.mode === MODES.COMPARATIF) {
+    return buildAnniversaireComparatifText(item, niveauActuel ?? "", niveauActuelB ?? "");
   }
+  if (item.format === FORMATS.ANNIVERSAIRE) return buildAnniversaireText(item, niveauActuel ?? "");
   if (item.format === FORMATS.PERFORMANCE_DEPUIS && item.mode === MODES.COMPARATIF) {
-    return withOpening(buildPerformanceDepuisComparatifText(item), '⚖️ Comparez ces deux placements année par année 👇')
+    return buildPerformanceDepuisComparatifText(item);
   }
-  if (item.format === FORMATS.PERFORMANCE_DEPUIS) return withOpening(buildPerformanceDepuisText(item), '📊 Comparez vos résultats annuels 👇')
-  if (item.format === FORMATS.POUVOIR_ACHAT) {
-    const openings = {
-      salaire: '💶 Comparez votre salaire aux prix 👇',
-      courses: '🛒 Comparez vos tickets de caisse 👇',
-      epargne: '💰 Suivez votre pouvoir d’achat 👇',
-      prix: '🛒 Comparez vos dépenses 👇',
-      passe: '⏳ Comparez votre salaire aux prix d’hier 👇',
-    }
-    const text = buildPouvoirAchatText(item)
-    return item.error ? text : withOpening(text, openings[item.mode])
-  }
+  if (item.format === FORMATS.PERFORMANCE_DEPUIS) return buildPerformanceDepuisText(item);
+  if (item.format === FORMATS.POUVOIR_ACHAT) return buildPouvoirAchatText(item);
   return "";
 }
 

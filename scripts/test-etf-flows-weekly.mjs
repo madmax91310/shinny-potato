@@ -71,7 +71,7 @@ for (const edition of registry.editions) {
     assert(rows.every(row => row.label && Number.isSafeInteger(row.usd)))
   }
   const post = edition.post
-  assert.equal(renderPost(edition), '💸 Si vous suivez les ETF, regardez où les investisseurs ont placé et retiré leur argent cette semaine 👇\n\n' + post)
+  assert.equal(post, renderPost(edition))
   assert.match(post, /^📊 Flux nets des ETF du /)
   assert.match(post, /🌍 Par pays et par zone[\s\S]*🏭 Par secteur[\s\S]*💸 Top 5 des ETF cotés aux États-Unis[\s\S]*Sources · ETFIQ/)
 }

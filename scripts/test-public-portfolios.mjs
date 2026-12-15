@@ -271,7 +271,7 @@ outdated.month.end = "2026-09-30";
 assert(issues(p, outdated).some((x) => x.includes("dernier mois")));
 const zero = structuredClone(s);
 zero.month.value = 0;
-assert(buildText(p, zero, 1).startsWith("📊 Si vous suivez ce portefeuille, regardez le poids de ses principales positions 👇\n\n↔️"));
+assert(buildText(p, zero, 1).startsWith("↔️"));
 const noMonth = structuredClone(s);
 Object.assign(noMonth.month, {
   value: "",

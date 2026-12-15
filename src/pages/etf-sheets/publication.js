@@ -185,18 +185,11 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     values:years.map(row=>row.value),
     observations:[],
   } : null
-  const opening = {
-    allocation: '⚖️ Si vous envisagez ce fonds, regardez comment votre argent est réparti 👇',
-    income: '💧 Si vous investissez dans le secteur de l’eau, regardez quelles entreprises ce fonds détient 👇',
-    stress: '📉 Avant d’acheter cet ETF, regardez le poids de sa première ligne 👇',
-    overlap: '🌍 Si vous combinez World et Nasdaq-100, regardez les entreprises que vous achetez deux fois 👇',
-    sectors: '🔎 Avant d’acheter ce fonds, comparez le poids de ses principaux secteurs 👇',
-  }[item.lens] ?? `🔎 Avant d’acheter ${place.ticker}, regardez à quoi vous expose ce placement 👇`
   const long=formatSheetText({
     ...e,listing:place,currencyHedge:hedge,
     pea:pea==='PEA à vérifier' ? null : pea==='PEA éligible',
     swapFee:e.swapFee || (swapDetail ? pct(review.annualPct)+' par an' : null),
-    hook:hook==='💧 Un ETF sur l’eau, ça te fait penser à Veolia ?' ? opening : opening+'\n\n'+hook,postWhatIs:description,whyInteresting:adapt(item.why),
+    hook,postWhatIs:description,whyInteresting:adapt(item.why),
     whatToKnow:adapt(item.risk),closing:adapt(item.closing),question:adapt(question),
   },annual,freshBasket ? commodityAllocationLines(e.isin,{includeDate:false}) : [],now)
   return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),

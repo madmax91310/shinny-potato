@@ -1,4 +1,5 @@
 import { affirmInstrumentPea } from '../../data/instruments.js'
+import { PRACTICAL_EXAMPLES } from './editorial.js'
 import { TOPICS, FUND_GROUPS, DEFAULT_SCENARIO } from './data.js'
 import { PRACTICAL_ETF as AUTOMATED_ETF, PRACTICAL_INDEX_FACTS } from '../../data/practical-source-data.js'
 import { getInstrumentFacts } from '../../data/instrument-facts.js'
@@ -11,7 +12,7 @@ import { REGULATORY as R, REGULATORY_OBSERVATIONS } from '../../data/regulatory-
 import { INSURANCE } from '../../data/insurance.js'
 import { currentSavingsObservation } from '../../data/economic-data.js'
 import references from '../../data/automated-practical-sheets.json' with {type:'json'}
-import { PRACTICAL_EDITORIAL, PRACTICAL_EXAMPLES, practicalTweetBlocks, selectionHooks } from './editorial.js'
+import { PRACTICAL_EDITORIAL, practicalTweetBlocks } from './editorial.js'
 import { buildFundTweet } from './fundTweet.js'
 
 export const number = (n, digits=2) => Number.isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:digits}).replace(/\u202f/g,' ') : 'Non publié'
@@ -152,8 +153,24 @@ export function buildSheet(id,settings={}) {
  // Missing evidence (no URL or no control date) blocks publication; a changed source only warns, the text stays publishable with its notice.
  return {...topic,...table,sources:unique,warnings,blocked:unique.some(s=>!s.url || !s.checkedAt),notes:[...table.notes],takeaway:topic.takeaway}
 }
+// Les titres des sélections restent inchangés sur les visuels.
+const resourceOpenings = {
+  'nasdaq-equal-selection': 'Que devient ton Nasdaq-100 si chaque entreprise pèse autant que les autres ?',
+  'small-value-global-selection': 'Tu as déjà un ETF World. Quelles petites entreprises peux-tu y ajouter ?',
+  'ibonds-2028-2029-selection': 'Un ETF obligataire arrive à échéance en 2028, l’autre en 2029. Qu’est-ce qui change ?',
+  'cloud-robotics-batteries-selection': 'Cloud, robotique, batteries… quelles entreprises se cachent derrière ces ETF ?',
+  'property-world-europe-selection': 'Immobilier coté en Europe ou dans le monde, où se trouvent les sociétés que tu achètes ?',
+  'cash-pea-cto': 'PEA ou CTO, comment placer tes liquidités au taux du marché monétaire ?',
+  'small-europe-world': 'Pour les petites entreprises, tu restes en Europe ou tu élargis aux autres pays développés ?',
+  'uranium-nuclear-chain': 'Uranium et nucléaire, dans quelles activités ces deux ETF investissent-ils ?',
+  'commodity-contracts-equities': 'Avec un ETF matières premières, achètes-tu des contrats ou des actions de groupes miniers ?',
+  'autonomy-broad-europe': 'Qu’achètes-tu de différent avec un ETF sur l’autonomie stratégique de l’Europe ?',
+  'platinum-palladium': 'Platine ou palladium, qu’est-ce que tu détiens quand tu achètes un ETC ?',
+  'copper-platinum-palladium': 'Cuivre, platine, palladium… dans quels cas ton placement repose-t-il sur du métal physique ?'
+}
+
 export function buildTweet(sheet) {
- if(sheet.mode==='resources') return [(selectionHooks[sheet.id] ?? sheet.hook)+' 👇','🔖 Sauvegarde ce tweet',...sheet.columns.map((name,i)=>[name,...sheet.rows.map(row=>row[0]+' : '+row[i+1])].join('\n')),sheet.takeaway,...sheet.notes,'💬 '+sheet.question].join('\n\n')
+ if(sheet.mode==='resources') return [(resourceOpenings[sheet.id] ?? sheet.hook)+' 👇','🔖 Sauvegarde ce tweet',...sheet.columns.map((name,i)=>[name,...sheet.rows.map(row=>row[0]+' : '+row[i+1])].join('\n')),sheet.takeaway,...sheet.notes,'💬 '+sheet.question].join('\n\n')
  if(sheet.mode==='funds') return buildFundTweet(sheet)
  const editorial=PRACTICAL_EDITORIAL[sheet.id]
  if(!editorial) throw new Error(`Texte de fiche manquant : ${sheet.id}`)

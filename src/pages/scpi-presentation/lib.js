@@ -38,7 +38,6 @@ export function buildTweet(record) {
     : `💶 La part coûte ${format(price.value)} €, avec un minimum de souscription de ${format(c.minimum)} €.`
   const occupancy = record.portfolio?.occupancy
   return [
-    `🏢 Si vous envisagez d’acheter des parts de ${name}, regardez les immeubles que détient cette SCPI 👇`,
     hook,
     'Je te fais les présentations 👇',
     `🌍 Côté pays : ${allocation(snapshot.countries)}.\n🏭 Côté immeubles : ${allocation(snapshot.sectors)}.`,

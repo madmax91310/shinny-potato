@@ -67,7 +67,6 @@ export function renderPost(edition) {
     return [title, ...lists, ...limits].join('\n\n')
   })
   return [
-    '💸 Si vous suivez les ETF, regardez où les investisseurs ont placé et retiré leur argent cette semaine 👇',
     `📊 Flux nets des ETF ${dateRange(edition.sessions[0], edition.sessions.at(-1))}`,
     ...sections,
     `Sources · ETFIQ (${edition.sessions.at(-1)}) ${edition.sources.weekly} · Relevés quotidiens ${edition.sources.daily.join(' · ')} · Classification (${edition.sources.taxonomyDate}${edition.sources.taxonomyBookDate ? ", photographie du " + edition.sources.taxonomyBookDate : ""}) ${edition.sources.taxonomy}`,

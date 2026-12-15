@@ -1,4 +1,3 @@
-import { withOpening } from '../../../../lib/x-opening.js'
 import { angles } from './angles.js'
 import { catalogue, themeById, alias } from './catalogue.js'
 import { calendar, returns, amount, pct } from './returns.js'
@@ -110,7 +109,7 @@ function editorial(m) {
   const perfRow = () => {
     if (r) add((r.multi ? 'Cumul ' : '') + r.period + ' en ' + r.currency, r.values.map(v=>pct(v.total,true)))
   }
-  let title, note, hook, opening, extra, sourceDate
+  let title, note, hook, extra, sourceDate
   const contrast = fn => fs.every(f=>fn(f)) && distinct(fs.map(fn)) > 1
   const who = (fn, value) => new Intl.ListFormat('fr').format(fs.filter(f=>fn(f) === value).map(f=>f.ticker))
   const identical = fs.every(f=>f.index) && distinct(fs.map(f=>f.index)) === 1
@@ -118,7 +117,6 @@ function editorial(m) {
   if (fs.every(f=>f.allocation?.asOf && f.allocation.asOf === a.allocation.asOf && f.allocation.rows.some(row=>row.name==='Actions' && Number.isFinite(row.weightPct)))) {
     title = 'Quelle part en actions ?'
     hook = 'LifeStrategy — quelle part de votre portefeuille fluctue avec les actions ?'
-    opening = `Si vous comparez les fonds LifeStrategy, regardez la part en actions 👇`
     sourceDate = a.allocation.asOf
     add('Actions',fs.map(f=>pct1(f.allocation.rows.find(row=>row.name==='Actions').weightPct)))
     note = 'Augmenter la part des actions vous expose davantage aux baisses boursières.'
@@ -165,7 +163,6 @@ function editorial(m) {
       add('Levier quotidien',fs.map(f=>f.leveraged?'×2':'Sans ×2'))
     } else if (fs.every(f=>f.swap > 0)) {
       hook = 'Quel contrat achetez-vous avec ' + terms + ' ?'
-      opening = `Avant d’acheter ${terms}, vérifiez quel contrat vous détenez 👇`
       add('Contrats',fs.map(f=>f.name.replace(/^WisdomTree /,'').replace(/ Crude Oil$/,'').replace('Natural Gas','Gaz naturel').replace('Coffee','Café').replace('Cocoa','Cacao').replace('Wheat','Blé')))
       add('Gestion annuelle',fs.map(f=>pct(f.management)))
       add('Swap en supplément par an',fs.map(f=>pct(f.swap)))
@@ -185,22 +182,18 @@ function editorial(m) {
     } else if (r && !identical) {
       perfRow()
       hook = label + ' — que donne la comparaison en ' + r.currency + ' sur ' + r.period + ' ?'
-      opening = `${label} — comparez les performances en ${r.currency} sur ${r.period} 👇`
       note = 'Les expositions diffèrent. Le rendement passé ne suffit pas pour choisir votre stratégie.'
     } else if (contrast(fee)) {
       feeRow()
       hook = label + ' — combien de frais par an ?'
-      opening = `${label} — comparez les frais annuels 👇`
       note = price && identical ? 'Sur 10 000 € constants, l’écart représente ' + price + ' € par an, hors courtage.' :
         'Les frais sont déjà déduits de la valeur liquidative. Ne les soustrayez pas deux fois.'
     } else if (contrast(f=>f.replication)) {
       add('Réplication',fs.map(f=>f.replication))
       hook = 'Comment ' + terms + ' obtiennent-ils leur exposition ?'
-      opening = `Avant de choisir entre ${terms}, comparez leurs méthodes de réplication 👇`
       note = 'Avec un swap, les titres détenus peuvent différer de ceux de l’indice.'
     } else {
       hook = label + ' — que recouvrent ces ' + fs.length + ' supports ?'
-      opening = `${label} — regardez ce que vous achetez 👇`
       note = 'Vérifiez la place de chaque support dans votre portefeuille avant de les associer.'
     }
     note = common[theme?.id] ?? angles[theme?.id] ?? note
@@ -221,7 +214,7 @@ function editorial(m) {
   if (r && !rows.slice(0,3).some(row=>row.name.endsWith(' en ' + r.currency))) {
     rows.splice(2,0,rows.splice(rows.findIndex(row=>row.name.endsWith(' en ' + r.currency)),1)[0])
   }
-  return { title, hook, opening, note, extra, rows:rows.slice(0,3), sourceDate, terms }
+  return { title, hook, note, extra, rows:rows.slice(0,3), sourceDate, terms }
 }
 
 function detail(f) {
@@ -241,7 +234,7 @@ export function publication(selection) {
   const model = comparison(selection)
   if (model.error) return model
   const { funds, theme, result } = model
-  const { opening, ...card } = editorial(model)
+  const card = editorial(model)
   const { hook, note, rows, extra, sourceDate } = card
   const list = row => row.name + ' — ' + funds.map((f,i)=>f.ticker+' '+row.values[i]).join(' · ')
   const rates = result && list(rows.find(row=>row.name.endsWith(' en ' + result.currency)))
@@ -269,10 +262,7 @@ export function publication(selection) {
     theme?.id==='meme-indice-msci-world' && 'Que reste-t-il après les frais ? Pour chaque part, soustrayez le rendement de son indice net de celui de l’ETF sur les mêmes dates, dans la même devise. Cet écart en points est la tracking difference. La tracking error mesure la variabilité des écarts périodiques.',
     scope + ' · Risque de perte en capital.',
   ].filter(Boolean).join('\n\n')
-  // Le choix des lignes du format court et l’accroche du visuel restent inchangés.
-  const text = selection.version === 'short' ? short : long
-  const post = withOpening(text, opening, hook)
-  return { ...model, ...card, scope, text: selection.version === 'short' && post.length > 275 ? short : post }
+  return { ...model, ...card, scope, text: selection.version === 'short' ? short : long }
 }
 
 export function getPublicationText(subject, currency = 'native') {

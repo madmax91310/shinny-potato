@@ -14,7 +14,7 @@ for(const topic of TOPICS) {
  assert(sheet.rows.length>0,topic.id)
  assert(sheet.rows.every(row=>row.length===sheet.columns.length+1),topic.id)
  assert(!/undefined|NaN/.test(tweet),topic.id)
- assert.match(tweet.split('🔖')[0], /👇\n\n$/, topic.id)
+ assert.equal(tweet.match(/[\p{Extended_Pictographic}]/u)?.[0],topic.mode==='funds' && ['world','em'].includes(topic.fundGroup)?'🌍':'👇',topic.id)
  assert(tweet.includes('👇\n\n🔖 Sauvegarde ce tweet\n\n'),topic.id)
  assert.equal(tweet.split('🔖 Sauvegarde ce tweet').length,2,topic.id)
  // Every figure from computed comparisons survives the editorial formatting.

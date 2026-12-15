@@ -1,4 +1,3 @@
-import { withOpening } from '../../lib/x-opening.js'
 import { qualifyHistoryWindow, requireHistoryWindow } from '../../data/history-window-quality.js'
 import { lastCompleteYear } from '../../data/annual-window.js'
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
@@ -211,11 +210,7 @@ export function buildTweet(result, title) {
     ? 'Performances calculées à partir des valeurs liquidatives officielles · revenus réinvestis'
     : basisLabel(result.coverage.basis)
   const caption = annualColumns(result).length === 1 ? 'Le classement en image 👇' : 'Le détail année par année dans l’image 👇'
-  const opening = benchmark
-    ? `Comparez les performances de ${participants.length === 1 ? (stocks ? 'cette action' : 'cet actif') : 'ces ' + count + (stocks ? ' actions' : ' actifs')} à celles de l’${benchmark.shortLabel.replace(/ \(réf\.\)$/, '')} ${period}${currency} 👇`
-    : `Si vous suivez ${tweetUniverse(result, title)}, comparez leurs performances ${period}${currency} 👇`
-  const text = `${hook}\n\n${lines.join('\n')}\n\n${basis}.\n\n${caption}\n\n💬 ${feminine ? 'Tu détiens l’une de ces actions ?' : 'Tu es exposé à l’un d’entre eux ?'}\n\nPas un conseil financier.`
-  return withOpening(text, opening, hook)
+  return `${hook}\n\n${lines.join('\n')}\n\n${basis}.\n\n${caption}\n\n💬 ${feminine ? 'Tu détiens l’une de ces actions ?' : 'Tu es exposé à l’un d’entre eux ?'}\n\nPas un conseil financier.`
 }
 
 export function rebalanceLabel(value) { return ({ none: 'Sans rééquilibrage', annual: 'Rééquilibrage en décembre', monthly: 'Rééquilibrage chaque mois' })[value] }

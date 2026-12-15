@@ -35,7 +35,6 @@ export function buildModelTweet(portfolio, intro, percentage) {
   const { model, holdings } = portfolio
   const [story, question] = stories[model.id] || [model.method, model.question]
   return [
-    '⚖️ Si vous cherchez un modèle pour répartir votre épargne, regardez la part de chaque placement 👇',
     model.hook,
     intro?.trim() || story,
     holdings.map(row => '• ' + row.issuerName + ' : ' + percentage(row.weight)).join('\n'),
