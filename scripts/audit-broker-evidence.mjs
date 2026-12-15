@@ -36,6 +36,15 @@ const officialHosts = new Set([
   'www.boursedirect.fr', 'www.boursedirect.com', 'epargne.boursedirect.fr', 'groupe.boursedirect.fr', 'www.home.saxo', 'www.help.saxo',
   'www.interactivebrokers.ie', 'www.interactivebrokers.com', 'www.ibkrguides.com', 'www.credit-agricole.fr', 'www.ca-sicavetfcp.fr', 'traderepublic.com', 'support.traderepublic.com',
 ])
+// Seules les preuves de la grille française peuvent suivre ses éditions sur ce domaine.
+const xtbTariffVersion = (id, href) =>
+  /^xtbAutomated(?:Tariff|change|garde|sortant)$/.test(id)
+  && /^https:\/\/document-assets\.xtb\.com\/documents\/3457cca5-cd49-4497-be66-22a37f74e18c\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.pdf$/i.test(href)
+const edition = 'https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf'
+assert(xtbTariffVersion('xtbAutomatedTariff', edition))
+assert(!xtbTariffVersion('xtbAutomatedProfilecash0', edition))
+assert(!xtbTariffVersion('xtbAutomatedTariff', edition.replace('3457', '3458')))
+assert(!xtbTariffVersion('xtbAutomatedTariff', edition + '?archive'))
 for (const [id, document] of Object.entries(OFFICIAL_SOURCES)) {
   if (document.kind === 'customer-notice') {
     assert(/^broker-evidence\/[a-z0-9-]+\.jpg$/.test(document.url), `${id}: chemin de capture invalide`)
@@ -45,7 +54,7 @@ for (const [id, document] of Object.entries(OFFICIAL_SOURCES)) {
     continue
   }
   const url = new URL(document.url)
-  assert(officialHosts.has(url.hostname), `${id}: hébergeur non officiel`)
+  assert(officialHosts.has(url.hostname) || xtbTariffVersion(id, document.url), `${id}: hébergeur non officiel`)
   const namedDownload = url.hostname === 'groupe.boursedirect.fr' && url.pathname.startsWith('/download/')
     && /\.pdf$/i.test(url.searchParams.get('filename') ?? '')
   assert(document.kind === 'page' || /\.pdf(?:$|\?)/i.test(url.pathname + url.search) || namedDownload, `${id}: PDF attendu`)

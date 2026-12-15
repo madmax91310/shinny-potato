@@ -13,15 +13,25 @@ XTB_TARIFF = 'https://www.xtb.com/fr/fichiers/table-des-frais-et-commissions_052
 XTB_CATALOGUE = 'https://www.xtb.com/fr/informations-legales'
 
 
+# Stable French tariff document. Only the version UUID may rotate.
+XTB_DOCUMENT = '3457cca5-cd49-4497-be66-22a37f74e18c'
+XTB_ROUTE = f'/fr/documents/{XTB_DOCUMENT}/table-des-frais-et-commissions'
+
+
 def xtb_tariff_url(url):
     """Only the French tariff route and its official rotating CDN document."""
     try:
         parsed = urlparse(url)
         if (parsed.scheme != 'https' or parsed.username or parsed.password
-                or parsed.port not in (None, 443) or parsed.query or parsed.fragment):
+                or parsed.params or parsed.port not in (None, 443) or parsed.query or parsed.fragment):
             return False
         if parsed.hostname in ('www.xtb.com', 'xtb.com'):
+            if parsed.hostname == 'www.xtb.com' and parsed.path == XTB_ROUTE:
+                return True
             pattern = r'/fr/fichiers/table-des-frais-et-commissions_\d{6}\.pdf'
+        elif parsed.hostname == 'document-assets.xtb.com':
+            pattern = (f'/documents/{XTB_DOCUMENT}/'
+                       r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.pdf')
         elif parsed.hostname == 'xas-new-cdn.xtb.com':
             pattern = (r'/file/\d{4}/\d{2}/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
                        r'/table-des-frais-et-commissions-\d{6}\.pdf')
@@ -52,8 +62,8 @@ CATALOGUES = {
   'path': r'/-/media/documents/regional/fr-fr/manuals/brochure-tarifaire-generale[^/]*\.pdf$'},
  XTB_TARIFF: {
   'page': XTB_CATALOGUE, 'label': r'^TABLE DES FRAIS ET COMMISSIONS$',
-  'hosts': ('www.xtb.com', 'xtb.com', 'xas-new-cdn.xtb.com'),
-  'path': r'/[^?]*\.pdf$', 'accessibleLabel': True, 'urlValidator': xtb_tariff_url},
+  'hosts': ('www.xtb.com', 'xtb.com', 'xas-new-cdn.xtb.com', 'document-assets.xtb.com'),
+  'path': rf'(?:/[^?]*\.pdf|{XTB_ROUTE})$', 'accessibleLabel': True, 'urlValidator': xtb_tariff_url},
  'https://ca-paris.credit-agricole.fr/Reglementaire/Tarifs/2026/CADIF_tarif2026_PART/conditions_tarifaires_particuliers_caidf_04_2026.pdf': {
   'page': 'https://www.credit-agricole.fr/ca-paris/particulier/informations/tarif.html',
   'label': r'^télécharger en pdf$', 'hosts': ('ca-paris.credit-agricole.fr',),
@@ -151,6 +161,10 @@ class DocumentResolver:
                     text = self.fetch(target)
                     if config.get('urlValidator') and not config['urlValidator'](getattr(text, 'source_url', target)):
                         raise ValueError('Source finale hors périmètre officiel')
+                    if canonical == XTB_TARIFF and urlparse(target).path == XTB_ROUTE:
+                        final = urlparse(getattr(text, 'source_url', target))
+                        if final.hostname != 'document-assets.xtb.com':
+                            raise ValueError('Version PDF du tarif français absente')
                     self.report[canonical] = {'sourceUrl': getattr(text,'source_url',target), 'discoveryUrl': config['page'], 'mode': 'catalogue'}
                     return SourceDocument(text, getattr(text,'source_url',target), config['page'])
                 except Exception as error:

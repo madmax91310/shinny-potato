@@ -2,7 +2,7 @@ import { budgetSegments } from './flows.js'
 import { display, join, identity, period } from './labels.js'
 import { planColumns } from './layout.js'
 import { detailPages } from './pages.js'
-export function drawBudget(p, deferPages = false) {
+export async function drawBudget(p, deferPages = false) {
   const can = document.createElement('canvas')
   can.width = 1080
   can.height = 1350
@@ -273,7 +273,7 @@ export function drawBudget(p, deferPages = false) {
   ]
   const space = bottom - top,
     gap = dense ? 30 : 36
-  const lay = errors.length ? null : planColumns({ rows, W, gap, dense, space, width, wrap })
+  const lay = errors.length ? null : await planColumns({ rows, W, gap, dense, space, width, wrap })
   if (lay) {
     const { s, f, area, hh, lh, ls } = lay
     const spanning = lay.split && ls[1][0].j === 0

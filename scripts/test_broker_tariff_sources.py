@@ -16,6 +16,20 @@ XTB_CDN = ('https://xas-new-cdn.xtb.com/file/0104/60/'
 
 
 class XtbDocumentTests(unittest.TestCase):
+    def test_exact_french_tariff_document_and_rotating_version(self):
+        route = 'https://www.xtb.com/fr/documents/3457cca5-cd49-4497-be66-22a37f74e18c/table-des-frais-et-commissions'
+        pdf = 'https://document-assets.xtb.com/documents/3457cca5-cd49-4497-be66-22a37f74e18c/5272c9be-05c7-4e11-92d0-a4177796048b.pdf'
+        html = f'<a href="{route}">Table des frais et commissions</a>'
+        def resolve(final):
+            return DocumentResolver(lambda u: html if u == XTB_CATALOGUE else SourceDocument('proof', final))(XTB_TARIFF)
+        self.assertEqual(resolve(pdf).source_url, pdf)
+        self.assertEqual(resolve(pdf.replace('5272', 'aa12')).source_url, pdf.replace('5272', 'aa12'))
+        for invalid in [route, pdf.replace('3457', '4457'), pdf+'?x', pdf.replace('5272','xyz'), pdf.replace('assets.', 'assets.fake.')]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                resolve(invalid)
+        for invalid in [route.replace('3457','3456'),route.replace('/fr/', '/es/'),route+'/old',route+'?x']:
+            self.assertFalse(xtb_tariff_url(invalid))
+
     def test_icon_accessible_name_and_legacy_text_both_find_exact_tariff(self):
         config = CATALOGUES[XTB_TARIFF]
         actual = (FIXTURES/'xtb-catalogue.html').read_text()
