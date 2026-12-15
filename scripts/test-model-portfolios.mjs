@@ -25,7 +25,7 @@ for (const family of MODEL_FAMILIES) {
       assert.ok(Math.abs(expected - p.perf[year]) < 1e-10)
     }
     const text = renderTweetText(p)
-    assert.ok(text.startsWith(family.emoji))
+    assert.ok(text.startsWith("🧭 Avant de suivre ce modèle, regardez comment votre argent serait réparti 👇\n\n" + family.emoji))
     assert.ok(text.includes('Simulation de'))
     assert.ok(text.endsWith('Pas un conseil financier.'))
     assert.equal(text.split('\n').filter(line => /^\S+ \d+(?:,\d+)? % /.test(line)).length, p.selection.length)

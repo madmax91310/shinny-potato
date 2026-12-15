@@ -1,5 +1,4 @@
 import { affirmInstrumentPea } from '../../data/instruments.js'
-import { PRACTICAL_EXAMPLES } from './editorial.js'
 import { TOPICS, FUND_GROUPS, DEFAULT_SCENARIO } from './data.js'
 import { PRACTICAL_ETF as AUTOMATED_ETF, PRACTICAL_INDEX_FACTS } from '../../data/practical-source-data.js'
 import { getInstrumentFacts } from '../../data/instrument-facts.js'
@@ -12,7 +11,7 @@ import { REGULATORY as R, REGULATORY_OBSERVATIONS } from '../../data/regulatory-
 import { INSURANCE } from '../../data/insurance.js'
 import { currentSavingsObservation } from '../../data/economic-data.js'
 import references from '../../data/automated-practical-sheets.json' with {type:'json'}
-import { PRACTICAL_EDITORIAL, practicalTweetBlocks } from './editorial.js'
+import { PRACTICAL_EDITORIAL, PRACTICAL_EXAMPLES, practicalTweetBlocks, selectionHooks } from './editorial.js'
 import { buildFundTweet } from './fundTweet.js'
 
 export const number = (n, digits=2) => Number.isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:digits}).replace(/\u202f/g,' ') : 'Non publié'
@@ -154,7 +153,7 @@ export function buildSheet(id,settings={}) {
  return {...topic,...table,sources:unique,warnings,blocked:unique.some(s=>!s.url || !s.checkedAt),notes:[...table.notes],takeaway:topic.takeaway}
 }
 export function buildTweet(sheet) {
- if(sheet.mode==='resources') return [sheet.hook+' 👇','🔖 Sauvegarde ce tweet',...sheet.columns.map((name,i)=>[name,...sheet.rows.map(row=>row[0]+' : '+row[i+1])].join('\n')),sheet.takeaway,...sheet.notes,'💬 '+sheet.question].join('\n\n')
+ if(sheet.mode==='resources') return [(selectionHooks[sheet.id] ?? sheet.hook)+' 👇','🔖 Sauvegarde ce tweet',...sheet.columns.map((name,i)=>[name,...sheet.rows.map(row=>row[0]+' : '+row[i+1])].join('\n')),sheet.takeaway,...sheet.notes,'💬 '+sheet.question].join('\n\n')
  if(sheet.mode==='funds') return buildFundTweet(sheet)
  const editorial=PRACTICAL_EDITORIAL[sheet.id]
  if(!editorial) throw new Error(`Texte de fiche manquant : ${sheet.id}`)

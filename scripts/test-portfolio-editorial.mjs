@@ -320,13 +320,13 @@ console.log('OK : tri décroissant stable sans modifier les slots ni les perform
 // Public posts follow the holdings, then present the simulation and the closing lines.
 const validatedExample = manual([{id:'msci_world_ishares',pct:50},{id:'msci_em',pct:20},{id:'smallcap_monde',pct:15},{id:'or_ishares',pct:15}]);
 const validatedText = renderTweetText(validatedExample);
-assert.match(validatedText, /^Ce portefeuille complète son ETF World avec 20 % sur les marchés émergents/);
+assert.match(validatedText, /^⚖️ Si vous composez votre portefeuille, regardez le rôle de chaque placement dans cet exemple 👇\n\nCe portefeuille complète son ETF World avec 20 % sur les marchés émergents/);
 assert.match(validatedText, /iShares Core MSCI World/);
 assert.doesNotMatch(validatedText, /ISIN|sans conversion des devises/);
 const imiSmall = manual([{id:'acwi_imi_spdr',pct:60},{id:'smallcap_monde',pct:40}]);
 assert.match(renderTweetText(imiSmall), /petites entreprises des pays développés déjà présentes/);
 const worldSp500 = manual([{id:'msci_world_ishares',pct:65},{id:'sp500_ishares',pct:35}]);
-assert.match(renderTweetText(worldSp500), /^Avec un ETF World et du S&P 500 en plus/);
+assert.match(renderTweetText(worldSp500), /^⚖️ Si vous composez votre portefeuille, regardez le rôle de chaque placement dans cet exemple 👇\n\nAvec un ETF World et du S&P 500 en plus/);
 const postCases = [validatedExample, imiSmall, worldSp500, metalsCrypto, leverage, majority, newExposures, themeMoney];
 for (const p of postCases) {
   const text = renderTweetText(p);

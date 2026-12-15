@@ -37,7 +37,10 @@ export function buildTweetText(input) {
   const flows = sortContributions(profile.lines).map(l=>`→ ${compactEuro(l.amount)} sur ${publicLabel(l)}`).join('\n')
   const ending = /^(?:[aàâäeéèêëiîïoôöuùûüyœ]|h(?:ugo|élène)(?:\s|$))/i.test(profile.name) ? `d’${profile.name}` : `de ${profile.name}`
   const scope = profile.scope && profile.scope!=='Portefeuille investi' ? ` (${profile.scope})` : ''
-  return `${[intro,income,`📊 DCA de ${compactEuro(a.monthly)} par mois`].filter(Boolean).join('\n')}\n\n💼 Son portefeuille${scope} :\n\n${held}\n\n${a.monthly?'Chaque mois, les versements sont répartis ainsi :':'Aucun versement mensuel prévu.'}${flows?'\n'+flows:''}${paused.length && a.monthly ? '\n\nSans nouveau versement ce mois-ci : '+paused.map(publicLabel).join(', ')+'.' : ''}\n\n${closingQuestion(profile,ending)} 👇\n\nPas un conseil financier`
+  const opening = a.monthly
+    ? '📅 Si vous investissez chaque mois, comparez la répartition des versements et celle du portefeuille 👇'
+    : '🔎 Si vous avez suspendu vos versements, regardez comment cette épargne est répartie 👇'
+  return `${opening}\n\n${[intro,income,`📊 DCA de ${compactEuro(a.monthly)} par mois`].filter(Boolean).join('\n')}\n\n💼 Son portefeuille${scope} :\n\n${held}\n\n${a.monthly?'Chaque mois, les versements sont répartis ainsi :':'Aucun versement mensuel prévu.'}${flows?'\n'+flows:''}${paused.length && a.monthly ? '\n\nSans nouveau versement ce mois-ci : '+paused.map(publicLabel).join(', ')+'.' : ''}\n\n${closingQuestion(profile,ending)} 👇\n\nPas un conseil financier`
 }
 export function pickUnseenProfile(profiles, currentId, seen, random = Math.random) {
   let pool = profiles.filter(profile => profile.id !== currentId && !seen.has(profile.id))

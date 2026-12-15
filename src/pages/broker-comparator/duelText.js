@@ -146,10 +146,10 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
     sections.push([heading,...lines].join('\n'))
   }
   const both = key => rows.every(row => row[key])
-  const intro = both('us') ? 'Combien coûte un ordre à Paris ou aux États-Unis ? Voici les tarifs des deux courtiers. 👇'
-    : both('plan') ? 'PEA, frais de courtage, achats programmés… Que proposent les deux courtiers ? 👇'
-    : both('custody') && !ids.includes('tr') ? 'Quels frais payez-vous à l’achat puis pendant la détention de vos titres ? 👇'
-    : 'Quel tarif s’applique quand vous passez un ordre sur votre PEA ? 👇'
+  const intro = both('us') ? 'Si vous achetez des actions à Paris ou aux États-Unis, comparez le coût de vos ordres 👇'
+    : both('plan') ? 'Si vous programmez vos achats en Bourse, comparez les offres de ces deux courtiers 👇'
+    : both('custody') && !ids.includes('tr') ? 'Si vous gardez vos titres plusieurs années, regardez aussi les frais de garde 👇'
+    : 'Avant de passer un ordre sur votre PEA, comparez les tarifs de ces deux courtiers 👇'
   const question = both('fractions') ? 'Utilisez-vous les fractions d’actions ?'
     : both('plan') ? 'Quelle place les achats programmés ont-ils dans votre choix ?'
     : both('us') && !ids.includes('fortuneo') ? 'Sur quel marché passez-vous le plus souvent vos ordres ?'

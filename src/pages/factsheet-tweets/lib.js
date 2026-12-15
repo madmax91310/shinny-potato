@@ -66,6 +66,7 @@ export function buildFactsheetTweet(sheet, concentration) {
   const story = reading(sheet, rows, named, sectors, weight)
   const arrowOnHook = sheet.id === 'em-esg' && story.hook
   const lines = [`🔎 Dans les coulisses ${article}${sheet.index}`, '',
+    'Si vous investissez sur cet indice, regardez quelles entreprises y pèsent le plus 👇', '',
     arrowOnHook ? story.hook + ' 👇' : story.hook ?? angle?.hook ?? `J’ai ouvert la fiche de ${sheet.index}. Voici ce que vous y trouverez.`, '',
     `Composition de l’indice${sheet.snapshot ? ' au ' + date(sheet.snapshot) : ''}${badge}${arrowOnHook ? '' : ' 👇'}`]
   if (named.length) {

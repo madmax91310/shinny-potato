@@ -76,7 +76,9 @@ export function buildCrisisTweet(comparison) {
   const paid = e => money(e.result.totalInvested)
   const delta = (a,b) => difference(a, b, asset.currency)
   const rowDate = e => date(e)[0].toUpperCase() + date(e).slice(1)
-  const lines = []
+  const lines = [monthly
+    ? '📅 Si vous investissez chaque mois, regardez ce que change la date du premier versement en pleine crise 👇'
+    : '📉 Si vous attendez une baisse pour investir, comparez ces trois dates d’achat 👇']
   const a = first.result, b = middle.result
   const delay = a.months.length - b.months.length
   const interval = delay === 3 ? 'trois' : delay === 6 ? 'six' : String(delay)

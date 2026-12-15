@@ -1,3 +1,4 @@
+import { withOpening } from '../../lib/x-opening.js'
 import {signedFlow, periodLabel} from './lib.js'
 export const MANUAL_KEY = 'el-etf-flows-manual-v1'
 export const emptyLine = () => ({label:'',amount:'',unit:'M'})
@@ -29,5 +30,6 @@ export function prepareManual(d, now = new Date()) {
   return {errors,rows}
 }
 export function manualTweet(d, rows) {
-  return `💸 Où va l’argent des ETF ?\n\n${periodLabel(d).replace(/^du /,'Du ')}\n${d.scope.trim()} · Sélection de flux nets\n\n${rows.map(r=>`${r.label} : ${signedFlow(r.amount,d.currency)}`).join('\n')}\n\nSource : ${d.url}\nChiffres relevés manuellement.`
+  const text = `💸 Où va l’argent des ETF ?\n\n${periodLabel(d).replace(/^du /,'Du ')}\n${d.scope.trim()} · Sélection de flux nets\n\n${rows.map(r=>`${r.label} : ${signedFlow(r.amount,d.currency)}`).join('\n')}\n\nSource : ${d.url}\nChiffres relevés manuellement.`
+  return withOpening(text, '💸 Si vous suivez les ETF, comparez les flux nets 👇', '💸 Où va l’argent des ETF ?')
 }

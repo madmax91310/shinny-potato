@@ -74,7 +74,7 @@ assert(!buildTweet(waiting).includes('2026 :'))
 // Observations drive the editorial angle; concentration is not frozen to a brand.
 const origin = structuredClone(SCPI.find(r => r.id === 'corum-origin'))
 origin.snapshot.sectors = [{label:'Commerces',value:80},{label:'Bureaux',value:20}]
-assert(buildTweet(origin).startsWith('CORUM Origin détient'))
+assert(buildTweet(origin).startsWith('🏢 Si vous envisagez d’acheter des parts de CORUM Origin, regardez les immeubles que détient cette SCPI 👇\n\nCORUM Origin détient'))
 assert(buildTweet(origin).includes('« Commerces » représente à lui seul 80 %'))
 assert(!buildTweet(origin).includes('60 %'))
 for(const r of SCPI) {

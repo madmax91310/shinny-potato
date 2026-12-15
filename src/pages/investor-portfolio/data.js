@@ -89,7 +89,9 @@ export function buildTweet(portfolio, intro = '') {
   if (portfolio.kind === 'model') return buildModelTweet(portfolio, intro, percentage)
   const { snapshot } = portfolio
   if (portfolio.problem) return `Portefeuille de ${portfolioOwner(portfolio)} :\n\nPositions au ${dateFR(snapshot.periodEnd)}\n\nDonnées incomplètes : ${portfolio.problem}`
-  return editorialCopy(portfolio).text
+  const { text, status } = editorialCopy(portfolio)
+  if (status !== 'reviewed') return text
+  return text && `🔎 Si vous suivez ${portfolioOwner(portfolio)}, regardez le poids des principales positions déclarées 👇\n\n${text}`
 }
 
 export async function loadPortfolio(slug, signal) {

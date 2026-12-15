@@ -165,7 +165,7 @@ export function buildTweet(duel) {
   const gap = Math.abs(difference) < .5 ? 'Même capital final à l’euro près.'
     : `${formatCapital(Math.abs(difference), currency)} de plus pour le portefeuille ${difference > 0 ? 'B' : 'A'}.`
   return [
-    `⚔️ ${duel.hook}`, '',
+    `⚔️ ${duelEditorial(duel, true).hook}`, '',
     ...([...a.assets, ...b.assets].some(asset => SIMULATION_PROXIES[asset.isin] && asset.basis === 'proxy') ? ['Base historique : ' + [...new Set([...a.assets, ...b.assets].filter(asset => SIMULATION_PROXIES[asset.isin] && asset.basis === 'proxy').map(asset => SIMULATION_PROXIES[asset.isin].scope.replace('2020–2025', `${years[0]}–${years.at(-1)}`)))].join(' ; '), ''] : []),
     `🅰️ ${a.name}`, allocation(a), '', `🅱️ ${b.name}`, allocation(b), '',
     '🔎 Ce qui change :', `🅰️ ${duel.readings[0]}`, `🅱️ ${duel.readings[1]}`, '',
