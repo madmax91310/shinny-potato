@@ -4,16 +4,16 @@ import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { MARKET_STORIES } from '../src/pages/tweet-bank/market-stories.js'
 const base = 'http://localhost:4321/shinny-potato'
-const output = 'reports/market-stories-2026-10-23'
+const output = 'test-artifacts/market-stories'
 await mkdir(output, { recursive: true })
 const server = spawn('node', ['node_modules/vite/bin/vite.js', 'preview', '--port', '4321'], { stdio: 'ignore' })
 let browser
 try {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    if (await fetch(base).then(r => r.ok).catch(() => false)) break
+  for (let attempt = 0; attempt < 600; attempt++) {
+    if (await fetch(base + '/').then(r => r.ok).catch(() => false)) break
     await new Promise(resolve => setTimeout(resolve, 100))
   }
-  browser = await chromium.launch()
+  browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
   for (const width of [1440, 390, 360]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] })
     const page = await context.newPage()

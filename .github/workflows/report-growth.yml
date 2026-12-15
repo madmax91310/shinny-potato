@@ -1,0 +1,35 @@
+name: Volume des rapports
+on:
+  pull_request:
+    paths:
+      - 'reports/**'
+      - 'scripts/*report_growth.py'
+      - '.github/workflows/report-growth.yml'
+  push:
+    branches: [master]
+    paths: ['reports/**']
+permissions:
+  contents: read
+jobs:
+  volume:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/report_growth.py
+            /scripts/test_report_growth.py
+      - run: python3 scripts/test_report_growth.py
+      - name: Comparer les métadonnées des arbres Git
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/$BASE?recursive=1" > "$RUNNER_TEMP/base.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/$HEAD_SHA?recursive=1" > "$RUNNER_TEMP/head.json"
+          python3 scripts/report_growth.py "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json"

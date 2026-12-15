@@ -3,7 +3,7 @@ import {chromium} from 'playwright'
 import {spawn, execFileSync} from 'node:child_process'
 import {mkdir, writeFile} from 'node:fs/promises'
 const original = JSON.parse(execFileSync('git',['show','93affb1d012ec8fede186784c4887dd7e486bc41:src/pages/factsheet-tweets/companyLogoRegistry.json'],{encoding:'utf8'}))
-const root='reports/index-logo-completion/previews',base='http://127.0.0.1:4344/shinny-potato/'
+const root='test-artifacts/index-logo-completion/previews',base='http://127.0.0.1:4344/shinny-potato/'
 const examples=[['nasdaq-pea','main'],['sp500-pea','main'],['cac40','main'],['world','main'],['msci-em-latin-america-selection','main'],['msci-world-enhanced-value','main'],['nasdaq-pea','top10'],['world','top10']]
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4344'],{stdio:'ignore'})
 let browser
@@ -38,6 +38,6 @@ try{
   }
   await page.close()
  }
- await writeFile('reports/index-logo-completion/render-comparison.json',JSON.stringify(checks,null,2)+'\n')
+ await writeFile('test-artifacts/index-logo-completion/render-comparison.json',JSON.stringify(checks,null,2)+'\n')
  console.log(`${checks.length} before/after exports: identical text, positions and pixels outside company supports.`)
 }finally{await browser?.close();server.kill('SIGTERM')}
