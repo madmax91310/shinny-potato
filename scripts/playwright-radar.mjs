@@ -5,7 +5,7 @@ import {chromium} from 'playwright'
 import {spawn} from 'node:child_process'
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {publicationSelection} from '../src/lib/radar-editorial.js'
-import {makeRadarOverview,overviewUnread} from '../src/lib/radar-overview.js'
+import {makeRadarOverview} from '../src/lib/radar-overview.js'
 import {radarToolActions} from './lib/radar-tool-actions.mjs'
 import {RADAR_URL} from '../src/pages/editorial-radar/client.js'
 import {EXTRA_SOURCES} from './lib/radar-extra-sources.mjs'
@@ -37,16 +37,16 @@ try{
   await context.route(RADAR_URL,r=>r.fulfill(failure?{status:503,body:'Unavailable'}:{contentType:'application/json',body:JSON.stringify(feed)}))
   await context.route(summaryUrl,async r=>{while(hold)await new Promise(resolve=>setTimeout(resolve,25));await r.fulfill(failure?{status:503,body:'Unavailable'}:{contentType:'application/json',body:JSON.stringify(summary())})})
   await page.goto(url)
-  await page.getByLabel('Radar : chargement des sujets non lus',{exact:true}).first().waitFor({state:'attached'})
+  await page.locator('.quick-access').getByText('Vérification…').waitFor()
   hold=false
-  const unread=overviewUnread(summary())
-  await page.getByLabel(`${unread} sujets exploitables non lus`,{exact:true}).first().waitFor({state:'attached'})
-  await page.waitForFunction(()=>localStorage.getItem('epargnant-libre:home-favorites')!==null)
+  const unread=summary().selection.length
+  await page.locator('.quick-access').getByText(new RegExp(`^${unread} priorité`)).waitFor()
+  await page.evaluate(()=>localStorage.setItem('epargnant-libre:home-favorites','[]'))
   const savedFavorites=await page.evaluate(()=>localStorage.getItem('epargnant-libre:home-favorites'))
-  const home=page.locator('.home-radar-now');await home.getByRole('heading',{name:'À publier maintenant',exact:true}).waitFor()
-  assert.equal(await home.locator('li').count(),Math.min(3,summary().selection.length))
+  const home=page.locator('.quick-access');await home.locator('a[href$="/radar-editorial"]').waitFor()
+  assert.equal(await home.locator('li').count(),0)
   assert.doesNotMatch(await home.innerText(),/pourquoi ouvrir une assurance|financer la dépendance|prime.*carburant/i)
-  if(device==='mobile')await page.locator('.workspace-mobile-radar').waitFor({state:'visible'})
+  if(device==='mobile')await page.locator('.quick-access a[href$="/radar-editorial"]').waitFor({state:'visible'})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   await page.screenshot({path:`${output}/home-${device}.png`,fullPage:true})
   // Reading a dossier in another tab updates the home badge without navigation.
@@ -60,7 +60,7 @@ try{
   assert.match(await card.innerText(),/Publication originale : 2026-10-22/)
   assert.ok(await card.locator('.radar-tweet-facts li').count()<=3)
   await card.getByRole('button',{name:/Marquer .*lu/}).click()
-  await page.getByLabel(`${unread-1} sujets exploitables non lus`,{exact:true}).first().waitFor({state:'attached'})
+  await page.locator('.quick-access').getByText(new RegExp(`^${unread-1} priorité`)).waitFor()
   await other.reload();await other.locator(`#subject-${salaryGroup.event.id}`).getByRole('button',{name:'Lu',exact:true}).waitFor()
   await primaryProof(other.locator(`#subject-${salaryGroup.event.id}`))
   await other.getByText(/équivalent temps plein|EQTP/).first().waitFor()
@@ -123,18 +123,18 @@ try{
   await other.getByRole('heading',{name:'Radar éditorial',exact:true}).waitFor()
   // Failure keeps the last loaded feed while badge no longer pretends zero.
   failure=true;await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
-  await page.getByLabel('Radar indisponible : nombre de sujets non lus inconnu',{exact:true}).first().waitFor({state:'attached'})
-  await home.getByText(/momentanément indisponible/).waitFor()
+  await home.getByText('Indisponible').waitFor()
+  assert.doesNotMatch(await home.innerText(),/priorité/)
   await other.getByRole('button',{name:'Recharger les signaux enregistrés',exact:true}).click();await other.getByRole('alert').waitFor()
   assert.ok(await other.getByRole('heading',{name:'Radar éditorial',exact:true}).count())
   failure=false;feed={...feed,events:[]}
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
-  await page.getByLabel('0 sujets exploitables non lus',{exact:true}).first().waitFor({state:'attached'})
+  await home.getByText('0 priorités non lues').waitFor()
   assert.equal(await home.locator('li').count(),0)
   // Old projections are an error, not a successful empty response.
   feed={...feed,checkedAt:new Date(+now-48*3600000).toISOString()}
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
-  await page.getByLabel('Radar indisponible : nombre de sujets non lus inconnu',{exact:true}).first().waitFor({state:'attached'})
+  await home.getByText('À actualiser').waitFor()
   assert.equal(await page.evaluate(()=>localStorage.getItem('epargnant-libre:home-favorites')),savedFavorites,'Reading Radar does not rewrite home favorites')
   assert.deepEqual(errors,[])
   reports.push({device,homeWithoutRadarVisit:true,selectionMatches:true,loadingOutageZeroDistinct:true,crossTabRead:true,copy:true,notifications:'API simulated in unit tests; no send',errors})

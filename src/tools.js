@@ -187,3 +187,15 @@ export const WEEKLY_ORDER = [
 ]
 export const HOME_TOOLS = TOOL_GROUPS.flatMap(group => group.tools.map(tool => ({ ...tool, group: group.id })))
   .sort((a, b) => WEEKLY_ORDER.indexOf(a.to) - WEEKLY_ORDER.indexOf(b.to))
+
+// Navigation éditoriale. Les familles techniques ci-dessus restent celles des exports.
+export const LIBRARY = [
+  ['news', 'Actualité', ['/radar-editorial', '/flux-etf', '/idees-classements', '/hey-grok', '/faits-marquants-marches']],
+  ['learn', 'Pédagogie', ['/fiches-etf', '/presentations', '/fiche-lexique', '/fiches-pratiques', '/tweets-factsheets']],
+  ['chart', 'Comparaisons', ['/comparatif-etf', '/comparatif-courtiers', '/comparateur-indices', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
+  ['case', 'Portefeuilles', ['/le-dca-de', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-publics', '/portefeuilles-investisseurs']],
+  ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-100-menages']],
+  ['library', 'Bibliothèque et gestion', ['/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir']],
+].map(([id, title, paths]) => ({
+  id, title, tools: paths.map(path => HOME_TOOLS.find(tool => tool.to === path)).filter(Boolean),
+}))

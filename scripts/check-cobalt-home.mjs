@@ -1,24 +1,33 @@
 import assert from 'node:assert/strict'
-import { HOME_TOOLS, TOOL_GROUPS } from '../src/tools.js'
+import { HOME_TOOLS, LIBRARY } from '../src/tools.js'
 import { editorialWeek, parisDay, periods, scheduleLabel } from '../src/data/editorial-calendar.js'
 
 // Shared by the home, weekly-publication and full tool suites.
 export async function checkCobaltHome(page) {
-  await page.getByRole('button', { name: 'Vue d’ensemble', exact: true }).click()
+  const nav = title => page.locator('.library-nav a:visible').filter({ hasText: title }).click()
+  await nav('Outils')
+  for (const width of [320, 360, 390, 768, 1280, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    assert.equal(await page.locator('.library-cards').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width > 900 ? 3 : 2)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  assert.deepEqual(LIBRARY.map(group => group.tools.length), [5,5,7,5,3,3])
+  for (const group of LIBRARY) {
+    await page.locator('.library-cards a').filter({hasText:group.title}).click()
+    await page.locator(".library-list").waitFor()
+    assert.deepEqual(await page.locator('.library-list a').evaluateAll(cards => cards.map(card => '/' + new URL(card.href).pathname.split('/').at(-1))), group.tools.map(tool => tool.to))
+    await page.locator('.library-back').click()
+  }
+  await page.getByText('Voir tous les outils', {exact:false}).click()
+  await page.locator(".library-list").waitFor()
   const paths = await page.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1)))
   assert.deepEqual(paths.slice().sort(), HOME_TOOLS.map(tool => tool.to.slice(1)).sort(), 'Each visible registry tool appears exactly once')
   assert.equal(new Set(paths).size, paths.length, 'No duplicate tools')
-  assert.equal(await page.locator('.home-favorite').count(), HOME_TOOLS.length)
-  for (const group of TOOL_GROUPS) {
-    const cards = await page.locator(`[data-group="${group.id}"] .workspace-tool-card`).evaluateAll(cards => cards.map(card => '/' + new URL(card.href).pathname.split('/').at(-1)))
-    assert(cards.every(path => group.tools.some(tool => tool.to === path)), `Wrong category: ${group.id}`)
-  }
+  assert.equal(await page.locator('[data-star]').count(), HOME_TOOLS.length)
   assert.equal(await page.locator('.workspace-brand').count(), 0, 'No decorative hero')
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 })
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: horizontal overflow`)
-    const columns = await page.locator('.home-overview').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
-    assert.equal(columns, 3, `${width}: three tools per row`)
     const problems = await page.locator('.workspace-tool-card').evaluateAll(cards => cards.flatMap(card => {
       const title = card.querySelector('h2').getBoundingClientRect()
       const dayBox = card.querySelector('.workspace-publication-day')?.getBoundingClientRect()
@@ -28,7 +37,8 @@ export async function checkCobaltHome(page) {
     }))
     assert.deepEqual(problems, [], `${width}: inaccessible or overlapping labels`)
   }
-  await page.getByRole('button', {name:'Calendrier',exact:true}).click()
+  await nav('Planning')
+  await page.locator('.home-calendar').waitFor()
   assert.equal(await page.getByRole('tab').count(), 7)
   const snapshot = []
   const today = parisDay(new Date(await page.evaluate(() => Date.now())))
@@ -40,7 +50,7 @@ export async function checkCobaltHome(page) {
     assert.equal(await panel.getAttribute('data-day'), String(index))
     assert.equal(await panel.locator('.home-day-band h2').textContent(), day.day + ' ' + day.date.getUTCDate())
     for (const [period] of periods) {
-      const links = day[period].filter(entry => entry.path)
+      const links = day[period].filter(entry => entry.path).sort((a,b) => Number(b.planned || !!b.optional) - Number(a.planned || !!a.optional))
       const slot = panel.locator(`[data-period="${period}"]`)
       assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), links.map(entry => (entry.href ?? entry.path).slice(1)), `${day.day}: exact ${period} destinations`)
       assert.deepEqual(await slot.locator('.workspace-tool-card h2').allTextContents(), links.map(entry => entry.title ?? HOME_TOOLS.find(tool => tool.to === entry.path).title))
@@ -50,7 +60,8 @@ export async function checkCobaltHome(page) {
       snapshot.push([index, period, day[period].map(entry => entry.path ?? entry.title)])
     }
   }
-  assert.match(await page.locator('.home-calendar-intro').innerText(), /✓ Prévu/)
-  await page.getByRole('button', {name:'Vue d’ensemble',exact:true}).click()
+  assert(await page.getByText('✓ Prévu', {exact:true}).count() > 0)
+  await nav('Recherche')
+  await page.locator('#home-tool-search').waitFor()
   return snapshot
 }

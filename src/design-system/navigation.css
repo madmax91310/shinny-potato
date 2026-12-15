@@ -1,0 +1,22 @@
+.workspace .workspace-masthead {background:#fffdf7;color:#172e50;padding:5px max(16px,calc((100% - 1440px)/2));border-bottom:1px solid #deded7;min-height:56px}
+.workspace .workspace-masthead .workspace-identity {display:flex;align-items:center;gap:10px;font: bold 21px Georgia,serif;color:#172e50;min-height:44px}
+.workspace-identity i {font:italic bold 29px/34px Georgia,serif;background:#204ec6;color:white;width:34px;text-align:center;border-radius:50%}
+.workspace .workspace-masthead a:focus-visible,.library-nav a:focus-visible,.library-groups :focus-visible,.library-menu summary:focus-visible {outline:3px solid #2556ca;outline-offset:-3px}
+.library-nav a,.library-groups a,.library-groups summary,.library-menu summary {display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:44px;font:600 14px/1.35 system-ui;color:#172e50;cursor:pointer;border-radius:9px;text-decoration:none}
+.library-nav kbd {margin-left:auto;font-size:12px}
+.library-groups {margin-top:14px;padding-top:14px;border-top:1px solid #deded7}
+.library-groups details:first-of-type {border-top:1px solid #deded7;padding-top:12px;margin-top:12px}
+.library-groups details a {font-weight:450;padding-left:18px}
+.library-groups summary:after {content:'+';margin-left:auto}
+.library-groups [open] summary:after {content:'−'}
+.library-nav a:hover,.library-groups :is(a,summary):hover {background:#f4f3ef}
+.library-nav a[aria-current],.library-groups a[aria-current] {background:#e8efff;color:#163fac}
+.library-menu,.library-dock {display:none}
+@media(max-width:900px){
+  .library-menu {display:block;position:relative}
+  .library-menu nav {position:absolute;right:0;top:100%;width:205px;padding:8px;background:#fffdf7;box-shadow:0 6px 30px #152b5033;border-radius:14px;z-index:100}
+  .library-dock {display:block;position:fixed;bottom:var(--keyboard-inset,0px);left:0;right:0;background:#fffdf7;border-top:1px solid #deded7;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:40}
+  .library-dock nav {display:grid;grid-template-columns:repeat(4,1fr)}
+  .library-dock a {flex-direction:column;gap:4px;font-size:12px;padding:6px 0}
+  .library-dock kbd {display:none}
+}

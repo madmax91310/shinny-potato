@@ -141,10 +141,12 @@ async function testWorkspaceNavigation(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.workspace-tool-card[href$="/comparatif-courtiers"]').click();
   await page.getByRole('heading', { name: "Comparatif courtiers", exact: true }).waitFor();
-  await page.locator('.workspace-mobile-menu summary').click();
-  await page.locator('.workspace-mobile-menu').getByRole('link', { name: "Présentation d'ETF", exact: true }).click();
+  await page.locator('.library-menu summary').click();
+  await page.locator('.library-menu a').filter({hasText:'Outils'}).click()
+  await page.locator('.library-cards a').filter({hasText:'Pédagogie'}).click()
+  await page.locator('.library-list a[href$="/fiches-etf"]').click()
   await page.getByRole('group', { name: 'Choisir un ETF', exact: true }).waitFor();
-  checks.menuCloses = await page.locator('.workspace-mobile-menu').getAttribute('open') === null;
+  checks.menuCloses = await page.locator('.library-menu').getAttribute('open') === null;
   await page.reload({ waitUntil: 'networkidle' });
   checks.directLink = await page.getByRole('heading', { name: "Présentation d'ETF", exact: true }).isVisible();
   checks.mobileEtf = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
