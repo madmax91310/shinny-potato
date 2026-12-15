@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.parse
-from data_automation import UTC, reject, retry_delay, ResponseFormatError
+from data_automation import stagger, UTC, reject, retry_delay, ResponseFormatError
 
 
 def download(url, max_bytes=8_000_000, headers=None, url_validator=None, return_source=False, *, timeout=25, max_attempts=3, return_metadata=False):
@@ -51,14 +51,14 @@ def download(url, max_bytes=8_000_000, headers=None, url_validator=None, return_
                         if response.headers.get(key) is not None}}
                 return (body,response.geturl()) if return_source else body
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
             delay = retry_delay(error, attempt, defer_long=True)
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError):
             if attempt == max_attempts - 1:
                 raise
             delay = 2 ** attempt
-        time.sleep(delay)
+        time.sleep(stagger(delay))
 
 
 def public_page(url, content_types=('text/html',), max_bytes=12_000_000):
