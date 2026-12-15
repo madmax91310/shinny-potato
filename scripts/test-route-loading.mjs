@@ -27,12 +27,17 @@ try {
   assert.deepEqual(requested, new Set([...initialFiles, ...homeFiles]), 'Home fetched unrelated deferred code')
   await page.getByRole('heading', { name: 'Planning' }).waitFor()
 
+  const localKeys = ['el-etf-flows-v1', 'el-public-portfolios-v1']
+  await page.evaluate(keys => keys.forEach(key => localStorage.setItem(key, 'archive-' + key)), localKeys)
   for (const retired of ['flux-etf', 'portefeuilles-publics']) {
-    await page.goto(`${base}/${retired}`)
+    await page.goto(`${base}/${retired}?archive=1#historique`)
     await page.waitForURL(`${base}/`)
     await page.getByRole('heading', { name: 'Planning' }).waitFor()
     assert.equal(await page.locator(`a[href$="/${retired}"]`).count(), 0)
   }
+
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), localKeys),
+    localKeys.map(key => 'archive-' + key))
 
   // Hold a tool's JS to prove that Suspense leaves the shell visible and usable.
   let release

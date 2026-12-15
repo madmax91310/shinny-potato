@@ -5,7 +5,7 @@ export const tools = {
   dca:['Portefeuille & DCA','le-dca-de'], investor:['Investisseur connu','portefeuilles-investisseurs'],
   index:['Coulisses des indices','tweets-factsheets'], france:['La France en chiffres','france-100-menages'],
   sheet:['Fiches pratiques','fiches-pratiques'], insurance:['Présentations','presentations'],
-  flows:['Flux ETF','flux-etf'], comparison:['Comparateur d’indices','comparateur-indices'],
+  comparison:['Comparateur d’indices','comparateur-indices'],
   story:['Histoires de marchés','faits-marquants-marches'], grok:['Hey @Grok','hey-grok'],
   buying:['Pouvoir d’achat','pouvoir-achat'], annual:['Performance depuis','performance-depuis'],
   lexicon:['Fiche lexique','fiche-lexique'], past:['Il y a X ans','il-y-a-x-ans']
