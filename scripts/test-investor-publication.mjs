@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { normalizePortfolio, buildTweet, percentage } from '../src/pages/investor-portfolio/data.js'
+import { normalizePortfolio, percentage } from '../src/pages/investor-portfolio/data.js'
 import { editorialCopy } from '../src/pages/investor-portfolio/editorial.js'
 import { logoIdentity } from '../src/pages/investor-portfolio/media.js'
 import { cash, publicationPlan, reportedAmount, portfolioOwner, POSTER, colorPositions, shortPosition, positionColor } from '../src/pages/investor-portfolio/publication.js'

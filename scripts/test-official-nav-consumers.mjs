@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import {ASSETS} from '../src/data/market-history.js'
 import {qualifyHistoryWindow} from '../src/data/history-window-quality.js'
 import {derive,buildTweetText} from '../src/pages/investment-calculator/lib.js'
-import {getAnnualReturns,performanceBasis} from '../src/pages/tweet-midi/data/marketHistory.js'
+import {getAnnualReturns} from '../src/pages/tweet-midi/data/marketHistory.js'
 import {periodReturn} from '../src/pages/performance-rankings/engine.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 const levels=JSON.parse(fs.readFileSync('src/data/anniversary-levels.json'))

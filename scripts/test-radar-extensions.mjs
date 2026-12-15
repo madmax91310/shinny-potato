@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { EXTRA_SOURCES, extraDiscovery } from './lib/radar-extra-sources.mjs'
+import { EXTRA_SOURCES } from './lib/radar-extra-sources.mjs'
 import { parsePublication,collectPublications } from './lib/radar-publications.mjs'
 import { editorialState,editorialAssessment,factType } from '../src/lib/radar-editorial.js'
 import { housingConventions,compatibleHousing,qualifyDvfSales,DVF_MIN_SALES,mortgageScenario } from '../src/lib/radar-housing.js'
