@@ -22,7 +22,9 @@ class DownloadRecoveryTests(unittest.TestCase):
             result = download('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS', timeout=60, max_attempts=4)
             self.assertEqual(result, b'official CSV')
             self.assertEqual([c.kwargs['timeout'] for c in make.return_value.open.call_args_list], [60]*3)
-            self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+            self.assertEqual(sleep.call_count, 2)
+            for i, call in enumerate(sleep.call_args_list):
+                self.assertTrue(2**i <= call.args[0] <= 2**i + 0.5)
 
     def test_exhaustion_and_permanent_access_errors_are_not_silenced(self):
         for failure, attempts in [(TimeoutError('timeout'), 4), (urllib.error.HTTPError('https://example.org', 403, 'Forbidden', None, None), 1)]:

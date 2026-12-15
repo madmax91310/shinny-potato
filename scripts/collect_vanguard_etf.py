@@ -8,7 +8,7 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
-from data_automation import reject, retry_delay
+from data_automation import stagger, reject, retry_delay
 from issuer_documents import download, pdf_text, document_date, proof, validated_rows, bounded_return
 
 API = 'https://www.vanguard.co.uk/gpx/graphql'
@@ -53,13 +53,13 @@ def fetch_query(query, variables, operation):
                 reject('Vanguard GPX query failed: ' + str(data['errors'])[:300])
             return data
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            time.sleep(retry_delay(error, attempt, defer_long=True))
+            time.sleep(stagger(retry_delay(error, attempt, defer_long=True)))
         except (urllib.error.URLError, TimeoutError):
             if attempt == 2:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(stagger(2 ** attempt))
 
 
 def parse_api(body, share, now):

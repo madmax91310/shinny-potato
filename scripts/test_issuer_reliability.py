@@ -199,7 +199,8 @@ class Reliability(unittest.TestCase):
             builder.return_value.open.return_value=response
             self.assertEqual(download('https://issuer.test/file.pdf'),b'%PDF-complete')
             self.assertEqual(builder.return_value.open.call_count,2)
-            sleep.assert_called_once_with(1)
+            sleep.assert_called_once()
+            self.assertTrue(1 <= sleep.call_args.args[0] <= 1.5)
         response.read.side_effect=http.client.IncompleteRead(b'partial')
         with patch('issuer_documents.urllib.request.build_opener') as builder,patch('issuer_documents.time.sleep'):
             builder.return_value.open.return_value=response
@@ -223,7 +224,8 @@ class Reliability(unittest.TestCase):
             builder.return_value.open.side_effect = [e('12'), e('99999'), e('1')]
             with self.assertRaises(urllib.error.HTTPError): download('https://issuer.test/file.pdf')
             # Defer the second response to another cycle. No early third request.
-            self.assertEqual([c.args[0] for c in sleep.call_args_list], [12])
+            sleep.assert_called_once()
+            self.assertTrue(12 <= sleep.call_args.args[0] <= 12.5)
             self.assertEqual(builder.return_value.open.call_count, 2)
 
     def test_ishares_api_outage_recovers_exact_share_from_current_html(self):
