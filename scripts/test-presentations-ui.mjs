@@ -24,6 +24,12 @@ try {
     }
     await page.getByRole('tab',{name:'Texte',exact:true}).click()
     assert.equal(await page.locator('#actor-draft').inputValue(),buildActorTweet(record))
+    if (['tudigo', 'hectarea'].includes(record.id)) {
+      await page.getByRole('button',{name:'Copier le texte',exact:true}).click()
+      const original=await page.evaluate(()=>navigator.clipboard.readText())
+      assert.equal(original,buildActorTweet(record))
+      assert.doesNotMatch(original,/accès ne sont pas encore ouverts|8 à 12 % sur les fermages/)
+    }
     await page.locator('#actor-draft').fill(`Retouche ${record.id}`)
     await page.getByRole('button',{name:'Copier le texte',exact:true}).click()
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),`Retouche ${record.id}`)

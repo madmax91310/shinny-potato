@@ -7,6 +7,19 @@ from collect_presentation_actors import parse,refresh,SOURCES,platform_activity
 ROOT=pathlib.Path(__file__).parent
 TODAY=dt.date(2026,10,9)
 class ActorTermsTests(unittest.TestCase):
+ def test_valley_exact_product_isin_and_pdf(self):
+  from collect_presentation_actors import collect
+  from unittest.mock import patch
+  docs=self.fixtures()['france-valley']
+  day=dt.date(2026,12,15)
+  original=docs[3]
+  for bad in [original.replace('FR001400NIQ1','FR001400NIQ2'),original.replace('GFI FRANCE VALLEY PATRIMOINE','GFI FRANCE VALLEY PATRIMOINE PART B'),original+' Code ISIN : FR0000000000',original.replace('20/04/2026','20/04/2027'),original+' Date de production du document d’informations clés : 21/04/2026']:
+   with self.subTest(case=bad[-42:]),self.assertRaises(ValueError):
+    parse('france-valley',docs[:3]+[bad],day)
+  for raw in [b'<html>not found</html>',b'%PDF-1.6 truncated',b'%PDF-1.7\n<html>error</html>\n%%EOF']:
+   with patch('collect_presentation_actors.fetch',side_effect=[b'a',b'b',b'c',raw]),self.assertRaises(ValueError):
+    collect('france-valley',day)
+
  def test_hectarea_two_commission_bases_and_withdrawal(self):
   day=dt.date(2026,12,15)
   docs=self.fixtures()['hectarea']

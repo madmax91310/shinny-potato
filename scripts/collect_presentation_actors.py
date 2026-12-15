@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import pathlib
+import subprocess
 import os
 import re
 from bs4 import BeautifulSoup
@@ -93,7 +94,10 @@ def parse(id_, documents, today):
   required(r'récupère donc les 20% de TVA.*?impact économique net est donc bien en HT',fees)
   offers=[offer('gfi-patrimoine','GFI France Valley Patrimoine','Parts du GFI Patrimoine, hors autres produits France Valley ; communication publicitaire, DIC sur demande.',{'access':f'Minimum annoncé dans les caractéristiques : {fmt(ticket)} €. La page conserve ailleurs un ancien montant : retenir la rubrique du produit et confirmer avant souscription.','fees':f'Souscription : {fmt(entry)} % TTC maximum. Gestion du GFI : {fmt(management)} % TTC/an maximum sur la valeur des actifs. Dépositaire : 4 200 € TTC + 0,048 % jusqu’à 50 M€, 0,03 % entre 50 et 200 M€, 0,018 % au-delà. Acquisition : expertise environ 12–120 € TTC/ha, transaction {fmt(transaction)} % TTC, notaire/mutation environ {fmt(notary)} %. Donation/succession : procédure forfaitaire 1 200 € TTC. Frais du véhicule, bases distinctes ; TVA récupérée par le GFI, impact économique HT selon la page.','duration':f'Placement recommandé : au moins {fmt(horizon)} ans ; détention minimale ELTIF : {fmt(minimum)} mois. Ni le minimum de détention ni la recommandation ne garantissent une sortie.','income':'Exploitation forestière et évolution du prix des parts ; excédent d’exploitation réinvesti dans le fonds, revenus non garantis.','exit':'Revente dépendante des souscriptions ou acquisitions enregistrées ; pas de garantie de délai ni de prix.'},['DIC et conditions de souscription actualisées à obtenir'],[['Minimum annoncé',f'{fmt(ticket)} €'],['Souscription max.',f'{fmt(entry)} % TTC'],['Gestion max. / an',f'{fmt(management)} % TTC']])]
   dic=texts[3]
-  required(r'Nom du produit : GFI FRANCE VALLEY PATRIMOINE',dic)
+  # The ELTIF registration identifies the fund, not the share class.
+  required(r"Nom du produit : GFI FRANCE VALLEY PATRIMOINE Nom de l[’']Initiateur du PRIIP : FRANCE VALLEY Code ISIN : FR001400NIQ1\b",dic)
+  if any(dic.count(label)!=1 for label in ('Nom du produit :','Code ISIN :','Date de production du document')):
+   raise ValueError('Ambiguous France Valley DIC identity or edition')
   stamp=required(r'Date de production du document d’informations clés : (\d{2})/(\d{2})/(20\d{2})',dic)
   dic_date=f'{stamp[3]}-{stamp[2]}-{stamp[1]}'
   if dt.date.fromisoformat(dic_date)>today:raise ValueError('Future GFI key information document')
@@ -314,7 +318,17 @@ def platform_activity(id_, documents, today):
 
 def collect(id_,today):
  raw=[fetch(u) for u in SOURCES[id_]]
- documents=[pdf_text(data) if u.endswith('.pdf') else data.decode() for u,data in zip(SOURCES[id_],raw)]
+ documents=[]
+ for url,data in zip(SOURCES[id_],raw):
+  if not url.endswith('.pdf'):
+   documents.append(data.decode())
+   continue
+  if not data.startswith(b'%PDF-') or not data.rstrip().endswith(b'%%EOF'):
+   raise ValueError('Missing or incomplete official PDF')
+  try:
+   documents.append(pdf_text(data))
+  except subprocess.SubprocessError as exc:
+   raise ValueError('Unreadable official PDF') from exc
  proof_dir=os.environ.get('ACTOR_SOURCE_PROOF_DIR')
  if proof_dir:
   dest=pathlib.Path(proof_dir);dest.mkdir(parents=True,exist_ok=True)
