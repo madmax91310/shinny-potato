@@ -675,10 +675,9 @@ async function testTweetMidi(page) {
   let failed = [];
   for (const label of formats) {
     await page.getByRole("button", { name: label, exact: true }).click();
-    if (label === "Comparatif ETF") {
-      // The embedded comparison is lazy-loaded. Its loading message is not a preview.
-      await page.locator(".ce .tool-preview pre").filter({ hasText: /\S/ }).waitFor({ state: "visible", timeout: 15000 });
-    } else await page.waitForTimeout(150);
+    // The embedded comparison is lazy. Its loading message is not a publication.
+    if (label === 'Comparatif ETF') await page.locator('.ce .tool-preview pre').waitFor({ state: 'attached' });
+    else await page.waitForTimeout(150);
     const text = await page.locator("body").innerText();
     if (text.length < 500) failed.push(label);
   }

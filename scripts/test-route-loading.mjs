@@ -156,6 +156,8 @@ try {
       await opening.getByRole('heading', { name: 'Planning', exact: true }).waitFor()
       await opening.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
       await opening.locator('.library-back').click()
+      // evaluateAll can otherwise read the previous screen during the route transition.
+      await opening.locator('.library-list a').first().waitFor()
       const destination = await opening.locator('.workspace-tool-card').evaluateAll((cards, path) =>
         cards.find(card => new URL(card.href).pathname.endsWith(path))?.getAttribute('href'), tool.to)
       assert(destination, `Missing tool link: ${tool.to}`)
