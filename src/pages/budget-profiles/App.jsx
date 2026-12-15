@@ -18,6 +18,7 @@ const BudgetTextEditor = lazy(() => import('./BudgetTextEditor.jsx'))
 const PreparationPanel = lazy(() => import('./PreparationPanel.jsx'))
 const PublicationQueue = lazy(() => import('./PublicationQueue.jsx'))
 const PublicationSelection = lazy(() => import('./PublicationSelection.jsx'))
+const BudgetFilters = lazy(() => import('./BudgetFilters.jsx'))
 const BackupPanel = lazy(() => import('./BackupPanel.jsx'))
 const SourceEvidencePanel = lazy(() => import('./SourceEvidencePanel.jsx'))
 const ParticipantEditor = lazy(() => import('./ParticipantEditor.jsx'))
@@ -38,6 +39,7 @@ export default function App() {
   const [scheduledDates, setScheduledDates] = useState(queuedInitial.dates)
   const [saved, setSaved] = useState(loadSavedDrafts)
   const [subscriberOpen, setSubscriberOpen] = useState(initial.value.profile.kind === 'participant')
+  const [filtersOpened, setFiltersOpened] = useState(false)
   const [filters, setFilters] = useState({ country: '', income: '', family: '', children: '', housing: '' })
   const [backupOpen, setBackupOpen] = useState(false)
   const [evidenceOpen, setEvidenceOpen] = useState(false)
@@ -114,9 +116,6 @@ export default function App() {
     memoryDrafts.current = new Map(loadSavedDrafts().map(d => [d.profile.id, d]))
     setRecord(refreshBudgetDraft(loadDraft(record).value)); setUsed(loadUsage().value); setPublished(loadPublished().value); setPublicationDates(loadPublished().dates); setQueued(loadQueued().value); setScheduledDates(loadQueued().dates); setSaved(loadSavedDrafts())
   }
-  function filter(key, title, options) {
-    return <label>{title}<ChoicePicker aria-label={title} value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}><option value="">Tous</option>{options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</ChoicePicker></label>
-  }
   async function copy(value) { try { await copyPublicationText(value); setFeedback('Texte copié.') } catch { setFeedback('Copie impossible. Sélectionne le texte.') } }
   return <div className="dca-profiles-scope dca-simple budget-profiles-scope">
     <PageHeader title="Le budget de…" subtitle="Choisis un profil ou prépare une participation, puis récupère le texte et l’image."/>
@@ -139,13 +138,12 @@ export default function App() {
         <div className="dca-mode"><button aria-pressed={prepared} onClick={() => choose(profiles[0])}>Profils</button><button aria-pressed={!prepared} onClick={createSubscriber}>Créer un profil d’abonné</button></div>
         {prepared && <>
           <label>Rechercher un profil<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Profil, revenu, mois…"/></label>
-          <details><summary>Filtrer les profils</summary><div className="budget-filters">
-            {filter('country', 'Pays de résidence', [...new Set(profiles.map(p => p.country).filter(Boolean))].sort().map(c => [c, c]).concat([['unknown', 'Non renseigné']]))}
-            {filter('income', 'Ressources mensuelles par devise', ['EUR', 'CHF'].flatMap(c => [[0,1500],[1500,2500],[2500,4000],[4000,7000],[7000,Infinity]].map(([min,max]) => [`${c}:${min}:${max}`, `${min.toLocaleString('fr-FR')}${max === Infinity ? ' et plus' : ` à moins de ${max.toLocaleString('fr-FR')}`} ${c}`])))}
-            {filter('family', 'Configuration du foyer', [['single','Personne seule'],['couple','Couple'],['other','Autre configuration'],['unknown','Non renseignée']])}
-            {filter('children', 'Enfants au foyer', [['yes','Avec enfants'],['no','Sans enfants'],['unknown','Non renseigné']])}
-            {filter('housing', 'Logement', [['tenant','Locataire'],['owner','Propriétaire'],['other','Autre situation'],['unknown','Non renseigné']])}
-          </div><p className="dca-note">Les tranches EUR et CHF sont séparées, sans conversion. Une information absente reste non renseignée.</p><Button variant="secondary" onClick={() => setFilters({ country: '', income: '', family: '', children: '', housing: '' })}>Effacer les filtres</Button></details>
+          <details onToggle={e => { if (e.currentTarget.open) setFiltersOpened(true) }}>
+            <summary>Filtrer les profils</summary>
+            {filtersOpened && <Suspense fallback={<p>Chargement…</p>}>
+              <BudgetFilters {...{ profiles, filters, setFilters }} />
+            </Suspense>}
+          </details>
           <label className="budget-check"><input type="checkbox" checked={unused} onChange={e => setUnused(e.target.checked)}/>Masquer les profils déjà utilisés</label>
           <label className="budget-check"><input type="checkbox" checked={hidePublished} onChange={e => setHidePublished(e.target.checked)}/>Masquer les profils publiés</label>
           <p className="dca-note">{filtered.length} profil{filtered.length > 1 ? 's' : ''} · {profiles.filter(p => published.includes(p.id)).length} publié(s) · triés par période du budget</p>

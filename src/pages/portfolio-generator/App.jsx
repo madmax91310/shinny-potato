@@ -1,3 +1,4 @@
+import useCopyRequest from '../../design-system/useCopyRequest.js'
 import { useLibrary, Library } from './library.jsx'
 import { compareWorld } from './comparison.js'
 import { overlapNotes } from './controls.js'
@@ -18,7 +19,7 @@ import { instrumentOption } from '../../data/asset-selection.js'
 import ReplacementPanel from './ReplacementPanel'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import SettingsDetails from '../../design-system/SettingsDetails'
-import { useMemo, useState, useRef, useCallback } from 'react'
+import { useMemo, useState, useRef, useCallback, useEffect } from 'react'
 import {
   generatePortfolio,
   replacePortfolioAsset,
@@ -383,7 +384,7 @@ function GeneratorWorkspace({search}) {
   const [include,setInclude]=useState(false)
   const [draft,setDraft]=useState(null)
   const comparison=current && compare ? compareWorld(current.selection) : null
-  const generated=useMemo(()=>current?renderTweetText(current)+(include && comparison?.ok?'\n\n'+comparison.text:''):'',[current,comparison?.text,include])
+  const generated=useMemo(()=>current?renderTweetText(current)+(include && comparison?.ok?'\n\n'+comparison.text:''):'',[current,comparison?.ok,comparison?.text,include])
   const rows=current?.selection.map(({id,pct,isin})=>({id,pct,isin}))
   const context=JSON.stringify([rows,current?.perf,current?.profileId,current?.riskId,current?.familyId,current?.presetId,compare,include,comparison?.text,generated])
   const stale=draft && draft.context!==context
@@ -520,11 +521,16 @@ function GeneratorWorkspace({search}) {
     finally {setManualLoading(false)}
   }, [manualSelection, manualProfile,manualLoading])
 
+  const beginCopy = useCopyRequest(context, tweetText)
+  useEffect(() => { setCopyState('idle') }, [context, tweetText])
   const handleCopy = useCallback(async () => {
+    const signal = beginCopy()
     try {
-      await copyPublicationText(tweetText)
+      await copyPublicationText(tweetText, signal)
+      if (signal.aborted) return
       setCopyState('done')
     } catch {
+      if (signal.aborted) return
       const ta = textareaRef.current
       if (ta) {
         ta.value = tweetText
@@ -534,8 +540,8 @@ function GeneratorWorkspace({search}) {
       }
       setCopyState('error')
     }
-    window.setTimeout(() => setCopyState('idle'), 2200)
-  }, [tweetText])
+    window.setTimeout(() => { if (!signal.aborted) setCopyState('idle') }, 2200)
+  }, [tweetText, beginCopy])
 
   return (
     <div className="pg-scope">
