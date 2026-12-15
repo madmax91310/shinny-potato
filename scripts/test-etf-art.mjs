@@ -50,7 +50,9 @@ try {
         const text=labels.join(' ').replace(/\s/g,'')
         for(const v of [etf.name.replace(' ('+model.title+')',''),model.title,etf.isin,model.fee,etf.listing.ticker,model.issuer.toUpperCase()])
           if (!text.includes(v.replace(/\s/g,''))) throw new Error('Identité '+id+' '+v)
-        if (/\d\d\/\d\d\/\d{4}|\d{4}-\d\d-\d\d|Encours/.test(text)) throw new Error('Date ou encours '+id)
+        const cutoff='Au '+model.period.asOf.split('-').reverse().join('/')
+        if (!labels.includes(cutoff)) throw new Error('Arrêté des performances '+id)
+        if (/\d\d\/\d\d\/\d{4}|\d{4}-\d\d-\d\d|Encours/.test(text.replace(cutoff.replace(/\s/g,''),''))) throw new Error('Date ou encours '+id)
         if (labels.filter(s=>s==='Épargnant Libre').length!==1) throw new Error('Signature')
         if (!document.fonts.check('700 48px SheetOutfit') || !document.fonts.check('500 57px ExportEditorial')) throw new Error('Police')
         for(const [k,v] of model.period.values.entries()) {

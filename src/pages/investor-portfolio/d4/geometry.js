@@ -25,6 +25,12 @@ export function boxes(d, R, Y) {
     // Fixed Inter glyph advances keep pagination independent of Canvas rounding.
     const width = (label, px, weight = 800) =>
       Array.from(label).reduce((em, ch) => em + (advances[weight][ch] ?? 1) - 0.028, 0) * px
+    if (d.k === 'buffett-90-10' && e.cusip === 'us-treasury-short') {
+      const lines = ['Trésor américain', 'à court terme']
+      size = 32
+      const w = Math.ceil(max(...lines.map(line => width(line, size)), width(p, ps, 850))) + 4
+      return { name: lines.join(' '), lines, p, w, h: size * 2 + ps + 6, size }
+    }
     if (e.group && R <= 348) while (size > 24 && width(name, size) > 175) size--
     while (width(name, size) > 165 && size > 30) size--
     if (width(name, size) > (e.group ? 270 : 180)) {

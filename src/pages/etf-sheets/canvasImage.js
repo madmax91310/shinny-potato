@@ -1,3 +1,4 @@
+import { imageDate } from '../../lib/imageDate.js'
 import { loadArtImage, loadEditorialFont } from '../../lib/art-resources.js'
 
 const ink='#041831'
@@ -89,7 +90,8 @@ export async function renderETFImage(model) {
   text(model.fee.replace(' ','\u00a0'),709,910,337,58,760,'#0929ad')
   ctx.fillStyle=ink
   ctx.fillRect(41,955,998,1.5)
-  text('Performances en '+(currencies[period.currency] || period.currency),43,1036,993,52,700)
+  text('Performances en '+(currencies[period.currency] || period.currency),43,1036,624,46,700)
+  text('Au '+imageDate(period.asOf),1040,1036,347,39,600,ink,'right')
   const data=period.values.flatMap((v,i)=>Number.isFinite(v)?[{label:['1 mois','3 mois','1 an'][i],v:Number(v.toFixed(2))}]:[])
   data.forEach(({label,v},i)=>{
     const x=44+i*(1044/data.length)

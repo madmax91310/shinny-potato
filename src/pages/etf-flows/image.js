@@ -14,10 +14,12 @@ export function renderFlowImage(o, rows, archive = false, {manual = false} = {})
   c.font = '26px Arial'
   if (c.measureText(o.universe.label).width > 1072) throw Error('Libellé de périmètre trop long pour le visuel.')
   c.fillText(o.universe.label,64,290)
+  if (rows.some(r => !Number.isFinite(r.amount))) throw Error('Montant absent ou invalide.')
+  // All groups use the same zero and the same currency unit, before formatting.
+  const scale = Math.max(...rows.map(r => Math.abs(r.amount))) || 1
   let y = 350
   for (const g of groups) {
     c.fillStyle = '#163d35'; c.font = 'bold 32px Arial'; c.fillText(g.title,64,y); y += 52
-    const scale = Math.max(...g.rows.map(r => Math.abs(r.amount)),1)
     for (const r of g.rows) {
       c.fillStyle = '#182b27'; c.font = 'bold 30px Arial'
       let size = 30

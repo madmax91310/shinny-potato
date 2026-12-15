@@ -66,7 +66,7 @@ function panel(ctx, entry, plan) {
   title.lines.forEach((line, i) => text(ctx, line, compact ? center : x + 25, (compact ? 90 : 155) + i * (title.size + 12), title.size,
     { width: compact ? width : width * .60, align: compact ? 'center' : 'left', weight: 800 }))
   const period = `${performancePeriod(returns, true)} · EN ${asset.currency}`
-  text(ctx, period, compact ? center : x + width - 25, (compact ? 275 : 290) + extra, compact ? 31 : 42,
+  text(ctx, period, compact ? center : x + width - 25, (compact ? 275 : 290) + extra, compact ? 38 : 42,
     { width: compact ? width : width * .35, align: compact ? 'center' : 'right' })
   const top = (compact ? 350 : 400) + extra, bandH = compact ? 280 : 465
   roundedBox(ctx, x, top, width, bandH, compact ? 28 : 42, BLUE)
@@ -102,7 +102,11 @@ export async function renderPerformanceImage(item) {
   plans.forEach(plan => { plan.extra = extra })
   canvas.height = Math.max(...plans.map(plan => plan.layout.height + extra))
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, canvas.height)
-  corner(ctx, 0, 0, 1); corner(ctx, W, canvas.height, -1)
+  ctx.save()
+  if (compact) ctx.scale(.42, .42)
+  corner(ctx, 0, 0, 1)
+  ctx.restore()
+  corner(ctx, W, canvas.height, -1)
   formatPerformanceEntries(entries).forEach((entry, i) => panel(ctx, entry, plans[i]))
   text(ctx, 'Épargnant Libre', W / 2, canvas.height - 115, 46)
   return canvas

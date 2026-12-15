@@ -4,6 +4,8 @@ import { spawn } from 'node:child_process'
 import { readFile, mkdir } from 'node:fs/promises'
 import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
 import { ETFS } from '../src/data/etf-cards.js'
+import { publication } from '../src/pages/etf-sheets/publication.js'
+import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
 import { choose } from './card-selection.mjs'
 import { commodityAllocationLines } from '../src/data/commodity-allocation.js'
 const port = 4339
@@ -47,7 +49,10 @@ try {
   await page.locator('.publication-image-stage img').waitFor()
   const labels=await page.evaluate(()=>window.drawn)
   assert(labels.includes(isin))
-  assert.doesNotMatch(labels.join(' '),/\d{2}\/\d{2}\/\d{4}/)
+  // Seul l’arrêté des performances figure sur le PNG, jamais celui de l’allocation.
+  const cutoff='Au '+publication(getPresentationCopy(etf)).period.asOf.split('-').reverse().join('/')
+  assert(labels.includes(cutoff))
+  assert.doesNotMatch(labels.join(' ').replace(cutoff,''),/\d{2}\/\d{2}\/\d{4}/)
   await page.getByRole('tab',{name:'Texte',exact:true}).click()
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.screenshot({path:`test-artifacts/commodities/${isin}.png`,fullPage:true})

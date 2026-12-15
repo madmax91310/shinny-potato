@@ -132,7 +132,13 @@ try {
           const top=text.indexOf('Top 10')
           if(top<1||text[top-1]!==weight(c.topWeight))throw new Error(sheet.id+' wrong top-ten total')
           if(!text.includes('Autres entreprises')&&!text.some(t=>t.startsWith('Autres entreprises ·')))throw new Error(sheet.id+' missing remainder')
-          if(text.some(t=>/source|2026|technique|approximation/i.test(t)))throw new Error(sheet.id+' unwanted metadata in PNG')
+          // Only the selected composition's effective date belongs in the legend.
+          const date=c.asOf.split('-').reverse().join('/')
+          const marker=text.indexOf('Composition au')
+          if(marker<0 || text[marker+1]!==date || text.lastIndexOf('Composition au')!==marker)
+            throw new Error(sheet.id+' missing or wrong composition date '+date)
+          if(text.some((t,i)=>i!==marker+1 && /source|2026|technique|approximation|\d{2}[./-]\d{2}[./-]\d{4}|\d{4}-\d{2}-\d{2}/i.test(t)))
+            throw new Error(sheet.id+' unwanted metadata in PNG')
           if(text.filter(t=>t==='Épargnant Libre').length!==1)throw new Error('Signature')
           for(const b of boxes)if(b.x<0||b.x+b.w>canvas.width+.1||b.y+b.h>canvas.height)throw new Error(sheet.id+' clipping '+b.value)
           for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++){

@@ -63,10 +63,10 @@ function corner(ctx,x,y,size,flip=false,bottom=false){
  ctx.shadowBlur=0;ctx.strokeStyle=C.gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(0,size);ctx.stroke();ctx.restore()
 }
 function cellSize(label,value,n){
- if(label==='ISIN')return 36
+ if(label==='ISIN')return n===3?46:36
  if(label==='Frais annuels' && /^[\d\s,.]+ %$/.test(value))return 92
  if(/^(Frais annuels|Capital final|Encours|Titres|Plafond de versement)$/.test(label) && /^[+−\-\d\s,.]+(?:%|M€|M EUR|€|ans)?$/.test(value))return n===3?68:76
- return n===3?34:39
+ return 39
 }
 export function drawSheet(canvas,sheet){
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Impossible de créer l’image')
@@ -84,6 +84,11 @@ export function drawSheet(canvas,sheet){
    let size=cellSize(row[0],value,n)
    // Numeric values keep a single line whenever possible; source precision and
    // units are preserved, with no extrapolation or currency conversion.
+   if(n===3 && row[0]==='ISIN'){
+    font(ctx,size,700,true)
+    while(size>36 && ctx.measureText(value).width>colW-16)font(ctx,--size,700,true)
+    return block(ctx,value,colW-16,size,700,true)
+   }
    if(size>40){font(ctx,size,700,true);while(ctx.measureText(value).width>inner&&size>42){size--;font(ctx,size,700,true)}}
    return block(ctx,value,inner,size,size>40?700:400,size>40 || row[0]==='ISIN')
   })
