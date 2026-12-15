@@ -142,6 +142,20 @@ function portfolioNotes(result, measure, width) {
 }
 
 function drawRegularity(ctx, result, regularity, width, margin, footerY) {
+  if (regularity.stats.length >= 5) {
+    const columns = Math.ceil(regularity.stats.length / 2)
+    const cell = (width - 2 * margin) / columns
+    fit(ctx, `Première place sur ${regularity.count} périodes glissantes de ${regularity.months / 12} ans · égalités partagées`, width / 2, footerY - 5, 30, width - 96, MUTED, 'center')
+    regularity.stats.forEach((s, i) => {
+      const x = margin + (i % columns) * cell
+      const y = footerY + 33 + Math.floor(i / columns) * 39
+      const order = result.assets.findIndex(asset => asset.id === s.id)
+      fit(ctx, s.label, x + 23, y, 32, cell - 186, result.assets[order]?.rankingColor ?? COLORS[order])
+      const share = (100 * s.wins / regularity.count).toLocaleString('fr-FR', { maximumFractionDigits: 1 })
+      fit(ctx, `${share} %`, x + cell - 20, y, 36, 132, INK, 'right')
+    })
+    return
+  }
   fit(ctx, `Première place sur ${regularity.count} périodes glissantes de ${regularity.months / 12} ans · égalités partagées`, width / 2, footerY, 21, width - 96, MUTED, 'center')
   const w = (width - margin * 2) / regularity.stats.length
   regularity.stats.forEach((s, i) => {

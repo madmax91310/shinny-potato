@@ -207,10 +207,10 @@ async function companiesPanel(ctx,p,y){
  const holdings=await loadHoldings(p.lines.map(l=>l.asset))
  const result=portfolioCompanies(p.lines,references,holdings)
  panel(ctx,35,y-20,1530,270)
- centered(ctx,result.complete?'Les 10 premières entreprises':'Principales entreprises identifiées',800,y+27,1450,34)
+ centered(ctx,result.complete?'Les 10 premières entreprises':'Principales entreprises identifiées',800,y+41,1450,31)
  // Portfolio percentages retain the full denominator, including assets without holdings.
- const subtitle=result.complete?`${pct(result.topWeight)} du portefeuille`:`Composition partielle · ${pct(result.coverage)} du portefeuille identifié`
- ctx.save();ctx.textAlign='center';text(ctx,subtitle,800,y+58,1450,20,C.muted,400);ctx.restore()
+ const subtitle=result.complete?`${pct(result.topWeight)} du portefeuille`:`Composition partielle · Supports analysés : ${pct(result.portfolioWeight)} du portefeuille · Somme des expositions : ${pct(result.coverage)}`
+ ctx.save();ctx.textAlign='center';text(ctx,subtitle,800,y+73,1450,24,C.muted,400);ctx.restore()
  result.rows.forEach((r,i)=>{
   const x=65+(i%5)*298,top=y+108+Math.floor(i/5)*84
   text(ctx,`${i+1}. ${r.name}`,x,top,270,22,C.ivory,400)

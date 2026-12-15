@@ -1,3 +1,4 @@
+import ArchiveImage from './ArchiveImage.jsx'
 import { copyPayload, matchesReference, resumeVersion } from './versions.js'
 import BankChoice from './BankChoice.jsx'
 import { forwardRef, lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
@@ -105,7 +106,7 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
   async function handleCopy(publish = false, hook) {
     const payload = copyPayload({tweet, version, familyDate, blocked}, publish)
     if (!payload) return
-    const copyText = hook ?? payload
+    const copyText = hook ? copyPayload({tweet, version:{text:hook}}, false) : payload
     setManualCopy(null)
     let copied = false
     if (navigator.clipboard?.writeText) {
@@ -206,13 +207,13 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
       }}>Reprendre pour modifier{personal ? ' · conserver le brouillon actuel' : ''}</Button>}
       {isQuestion && <Suspense fallback={<p>Comptage des caractères…</p>}><QuestionCounter text={text} /></Suspense>}
       {isQuestion && draft && <Button type="button" variant="ghost" onClick={() => onDraftChange(tweet.id, tweet.personal ? { ...draft, text: tweet.text } : null)}>Revenir au texte {tweet.personal ? 'initial' : 'fourni'}</Button>}
-      {tweet.image && <figure className="tb-tweet-image">
+      {tweet.archivedFees && tweet.image ? <ArchiveImage key={tweet.image.src} image={tweet.image} /> : tweet.image && <figure className="tb-tweet-image">
         <a href={`${import.meta.env.BASE_URL}${tweet.image.src}`} target="_blank" rel="noreferrer" aria-label="Ouvrir l’image en taille réelle">
           <img src={`${import.meta.env.BASE_URL}${tweet.image.src}`} alt={tweet.image.alt} loading="lazy" width={1024} height={1536} />
         </a>
         <figcaption>{tweet.image.note && <p>{tweet.image.note}</p>}<a href={`${import.meta.env.BASE_URL}${tweet.image.src}`} download={tweet.image.filename}>Télécharger l’image PNG</a></figcaption>
       </figure>}
-      {!tweet.recovered && !isQuestion && !preview && (!validity.ready || draft?.text !== undefined) && <div className="tb-review">
+      {!tweet.archivedFees && !tweet.recovered && !isQuestion && !preview && (!validity.ready || draft?.text !== undefined) && <div className="tb-review">
         <p>{reviewPolicy(tweet).kind === 'personal' ? 'Actualise ton bilan ou replace-le explicitement dans sa période d’origine.' : 'Vérifie les chiffres, la période, les hypothèses et les sources avant de réutiliser ce texte.'}</p>
         <label>Date de référence <input type="date" value={draft?.asOf ?? ''} max={today} onInput={event => updateDraft({ asOf: event.currentTarget.value })} /></label>
         <Button type="button" variant="secondary" onClick={() => updateDraft({ asOf: today })}>Utiliser la date d’aujourd’hui</Button>

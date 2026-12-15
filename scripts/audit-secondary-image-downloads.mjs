@@ -25,7 +25,7 @@ for(const width of [390,320]){
  await page.goto(base+'banque-tweets?category=Guide%20ETF');console.log('Bank ready')
  for(const [needle,id] of [['8 ETF','8-etf-dividendes'],['20 ETF','20-etf-14-themes']]){
   await page.getByRole('searchbox',{name:'Rechercher dans les archives'}).fill(needle)
-  console.log('Search',needle);const figure=page.locator('figure').filter({has:page.locator(`img[src$="${id}.png"]`)}).first()
+  console.log('Search',needle);const figure=page.locator('figure').filter({has:page.locator(`a[download$="${id}.png"]`)}).first()
   await save(id,figure.getByRole('link',{name:'Télécharger l’image PNG'}),figure.locator('img'))
  }
  await page.goto(base+'portefeuilles-investisseurs')
