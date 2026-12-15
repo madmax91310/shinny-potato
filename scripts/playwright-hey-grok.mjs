@@ -27,8 +27,8 @@ try {
     await page.goto(base + '/hey-grok', { waitUntil: 'networkidle' })
     if(width<700){
       assert((await page.locator('.workspace-masthead').boundingBox()).height<=72,'Mobile masthead must stay on one row')
-      await expect(page.locator('.workspace-mobile-radar')).toBeVisible()
-      await expect(page.getByRole('link',{name:'← Tous les outils',exact:true})).toBeVisible()
+      await expect(page.locator('.library-menu summary')).toBeVisible()
+      await expect(page.locator('.workspace-identity')).toBeVisible()
     }
     const cards = page.locator('.hg-cards > article')
     const nav = page.getByRole('navigation', { name: 'Navigation Hey @Grok' })
@@ -80,7 +80,7 @@ try {
     const draft = 'Hey @grok\n\nUn brouillon conservé après navigation 😀'
     await editor.fill(draft)
     await dialog.getByRole('button', { name: 'Fermer et garder le brouillon', exact: true }).click()
-    await page.getByRole('link', { name: /Tous les outils/ }).first().click()
+    await page.locator('.workspace-identity').click()
     await page.goto(base + '/hey-grok', { waitUntil: 'networkidle' })
     await toolbar.getByRole('button', { name: 'Reprendre le brouillon', exact: true }).click()
     await expect(editor).toHaveValue(draft)

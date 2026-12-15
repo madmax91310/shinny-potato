@@ -15,6 +15,7 @@ SECTORS=dict(zip(
  ['Financials','Industrials','Health Care','Information Technology','Consumer Staples','Consumer Discretionary','Energy','Materials','Utilities','Communication Services','Real Estate','Cash and/or Derivatives']))
 # Published country-of-risk label; preserve the territory even for zero-weight rows.
 COUNTRIES['Jersey']='Jersey'
+COUNTRIES['Georgien']='Georgia'
 SECTORS['Sonstige']='Other'
 
 

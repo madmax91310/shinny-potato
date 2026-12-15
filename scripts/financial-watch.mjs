@@ -119,7 +119,7 @@ export function pending(candidates,levels){
 }
 // Supported producer schedules use fixed UTC minutes and hours, daily or
 // on explicit month days. Never turn a new timezone or syntax into a miss.
-export function cycles(yaml,runs,now,activeSince=0){
+export function cycles(yaml,runs,now,activeSince=0,{count=4,complete=false,until=Infinity}={}){
   const rules=[...yaml.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map(m=>m[1])
   if(!rules.length||/timezone:/.test(yaml)||!Array.isArray(runs)||
      rules.some(r=>!/^([0-5]?\d) ([01]?\d|2[0-3]) (\*|(?:[1-9]|[12]\d|3[01])(?:,(?:[1-9]|[12]\d|3[01]))*) \* \*$/.test(r)))return null
@@ -130,7 +130,7 @@ export function cycles(yaml,runs,now,activeSince=0){
       const [m,h,days]=rule.split(' ')
       if(days!=='*'&&!days.split(',').map(Number).includes(new Date(midnight).getUTCDate()))continue
       const slot=midnight+(Number(h)*60+Number(m))*60000
-      if(slot<=now&&slot>=activeSince)slots.add(slot)
+      if(slot<=now&&slot>=activeSince&&slot<until)slots.add(slot)
     }
   }
   const times=[...slots].sort((a,b)=>b-a)
@@ -138,13 +138,53 @@ export function cycles(yaml,runs,now,activeSince=0){
     .sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at))
   return times.map((t,i)=>{
     const limit=t+7200000
-    const hits=scheduled.filter(r=>Date.parse(r.created_at)>=t&&Date.parse(r.created_at)<(times[i-1]??now+1))
+    const hits=scheduled.filter(r=>Date.parse(r.created_at)>=t&&Date.parse(r.created_at)<(times[i-1]??Math.min(until,now+1)))
     const first=hits[0]
     const state=first?(Date.parse(first.created_at)<=limit?'ponctuel':'retard'):
-      now<=limit?'en attente':!scheduled.length||Date.parse(scheduled[0].created_at)>t?'inconnu':'absent'
+      now<=limit?'en attente':!complete&&(!scheduled.length||Date.parse(scheduled[0].created_at)>t)?'inconnu':'absent'
     return {slot:new Date(t).toISOString(),state,run:first?.id,attempt:first?.run_attempt,
-      conclusion:first?.conclusion,extra:hits.slice(1).map(r=>r.id)}
-  }).slice(0,4)
+      conclusion:first?.conclusion,updatedAt:first?.updated_at,extra:hits.slice(1).map(r=>r.id)}
+  }).slice(0,count)
+}
+
+// PR #1527 moved three daily runs after their old slots on 13 December.
+// Keep the original day intact, including late arrivals before the next slot.
+const previousMinutes={'update-scpi':20,'update-insurance':25,'update-presentation-actors':30}
+export function rollingCycles(workflow,yaml,runs,now,complete){
+  const start=Math.max(now-30*day,workflow==='update-bitcoin-monthly'?Date.parse('2026-11-15T09:24:19Z'):0)
+  const options={count:31,complete}
+  const minute=previousMinutes[workflow]
+  const change=Date.parse('2026-12-13T11:25:34Z')
+  if(minute===undefined || start>=change)return cycles(yaml,runs,now,start,options)
+  const until=nextSlot(yaml,change)
+  if(!until)return null
+  const old=cycles(`- cron: '${minute} 7 * * *'`,runs,now,start,{...options,until})
+  const recent=cycles(yaml,runs,now,change,options)
+  return recent&&old?[...recent,...old]:null
+}
+
+// A successful run, even after a rerun, cannot certify when Pages served a field.
+export function score(slots){
+  if(!slots)return {status:'historique inaccessible'}
+  const count=fn=>slots.filter(fn).length
+  return {status:slots.length?'observé':'non observé',expected:slots.length,
+    started:count(s=>s.run!=null),missing:count(s=>s.state==='absent'),
+    unknown:count(s=>s.state==='inconnu'),pending:count(s=>s.state==='en attente'),
+    late:count(s=>s.state==='retard'),cancelled:count(s=>s.conclusion==='cancelled'),
+    skipped:count(s=>s.conclusion==='skipped'),
+    firstSuccess:count(s=>s.attempt===1&&s.conclusion==='success'),
+    rerunSuccess:count(s=>s.attempt>1&&s.conclusion==='success'),
+    finishedWithin2h:count(s=>s.conclusion&&Date.parse(s.updatedAt)>=Date.parse(s.slot)
+      &&Date.parse(s.updatedAt)<=Date.parse(s.slot)+7200000)}
+}
+
+export function metrics(history,now){
+  return Object.fromEntries([7,30].map(days=>{
+    const rows=Object.entries(history).map(([name,slots])=>[name,slots?.filter(s=>Date.parse(s.slot)>now-days*day)])
+    return [days,{producers:Object.fromEntries(rows.map(([name,slots])=>[name,score(slots)])),
+      unavailable:rows.filter(([,slots])=>!slots).map(([name])=>name),
+      observed:score(rows.flatMap(([,slots])=>slots??[]))}]
+  }))
 }
 
 export function unknownReason(state){
@@ -153,7 +193,7 @@ export function unknownReason(state){
   return state==='manual'?'règle automatique à documenter':'preuve insuffisante'
 }
 
-async function signals(history){
+async function signals(history,now){
   const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/'
   const get=async path=>{
     const res=await fetch(path.startsWith('https:')?path:base+path,{signal:AbortSignal.timeout(15000),
@@ -164,15 +204,11 @@ async function signals(history){
   const alerts=[]
   for(const w of workflows){
     try{
-      const {workflow_runs:runs}=await get('actions/workflows/'+w+'.yml/runs?event=schedule&branch=master&per_page=15')
+      const {workflow_runs:runs,total_count}=await get('actions/workflows/'+w+'.yml/runs?event=schedule&branch=master&per_page=100')
       if(captureWorkflows.includes(w)){
-        // #1527 and #1299 changed the slots. Never apply the new hour
-        // retroactively. Later schedule edits must update this boundary.
-        const since=['update-scpi','update-insurance','update-presentation-actors'].includes(w)
-          ?Date.parse('2026-12-13T11:25:34Z'):w==='update-bitcoin-monthly'?Date.parse('2026-11-15T09:24:19Z'):0
-        const slots=cycles(readFileSync('.github/workflows/'+w+'.yml','utf8'),runs,Date.now(),since)
+        const slots=rollingCycles(w,readFileSync('.github/workflows/'+w+'.yml','utf8'),runs,now,total_count===runs.length)
         history[w]=slots
-        const missed=slots?.filter(s=>s.state==='absent')
+        const missed=slots?.slice(0,4).filter(s=>s.state==='absent')
         if(!slots)alerts.push(w+' • calendrier à vérifier')
         if(missed?.length)alerts.push(w+' • créneau sans départ après 2 h, dernier '+missed[0].slot)
       }
@@ -210,10 +246,16 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const late=rows.filter(r=>!r.hard&&r.schedule==='trop tard'&&r.window!=='expiré')
   const history=Object.fromEntries(captureWorkflows.map(w=>[w,null]))
   for(const row of rows)if(row.window==='indéterminée')row.reason=unknownReason(row.state)
-  const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals(history):['Comparaisons distantes non exécutées']
+  const now=Date.now()
+  const alerts=process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY?await signals(history,now):['Comparaisons distantes non exécutées']
   const counts=['expiré','24 h','48 h','7 j','14 j'].map(w=>w+' • '+rows.filter(r=>r.window===w).length)
-  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication,history}))
+  const windows=metrics(history,now)
+  const summaries=Object.entries(windows).map(([days,{observed:r,unavailable}])=>
+    days+' j • '+r.status+' • départs '+r.started+'/'+r.expected+' • absences '+r.missing+
+    ' • succès initiaux '+r.firstSuccess+' • historiques indisponibles '+unavailable.length)
+  writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication,history,windows,asOf:new Date(now).toISOString()}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
+    ...summaries,'Créneaux UTC attribués par heure de création. La fin à 2 h utilise updated_at. Publication et origine des relances non déduites.',
     'Fenêtres exclusives, sans renouvellement. Un créneau ne garantit pas la réussite.',
     'Une expiration de niveau bloque son anniversaire. Seul un artefact avec isolation vérifiée peut encore être admis.',
     'Risque sur les 187 niveaux prioritaires • '+problems.length+' '+problems.slice(0,8).map(x=>x.id).join(', '),

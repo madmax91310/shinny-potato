@@ -26528,7 +26528,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225",
         "checkedAt": "2026-12-15",
-        "sha256": "e4f769fd8be2ef7d19dd679391e88aba7014820bc3f0141ce8eb094fb11f69ae",
+        "sha256": "65ae363b645addd4c072348fd98e34aa6859b5f5e9a74037dbb6e19ac5485071",
         "label": "Composition officielle automatisée · Nikkei 225"
       },
       "provenance": "Publication officielle Nikkei ; classification sectorielle propre à Nikkei."
@@ -26835,7 +26835,7 @@
       "source": {
         "url": "https://indexes.nikkei.co.jp/en/nkave/factsheet?idx=nk225tr",
         "checkedAt": "2026-12-15",
-        "sha256": "2c385d737b247c654548c793d5d43181ba01472201c77ab8b1945d53dbbd50f0",
+        "sha256": "e885dc88120c3a29fcae39dca59567b58d3f7d1c91c5cccf6b77452dfff61029",
         "label": "Rendements calendaires officiels automatisés · Nikkei 225"
       },
       "performance": {
@@ -26969,7 +26969,7 @@
   },
   "stoxx600": {
     "returns": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "currency": "EUR",
       "variant": "NET",
       "values": [
@@ -27003,13 +27003,13 @@
       "source": {
         "url": "https://stoxx.com/index/sxxr/",
         "checkedAt": "2026-12-15",
-        "sha256": "3066d9e219d11ac74ccdc34286f7b8d25b1a522679cfc97c1be57237784745b3",
+        "sha256": "c7b2556c08b2fda91a0ee1a0af82876a865229aa63727e8304c5cd99f2195118",
         "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
       },
       "performance": {
         "kind": "indice",
         "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
-        "date": "2026-12-14"
+        "date": "2026-12-15"
       }
     },
     "returnsHistory": {
@@ -28991,6 +28991,50 @@
           "kind": "indice",
           "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
           "date": "2026-12-14"
+        }
+      },
+      "2026-12-15": {
+        "asOf": "2026-12-15",
+        "currency": "EUR",
+        "variant": "NET",
+        "values": [
+          [
+            2025,
+            19.8
+          ],
+          [
+            2024,
+            8.79
+          ],
+          [
+            2023,
+            15.8
+          ],
+          [
+            2022,
+            -10.64
+          ],
+          [
+            2021,
+            24.91
+          ],
+          [
+            2020,
+            -1.99
+          ]
+        ],
+        "periodStart": "2020-01-01",
+        "periodEnd": "2025-12-31",
+        "source": {
+          "url": "https://stoxx.com/index/sxxr/",
+          "checkedAt": "2026-12-15",
+          "sha256": "c7b2556c08b2fda91a0ee1a0af82876a865229aa63727e8304c5cd99f2195118",
+          "label": "Rendements calendaires officiels automatisés · STOXX Europe 600"
+        },
+        "performance": {
+          "kind": "indice",
+          "detail": "STOXX Europe 600, en EUR, dividendes nets réinvestis",
+          "date": "2026-12-15"
         }
       }
     },
@@ -32732,7 +32776,7 @@
       "source": {
         "url": "https://stoxx.com/index/sx5t/",
         "checkedAt": "2026-12-15",
-        "sha256": "9298a6169983c74a520020fa224d68325f2523e156f04225501211aff4a34b6c",
+        "sha256": "3c75bc815df99f4921b8253cc1097b0ac18d18627984a92a5c1f562ab360a20f",
         "label": "Rendements calendaires officiels automatisés · EURO STOXX 50"
       },
       "performance": {
@@ -36079,10 +36123,10 @@
       ],
       "source": {
         "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=92388578",
-        "checkedAt": "2026-12-13",
-        "sha256": "9695ea460fdb2fc487db76f3d9bf8afba45ea34f378846a7c222d99c4a54ae28",
+        "checkedAt": "2026-12-15",
+        "sha256": "3592bd4a4155f54195d55866c3858df01857eca322ba11a16dce21703fb2cd62",
         "label": "Données publiques numériques S&P DJI",
-        "retrievedAt": "2026-12-13T08:45:47.507318+00:00",
+        "retrievedAt": "2026-12-15T11:10:38.139378+00:00",
         "transport": "official-response-handoff",
         "primaryAccessError": "HTTP Error 403: Forbidden"
       },
@@ -36904,10 +36948,10 @@
       ],
       "source": {
         "url": "https://www.spglobal.com/spdji/en/util/redesign/index-data/get-index-data-tab-json.dot?indexId=5475610",
-        "checkedAt": "2026-12-13",
-        "sha256": "4e1ebfe0f68a58428121066785952f07fb516c55d2fe06aeeae2bd24b7073f3d",
+        "checkedAt": "2026-12-15",
+        "sha256": "6f15b21ef9952fcaaff00a6f33d3b60c40a97e5b1dc9ed2f59ebdc87e4a0a094",
         "label": "Données publiques numériques S&P DJI",
-        "retrievedAt": "2026-12-13T08:45:47.773338+00:00",
+        "retrievedAt": "2026-12-15T11:10:38.599148+00:00",
         "transport": "official-response-handoff",
         "primaryAccessError": "HTTP Error 403: Forbidden"
       },

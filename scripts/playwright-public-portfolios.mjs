@@ -32,7 +32,7 @@ if (!remote)
   await page.route(FEED_URL + "**", (route) =>
     route.fulfill({ json: initialFeed }),
   );
-await page.goto(base);
+await page.goto(base + "?vue=ensemble&groupe=case");
 await page
   .locator('.workspace-tool-card[href$="/portefeuilles-publics"]')
   .click();

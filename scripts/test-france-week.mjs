@@ -26,7 +26,7 @@ try {
         }
         const text = page.getByLabel('Texte modifiable')
         await page.goto(base + '/')
-        await btn('Calendrier').click()
+        await page.locator('.home-calendar').waitFor()
         if (cycle === 'B') await btn('Semaine suivante').click()
         assert((await page.locator('.home-week h2').innerText()).includes('Semaine ' + cycle))
         await page.locator('#home-tab-' + day).click()

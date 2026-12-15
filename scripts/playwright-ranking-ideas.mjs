@@ -90,6 +90,7 @@ try {
     await expect(manual).toHaveCount(0)
     await page.screenshot({ path: `${output}/${width}-manual.png`, fullPage: true })
     await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    await page.locator('.library-nav a:visible').filter({hasText:'Recherche'}).click()
     await page.getByRole('searchbox', { name: 'Rechercher un outil' }).fill('Idées de publications')
     await page.locator('.workspace-tool-card').filter({ hasText: 'Idées de publications' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Idées de publications')

@@ -1,6 +1,7 @@
 """Retry safe GitHub reads; never replay an uncertain dispatch or notification."""
 import http.client
 import json
+import random
 import time
 import urllib.error
 import urllib.request
@@ -27,12 +28,12 @@ def request_json(url, token, method='GET', data=None, opener=urllib.request.urlo
                     reason='Réponse de rejet GitHub non lisible'
                 error.add_note(f'GitHub {method}, charge de {len(request.data or b"")} octets : {reason}')
                 raise
-            delay=retry_delay(error,attempt)
+            delay=retry_delay(error,attempt,defer_long=True)
         except (urllib.error.URLError,TimeoutError,http.client.IncompleteRead,ConnectionError):
             if attempt==attempts-1:
                 raise
             delay=2**attempt
-        sleep(delay)
+        sleep(min(30, delay + random.uniform(0, 0.5)))
 
 
 def unseen_completed_runs(candidates, previous):

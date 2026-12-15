@@ -7396,18 +7396,6 @@
         },
         {
           "ticker": "XDWM",
-          "mic": "XLON",
-          "exchange": "London Stock Exchange",
-          "currency": "USD",
-          "symbol": "XDWM.L",
-          "excerpt": "IE00BM67HS53 | London Stock Exchange | XDWM LN | USD | XDWM.L",
-          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-          "checkedAt": "2026-12-15",
-          "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
-          "evidenceId": "IE00BM67HS53-XLON-XDWM-USD"
-        },
-        {
-          "ticker": "XDWM",
           "mic": "ETFP",
           "exchange": "Borsa Italiana",
           "currency": "EUR",
@@ -7417,6 +7405,18 @@
           "checkedAt": "2026-12-15",
           "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
           "evidenceId": "IE00BM67HS53-ETFP-XDWM-EUR"
+        },
+        {
+          "ticker": "XDWM",
+          "mic": "XLON",
+          "exchange": "London Stock Exchange",
+          "currency": "USD",
+          "symbol": "XDWM.L",
+          "excerpt": "IE00BM67HS53 | London Stock Exchange | XDWM LN | USD | XDWM.L",
+          "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
+          "checkedAt": "2026-12-15",
+          "sha256": "01ad94b37a28d063098884a1401f6cb6005d67057c2a7d5c3485da8e7d0d65b4",
+          "evidenceId": "IE00BM67HS53-XLON-XDWM-USD"
         },
         {
           "ticker": "XSMW",
@@ -10572,7 +10572,7 @@
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-15",
           "excerpt": "DE000A27Z304 | Euronext PAR EUR Ticker BTCE FP Listing date: 01.06.21 ISIN DE000A27Z304 WKN - Valoren - BTCE FP SEDOL BN0ZB02 RIC BTCE.PA",
-          "sha256": "05105c118391cbb09695b5bc50261219937a82b666307f3a71b81d5407e59270"
+          "sha256": "5896176f58b6be7c8f0ca64a0fa6956270f3efa1b115e40863253e8a99cad48c"
         },
         {
           "ticker": "BTCF",

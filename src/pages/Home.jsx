@@ -1,58 +1,59 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import ToolIcon from '../design-system/ToolIcon'
-import { HOME_TOOLS, TOOL_GROUPS } from '../tools'
+import { HOME_TOOLS, LIBRARY } from '../tools'
 import { editorialWeek, parisDay, periods, scheduleLabel } from '../data/editorial-calendar'
 import { readLocalPreference, writeLocalPreference } from '../lib/publication-preferences.js'
 import './home.css'
-import RadarNow from './RadarNow.jsx'
+import { peekWorkspace } from './budget-profiles/workspace.js'
+import Illustration from './Illustration'
+import RadarStatus from './RadarStatus'
 
-const VIEW_KEY = 'epargnant-libre:home-view'
 const FAVORITES_KEY = 'epargnant-libre:home-favorites'
 const DEFAULT_FAVORITES = ['/radar-editorial', '/le-dca-de', '/generateur-portefeuilles', '/banque-tweets']
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-const validView = value => ['overview', 'calendar'].includes(value)
 const validFavorites = value => Array.isArray(value) && value.every(path => typeof path === 'string')
 
-function ToolList({ tools, favorites, toggleFavorite }) {
-  return <div className="workspace-tool-grid">{tools.map(tool => <div className={`home-tool-entry${tool.planned ? ' home-planned' : tool.optional ? ' home-optional' : ''}`} key={tool.to ?? tool.title}>
-    {!tool.to ? <div className="home-reminder">{tool.title}<span className="workspace-publication-day">{tool.publicationDay} · Rappel</span></div> : <>
-    <Link className="workspace-tool-card" to={tool.to} title={tool.summary || tool.description}>
-      <span className="workspace-tool-icon"><ToolIcon to={tool.path ?? tool.to} /></span>
-      <div><h2>{tool.title}</h2>{tool.publicationDay && <span className="workspace-publication-day">{tool.publicationDay}</span>}</div>
-    </Link>
-    <button className="home-favorite" type="button" aria-label={`Favori : ${tool.title}`} aria-pressed={favorites.includes(tool.path ?? tool.to)} data-favorite-path={tool.path ?? tool.to} onClick={event => toggleFavorite(tool.path ?? tool.to, event.detail === 0)} title="Ajouter ou retirer des favoris">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" /></svg>
-    </button></>}
-  </div>)}</div>
+function Slots({ entries }) {
+  const primary = entries.filter(entry => entry.planned || entry.optional)
+  const others = entries.filter(entry => !entry.planned && !entry.optional)
+  function row(entry) {
+    const { path, href, title } = entry
+    const name = title ?? HOME_TOOLS.find(tool => tool.to === path)?.title
+    const content = <div><h2>{name}</h2><small className="workspace-publication-day">{scheduleLabel(entry)}{!path && ' · Rappel'}</small></div>
+    return <div key={href ?? path ?? name} className={`home-tool-entry ${entry.planned ? 'home-planned' : entry.optional ? 'home-optional' : ''}`}>
+      {path ? <Link state={{ fromLibrary: true }} className="agenda-row workspace-tool-card" to={href ?? path}>
+      <ToolIcon to={path}/>{content}<b aria-hidden="true">›</b>
+    </Link> : <div className="agenda-row home-reminder">{content}</div>}
+    </div>
+  }
+  return <>{primary.map(row)}
+    {others.length > 1 ? <details><summary>{others.length} alternatives</summary>{others.map(row)}</details> : others.map(row)}
+  </>
 }
 
 const range = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
 const readToday = () => parisDay(new Date())
 
-function Calendar({ list }) {
+function publishedDates() {
+  const { readable, value } = peekWorkspace()
+  return readable ? Object.values(value.publicationDates).filter(Boolean) : []
+}
+
+function Calendar({ saved, remember }) {
   const [today, setToday] = useState(readToday)
-  const [publishedBudgets, setPublishedBudgets] = useState([])
-  const [selection, select] = useState(null)
+  const [publishedBudgets, setPublishedBudgets] = useState(publishedDates)
+  const [selection, select] = useState(saved.day ?? null)
   const dayButtons = useRef([])
   const selected = selection ?? today
   const { monday, cycle, days } = editorialWeek(selected, publishedBudgets)
   const dayIndex = selected - monday
 
   useEffect(() => {
-    let active = true
-    function syncBudgets() {
-      import('./budget-profiles/workspace.js').then(({ peekWorkspace }) => {
-        if (!active) return
-        const { readable, value } = peekWorkspace()
-        setPublishedBudgets(readable ? Object.values(value.publicationDates).filter(Boolean) : [])
-      }).catch(() => { if (active) setPublishedBudgets([]) })
-    }
-    syncBudgets()
+    const syncBudgets = () => setPublishedBudgets(publishedDates())
     window.addEventListener('storage', syncBudgets)
     window.addEventListener('pageshow', syncBudgets)
     return () => {
-      active = false
       window.removeEventListener('storage', syncBudgets)
       window.removeEventListener('pageshow', syncBudgets)
     }
@@ -78,7 +79,9 @@ function Calendar({ list }) {
   }, [])
 
   function choose(date) {
-    select(date === today ? null : date)
+    const value = date === today ? null : date
+    select(value)
+    remember({ day: value })
   }
   function move(event, index) {
     const next = { Home: 0, End: 6, ArrowRight: (index + 1) % 7, ArrowLeft: (index + 6) % 7 }[event.key]
@@ -90,25 +93,33 @@ function Calendar({ list }) {
 
   return <div className="home-calendar">
     <div className="home-week">
-      <h2 aria-live="polite">Semaine {cycle} · {range.formatRange(days[0].date, days[6].date).replace(/\s*–\s*/, ' au ')}</h2>
+      <h2 aria-live="polite"><strong>Semaine {cycle}</strong> {range.formatRange(days[0].date, days[6].date).replace(/\s*–\s*/, ' au ')}</h2>
       <div>
         <button type="button" aria-label="Semaine précédente" onClick={() => choose(selected - 7)}>←</button>
-        <button type="button" onClick={() => select(null)}>Aujourd’hui</button>
+        <button type="button" onClick={() => choose(today)}>Aujourd’hui</button>
         <button type="button" aria-label="Semaine suivante" onClick={() => choose(selected + 7)}>→</button>
       </div>
     </div>
-    <p className="home-calendar-intro"><strong>✓ Prévu</strong> en vert · <strong>Facultatif</strong> en bleu · Publication à confirmer.</p>
     <div className="home-days" role="tablist" aria-label="Jour de la semaine">
       {days.map(({ day, date }, i) => <button key={day} ref={node => { dayButtons.current[i] = node }}
         type="button" role="tab" id={`home-tab-${i}`} aria-controls={`home-day-${i}`}
         aria-selected={i === dayIndex} tabIndex={i === dayIndex ? 0 : -1}
-        onClick={() => choose(monday + i)} onKeyDown={event => move(event, i)}>
+        aria-label={day + ' ' + date.getUTCDate()} aria-current={monday + i === today ? 'date' : undefined}
+        onClick={() => {
+          choose(monday + i)
+          const panel = document.getElementById(`home-day-${i}`)
+          if (panel.getBoundingClientRect().top > innerHeight * .7) panel.scrollIntoView()
+        }} onKeyDown={event => move(event, i)}>
         <span className="home-day-short" aria-hidden="true">{day.slice(0, 3)}.</span>
         <span className="home-day-full">{day}</span> <b>{date.getUTCDate()}</b>
         {monday + i === today && <span className="home-today" aria-label="Aujourd’hui"><span aria-hidden="true">•</span><span className="home-today-text"> Aujourd’hui</span></span>}
       </button>)}
     </div>
-    <div className="home-week-grid">
+    <div className="quick-access">
+      <Link state={{ fromLibrary: true }} to="/radar-editorial"><Illustration id="news"/><span>Radar éditorial<RadarStatus/></span></Link>
+      <Link state={{ fromLibrary: true }} to="/banque-tweets"><Illustration id="library"/><span>Banque de tweets</span></Link>
+    </div>
+    <div className="home-week-grid" key={monday}>
       {days.map((day, i) => <section key={day.day} className="home-panel home-day" data-day={i}
         data-selected={dayIndex === i} role={dayIndex === i ? 'tabpanel' : 'region'}
         id={`home-day-${i}`} aria-labelledby={`home-tab-${i}`}>
@@ -116,11 +127,7 @@ function Calendar({ list }) {
         {periods.map(([period, label]) => <div className="home-period" data-period={period} key={period}>
           <h3>{label}</h3>
           {!day[period].length && !day[period + 'Note'] && <p className="home-free">Libre</p>}
-          {list(day[period].map(entry => {
-            const tool = HOME_TOOLS.find(item => item.to === entry.path)
-            return { ...tool, path: entry.path, title: entry.title ?? tool.title, to: entry.href ?? entry.path,
-              optional: entry.optional, planned: entry.planned, publicationDay: scheduleLabel(entry) }
-          }))}
+          <Slots entries={day[period]}/>
           {day[period + 'Note'] && <p className="home-day-note">{day[period + 'Note']}</p>}
         </div>)}
       </section>)}
@@ -128,86 +135,103 @@ function Calendar({ list }) {
   </div>
 }
 
+
 export default function Home() {
-  const { search } = useLocation()
-  const navigate = useNavigate()
-  const [view, setView] = useState(() => new URLSearchParams(search).get('vue') === 'ensemble' ? 'overview' : readLocalPreference(VIEW_KEY, 'overview', validView) === 'calendar' ? 'calendar' : 'overview')
-  const [favorites, setFavorites] = useState(() => {
-    const stored = readLocalPreference(FAVORITES_KEY, DEFAULT_FAVORITES, validFavorites)
-    return Array.isArray(stored) ? [...new Set(stored)].filter(path => HOME_TOOLS.some(tool => tool.to === path)) : DEFAULT_FAVORITES
-  })
-  const [preferenceErrors, setPreferenceErrors] = useState({})
-  const [query, setQuery] = useState('')
-  const toolbar = useRef(null)
-  useEffect(() => {
-    const params = new URLSearchParams(search)
-    if (params.get('vue') === 'ensemble') {
-      setView('overview')
-      params.delete('vue')
-      navigate({ search: params.toString() }, { replace: true })
-    }
-  }, [search, navigate])
-  useEffect(() => {
-    const saved = writeLocalPreference(VIEW_KEY, view, validView)
-    setPreferenceErrors(previous => ({...previous, view: !saved}))
-  }, [view])
-  useEffect(() => {
-    // Keep unavailable/older routes in storage even though this build cannot display them.
-    const unknown = readLocalPreference(FAVORITES_KEY, [], validFavorites).filter(path => !HOME_TOOLS.some(tool => tool.to === path))
-    // Persist in the effect itself: React may defer or replay state updater functions.
-    const saved = writeLocalPreference(FAVORITES_KEY, [...favorites, ...unknown], validFavorites)
-    setPreferenceErrors(previous => ({...previous, favorites: !saved}))
-  }, [favorites])
-  useEffect(() => {
-    const element = toolbar.current
-    const observer = new ResizeObserver(() => {
-      if (element.isConnected) document.documentElement.style.setProperty('--home-toolbar-height', `${element.offsetHeight + 12}px`)
-    })
-    observer.observe(element)
-    return () => { observer.disconnect(); document.documentElement.style.removeProperty('--home-toolbar-height') }
-  }, [])
-  const toggleFavorite = (path, keyboard) => {
-    setFavorites(current => current.includes(path) ? current.filter(item => item !== path) : [...current, path])
-    if (keyboard && view === 'overview') requestAnimationFrame(() => document.querySelector(`[data-favorite-path="${CSS.escape(path)}"]`)?.focus())
+  const { key, search } = useLocation()
+  return <Screen key={key} params={new URLSearchParams(search)} />
+}
+
+function Screen({ params }) {
+  const view = params.get('vue')
+  const group = view === 'ensemble' && LIBRARY.find(item => item.id === params.get('groupe'))
+  const all = params.get('groupe') === 'tous'
+  const searching = view === 'recherche'
+  const sorting = view === 'favoris'
+  const catalog = view === 'ensemble'
+  const title = searching ? 'Recherche' : sorting ? 'Favoris' : catalog ? group?.title ?? (all ? 'Tous les outils' : 'Outils') : 'Planning'
+  const root = useRef(null)
+  const action = useNavigationType()
+  const [saved] = useState(() => history.state?.library ?? {})
+  const [query, setQuery] = useState(saved.query ?? '')
+  const [favorites, setFavorites] = useState(() => [...new Set(readLocalPreference(FAVORITES_KEY, DEFAULT_FAVORITES, validFavorites))]
+    .filter(path => HOME_TOOLS.some(tool => tool.to === path)))
+  const [error, setError] = useState(false)
+
+  // Keep navigation context on this history entry, including across reloads.
+  function remember(values) {
+    history.replaceState({ ...history.state, library: { ...history.state?.library, ...values } }, '')
   }
-  const list = tools => <ToolList tools={tools} favorites={favorites} toggleFavorite={toggleFavorite} />
+  function snapshot(target) {
+    const node = root.current
+    remember({
+      y: window.scrollY,
+      focus: [...node.querySelectorAll('a,button,input,summary')].indexOf(target),
+      expanded: [...node.querySelectorAll('details')].map(item => item.open),
+    })
+  }
+  useLayoutEffect(() => {
+    const node = root.current
+    if (action === 'POP' && saved.y != null) {
+      node.querySelectorAll('details').forEach((item, i) => { item.open = !!saved.expanded[i] })
+      node.querySelectorAll('a,button,input,summary')[saved.focus]?.focus({ preventScroll: true })
+      window.scrollTo(0, saved.y)
+    } else if (searching) node.querySelector('input').focus()
+    const save = () => snapshot(document.activeElement)
+    window.addEventListener('pagehide', save)
+    return () => window.removeEventListener('pagehide', save)
+  }, [action, saved, searching])
+
+  function update(paths) {
+    setFavorites(paths)
+    const unknown = readLocalPreference(FAVORITES_KEY, [], validFavorites).filter(path => !HOME_TOOLS.some(tool => tool.to === path))
+    setError(!writeLocalPreference(FAVORITES_KEY, [...paths, ...unknown], validFavorites))
+  }
+  function move(index, offset) {
+    const paths = [...favorites]
+    const [path] = paths.splice(index, 1)
+    paths.splice(index + offset, 0, path)
+    update(paths)
+    requestAnimationFrame(() => root.current?.querySelector(`[data-star="${path}"]`)?.focus())
+  }
+  function change(value) {
+    setQuery(value)
+    remember({ query: value })
+  }
   const terms = normalize(query).split(' ').filter(Boolean)
-  const searching = terms.length > 0
-  const results = HOME_TOOLS.filter(tool => terms.every(term => normalize([tool.title, tool.navLabel, tool.summary, tool.description, tool.publicationDay, tool.to, tool.to === '/le-dca-de' ? 'recouvrement' : ''].join(' ')).includes(term)))
-  return <div className="workspace-home" onFocusCapture={event => {
-    if (toolbar.current.contains(event.target)) return
-    const top = event.target.getBoundingClientRect().top
-    const bottom = toolbar.current.getBoundingClientRect().bottom + 8
-    if (top < bottom) window.scrollBy(0, top - bottom)
+  const results = !searching || !terms.length ? HOME_TOOLS : HOME_TOOLS.filter(tool => terms.every(term => normalize([tool.title, tool.navLabel, tool.summary, tool.description, tool.publicationDay, tool.to, tool.to === '/le-dca-de' ? 'recouvrement' : ''].join(' ')).includes(term)))
+  const tools = sorting ? favorites.map(path => HOME_TOOLS.find(tool => tool.to === path)) : group?.tools ?? results
+  return <div className="workspace-home library-screen" ref={root} onClickCapture={event => {
+    const link = event.target.closest('a')
+    if (link) snapshot(link)
   }}>
-    {Object.values(preferenceErrors).some(Boolean) && <p role="alert">Les préférences locales ne peuvent pas être enregistrées. Les données existantes sont conservées.</p>}
-    <header className="home-heading"><h1>Mes outils</h1><p>Tout pour préparer tes publications.</p></header>
-    <div className="home-toolbar" ref={toolbar}>
-      <div className="home-view-switch" role="group" aria-label="Vue de l’accueil">
-        <button type="button" aria-pressed={view === 'overview'} onClick={() => setView('overview')}>Vue d’ensemble</button>
-        <button type="button" aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Calendrier</button>
+    {catalog && (all || group) && <Link className="library-back" to="/?vue=ensemble">← Outils</Link>}
+    <h1>{title}</h1>
+    {error && <p role="alert">Impossible d’enregistrer les favoris sur cet appareil.</p>}
+    {searching && <>
+      <div className="library-search">
+        <input id="home-tool-search" type="search" aria-label="Rechercher un outil" value={query} onChange={event => change(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') change('') }} placeholder="ETF, DCA, performances…"/>
+        {query && <button onClick={() => { change(''); root.current.querySelector('input').focus() }}>Effacer</button>}
       </div>
-      <div className="home-search">
-        <label htmlFor="home-tool-search">Rechercher un outil</label>
-        <div className="home-search-field">
-          <input id="home-tool-search" type="search" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') setQuery('') }} placeholder="ETF, DCA, performances…" aria-controls="home-search-results" />
-          {query && <button type="button" onClick={() => { setQuery(''); document.getElementById('home-tool-search')?.focus() }}>Effacer</button>}
+      <p role="status">{results.length ? results.length + (results.length === 1 ? ' outil' : ' outils') : '0 outil ne correspond. Essaie un autre mot.'}</p>
+    </>}
+    {sorting && !tools.length && <Link className="library-back" to="/?vue=ensemble">Ajoute des favoris avec les étoiles dans Outils →</Link>}
+    {catalog && !group && !all ? <>
+      <div className="library-cards">{LIBRARY.map(item => <Link className={'art-' + item.id} key={item.id} to={'/?vue=ensemble&groupe=' + item.id}>
+        <Illustration id={item.id}/><strong>{item.title}</strong><span>{item.tools.length} outils →</span>
+      </Link>)}</div>
+      <Link className="library-back" to="/?vue=ensemble&groupe=tous">Voir tous les outils →</Link>
+    </> : searching || sorting || catalog ? <div className="library-list" id="home-search-results">
+      {tools.map(({ to, title }, i) => {
+        const active = favorites.includes(to)
+        return <div key={to}>
+          <Link className="workspace-tool-card" to={to} state={{ fromLibrary: true }}><ToolIcon to={to}/><h2>{title}</h2><b aria-hidden="true">›</b></Link>
+          {sorting && <>
+            <button disabled={!i} aria-label={'Monter ' + title} onClick={() => move(i, -1)}>↑</button>
+            <button disabled={i === tools.length - 1} aria-label={'Descendre ' + title} onClick={() => move(i, 1)}>↓</button>
+          </>}
+          <button data-star={to} aria-label={'Favori : ' + title} aria-pressed={active} onClick={() => update(active ? favorites.filter(path => path !== to) : [...favorites, to])}>{active ? '★' : '☆'}</button>
         </div>
-      </div>
-    </div>
-    <div id="home-search-results">
-      <p className="home-search-count" role="status">{searching ? `${results.length} outil${results.length === 1 ? '' : 's'} trouvé${results.length === 1 ? '' : 's'}` : ''}</p>
-      {searching && <section className="home-panel" aria-label="Résultats de recherche">{results.length ? list(results) : <p className="home-day-note">Aucun outil ne correspond. Essaie un autre mot ou efface la recherche.</p>}</section>}
-    </div>
-    {!searching && <RadarNow/>}
-    {!searching && (view === 'overview' ? <div className="home-overview">
-      <section className="home-panel home-favorites" aria-labelledby="home-favorites-title"><div className="home-section-heading"><h2 id="home-favorites-title">Mes favoris</h2><p>Une étoile pour les retrouver ici.</p></div>
-        {favorites.length ? list(favorites.map(path => HOME_TOOLS.find(tool => tool.to === path))) : <p className="home-day-note">Ajoute tes outils avec leur étoile.</p>}
-      </section>
-      {TOOL_GROUPS.map(group => {
-        const tools = group.tools.filter(tool => HOME_TOOLS.some(item => item.to === tool.to) && !favorites.includes(tool.to))
-        return tools.length > 0 && <section key={group.id} className="home-panel" data-group={group.id} aria-labelledby={`home-group-${group.id}`}><div className="home-section-heading"><h2 id={`home-group-${group.id}`}>{group.title}</h2><span>{tools.length}</span></div>{list(tools)}</section>
       })}
-    </div> : <Calendar list={list} />)}
+    </div> : <Calendar saved={saved} remember={remember}/>}
   </div>
 }

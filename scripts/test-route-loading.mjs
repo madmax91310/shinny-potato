@@ -25,7 +25,7 @@ try {
   })
   await page.goto(`${base}/`, { waitUntil: 'networkidle' })
   assert.deepEqual(requested, new Set([...initialFiles, ...homeFiles]), 'Home fetched unrelated deferred code')
-  await page.getByRole('heading', { name: 'Mes outils' }).waitFor()
+  await page.getByRole('heading', { name: 'Planning' }).waitFor()
 
   // Hold a tool's JS to prove that Suspense leaves the shell visible and usable.
   let release
@@ -33,19 +33,21 @@ try {
   const started = new Promise(resolve => { requestedTool = resolve })
   const gate = new Promise(resolve => { release = resolve })
   await page.route('**/assets/*.js', async route => { requestedTool(); await gate; await route.continue() })
+  await page.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
+  await page.locator('.library-back').click()
   await page.locator('.workspace-tool-card[href$="/comparatif-courtiers"]').click()
   try {
     await started
     // A click must visibly acknowledge navigation even while the module waits.
     await page.getByRole('status').filter({ hasText: 'Chargement de l’outil' }).waitFor()
-    assert(await page.getByRole('link', { name: '← Tous les outils', exact: true }).isVisible())
+    assert(await page.locator('.workspace-identity').isVisible())
   } finally { release() }
   await page.getByRole('heading', {name:'Comparatif courtiers',exact:true}).waitFor()
   await page.unroute('**/assets/*.js')
   assert(requested.size > new Set([...initialFiles, ...homeFiles]).size, 'Navigation did not fetch deferred code')
   assert(![...requested].some(file => /etf-issuer|market-monthly|instrument-returns/.test(file)), 'Broker comparator must not fetch issuer holdings or historical returns')
-  await page.locator('.workspace-sidebar nav').getByRole('link', { name: 'Accueil', exact: true }).click()
-  await page.getByRole('heading', { name: 'Mes outils' }).waitFor()
+  await page.locator('.workspace-sidebar nav').getByRole('link', { name: 'Planning', exact: true }).click()
+  await page.getByRole('heading', { name: 'Planning' }).waitFor()
   await page.goBack()
   await page.getByRole('heading', {name:'Comparatif courtiers',exact:true}).waitFor()
 
@@ -57,7 +59,7 @@ try {
   for (const removed of ['/impact-frais', '/simulateur-patrimoine']) {
     await slow.goto(`${base}${removed}?old=1#saved`, {waitUntil:'networkidle'})
     assert.equal(new URL(slow.url()).pathname, '/shinny-potato/')
-    await slow.getByRole('heading', {name:'Mes outils',exact:true}).waitFor()
+    await slow.getByRole('heading', {name:'Planning',exact:true}).waitFor()
     assert.equal(await slow.locator(`a[href$="${removed}"]`).count(), 0)
   }
   const brokerChunk = manifest['src/pages/broker-comparator/App.jsx'].file
@@ -65,7 +67,7 @@ try {
   await slow.goto(`${base}/comparatif-courtiers`, { waitUntil: 'domcontentloaded' })
   try {
     await slow.getByRole('status').filter({ hasText: 'Chargement de l’outil' }).waitFor()
-    assert(await slow.locator('.workspace-sidebar nav').getByRole('link', { name: 'Accueil', exact: true }).isVisible())
+    assert(await slow.locator('.workspace-sidebar nav').getByRole('link', { name: 'Planning', exact: true }).isVisible())
   } finally { releaseSlow() }
   await slow.getByRole('heading', {name:'Comparatif courtiers',exact:true}).waitFor()
   await slow.close()
@@ -78,7 +80,7 @@ try {
       : route.fulfill({contentType:'application/javascript', body:'export default function Broken(){throw new Error("render fixture")}'}))
     await broken.goto(`${base}/comparatif-courtiers`, {waitUntil:'networkidle'})
     await broken.getByRole('alert').filter({hasText:'L’outil n’a pas pu s’afficher'}).waitFor()
-    assert(await broken.locator('.workspace-sidebar nav').getByRole('link',{name:'Accueil',exact:true}).isVisible())
+    assert(await broken.locator('.workspace-sidebar nav').getByRole('link',{name:'Planning',exact:true}).isVisible())
     await broken.unroute(`**/${brokerChunk}`)
     await broken.getByRole('button',{name:'Réessayer',exact:true}).click()
     await broken.getByRole('heading', {name:'Comparatif courtiers',exact:true}).waitFor()
@@ -151,7 +153,9 @@ try {
       opening.on('pageerror', error => errors.push(`${tool.to}: ${error.message}`))
       await opening.goto(`${base}/`, { waitUntil: 'networkidle' })
       // Network idleness does not guarantee that React committed the lazy Home.
-      await opening.getByRole('heading', { name: 'Mes outils', exact: true }).waitFor()
+      await opening.getByRole('heading', { name: 'Planning', exact: true }).waitFor()
+      await opening.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
+      await opening.locator('.library-back').click()
       const destination = await opening.locator('.workspace-tool-card').evaluateAll((cards, path) =>
         cards.find(card => new URL(card.href).pathname.endsWith(path))?.getAttribute('href'), tool.to)
       assert(destination, `Missing tool link: ${tool.to}`)
