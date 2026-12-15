@@ -29,10 +29,18 @@ for(const [workflow,configs] of [
   }
 }
 for(const id of Object.keys(read('lifestrategy')))producers.set(id,'update-lifestrategy')
+const metadata=new Set(JSON.parse(readFileSync('scripts/instrument-metadata-sources.json')).instruments.map(x=>x.isin))
+const monthly=new Set(JSON.parse(readFileSync('scripts/monthly-automation.json')).series
+  .filter(x=>x.isin && x.id==='etf'+x.isin).map(x=>x.isin))
+const derived=JSON.parse(readFileSync('scripts/generated-holdings-sources.json'))
+const waiting=new Map(read('automated-scpi').records.map(r=>[r.id,r.collectionStatus]))
 export function producer(row){
   if(row.type==='instrument'){
     if(row.field==='listings')return undefined // Mixed venue and issuer proofs, no single renewal slot.
-    if(row.field==='completeHoldings')return 'update-qualified-exposures'
+    if(row.field==='pea' && metadata.has(row.id))return 'update-instrument-metadata'
+    if(row.field==='monthly' && row.sourceRegistry==='src/data/automated-etf-monthly.json' && monthly.has(row.id))return 'update-market-monthly'
+    if(row.field==='completeHoldings')return derived[row.id]?.parser==='lifestrategy-lookthrough'
+      ?'update-lifestrategy':'update-qualified-exposures'
     if(['performance','countries','sectors','holdings','aum','ter'].includes(row.field))return producers.get(row.id)
   }
   if(row.sourceRegistry==='src/data/non-bond-monthly-records.json')return 'update-non-bond-expansion'
@@ -50,7 +58,19 @@ function rule({type,field}) {
   if(['series','equity'].includes(type))return 'series.monthly'
   return ['annual','euroFunds'].includes(field)?'product.annual':'product.default'
 }
+// Same inclusive access and review limits as scpiWaitingForPublication.
+// This expires the waiting status, never certifies a new issuer document.
+export function waitingDeadline(status){
+  if(status?.status!=='waiting-publication')return null
+  const dates=[status.lastAccessSuccessAt,status.internalReviewDue??status.nextPublicationDue]
+  if(!dates.every(d=>typeof d==='string' && Number.isFinite(Date.parse(d)) &&
+    new Date(d).toISOString().slice(0,10)===d.slice(0,10)))return null
+  const [access,review]=dates.map(d=>Date.parse(d.slice(0,10)))
+  return Math.min(access+day*freshness('product.default').checkDays,review)+day
+}
 export function deadline(row) {
+  if(row.type==='scpi' && row.field==='snapshot' && row.state==='waiting-publication')
+    return waitingDeadline(waiting.get(row.id))
   if(!['current','publication-old','check-overdue'].includes(row.state)||typeof row.checkedAt!=='string')return null
   const {checkDays,dataDays}=freshness(rule(row))
   const check=Date.parse(row.checkedAt.slice(0,10))+day*(checkDays+1)

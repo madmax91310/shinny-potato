@@ -90,3 +90,12 @@ assert.equal(score([]).status,'non observé')
 assert.equal(score(null).status,'historique inaccessible')
 assert.equal(score(rollingCycles('x',daily,[],now,false)).unknown,30)
 assert.equal(score(rollingCycles('x',daily,[],now,true)).missing,30)
+
+import {waitingDeadline} from './financial-watch.mjs'
+const wait={status:'waiting-publication',lastAccessSuccessAt:'2026-12-15',internalReviewDue:'2027-02-14'}
+assert.equal(waitingDeadline(wait),Date.parse('2026-12-23'))
+assert.equal(waitingDeadline({...wait,internalReviewDue:'2026-12-16'}),Date.parse('2026-12-17'))
+assert.equal(waitingDeadline({...wait,lastAccessSuccessAt:'2026-02-30'}),null)
+assert.equal(producer({...row,id:'IE00BMVB5K07',field:'completeHoldings'}),'update-lifestrategy')
+assert.equal(producer({...row,id:'IE00B1XNHC34',field:'pea'}),'update-instrument-metadata')
+assert.equal(producer({...row,id:'DE000A27Z304',field:'monthly',sourceRegistry:'src/data/automated-etf-monthly.json'}),'update-market-monthly')

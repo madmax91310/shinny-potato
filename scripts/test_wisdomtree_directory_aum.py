@@ -104,6 +104,17 @@ class DirectoryAum(unittest.TestCase):
   self.assertEqual(report['successes'],[])
   self.assertEqual(report['errors'][0]['field'],'aum-primary-http')
 
+ def test_shared_throttle_does_not_trigger_browser(self):
+  for code,headers in [(429,{}),(503,{'Retry-After':'120'})]:
+   calls=[]
+   def primary(url,**kwargs):
+    calls.append('http')
+    raise urllib.error.HTTPError(url,code,'busy',headers,None)
+   def browser(url):calls.append('browser');return self.raw
+   for _ in range(2):
+    with self.assertRaises(module.DirectoryAcquisitionError):
+     acquire(NOW,primary,browser_fetch=browser)
+   self.assertEqual(calls,['http'])
  def test_successful_primary_never_invokes_browser(self):
   browser=__import__('unittest.mock',fromlist=['Mock']).Mock(side_effect=AssertionError('unexpected browser'))
   payload,url,digest=acquire(NOW,lambda *a,**k:self.raw,browser_fetch=browser)

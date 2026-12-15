@@ -25,6 +25,22 @@ class MarketTransport(unittest.TestCase):
             clock.return_value = 130
             self.assertEqual(chart_response(URL, lambda url: 'ok'), ('ok', URL))
 
+    def test_service_deferral_prevents_immediate_host_switch(self):
+        from unittest.mock import Mock, patch
+        response = urllib.error.HTTPError(URL, 503, 'busy', {'Retry-After':'120'}, None)
+        fetch = Mock(side_effect=response)
+        with patch('market_transport._resume_at', 0), patch('market_transport.time.monotonic') as clock:
+            clock.return_value = 10
+            with self.assertRaises(urllib.error.HTTPError) as original:
+                chart_response(URL, fetch)
+            self.assertIs(original.exception, response)
+            clock.return_value = 129
+            with self.assertRaises(urllib.error.HTTPError):
+                chart_response(URL, fetch)
+            fetch.assert_called_once_with(URL)
+            clock.return_value = 130
+            self.assertEqual(chart_response(URL, lambda url: 'ok'), ('ok', URL))
+
     def test_fallback_keeps_request_and_financial_checks(self):
         calls = []
         def fetch(url):

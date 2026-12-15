@@ -57,7 +57,9 @@ def acquire(now,fetch=download,*,browser_fetch=None,with_attempts=False):
                     attempts.append({'url':url,'transport':'http','status':'downloaded'})
                 except (OSError,urllib.error.URLError,TimeoutError) as error:
                     attempts.append({'url':url,'transport':'http','status':'unavailable','reason':str(error)})
-                    if browser_fetch is None:
+                    # A second transport cannot override issuer throttling.
+                    if browser_fetch is None or (isinstance(error, urllib.error.HTTPError)
+                            and (error.code == 429 or (error.headers or {}).get('Retry-After'))):
                         raise
                     try:
                         body=browser_fetch(url)
