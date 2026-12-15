@@ -14,24 +14,34 @@ import {ASSETS as PORTFOLIO_ASSETS} from '../src/data/portfolio-assets.js'
 import FX from '../src/data/monthly-fx.json' with {type:'json'}
 import BASE_LEVELS from '../src/data/anniversary-levels.json' with {type:'json'}
 import NON_BOND_LEVELS from '../src/data/non-bond-levels.json' with {type:'json'}
-const LEVELS={...BASE_LEVELS,...NON_BOND_LEVELS}
-import abtc from './fixtures/abtc-calendar-20261215.json' with {type:'json'}
-// The issuer revised the historical split-adjusted USD NAVs. Keep the October
-// capture for its original scope, but compare active prices to the new wire.
-function revisedAbtcBounds(source, record) {
- assert.equal(source.isin, abtc.isin)
- assert.equal(source.sourceUrl, abtc.sources[1].url)
- assert.equal(source.navCurrency, abtc.sourceCurrency)
+import revisedCalendar from './fixtures/abtc-calendar-20261215.json' with {type:'json'}
+
+// An issuer can revise earlier NAVs. Resolve a reviewed series by its exact
+// valuation feed, then validate identity and all bounds before using it.
+function calendarRows(source, record, asset, calendar) {
+ assert.equal(source.isin, calendar.isin)
+ assert.equal(record.isin, calendar.isin)
+ assert.equal(source.navCurrency, calendar.sourceCurrency)
  assert.equal(source.currency, 'EUR')
- assert.deepEqual(record.calendarProof.checks.map(c=>String(c.year)), Object.keys(abtc.years))
- return abtc.endpoints.map(({date,nav})=>{
-  const month=date.slice(0,7)
-  const value=nav/FX.months[month].rates.USD
-  const actual=ASSETS[source.id].points.find(p=>p.date===month)
-  assert(Math.abs(actual.price-value)<1e-8, 'ABTC NAV converted once at '+month)
+ const checks = record.calendarProof.checks
+ assert.deepEqual(checks.map(c=>String(c.year)), Object.keys(calendar.years))
+ const dates = [...new Set(checks.flatMap(c=>[c.start,c.end]))]
+ assert.deepEqual(calendar.endpoints.map(p=>p.date), dates)
+ const rows = calendar.endpoints.map(({date,nav})=>{
+  const month = date.slice(0,7)
+  const value = nav / FX.months[month].rates[calendar.sourceCurrency]
+  const actual = asset.points.find(p=>p.date===month)
+  assert(Math.abs(actual.price-value)<1e-8, source.id+' NAV converted once at '+month)
   return {date,value}
  })
+ for(const [i,check] of checks.entries()){
+  const usd = 100*(calendar.endpoints[i+1].nav/calendar.endpoints[i].nav-1)
+  assert.equal(Number(usd.toFixed(2)),calendar.years[check.year])
+ }
+ return rows
 }
+
+const LEVELS={...BASE_LEVELS,...NON_BOND_LEVELS}
 const sources=JSON.parse(fs.readFileSync('scripts/official-nav-remainder-sources.json'))
 const proofs=[...JSON.parse(fs.readFileSync('reports/reliquat-79-2026-10-23/preuves/github-nav11/nav.json')).series,...JSON.parse(fs.readFileSync('reports/vaneck-nav-remainder-2026-10-23/github-normal-four-api/nav.json')).series.map(r=>({...r,record:r.evidence})),...JSON.parse(fs.readFileSync('reports/gdx-window-2026-10-23/github/nav.json')).series]
 proofs.push(...JSON.parse(fs.readFileSync('reports/donnees-consolidees-2026-10-24/preuves/amundi-reprise-20261025/nav.json')).series)
@@ -53,6 +63,8 @@ for(const {record:r}of qualifiedWisdom){
  const url=Object.keys(r.rawSourceHashes).find(url=>url.includes('mode=gro10k'))
  assert.equal(createHash('sha256').update(raw).digest('hex'),r.rawSourceHashes[url],'Frozen daily oracle must be the actual qualified GitHub source')
 }
+const revisions = new Map([[revisedCalendar.sources[1].url,revisedCalendar]])
+for(const url of revisions.keys()) assert.equal(sources.filter(s=>s.sourceUrl===url).length,1)
 for(const s of sources){
  // An independent replacement is checked against its own qualified daily
  // observations; the old export remains separately tested and archived.
@@ -84,12 +96,13 @@ for(const s of sources){
   assert(Math.abs(d.result.finalValue-expected)<1e-6);assert(buildTweetText(state,d).includes('VL'))
  }
  // Reconcile the engine to official daily calendar bounds and the existing monthly ECB convention.
- const bounds=s.id==='etfCH0454664001Nav'?revisedAbtcBounds(s,r):r.proofRows
+ const revision=revisions.get(s.sourceUrl)
+ const bounds=revision ? calendarRows(s,r,a,revision) : r.proofRows
  for(const c of r.calendarProof.checks){
   const year=Number(c.year),start=`${year-1}-12`,end=`${year}-12`
   if(start<a.points[0].date)continue
   const p0=bounds.find(p=>p.date.startsWith(start)),p1=bounds.find(p=>p.date.startsWith(end))
-  if(s.id==='etfCH0454664001Nav')assert(p0&&p1)
+  if(revision)assert(p0&&p1)
   if(!p0||!p1)continue
   const expected=(p1.value/p0.value-1)*100
   assert(Math.abs(periodReturn(RANKING_ASSETS[s.id],start,end)-expected)<1e-5)
