@@ -15,6 +15,23 @@ class CompositionGateTests(unittest.TestCase):
         self.records = json.loads((ROOT / 'src/data/automated-indices.json').read_text())
         self.fixture = json.loads((ROOT / 'scripts/fixtures/index-composition-gate-world-2026-09-30.json').read_text())['record']
 
+    def test_msci_html_rejects_both_fields_without_renewing_evidence(self):
+        for key in ('em-standard', 'msci-em-asia-screened', 'msci-em-latin-america',
+                    'msci-em-latin-america-selection'):
+            with self.subTest(index=key):
+                calls = []
+
+                def fetch(url):
+                    calls.append(url)
+                    return b'<html>Access denied</html>'
+
+                result = collect_one(self.config[key], NOW, fetch)
+                self.assertEqual(calls, [self.config[key]['sourceUrl']])
+                self.assertEqual({e['field'] for e in result['errors']}, {'composition', 'returns'})
+                for error in result['errors']:
+                    self.assertIn('another document (HTML', error['reason'])
+                self.assertEqual(merge_records(self.records, [result], now=NOW), self.records)
+
     def check_recorded_composition(self, record, config):
         # This integration check tests the stored acquisition, not today's
         # freshness. Stale observations must not prevent the next refresh from

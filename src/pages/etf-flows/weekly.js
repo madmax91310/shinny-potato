@@ -1,3 +1,19 @@
+const iso = date => date.toISOString().slice(0, 10)
+
+export function shift(day, days) {
+  const date = new Date(day + 'T00:00:00Z')
+  date.setUTCDate(date.getUTCDate() + days)
+  return iso(date)
+}
+
+export function lastWeekMonday(now = new Date()) {
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Paris', dateStyle: 'short'}).format(now)
+  const weekday = new Date(today).getUTCDay()
+  const elapsed = (weekday + 6) % 7
+  // A Paris weekend starts after the last Friday close in New York.
+  return shift(today, -elapsed - ([0, 6].includes(weekday) ? 0 : 7))
+}
+
 const fullDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'long', timeZone: 'UTC'})
 const monthDay = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'long', timeZone: 'UTC'})
 const dayNumber = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', timeZone: 'UTC'})
@@ -53,6 +69,6 @@ export function renderPost(edition) {
   return [
     `📊 Flux nets des ETF ${dateRange(edition.sessions[0], edition.sessions.at(-1))}`,
     ...sections,
-    `Sources · ETFIQ (${edition.sessions.at(-1)}) ${edition.sources.weekly} · Relevés quotidiens ${edition.sources.daily.join(' · ')} · Classification (${edition.sources.taxonomyDate}) ${edition.sources.taxonomy}`,
+    `Sources · ETFIQ (${edition.sessions.at(-1)}) ${edition.sources.weekly} · Relevés quotidiens ${edition.sources.daily.join(' · ')} · Classification (${edition.sources.taxonomyDate}${edition.sources.taxonomyBookDate ? ", photographie du " + edition.sources.taxonomyBookDate : ""}) ${edition.sources.taxonomy}`,
   ].join('\n\n')
 }

@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 import unittest
-from issuer_documents import pdf_text
+from issuer_documents import pdf_text, document_date
 from collect_remaining_indices import nikkei_sectors,nikkei_composition,nikkei_returns,stoxx_returns,benchmark_page_returns,metal_benchmark_returns,collect_one,invesco_us_index_returns
 from collect_index_documents import msci_composition
 from derive_index_returns import derive
@@ -16,6 +16,28 @@ CONFIG=json.loads((Path(__file__).parent/'index-automation.json').read_text())['
 NOW=dt.datetime(2026,10,6,tzinfo=UTC)
 def cfg(id):return next(c for c in CONFIG if c['id']==id)
 class RemainingIndexSources(unittest.TestCase):
+    def test_document_clock_boundary_and_diagnostics(self):
+        control = dt.datetime(2026, 12, 15, tzinfo=UTC)
+        self.assertEqual(document_date('2026-10-01', control), '2026-10-01')
+        with self.assertRaisesRegex(ValueError, 'stale: asOf=2026-09-30.*age=76 days, limit=75 days'):
+            document_date('2026-09-30', control)
+        with self.assertRaisesRegex(ValueError, 'future: asOf=2026-12-16'):
+            document_date('2026-12-16', control)
+        with self.assertRaisesRegex(ValueError, 'Missing official document date'):
+            document_date('', control)
+
+    def test_msci_non_pdf_keeps_both_diagnostics_and_last_good_record(self):
+        from refresh_index_sources import collect_one as refresh
+        body = b' <!DOCTYPE html><html>untrusted text</html>'
+        result = refresh(cfg('em-standard'), NOW, lambda url: body)
+        self.assertEqual({e['field'] for e in result['errors']}, {'composition', 'returns'})
+        for error in result['errors']:
+            self.assertIn('HTML', error['reason'])
+            self.assertIn(hashlib.sha256(body).hexdigest(), error['reason'])
+            self.assertNotIn('untrusted', error['reason'])
+        old = {'em-standard': {'facts': {'asOf': '2026-09-30'}, 'returns': {'asOf': '2026-09-30'}}}
+        self.assertEqual(merge_records(copy.deepcopy(old), [result])['em-standard'], old['em-standard'])
+
     def test_invesco_underlying_index_is_not_fund_or_cap_weighted_benchmark(self):
         text=(F/'invesco-rsp-index.txt').read_text();c=cfg('sp500-equal-weight')
         stamp,values=invesco_us_index_returns(text,c,NOW)

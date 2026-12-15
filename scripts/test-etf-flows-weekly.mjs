@@ -86,3 +86,30 @@ for (const invalid of ['November 266', 'November 31', 'November 25']) {
   assert.throws(() => tradingWeek('2026-11-23', html.replace('November 26***', invalid)), /NYSE/)
 }
 assert.throws(() => tradingWeek('2027-01-04', notes), /2027/)
+
+const v3 = structuredClone(taxonomy)
+Object.assign(v3, {version: 3, asOf: to, generated: to + 'T20:00:00-05:00'})
+v3.taxonomy[0].groups.push({id:'us-stocks', segments:[{id:'us-large-blend'}]},
+  {id:'international-stocks', segments:[{id:'japan'}]})
+const collect = classification => createEdition(period, weekly, daily, classification, {})
+assert.deepEqual(collect(v3).groups, qualified.groups)
+assert.throws(() => collect({...v3, version: 4}), /Photographie/)
+assert.throws(() => collect({...v3, asOf:'2026-11-28', generated:'2026-11-28T01:00:00Z'}), /hors période/)
+assert.throws(() => collect({...v3, generated: to + 'Tinvalid'}), /hors période/)
+const unknownStatus = structuredClone(v3)
+unknownStatus.funds.USF.status = 'unknown'
+assert.throws(() => collect(unknownStatus), /Statut de classification/)
+const unknownGroup = structuredClone(v3)
+unknownGroup.funds.USF.group = 'unknown-stocks'
+assert.throws(() => collect(unknownGroup), /Groupe actions/)
+const extraGroup = structuredClone(v3)
+extraGroup.taxonomy[0].groups.push({id:'other-stocks', segments:[]})
+assert.throws(() => collect(extraGroup), /Groupe actions/)
+v3.funds.USF.segment = 'sector-technology'
+assert.throws(() => collect(v3), /Affectation/)
+const reversed = structuredClone(weekly)
+reversed.funds.inflows.push({t:'USF', flow:-500000})
+assert.throws(() => createEdition(period, reversed, daily, taxonomy, {}), /Signe/)
+const wrongTotals = structuredClone(daily)
+Object.assign(wrongTotals[0].total, {inflowsUsd: 1, outflowsUsd: -1})
+assert.throws(() => createEdition(period, weekly, wrongTotals, taxonomy, {}), /Entrées/)
