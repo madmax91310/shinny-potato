@@ -15,6 +15,23 @@ import FX from '../src/data/monthly-fx.json' with {type:'json'}
 import BASE_LEVELS from '../src/data/anniversary-levels.json' with {type:'json'}
 import NON_BOND_LEVELS from '../src/data/non-bond-levels.json' with {type:'json'}
 const LEVELS={...BASE_LEVELS,...NON_BOND_LEVELS}
+import abtc from './fixtures/abtc-calendar-20261215.json' with {type:'json'}
+// The issuer revised the historical split-adjusted USD NAVs. Keep the October
+// capture for its original scope, but compare active prices to the new wire.
+function revisedAbtcBounds(source, record) {
+ assert.equal(source.isin, abtc.isin)
+ assert.equal(source.sourceUrl, abtc.sources[1].url)
+ assert.equal(source.navCurrency, abtc.sourceCurrency)
+ assert.equal(source.currency, 'EUR')
+ assert.deepEqual(record.calendarProof.checks.map(c=>String(c.year)), Object.keys(abtc.years))
+ return abtc.endpoints.map(({date,nav})=>{
+  const month=date.slice(0,7)
+  const value=nav/FX.months[month].rates.USD
+  const actual=ASSETS[source.id].points.find(p=>p.date===month)
+  assert(Math.abs(actual.price-value)<1e-8, 'ABTC NAV converted once at '+month)
+  return {date,value}
+ })
+}
 const sources=JSON.parse(fs.readFileSync('scripts/official-nav-remainder-sources.json'))
 const proofs=[...JSON.parse(fs.readFileSync('reports/reliquat-79-2026-10-23/preuves/github-nav11/nav.json')).series,...JSON.parse(fs.readFileSync('reports/vaneck-nav-remainder-2026-10-23/github-normal-four-api/nav.json')).series.map(r=>({...r,record:r.evidence})),...JSON.parse(fs.readFileSync('reports/gdx-window-2026-10-23/github/nav.json')).series]
 proofs.push(...JSON.parse(fs.readFileSync('reports/donnees-consolidees-2026-10-24/preuves/amundi-reprise-20261025/nav.json')).series)
@@ -67,10 +84,13 @@ for(const s of sources){
   assert(Math.abs(d.result.finalValue-expected)<1e-6);assert(buildTweetText(state,d).includes('VL'))
  }
  // Reconcile the engine to official daily calendar bounds and the existing monthly ECB convention.
+ const bounds=s.id==='etfCH0454664001Nav'?revisedAbtcBounds(s,r):r.proofRows
  for(const c of r.calendarProof.checks){
   const year=Number(c.year),start=`${year-1}-12`,end=`${year}-12`
   if(start<a.points[0].date)continue
-  const p0=r.proofRows.find(p=>p.date.startsWith(start)),p1=r.proofRows.find(p=>p.date.startsWith(end));if(!p0||!p1)continue
+  const p0=bounds.find(p=>p.date.startsWith(start)),p1=bounds.find(p=>p.date.startsWith(end))
+  if(s.id==='etfCH0454664001Nav')assert(p0&&p1)
+  if(!p0||!p1)continue
   const expected=(p1.value/p0.value-1)*100
   assert(Math.abs(periodReturn(RANKING_ASSETS[s.id],start,end)-expected)<1e-5)
  }
