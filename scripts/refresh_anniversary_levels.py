@@ -116,14 +116,34 @@ def collect_one(config, now, json_fetch=None, byte_fetch=download, fred_fetch=xn
         if config['id']=='nasdaq100':
             asof,value,url,body=xndx_supported_ranges(config,now,json_fetch)
         else:
+            # SI=F can include both an opening bar and a moving last trade
+            # on today's New York date. Request only the days completed()
+            # can use. Keep the duplicate-price guard on the entire response.
+            boundary = UTC
+            if config['id'] == 'silver':
+                if (config['symbol'], config['currency'], config['field']) != ('SI=F', 'USD', 'close'):
+                    reject('Unexpected silver quote convention')
+                boundary = ZoneInfo('America/New_York')
+                end = now.astimezone(boundary).date()
+                start = end - dt.timedelta(days=15)
+            until = int(dt.datetime.combine(end, dt.time(), boundary).timestamp())
+            if config['id'] == 'silver':
+                # The endpoint also returns a bar stamped exactly at period2.
+                until -= 1
             url = 'https://query2.finance.yahoo.com/v8/finance/chart/'+quote(config['symbol'],safe='')+'?'+urlencode({
-                'period1':int(dt.datetime.combine(start,dt.time(),UTC).timestamp()),
-                'period2':int(dt.datetime.combine(end,dt.time(),UTC).timestamp()),'interval':'1d','events':'splits'})
+                'period1':int(dt.datetime.combine(start,dt.time(),boundary).timestamp()),
+                'period2':until,'interval':'1d','events':'splits'})
             if config['symbol']=='BTCE.DE':
                 body,url=btce_daily(url,json_fetch,config,now)
             else:
                 body,url=chart_response(url,json_fetch)
             rows, zone=yahoo_chart(body,config,'1d')
+            if config['id'] == 'silver':
+                meta = body['chart']['result'][0]['meta']
+                if (meta.get('exchangeName'), meta.get('instrumentType'), zone) != ('CMX', 'FUTURE', boundary.key):
+                    reject('Unexpected silver market or time zone')
+                if any(not start <= day < end for day, _, _ in rows):
+                    reject('Silver observation outside the completed New York window')
             asof,value=completed([(r[0],r[1]) for r in rows],now,zone)
     elif parser == 'msci':
         url='https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?'+urlencode({
