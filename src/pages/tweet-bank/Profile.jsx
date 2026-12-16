@@ -1,5 +1,53 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { openProfile } from './vault.js'
+
+const site='https://epargnant-libre-mes-tweets.vvairat.chatgpt.site'
+const preference='tb-open-synced-v1'
+export function openSyncedByDefault(){
+  try {
+    if(new URLSearchParams(location.search).get('local')==='1')return false
+    return navigator.onLine && localStorage.getItem(preference)==='yes'
+  }catch{return false}
+}
+export function BankEntrance({children}){
+  const [redirect]=useState(openSyncedByDefault)
+  useEffect(()=>{
+    if(redirect)window.location.replace(site+'/vault')
+    else if(new URLSearchParams(location.search).get('local')==='1'){
+      try{localStorage.removeItem(preference)}catch{ /* Local storage may be blocked. */ }
+    }
+  },[redirect])
+  if(!redirect)return children
+  return <p>Ouverture de la banque synchronisée… <a href="?local=1">Rester en mode local</a></p>
+}
+function remember(){
+  try{localStorage.setItem(preference,'yes');return true}catch{return false}
+}
+function Activate({profile,disabled}) {
+  const target=useRef(null)
+  const [message,setMessage]=useState('')
+  useEffect(()=>{
+    function handoff(event) {
+      if (!profile || !target.current || event.origin!==site || event.source!==target.current || event.data!=='vault-ready') return
+      event.source.postMessage({type:'vault-import',backup:profile.exportRaw()},site)
+      remember()
+      setMessage('Copie chiffrée transmise. Terminez le raccordement dans le nouvel onglet. Cette copie locale reste indépendante.')
+      target.current=null
+    }
+    window.addEventListener('message',handoff)
+    return ()=>window.removeEventListener('message',handoff)
+  },[profile])
+  return <div className="tb-history">
+    <strong>Profil privé</strong>
+    <p>Les prochaines visites ouvriront directement la banque synchronisée sur ce navigateur. Connectez-vous avec ChatGPT puis déverrouillez votre profil. Le mode local reste disponible.</p>
+    <button type="button" className="tb-chip" disabled={disabled} onClick={()=>{
+      if (!profile) { remember(); window.location.replace(site+'/vault'); return }
+      target.current=window.open(site+'/vault','_blank')
+      setMessage(target.current ? 'Gardez cet onglet ouvert pour transférer le profil chiffré. La copie locale reste indépendante.' : 'Autorisez l’ouverture de la fenêtre privée puis réessayez.')
+    }}>Activer la synchronisation</button>
+    {message && <p role="status">{message}</p>}
+  </div>
+}
 
 export default function Profile({profile,change,status}) {
   const [message,setMessage]=useState('')
@@ -20,6 +68,7 @@ export default function Profile({profile,change,status}) {
     } finally {setBusy(false)}
   }
   if (profile) return <div className="tb-flags">
+    {!profile.privateSite && <Activate profile={profile} disabled={!['Profil local ouvert','Profil enregistré sur cet appareil'].includes(status)}/>}
     <span role="status">{status}</span>
     <button className="tb-chip" disabled={status==='Enregistrement…'} onClick={()=>{
       const a=document.createElement('a')
@@ -30,7 +79,9 @@ export default function Profile({profile,change,status}) {
     }}>Exporter le dernier profil enregistré (chiffré)</button>
     <button className="tb-chip" disabled={status==='Enregistrement…'} onClick={()=>change(null)}>Verrouiller le profil</button>
   </div>
-  return <details className="tb-history">
+  return <>
+    <Activate/>
+    <details className="tb-history">
     <summary>Profil privé local · ouvrir ou créer</summary>
     <p>Pour conserver votre sélection, ouvrez ce profil avant le chargement. Chaque profil chiffre ses fiches, brouillons, dates et favoris sur ce navigateur. La banque sans profil conserve ses réglages d’origine. Aucun lien automatique avec Mes tweets.</p>
     <p>Utilisez une phrase dédiée. Perte de la phrase, effacement des données ou navigation privée peuvent rendre le profil inaccessible. Gardez un export à part et verrouillez avant de partager l’appareil.</p>
@@ -47,5 +98,5 @@ export default function Profile({profile,change,status}) {
       </details>
     </form>
     {message && <p role="alert">{message}</p>}
-  </details>
+  </details></>
 }
