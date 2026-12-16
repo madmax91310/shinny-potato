@@ -1,67 +1,97 @@
-# La France en cartes • Méthodes et recette
+# La France en cartes • nouvelle recette du 16 décembre 2026
 
-Route `/france-en-cartes`. [Catalogue, liens et licences](france-cartes-audit.md). [Caches et rendu](../src/pages/france-cartes). Contrôles effectués le 16 décembre 2026 dans le poste Cloud. Aucune publication, aucune donnée individuelle dans le dépôt. L’outil n’appelle aucun service à l’ouverture.
+[Catalogue des 40 idées](france-cartes-audit.md) · [Détail des filtres, quartiles et sensibilité](france-cartes-dvf.csv) · [Contrôle indépendant du brut](france-cartes-brut.csv) · [Agrégats consommés](../src/pages/france-cartes)
 
-## Ventes
+## Correction de la première édition
 
-Les [statistiques agrégées](https://www.data.gouv.fr/datasets/statistiques-dvf) ne fournissent pas directement la médiane de l’année civile 2025 avec notre filtre. Les 97 CSV géolocalisés normalisés par data.gouv.fr portent la date du 18 mai 2026 dans l’index servi. Le catalogue DVF brut DGFiP présente aussi une livraison du 12 octobre 2026 incluant le premier semestre 2026. Aucune affirmation que les corrections d’octobre figurent dans les CSV servis. Le cache représente une photographie annuelle 2025, susceptible de révision. Les 97 empreintes SHA-256 et URL des fichiers compressés sont dans dvf.json.
+La tête de départ 5529f490dcd7737642fb56cf2fb0502f61a7da5b utilisait les fichiers par département de mai, désormais indiqués comme archives. La livraison d’octobre révise l’année 2025. Les agrégats ont été recalculés sur les douze mois, sans ajout du semestre 2026.
 
-Une vente doit avoir une seule ligne dans son fichier départemental pour son identifiant de mutation, y compris si plusieurs lignes semblent identiques. Toute vente complexe est ainsi écartée, même pour un appartement vendu avec une cave sur une autre ligne. Filtre conservateur potentiellement sélectif, sans reconstitution des lots ni répartition de la valeur. Pas de rapprochement inter-départements. Lecture de la surface réelle bâtie déclarée, qui diffère de la surface Carrez. La médiane résiste à des extrêmes mais ne corrige ni les erreurs déclaratives ni les écarts de qualité ou de localisation. Aucun écrêtage arbitraire des ratios positifs.
+|Département|Ventes simples avant → après|Q1, médiane, Q3 après (€/m²)|Surface avant → après pour 200 000 €|Avec dépendances, n et médiane|Surface et rang avec dépendances|
+|---|---:|---|---:|---|---|
+|Haute-Saône|52 → 53|600,00 / 965,93 / 1 265,63|209 → 207|158 à 1 167,15|171 m², 4e sur 96|
+|Ardennes|76 → 82|660,85 / 971,59 / 1 393,79|206 → 206|165 à 1 123,19|178 m², 2e sur 96|
+|Paris|7 529 → 7 714|7 875,00 / 9 523,81 / 11 405,56|21 → 21|13 323 à 9 583,33|21 m², 96e sur 96|
 
-| Étape exclusive, année 2025 | Mutations |
+Le calcul utilise les médianes non arrondies. Les divisions donnent 207,0552, 205,8480 et 21 m². L’écart visible est de 207 − 21 = 186 m². La Haute-Saône est à trois ventes du seuil. Avec les dépendances, la Nièvre arrive en tête et la Haute-Saône perd trois places. Le filtre modifie le type de biens observés et la valeur d’une vente peut comprendre les annexes. Impossible d’attribuer l’écart à une cause unique. Les deux classements sont conditionnels aux transactions retenues. Une surface théorique ne garantit pas une annonce à ce prix.
+
+## Double contrôle de la DGFiP
+
+1. [Brut fiscal du 12 octobre](https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres/20261012-171642/valeursfoncieres-2025.txt.zip). SHA-256 `86ee8bfb32372daf8c668b414628dbbf6f3c750ca330f2ca27ef2896d6fa49f0`. La colonne identifiant est vide. Le contrôle indépendant regroupe les lignes contiguës de même date, nature et valeur. Cette approximation peut réunir des transactions distinctes ou scinder une vente. Les seules différences d’effectif avec l’identifiant normalisé sont un appartement en plus dans le 93, une maison en plus dans le 46 et une dans le 93. Les 194 résultats à l’unité ou ND concordent.
+2. [Fichier national data.gouv.fr du 20 octobre](https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz). SHA-256 `85854e21f21151e94748e6bf11657f801951854179f381b7f6abfeb9d80040a9`. Le script d’audit contrôle l’alignement ligne par ligne du brut sur date, nature, valeur, département, type, lots et surface. Seul l’identifiant est repris du fichier normalisé. Les effectifs et médianes publiables de cette seconde lecture du brut concordent avec le collecteur. L’identifiant est spécifique à chaque livraison. Les identifiants disjoints sont refusés.
+
+Décompte national du filtre principal, sans cumul entre lignes des CSV d’audit.
+
+|Étape|Reste|
 |---|---:|
-|Plusieurs lignes|841 425|
-|Nature différente de Vente ou local hors appartement et maison|229 230|
-|Nombre de lots différent de 0 ou 1|10 755|
-|Valeur ou surface non positive ou manquante|129|
-|Appartements restants avant seuil|60 886|
-|Maisons restantes avant seuil|171 626|
+|Lignes fiscales|3 793 113|
+|Identifiants de mutation|1 384 341|
+|Mutations à une seule ligne|530 325|
+|Nature Vente|506 180|
+|Maison ou appartement|257 544|
+|Zéro ou un lot|246 312|
+|Prix et surface réelle bâtie finis et strictement positifs|236 235|
+|Appartements avant / après seuil|62 278 / 62 105|
+|Maisons avant / après seuil|173 957 / 173 957|
 
-La médiane porte directement sur les valeurs foncières divisées par les surfaces individuelles. Le seuil éditorial de 50 ventes garantit au moins 25 observations de chaque côté de la médiane, bornes incluses. Une observation représente au plus 2 % des observations, sans garantie de précision statistique. Les 90 départements publiés regroupent 60 715 ventes d’appartements. Les sept sous le seuil sont 23 (6), 36 (17), 48 (28), 52 (14), 55 (41), 58 (30), 61 (35). Les 97 départements disponibles dépassent le seuil pour les maisons. Hors DVF pour les deux types, 57, 67, 68 et 976. Sous 90 départements valides sur 101, soit environ 89 % du territoire en nombre de départements, aucun classement ni export. Une carte ne vaut pas offre de vente.
+Le champ doublons compte 118 816 mutations contenant au moins deux lignes entièrement égales, déjà exclues parmi les multilignes. Les compteurs de lignes à valides concernent les deux types réunis et sont répétés pour faciliter la lecture. Ne pas les additionner entre variantes. La colonne n commence la ventilation par type. Quartiles inclusifs, prix d’une vente divisé par sa surface réelle bâtie une seule fois, sans écrêtage. Les 97 départements présents ont des ventes sur les douze mois. Les mutations comportant plusieurs logements ou des locaux mixtes sont exclues.
 
-Deuxième calcul indépendant sur les mêmes CSV avec pandas, suppression des identifiants répétés par drop_duplicates avec keep=False, filtre des ventes et médiane des ratios par type. Accord sur les 14 effectifs et les 13 médianes publiables, tolérance absolue 10⁻⁸. Les médianes ci-dessous sont présentées au centime.
+La variante « annexes » ajoute les mutations sans doublon avec un seul logement et uniquement des dépendances sans surface bâtie positive, même disposition, même parcelle, date, nature et montant, au plus un lot par ligne. Le calcul inclut le prix total une seule fois et seulement la surface du logement. Cette variante reste un test de sensibilité. Elle conserve 192 039 appartements classables sur 96 départements et 232 681 maisons sur 97.
 
-|Code|Appartements · n|€/m²|Maisons · n|€/m²|
-|---|---:|---:|---:|---:|
-|75|7 529|9 544,44|106|12 986,11|
-|70|52|958,01|552|1 178,32|
-|06|4 386|5 000,00|874|5 126,39|
-|971|450|3 337,73|623|1 913,04|
-|2A|494|4 117,95|230|3 931,88|
-|23|6|ND|262|863,10|
-|13|4 388|3 285,71|3 660|3 735,78|
+Sur les ventes simples, le haut du classement des surfaces d’appartement donne 70, 08, 90, 02, 79. Le bas, de la plus petite à la cinquième plus petite, donne 75, 92, 94, 06, 93. Seuil inchangé de 50 ventes, soit un poids maximal de 2 % des observations par vente, sans garantie de précision. Sous ce seuil, 23 (6), 36 (17), 48 (28), 52 (14), 55 (43), 58 (30), 61 (35). Hors source, 57, 67, 68 et 976. Une absence inattendue est une erreur de collecte. Aucun zéro imputé. Classement sur valeurs brutes, rang partagé en cas d’égalité exacte, ex æquo du cinquième rang inclus. L’écart est calculé entre les deux valeurs affichées. Le prix indicatif de 60 m² est 60 fois la médiane des appartements, publié en milliers d’euros. Le budget de 10 000 à 800 000 € ne modifie pas l’ordre des surfaces.
 
-Le classement utilise les valeurs brutes. Les ex æquo exacts partagent le rang et restent inclus au cinquième rang. Deux valeurs à 155 m² affichés peuvent donc être distinctes. Les classes, libellés, listes et écarts portent sur les valeurs arrondies à l’unité. Budget entier de 10 000 à 800 000 € pour conserver des bornes distinctes et des étiquettes lisibles. Trois palettes. Le PNG est produit à partir du même canevas que l’aperçu. Les contours vectoriels sont projetés en Lambert-93 pour la métropole, avec changements d’échelle pour la Corse, Paris et la petite couronne et pour les cinq encarts ultramarins. L’échelle des encarts ne permet pas de comparer les superficies.
+## Couverture et unités
 
-## Autres sources
+|Sujet|Source et calcul|Avant|Après|
+|---|---|---:|---:|
+|Surface d’appartement|DVF 2025, budget / médiane|90|90|
+|Surface de maison|DVF 2025, maisons seules|97|97|
+|Appartement de 60 m²|DVF 2025|90|90|
+|Traitements et salaires|IRCOM 2024, montant / déclarations concernées|101|101|
+|Retraites et pensions|IRCOM 2024, montant / foyers concernés|101|101|
+|Impôt sur le revenu|IRCOM 2024, imposés / déclarations|101|101|
+|Niveau de vie|Filosofi 2023, MED_SL / 1 000|97|97|
+|Pauvreté|Filosofi 2023, PR_MD60 en %|97|97|
+|Petites communes|Population municipale 2023, somme PMUN des communes sous 2 000 / PMUN départementale|100|100|
 
-- IRCOM 2025, 101 tableaux de revenus 2024, ligne « Total » départementale. Exclusion du fichier hors départements. Les montants sont en milliers d’euros avant déduction forfaitaire, divisés par les foyers concernés. La rubrique pensions comprend notamment l’invalidité et certaines rentes. Les effectifs de déclarations ne comptent ni des emplois EQTP ni des retraités individuels. La part imposée utilise tous les foyers.
-- Recensement 2023, 100 départements hors Mayotte. Somme des populations municipales des communes et nombre de lignes vérifiés département par département. Les 45 arrondissements de Paris, Lyon et Marseille dépassent chacun le seuil, donc aucun n’alimente le numérateur. Une petite commune n’est pas nécessairement rurale.
-- Filosofi 2023, 97 départements dont La Réunion. Insee, DGFiP, Cnaf, Cnav et CCMSA. Le niveau de vie annuel est le revenu disponible du ménage rapporté à ses unités de consommation, attribué à chaque personne. Médiane annuelle en k€ et taux de pauvreté en %, affichés à l’unité. Les champs DEP, unités, coefficients, statuts et codes sont contrôlés.
+Les six indicateurs non immobiliers reproduisent les observations précédentes. [IRCOM 2025 et notice](https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip) couvre les revenus 2024 déclarés en 2025. Ligne Total, colonnes L/K pour les traitements et salaires, N/M pour les retraites et pensions, I/F pour la part imposée. Montants annuels en k€ avant déduction forfaitaire, moyennes par foyer fiscal concerné. Ni salaire net EQTP, ni pension individuelle. La rubrique inclut notamment des pensions d’invalidité. Un foyer fiscal correspond à une déclaration.
 
-## Reproduire et actualiser
+[Comparateur Insee](https://www.insee.fr/fr/statistiques/2521169), diffusion du 3 septembre 2026, archive du 1er septembre. Filosofi (Insee, DGFiP, Cnaf, Cnav, CCMSA) mesure le niveau de vie de chaque personne par revenu disponible du ménage divisé par ses unités de consommation. Le seuil de pauvreté correspond à 60 % du niveau de vie médian national. Métropole et La Réunion. [Population municipale Insee](https://www.data.gouv.fr/datasets/populations-de-reference), somme des COM contrôlée contre DEP, sans addition des arrondissements, hors Mayotte. Accord des 100 agrégats avec le fichier d’ensemble antérieur. Les deux codes corses sont conservés partout. Les dates techniques des ressources du catalogue ou de l’archive ne sont pas les années observées.
 
-Exécuter à la racine dans un environnement Python avec xlrd 2.0.2 pour IRCOM. Chaque collecte écrit exclusivement un fichier *.candidate.json neuf dans le répertoire courant. Archiver le précédent candidat avant de recommencer. Comparer les empreintes, contrôles et variations avant de proposer le remplacement du cache correspondant en revue. Les URL latest sont mobiles. Les données individuelles ne sont pas archivées.
+## Actualisation et reprise
+
+Le contrôle isolé [GitHub du 16 décembre](https://github.com/madmax91310/shinny-potato/actions/runs/49908885421) sur 93e2ac3 a réussi deux passages consécutifs sur le même runner public. Les quatre sources et le statut ont conservé leurs empreintes. Aucun déploiement. Deux lectures locales donnent également les mêmes empreintes des fichiers. Les erreurs, retards, changements de schéma, révisions et nouveaux millésimes sont simulés. Aucune exécution planifiée sur six mois n’a été observée.
+
+Après intégration et publication ultérieures du code, un contrôle le lundi à 06 h 27 UTC examine les échéances du 18 et rattrape les contrôles manqués. DVF en mai, juillet et novembre, IRCOM en juin et novembre, population en janvier, juin et décembre, Filosofi en mars, juin, septembre et décembre. Vérification intermédiaire après 150 jours. Le contrôle choisit les ressources annuelles complètes, vérifie les champs et unités et rejette les pertes de périmètre, les baisses d’effectifs DVF au-delà de 20 %, les pertes de médiane et les variations de médiane supérieures à 30 %. Il ne remplace jamais une source dégradée. Limite de trois tentatives HTTP, deux pour le gros CSV. Durées bornées à 15 minutes pour la synchronisation et 22 pour les essais.
+
+Seul le job programmé sur la branche par défaut du dépôt public peut écrire les cinq fichiers dans une branche de données indépendante `france-cartes-data`. Le script git construit un arbre sans checkout ni force, sans écriture sur master. L’application sur madmax91310.github.io consulte les agrégats sur raw.githubusercontent.com à l’ouverture puis chaque heure. Elle garde un cache local et une copie intégrée. Le SHA-256 identifie le fichier producteur. La date de vérification évolue séparément de la date de récupération. Les alertes distinguent échec et retard de plus de sept jours. Blocage des exports concernés à 190 jours sans vérification ou le 1er juillet N+2 pour DVF, N+3 pour IRCOM et N+4 pour Insee, au premier terme atteint. L’absence de réseau ou l’interdiction d’écriture de la branche peut donc conduire à un blocage. Cette branche n’a pas été créée pour tester. Le stockage a été exercé avec un dépôt nu local.
+
+En cas d’erreur consulter le journal du job et status.json. Le prochain passage reprend les sources en échec. Pour un schéma ou une rupture réelle, revoir les nouvelles définitions, actualiser la règle et ses tests dans une PR. Le lancement manuel réalise seulement deux essais isolés. Les collecteurs n’accèdent à aucun service payant. [Tarification GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions), dépôt public et runners standard, sans cache Actions ni artefact propre au contrôle des cartes.
+
+## Reproduction
+
+Depuis la racine, dans un environnement Python avec xlrd 2.0.2. Utiliser un répertoire temporaire privé pour les fichiers fiscaux. Ne pas publier les mutations. Les scripts d’audit ne produisent que des agrégats.
 
 ```sh
-python scripts/france_collect.py dvf 2025
-python scripts/france_collect.py insee 2023 8680726
-python scripts/france_collect.py filosofi 2023
-python scripts/france_collect.py ircom 2024 "$(node -p "require('./src/pages/france-cartes/ircom.json').url")"
-python scripts/check_france_cartes.py
+python scripts/audit_france_dvf.py "$BRUT_ZIP" "$NORMALISE_GZ" > audit.csv
+python scripts/verify_france_raw.py "$BRUT_ZIP" audit.csv > brut.csv
+python scripts/check_france_cartes.py --all --folder "$CACHE"
+python scripts/check_france_cartes.py --all --folder "$CACHE"
 python scripts/test_france_collect.py
+python -m unittest discover -s scripts -p 'test_audit_workflows.py'
 node scripts/test-france-cartes.mjs
+node scripts/test-france-rotation.mjs
 npm run lint
 npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
-Pour les contours, enregistrer le GeoJSON indiqué dans le catalogue et exécuter `python scripts/france_contours.py departements-1000m.geojson > geo.candidate.json` avec Shapely 2.2 et pyproj 3.8. L’empreinte est épinglée. Les chemins dérivés restent sous ODbL.
+Dans un autre terminal avec les navigateurs Playwright, éventuellement PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH pour un Chromium installé.
 
-Les quatre collectes réseau locales répétées ont donné « Identique ». Une panne, une rupture de schéma, un recul de couverture ou une variation excessive bloquent la promotion. Le contrôle périodique est en lecture seule sur runner standard Linux du dépôt public. Fréquences de contrôle dans freshness-policy.json. DVF en mai et novembre, IRCOM en juin et novembre, recensement en décembre, janvier et juin, Filosofi en mars et septembre. Une nouvelle édition du recensement exige de vérifier l’identifiant Insee. Le contrôle signale les évolutions, sans commit ni déploiement. Limite d’utilisation de 190 jours depuis la collecte, avec butoir au 1er juillet N+2 pour DVF, N+3 pour IRCOM, N+4 pour les deux séries Insee. Les millésimes restent explicites. Le cache du 16 décembre expire le 24 juin 2027 UTC. Six mois constituent un horizon de validité technique. Les publications futures et la planification distante n’ont pas été observées.
+```sh
+node scripts/playwright-france-cartes.mjs
+CARTES_RESULTS="$SORTIES" node scripts/playwright-cartes-exports.mjs
+node scripts/test-weekly-publications.mjs
+npm run verify:factsheet-tweets
+```
 
-## Recette
-
-Après le build, démarrer `npm run preview -- --host 127.0.0.1 --port 4173` et exécuter `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/playwright-france-cartes.mjs` dans un second terminal. Utiliser Chromium Playwright par défaut si installé.
-
-- Observé sur Chromium à 1 400 et 375 pixels, avec les deux vues mobiles, copie intégrale dans le presse-papiers, budget modifié puis restauré avec brouillon préservé, marquage et annulation, sélection des neuf sujets. Le test compare les octets de l’aperçu au téléchargement et redécode le PNG 1080 × 1350. Contrôle visuel du PNG à 375 pixels, codes denses à agrandir sur petit écran. Aucun appareil physique ni Safari testé.
-- Simulé dans les tests, bascule annuelle, révision, indisponibilité, schéma invalide, ventes multiples, seuils, ex æquo, faible couverture, expiration et calendrier. Les suggestions utilisent les semaines UTC. L’historique est local à ce navigateur. Les brouillons par sujet et budget restent en mémoire pendant la session sur la page. Pas d’envoi à X. Un compte permettant les publications longues est nécessaire pour le texte complet.
+La recette navigateur vérifie 27 PNG et 27 textes par moteur sur ordinateur, la navigation et l’export à 360, 375 et 430 px, les deux Corses, les cinq DROM, le Territoire de Belfort, le budget libre et quatre budgets usuels. Chromium teste le presse-papiers, les deux moteurs le fichier texte. Émulation Linux, sans appareil physique. Le test des fiches d’indices échoue aussi sur 5529f49 sur l’identité graphique de CARETRUST REIT INC. Aucun seuil de contrôle réduit.

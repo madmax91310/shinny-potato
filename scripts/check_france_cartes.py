@@ -40,7 +40,8 @@ def sync(folder, today, force=False, fetch=fc.latest):
     for source in policy["months"]:
         file = folder / (source + ".json")
         prev = json.loads((file if file.exists() else fc.ROOT / file.name).read_text())
-        record = status.get(source, {})
+        status.setdefault(source, dict(checked=prev["fetched"], sha256=prev["sha256"]))
+        record = status[source]
         checked = record.get("checked", prev["fetched"])
         if (
             not force

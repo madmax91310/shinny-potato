@@ -64,7 +64,7 @@ def aggregate(blob, code, year):
 
 
 ROOT = Path(__file__).resolve().parents[1] / "src/pages/france-cartes"
-RULES = "ventes-uniques-2"
+RULES = "france-cartes-v2"
 
 
 def resource(slug, pattern):
@@ -308,6 +308,16 @@ def tax(year, url):
 
 
 def check(old, new):
+    if (
+        new.get("rules") == RULES
+        and old.get("rules") == RULES
+        and (
+            new["published"] < old["published"]
+            or new["year"] != old["year"]
+            and new["sha256"] == old["sha256"]
+        )
+    ):
+        raise ValueError("Régression de millésime ou empreinte recyclée")
     if set(new["data"]) != set(old["data"]) or new["year"] not in (
         old["year"],
         old["year"] + 1,
@@ -319,14 +329,18 @@ def check(old, new):
             if any(abs(row[k] / ref[k] - 1) > 0.25 for k in ref):
                 raise ValueError(code)
             continue
+        if "total" in ref:
+            if (
+                abs(row["total"] / ref["total"] - 1) > 0.1
+                or not 0 <= row["small"] <= row["total"]
+            ):
+                raise ValueError(code)
+            continue
         for kind in TYPES:
-            if kind not in row:
-                if abs(row["total"] / ref["total"] - 1) > 0.1:
-                    raise ValueError(code)
-                continue
             before, after = ref[kind], row[kind]
             if (
-                after["n"] < 0.8 * before["n"]
+                (after["n"] >= 50) != (after["median"] is not None)
+                or after["n"] < 0.8 * before["n"]
                 or before["median"]
                 and (
                     not after["median"]
@@ -338,7 +352,10 @@ def check(old, new):
         return "Nouveau millésime"
     return (
         "Révision"
-        if any(old.get(k) != new.get(k) for k in ("sha256", "data"))
+        if any(
+            old.get(k) != new.get(k)
+            for k in ("sha256", "data", "year", "url", "published", "rules")
+        )
         else "Identique"
     )
 

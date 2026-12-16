@@ -101,6 +101,7 @@ class TestFrance(unittest.TestCase):
         new["data"]["01"]["sha256"] = "a" * 64
         self.assertEqual(fc.check(old, new), "Révision")
         new["year"] += 1
+        new["sha256"] = "b" * 64
         self.assertEqual(fc.check(old, new), "Nouveau millésime")
         new["data"]["01"]["Appartement"]["n"] = 0
         with self.assertRaises(ValueError):

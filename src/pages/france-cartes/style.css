@@ -86,3 +86,26 @@
   margin-bottom: 4px;
   border-radius: 4px;
 }
+.fc-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.fc-presets button {
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  font-size: 13px;
+}
+.fc-presets [aria-pressed='true'] {
+  color: white;
+  background: var(--ui-accent);
+}
+.fc strong[role] {
+  color: #8e4214;
+}
+.fc-editor small {
+  color: var(--ui-muted);
+  font-weight: 400;
+}

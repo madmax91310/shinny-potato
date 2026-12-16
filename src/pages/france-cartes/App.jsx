@@ -1,3 +1,4 @@
+import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { useEffect, useMemo, useState } from 'react'
 import { downloadPublicationBlob } from '../../design-system/downloadBlob.js'
 import {
@@ -7,7 +8,16 @@ import {
 import Button from '../../design-system/Button'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import PageHeader from '../../design-system/PageHeader'
-import { generate, topics, suggestions, fmt } from './lib'
+import { late, refresh } from './cache'
+import {
+  generate,
+  topics,
+  suggestions,
+  fmt,
+  angles,
+  sources,
+  weekOf,
+} from './lib'
 import { draw, palettes } from './image'
 import './style.css'
 
@@ -29,7 +39,37 @@ function read() {
   }
   return null
 }
+function preference(name) {
+  try {
+    return JSON.parse(localStorage.getItem(key + name)) ?? {}
+  } catch {
+    return {}
+  }
+}
 export default function App() {
+  const [datasets, setDatasets] = useState(sources)
+  const [angle, setAngle] = useState('classement')
+  const [details, setDetails] = useState(() => preference(':angles'))
+  const [rotation, setRotation] = useState(() => preference(':rotation'))
+  useEffect(() => {
+    let live = true
+    function update() {
+      refresh(Date.now()).then((d) => {
+        if (live) {
+          tick(Date.now())
+          setDatasets(d)
+        }
+      })
+    }
+    if (location.hostname === 'madmax91310.github.io') {
+      update()
+      const timer = setInterval(update, 3600000)
+      return () => {
+        live = false
+        clearInterval(timer)
+      }
+    }
+  }, [])
   const [id, choose] = useState('appartement'),
     [budget, setBudget] = useState('200000')
   const [palette, setPalette] = useState('Atlas'),
@@ -43,14 +83,37 @@ export default function App() {
     return () => clearInterval(timer)
   }, [])
   const model = useMemo(
-    () => generate(id, Number(budget), now),
-    [id, budget, now],
+    () => generate(id, Number(budget), now, angle, dept, datasets),
+    [id, budget, now, angle, dept, datasets],
   )
   const code = id + (model.area ? budget : '')
-  const edit = (value) => setDrafts({ ...drafts, [code]: value })
-  const tweet = drafts[code] ?? model.tweet
+  const draftKey = [
+    code,
+    angle,
+    angle === 'local' ? dept : '',
+    model.revision,
+  ].join('/')
+  const edit = (value) => setDrafts({ ...drafts, [draftKey]: value })
+  const tweet = drafts[draftKey] ?? model.tweet
   const row = model.rows.find((r) => r.code === dept)
-  const ideas = suggestions(history ?? {}, now)
+  const week = weekOf(now)
+  const renewal =
+    rotation.week === week && Number.isSafeInteger(rotation.index)
+      ? rotation.index
+      : 0
+  const ideas = useMemo(
+    () => suggestions(history ?? {}, now, renewal, datasets, details),
+    [history, now, renewal, datasets, details],
+  )
+  function renew() {
+    const value = { week, index: renewal + 1 }
+    setRotation(value)
+    try {
+      localStorage.setItem(key + ':rotation', JSON.stringify(value))
+    } catch {
+      notifyPublication('Rotation conservée pour cette session.', 'error')
+    }
+  }
   const locked = Boolean(model.error)
   const image = useMemo(() => {
     if (locked) return null
@@ -62,11 +125,33 @@ export default function App() {
   }, [model, palette, locked])
   function mark() {
     const next = { ...history }
-    if (next[id]) delete next[id]
-    else next[id] = Date.now()
+    const choices = { ...details }
+    if (next[id] >= week) {
+      const previous = details[id]?.previous
+      if (previous) {
+        next[id] = previous.time
+        choices[id] = previous.choice
+      } else {
+        delete next[id]
+        delete choices[id]
+      }
+    } else {
+      const previous = next[id]
+        ? {
+            time: next[id],
+            choice: details[id]
+              ? { angle: details[id].angle, department: details[id].department }
+              : null,
+          }
+        : null
+      choices[id] = { department: dept, angle, previous }
+      next[id] = Date.now()
+    }
     try {
       localStorage.setItem(key, JSON.stringify(next))
       store(next)
+      setDetails(choices)
+      localStorage.setItem(key + ':angles', JSON.stringify(choices))
     } catch {
       notifyPublication('Sauvegarde impossible.', 'error')
     }
@@ -82,7 +167,7 @@ export default function App() {
     )
     downloadPublicationBlob(
       new Blob([bytes], { type: 'image/png' }),
-      `france-${code}-${model.year}.png`,
+      `france-${code}-${model.year}-${angle}.png`,
       60000,
     )
   }
@@ -131,6 +216,16 @@ export default function App() {
                 ))}
               </select>
             </label>
+            <label>
+              Angle du texte
+              <select value={angle} onChange={(e) => setAngle(e.target.value)}>
+                {Object.entries(angles).map(([v, t]) => (
+                  <option key={v} value={v}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </label>
             {model.area && (
               <label>
                 Budget du bien (€)
@@ -143,6 +238,24 @@ export default function App() {
                   onChange={(e) => setBudget(e.target.value)}
                 />
               </label>
+            )}
+            {model.area && (
+              <>
+                <div className="fc-presets">
+                  {[150, 200, 250, 300].map((n) => (
+                    <button
+                      key={n}
+                      aria-pressed={Number(budget) === n * 1000}
+                      onClick={() => setBudget(String(n * 1000))}
+                    >
+                      {n} k€
+                    </button>
+                  ))}
+                </div>
+                <p>
+                  Le budget change la surface, pas l’ordre des départements.
+                </p>
+              </>
             )}
             {!model.method && (
               <p>Hors frais d’acquisition et travaux. Aucune offre garantie.</p>
@@ -210,9 +323,15 @@ export default function App() {
                         ' ventes' +
                         (row.info.median
                           ? ' • ' + fmt(row.info.median) + ' €/m²'
-                          : ' • sous le seuil')
-                  : 'Hors champ'}
+                          : ' • ' + row.reason)
+                  : row.reason}
               </div>
+            )}
+            {(model.warning || late(model.sourceKey, model.checked, now)) && (
+              <strong role="status">
+                {model.warning ||
+                  'Contrôle en retard. Dernière version valide conservée.'}
+              </strong>
             )}
             <p>{model.coverage}</p>
             <details>
@@ -230,6 +349,10 @@ export default function App() {
                 Classement avant arrondi, écart entre valeurs affichées. Ex æquo
                 au même rang. ND hors classement.
               </p>
+              <p>
+                Source datée du {model.published} • données récupérées le{' '}
+                {model.fetched}
+              </p>
               <a href={model.url}>
                 {model.producer} • {model.year}
               </a>
@@ -240,22 +363,35 @@ export default function App() {
               </p>
             </details>
             <p>
-              Dernière collecte validée le{' '}
-              {new Date(model.fetched).toLocaleDateString('fr-FR', {
+              Dernière vérification réussie le{' '}
+              {new Date(model.checked).toLocaleDateString('fr-FR', {
                 timeZone: 'UTC',
               })}
             </p>
           </section>
           <section>
             <h2>Cette semaine</h2>
-            {ideas.map((i) => (
-              <button className="fc-idea" key={i} onClick={() => choose(i)}>
-                {topics[i]} →
+            {ideas.map(({ id: i, angle: a, department: d }) => (
+              <button
+                className="fc-idea"
+                key={i}
+                onClick={() => {
+                  choose(i)
+                  setAngle(a)
+                  setDept(d)
+                }}
+              >
+                {topics[i]} · {angles[a]} {a === 'local' ? '· ' + d : ''} →
               </button>
             ))}
+            {ideas.length > 0 && (
+              <Button variant="secondary" onClick={renew}>
+                Renouveler les suggestions
+              </Button>
+            )}
             {!ideas.length && (
               <p>
-                {Object.keys(topics).every((k) => history?.[k])
+                {Object.keys(topics).every((k) => history?.[k] >= week)
                   ? 'Tous les sujets sont épuisés.'
                   : 'Aucune autre suggestion distincte cette semaine.'}
               </p>
@@ -263,10 +399,10 @@ export default function App() {
             {history ? (
               <Button
                 variant="secondary"
-                disabled={locked && !history[id]}
+                disabled={locked && !(history[id] >= week)}
                 onClick={mark}
               >
-                {history[id]
+                {history[id] >= week
                   ? 'Annuler l’utilisation'
                   : 'Marquer comme utilisé'}
               </Button>
@@ -285,7 +421,11 @@ export default function App() {
             <>
               <label>
                 Texte pour X • {tweet.length} caractères
-                {tweet.length>280 && <small>Publication longue sur X requise. Copie intégrale.</small>}
+                {parseTweet(tweet).weightedLength > 280 && (
+                  <small>
+                    Publication longue sur X requise. Copie intégrale.
+                  </small>
+                )}
                 <textarea
                   value={tweet}
                   onChange={(e) => edit(e.target.value)}
@@ -305,6 +445,20 @@ export default function App() {
                 }}
               >
                 Réinitialiser le texte
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={!tweet.trim()}
+                onClick={() => {
+                  if (Date.now() < model.expires)
+                    downloadPublicationBlob(
+                      new Blob([tweet], { type: 'text/plain;charset=utf-8' }),
+                      `france-${code}-${angle}.txt`,
+                      60000,
+                    )
+                }}
+              >
+                Télécharger le texte
               </Button>
               <details>
                 <summary>Description accessible</summary>

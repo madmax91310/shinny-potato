@@ -32,32 +32,29 @@ export function rank(rows, direction) {
 const themes = {
   salaires: {
     tax: true,
-    title: 'Quels traitements et salaires déclarés ?',
+    title: 'Traitements et salaires déclarés',
     subtitle: 'Moyenne annuelle par foyer fiscal concerné',
     unit: 'k€',
     cuts: [28, 31, 34, 37, 40],
     measure: (r) => r.pay / r.employees,
-    label: 'le montant moyen est le',
     note: 'Rubrique fiscale « Traitements et salaires » avant déduction forfaitaire, par foyer déclarant ces revenus. Cette moyenne diffère du salaire net individuel.',
   },
   pensions: {
     tax: true,
-    title: 'Quelles pensions déclarées ?',
+    title: 'Pensions déclarées',
     subtitle: 'Retraites et pensions • moyenne annuelle par foyer concerné',
     unit: 'k€',
     cuts: [21, 23, 25, 27, 29],
     measure: (r) => r.pensions / r.retired,
-    label: 'le montant moyen est le',
     note: 'Retraites, pensions et rentes de la rubrique fiscale avant déduction forfaitaire, par foyer fiscal concerné. Un foyer peut réunir plusieurs bénéficiaires.',
   },
   impot: {
     tax: true,
-    title: 'Quels foyers paient l’impôt sur le revenu ?',
+    title: 'Impôt sur le revenu',
     subtitle: 'Part des foyers fiscaux imposés',
     unit: '%',
     cuts: [30, 37, 44, 51, 58],
     measure: (r) => (100 * r.taxed) / r.homes,
-    label: 'la part des foyers imposés est la',
     note: 'Nombre de foyers fiscaux imposés rapporté au nombre de foyers fiscaux du département.',
   },
   niveau: {
@@ -66,7 +63,6 @@ const themes = {
     unit: 'k€',
     cuts: [21, 23, 25, 27, 29],
     measure: (r) => r.MED_SL / 1000,
-    label: 'le niveau de vie médian est le',
     note: 'La moitié des personnes vit sous ce niveau de vie annuel. Il tient compte de la composition du ménage.',
   },
   pauvrete: {
@@ -75,16 +71,14 @@ const themes = {
     unit: '%',
     cuts: [10, 13, 16, 19, 22],
     measure: (r) => r.PR_MD60,
-    label: 'le taux de pauvreté est le',
     note: 'Le seuil correspond à 60 % du niveau de vie médian national.',
   },
   communes: {
-    title: 'Qui vit dans une petite commune ?',
+    title: 'Vivre dans une petite commune',
     subtitle: 'Part des habitants en commune de moins de 2 000 habitants',
     unit: '%',
     cuts: [5, 15, 25, 35, 45],
     measure: (r) => (100 * r.small) / r.total,
-    label: 'la part des habitants en petite commune est la',
     note: 'Population municipale des communes de moins de 2 000 habitants rapportée à celle du département.',
   },
 }
@@ -96,17 +90,32 @@ const family = (id) =>
       : themes[id]
         ? 'revenus'
         : 'immobilier'
-export function generate(id, budget, now = Date.now()) {
+export const sources = { dvf, ircom, filosofi: filo, insee }
+export function generate(
+  id,
+  budget,
+  now = Date.now(),
+  angle = 'classement',
+  department = '75',
+  datasets = sources,
+) {
   const theme = themes[id],
     social = family(id) === 'revenus',
     price = id === 'prix',
     area = !theme && !price,
     house = id === 'maison'
   const kind = house ? 'Maison' : 'Appartement',
-    source = theme?.tax ? ircom : social ? filo : theme ? insee : dvf
+    sourceKey = theme?.tax
+      ? 'ircom'
+      : social
+        ? 'filosofi'
+        : theme
+          ? 'insee'
+          : 'dvf',
+    source = datasets[sourceKey]
   const { year, fetched } = source
   const expires = Math.min(
-    Date.parse(fetched) + rules.checkDays * 86400000,
+    Date.parse(source.checked ?? fetched) + rules.checkDays * 86400000,
     Date.UTC(
       year + (theme?.tax ? 3 : theme ? 4 : 2),
       (theme ? rules.populationExpiryMonth : rules.dvfExpiryMonth) - 1,
@@ -118,7 +127,9 @@ export function generate(id, budget, now = Date.now()) {
     theme?.title ??
     (price ? 'Combien coûtent 60 m² ?' : `Combien de m² pour ${amount} ?`)
   const subtitle =
-    (theme?.subtitle ?? kind + 's • prix médian au m²') + ' • ' + year
+    (theme?.subtitle ?? kind + 's • ventes simples • prix médian au m²') +
+    ' • ' +
+    year
   const rows = Object.entries(geo)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([code, g]) => {
@@ -134,6 +145,15 @@ export function generate(id, budget, now = Date.now()) {
         code,
         ...g,
         info,
+        reason: !info
+          ? Object.hasOwn(sources[sourceKey].data, code)
+            ? 'Données absentes'
+            : 'Hors source'
+          : raw === null
+            ? info.n < 50
+              ? 'Échantillon insuffisant'
+              : 'Données absentes'
+            : '',
         raw,
         value: raw == null ? 'ND' : Math.round(raw),
       }
@@ -158,7 +178,7 @@ export function generate(id, budget, now = Date.now()) {
         : 'DGFiP, DVF via data.gouv.fr'
   const short = rows.filter((r) => r.info && r.raw === null).map((r) => r.code)
   const coverage = theme?.tax
-    ? '101 départements sur 101.'
+    ? count + ' départements sur 101.'
     : `${count} départements sur 101. ` +
       (social
         ? 'Guadeloupe, Martinique, Guyane et Mayotte non couvertes.'
@@ -185,6 +205,11 @@ export function generate(id, budget, now = Date.now()) {
       : [40, 60, 80, 100, 120].map((x) => Math.round((x * budget) / 200000)))
   const base = {
     rows,
+    sourceKey,
+    checked: source.checked ?? fetched,
+    warning: source.warning,
+    revision: source.sha256,
+    published: source.published,
     count,
     expires,
     error,
@@ -220,51 +245,142 @@ export function generate(id, budget, now = Date.now()) {
           (r.tie ? ' (ex æquo)' : ''),
       )
       .join('\n')
-  const heading = area
-    ? `Avec ${amount}, quelle surface ${house ? 'de maison' : 'd’appartement'} pouvez-vous acheter dans votre département ?`
-    : (theme?.title ??
-      'Quel budget prévoir pour un appartement de 60 m² dans votre département ?')
+  const selected = rows.find((r) => r.code === department)
+  const quantity = (r) => fmt(r.value) + ' ' + unit
+  const pair = !price ? [high[0], low[0]] : [low[0], high[0]]
+  const [a, b] = pair
+  const local = angle === 'local'
+  if (local && selected?.raw == null)
+    return {
+      ...base,
+      error: 'Choisissez un département avec une valeur disponible.',
+      tweet: '',
+    }
   const diff = high[0].value - low[0].value
   const gap =
-    `Entre ${article(high[0])} et ${article(low[0])}, ` +
-    (area ? 'le même budget représente ' : 'l’écart représente ') +
     diff +
     ' ' +
-    (unit === '%' ? 'points' : unit) +
-    (area ? ' de différence' : '') +
-    '.'
-  const label = (word) =>
-    area
-      ? 'où vous pouvez acheter le ' + word + ' grand'
-      : theme
-        ? 'où ' +
-          theme.label +
-          ' ' +
-          word +
-          (['communes', 'impot'].includes(id) ? ' élevée' : ' élevé')
-        : 'où ces 60 m² coûtent le ' + word + ' cher'
+    (unit === '%' ? 'point' + (diff > 1 ? 's' : '') : unit) +
+    ' de différence'
+  const subject = house ? 'de maison' : 'd’appartement'
+  const question = questions[id]
+  const contrast = `${quantity(a)} ${place(a)} contre ${quantity(b)} ${place(b)}`
+  const headline = area
+    ? `Au prix médian du m², ce budget représente environ ${contrast}.`
+    : `${contrast}.`
   const note = theme
-    ? theme.note + ' Données de ' + year + '.'
-    : `Estimation hors frais et travaux, d’après les prix médians au m² de ${year}. Ventes simples uniquement, sans garantie d’offre disponible.`
-  const inverse = price || id === 'pauvrete'
-  return {
-    ...base,
-    tweet: `🇫🇷 ${heading}
-
-${gap}
-
-${inverse ? '🔴' : '🟢'} Les 5 départements ${label('plus')}
-
-${list(high)}
-
-${inverse ? '🟢' : '🔴'} Les 5 départements ${label('moins')}
-
-${list(low)}
-
-${note} Source ${producer}. ${coverage}
-
-${area ? 'Et chez vous, combien de mètres carrés pouvez-vous acheter avec ce budget ?' : 'Et chez vous, quel chiffre vous surprend le plus ?'} 👇`,
+    ? theme.note
+    : `Estimation hors frais et travaux, sans garantie d’offre. Inclure les ventes avec dépendances peut modifier le classement.`
+  const footer = `${theme ? '' : 'Ventes simples • '}${year} • ${producer} • ${count}/101 départements`
+  const ending = area
+    ? 'Et chez vous, avec ce budget, quelle surface trouvez-vous ? 👇'
+    : endings[id]
+  const limit = theme
+    ? '\n\n' + theme.subtitle
+    : `\n\nCalcul sur ${fmt(a.info.n)} ventes simples ${place(a)} et ${fmt(b.info.n)} ${place(b)}.`
+  const sides = labels[id] ?? [
+    'Les plus grandes surfaces théoriques',
+    'Les plus petites surfaces théoriques',
+  ]
+  const sections = price ? [low, high] : [high, low]
+  const lists = sections.map((s, i) => sides[i] + '\n' + list(s)).join('\n\n')
+  const intro = area
+    ? `Avec ${amount}, quelle surface ${subject} peut-on envisager dans votre département ?`
+    : question
+  let body = `🇫🇷 ${intro}\n\n${headline}\nSoit ${gap}.${limit}\n\n${lists}`
+  if (angle === 'duel') {
+    const details = theme
+      ? theme.subtitle
+      : `Prix médians au m² des ${house ? 'maisons' : 'appartements'} sur les ventes simples`
+    body =
+      `${contrast}.\n\n${intro}\n\n${details}\n` +
+      pair
+        .map(
+          (r) =>
+            `${r.name} • ${theme ? quantity(r) : fmt(Math.round(r.info.median)) + ' €/m² sur ' + fmt(r.info.n) + ' ventes'}`,
+        )
+        .join('\n') +
+      `\n\nSoit ${gap}.`
   }
+  if (local) {
+    const rankRow = sections[0].find((r) => r.code === department)
+    const detail = theme
+      ? theme.subtitle
+      : `${house ? 'Maisons' : 'Appartements'} • ${fmt(selected.info.n)} ventes simples • médiane de ${fmt(Math.round(selected.info.median))} €/m²`
+    const near = sections[0]
+      .filter((r) => r.code !== department)
+      .sort(
+        (a, b) =>
+          Math.abs(a.raw - selected.raw) - Math.abs(b.raw - selected.raw),
+      )
+      .slice(0, 2)
+    body =
+      `📍 ${selected.name} • ${quantity(selected)}${area ? ' pour ' + amount : ''}\n\n${intro}\n${detail}.\n\nRang ${rankRow.place} sur ${count}${rankRow.tie ? ' (ex æquo)' : ''}, ${price ? 'du moins cher au plus cher' : 'de la valeur la plus élevée à la plus faible'}.\n\nLes deux valeurs les plus proches\n` +
+      near.map((r) => r.name + ' — ' + quantity(r)).join('\n')
+  }
+  return { ...base, tweet: `${body}\n\n${note}\n${footer}\n\n${ending}` }
+}
+const questions = {
+  prix: 'Quel budget prévoir pour un appartement de 60 m² dans votre département ?',
+  niveau: 'Quel est le niveau de vie médian dans votre département ?',
+  pauvrete:
+    'Quelle part de la population vit sous le seuil de pauvreté dans votre département ?',
+  impot:
+    'Quelle part des foyers fiscaux paie l’impôt sur le revenu dans votre département ?',
+  communes:
+    'Combien de personnes sur 100 vivent dans une commune de moins de 2 000 habitants près de chez vous ?',
+  salaires:
+    'Combien les foyers déclarent-ils en traitements et salaires sur une année ?',
+  pensions:
+    'Combien les foyers déclarent-ils en retraites et pensions sur une année ?',
+}
+const endings = {
+  prix: 'Et chez vous, combien coûte un 60 m² ?',
+  niveau: 'Où se situe votre département ?',
+  pauvrete: 'Quel est le taux dans votre département ?',
+  impot: 'Et chez vous, quelle part des foyers est imposée ?',
+  communes: 'Combien d’habitants compte votre commune ?',
+  salaires: 'Quelle est la moyenne dans votre département ?',
+  pensions: 'Et dans votre département, quel montant est déclaré ?',
+}
+const labels = {
+  prix: ['Les budgets les plus bas', 'Les budgets les plus élevés'],
+  niveau: ['Les médianes les plus élevées', 'Les médianes les plus basses'],
+  ...Object.fromEntries(
+    ['impot', 'pauvrete', 'communes'].map((k) => [
+      k,
+      ['Les parts les plus élevées', 'Les parts les plus faibles'],
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['salaires', 'pensions'].map((k) => [
+      k,
+      ['Les moyennes les plus élevées', 'Les moyennes les plus basses'],
+    ]),
+  ),
+}
+function place(r) {
+  if (['75', '976'].includes(r.code)) return 'à ' + r.name
+  if (
+    [
+      '70',
+      '971',
+      '972',
+      '973',
+      '2A',
+      '2B',
+      '33',
+      '24',
+      '21',
+      '85',
+      '48',
+      '23',
+      '07',
+    ].includes(r.code)
+  )
+    return 'en ' + r.name
+  if (r.code === '974') return 'à La Réunion'
+  return 'dans ' + article(r)
 }
 function article({ name, code }) {
   if (['75', '976'].includes(code)) return name
@@ -322,33 +438,80 @@ function article({ name, code }) {
       : 'la ') + name
   )
 }
-export function suggestions(history, now) {
-  const monday = new Date(now)
-  monday.setUTCHours(0, 0, 0, 0)
-  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
-  const week = +monday
+export const angles = {
+  classement: 'Classement',
+  duel: 'Deux chiffres',
+  local: 'Focus local',
+}
+export function weekOf(now) {
+  const date = new Date(now)
+  date.setUTCHours(0, 0, 0, 0)
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7))
+  return +date
+}
+const groups = [
+  ['appartement', 'maison', 'prix'],
+  ['salaires', 'pensions', 'niveau'],
+  ['impot', 'pauvrete', 'communes'],
+]
+export function suggestions(
+  history,
+  now,
+  renewal = 0,
+  datasets = sources,
+  details = {},
+) {
+  const week = weekOf(now),
+    n = Math.floor(week / 604800000),
+    seed = n + renewal
   const used = Object.keys(topics).filter((id) => history[id] >= week)
-  const pool = Object.keys(topics).filter(
-    (id) => !history[id] && !generate(id, 200000, now).error,
-  )
   const result = []
-  for (const group of ['immobilier', 'fiscalité', 'revenus', 'population']) {
-    const choices = pool.filter((id) => family(id) === group)
-    if (choices.length && !used.some((id) => family(id) === group))
-      result.push(choices[Math.floor(week / 604800000) % choices.length])
+  const seenAngles = new Set(used.map((id) => details[id]?.angle))
+  const seenDepartments = new Set(
+    Object.values(details).map((d) => d?.department),
+  )
+  for (let i = 0; i < groups.length && result.length + used.length < 2; i++) {
+    const group = groups[(seed + i) % groups.length]
+    if (group.some((id) => used.includes(id))) continue
+    const rotate = (xs, k) =>
+      xs.slice(k % xs.length).concat(xs.slice(0, k % xs.length))
+    const candidates = rotate(group, Math.floor(n / 3) + renewal).sort(
+      (a, b) => (history[a] || 0) - (history[b] || 0),
+    )
+    const valid = candidates
+      .map((id) => ({
+        id,
+        m: generate(id, 200000, now, 'classement', '75', datasets),
+      }))
+      .filter(({ m }) => !m.error)
+    if (!valid.length) continue
+    const { id, m } = valid[renewal % valid.length]
+    const order = rotate(Object.keys(angles), Math.floor(n / 2) + i + renewal)
+    const recent = Object.keys(history).sort(
+      (a, b) => history[b] - history[a],
+    )[0]
+    const lastAngle = details[id]?.previous?.choice?.angle
+    if (lastAngle)
+      order.sort((a, b) => Number(a === lastAngle) - Number(b === lastAngle))
+    const angle =
+      order.find(
+        (a) =>
+          !seenAngles.has(a) &&
+          a !== details[id]?.angle &&
+          (result.length > 0 || a !== details[recent]?.angle),
+      ) ??
+      order.find((a) => !seenAngles.has(a) && a !== details[id]?.angle) ??
+      order.find((a) => !seenAngles.has(a))
+    seenAngles.add(angle)
+    const places = rotate(
+      m.rows.filter((r) => r.raw !== null),
+      seed * 7 + i * 19,
+    )
+    const department = (
+      places.find((r) => !seenDepartments.has(r.code)) ?? places[0]
+    ).code
+    seenDepartments.add(department)
+    result.push({ id, angle, department })
   }
-  const last = (id) =>
-    Math.max(
-      0,
-      ...Object.keys(history)
-        .filter((item) => family(item) === family(id))
-        .map((item) => history[item]),
-    )
   return result
-    .sort(
-      (a, b) =>
-        last(a) - last(b) ||
-        generate(b, 200000, now).year - generate(a, 200000, now).year,
-    )
-    .slice(0, Math.max(0, 2 - used.length))
 }
