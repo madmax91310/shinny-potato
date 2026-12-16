@@ -20,10 +20,12 @@ export default function Actors({ family }) {
   const [exporting, setExporting] = useState(false)
   const renderImage = () => renderPresentationImage(record, 'actor')
   async function copy() {
+    if (check?.blocked) return
     try { await copyPublicationText(text); setMessage('Texte copié.') }
     catch { document.querySelector('#actor-draft')?.select(); setMessage('Sélectionne le texte pour le copier.') }
   }
   async function download() {
+    if (check?.imageBlocked) return
     setExporting(true)
     try { downloadImage(await renderImage(), `${record.id}${record.selectedOffer.id === actor.offers[0].id ? '' : '-'+record.selectedOffer.id}-epargnant-libre.png`); setMessage('Téléchargement lancé.') }
     catch (error) { setMessage(error.message || 'Impossible de télécharger l’image.'); notifyPublication('Impossible de préparer l’image. Réessaie.', 'error') }
@@ -32,11 +34,11 @@ export default function Actors({ family }) {
   return <div className="scpi-presentation actor-presentation">
     <ToolWorkspace renderImage={renderImage} imageAlt={`Visuel de ${record.name}`} actions={<>
       {check && <span role="alert">
-        <strong>Texte à corriger avant publication</strong> · {check.reason} Dernière preuve du {dateLabel(check.source.checkedAt)}.{' '}
+        <strong>{check.blocked || check.imageBlocked ? 'Sortie à corriger' : 'À vérifier'}</strong> · {check.reason} Dernière preuve du {dateLabel(check.source.checkedAt)}.{' '}
         <a href={check.url ?? check.source.sourceUrl} target="_blank" rel="noreferrer">Contrôler la source</a>
       </span>}
-      <Button onClick={copy}>Copier le texte</Button>
-      <Button onClick={download} disabled={exporting}>{exporting ? 'Préparation…' : 'Télécharger l’image'}</Button>
+      <Button onClick={copy} disabled={!!check?.blocked}>Copier le texte</Button>
+      <Button onClick={download} disabled={exporting || !!check?.imageBlocked}>{exporting ? 'Préparation…' : 'Télécharger l’image'}</Button>
       <Button variant="secondary" onClick={() => { setDraft(null); setMessage('Texte d’origine rétabli.'); notifyPublication('Texte d’origine rétabli.') }}>Rétablir le texte</Button>
       <span>{message}</span>
     </>}>

@@ -1,3 +1,4 @@
+import { actorCheck } from '../src/pages/presentations/actorChecks.js'
 import {fieldQualification} from './lib/data-qualification.mjs'
 import assert from 'node:assert/strict'
 import { access } from 'node:fs/promises'
@@ -74,6 +75,12 @@ for (const actor of PRESENTATION_ACTORS) for (const offer of actor.offers) {
   assert(text.split('\n\n').at(-1).startsWith(record.activity?.status==='ceased'?'Avis officiel contrôlé':'💬 '))
   assert(!/undefined|NaN|qualifié|qualifiée/.test(text))
   assert.equal((text.match(/🔎 /g) ?? []).length,offer.warnings.length ? 1 : 0)
+  if (actor.id === 'france-valley' && offer.id === 'gfi-patrimoine') {
+    assert.doesNotMatch(text + JSON.stringify(record.highlights), /€|%|12 mois|10 ans/)
+    assert(actorCheck(record, 'Sortie garantie').blocked)
+    assert(!actorCheck(record, text).blocked)
+    continue
+  }
   // Retain the selected offer's main fee rates and warnings, while omitting secondary costs.
   for (const figure of (record.activity?.status==='ceased'?'':offer.fields.fees.value).split('. ').slice(0, actor.id === 'bacchus' ? 0 : 2).join(' ').match(/\d+(?:[.,]\d+)?/g) ?? []) {
     assert(text.includes(figure), `${actor.id}/${offer.id}: missing main fee ${figure}`)
@@ -102,12 +109,15 @@ const ceased=byId('tudigo')
 // dated issuer notice can establish the former, never a static exit clause.
 assert(!ceased.liquidity.includes('accès ne sont pas encore ouverts'))
 assert(!ceased.liquidity.includes('accès à Run Off sont désormais ouverts'))
-assert(buildActorTweet(ceased).includes(ceased.activity.notice))
+const checked = new Date(ceased.activity.checkedAt)
+assert(buildActorTweet(ceased, checked).includes(ceased.activity.notice))
+assert.doesNotMatch(buildActorTweet(ceased, new Date(+checked + 8*86400000)), /migration|accès/i)
+assert(actorCheck(byId('hectarea'), 'Frais loyers / gain 8–12 %').blocked)
 assert(buildActorTweet(ceased).includes(ceased.activity.checkedAt.split('-').reverse().join('/')))
 for (const notice of ['Les accès ne sont pas encore ouverts.', 'Les accès sont ouverts. Migration en cours.', 'Statut non communiqué.']) {
   const simulated = {...ceased, activity: {...ceased.activity, notice}, mechanism: notice}
-  const text = buildActorTweet(simulated)
-  assert(text.includes(notice))
+  const text = buildActorTweet(simulated, checked)
+  assert.equal(text.includes(notice), !notice.includes("pas encore ouverts"))
   assert(!text.replace(notice,'').includes('accès'))
   assert(!text.includes(ceased.selectedOffer.fields.fees.value))
 }
