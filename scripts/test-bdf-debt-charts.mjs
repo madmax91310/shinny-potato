@@ -128,3 +128,22 @@ console.log('BDF congested queue: latest two real documents recovered before eig
   assert.deepEqual(report.sourceChecks,[])
  }finally{fs.rmSync(out,{recursive:true,force:true})}
 }
+
+// The dedicated issuer listing must still select the exact, dated debt document.
+{
+ const {discoverPublications}=await import('./lib/radar-publications.mjs')
+ const {validObservation}=await import('./lib/editorial-radar.mjs')
+ const cards=manifest.responses.map(card).join('')
+ const selected=discoverPublications(cards,source).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt))
+ assert.equal(selected.length,manifest.responses.length)
+ assert.equal(selected[0].url,latest.url)
+ assert.equal(selected[0].publishedAt,latest.publishedAt)
+ const observation=parsePublication(html,source,latest.url,now,selected[0])
+ assert(validObservation(observation,now))
+ const expired=new Date(+now+(observation.maxAgeDays+1)*86400000)
+ assert(!validObservation(observation,expired))
+ const empty=await collectPublications(now,async()=>new Response(''),{},[source],10)
+ assert.equal(empty.observations.length,0)
+ const restored=await collectPublications(now,request,{},[source],10)
+ assert(restored.observations.some(o=>o.publicationId===latest.url && o.evidence.controlledSeries.length===4))
+}
