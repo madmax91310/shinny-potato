@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T04:20:01.212Z",
+  "checkedAt": "2026-12-16T03:50:27.178Z",
   "total": 708,
   "outside": 64,
-  "complete": 636,
+  "complete": 637,
   "gaps": [
     {
       "asset": "lifestrategy20",
@@ -113,33 +113,6 @@
       }
     },
     {
-      "asset": "materials",
-      "isin": "IE00BM67HS53",
-      "name": "Xtrackers MSCI World Materials UCITS ETF",
-      "kind": "etf",
-      "provider": "DWS",
-      "countries": {
-        "coverage": 0,
-        "eligible": 100,
-        "outside": false,
-        "missing": 100,
-        "reasons": [
-          "Poids signés incompatibles avec un donut"
-        ],
-        "asOf": null
-      },
-      "sectors": {
-        "coverage": 0,
-        "eligible": 100,
-        "outside": false,
-        "missing": 100,
-        "reasons": [
-          "Poids signés incompatibles avec un donut"
-        ],
-        "asOf": null
-      }
-    },
-    {
       "asset": "equalweight",
       "isin": "IE00BLNMYC90",
       "name": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
@@ -167,20 +140,12 @@
       }
     },
     {
-      "asset": "IE000C6ITGC8",
-      "isin": "IE000C6ITGC8",
-      "name": "iShares Quantum Computing UCITS ETF",
+      "asset": "IE00B5WHFQ43",
+      "isin": "IE00B5WHFQ43",
+      "name": "iShares MSCI Mexico Capped UCITS ETF",
       "kind": "etf",
       "provider": "iShares",
       "countries": {
-        "coverage": 100,
-        "eligible": 100,
-        "outside": false,
-        "missing": 0,
-        "reasons": [],
-        "asOf": "2026-12-11"
-      },
-      "sectors": {
         "coverage": 0,
         "eligible": 100,
         "outside": false,
@@ -189,6 +154,14 @@
           "Poids signés incompatibles avec un donut"
         ],
         "asOf": null
+      },
+      "sectors": {
+        "coverage": 100,
+        "eligible": 100,
+        "outside": false,
+        "missing": 0,
+        "reasons": [],
+        "asOf": "2026-12-14"
       }
     },
     {
@@ -198,12 +171,12 @@
       "kind": "etf",
       "provider": "Avantis",
       "countries": {
-        "coverage": 99.20000000000026,
+        "coverage": 99.18000000000038,
         "eligible": 100,
         "outside": false,
-        "missing": 0.7999999999997414,
+        "missing": 0.8199999999996237,
         "reasons": [],
-        "asOf": "2026-12-11"
+        "asOf": "2026-12-14"
       },
       "sectors": {
         "coverage": 100,

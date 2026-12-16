@@ -1,3 +1,4 @@
+import PublicationChecks from '../../design-system/PublicationChecks'
 import { brokerDuel } from './duelText'
 import { PARTIAL_PUBLICATION_SCOPE } from './publicationScope.js'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
@@ -212,7 +213,7 @@ export default function App() {
   const [selected, setSelected] = useState(['tr', 'bourso'])
   const [edit, setEdit] = useState(null)
   const [copied, setCopied] = useState(false)
-  const { text, blocks } = brokerDuel(selected)
+  const { text, blocks, checks } = brokerDuel(selected)
   const tweet = edit ?? (selected.length === 2 ? text : buildTweet(selected))
 
   function selectDuel(d) {
@@ -249,10 +250,12 @@ export default function App() {
     <div className="bc-scope">
       <PageHeader
         title="Générateur de comparatif courtiers"
-        subtitle="Choisis un duel de la série, ou coche 2 à 3 courtiers à la main. La carte se génère automatiquement, prête à capturer."
+        subtitle="Choisis un duel de la série, ou coche 2 à 3 courtiers à la main. La carte reprend les deux logos du duel."
       />
 
-      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<Button disabled={blocks.length > 0 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button>}>
+      <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<>
+        <PublicationChecks checks={checks?.filter(check => check.blocked || tweet.includes(check.line))} />
+        <Button disabled={blocks.length > 0 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button></>}>
       <section className="tool-settings">
       <div className="bc-panel">
         <h2>Prochain duel de la série</h2>

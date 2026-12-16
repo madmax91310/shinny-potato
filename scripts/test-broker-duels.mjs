@@ -96,3 +96,15 @@ const optional=brokerDuel(pair,isolated,day)
 assert.equal(optional.blocks.length,0)
 assert(!optional.text.includes('🇺🇸'))
 assert(optional.omitted.some(r=>r.field==='us' && r.missing.join()==='saxo'))
+
+const retained = simulated(day,true)
+const failures = {'tr:profile:dca':'indisponible', 'xtb:profile:cash':'indisponible'}
+const selected = brokerDuel(['tr','xtb'],retained,day,failures)
+assert.equal(selected.checks.length,1)
+assert(selected.text.includes(selected.checks[0].line))
+assert.equal(selected.checks[0].date,day)
+assert.equal(selected.checks[0].url,retained.tr.profile.dca.sourceUrl)
+assert.equal(brokerDuel(['tr','xtb'],retained,day,{}).checks.length,0)
+delete retained.xtb.profile.dca
+assert.equal(brokerDuel(['tr','xtb'],retained,day,failures).checks.length,0)
+assert(brokerDuel(['tr','xtb'],conflict,day,{}).checks.some(c=>c.blocked && c.reason.includes('inactivité')))

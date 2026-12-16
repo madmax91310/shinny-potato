@@ -90,3 +90,13 @@
  .workspace.workspace--tool .workspace-actions > :is(button,a), .workspace.workspace--tool .workspace-actions .pg-tweet-actions { flex-basis: 100px; }
  .workspace .workspace-action-popover { position: fixed; right: 12px; bottom: calc(var(--keyboard-inset, 0px) + var(--action-height, 100px)); max-height: max(44px,calc(var(--visible-height, 100dvh) - var(--action-height, 100px) - 48px)); overflow-y: auto; }
 }
+.workspace .workspace-actions > .publication-checks {
+  text-align: left;
+  color: #693908;
+  background: #fff3da;
+  padding: 6px 10px;
+  border-radius: 6px;
+  max-height: 18dvh;
+  overflow: auto;
+  line-height: 1.45;
+}

@@ -9,7 +9,7 @@ import AssetPicker from '../../design-system/AssetPicker'
 import { copyPublicationText, notifyPublication } from '../../design-system/publicationActions.js'
 import { INSURANCE } from '../../data/insurance.js'
 import { TOPICS, DEFAULT_SCENARIO } from './data.js'
-import { topicById, fundOptions, buildSheet, buildTweet, date } from './lib.js'
+import { topicById, publicationIssues, fundOptions, buildSheet, buildTweet, date } from './lib.js'
 import { drawSheet } from './image.js'
 import './style.css'
 
@@ -43,7 +43,15 @@ export default function App() {
  const fields=SCENARIO_FIELDS.filter(([key])=>topic.mode!=='switch' || ['capital','feeA','feeB','tradeCost'].includes(key)).filter(([key])=>!(['tradeCost','delay'].includes(key)) || (key==='tradeCost'&&topic.mode==='switch') || (key==='delay'&&topic.mode==='delay')).filter(([key])=> !(topic.mode==='delay'&&key==='feeB'))
  return <div className="practical-scope">
   <PageHeader title="Fiches pratiques" subtitle="Une question, les différences utiles et une image à garder." />
-  <ToolWorkspace className="practical-columns" imageContent={<div className="practical-image-panel">{result.sheet && <canvas ref={canvas} role="img" aria-label={topic.title} className="practical-image" />}{imageError && <p role="alert">{imageError}</p>}</div>} actions={<><Button onClick={copy} disabled={blocked}>{copied?'Copié ✓':'Copier le texte'}</Button><Button variant="secondary" onClick={download} disabled={blocked}>Télécharger l’image PNG</Button></>}>
+  <ToolWorkspace className="practical-columns" imageContent={<div className="practical-image-panel">{result.sheet && <canvas ref={canvas} role="img" aria-label={topic.title} className="practical-image" />}{imageError && <p role="alert">{imageError}</p>}</div>} actions={<>
+    {result.error && <span role="alert">Copie et PNG bloqués · {result.error}</span>}
+    {result.sheet && publicationIssues(result.sheet.sources).map(({source,reason,blocked},index)=>
+      <span key={index} role={blocked?'alert':'status'}>
+        <strong>{blocked?'Copie et PNG bloqués':'Fiche à vérifier'} · {source.label}</strong> — {reason}
+        {source.checkedAt && <> · Dernier contrôle du {date(source.checkedAt)}</>}
+        {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer">Consulter la source</a></>}
+      </span>)}
+    <Button onClick={copy} disabled={blocked}>{copied?'Copié ✓':'Copier le texte'}</Button><Button variant="secondary" onClick={download} disabled={blocked}>Télécharger l’image PNG</Button></>}>
    <section className="tool-settings practical-settings">
     <AssetPicker label="Choisir une fiche" items={TOPICS.map(t=>({id:t.id,label:t.title,group:t.family,detail:t.hook,search:selectionSearch(t.products)}))} value={id} onChange={choose} />
     {topic.mode==='funds' && <fieldset className="practical-panel"><legend>Parts à comparer</legend><p>{maxFunds===2?'Deux ETF World, avec une éligibilité PEA documentée. Décoche une part pour en choisir une autre.':'Deux ou trois ETF de cette famille, avec une éligibilité PEA documentée.'}</p>{options.map(o=><label className="practical-check" key={o.isin}><input type="checkbox" checked={selection.includes(o.isin)} disabled={!selection.includes(o.isin)&&selection.length>=maxFunds} onChange={e=>setIsins(e.target.checked?[...selection,o.isin]:selection.filter(i=>i!==o.isin))} /><span>{o.name}<small>{o.ticker} · {o.isin}</small></span></label>)}</fieldset>}
@@ -53,7 +61,7 @@ export default function App() {
     {result.sheet?.warnings.length>0 && <div className="practical-warning" role="status">{result.sheet.warnings.map(w=><p key={w}>{w}</p>)}<p>Les chiffres précédemment validés restent visibles. Vérifie l’explication avant publication si la source a changé.</p></div>}
     <details className="practical-panel"><summary>Sources et dates</summary><p>Chaque chiffre garde sa date propre. Les paramètres fiscaux, ETF et contrats suivent les collectes communes de l’application.</p>{result.sheet?.sources.map((s,i)=><p key={i}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a><small>Contrôle : {date(s.checkedAt)}{s.asOf?` · Publication / photographie : ${date(s.asOf)}`:''}</small></p>)}<Link to="/donnees-a-revoir">Voir les données à revoir</Link></details>
    </section>
-   <section className="tool-preview practical-panel"><label htmlFor="practical-tweet">Texte prêt à publier</label><textarea id="practical-tweet" value={draft} onChange={e=>{setDraft(e.target.value);setCopied(false)}} rows={24}/><p>{draft.length} caractères</p><Button variant="secondary" onClick={()=>setDraft(generated)}>Rétablir le texte généré</Button><p className="practical-draft-note">Les modifications du texte ne changent pas les données de l’image.</p></section>
+   <section className="tool-preview practical-panel"><label htmlFor="practical-tweet">Texte à relire</label><textarea id="practical-tweet" value={draft} onChange={e=>{setDraft(e.target.value);setCopied(false)}} rows={24}/><p>{draft.length} caractères</p><Button variant="secondary" onClick={()=>setDraft(generated)}>Rétablir le texte généré</Button><p className="practical-draft-note">Les modifications du texte ne changent pas les données de l’image.</p></section>
   </ToolWorkspace>
  </div>
 }

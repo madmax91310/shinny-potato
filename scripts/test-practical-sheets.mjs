@@ -92,3 +92,14 @@ const ref=refs.sources.etf,old={...ref}
 // A changed source warns without blocking; missing evidence (no URL) blocks publication.
 try {ref.reviewRequired=true;const reviewed=buildSheet('world-pea');assert(!reviewed.blocked);assert(reviewed.warnings.some(w=>/source modifiée/.test(w)));const url=ref.sourceUrl;ref.sourceUrl='';assert(buildSheet('world-pea').blocked);ref.sourceUrl=url;assert(buildReview('2026-10-11').items.some(item=>item.id==='practical-source:etf'&&item.category==='reserve')); ref.reviewRequired=false;ref.status='error';ref.lastAttemptAt='2026-10-11';assert(buildSheet('world-pea').warnings.length);const alert=buildReview('2026-10-11').items.find(item=>item.id==='practical-source:etf');assert(alert);assert.equal(alert.checkedAt,old.checkedAt);assert.equal(alert.category,'reserve');assert(!buildSheet('world-pea').blocked);delete ref.checkedAt;assert(buildSheet('world-pea').blocked)} finally {Object.assign(ref,old)}
 console.log('Fiches : sources, dimensions, PEA, fiscalité partagée, calculs, contrats et réserves validés.')
+
+import {publicationIssues} from '../src/pages/practical-sheets/lib.js'
+const documented={url:'https://example.org',checkedAt:'2026-12-01',label:'Versement'}
+assert.deepEqual(publicationIssues([documented]),[])
+for(const update of [{url:null},{checkedAt:null}])assert(publicationIssues([{...documented,...update}])[0].blocked)
+for(const update of [{status:'error'},{reviewRequired:true}]){
+ const issues=publicationIssues([{...documented,...update},documented])
+ assert.equal(issues.length,1)
+ assert.equal(issues[0].blocked,false)
+ assert.equal(issues[0].source.checkedAt,documented.checkedAt)
+}

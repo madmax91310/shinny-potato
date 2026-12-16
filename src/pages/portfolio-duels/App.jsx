@@ -166,7 +166,7 @@ function DuelWorkspace({ search }) {
         {imageError && <span role="alert">{imageError}</span>}
         {copyStatus && <span>{copyStatus}</span>}
       </WorkspaceActions>
-      <label className="pd-text-label" htmlFor="pd-tweet">Texte prêt à publier</label>
+      <label className="pd-text-label" htmlFor="pd-tweet">Texte à relire</label>
       <textarea id="pd-tweet" readOnly value={tweet} rows={18} onFocus={(event) => event.target.select()} />
       <details><summary>Explorer les supports de ce duel</summary>{[...new Map([...duel.a.assets, ...duel.b.assets].map(asset => [asset.isin,asset])).values()].map(asset => <section key={asset.isin}><h3>{asset.name}</h3><AssetToolLinks isin={asset.isin} exclude="duel" /></section>)}</details>
       <details className="pd-sources">

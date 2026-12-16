@@ -1,10 +1,11 @@
+import { readReport } from './report-reader.js'
 import PagedList from './PagedList.jsx'
 import {useEffect,useState} from 'react'
 import SharedMarketCoverage from './SharedMarketCoverage.jsx'
 const labels={current:'Contrôle récent','check-overdue':'Contrôle en retard','publication-old':'Publication ancienne',manual:'Manuel',missing:'Manquant','not-applicable':'Non applicable','not-published':'Non publié','waiting-first-year':'Première année en attente','source-conflict':'Source contradictoire',unqualified:'À qualifier','undated-check':'Contrôle non daté','invalid-date':'Date invalide','undated-observation':'Observation non datée',archived:'Archivé'}
 export default function AssetFieldCoverage(){
  const [report,setReport]=useState(null),[failed,setFailed]=useState(false),[query,setQuery]=useState(''),[state,setState]=useState('issues')
- useEffect(()=>{const controller=new AbortController();fetch(`${import.meta.env.BASE_URL}data/asset-field-coverage.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{if(!Array.isArray(r.rows)||!r.summary)throw Error();setReport(r)}).catch(e=>{if(e.name!=='AbortError')setFailed(true)});return()=>controller.abort()},[])
+ useEffect(()=>{const controller=new AbortController();readReport(`${import.meta.env.BASE_URL}data/asset-field-coverage.json`,controller.signal).then(r=>{if(!Array.isArray(r.rows)||!r.summary)throw Error();setReport(r)}).catch(e=>{if(e.name!=='AbortError')setFailed(true)});return()=>controller.abort()},[])
  if(failed)return <p role="status">Le bilan par champ n’a pas pu être chargé.</p>
  if(!report)return <p role="status">Chargement de la couverture par champ…</p>
  const rows=report.rows.filter(r=>(`${r.name} ${r.id} ${r.label}`.toLowerCase().includes(query.toLowerCase()))&&(state==='all'||!['current','not-applicable','archived'].includes(r.state)))
