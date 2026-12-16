@@ -25,9 +25,10 @@ const originalPoints = histories.map(asset => asset.points);
 const closingYear = 2026;
 let clock = new NativeDate('2026-12-31T23:59:59Z');
 const original = AUTOMATED_ETF.IE00BYZK4552.performance;
+const dates = { asOf:'2026-12-31', checkedAt:'2027-01-03' };
 const prior = { ...original, years: Object.fromEntries(Object.entries(original.years).filter(([year]) => Number(year) < closingYear)) };
 const newerIssuer = { sourceUrl: 'https://example.test/official-calendar',
-  performance: { ...prior, years: { ...prior.years, 2026: 12.34 } } };
+  performance: { ...prior, ...dates, years: { ...prior.years, 2026: 12.34 } } };
 assert.equal(newerCompatibleAnnualPerformance(prior, newerIssuer, clock), prior);
 const renewed = newerCompatibleAnnualPerformance(prior, newerIssuer, now);
 assert.equal(renewed.years[2026], 12.34);
@@ -71,6 +72,9 @@ try {
   assert(!commonCoverage([ranked[0], { ...ranked[1], points: ranked[1].points.slice(0, -1) }]).years.includes(closingYear));
 
   AUTOMATED_ETF[isin].performance.years['2026'] = 10;
+  assert.equal(buildAnnualPerformance(AUTOMATED_ETF[isin]).years[2026], undefined, 'A year appended to an old document is not a publication');
+  assert.equal(getInstrumentCalendarReturns(isin)[2026], undefined);
+  Object.assign(AUTOMATED_ETF[isin].performance, dates);
   AUTOMATED_ETF[isin].performance.years['2027'] = 99; // Current-year value must be excluded.
   AUTOMATED_PERFORMANCE[isin] = buildAnnualPerformance(AUTOMATED_ETF[isin]);
   const map = getInstrumentCalendarReturns(isin);
@@ -144,7 +148,7 @@ try {
     constructor(...args) { super(...(args.length ? args : [now.toISOString()])); }
     static now() { return now.getTime(); }
   };
-  const performance = { ...reviewedRecord.performance, years: { ...reviewedRecord.performance.years, 2026: 12.34 } };
+  const performance = { ...reviewedRecord.performance, ...dates, years: { ...reviewedRecord.performance.years, 2026: 12.34 } };
   AUTOMATED_PERFORMANCE[reviewedIsin] = buildAnnualPerformance({ ...reviewedRecord, performance });
   ETF_PUBLICATION_DATA[reviewedIsin].performance = AUTOMATED_PERFORMANCE[reviewedIsin];
   const { buildText, buildFactRows } = await import('../src/pages/etf-sheets/lib.js');
@@ -166,7 +170,7 @@ try {
   assert.deepEqual(getIndexComparisonPerformance(europe).map(row => row.key), indexIds);
   for (const id of indexIds) {
     const previous = AUTOMATED_INDICES[id].returns;
-    AUTOMATED_INDICES[id].returns = { ...previous, asOf: '2026-12-31', values: [[2026, 12.34], ...previous.values.filter(([year]) => year < 2026)] };
+    AUTOMATED_INDICES[id].returns = { ...previous, asOf: '2026-12-31', source: {...previous.source,checkedAt:dates.checkedAt}, values: [[2026, 12.34], ...previous.values.filter(([year]) => year < 2026)] };
   }
   const { buildTweetText: buildIndexText } = await import('../src/pages/index-comparator/lib.js');
   const { getIndexPaperCards } = await import('../src/pages/index-comparator/imageExport.js');
@@ -202,7 +206,7 @@ const propertyIsin = 'IE00B1FZSF77';
 const propertyRecord = AUTOMATED_ETF[propertyIsin];
 const propertyDisplay = AUTOMATED_PERFORMANCE[propertyIsin];
 try {
-  const next = { ...propertyRecord, performance: { ...propertyRecord.performance, years: { ...propertyRecord.performance.years, 2026: 10 } } };
+  const next = { ...propertyRecord, performance: { ...propertyRecord.performance, ...dates, years: { ...propertyRecord.performance.years, 2026: 10 } } };
   AUTOMATED_ETF[propertyIsin] = next;
   AUTOMATED_PERFORMANCE[propertyIsin] = buildAnnualPerformance(next, now);
   await import('./audit-data-provenance.mjs');

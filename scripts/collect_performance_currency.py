@@ -26,7 +26,7 @@ def parse(text, now):
     stamp = document_date(date[1], now)
     rows = re.findall(r'(?:^|\s)(20\d{2})\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$', block, re.M)
     years = [int(row[0]) for row in rows]
-    if not years or years != sorted(set(years), reverse=True) or years[0] != now.year - 1:
+    if not years or stamp < f"{years[0]}-12-31" or years != sorted(set(years), reverse=True) or years[0] != now.year - 1:
         reject('Duplicate, unfinished or stale calendar years')
     if years != list(range(years[0], years[-1] - 1, -1)):
         reject('Gap in official calendar returns')
@@ -40,11 +40,13 @@ def main():
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
     body = download(SOURCE)
-    records = parse(pdf_text(body), dt.datetime.now(UTC))
+    now = dt.datetime.now(UTC)
+    records = parse(pdf_text(body), now)
     path = ROOT / 'src/data/official-performance-currencies.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
     for id_, record in records.items():
         record['sha256'] = proof(body)
+        record['checkedAt'] = now.date().isoformat()
         old = previous.get(id_, {}).get('EUR', {})
         if old and (record['asOf'] < old['asOf'] or max(record['annualReturns']) < max(old['annualReturns'])):
             reject('Official currency history would regress')

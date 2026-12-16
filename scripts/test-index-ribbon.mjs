@@ -83,6 +83,7 @@ try {
       const { AUTOMATED_INDICES } = await import('/shinny-potato/src/data/automated-indices.js')
       const observations = structuredClone(AUTOMATED_INDICES)
       observations['russell-1000'].quarterlyFacts = await (await fetch('/shinny-potato/scripts/fixtures/russell-composition/coherent-quarter-2026-06-30.json')).json()
+      observations['russell-1000'].returns = await (await fetch('/shinny-potato/scripts/fixtures/russell-composition/returns-2026-10-30.json')).json()
       const quarter = buildAutomatedIndexSheets(observations,new Date('2026-11-07'),[{id:'russell-1000',title:'Russell 1000',derived:true}])[0]
       await check(quarter,'russell-coherent-quarter')
       // Layout-only fixtures: the real sources are never edited. New years,

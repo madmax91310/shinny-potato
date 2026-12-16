@@ -20,3 +20,23 @@ export function latestCommonYears(series, { length = 6, minimum = length, now = 
 export function performanceYears(perf) {
   return Object.keys(perf ?? {}).map(Number).filter(Number.isInteger).sort((a, b) => a - b);
 }
+
+// A dated document cannot certify a later year. Direct calendar feeds may
+// supply the year keys and control date without a separate document date.
+export function observedYears(performance, now = new Date()) {
+  const checked = performance?.checkedAt
+  const through = performance?.asOf ?? checked
+  const valid = day => /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
+    && new Date(day).toISOString().startsWith(day)
+  if (!valid(checked) || !valid(through) || through > checked || checked > now.toISOString().slice(0,10)) return {}
+  return Object.fromEntries(Object.entries(performance.years ?? {}).filter(([year,value]) =>
+    /^\d{4}$/.test(year) && Number(year) <= lastCompleteYear(now) && `${year}-12-31` <= through
+      && Number.isFinite(value) && value >= -100))
+}
+
+export function observedIndexYears(series, now = new Date()) {
+  if (!Array.isArray(series?.values) || !series.asOf) return {}
+  const years = Object.fromEntries(series.values)
+  if (Object.keys(years).length !== series.values.length) return {}
+  return observedYears({years, asOf:series.asOf, checkedAt:series.source?.checkedAt}, now)
+}

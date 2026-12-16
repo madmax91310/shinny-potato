@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { BROKER_TARIFFS } from '../src/data/broker-tariffs.js'
+import { brokerDuel } from '../src/pages/broker-comparator/duelText.js'
 import { calendarRate } from '../src/data/calendar-fx.js';
 import { lastCompleteYear as lastClosedCalendarYear } from '../src/data/annual-window.js';
 import { computeBrut, computePoste, fmtEUR as fmtPowerEUR } from '../src/pages/purchasing-power/lib.js';
@@ -81,14 +83,14 @@ const PORT = Number(process.env.PLAYWRIGHT_TOOLS_PORT ?? 4310);
 const BASE = `http://localhost:${PORT}/shinny-potato`;
 
 function waitForServer(url, timeoutMs = 30000) {
-  const start = Date.now();
+  const start = performance.now();
   return new Promise((resolve, reject) => {
     const tick = async () => {
       try {
         const res = await fetch(url);
         if (res.ok) return resolve();
       } catch {}
-      if (Date.now() - start > timeoutMs) return reject(new Error(`Serveur non prêt après ${timeoutMs}ms`));
+      if (performance.now() - start > timeoutMs) return reject(new Error(`Serveur non prêt après ${timeoutMs}ms`));
       setTimeout(tick, 300);
     };
     tick();
@@ -161,7 +163,8 @@ async function testWorkspaceNavigation(page) {
   checks.categorySelectsMatchingEtf = worldOptions.some(item => String(item.id) === worldId);
   checks.categoryOptionsMatch = await etfPicker.locator('[data-option]').count() === worldOptions.length;
   checks.compactMobileFilters = await etfPicker.getByRole('button', { name: 'Monde', exact: true }).evaluate(button => button.getBoundingClientRect().width < button.closest('.asset-picker').getBoundingClientRect().width / 2);
-  const anotherWorld = worldOptions.find(item => String(item.id) !== worldId);
+  const anotherWorld = worldOptions.find(item => String(item.id) !== worldId &&
+    !publication(getPresentationCopy(ETFS.find(e=>e.id===item.id))).blocked);
   checks.worldCardsMatchFilter = await etfPicker.locator('[data-option]').count() === worldOptions.length;
   await choose(etfPicker.getByRole('group', { name: 'Choisir un ETF', exact: true }), anotherWorld.id);
   checks.presentButtonSelectsEtf = await etfPicker.locator('[data-selector]').getAttribute('data-value') === String(anotherWorld.id);
@@ -559,16 +562,28 @@ async function testEtfSheets(page) {
   while(await page.getByRole('button',{name:/^Afficher davantage/}).count()) await page.getByRole('button',{name:/^Afficher davantage/}).click();
   const count = await select.locator("[data-option]").count();
   let badCount = count === ETFS.length ? 0 : 1;
+  let exportId, refused = 0;
   for (let i = 0; i < count; i++) {
     await choose(select, { index: i });
+    const selectedId = await select.getAttribute('data-value');
+    const card = getPresentationCopy(ETFS.find(item => item.id === selectedId));
+    const model = publication(card)
+    // Future monthly observations or expired evidence can block one share.
+    // Require the precise refusal and the absence of the previous export.
+    if (process.env.REHEARSAL_UTC && model.blocked?.startsWith('Rendements de la part indisponibles ou périmés')) {
+      await page.getByRole('alert').filter({hasText:model.blocked}).waitFor({state:'visible'});
+      if (await page.locator('.es-card,.publication-image-stage img').count() ||
+          !await page.getByRole('button',{name:/Copier le texte|Copié !/}).isDisabled() ||
+          !await page.getByRole('button',{name:'Télécharger l’image',exact:true}).isDisabled()) badCount++;
+      refused++;
+      continue;
+    }
+    if (!exportId || selectedId==='sp500') exportId=selectedId;
     await page.locator('.es-card').waitFor({state:'visible'});
     const text = await page.locator('.es-post-text').textContent();
     const details = page.locator('.es-details');
     if (await details.getAttribute('open') !== null) badCount++;
     if (/undefined|NaN/.test(text)) badCount++;
-    const selectedId = await select.getAttribute('data-value');
-    const card = getPresentationCopy(ETFS.find(item => item.id === selectedId));
-    const model = publication(card)
     if (!text.includes(card.isin) || text!==model.long || !(await details.textContent()).includes(model.pea)) badCount++
     if (!(await details.textContent()).includes('Cotation : '+card.listing.exchange+' · '+card.listing.currency)) badCount++
     { const expected=model.long
@@ -590,7 +605,7 @@ async function testEtfSheets(page) {
       }
     }
   }
-  await choose(select, 'sp500');
+  await choose(select, exportId);
   await page.locator('.workspace-action-menu summary').click();
   if (await page.getByRole('button', { name: /graphique annuel/i }).count()) badCount++;
   await page.getByRole('button', { name: '🖼️ Image récapitulative' }).click();
@@ -601,8 +616,8 @@ async function testEtfSheets(page) {
     preview.getByRole('button', { name: '⬇️ Télécharger' }).click(),
   ]);
   await preview.getByRole('button', { name: "Fermer l'aperçu" }).click();
-  record("Fiches ETF", badCount === 0 && defaultEtf === 'sp500' && imageOk && download.suggestedFilename() === 'sp500-fiche-etf.png',
-    `${count} fiches et textes copiés personnalisés, défaut ${defaultEtf}, ${badCount} erreur(s), aperçu et téléchargement PNG`);
+  record("Fiches ETF", badCount === 0 && defaultEtf === 'sp500' && imageOk && download.suggestedFilename() === exportId+'-fiche-etf.png',
+    `${count-refused} fiches et textes copiés personnalisés, ${refused} refus contrôlés, défaut ${defaultEtf}, ${badCount} erreur(s), aperçu et téléchargement PNG`);
 }
 
 async function testBrokerComparator(page) {
@@ -623,11 +638,13 @@ async function testBrokerComparator(page) {
   }
   await page.locator('.bc-duel-chip').filter({ hasText: 'XTB vs SX' }).click();
   const post = await page.locator('.bc-tweet-textarea').inputValue();
+  const parisDay = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date())
+  const expiredPlan = ['xtb','saxo'].some(id=>Date.parse(parisDay)-Date.parse(BROKER_TARIFFS[id].profile.dca.checkedAt)>7*86400000)
   valid &&= post === buildBrokerPost(['xtb', 'saxo'])
     && post.includes('🇫🇷 Actions françaises sur PEA')
     && !post.includes('🎯 VERDICT')
     && post.includes('Saxo (Classic)')
-    && post.includes('PEPS hors PEA')
+    && (process.env.REHEARSAL_UTC && expiredPlan ? !post.includes('PEPS hors PEA') : post.includes('PEPS hors PEA'))
     && !/à confirmer|non confirmé|sources officielles/.test(post);
   await page.locator('.bc-evidence-broker').last().locator('summary').click();
   valid &&= (await page.locator('.bc-evidence').innerText()).includes('VIP')
@@ -637,8 +654,15 @@ async function testBrokerComparator(page) {
   }));
   const edited = post.replace('Vous êtes chez', 'Avez-vous un compte chez');
   await page.locator('.bc-tweet-textarea').fill(edited);
-  await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
-  valid &&= await page.evaluate(expected => window.__brokerCopied === expected, edited);
+  const copy = page.getByRole('button', { name:'Copier le tweet', exact:true })
+  const {blocks} = brokerDuel(['xtb','saxo'])
+  if (process.env.REHEARSAL_UTC && blocks.length) {
+    valid &&= await copy.isDisabled() && (await page.locator('.bc-select-warning').innerText()).includes(blocks.join(' · '))
+      && await page.evaluate(()=>window.__brokerCopied===undefined)
+  } else {
+    await copy.click()
+    valid &&= await page.evaluate(expected => window.__brokerCopied === expected, edited)
+  }
   await page.locator('.bc-duel-chip').filter({ hasText: 'TR vs IBKR' }).click();
   valid &&= (await page.locator('.bc-tweet-textarea').inputValue()) === buildBrokerPost(['tr', 'ibkr']);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -1276,7 +1300,8 @@ try {
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
     ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
     : {});
-  const page = await browser.newPage();
+  const page = await browser.newPage()
+  if (process.env.REHEARSAL_UTC) await page.clock.setFixedTime(new Date(process.env.REHEARSAL_UTC));
 
   if (process.argv.includes('--calculator')) {
     await testCalculateur(page);

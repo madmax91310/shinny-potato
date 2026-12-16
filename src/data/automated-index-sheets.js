@@ -1,5 +1,5 @@
 import records from './automated-indices.json' with { type: 'json' }
-import { latestCommonYears } from './annual-window.js'
+import { latestCommonYears, observedIndexYears } from './annual-window.js'
 import { normalizeEvidence } from './evidence.js'
 import { getCurrentIndexFacts, buildAutomatedIndexSnapshot } from './index-facts.js'
 import freshness from './freshness-policy.json' with { type: 'json' }
@@ -48,7 +48,7 @@ export function completeAutomatedFacts({ facts, returns } = {}) {
     [facts.source, returns.source].every(source => source?.url?.startsWith('https://') && source.checkedAt && /^[a-f0-9]{64}$/.test(source.sha256)))
 }
 export function completeAutomatedRecord(record, now = new Date()) {
-  return completeAutomatedFacts(record) && latestCommonYears([Object.fromEntries(record.returns.values)], { length: 5, now }).length === 5
+  return completeAutomatedFacts(record) && latestCommonYears([observedIndexYears(record.returns, now)], { length: 5, now }).length === 5
 }
 export function factsForIndexSheet(id, record, now = new Date()) {
   if (completeAutomatedFacts(record)) return record.facts
@@ -93,7 +93,7 @@ export function buildAutomatedIndexSheets(observations = records, now = new Date
     const facts = factsForIndexSheet(definition.id, record, now)
     const { returns } = record
     if (!completeAutomatedFacts({ facts, returns })) throw new Error(`Données automatisées complètes exigées : ${definition.id}`)
-    const years = latestCommonYears([Object.fromEntries(returns.values)], { length: 5, now })
+    const years = latestCommonYears([observedIndexYears(returns, now)], { length: 5, now })
     if (years.length !== 5) throw new Error(`Cinq années complètes exigées : ${definition.id}`)
     const values = returns.values.filter(([year]) => years.includes(year)).sort((a, b) => b[0] - a[0])
     const snapshot = new Date(`${facts.asOf}T00:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

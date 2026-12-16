@@ -1,3 +1,4 @@
+import { coversOfficialPeriod } from '../../data/official-calendar.js'
 import { conversionNote } from '../../lib/performance-conventions.js'
 import { calendarRate, convertCalendarReturn } from '../../data/calendar-fx.js'
 import { returnConvention } from '../../lib/return-convention.js'
@@ -8,7 +9,7 @@ function officialReturns({ asset, returns }, currency) {
   const record = official[asset.id]?.[currency]
   if (!record || asset.currency !== 'USD' || asset.priceUnit !== 'points' || record.variant !== returnConvention(asset)
     || record.currency !== currency || !record.sourceUrl || !record.asOf || !returns.length
-    || !returns.every(row => Number.isFinite(record.annualReturns[row.year]))) return null
+    || !coversOfficialPeriod(record, returns.map(row => row.year))) return null
   return record
 }
 

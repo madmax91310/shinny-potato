@@ -42,6 +42,7 @@ for (const r of PRESENTATION_ETF_ADDITIONS.filter(r=>!r.reviewedAt)) {
     assert(series.calendarYears.at(-1) < new Date().getUTCFullYear());
     const future = structuredClone(record);
     future.performance.years['2026'] = 10;
+    Object.assign(future.performance, {asOf:'2026-12-31',checkedAt:'2027-01-31'});
     const next = buildAnnualPerformance(future, new Date('2027-02-01T00:00:00Z'));
     assert.equal(next.calendarYears.at(-1), 2026);
     assert.equal(next.values.at(-1), 10);

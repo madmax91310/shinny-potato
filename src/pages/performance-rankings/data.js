@@ -196,13 +196,27 @@ export const EXPOSURE_CATEGORIES = (() => {
 export const ANNUAL_ASSETS = { ...ANNUAL, ...INDEX_ANNUAL }
 // PEA calendars: every EUR share flagged PEA with the three latest complete years, grouped by
 // exposure; at most six per group, the longest calendars first. The clock bounds the years.
-const RECENT_YEARS = [2, 1, 0].map(offset => lastCompleteYear() - offset)
+
 export const ANNUAL_PEA_CATEGORIES = (() => {
   const byGroup = new Map()
   for (const a of Object.values(ANNUAL)) {
-    if (!(a.pea && a.currency === 'EUR' && RECENT_YEARS.every(y => Number.isFinite(a.years[y])))) continue
+    if (!(a.pea && a.currency === 'EUR')) continue
     const group = exposureGroup({ ...a, name: a.label, benchmark: getInstrumentFacts(a.isin)?.benchmark })
     byGroup.set(group, [...(byGroup.get(group) ?? []), a])
+  }
+  // Keep the latest complete three-year cohort per exposure while issuers
+  // publish at different dates. Never move an explicit request backwards.
+  for (const [group, members] of byGroup) {
+    const ends = [...new Set(members.flatMap(a => Object.keys(a.years).map(Number)))]
+      .filter(y => y <= lastCompleteYear()).sort((a,b) => b-a)
+    byGroup.set(group, [])
+    for (const end of ends) {
+      const covered = members.filter(a => [end-2,end-1,end].every(y => Number.isFinite(a.years[y])))
+      if (covered.length >= 2) {
+        byGroup.set(group, covered)
+        break
+      }
+    }
   }
   return [...byGroup].sort(([a], [b]) => a.localeCompare(b, 'fr')).map(([group, list]) => ({
     id: `annual-pea-${slugify(group)}`, label: `ETF PEA · ${group} · calendriers NAV`, frequency: 'annual', group, universe: list.length, derived: true,
