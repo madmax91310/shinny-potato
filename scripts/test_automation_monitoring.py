@@ -16,6 +16,37 @@ def evaluate(state, context=CONTEXT, now=NOW, radar=None):
     return evaluate_monitoring(state, context, REGISTRY, now, {'errors': []} if radar is None else radar)
 
 class MonitoringTests(unittest.TestCase):
+    def test_partial_run_never_claims_an_unrelated_field_failure(self):
+        state = copy.deepcopy(STATE)
+        url = 'https://github.com/test/repo/actions/runs/'
+        failure = {'cause': 'HTTP 403', 'runUrl': url + '15', 'completedAt': '2026-10-12T08:00:00Z'}
+        state['workflows']['x.yml'].update(runId=16, attempt=3, runUrl=url+'16',
+            attemptedDataIds=['other'], dataFailures={'world':failure},
+            reportQualifications={'a.json':{'cause':'scope', 'runUrl':url+'12'}})
+        key = 'collection:x.yml:world'
+        first = evaluate(state)
+        scope = first['active']['scope:x.yml:a.json']
+        self.assertEqual(scope['runId'], 12)
+        self.assertIsNone(scope.get('completedAt'))
+        row = first['active'][key]
+        self.assertEqual(row['runId'], 15)
+        self.assertIsNone(row.get('attempt'))
+        self.assertFalse(row.get('attemptedDataIds'))
+        self.assertEqual(row['completedAt'], failure['completedAt'])
+        second = evaluate({**state, 'monitoring':first})
+        self.assertEqual(second['active'][key], row)
+        failure.update(runId=15, attempt=2)
+        self.assertEqual(evaluate(state)['active'][key]['attempt'], 2)
+        failure.pop('runUrl')
+        failure.pop('runId')
+        unknown = evaluate(state)['active'][key]
+        self.assertIsNone(unknown.get('runId'))
+        self.assertIsNone(unknown.get('runUrl'))
+        self.assertIsNone(unknown.get('attempt'))
+        failure.update(runUrl=url+'15', runId=18)
+        self.assertIsNone(evaluate(state)['active'][key].get('runId'))
+        self.assertEqual(state['workflows']['x.yml']['runId'], 16)
+
     def test_digest_dates_the_failed_job_without_resolving_or_redating_it(self):
         row = dict(id='checks:onboard-assets.yml', kind='checks', name='Intégration',
                    runId=47279675556, completedAt='2026-12-04T07:29:41+01:00',

@@ -700,7 +700,8 @@ def merge_proof_retry(state, run, reports):
                 if observed and observed > error_bound:continue
                 old_bound=timestamp(old_failure.get('sourcePhaseCompletedAt') or old_failure.get('completedAt'))
                 if old_bound and old_bound > error_bound:continue
-                row['dataFailures'][identifier] = {'name':error.get('name',identifier), 'cause':error['error'], 'field':error.get('field'),
+                row['dataFailures'][identifier] = {'runId':run['id'], 'attempt':run.get('run_attempt',1),
+                    'name':error.get('name',identifier), 'cause':error['error'], 'field':error.get('field'),
                     'runUrl':run['html_url'], 'completedAt':(evidence or{}).get('sourcePhaseCompletedAt')or run['updated_at'],
                     'sourcePhaseCompletedAt':(evidence or{}).get('sourcePhaseCompletedAt'),'evidence':evidence,
                     **{k:error[k]for k in ('sourceUrls','asOf','lastSuccessAt','attemptedAt','phase','kind','sourceAttempted')if k in error},'historicalDiscovery':True}
@@ -710,7 +711,7 @@ def merge_proof_retry(state, run, reports):
                 history.append({**evidence,'runId':run['id'],'attempt':run.get('run_attempt',1),'runUrl':run['html_url'],
                     'readAt':dt.datetime.now(dt.timezone.utc).isoformat(),'successes':report.get('successes',[]),'errors':report.get('errors',[])})
             if report.get('_scopeWarning'):
-                warning={'cause':report['_scopeWarning'],'runUrl':run['html_url'],'evidence':evidence,'attemptedAt':evidence.get('reportedAt')}
+                warning={'runId':run['id'],'attempt':run.get('run_attempt',1),'cause':report['_scopeWarning'],'runUrl':run['html_url'],'evidence':evidence,'attemptedAt':evidence.get('reportedAt')}
                 newer_full=[r for r in history if r.get('file')==evidence['file'] and r.get('scopePlanVerified') and evidence_scope(state,r).get('mode')=='full' and evidence_scope(state,r).get('expectedIds') and r.get('runId',0)>run['id']]
                 if newer_full:
                     archive=row.setdefault('reportQualificationHistory',[])
@@ -1043,7 +1044,7 @@ def update_status(state, run, jobs, reports=None):
         if evidence:
             key = evidence['file']
             if report.get('_scopeWarning'):
-                qualifications[key] = {'cause': report['_scopeWarning'], 'runUrl': run['html_url'], 'attemptedAt': evidence.get('reportedAt'), 'evidence': evidence}
+                qualifications[key] = {'runId':run['id'], 'attempt':run.get('run_attempt',1), 'cause': report['_scopeWarning'], 'runUrl': run['html_url'], 'attemptedAt': evidence.get('reportedAt'), 'evidence': evidence}
             elif (evidence.get('producerContract') == 'producer-results-v1'
                   and evidence.get('scopePlanVerified')
                   and (evidence.get('scope') or {}).get('mode') == 'full'
@@ -1125,7 +1126,8 @@ def update_status(state, run, jobs, reports=None):
                     'evidence':evidence, **{k:error[k]for k in ('expectedId','instrument','phase','kind','sourceAttempted')if k in error}}
                 continue
             retired_failures.pop(id_, None)
-            data_failures[id_] = {'name': error.get('name', DATA_LABELS.get(id_, id_)), 'completedAt': (evidence or{}).get('sourcePhaseCompletedAt')or run['updated_at'],
+            data_failures[id_] = {'runId':run['id'], 'attempt':run.get('run_attempt',1),
+                'name': error.get('name', DATA_LABELS.get(id_, id_)), 'completedAt': (evidence or{}).get('sourcePhaseCompletedAt')or run['updated_at'],
                 'sourcePhaseCompletedAt':(evidence or{}).get('sourcePhaseCompletedAt'),'evidence':evidence,
                 'runUrl': run['html_url'], 'cause': str(error['error'])[:500], **({'field': error['field']} if error.get('field') else {}),
                 **{key: error[key] for key in ('sourceUrls', 'lastSuccessAt', 'asOf', 'attemptedAt', 'missingPeriods', 'phase', 'kind', 'sourceAttempted') if key in error}}
