@@ -77,16 +77,7 @@ console.log(`${AUTOMATED_SHEET_DEFINITIONS.length} fully automated index sheets:
   const quarterly = JSON.parse(readFileSync('scripts/fixtures/russell-composition/coherent-quarter-2026-06-30.json'))
   // The November test clock must use the return document available then.
   // Source: src/data/automated-indices.json at cc67c854941fec31d968fd3f287bb4fe98e755a5.
-  observations[id].returns = {
-    asOf:'2026-10-30', currency:'USD', variant:'TOTAL', periodStart:'2020-01-01', periodEnd:'2025-12-31',
-    values:[[2025,17.4],[2024,24.5],[2023,26.5],[2022,-19.1],[2021,26.5],[2020,21]],
-    source:{
-      url:'https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=D41430&isManual=False',
-      checkedAt:'2026-11-07', sha256:'681e5cf724ca4fe288df5c7c57f1b953f05dfc240108fc693439f0b3fc7ec152',
-      label:'Rendements calendaires officiels automatisés · Russell 1000',
-    },
-    performance:{kind:'indice',detail:'Russell 1000 · USD · dividendes réinvestis',date:'2026-10-30'},
-  }
+  observations[id].returns = JSON.parse(readFileSync('scripts/fixtures/russell-composition/returns-2026-10-30.json'))
   observations[id].quarterlyFacts = quarterly
   const definitions = derivedSheetDefinitions([], observations, now)
   const definition = definitions.find(r => r.id === id)

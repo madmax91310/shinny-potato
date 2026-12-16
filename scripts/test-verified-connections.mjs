@@ -6,6 +6,10 @@ import assert from 'node:assert/strict'
 import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
 import { ETFS } from '../src/data/etf-cards.js'
 import { closedCalendarYears, currentAnnualEvidence, qualifyFundCalendar, qualifyIndexCalendar, QUALIFIED_FUND_CALENDARS } from '../src/data/qualified-annual-calendars.js'
+import policy from '../src/data/freshness-policy.json' with {type:'json'}
+import anniversary from '../src/data/anniversary-index-history.json' with {type:'json'}
+import monthlyFunds from '../src/data/automated-etf-monthly.json' with {type:'json'}
+import funds from '../src/data/automated-etf.json' with {type:'json'}
 import INDICES from '../src/data/automated-indices.json' with { type:'json' }
 import * as history from '../src/pages/tweet-midi/data/performanceHistory.js'
 import { derive as calculateInvestment } from '../src/pages/investment-calculator/lib.js'
@@ -45,8 +49,32 @@ for(const [id,record] of Object.entries(CERTIFIED_INDEX_HISTORIES)){
  if(!record.anniversaryAvailable)assert(!ANNIVERSAIRE_ELIGIBLE_ASSETS.some(a=>a.id===id),'Monthly levels do not qualify a new anniversary feed')
  assert(history.getAnnualReturnStartYears(id).length)
 }
-const bounded=calculateInvestment({assetId:'ftseAllWorld',startYear:2010,startMonth:1,amountRaw:'1000',currency:'USD',mode:'lump',overridePriceRaw:''})
-assert.equal(bounded.startYm,MONTHLY.ftseAllWorld.points[0].date,'No synthetic purchases before the first verified month')
+// Establish the deadlines from source dates before inspecting any consumer.
+const today = new Date().toISOString().slice(0,10)
+const age = day => (Date.parse(today)-Date.parse(day))/86400000
+const closed = Number(today.slice(0,4))-1
+const completeYears = points => points.flatMap(([ym],i)=>{
+ const y=Number(ym.slice(0,4))
+ if(!ym.endsWith('-12') || i<12 || y>closed)return []
+ const window=points.slice(i-12,i+1)
+ assert.deepEqual(window.map(([m])=>m),Array.from({length:13},(_,j)=>new Date(Date.UTC(y,j-1,1)).toISOString().slice(0,7)))
+ assert(window.every(([,value])=>Number.isFinite(value)&&value>0))
+ return [y]
+})
+const ftse = anniversary.ftseAllWorld
+const [year,month] = ftse.periodEnd.split('-').map(Number)
+const end = new Date(Date.UTC(year,month,0)).toISOString().slice(0,10)
+const monthlyPolicy = policy.fields['series.monthly']
+if (process.env.REHEARSAL_UTC && (age(ftse.checkedAt)>monthlyPolicy.checkDays || age(end)>monthlyPolicy.dataDays)) {
+ assert.equal(CERTIFIED_INDEX_HISTORIES.ftseAllWorld,undefined,'Expired FTSE evidence cannot certify a monthly series')
+ assert.equal(MONTHLY.ftseAllWorld,undefined)
+ // The separate anniversary history still supports its closed historical windows.
+ assert.deepEqual(history.getAnnualReturnStartYears('ftseAllWorld'),completeYears(ftse.points))
+ console.log('FTSE All-World excluded, check and observation ages in days',age(ftse.checkedAt),age(end),monthlyPolicy)
+} else {
+ const bounded=calculateInvestment({assetId:'ftseAllWorld',startYear:2010,startMonth:1,amountRaw:'1000',currency:'USD',mode:'lump',overridePriceRaw:''})
+ assert.equal(bounded.startYm,MONTHLY.ftseAllWorld.points[0].date,'No synthetic purchases before the first verified month')
+}
 const now = new Date('2026-10-21T12:00:00Z')
 const isin = 'LU0908500753', identity = ETFS.find(a=>a.isin===isin)
 const record={...AUTOMATED_ETF[isin],performance:{...AUTOMATED_ETF[isin].performance,checkedAt:'2026-10-21',asOf:'2025-12-31',years:{2023:5,2024:-3,2025:7}}}
@@ -68,7 +96,17 @@ assert.equal(qualifyFundCalendar(isin,{...nativeRecord,productId:'IE00B5BMR087'}
 assert(!QUALIFIED_FUND_CALENDARS.LU2196470426,'No new portfolio admission from the performance-only currency capability')
 assert(history.getAnnualReturnStartYears('annual-LU2196470426').includes(2025))
 assert(engine.getSubjectsForFormat('performance-depuis').flatMap(group=>group.items).some(a=>a.id==='annual-LU2196470426'))
-assert.equal(getPerformanceAssetId('LU2196470426'),'annual-LU2196470426','The generated ISIN shortcut uses the qualified calendar')
+// Prefer the most complete exact share. The annual id wins ties by lexical order.
+const nav = monthlyFunds.etfLU2196470426Nav
+assert.equal(nav.isin,'LU2196470426')
+assert.equal(nav.valuationBasis,'fund-nav-total-return')
+assert.equal(nav.currency,'EUR')
+const navYears = completeYears(nav.points)
+const calendarYears=Object.keys(funds.LU2196470426.performance.years).map(Number).filter(y=>y<=closed)
+assert.deepEqual(history.getAnnualReturnStartYears(nav.id),navYears)
+assert.deepEqual(history.getAnnualReturnStartYears('annual-LU2196470426'),calendarYears)
+assert.equal(getPerformanceAssetId(nav.isin),navYears.length>calendarYears.length?nav.id:'annual-LU2196470426')
+console.log('Nikkei exact share, NAV and calendar years',navYears,calendarYears)
 assert(!history.getAnnualReturnStartYears('annual-LU2196470426').includes(2020),'No complete launch year invented')
 assert.equal(qualifyHistoryWindow(MONTHLY.etfLU2196470426,'2024-12','2025-12').qualified,false,'Original contested quote remains refused')
 assert.deepEqual(closedCalendarYears({2020:1,2021:true,2022:-100,2023:Infinity,2026:5},now),{2020:1})
@@ -91,7 +129,18 @@ for(const asset of added) {
 }
 // Consecutive calendar rows stop on gaps; no invented annual/monthly levels.
 const annual=added.find(a=>a.isin==='IE000QDFFK00')
-if(annual){assert(history.getAnnualReturnStartYears(annual.id).every(year=>year>=2023));assert.deepEqual(history.getAnnualReturns(annual.id,2020),[])}
+const share = 'IE000QDFFK00', proof = funds[share].performance
+const fundPolicy = policy.fields['etf.performance']
+const quote = monthlyFunds.etfIE000QDFFK00
+if (process.env.REHEARSAL_UTC && age(proof.checkedAt)>fundPolicy.checkDays && quote.periodStart > `${closed-1}-12`) {
+ const identity=ETFS.find(a=>a.isin===share)
+ assert(qualifyFundCalendar(share,funds[share],identity,new Date(proof.checkedAt)))
+ assert.equal(qualifyFundCalendar(share,funds[share],identity),null)
+ assert.equal(annual,undefined,'Expired calendar verification')
+ assert.deepEqual(history.getAnnualReturnStartYears('etfIE000QDFFK00'),[],'No complete December-to-December window')
+ assert.equal(getPerformanceAssetId(share),null)
+ console.log(share,'expired check in days',age(proof.checkedAt),'limit',fundPolicy.checkDays,'first month',quote.periodStart)
+} else if(annual){assert(history.getAnnualReturnStartYears(annual.id).every(year=>year>=2023));assert.deepEqual(history.getAnnualReturns(annual.id,2020),[])}
 else assert(history.MARKET_ASSETS.some(a=>a.isin==='IE000QDFFK00'&&history.getAnnualReturnStartYears(a.id).length),'A newly completed monthly history may replace the annual fallback, never the exact share')
 for(const asset of PORTFOLIO.filter(a=>a.annualManual)) {
   assert(isQualifiedAnnualPortfolioFund(asset))

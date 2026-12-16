@@ -16,7 +16,7 @@ npm run build
 test -f .refresh-rehearsal.json
 test ! -e dist/.refresh-rehearsal.json
 failed=0
-for suite in check-built-years test-refresh-window smoke-data-routes playwright-nasdaq-total-return test-performance-currency test-performance-rankings test-equity-duels test-gold-consumers playwright-tools; do
+for suite in check-built-years test-refresh-window smoke-data-routes playwright-nasdaq-total-return test-performance-currency test-performance-rankings test-equity-duels test-gold-consumers test-verified-connections playwright-tools; do
   echo "::group::$suite"
   node "scripts/$suite.mjs" || failed=1
   echo "::endgroup::"
