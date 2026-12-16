@@ -30,8 +30,12 @@ export const PUBLICATION_SOURCES = [
   ...[
     ['credit', 'Crédits aux particuliers', '7157', '7166'],
     ['savings', 'Épargne des ménages', '7171', '7176'],
-    ['debt', 'Endettement des ménages et des SNF', '5412505', '5412509'],
   ].map(([id, label, theme, sub]) => ({ id: `bdf-${id}`, name: `Banque de France · ${label}`, url: `https://www.banque-france.fr/fr/publications-et-statistiques/statistiques?theme%5B${theme}%5D=${theme}&sub_theme%5B${sub}%5D=${sub}`, method: 'bdf-cards', host: 'www.banque-france.fr', family: 'economie', depth: 'Première page thématique ; liens datés, pagination non supposée' })),
+  // The issuer's thematic permalink exposes the same dated cards as its filtered listing.
+  // Use one listing only. A refusal must never trigger a fallback.
+  { id: 'bdf-debt', name: 'Banque de France · Endettement des ménages et des SNF',
+    url: 'https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/comptes-nationaux-financiers/endettement-des-menages-et-des-snf',
+    method: 'bdf-cards', host: 'www.banque-france.fr', family: 'economie', depth: 'Première page thématique ; liens datés, pagination non supposée' },
   { id: 'dws', name: 'DWS / Xtrackers · communiqués', url: 'https://www.dws.com/en-gb/Our-Profile/media/media-releases/', method: 'dws-model', host: 'www.dws.com', family: 'etf', depth: 'Résultats du modèle officiel rendu ; archive limitée à ce modèle' },
   { id: 'drees', name: 'DREES', url: 'https://drees.solidarites-sante.gouv.fr/', method: 'links', host: 'drees.solidarites-sante.gouv.fr', family: 'economie', depth: 'Accueil public ; contrôle du contenu anti-robot' },
   { id: 'dares', name: 'DARES', url: 'https://dares.travail-emploi.gouv.fr/', method: 'links', host: 'dares.travail-emploi.gouv.fr', family: 'economie', depth: 'Accueil public ; contrôle du contenu anti-robot' },
