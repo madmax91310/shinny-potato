@@ -6,7 +6,7 @@ const base='http://127.0.0.1:4367/shinny-potato/'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4367'],{stdio:'ignore'})
 let browser
 try {
-  for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{} await new Promise(r=>setTimeout(r,100))}
+  for(let i=0;i<900;i++){try{if((await fetch(base)).ok)break}catch{} await new Promise(r=>setTimeout(r,100))}
   browser=await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']} : {})})
   const page=await browser.newPage({viewport:{width:1440,height:1100}})
   let failHoldings=true
@@ -32,9 +32,9 @@ try {
   await page.locator('.dca-publication-column .dca-simple-preview img').evaluate(async img=>img.decode())
   const records=await page.evaluate(async()=>{
     const {ALL_PROFILES: PROFILES, ASSETS}=await import('/shinny-potato/src/pages/dca-profiles/data.js')
-    const {prepareProfile, references}=await import('/shinny-potato/src/pages/dca-profiles/engine.js')
+    const {prepareProfile, references, analyzeProfile}=await import('/shinny-potato/src/pages/dca-profiles/engine.js')
     const {shortDonutName}=await import('/shinny-potato/src/pages/dca-profiles/donut-layout.js')
-    const {renderDcaImage}=await import('/shinny-potato/src/pages/dca-profiles/image.js')
+    const {renderDcaImage,imageIssue}=await import('/shinny-potato/src/pages/dca-profiles/image.js')
     const {newManualLine,SAVINGS}=await import('/shinny-potato/src/pages/dca-profiles/placements.js')
     const original=CanvasRenderingContext2D.prototype.fillText
     let labels=[],boxes=[]
@@ -64,11 +64,20 @@ try {
     for(const [index,{raw,field}] of cases.flatMap(raw=>['countries','sectors','both','all'].map(field=>({raw,field}))).entries()){
       const profile=raw.lines.every(l=>Number.isFinite(l.weight))?raw:prepareProfile(raw,index)
       labels=[];boxes=[]
-      const canvas=await renderDcaImage(profile,field,profile.id==='fifty-lines'?50:8)
-      if(field==='all' && labels.includes('Non ventilé ici') && ['karim','laurent'].includes(profile.id)){
-        const partial=boxes.filter(b=>b.value==='Non ventilé ici' && b.left<1050)
-        if(!partial.length && boxes.some(b=>b.value==='Non ventilé ici' && b.left>1050 && boxes.some(v=>v.left>1400 && v.top<b.bottom && v.bottom>b.top && parseInt(v.value)>50)))throw Error('Missing majority coverage warning')
+      const {exposureRecords}=await import('/shinny-potato/src/pages/dca-profiles/records.js')
+      await Promise.all(profile.lines.map(l=>exposureRecords.load(l.asset)))
+      const result=analyzeProfile(profile)
+      if(result.errors.length)throw Error(profile.id+' '+result.errors.join(' '))
+      const issue=imageIssue(result,field)
+      if(issue){
+        let refused=false
+        try{await renderDcaImage(profile,field)}catch(error){refused=error.message===issue}
+        if(!refused||labels.length)throw Error('Unsafe export '+profile.id)
+        output.push({id:profile.id+'-'+field,issue})
+        continue
       }
+      const canvas=await renderDcaImage(profile,field,profile.id==='fifty-lines'?50:8)
+      if(labels.includes('Non ventilé ici'))throw Error('Uncovered PNG '+profile.id)
       if(field==='all'&&!labels.includes('Répartition des actifs'))throw Error('Missing allocation donut')
       if(labels.some(l=>/fictif|simulé|inventé|polémique|controversial|problématique|risqué|provocateur|undefined|\bNaN\b/i.test(l)))throw Error(profile.id+' unwanted text')
       if(field==='all'){
@@ -175,6 +184,6 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile has no horizontal overflow')
   await page.screenshot({path:'test-artifacts/dca/mobile.png',fullPage:true})
   assert.equal(await page.getByRole('group',{name:/Support position/}).count(),0,'No second ISIN confirmation')
-  console.log('724 DCA images and simplified workflow: participant draft export, text-independent PNG, stale image protection, saves, automatic restore, filters and mobile verified.')
+  console.log('724 DCA render and refusal checks and simplified workflow: participant draft export, text-independent PNG, stale image protection, saves, automatic restore, filters and mobile verified.')
 } finally {await browser?.close();server.kill('SIGTERM')}
 

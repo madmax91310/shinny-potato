@@ -178,12 +178,28 @@ def parse_document(body,share,now):
 
 
 def collect_one(share,now,fetch=download,api_fetch=fetch_api,holdings_fetch=None):
-    page=fetch(share['pageUrl']).decode('utf-8');parser=Links();parser.feed(page)
-    links=[u for u in parser.links if urlsplit(u).hostname=='fund-docs.vanguard.com'and
-           f"_{share['productCode']}_"in u and u.endswith('_UK_EN.pdf')]
-    if len(set(links))!=1:reject('Vanguard current factsheet link ambiguous')
-    url=links[0]
+    attempts = []
+    try:
+        page = fetch(share['pageUrl']).decode('utf-8')
+    except urllib.error.HTTPError as error:
+        # Discovery can fail while the issuer still serves the current PDF.
+        # Re-fetch the exact official document, never a cached numeric value.
+        url = share.get('previousDocumentUrl', '')
+        if error.code != 403 or not re.fullmatch(
+                r'https://fund-docs\.vanguard\.com/[A-Za-z0-9_-]+_' +
+                re.escape(str(share['productCode'])) + r'_EU_INT_UK_EN\.pdf', url):
+            raise
+        attempts.append({'url':share['pageUrl'], 'status':'failed', 'reason':str(error)})
+    else:
+        parser=Links();parser.feed(page)
+        links=[u for u in parser.links if urlsplit(u).hostname=='fund-docs.vanguard.com'and
+               f"_{share['productCode']}_"in u and u.endswith('_UK_EN.pdf')]
+        if len(set(links))!=1:reject('Vanguard current factsheet link ambiguous')
+        url=links[0]
     result = parse_document(fetch(url),{**share,'sourceUrl':url},now)
+    result.pop('previousDocumentUrl', None)
+    if attempts:
+        result['sourceAttempts'] = attempts + [{'url':url,'status':'validated','sha256':result['documentSha256']}]
     # The PDF certifies the part, AUM, fees and holdings. Complementary fields
     # have their own GPX identity, dates and provenance.
     extra = parse_api(api_fetch(share['productCode']), share, now)

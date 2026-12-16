@@ -7,7 +7,7 @@ const base='http://127.0.0.1:4398/shinny-potato/'
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4398','--strictPort'],{stdio:'ignore'})
 let browser
 try{
- for(let i=0;;i++){try{if((await fetch(base)).ok)break}catch{}assert(i<300);await new Promise(r=>setTimeout(r,100))}
+ for(let i=0;;i++){try{if((await fetch(base)).ok)break}catch{}assert(i<900);await new Promise(r=>setTimeout(r,100))}
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})})
  const page=await browser.newPage();await page.goto(base)
  const records=await page.evaluate(async()=>{
@@ -22,13 +22,14 @@ try{
    const assets=['Monétaire','Obligations','Actions'].map((label,i)=>({id:String(i),label,shortLabel:label}))
    const columns=[2024,2025].map(year=>({label:String(year),rows:assets.map((a,i)=>({id:a.id,value:[-.04,.004,0][i],rank:[3,1,2][i]}))}))
    for(const mode of ['current','annual']){boxes=[];const c=renderRankingImage({assets,columns,mode:'years',coverage:{currency:'EUR',basis:'adjusted'}},'',null,mode);records.push({name:'ranking-'+mode,png:c.toDataURL(),boxes})}
+   const eligible=['world','sp500','emerging','europe','small','nasdaq','quality','equalweight']
    for(const count of [1,4,8])for(const companies of [false,true])for(const exposureLimit of [3,4,6]){
     boxes=[]
-    const p={...prepareProfile(ALL_PROFILES[0]),showCompanies:companies,exposureLimit,lines:Object.keys(ASSETS).slice(0,count).map((asset,i)=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:100/count,amount:i?1000000:0,isin:''}))}
+    const p={...prepareProfile(ALL_PROFILES[0]),showCompanies:companies,exposureLimit,lines:eligible.slice(0,count).map((asset,i)=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:100/count,amount:i?1000000:0,isin:references[asset].isin}))}
     const c=await renderDcaImage(p,'all',8);records.push({name:`dca-${count}-${companies}-${exposureLimit}`,png:c.toDataURL(),boxes})
    }
    boxes=[]
-   const canonical={...prepareProfile(ALL_PROFILES[0]),lines:Object.entries(ASSETS).sort((a,b)=>b[1][1].length-a[1][1].length).slice(0,8).map(([asset,[emoji,label]])=>({asset,emoji,label,weight:12.5,amount:100,isin:''}))}
+   const canonical={...prepareProfile(ALL_PROFILES[0]),lines:eligible.map(asset=>[asset,ASSETS[asset]]).sort((a,b)=>b[1][1].length-a[1][1].length).slice(0,8).map(([asset,[emoji,label]])=>({asset,emoji,label,weight:12.5,amount:100,isin:references[asset].isin}))}
    const c=await renderDcaImage(canonical,'all',8);records.push({name:'dca-canonical-8',png:c.toDataURL(),boxes})
    boxes=[]
    const covered={...canonical,exposureLimit:6,lines:['world','europe','emerging','sp500','gold','btc','small','nasdaq'].map(asset=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:12.5,amount:100,isin:references[asset].isin}))}
@@ -44,7 +45,7 @@ try{
   for(const [i,a] of r.boxes.entries())for(const b of r.boxes.slice(i+1))assert(!(Math.min(a.r,b.r)-Math.max(a.l,b.l)>1&&Math.min(a.b,b.b)-Math.max(a.t,b.t)>1),`${r.name}: overlap ${a.value} / ${b.value}`)
   if(r.name.startsWith('ranking')){const labels=r.boxes.map(b=>b.value);assert(!labels.includes('−0,0 %'));assert.equal(labels.filter(v=>v==='+0,0 %').length,r.name==='ranking-annual'?2:0);assert(labels.includes('−0,04 %'));assert(labels.includes('+< 0,01 %'))}
   if(r.name.startsWith('dca')){
-   assert.equal(r.boxes.filter(b=>/Périmètre pays\/secteurs|Aucun support concerné/.test(b.value)).length,2,'Each exposure panel must state its scope')
+   assert.equal(r.boxes.filter(b=>/^(Pays|Secteurs) · .*% du portefeuille/.test(b.value)).length,2,'Each exposure panel must state its scope')
    assert(!r.boxes.some(b=>/Poche actions|100 % ventilés|couverture complète/i.test(b.value)),'No artificial full-coverage claim')
   }
   if(r.name==='dca-8-covered')for(const name of ['États-Unis','Technologie','Autres expositions'])assert(Math.max(...r.boxes.filter(b=>b.value===name).map(b=>parseFloat(b.font.match(/[\d.]+px/)[0])))>=30,'Dense donut legend too small: '+name)

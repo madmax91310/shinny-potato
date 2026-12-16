@@ -40,13 +40,13 @@ export default function SimpleExposure({isin}){
     <ImageOptions multiImage={multiImage} onMultiImageChange={setMultiImage} field={field} onFieldChange={setField} limit={exposureLimit} onLimitChange={setExposureLimit} showCompanies={showCompanies} onCompaniesChange={setShowCompanies}/>
     <Portfolios profile={profile} field={field} onLoad={item=>{setMultiImage(item.profile.multiImage===true);setLines(confirmLines(item.profile.lines));setExposureLimit(item.profile.exposureLimit||4);setField(item.field);setShowCompanies(item.profile.showCompanies===true);setAnalysisView(item.profile.analysisView)}}/>
    </section>
-   <ImageExport image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
+   <ImageExport analysis={analysis} image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
   </div>
     {!analysis.errors.length&&<details className="dca-note">
      <summary>Détails des données · pays {pct(exposureDisplay(analysis.countries).coverage)} · secteurs {pct(exposureDisplay(analysis.sectors).coverage)}</summary>
-     <p>Synthèse indicative des répartitions publiées. Les méthodes des sources peuvent différer ; les ETF synthétiques utilisent une exposition d’indice documentée, sans leur panier de substitution. Les donuts sont rapportés au périmètre pays/secteurs indiqué. Les supports d’épargne, fonds en euros, métaux, cryptos et supports explicitement obligataires ou monétaires restent dans l’allocation, hors de ces donuts. Les données manquantes gardent leur poids dans les donuts ; elles ne sont pas redistribuées.</p>
+     <p>Synthèse indicative des répartitions publiées. Les méthodes des sources peuvent différer. Les ETF synthétiques utilisent une exposition d’indice documentée, sans leur panier de substitution. Chaque graphique indique la part du portefeuille analysée. Les pourcentages du graphique portent sur les positions identifiées. Les supports d’épargne, fonds en euros, métaux, cryptos et supports explicitement obligataires ou monétaires restent dans l’allocation, hors de ces donuts. Un support éligible sans données valides bloque l’image de l’axe concerné. Son poids reste dans le périmètre. La couverture mesure la part documentée et ne garantit pas l’exactitude des classements.</p>
      {['countries','sectors'].map(f=>{const e=analysis[f],d=exposureDisplay(e);return <div key={f}>
       <strong>{f==='countries'?'Géographie':'Secteurs'} : {pct(d.coverage)} ventilés{e.neutralWeight>0?` · ${pct(e.neutralWeight)} hors classification`:''}{d.missing>=MIN_VISIBLE_MISSING_EXPOSURE?` · ${pct(d.missing)} non ventilés`:''}</strong>
       {d.omitted.map((o,i)=><p key={`${o.asset}-${i}`}>{o.label||o.asset} : {o.reason} ({pct(o.weight)}).</p>)}
@@ -59,10 +59,11 @@ export default function SimpleExposure({isin}){
      <summary>Tous les pays et secteurs</summary>
      {['countries','sectors'].map(f=>{const v=exposureView(analysis[f]);return <section key={f}>
       <h3>{f==='countries'?'Pays':'Secteurs'}</h3><p>{v.scope}</p>
+      {v.eligible>0&&<p>La part du périmètre inclut les données manquantes dans sa base de calcul. Le graphique, quand il est disponible, utilise la seule part identifiée et arrondit après regroupement.</p>}
       {v.eligible>0?<table><thead><tr><th>Exposition</th><th>Part du périmètre</th><th>Part du portefeuille</th></tr></thead><tbody>
        {v.rows.map(row=><tr key={row.name}><td>{row.name}</td><td>{pct(row.weight)}</td><td>{pct(row.portfolioWeight)}</td></tr>)}
-       {v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<tr><td>Non ventilé ici</td><td>{pct(v.missing)}</td><td>{pct(v.portfolioMissing)}</td></tr>}
       </tbody></table>:<p>La géographie et les secteurs ne s’appliquent pas à ces actifs.</p>}
+      {v.eligible>0&&v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<p>Écart de couverture · {pct(v.missing)} du périmètre, soit {pct(v.portfolioMissing)} du portefeuille.</p>}
       {!!v.excludedAssets.length&&<p>Hors de ce donut : {v.excludedAssets.map(r=>`${r.name} (${pct(r.weight)} du portefeuille)`).join(', ')}.</p>}
      </section>})}
     </details>}

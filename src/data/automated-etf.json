@@ -23144,6 +23144,102 @@
         "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
         "asOf": null
       }
+    },
+    "signedProof": {
+      "countries": {
+        "asOf": "2026-12-14",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "1c6b20bb3bf1b63b11de9633cf680ec05876527669b8e6a7c3ca77b16384ec7f",
+        "rows": [
+          [
+            "United States",
+            98.620418
+          ],
+          [
+            "Ireland",
+            1.014573
+          ],
+          [
+            "Netherlands",
+            0.22106
+          ],
+          [
+            "Hong Kong",
+            0.207369
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.063422
+          ]
+        ],
+        "negativeCash": [
+          -6.041e-05,
+          -0.06843266
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-14",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "1c6b20bb3bf1b63b11de9633cf680ec05876527669b8e6a7c3ca77b16384ec7f",
+        "rows": [
+          [
+            "Industrials",
+            16.923889
+          ],
+          [
+            "Financials",
+            14.661484
+          ],
+          [
+            "Information Technology",
+            13.755334
+          ],
+          [
+            "Health Care",
+            13.048533
+          ],
+          [
+            "Consumer Discretionary",
+            10.051313
+          ],
+          [
+            "Consumer Staples",
+            7.095168
+          ],
+          [
+            "Immobilier",
+            6.097992
+          ],
+          [
+            "Utilities",
+            6.069801
+          ],
+          [
+            "Materials",
+            4.625882
+          ],
+          [
+            "Communication",
+            3.991373
+          ],
+          [
+            "Energy",
+            3.704256
+          ],
+          [
+            "Non classé",
+            0.038396
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.063422
+          ]
+        ],
+        "negativeCash": [
+          -6.041e-05,
+          -0.06843266
+        ]
+      }
     }
   },
   "IE0006WW1TQ4": {
@@ -27661,7 +27757,7 @@
           "weightPct": 0.21
         },
         {
-          "name": "Pour",
+          "name": "Singapore",
           "weightPct": 0.17
         },
         {
@@ -28315,7 +28411,7 @@
           "weightPct": 4.94
         },
         {
-          "name": "Pour",
+          "name": "Singapore",
           "weightPct": 3.19
         },
         {

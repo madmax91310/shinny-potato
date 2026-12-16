@@ -33,11 +33,13 @@ try{
    const before=JSON.stringify(rows),canvas=renderIndividualDonut(allocation?'Répartition des actifs':id.includes('countries')?'Exposition géographique':'Exposition sectorielle',rows,{allocation,scope})
    if(JSON.stringify(rows)!==before)throw Error(id+': mutated input')
    const positive=rows.filter(r=>r.weight>0)
-   const percentages=draws.filter(d=>d.value.includes('%')&&!d.value.startsWith('Périmètre'))
+   if(scope&&draws.filter(d=>d.value===scope).length!==1)throw Error(id+': wrong scope')
+   const percentages=draws.filter(d=>d.value.includes('%')&&d.value!==scope)
+   if(!allocation&&percentages.filter(d=>d.value==='< 1 %'&&!d.x&&!d.y).length!==positive.filter(r=>r.weight<1).length)throw Error(id+': tiny external labels')
    if(percentages.length!==positive.length)throw Error(id+': missing percentage')
    for(const d of draws){
     if(d.left<0||d.right>canvas.width+1||d.top<0||d.bottom>canvas.height+1)throw Error(id+': clipped '+d.value)
-    if(d.value.includes('%')&&!d.value.startsWith('Périmètre')&&!(d.x&&d.y))throw Error(id+': outside percentage '+d.value)
+    if(percentages.includes(d)&&(allocation||d.value!=='< 1 %')&&!(d.x&&d.y))throw Error(id+': outside percentage '+d.value)
    }
    const overlap=(a,b)=>[a,b].every(poly=>poly.every((p,i)=>{const q=poly[(i+1)%4],axis={x:p.y-q.y,y:q.x-p.x},pa=a.map(v=>v.x*axis.x+v.y*axis.y),pb=b.map(v=>v.x*axis.x+v.y*axis.y);return Math.min(Math.max(...pa),Math.max(...pb))-Math.max(Math.min(...pa),Math.min(...pb))>2*Math.hypot(axis.x,axis.y)}))
    for(const [i,a] of draws.entries())for(const b of draws.slice(i+1))if(overlap(a.points,b.points))throw Error(id+': overlapping '+a.value+' / '+b.value)

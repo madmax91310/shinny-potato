@@ -28,7 +28,9 @@ CUSTOM_COLLECTOR = 'scripts/collect_exposure_expansion.py'
 # routes. Precision reconciliation reads only the two in-memory records.
 # Amundi book recovery reads only the same share configuration and issuer API.
 # The independent paths above are still outside acquisition.
-CUSTOM_SHA256 = '774ae398546ceaf0f0fd5768b52b6079974df5f7208943aaaa44c807f08dc47a'
+# Vanguard discovery on HTTP 403 reads only the same ISIN's sourceUrl from
+# OUTPUT, already required by qualify_refresh. No independent file is read.
+CUSTOM_SHA256 = '232a6439ea51a0e17f44f8ed1866abcf7d69930d55aabe92721858d4ba7f3371'
 
 
 def git_bytes(root, ref, path):

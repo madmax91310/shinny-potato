@@ -1,5 +1,5 @@
 import { analyzeProfile, profilePositionLimit } from './engine.js'
-import { donutData, renderDcaImage, loadDcaFont } from './image.js'
+import { imageIssue, renderCompanies, donutData, renderDcaImage, loadDcaFont } from './image.js'
 import { exposureRecords } from './records.js'
 import { holdingImageRows, renderIndividualDonut } from './image-individual.js'
 
@@ -13,6 +13,7 @@ export async function renderImageSeries(profile,field,maxPositions=profilePositi
  const pages=[]
  const append=async page=>{pages.push(await consume(page));await new Promise(resolve=>setTimeout(resolve,0))}
  for(const id of imageFields(field)){
+  if(imageIssue(analysis,id))continue
   if(['complete','both','overlap'].includes(id)){
    await append({id,label:titles[id],canvas:await renderDcaImage(profile,id==='complete'?'all':id,maxPositions)})
   }else{
@@ -22,11 +23,7 @@ export async function renderImageSeries(profile,field,maxPositions=profilePositi
   }
  }
  if(profile.showCompanies&&field!=='overlap'){
-  const source=await renderDcaImage(profile,'both',maxPositions)
-  const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=300
-  const scale=source.width/1600
-  canvas.getContext('2d').drawImage(source,0,source.height-300*scale,source.width,300*scale,0,0,1600,300)
-  source.width=source.height=1
+  const canvas=await renderCompanies(profile)
   await append({id:'companies',label:'Principales entreprises',canvas})
  }
  return pages

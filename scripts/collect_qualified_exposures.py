@@ -235,6 +235,16 @@ def main():
    except (ValueError,KeyError,TypeError)as e:report['excluded'].append({'id':r['id'],'isin':r['isin'],'error':str(e),**({'primaryAllocationChecks':r['primaryAllocationChecks']}if r.get('primaryAllocationChecks')else{})})
   report['records']=valid
   current,old=retain_existing_records(current,old)
+  # Refresh dated chart evidence separately from the native NAV tables.
+  # A changed table cannot reuse an old proof (exact rows and date required).
+  from verify_dca_signed import verify
+  for isin, fund in current.items():
+   try:
+    proof=verify({isin:fund}, now).get(isin)
+    if proof:fund['signedProof']=proof
+   except (ValueError, KeyError, TypeError, OSError) as error:
+    report.setdefault('signedEvidenceErrors', {})[isin]=str(error)
+    print(f'::warning::Signed exposure verification failed for {isin}')
   write_json_atomic(path,old)
   write_json_atomic(listing_path,listing_archive)
   write_json_atomic(ROOT/'src/data/automated-etf.json',current)

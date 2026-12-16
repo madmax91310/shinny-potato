@@ -90,10 +90,12 @@ def btce_daily(url, fetch, config, now):
         if endpoint == url:
             rows, zone = yahoo_chart(body, config, '1d')
             today = now.astimezone(ZoneInfo(zone)).date()
-            if len(rows) == 1 and rows[0][0] == today:
+            # Yahoo may date every bar while returning only null closes.
+            # These are skipped by yahoo_chart and cannot prove a session.
+            if not rows or (len(rows) == 1 and rows[0][0] == today):
                 import time
                 time.sleep(1)
-                print('BTCE.DE: current session only, retry the same daily range once')
+                print('BTCE.DE: no previous close, retry the same daily range once')
                 raise ConnectionError('No previous BTCE session')
         return body
 

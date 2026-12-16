@@ -4,9 +4,10 @@ import {createHash} from 'node:crypto'
 import {chromium} from 'playwright'
 import {staticBrowser,staticBase} from './static-browser.mjs'
 import {ALL_PROFILES} from '../src/pages/dca-profiles/data.js'
-import {prepareProfile} from '../src/pages/dca-profiles/engine.js'
+import {imageIssue} from '../src/pages/dca-profiles/image.js'
+import {prepareProfile,references,analyzeProfile} from '../src/pages/dca-profiles/engine.js'
 import {newManualLine} from '../src/pages/dca-profiles/placements.js'
-import {shortDonutName,holdingPercentage} from '../src/pages/dca-profiles/donut-layout.js'
+import {shortDonutName,holdingPercentage,individualColor,holdingColor} from '../src/pages/dca-profiles/donut-layout.js'
 const out=process.env.DCA_PNG_ARTIFACTS||'test-artifacts/dca-png-audit'
 const base=process.env.DCA_PNG_BASE_URL||staticBase
 const seed=prepareProfile(ALL_PROFILES[0])
@@ -23,6 +24,16 @@ const profiles=(process.env.DCA_PNG_SAMPLE_ONLY?[seed,...targeted]:[...ALL_PROFI
 const choices=[['Vue complète','complete'],['Répartition des actifs','allocation'],['Exposition géographique','countries'],['Exposition sectorielle','sectors']]
 const squash=s=>s.replace(/\s/g,'')
 await mkdir(out,{recursive:true})
+// Use transformed glyph rectangles. Axis-aligned bounds falsely intersect
+// when two small labels follow different radii.
+function overlap(a,b){
+ return [a,b].every(box=>[box[1],box[2]].every(p=>{
+  const dx=p.x-box[0].x,dy=p.y-box[0].y
+  const project=q=>q.x*dx+q.y*dy
+  const u=a.map(project),v=b.map(project)
+  return Math.min(Math.max(...u),Math.max(...v))-Math.max(Math.min(...u),Math.min(...v))>2*Math.hypot(dx,dy)
+ }))
+}
 const results=[]
 for(const width of [1440,390]){
  let browser,page
@@ -39,7 +50,7 @@ for(const width of [1440,390]){
   proto.beginPath=function(...a){paths.set(this,[]);return begin.apply(this,a)}
   proto.arc=function(...a){paths.get(this)?.push(a);return arc.apply(this,a)}
   proto.fill=function(...a){const arcs=paths.get(this)||[];if(arcs.length===2&&arcs[0][2]>=100)rec(this).slices.push({color:this.fillStyle,weight:(arcs[0][4]-arcs[0][3])*100/(2*Math.PI)});return fill.apply(this,a)}
-  proto.fillText=function(value,x,y,...a){const m=this.measureText(value),t=this.getTransform();const points=[[x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent],[x+m.actualBoundingBoxRight,y-m.actualBoundingBoxAscent],[x-m.actualBoundingBoxLeft,y+m.actualBoundingBoxDescent],[x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent]].map(([x,y])=>({x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f}));rec(this).texts.push({value:String(value),font:this.font,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))});return fillText.call(this,value,x,y,...a)}
+  proto.fillText=function(value,x,y,...a){const m=this.measureText(value),t=this.getTransform();const points=[[x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent],[x+m.actualBoundingBoxRight,y-m.actualBoundingBoxAscent],[x-m.actualBoundingBoxLeft,y+m.actualBoundingBoxDescent],[x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent]].map(([x,y])=>({x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f}));rec(this).texts.push({points,value:String(value),font:this.font,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))});return fillText.call(this,value,x,y,...a)}
   HTMLCanvasElement.prototype.toBlob=function(callback,...a){const r=records.get(this)||{texts:[],slices:[]};return toBlob.call(this,b=>{if(b)blobs.set(b,{...r,width:this.width,height:this.height});callback(b)},...a)}
   URL.createObjectURL=function(b){const u=url.call(this,b);if(blobs.has(b))window.pngAudit[u]=blobs.get(b);return u}
  })
@@ -58,12 +69,23 @@ for(const width of [1440,390]){
     await page.goto(base+'le-dca-de?mode=dca')
    }
    const preview=page.getByRole('region',{name:'Image des expositions',exact:true}).filter({visible:true})
-   await preview.locator('nav').waitFor({timeout:90000})
+   await preview.locator('img').waitFor({timeout:90000})
+   const neutral=profile.lines.every(l=>l.manual||references[l.asset]?.outsideClassification)
+   if(neutral){
+    assert.equal(await preview.locator('nav').count(),0)
+    assert.equal(await preview.getByText(/Aucun support éligible/).count(),2)
+   }else await preview.locator('nav').waitFor({timeout:90000})
    const actual=await page.evaluate(()=>JSON.parse(localStorage.getItem('el-dca-draft-v1')).profile)
    assert.equal(actual.name,profile.name,'The requested profile must actually be restored')
    const audits={}
+   const analysis=analyzeProfile(actual)
+   const allowed=choices.filter(([,id])=>!imageIssue(analysis,id))
+   assert(allowed.some(([,id])=>id==='allocation'))
    for(const [label,id] of choices){
-    await preview.getByRole('button',{name:label,exact:true}).click()
+    if(imageIssue(analysis,id))assert.equal(await preview.getByRole('button',{name:label,exact:true}).count(),0)
+   }
+   for(const [label,id] of allowed){
+    if(!neutral)await preview.getByRole('button',{name:label,exact:true}).click()
     const image=preview.locator('img');await image.evaluate(img=>img.decode())
     const state=await image.evaluate(async img=>({audit:window.pngAudit[img.src],sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await(await fetch(img.src)).arrayBuffer()))).map(b=>b.toString(16).padStart(2,'0')).join('')}))
     assert(state.audit,`${profile.id}/${id}: export audit missing`)
@@ -79,7 +101,7 @@ for(const width of [1440,390]){
     assert.deepEqual(size,[state.audit.width,state.audit.height])
     const a=state.audit,text=squash(a.texts.map(t=>t.value).join(' '))
     for(const t of a.texts){assert(t.left>=-1&&t.right<=a.width+1&&t.top>=-1&&t.bottom<=a.height+1,`${profile.id}/${id}: clipped ${t.value}`)}
-    for(let i=0;i<a.texts.length;i++)for(const b of a.texts.slice(i+1)){const t=a.texts[i];assert(!(Math.min(t.right,b.right)-Math.max(t.left,b.left)>2&&Math.min(t.bottom,b.bottom)-Math.max(t.top,b.top)>2),`${profile.id}/${id}: overlap ${t.value} / ${b.value}`)}
+    for(let i=0;i<a.texts.length;i++)for(const b of a.texts.slice(i+1)){const t=a.texts[i];assert(!overlap(t.points,b.points),`${profile.id}/${id}: overlap ${t.value} / ${b.value}`)}
     assert(!text.includes('dupatrimoine'));assert(!text.includes('autrespositions'))
     if(['complete','allocation'].includes(id)){
      const held=actual.lines.filter(l=>l.weight>0).sort((a,b)=>b.weight-a.weight)
@@ -90,12 +112,22 @@ for(const width of [1440,390]){
     results.push({profile:profile.id,width,image:id,filename,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),size})
     if(width===390&&(targeted.some(p=>p.id===profile.id)||['julien','debate-jeanbaptiste'].includes(profile.id)))await viewer.screenshot({path:`${out}/opened-${profile.id}-${id}-390.png`,fullPage:true})
    }
-   const sort=slices=>slices.map(s=>({color:s.color,weight:Math.round(s.weight*10)/10})).sort((a,b)=>a.color.localeCompare(b.color)||a.weight-b.weight)
-   const global=sort(audits.complete),individual=sort(audits.allocation)
-   assert.deepEqual(global.map(s=>s.color),individual.map(s=>s.color),'Holding colours differ between global and individual')
-   for(let i=0;i<global.length;i++)assert(Math.abs(global[i].weight-individual[i].weight)<.2,'Holding geometry differs')
+   const weights=actual.lines.filter(l=>l.weight>0).map(l=>l.weight).sort((a,b)=>b-a)
+   for(const [id,slices] of Object.entries(audits)){
+    const palette=id==='allocation'?individualColor:holdingColor
+    const colors=await page.evaluate(colors=>{
+     const ctx=document.createElement('canvas').getContext('2d')
+     return colors.map(color=>{ctx.fillStyle=color;return ctx.fillStyle})
+    },weights.map((_,i)=>palette(i)))
+    assert.equal(slices.length,weights.length)
+    slices.sort((a,b)=>colors.indexOf(a.color)-colors.indexOf(b.color))
+    for(const [i,slice] of slices.entries()){
+     assert.equal(slice.color,colors[i],id+' palette '+i)
+     assert(Math.abs(slice.weight-weights[i])<.000001,id+' holding geometry '+i)
+    }
+   }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-   console.log(`${width}: ${profile.id}: 4 PNG saved, reopened and checked`)
+   console.log(`${width}: ${profile.id}: ${allowed.length} PNG saved, reopened and checked`)
   }
   if(profiles.at(-1)?.id==='mixed'){
   // Rapid real edits: the old image disappears, then each new export contains the new identity and data.

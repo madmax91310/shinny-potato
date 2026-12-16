@@ -35,6 +35,9 @@ try{
   }
   for(const count of [51,200,1000,20001]){
    const lines=Array.from({length:count},(_,i)=>newManualLine({label:`Placement ${i}`,category:'Fonds en euros',weight:100/count,amount:1}))
+   const {references}=await import(root+'records.js')
+   // Keep one eligible position for the complete and flow rendering stress test.
+   lines[0]={asset:'world',isin:references.world.isin,label:'Placement 0',weight:100/count,amount:1}
    const profile={id:'subscriber:render',mode:'participant',name:'Test',scope:'Portefeuille investi',lines,showCompanies:true}
    const original=JSON.stringify(profile),drawn=new Map(),fill=CanvasRenderingContext2D.prototype.fillText
    CanvasRenderingContext2D.prototype.fillText=function(value,...args){
