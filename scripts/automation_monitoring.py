@@ -109,6 +109,24 @@ def financial_windows(context, current, previous):
     return incidents, proofs
 
 
+def field_failure_context(base, failure):
+    """A later partial run can leave a different field's failure active."""
+    result = {**base, **failure}
+    url = failure.get('runUrl')
+    match = re.fullmatch(r'https://github\.com/[^/?#]+/[^/?#]+/actions/runs/([1-9][0-9]*)', url) if isinstance(url, str) else None
+    linked = int(match[1]) if match else None
+    run = failure.get('runId', linked)
+    if type(run) is not int or run <= 0 or (linked and run != linked):
+        run = None
+    attempt = failure.get('attempt')
+    result.update(runUrl=url, runId=run,
+                  attempt=attempt if run and type(attempt) is int and attempt > 0 else None,
+                  attemptedDataIds=failure.get('attemptedDataIds', []),
+                  completedAt=failure.get('completedAt'),
+                  sourcePhaseCompletedAt=failure.get('sourcePhaseCompletedAt'))
+    return result
+
+
 def evaluate_monitoring(state, context, registry, now, radar=None):
     if context.get('schemaVersion') != 1 or not isinstance(context.get('alerts'), list) or not isinstance(context.get('entities'), list):
         raise ValueError('Calendrier de surveillance incomplet')
@@ -175,7 +193,7 @@ def evaluate_monitoring(state, context, registry, now, radar=None):
         for identifier, failure in row.get('proofFailures', {}).items():
             add('collection:'+workflow+':'+identifier, {**base, **failure, 'proofId':identifier, 'kind':'monitoring', 'field':'Preuve de collecte / tentative', 'lastSuccessAt':None})
         for filename, warning in row.get('reportQualifications', {}).items():
-            add('scope:' + workflow + ':' + filename, {**base, **warning, 'kind': 'qualification', 'field': 'Complétude du périmètre tenté', 'cause': warning['cause'] + ' Rapport : ' + filename})
+            add('scope:' + workflow + ':' + filename, {**field_failure_context(base, warning), 'kind': 'qualification', 'field': 'Complétude du périmètre tenté', 'cause': warning['cause'] + ' Rapport : ' + filename})
         completed = timestamp(row.get('completedAt'))
         if config.get('automatic') is False:
             pass  # An intentionally manual producer has no heartbeat deadline.
@@ -199,7 +217,7 @@ def evaluate_monitoring(state, context, registry, now, radar=None):
             # the previous value is kept and a person must compare old and new text.
             review = any(marker in str(failure.get('cause', '')) for marker in SOURCE_CHANGE_MARKERS)
             phase_kind={'reporting':'monitoring','validation':'checks','qualification':'qualification'}.get(failure.get('phase'))
-            add(f'collection:{workflow}:{identifier}', {**base, **failure, **details, 'tools': details['tools'], 'kind': phase_kind or ('review' if review else 'anomaly' if 'Suspicious' in str(failure.get('cause', '')) else 'collection'),
+            add(f'collection:{workflow}:{identifier}', {**field_failure_context(base, failure), **details, 'tools': details['tools'], 'kind': phase_kind or ('review' if review else 'anomaly' if 'Suspicious' in str(failure.get('cause', '')) else 'collection'),
                 'lastSuccessAt': failure.get('lastSuccessAt') if 'lastSuccessAt' in failure else row.get('sourceChecks', {}).get(identifier, {}).get('checkedAt'),
                 **({'kind':'qualification','originalKind':'collection','cause':failure.get('unverifiedReason','Reprise déclarée sans date de contrôle source qualifiée ; résolution non démontrée.')+' Erreur antérieure : '+failure.get('cause','')}if failure.get('unverifiedRecovery')else{}),
                 'field': failure.get('field') or ('Composition' if identifier.endswith('-composition') else 'Performances' if identifier.endswith('-returns') else 'Champs du collecteur'),

@@ -82,6 +82,7 @@ class EventCatchupTests(unittest.TestCase):
   self.assertEqual((row['runId'],row['attempt'],row['status']),(16,2,'success'))
   self.assertEqual(row['dataFailures']['economic:missing-16:1']['runUrl'],run(16)['html_url'])
   self.assertTrue(row['dataFailures']['economic:missing-15:1']['historicalDiscovery'])
+  self.assertEqual([(v['runId'], v['attempt']) for v in (row['dataFailures']['economic:missing-15:1'], row['dataFailures']['economic:missing-16:1'])], [(15,1),(16,1)])
 
  def state(self):
   return {'schemaVersion':1,'workflows':{
