@@ -40,7 +40,7 @@ try {
   assert.equal(await tweet.inputValue(),text)
   const key={tr:'minimum',xtb:'threshold',fortuneo:'threshold',saxo:'minimum',caidf:'small',bd:'fee0',ibkr:'fixedMinimum',bourso:'minimum'}[id]
   const price=BROKER_TARIFFS[id].values[key].toLocaleString('fr-FR').replaceAll('\u202f',' ')
-  assert((await tweet.inputValue()).split('🇫🇷 ')[1].split('\n')[1].includes(price))
+  assert((await tweet.inputValue()).split('🇫🇷 ')[1].split('\n\n')[2].includes(price))
   assert.equal(await page.locator('.bc-scope .workspace-actions button').first().isDisabled(),blocks.length>0)
   assert(await page.locator('.bc-resume').filter({hasText:brokerTariffCopy(id).resume}).count())
  }

@@ -29,6 +29,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { brokerIdentities } from '../src/pages/broker-comparator/identities.js';
 import { scanReviewDates } from './lib/source-review-dates.mjs';
 import { LEXICON_SOURCES } from './lexicon-sources.mjs';
 
@@ -68,7 +69,8 @@ const TOOLS = [
     key: "courtiers",
     label: "Comparatif courtiers",
     file: "src/pages/broker-comparator/data.js",
-    entryRegex: /id:\s*"([a-z0-9]+)",\s*nom:\s*"([^"]+)"/,
+    entryRegex: /\.\.\.brokerIdentities\.(\w+),/,
+    names: brokerIdentities,
   },
   {
     key: "lexique",
@@ -113,7 +115,7 @@ function scanTool(tool) {
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(tool.entryRegex);
     if (!m) continue;
-    let name = m[2] || m[1];
+    let name = tool.names?.[m[1]]?.nom || m[2] || m[1];
     if (tool.lookAheadId) {
       for (let j = i; j < Math.min(i + 4, lines.length); j++) {
         const idm = lines[j].match(tool.lookAheadId);

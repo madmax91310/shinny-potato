@@ -3,6 +3,7 @@ import { calendarRate } from '../src/data/calendar-fx.js';
 import { lastCompleteYear as lastClosedCalendarYear } from '../src/data/annual-window.js';
 import { computeBrut, computePoste, fmtEUR as fmtPowerEUR } from '../src/pages/purchasing-power/lib.js';
 import { PRICE_OBSERVATION } from '../src/data/purchasing-power.js';
+import { brokerDuel } from '../src/pages/broker-comparator/duelText.js';
 import { BROKERS as COMPARISON_BROKERS, DUELS as BROKER_DUELS, buildTweet as buildBrokerPost } from '../src/pages/broker-comparator/data.js';
 import { buildReview, reviewCalendar } from '../src/pages/data-review/lib.js';
 import { groupReviews } from '../src/pages/data-review/groups.js';
@@ -621,6 +622,37 @@ async function testBrokerComparator(page) {
     await page.waitForFunction(expected => document.querySelector('.bc-tweet-textarea')?.value === expected, expected);
     valid &&= (await page.locator('.bc-evidence-broker').count()) === 2;
   }
+  if (process.argv.includes('--broker')) {
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(BASE).origin })
+    for (const width of [390,1366]) {
+      await page.setViewportSize({width,height:844})
+      for (const ids of BROKER_DUELS.flatMap(({a,b}) => [[a,b],[b,a]])) {
+        const selected = page.locator('.bc-broker-select input:checked')
+        while (await selected.count()) await selected.first().uncheck()
+        for (const id of ids) await page.locator('#chk-'+id).check()
+        const views = page.locator('.bc-scope .workspace-view-switch')
+        if (width === 390) await views.getByText('Aperçu',{exact:true}).click()
+        const preview = await page.locator('.bc-tweet-textarea').inputValue()
+        const copy = page.getByRole('button',{name:'Copier le tweet',exact:true})
+        valid &&= preview === buildBrokerPost(ids)
+        const blocked = brokerDuel(ids).blocks.length > 0
+        valid &&= await copy.isDisabled() === blocked
+        if (!blocked) {
+          await copy.click()
+          if (await page.evaluate(() => navigator.clipboard.readText()) !== preview) throw new Error('Copie différente de l’aperçu : '+ids.join('/')+' à '+width+' px')
+          const edited = preview + '\n\nVotre expérience ?'
+          await page.locator('.bc-tweet-textarea').fill(edited)
+          await page.getByRole('button',{name:'Copier le tweet',exact:true}).click()
+          if (await page.evaluate(() => navigator.clipboard.readText()) !== edited) throw new Error('Modification perdue')
+          console.log('Copie conforme avant et après édition',ids.join('/'),width+' px',preview.length+' caractères')
+        }
+        if (width === 390) {
+          await views.getByText('Réglages',{exact:true}).click()
+        }
+        valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+      }
+    }
+  }
   await page.locator('.bc-duel-chip').filter({ hasText: 'XTB vs SX' }).click();
   const post = await page.locator('.bc-tweet-textarea').inputValue();
   valid &&= post === buildBrokerPost(['xtb', 'saxo'])
@@ -635,7 +667,7 @@ async function testBrokerComparator(page) {
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true, value: { writeText: async text => { window.__brokerCopied = text; } },
   }));
-  const edited = post.replace('Vous êtes chez', 'Avez-vous un compte chez');
+  const edited = post.replace('Vous êtes plutôt', 'Avez-vous un compte chez');
   await page.locator('.bc-tweet-textarea').fill(edited);
   await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
   valid &&= await page.evaluate(expected => window.__brokerCopied === expected, edited);
@@ -644,6 +676,15 @@ async function testBrokerComparator(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   await page.setViewportSize({ width: 1280, height: 720 });
+  if (process.argv.includes('--broker')) {
+    // Une horloge avancée ne modifie ni les données publiées ni la machine.
+    await page.clock.setFixedTime(new Date(Date.now()+9*86400000))
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await page.locator('.bc-select-warning[role=alert]').waitFor()
+    valid &&= await page.getByRole('button',{name:'Copier le tweet',exact:true}).isDisabled()
+    const [png] = await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Télécharger l’image PNG'}).click()])
+    valid &&= png.suggestedFilename().endsWith('.png')
+  }
   record('Comparatif courtiers', valid, '28 duels : texte long, réserves, sources, copie après modification et image PNG');
 }
 

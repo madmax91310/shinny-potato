@@ -4,7 +4,7 @@ import snapshot from '../../data/automated-broker-tariffs.json' with { type: 'js
 import { PARTIAL_PUBLICATION_SCOPE, profileReservation } from './publicationScope.js'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
-import { useState, Fragment } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import { BROKERS, ROWS, DUELS, MAX_SELECT, byId, rankRow, buildTweet, documentedForAll } from './data'
 import { BROKER_EVIDENCE, EVIDENCE_FIELDS, OFFICIAL_SOURCES, SECONDARY_SOURCES } from './evidence'
 import { tariffDates } from './lib'
@@ -222,8 +222,19 @@ export default function App() {
   const [selected, setSelected] = useState(['tr', 'bourso'])
   const [edit, setEdit] = useState(null)
   const [copied, setCopied] = useState(false)
-  const { text, blocks, checks } = brokerDuel(selected)
-  const tweet = edit ?? (selected.length === 2 ? text : buildTweet(selected))
+  const { text, blocks, checks, coverage } = brokerDuel(selected)
+  const [, refresh] = useState(0)
+  useEffect(() => {
+    const update = () => refresh(version => version + 1)
+    const timer = setInterval(update, 60000)
+    window.addEventListener('focus',update)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus',update)
+    }
+  }, [])
+  const staleEdit = edit && edit.source !== text
+  const tweet = edit?.value ?? (selected.length === 2 ? text : buildTweet(selected))
 
   function selectDuel(d) {
     setEdit(null)
@@ -242,7 +253,12 @@ export default function App() {
   }
 
   async function copyTweet() {
-    if (brokerDuel(selected).blocks.length || !tweet.trim()) return
+    const current = brokerDuel(selected)
+    if (current.text !== text) {
+      refresh(version => version + 1)
+      return
+    }
+    if (current.blocks.length || staleEdit || !tweet.trim()) return
     try {
       await copyPublicationText(tweet)
     } catch {
@@ -264,8 +280,15 @@ export default function App() {
 
       <ToolWorkspace imageContent={<BrokerVersusCard selected={selected} />} actions={<>
         <PublicationChecks checks={checks?.filter(check => check.blocked || tweet.includes(check.line))} />
-        <Button disabled={blocks.length > 0 || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button></>}>
+        <Button disabled={blocks.length > 0 || !!staleEdit || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button></>}>
       <section className="tool-settings">
+      {coverage && <details className="bc-panel">
+        <summary>Contrôle du texte · {coverage.filter(c=>c.missing.length<2).length}/11 rubriques affichées · {coverage.filter(c=>!c.missing.length).length}/11 bilatérales</summary>
+        {coverage.map(({field,label,missing,reasons})=><p key={field}>
+          <strong>{label}</strong> {missing.length===2 && ' — rubrique absente'}
+          {missing.length ? missing.map(id=><span key={id}><br/>{byId(id).code} — {reasons[id]}</span>) : ' · deux côtés renseignés'}
+        </p>)}
+      </details>}
       <div className="bc-panel">
         <h2>Prochain duel de la série</h2>
         <p className="bc-hint">Les duels déjà publiés restent cliquables si tu veux régénérer un visuel.</p>
@@ -336,8 +359,9 @@ export default function App() {
       <div className="bc-panel">
         <h2>Post X (format duel)</h2>
         <p className="bc-hint">
-          Les deux lignes suivent l’ordre des courtiers. Seules les rubriques documentées des deux côtés sont comparées.
+          Les pastilles suivent l’ordre de sélection. Une condition affichée pour un seul courtier ne permet pas de conclure pour l’autre.
         </p>
+        {staleEdit && <p role="alert">Les conditions ont changé. Votre brouillon est conservé et sa copie est bloquée. <Button onClick={() => setEdit(null)}>Recharger le texte à jour</Button></p>}
         {selected.length === 2 && blocks.length > 0 && <p role="alert" className="bc-select-warning">Brouillon · copie bloquée. {blocks.join(' · ')}</p>}
         <textarea
           className="bc-tweet-textarea"
@@ -345,7 +369,7 @@ export default function App() {
           value={tweet}
           onChange={(e) => {
             setCopied(false)
-            setEdit(e.target.value)
+            setEdit({value:e.target.value,source:edit?.source ?? text})
           }}
         />
         <div className="bc-tweet-actions">

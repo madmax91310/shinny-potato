@@ -8,6 +8,8 @@ import json
 import pathlib
 import re
 import urllib.parse
+import urllib.error
+from threading import Lock
 from bs4 import BeautifulSoup
 from issuer_documents import download, pdf_text
 from collect_regulatory_data import unique
@@ -20,8 +22,8 @@ SOURCES = {'bourso': 'https://www.boursobank.com/content/brochure_tarifaire/bour
 from broker_tariff_extensions import SOURCES as EXTENDED_SOURCES, SUPPLEMENT_SOURCES, parse as parse_extended, parse_supplement, base_supplements
 SOURCES.update(EXTENDED_SOURCES)
 MONTHS = {'janvier':1,'février':2,'mars':3,'avril':4,'mai':5,'juin':6,'juillet':7,'août':8,'septembre':9,'octobre':10,'novembre':11,'décembre':12}
-def parse(name, content, today, previous=None):
- if name in EXTENDED_SOURCES: return parse_extended(name,content,today,previous)
+def parse(name, content, today, previous=None, *, field_errors=None):
+ if name in EXTENDED_SOURCES: return parse_extended(name,content,today,previous,field_errors=field_errors)
  # Preserve column alignment. Only the labelled tariff table is eligible.
  if name == 'bourso':
   date = re.search(r'Tarifs applicables au (\d{1,2}) (\w+) (\d{4})',content)
@@ -60,6 +62,39 @@ def parse(name, content, today, previous=None):
  return {'values':values,'asOf':published,'checkedAt':today,'sourceUrl':SOURCES[name], 'scope':scope,
   'page': next(i for i,p in enumerate(content.split('\f'),1) if ('Courtage Actions Euronext (Paris, Amsterdam, Bruxelles) et Horaires Etendus' if name == 'bourso' else 'TARIFS DE COURTAGE BOURSE') in p),
   'method':'Tableau de courtage de la brochure officielle ; forfait et marché exacts', 'sha256':hashlib.sha256(content.encode()).hexdigest()}
+# Only cache public bytes with an origin validator within the same process/day.
+# An error never serves a stale copy. A 304 still goes through every parser.
+_public_bytes = {}
+_cache_lock = Lock()
+
+
+def conditional_document(url, validator):
+ day=dt.datetime.now(dt.timezone.utc).date()
+ with _cache_lock:
+  previous=_public_bytes.get(url)
+ headers={'Cache-Control':'no-cache'}
+ if previous and previous[0]==day:
+  headers.update(previous[1])
+ try:
+  raw,meta=download(url,headers=headers,url_validator=validator,return_metadata=True)
+ except urllib.error.HTTPError as error:
+  if (error.code!=304 or not previous or previous[0]!=day or error.geturl()!=url
+      or (validator and not validator(url))):
+   raise
+  return previous[2],url
+ if isinstance(meta,str):return raw,meta
+ actual=meta['url']
+ validators={target:meta['headers'][source] for source,target in
+             [('ETag','If-None-Match'),('Last-Modified','If-Modified-Since')]
+             if meta['headers'].get(source)}
+ with _cache_lock:
+  _public_bytes.pop(url,None)
+  if actual==url and validators and len(raw)<=2_000_000:
+   if len(_public_bytes)>=16:_public_bytes.pop(next(iter(_public_bytes)))
+   _public_bytes[url]=(day,validators,raw)
+ return raw,actual
+
+
 def fetch_content(url):
  from broker_public_faq import PREFIX, read_answer
  from broker_profile_discovery import POLICIES,allowed
@@ -81,7 +116,9 @@ def fetch_content(url):
   validator=lambda target:same_article(url,target)
  if url==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]:
   validator=lambda target:target==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]
- raw,actual_url=download(url,url_validator=validator,return_source=True)
+ raw,actual_url=conditional_document(url,validator)
+ if not raw.strip() or re.search(br'<title[^>]*>[^<]*(?:access denied|forbidden|service unavailable|error (?:4|5)\d\d)',raw[:65536],re.I):
+  raise ValueError('Réponse vide ou page d’erreur HTTP 200')
  if tr_article:validate_article(url,actual_url,raw.decode('utf-8'))
  # WordPress download pages expose a rotating, public link to the real PDF.
  if 'groupe.boursedirect.fr/download/' in url and not raw.startswith(b'%PDF'):
@@ -132,7 +169,8 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
   return documents[url]
  for name,url in SOURCES.items():
   try:
-   content=fetch_once(url);observation=parse(name,content,today,baseline['brokers'].get(name))
+   field_errors={}
+   content=fetch_once(url);observation=parse(name,content,today,baseline['brokers'].get(name),field_errors=field_errors)
    observation['sourceUrl']=content.source_url
    observation['discoveryUrl']=content.discovery_url
    for field in observation.get('fields',{}).values():
@@ -141,11 +179,16 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    previous_fields=baseline['brokers'].get(name,{}).get('fields',{})
    observation['fields']={**previous_fields,**observation.get('fields',{})}
    observation['profile']=baseline['brokers'].get(name,{}).get('profile',{})
+   for field,reason in field_errors.items():
+    failures[name+':fields:'+field]=reason
+    if field in observation['fields']:
+     observation['fields'][field]={**observation['fields'][field],'suspended':reason}
    if name in ('bourso','fortuneo'):
     try:observation['fields'].update(base_supplements(name,content,observation))
     except Exception as exc:failures[name+':extras']=str(exc)
-   if 'duel' in baseline['brokers'].get(name,{}):
-    observation['duel']=baseline['brokers'][name]['duel']
+   for group in ('duel','facts'):
+    if group in baseline['brokers'].get(name,{}):
+     observation[group]=baseline['brokers'][name][group]
    baseline['brokers'][name]=observation;validated.append(name)
   except Exception as exc:
    selected=getattr(documents.get(url),'source_url',url)
@@ -161,7 +204,11 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    if observation.get('publicationMonth') and previous.get('publicationMonth') and observation['publicationMonth']<previous['publicationMonth']:
     raise ValueError('Régression du mois de publication du contrat')
    baseline['brokers'][broker].setdefault('fields',{})[field]=observation
-  except Exception as exc:failures[key]=str(exc)
+  except Exception as exc:
+   failures[key]=str(exc)
+   if field=='offerAmundi' and isinstance(exc,ValueError) and not isinstance(documents.get(url),Exception):
+    old=baseline['brokers'].get(broker,{}).get('fields',{}).get(field)
+    if old:old['suspended']=str(exc)[:280]
  from broker_profiles import collect_profiles
  profile_failures,profile_count=collect_profiles(baseline,today,fetch_once)
  failures.update(profile_failures)
@@ -169,13 +216,21 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
  if duels:
   from broker_tariff_duels import renew
   issues=renew(baseline['brokers'],today,fetch_once,SOURCES,validated)
+  from broker_tariff_facts import renew_facts
+  issues.update(renew_facts(baseline['brokers'],today,fetch_once,SOURCES,validated))
+  from broker_tariff_clauses import renew_clauses
+  issues.update(renew_clauses(baseline['brokers'],today,fetch_once,SOURCES,validated))
   baseline['duelFailures']=issues
+  grouped={}
   for key,reason in issues.items():
-   print(f'::warning title=Comparatif courtiers — {key}::{reason}')
+   grouped.setdefault((key.split('.')[0],reason),[]).append(key)
+  for (_,reason),keys in grouped.items():
+   print(f'::warning title=Comparatif courtiers — {", ".join(keys)}::{reason}')
   for name,broker in baseline['brokers'].items():
-   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{})}
+   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{}),**broker.get('facts',{})}
    if name=='tr':records['directPrice']=broker.get('fields',{}).get('directPrice',{})
    for key,proof in records.items():
+    if name+'.'+key in issues:continue
     checked=proof.get('checkedAt')
     if not checked or (dt.date.fromisoformat(today)-dt.date.fromisoformat(checked)).days>=5:
      print(f'::warning title=Comparatif courtiers — {name}.{key}::Dernier contrôle {checked}, limite 7 jours. Vérifier la source et relancer la collecte.')

@@ -1,0 +1,382 @@
+{
+  "xtb": {
+    "peaMarket": {
+      "scope": "PEA · actions et ETF européens, enveloppe et seuil mensuel",
+      "clause": "Ouvrez un PEA chez XTB et investissez dans plus de 1 600 actions et 280 ETF européens avec 0 % de commission jusqu'à 100 000 € investis par mois. Frais d'ouverture, de tenue de compte et d'inactivité offerts.",
+      "covers": [
+        "compte.tenue",
+        "ETF.sélection",
+        "ETF.enveloppe",
+        "ETF.bornes",
+        "ETF.fréquence",
+        "ETF.mécanisme",
+        "ETF.exécution"
+      ],
+      "values": {
+        "threshold": 100000,
+        "fee": 0
+      },
+      "url": "https://www.xtb.com/fr/pea"
+    },
+    "peaOpening": {
+      "scope": "PEA · souscription individuelle en France",
+      "clause": "majeur, résident fiscal français et ne pas détenir d'autre PEA.",
+      "covers": [
+        "enveloppes.ouverturePEA"
+      ],
+      "values": {},
+      "url": "https://www.xtb.com/fr/pea"
+    },
+    "cashMarket": {
+      "scope": "OMI · tous comptes, exemption du minimum sur PEA uniquement",
+      "clause": "Commissions pour les transactions sur les instruments des marchés organisés (Actions, ETF) 1) Frais de conversion de devises 2)4) Tarif valable jusqu'à atteindre un chiffre d'affaires Tarif valable pour toute transaction après dépassement de 100 000 EUR de 100 000 EUR dans un délai d'un mois calendaire de turnover cumulé pour tous les comptes enregistrés au cours d'un sur tous les comptes enregistrés mois calendaire 3)4) 0%, minimum 0 EUR 0.2%, minimum 10 EUR, minimum 0 EUR5) 0,5%",
+      "covers": [
+        "france.CTO",
+        "france.minimumCourtage",
+        "ETF.achat",
+        "ETF.exclusions"
+      ],
+      "values": {
+        "threshold": 100000,
+        "rate": 0.2,
+        "minimum": 10
+      }
+    },
+    "conversion": {
+      "scope": "OMI · change à l’exécution",
+      "clause": "Toutes les conversions de devises liées aux transactions et aux opérations sur titres sur les OMI sont soumises à une majoration de 0,5 % en plus du taux de change tel que défini dans les conditions générales. Elle est prélevée sur le compte du client au moment de l'exécution de la transaction ou à la date de règlement de l'opération sur titres.",
+      "covers": [
+        "change.calendrier"
+      ],
+      "values": {}
+    },
+    "germanOrder": {
+      "scope": "OMI Allemagne · exemple du minimum après franchissement du seuil mensuel",
+      "clause": "transaction (achat d'actions cotées en Allemagne) est de 7.500 EUR. La commission facturée dans ce cas sera égale au montant minimum de 10 EUR",
+      "covers": [
+        "europe.pays",
+        "europe.minimum"
+      ],
+      "values": {}
+    }
+  },
+  "caidf": {
+    "foreign": {
+      "scope": "CTO en ligne · ordre étranger, hors intermédiaire et marché, place à vérifier avant ordre",
+      "clause": "Ordre de bourse Etrangère Frais de courtage hors frais d'intermédiaire, frais de marché prélevés en sus et variables selon le lieu d'exécution de l'ordre (4). PAR INTERNET - COMPTES TITRES - PEA ORDINAIRE - PEA PME - PER INDIVIDUEL TITRES (GESTION LIBRE) Si abonné Invest Store Initial 0,50 % du montant de l'ordre avec un minimum de Si abonné Invest Store Intégral 20€",
+      "covers": [
+        "usa.formule",
+        "usa.minimumCourtage",
+        "usa.devise",
+        "usa.fraisÉtrangers"
+      ],
+      "values": {
+        "rate": 0.5,
+        "minimum": 20
+      }
+    },
+    "transferCto": {
+      "scope": "Hors Crédit Agricole · compte-titres ou PEA",
+      "clause": "Transfert Frais de transfert total ou partiel hors Crédit Agricole de compte-titres ou de 15€/ligne ⭢ PEA (10) Maximum de perception (par compte) 150€",
+      "covers": [
+        "transfert.CTO",
+        "transfert.ligneCTO",
+        "transfert.plafondCTO"
+      ],
+      "values": {
+        "perLine": 15,
+        "limit": 150
+      }
+    },
+    "peaOpening": {
+      "scope": "Ouverture PEA caisse Île-de-France, premier versement",
+      "clause": "Éligibilité Toute personne majeure fiscalement domiciliée en France. Montant à l’ouverture & Plafond Montant minimum à l’ouverture 15 €",
+      "covers": [
+        "enveloppes.ouverturePEA"
+      ],
+      "values": {},
+      "copies": 2,
+      "url": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/plan-d-epargne-en-actions.html"
+    },
+    "foreignCurrency": {
+      "scope": "Convention CTO Île-de-France · débit achat, crédit vente au moment de l’opération",
+      "clause": "Des opérations peuvent être réalisées dans une devise autre que l'euro. Dans ce cas, votre compte espèces associé à votre CTO est débité (en cas d’achat de titres financiers) ou crédité (en cas de vente de titres financiers) du montant en euros correspondant. Des frais peuvent s’appliquer. Ce montant en euros est calculé en appliquant le taux de change que nous pratiquons au moment de l'opération pour la devise concernée.",
+      "covers": [
+        "change.référence",
+        "change.calendrier",
+        "change.sens"
+      ],
+      "values": {},
+      "url": "https://www.credit-agricole.fr/content/dam/assetsca/cr882/npc/documents/fip-et-cgl/66289.1789655190953.CGL_CTO_PDF.pdf"
+    },
+    "regular": {
+      "scope": "Plan d’épargne boursière · versements réguliers automatiques en fonds",
+      "clause": "automatiquement investir, à partir de 45 € minimum par mois Vous fixez la périodicité de ces versements : mensuelle, trimestrielle, semestrielle ou annuelle Vous choisissez de 1 à 3 fonds sur le(s)quel(s) investir simultanément",
+      "covers": [
+        "DCA.virement"
+      ],
+      "values": {},
+      "url": "https://www.credit-agricole.fr/particulier/epargne/bourse/plan-d-epargne-boursiere.html"
+    },
+    "wallStreet": {
+      "scope": "Invest Store Intégral Île-de-France · places accessibles",
+      "clause": "Vous accédez aux places boursières sur Euronext (Paris, Amsterdam, Bruxelles) ainsi qu'à 21 autres places de marché, dont les bourses américaines majeures comme le NYSE et le Nasdaq.",
+      "covers": [
+        "usa.places"
+      ],
+      "values": {},
+      "url": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/offre-bourse-integral.html"
+    },
+    "initial": {
+      "scope": "Ordres en ligne, Euronext · Initial et Intégral",
+      "clause": "Si abonné Invest Store Initial 0,50 % du montant de l'ordre Ordre ≤ 1 000€ : Ordre ≤ 500€ : 0,99€ 0,48 %",
+      "covers": [
+        "france.alternatives"
+      ],
+      "values": {}
+    },
+    "openCto": {
+      "scope": "Ouverture du CTO · particulier majeur ou mineur",
+      "clause": "Qui peut souscrire ? Toute personne mineure ou majeure peut ouvrir un ou plusieurs compte(s)-titres, dans autant d’établissements financiers",
+      "covers": [
+        "enveloppes.ouvertureCTO"
+      ],
+      "values": {},
+      "url": "https://www.credit-agricole.fr/ca-paris/particulier/epargne/bourse/compte-titres.html"
+    }
+  },
+  "tr": {
+    "revenueFx": {
+      "scope": "Revenus en devises uniquement, hors courtage et hors commission PEA",
+      "clause": "Les rendements en devises étrangères, par exemple les dividendes venant de l’étranger ou consécutifs à des opérations sur titre, sont convertis en euro. Pour les prélèvements, toutes les conversions monétaires se font au cours en vigueur correspondant pour la vente de devises (cours acheteur). Pour les crédits, elles se font au cours en vigueur correspondant pour l’achat de devises (cours vendeur). Pour les conversions monétaires, les cours acheteur et vendeur interbancaires (de devises) sont vérifiés plusieurs fois par jour ouvré pour refléter le marché.",
+      "covers": [
+        "change.référence",
+        "change.calendrier",
+        "change.sens"
+      ],
+      "values": {},
+      "url": "https://support.traderepublic.com/fr-fr/319?web_view=true"
+    },
+    "external": {
+      "scope": "Transactions ponctuelles hors plans, quelle que soit la valeur",
+      "clause": "Chez Trade Republic, vous ne payez aucun frais variables pour acheter et vendre des actifs financiers, quel que soit le montant de l’ordre ou le pays de l’actif. Des frais de règlement externe de un euro sont prélevés lors de chaque transaction ponctuelle (hors plans d’épargne) pour couvrir les frais externes de règlement livraison.",
+      "covers": [
+        "france.seuils"
+      ],
+      "values": {}
+    }
+  },
+  "ibkr": {
+    "germanVenues": {
+      "scope": "Allemagne · places de négociation, tarifs selon routage",
+      "clause": "Germany - Fees Germany - Third Party Fees Exchange, Clearing and Regulatory Fees AQUIS (AQEUDE) BATS Europe (BATEDE) CBOE EU/ DXE CHIX (CHIXCH) FWB GETTEX SWB",
+      "covers": [
+        "europe.places"
+      ],
+      "values": {}
+    },
+    "frVenues": {
+      "scope": "France · exécution selon routage, frais de tiers selon formule",
+      "clause": "France - Fees France - Third Party Fees Exchange and Clearing Fees BATS Europe (BATEEN) CBOE EU/ DXE CHIX (CHIXEN) SBF Turquoise (TRQXEN) France - Examples",
+      "covers": [
+        "france.places",
+        "france.fraisAnnexes"
+      ],
+      "values": {}
+    },
+    "frRouting": {
+      "scope": "France · premier palier dégressif, fixe et direct",
+      "clause": "France Monthly Trade Value (EUR) 1 Tiered 5 Fixed - IB SmartRouting SM Fixed - Direct Routing 6 ≤ 50,000,000 0.05% of Trade Value 0.05% of Trade Value 0.10% of Trade Value",
+      "covers": [
+        "france.alternatives",
+        "france.seuils"
+      ],
+      "values": {}
+    },
+    "peaTerms": {
+      "scope": "PEA · tenue et transfert sans frais facturés par IBKR",
+      "clause": "Pas de frais d'ouverture du PEA, ni de frais de tenue de compte ou de frais de transfert.",
+      "covers": [
+        "compte.conditions"
+      ],
+      "values": {},
+      "url": "https://www.interactivebrokers.ie/fr/accounts/plan-depargne-en-action-accounts.php"
+    },
+    "ntf": {
+      "scope": "IB Ireland · programme NTF, éligibilité du titre et du compte à vérifier",
+      "clause": "Interactive Brokers a un programme « sans frais » de transaction (NTF) pour les ETF, où nous rembourserons les clients pour les commissions payés sur les ETF détenus pendant au moins 30 jours.",
+      "covers": [
+        "ETF.mécanisme",
+        "ETF.exclusions"
+      ],
+      "values": {
+        "days": 30
+      },
+      "url": "https://www.interactivebrokers.ie/fr/trading/commission-free-etfs-mkt.php"
+    }
+  },
+  "saxo": {
+    "online": {
+      "scope": "France · ouverture en ligne, plateformes disponibles",
+      "clause": "Compte-titres | PEA & PEA-PME | Plan Epargne Programmé | Compte-titres société. Ouverture 100% en ligne. • 2 plateformes de trading : SaxoInvestor pour les débutants, SaxoTrader pour les confirmés.",
+      "covers": [
+        "enveloppes.ouverturePEA",
+        "enveloppes.ouvertureCTO",
+        "france.canal"
+      ],
+      "values": {}
+    },
+    "parisTiers": {
+      "scope": "Euronext · Classic et deux niveaux avec dépôts minimums",
+      "clause": "Euronext (1) : Paris, Bruxelles, Amsterdam & Lisbonne Classic Platinum VIP Dépôt min. : 200.000 € Dépôt min. : 850.000 € 0,08% (min. 2€) 0,05% (min. 2€) 0,03% (min. 2€)",
+      "covers": [
+        "france.alternatives",
+        "france.seuils"
+      ],
+      "values": {}
+    },
+    "usaTiers": {
+      "scope": "Actions américaines · trois niveaux de compte",
+      "clause": "NASDAQ, NYSE & AMEX 0,08 % (min. 1 USD) 0,05 % (min. 1 USD) 0,03 % (min. 1 USD)",
+      "covers": [
+        "usa.alternatives"
+      ],
+      "values": {}
+    },
+    "etfScope": {
+      "scope": "Amundi · achats PEA et compte-titres, offre temporaire",
+      "clause": "de courtage à l’achat + de 200 ETF sur PEA et Compte-titres Sans limite de montant et d’ordre",
+      "covers": [
+        "ETF.enveloppe",
+        "ETF.bornes",
+        "ETF.fréquence"
+      ],
+      "values": {},
+      "url": "https://www.home.saxo/fr-fr/campaigns/amundi-etf"
+    },
+    "funding": {
+      "scope": "PEPS hors PEA · alimentation distincte du placement",
+      "clause": "Je mets en place un virement automatique Je me connecte à mon compte bancaire pour mettre en place un virement mensuel vers mon Plan Epargne Programmé Saxo. Je pourrai aussi effectuer des versements ponctuels quand je le souhaite.",
+      "covers": [
+        "DCA.virement"
+      ],
+      "values": {},
+      "url": "https://www.home.saxo/fr-fr/products/autoinvest"
+    },
+    "planCost": {
+      "scope": "PEPS hors PEA · absence de dépôt minimum, achat de parts entières",
+      "clause": "sans frais mensuels et sans dépôt minimum requis. Dans quoi puis-je investir ? Notre Plan Epargne Programmé propose une sélection d'ETF et de fonds d’investissements.",
+      "covers": [
+        "DCA.minimum"
+      ],
+      "values": {},
+      "url": "https://www.home.saxo/fr-fr/products/autoinvest"
+    },
+    "marketTaxes": {
+      "scope": "Actions · taxes spécifiques selon marché",
+      "clause": "Conditions spécifiques par place boursière Des taxes spécifiques s’appliquent aux transactions boursières sur certains marchés actions.",
+      "covers": [
+        "france.fraisAnnexes"
+      ],
+      "values": {}
+    }
+  },
+  "bourso": {
+    "ifuTerms": {
+      "scope": "IFU · revenus et opérations imposables",
+      "clause": "Cet IFU est disponible uniquement pour les clients ayant perçu des revenus du capital imposables, et ayant réalisé des opérations sur valeurs mobilières à déclarer.",
+      "covers": [
+        "IFU.bénéficiaires",
+        "IFU.conditions"
+      ],
+      "values": {},
+      "url": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361"
+    },
+    "marketsAccess": {
+      "scope": "BoursoMarkets · identification des produits éligibles sur le portail",
+      "clause": "compte bourse (PEA ou compte titres) chez nous. Identifiez en un clin d'œil les produits éligibles à l'offre depuis le portail grâce à notre pastille",
+      "covers": [
+        "ETF.enveloppe",
+        "ETF.exclusions"
+      ],
+      "values": {},
+      "url": "https://www.boursobank.com/bourse/boursomarkets-courtage-bourse-gratuit"
+    },
+    "discovery": {
+      "scope": "Découverte · abonnement et garde",
+      "clause": "Autres frais découverte Droits de garde gratuits Abonnement mensuel gratuit",
+      "covers": [
+        "compte.conditions"
+      ],
+      "values": {}
+    },
+    "planAccount": {
+      "scope": "Plan, ouverture du PEA au tarif Découverte",
+      "clause": "En souscrivant au Plan d'Épargne, vous ouvrez un compte Bourse PEA ou CTO (si vous n'en détenez pas déjà un) au tarif découverte",
+      "covers": [
+        "enveloppes.ouverturePEA"
+      ],
+      "values": {},
+      "url": "https://www.boursobank.com/bourse/plan-epargne"
+    },
+    "underlying": {
+      "scope": "Plan en fonds d’ETF · achat direct séparé sur CTO ou PEA",
+      "clause": "Les ETF composant les 8 fonds d'ETF sont également disponibles en investissement direct via les comptes PEA et compte titres avec leurs tarifications associées.",
+      "covers": [
+        "DCA.ETF",
+        "DCA.ordreManuel"
+      ],
+      "values": {},
+      "url": "https://www.boursobank.com/bourse/plan-epargne"
+    }
+  },
+  "fortuneo": {
+    "openPea": {
+      "scope": "Ouverture du PEA, personnes physiques majeures",
+      "clause": "L’ouverture d’un PEA (Plan d’Epargne en Actions) ou d'un PEA-PME-ETI (PEA dédié aux Petites et Moyennes Entreprises et aux Entreprises de Taille Intermédiaire) est possible pour : Les personnes physiques majeures. Les personnes fiscalement domiciliées en France.",
+      "covers": [
+        "enveloppes.ouverturePEA"
+      ],
+      "values": {},
+      "url": "https://www.fortuneo.fr/faq/qui-peut-ouvrir-un-compte-bourse"
+    },
+    "ifuCto": {
+      "scope": "IFU · accès par le compte-titres",
+      "clause": "Choisissez votre compte : Compte-titres ou Livret +. Cliquez sur \"Plus\" puis sur \"Documents\".",
+      "covers": [
+        "IFU.bénéficiaires"
+      ],
+      "values": {},
+      "url": "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu"
+    },
+    "fundingCto": {
+      "scope": "CTO ou PEA · virement vers le compte espèces distinct de l’ordre d’achat",
+      "clause": "Le compte-espèces est un compte associé au compte bourse (compte titres ordinaire, PEA ou PEA-PME). Il a trois fonctions : C'est le compte que l'investisseur peut approvisionner par virement interbancaire, carte bancaire ou par chèque, à partir duquel seront prélevées les sommes nécessaires pour payer les ordres d'achat passés",
+      "covers": [
+        "DCA.virement"
+      ],
+      "values": {},
+      "url": "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece"
+    },
+    "manual": {
+      "scope": "Ordre à cours limité · instruction de prix par le client, hors DCA automatique",
+      "clause": "Avec l’ordre à cours limité, vous pouvez maîtriser le prix d’achat ou de vente de vos actions",
+      "covers": [
+        "DCA.ordreManuel"
+      ],
+      "values": {},
+      "url": "https://www.fortuneo.fr/faq/quels-sont-les-differents-types-dordres-en-bourse"
+    }
+  },
+  "bd": {
+    "programmed": {
+      "scope": "Plan · exécution automatique, site et application",
+      "clause": "investissements réguliers et automatisés sur leur compte-titres et/ou leur PEA, directement depuis le site internet ou l’application mobile.",
+      "covers": [
+        "DCA.ordreManuel"
+      ],
+      "values": {},
+      "url": "https://groupe.boursedirect.fr/download/bourse-direct-lance-ses-plans-dinvestissement-programmes-sans-frais-sur-etf-a-partir-de-quelques-euros-disponibles-sur-pea-et-compte-titres?filename=2026_BD_CP_Plan-Investissement.pdf"
+    }
+  }
+}
