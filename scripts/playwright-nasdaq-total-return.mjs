@@ -56,7 +56,9 @@ try {
  let previousImage
  for(const [currency,label] of [['USD','Dollars (USD)'],['EUR','Euros (EUR)']]) {
   if(EXPECTED[currency]===null){
-   assert(!await page.getByRole('button',{name:label,exact:true}).isEnabled({timeout:2000}).catch(()=>false))
+   const option=page.getByRole('button',{name:label,exact:true})
+   if(await option.count()) assert(await option.isDisabled())
+   assert.doesNotMatch(await page.locator('pre').innerText(),/Gross Return · EUR/)
    continue
   }
   await page.getByRole('button',{name:label,exact:true}).click()
@@ -114,6 +116,28 @@ try {
  }
  await page.setViewportSize({width:390,height:844})
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ // Fresh selection after currency switches, then a direct refused deep link.
+ await page.setViewportSize({width:1280,height:900})
+ const usd=page.getByRole('button',{name:'Dollars (USD)',exact:true})
+ if(EXPECTED.EUR!==null){
+  await usd.click()
+  await page.getByRole('button',{name:'Euros (EUR)',exact:true}).click()
+  await usd.click()
+  assert.match(await page.locator('pre').innerText(),/Gross Return · USD/)
+ }
+ await choose(page.locator('#secondary-select'),String(LAST_YEAR))
+ await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
+ const single=await page.locator('pre').innerText()
+ assert(single.includes(`en ${LAST_YEAR} 👇`),single)
+ assert.deepEqual([...single.matchAll(/(\d{4}) : /g)].map(m=>Number(m[1])),[LAST_YEAR])
+ await page.goto(`${base}/performance-depuis?asset=unknown-calendar`,{waitUntil:'networkidle'})
+ await page.getByText(/Aucun calendrier annuel qualifié/).waitFor()
+ assert.equal(await page.locator('pre,.publication-image-stage img').count(),0)
+ assert.equal(await page.getByRole('button',{name:/Télécharger l’image PNG|Copier le texte/}).count(),0)
+ await page.goBack({waitUntil:'networkidle'})
+ await choose(page.locator('#secondary-select'),String(START_YEAR))
+ await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
+ assert((await page.locator('pre').innerText()).includes(`entre ${START_YEAR} et ${LAST_YEAR}`))
  console.log('MSCI World: EUR/USD controls, exact periods, converted cumulative returns, PNG and mobile verified')
  assert.deepEqual(errors,[])
 } finally {await browser?.close();server?.kill()}

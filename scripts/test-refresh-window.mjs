@@ -4,7 +4,7 @@ import { annualProjection } from './project-selected-data.mjs'
 import engine from '../src/pages/tweet-midi/engines/performance.js'
 import { getAnnualReturns, getAnnualReturnStartYears } from '../src/pages/tweet-midi/data/performanceHistory.js'
 import { qualifyIndexCalendar, qualifyFundCalendar } from '../src/data/qualified-annual-calendars.js'
-import { calendarRate, yearEndReferenceDate } from '../src/data/calendar-fx.js'
+import { CALENDAR_FX_YEARS, calendarRate, yearEndReferenceDate } from '../src/data/calendar-fx.js'
 import { latestCommonYears } from '../src/data/annual-window.js'
 import official from '../src/data/official-performance-currencies.json' with {type:'json'}
 import { coversOfficialPeriod } from '../src/data/official-calendar.js'
@@ -53,6 +53,40 @@ try {
   verify(stamp,december.filter(p=>p.date!=='2026-06'),2025)
   verify(stamp,[...december,december.at(-1)],2025)
   verify(stamp,december,2026)
+  // The issuer and ECB publish independently. Check actual conversion and
+  // fallback on the same live selection without regenerating the USD prices.
+  const fx = CALENDAR_FX_YEARS[2026], originalSheet = official.msciWorld.EUR
+  const item = {assetId:id,year:2025,currency:'EUR'}
+  const read = () => engine.getPerformanceEntries(item)[0]
+  const dollars = () => engine.getPerformanceEntries({...item,currency:'USD'})[0].returns
+  const originalUSD = dollars()
+  try {
+    official.msciWorld.EUR = {...originalSheet,asOf:'2026-11-30',checkedAt:'2027-01-02',
+      annualReturns:{2025:7.21,2026:4.25}}
+    delete CALENDAR_FX_YEARS[2026]
+    assert.throws(read,/change incomplet/)
+    CALENDAR_FX_YEARS[2026] = {asOf:'2026-12-30',rates:{EUR:1,USD:1.2}}
+    assert.throws(read,/change incomplet/)
+    assert.deepEqual(dollars(),originalUSD)
+    CALENDAR_FX_YEARS[2026].asOf='2026-12-31'
+    read().returns.forEach(({year,pct},i)=>{
+      const factor=(1+originalUSD[i].pct/100)*CALENDAR_FX_YEARS[year-1].rates.USD/CALENDAR_FX_YEARS[year].rates.USD
+      assert(Math.abs(pct-(factor-1)*100)<1e-10)
+    })
+    official.msciWorld.EUR.asOf='2026-12-31'
+    assert.equal(read().asset.currencyMethod,'official')
+    assert.deepEqual(read().returns.map(r=>r.pct),[7.21,4.25])
+    official.msciWorld.EUR.annualReturns[2026]=4.75
+    assert.equal(read().returns.at(-1).pct,4.75)
+    delete official.msciWorld.EUR.annualReturns[2026]
+    assert.notEqual(read().asset.currencyMethod,'official')
+    delete CALENDAR_FX_YEARS[2026]
+    assert.throws(read,/change incomplet/)
+  } finally {
+    official.msciWorld.EUR=originalSheet
+    if(fx) CALENDAR_FX_YEARS[2026]=fx
+    else delete CALENDAR_FX_YEARS[2026]
+  }
   const revised=structuredClone(december)
   revised.at(-1).price*=1.1
   const previous=getAnnualReturns(id,2026)[0].pct
