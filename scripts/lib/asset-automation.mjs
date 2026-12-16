@@ -37,7 +37,9 @@ export function assetAutomation(inventory,now=inventory.generatedAt){
   fields.get(id).fields.push(field)
  }
  const matched=new Set()
- for(const field of inventory.fields){
+ for(const original of inventory.fields){
+  const proof=original.revalidation
+  const field=proof?{...original,checkedAt:proof.checkedAt,sourceUrls:proof.sourceUrls}:original
   const coverage=field.coverageReference
   const connection=coverage?inventory.connections.find(c=>c.id===coverage.id&&c.field===coverage.field):inventory.connections.find(c=>c.id===field.id&&c.field===`catalog:${field.field}`)
   if(connection)matched.add(`${connection.id}:${connection.field}`)
@@ -45,6 +47,7 @@ export function assetAutomation(inventory,now=inventory.generatedAt){
   const kind=field.nature.kind
   const binding=explicitFieldProducer(field,inventory.workflows)
   let state=EXCLUDED.has(kind)?'excluded':kind==='reference'?'reference':connection?.requiresAction||field.requiresConnection||field.provenanceGap||kind==='unavailable'?'blocked':connection&&PASSIVE.has(connection.actionState)?'not-required':connection?.actionState==='current'&&scheduled.length?'connected':'qualification-needed'
+  if(state==='qualification-needed'&&proof?.kind==='exact-share-characteristics'&&scheduled.length)state='connected'
   if(state==='connected'&&(!field.sourceUrls.length||!field.checkedAt||field.checkedAt.slice(0,10)>now.slice(0,10)))state='blocked'
   if(state==='qualification-needed'&&binding&&field.sourceUrls.length&&field.checkedAt&&field.sourceStatus==='documented')state='scheduled-evidence'
   if(!['excluded','reference','not-required'].includes(state)&&field.checkedAt){
@@ -55,6 +58,7 @@ export function assetAutomation(inventory,now=inventory.generatedAt){
   if(!['excluded','reference','not-required'].includes(state)&&/^\d{4}-\d{2}-\d{2}/.test(field.asOf??'')&&field.asOf.slice(0,10)>now.slice(0,10))state='blocked'
   const consumers=[...new Map([...(connection?.tools??[]),...(field.consumers??[])].map(c=>[consumerPath(c),typeof c==='string'?{path:consumerPath(c)}:c])).values()]
   add(field.id,field.type,field.name,{key:`catalog:${field.fieldIndex}`,label:field.field,state,kind,registry:field.registry,
+   ...(proof?{qualificationEvidence:proof}:{}),
    checkedAt:field.checkedAt,asOf:field.asOf,sourceUrls:field.sourceUrls,consumers,coverageReference:field.coverageReference??null,
    periodStart:field.periodStart??null,periodEnd:field.periodEnd??null,lastAttemptAt:connection?.lastAttemptAt??null,lastSuccessAt:connection?.lastSuccessAt??field.checkedAt??null,
    currency:field.currency??null,scope:field.scope,method:field.method,

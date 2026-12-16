@@ -1,3 +1,4 @@
+import {revalidateCatalog} from './lib/catalog-revalidation.mjs'
 import {sourceConditions} from './lib/source-conditions.mjs'
 import {connectNativeIndexCandidates} from './lib/native-index-source-candidates.mjs'
 import DYNAMIC from '../src/data/dynamic-data-consumers.json' with {type:'json'}
@@ -187,6 +188,7 @@ export function buildDataAutomationInventory(){
   method:'Inventaire du code et des observations enregistrées. Modes des fichiers déduits uniquement des chemins explicitement publiés par les workflows et de leurs imports. Les champs de catalogue restent à qualification individuelle : aucun workflow, nom de fichier, source accessible ou date de génération ne garantit une actualisation réussie. Les lignes de couverture conservent les dates et états propres des observations. Les modules non référencés au catalogue restent listés séparément.',
   summary:{fieldKinds:count(fields.map(f=>f.nature),'kind'),registryRoles:count(registries.map(r=>r.qualification),'role'),liveProvenanceGaps:fields.filter(f=>f.provenanceGap).length,connectionStates:count(connections,'actionState'),actionableConnections:backlog.length,unclassifiedFields:fields.filter(f=>f.nature.kind==='unclassified').length,unclassifiedModules:registries.filter(r=>r.qualification.role==='unclassified').length,registries:registries.length,registryModes:count(registries,'mode'),catalogRecords:DATA_CATALOG.length,catalogFields:fields.length,catalogTypes:count(DATA_CATALOG,'type'),fieldsWithoutSource:fields.filter(f=>!f.sourceUrls.length).length,fieldsWithoutCheckDate:fields.filter(f=>!f.checkedAt).length,scheduledWorkflows:workflows.filter(w=>w.crons.length).length,coverageRows:coverage.rows.length,coverageStates:count(coverage.rows,'state'),peaQualified:pea.filter(p=>p.qualified).length,peaRemaining:pea.filter(p=>!p.qualified).length},
   workflows,registries,fields,connections,backlog,datasets:registryFiles.filter(p=>p.endsWith('.json')).map(jsonDatasetInfo),coverage,pea}
+ revalidateCatalog(report,DATA_CATALOG,AUTOMATED_ETF)
  const certification=assetAutomation(report)
  report.summary.priorityMarkets=priorityMarkets
  report.assets=indexComparatorFundConsumers(certification.assets);report.summary.assetAutomation=certification.summary

@@ -61,3 +61,38 @@ for (const record of navHistories) {
   assert(usage.rows.every(field => field.state === 'qualification-needed'), 'Declaring a real consumer must not qualify its data')
 }
 console.log(`NAV ranking consumers: ${navHistories.length} existing histories match the actual engine; no new admission or source certificate.`)
+
+// A reprinted annual table must cover the identical years and convention.
+import {characteristicProof,calendarProof} from './lib/catalog-revalidation.mjs'
+import {INDEX_RETURNS,getCurrentIndexReturnSeries} from '../src/data/index-returns.js'
+import {applyAutomatedCharacteristics} from '../src/data/automated-characteristics.js'
+{
+  const date = '2026-12-16', today = new Date(date)
+  const proof = {sourceUrl:'https://example.org/share',checkedAt:date}
+  const characteristics = {...proof,index:'Test TR',distribution:'Accumulating',domicile:'Ireland',replicationMethod:'Physical',currencyHedge:false}
+  const members = ['index','distribution','domicile','replicationMethod','currencyHedge']
+  const share = {characteristics,characteristicChecks:Object.fromEntries(members.map(key=>[key,{...proof}]))}
+  const facts = applyAutomatedCharacteristics({benchmark:'Test TR'},share)
+  const rows = new Map(members.map(field=>[id+':'+field,{id,...proof,field,actionState:'current',automationConfigured:true,present:true}]))
+  const check = (day=today) => characteristicProof(id,facts,{[id]:share},rows,day)
+  assert(check())
+  assert(!check(new Date('2026-12-24')))
+  assert(!characteristicProof('other',facts,{[id]:share},rows,today))
+  assert(!characteristicProof(id,{...facts,benchmark:'Test PR'},{[id]:share},rows,today))
+  rows.get(id+':distribution').requiresAction = true
+  assert(!check())
+  rows.get(id+':distribution').requiresAction = false
+  share.characteristicChecks.index = undefined
+  assert(!check())
+  const series = INDEX_RETURNS.world['2026-08-31']
+  const table = getCurrentIndexReturnSeries('world',series.metadata.asOf)
+  const published = {id:'world',field:'returns',present:true,actionState:'current',sourceUrl:table.source.url,checkedAt:table.source.checkedAt,asOf:table.asOf}
+  const validate = (input,row=published) => calendarProof('world',input,row,new Date(published.checkedAt))
+  assert(validate(series))
+  assert(!validate({...series,values:series.values.slice(1)}))
+  assert(!validate({...series,performance:{...series.performance,detail:'Price'}}))
+  assert(!validate({...series,metadata:{...series.metadata,currency:'EUR'}}))
+  assert(!validate(series,{...published,id:'acwi'}))
+  assert(!validate(series,{...published,sourceUrl:null}))
+  assert(!calendarProof('world',series,published,new Date(+new Date(published.checkedAt)+41*86400000)))
+}
