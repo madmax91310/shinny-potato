@@ -37,7 +37,7 @@ function Coverage({axis,exposure}){
   <details><summary>{title} · {pct(v.coverage)} ventilés sur {pct(v.eligible)} éligibles</summary>
    <p>Portefeuille {pct(exposure.total)} · hors périmètre {pct(exposure.neutralWeight)} · écart {pct(v.portfolioMissing)}</p>
    {!issue&&<p>Le graphique rapporte les poids à la part identifiée ({pct(v.coverage)} du portefeuille). Après regroupement, les pourcentages entiers sont répartis selon les plus forts restes. À reste égal, la première catégorie affichée passe en priorité.</p>}
-   {v.group?.observations.some(x=>x.sourceUrl?.startsWith('https://etf.dws.com/'))&&axis==='countries'&&<p>Pour DWS, le pays est celui du tableau « Country » de l’émetteur. Son équivalence avec le pays de risque ou d’immatriculation reste à confirmer.</p>}
+   {v.group?.observations.some(x=>x.sourceUrl?.startsWith('https://etf.dws.com/'))&&axis==='countries'&&<p>DWS classe les titres par pays d’enregistrement. Ce pays peut différer du pays de risque ou du classement de l’indice.</p>}
    {v.excludedAssets.map((x,i)=><p key={i}>{x.name} · {pct(x.weight)} hors périmètre {x.asOf}</p>)}
    {v.omitted.map((x,i)=><p key={i}>{x.label||x.asset} · {x.asOf} · {pct(x.weight)} · {x.reason}</p>)}
    {v.group?.observations.map(x=><p key={x.asset}>

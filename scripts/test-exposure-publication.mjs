@@ -48,6 +48,19 @@ for(const p of [thomas,...ALL_PROFILES.map(x=>prepareProfile(x))]){
   const v=exposureView(result[field])
   assert(Math.abs(v.coverage+v.portfolioMissing+result[field].neutralWeight-100)<1e-7)
   if(!v.eligible)continue
+  // A published Vanguard sector table can itself exceed the 0.1 point cap.
+  // Compute this independently of the export policy and require an explicit refusal.
+  const excess=field==='sectors'&&p.lines.some(line=>{
+   const t=references[line.asset]?.sectors
+   return line.weight>0&&t?.sourceUrl?.startsWith('https://fund-docs.vanguard.com/')&&
+    Math.abs(t.rows.reduce((s,r)=>s+r.weightPct,0)-100)>.100000001
+  })
+  if(excess){
+   assert.match(publicationIssue(result[field]),/Écart non justifié/)
+   for(const id of ['complete','both','sectors'])assert(imageIssue(result,id))
+   for(const id of ['allocation','countries'])assert(!imageIssue(result,id))
+   continue
+  }
   assert(!publicationIssue(result[field]),p.id+' '+field+' '+publicationIssue(result[field]))
   assert(!donutData(result,field).rows.some(x=>x.name==='Non ventilé ici'))
   if(p===thomas)assert.equal(v.group.observations.find(x=>x.asset==='equalweight').weight,34)

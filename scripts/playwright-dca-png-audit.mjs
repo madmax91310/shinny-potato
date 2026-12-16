@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto'
 import {chromium} from 'playwright'
 import {staticBrowser,staticBase} from './static-browser.mjs'
 import {ALL_PROFILES} from '../src/pages/dca-profiles/data.js'
-import {prepareProfile,references} from '../src/pages/dca-profiles/engine.js'
+import {imageIssue} from '../src/pages/dca-profiles/image.js'
+import {prepareProfile,references,analyzeProfile} from '../src/pages/dca-profiles/engine.js'
 import {newManualLine} from '../src/pages/dca-profiles/placements.js'
 import {shortDonutName,holdingPercentage,individualColor,holdingColor} from '../src/pages/dca-profiles/donut-layout.js'
 const out=process.env.DCA_PNG_ARTIFACTS||'test-artifacts/dca-png-audit'
@@ -77,7 +78,13 @@ for(const width of [1440,390]){
    const actual=await page.evaluate(()=>JSON.parse(localStorage.getItem('el-dca-draft-v1')).profile)
    assert.equal(actual.name,profile.name,'The requested profile must actually be restored')
    const audits={}
-   for(const [label,id] of neutral?[choices[1]]:choices){
+   const analysis=analyzeProfile(actual)
+   const allowed=choices.filter(([,id])=>!imageIssue(analysis,id))
+   assert(allowed.some(([,id])=>id==='allocation'))
+   for(const [label,id] of choices){
+    if(imageIssue(analysis,id))assert.equal(await preview.getByRole('button',{name:label,exact:true}).count(),0)
+   }
+   for(const [label,id] of allowed){
     if(!neutral)await preview.getByRole('button',{name:label,exact:true}).click()
     const image=preview.locator('img');await image.evaluate(img=>img.decode())
     const state=await image.evaluate(async img=>({audit:window.pngAudit[img.src],sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await(await fetch(img.src)).arrayBuffer()))).map(b=>b.toString(16).padStart(2,'0')).join('')}))
@@ -120,7 +127,7 @@ for(const width of [1440,390]){
     }
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-   console.log(`${width}: ${profile.id}: ${neutral?1:4} PNG saved, reopened and checked`)
+   console.log(`${width}: ${profile.id}: ${allowed.length} PNG saved, reopened and checked`)
   }
   if(profiles.at(-1)?.id==='mixed'){
   // Rapid real edits: the old image disappears, then each new export contains the new identity and data.
