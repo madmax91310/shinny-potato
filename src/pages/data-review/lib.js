@@ -1,7 +1,7 @@
 import practicalReferences from '../../data/automated-practical-sheets.json' with { type: 'json' }
 import investorReviews from '../../../public/data/investors/review-metadata.json' with { type: 'json' }
 import { REVIEW_CATALOG as DATA_CATALOG } from '../../data/review-catalog.js'
-import { BROKERS } from '../broker-comparator/data.js'
+import { brokerIdentities } from '../broker-comparator/identities.js'
 import { BROKER_EVIDENCE, EVIDENCE_FIELDS, OFFICIAL_SOURCES, SECONDARY_SOURCES } from '../broker-comparator/evidence.js'
 
 export const REVIEW_DAYS = 180
@@ -78,7 +78,7 @@ export function scheduledReview(base, field, today) {
 }
 
 // Interface de maintenance uniquement : aucune modification des valeurs ou des générateurs.
-export function buildReview(today = parisToday(), catalog = DATA_CATALOG, brokers = BROKERS, evidence = BROKER_EVIDENCE, sources = { ...OFFICIAL_SOURCES, ...SECONDARY_SOURCES }) {
+export function buildReview(today = parisToday(), catalog = DATA_CATALOG, brokers = Object.values(brokerIdentities), evidence = BROKER_EVIDENCE, sources = { ...OFFICIAL_SOURCES, ...SECONDARY_SOURCES }) {
   if (dayNumber(today) === null) throw new Error('Date de revue invalide')
   const items = []
   const schedule = []

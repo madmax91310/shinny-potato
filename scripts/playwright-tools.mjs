@@ -3,6 +3,7 @@ import { calendarRate } from '../src/data/calendar-fx.js';
 import { lastCompleteYear as lastClosedCalendarYear } from '../src/data/annual-window.js';
 import { computeBrut, computePoste, fmtEUR as fmtPowerEUR } from '../src/pages/purchasing-power/lib.js';
 import { PRICE_OBSERVATION } from '../src/data/purchasing-power.js';
+import { brokerDuel } from '../src/pages/broker-comparator/duelText.js';
 import { BROKERS as COMPARISON_BROKERS, DUELS as BROKER_DUELS, buildTweet as buildBrokerPost } from '../src/pages/broker-comparator/data.js';
 import { buildReview, reviewCalendar } from '../src/pages/data-review/lib.js';
 import { groupReviews } from '../src/pages/data-review/groups.js';
@@ -621,6 +622,28 @@ async function testBrokerComparator(page) {
     await page.waitForFunction(expected => document.querySelector('.bc-tweet-textarea')?.value === expected, expected);
     valid &&= (await page.locator('.bc-evidence-broker').count()) === 2;
   }
+  if (process.argv.includes('--broker')) {
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(BASE).origin })
+    for (const width of [390,1366]) {
+      await page.setViewportSize({width,height:844})
+      for (const ids of [['bourso','fortuneo'],['fortuneo','bourso'],['xtb','saxo']]) {
+        const selected = page.locator('.bc-broker-select input:checked')
+        while (await selected.count()) await selected.first().uncheck()
+        for (const id of ids) await page.locator('#chk-'+id).check()
+        const preview = await page.locator('.bc-tweet-textarea').inputValue()
+        const copy = page.getByRole('button',{name:'Copier le tweet',exact:true})
+        valid &&= preview === buildBrokerPost(ids)
+        const blocked = brokerDuel(ids).blocks.length > 0
+        valid &&= await copy.isDisabled() === blocked
+        if (!blocked) {
+          await copy.click()
+          if (await page.evaluate(() => navigator.clipboard.readText()) !== preview) throw new Error('Copie différente de l’aperçu : '+ids.join('/')+' à '+width+' px')
+          console.log('Copie conforme',ids.join('/'),width+' px',preview.length+' caractères')
+        }
+        valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+      }
+    }
+  }
   await page.locator('.bc-duel-chip').filter({ hasText: 'XTB vs SX' }).click();
   const post = await page.locator('.bc-tweet-textarea').inputValue();
   valid &&= post === buildBrokerPost(['xtb', 'saxo'])
@@ -635,7 +658,7 @@ async function testBrokerComparator(page) {
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true, value: { writeText: async text => { window.__brokerCopied = text; } },
   }));
-  const edited = post.replace('Vous êtes chez', 'Avez-vous un compte chez');
+  const edited = post.replace('Vous êtes plutôt', 'Avez-vous un compte chez');
   await page.locator('.bc-tweet-textarea').fill(edited);
   await page.getByRole('button', { name: 'Copier le tweet', exact: true }).click();
   valid &&= await page.evaluate(expected => window.__brokerCopied === expected, edited);

@@ -1,3 +1,4 @@
+import { brokerIdentities } from './identities.js';
 import { brokerTariffCopy, brokerFieldCopies, applyBrokerProfile } from '../../data/broker-tariffs.js';
 import { BROKER_EVIDENCE } from './evidence.js';
 import { buildBrokerTweet } from './lib.js';
@@ -19,7 +20,7 @@ import { buildBrokerTweet } from './lib.js';
 // lastVerified : date historique de revue de la fiche, pas la date de confirmation de chaque champ.
 export const BROKERS = [
   {
-    id: "tr", nom: "Trade Republic", code: "TR", color: "#5FA8D3", emoji: "🔵", lastVerified: "29/09/2026",
+    ...brokerIdentities.tr, color: "#5FA8D3", emoji: "🔵", lastVerified: "29/09/2026",
     frais: { resume: "1 € hors plan", detail: "Ordre ponctuel · 2 € avec Direct Price · autres coûts possibles" },
     boursomarkets: { resume: "Sans objet" },
     dca: { resume: "Plans programmés", detail: "PEA sans frais sur plans · titres dans l’application" },
@@ -42,7 +43,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "bourso", nom: "BoursoBank", code: "BB", color: "#E4735E", emoji: "🟡", lastVerified: "29/09/2026",
+    ...brokerIdentities.bourso, color: "#E4735E", emoji: "🟡", lastVerified: "29/09/2026",
     frais: { rank: 2, resume: "1,99€ puis 0,60%", detail: "Plafonné à 0,5% du montant" },
     boursomarkets: { resume: "0 € à l’achat", detail: "Dès le 05/10/2026 : sélection d’ETF Amundi BoursoMarkets · vérifier l’ISIN et le tarif à la vente" },
     // Brochure 2026 p. 20 : commission de négociation gratuite, frais de gestion selon chaque DIC.
@@ -64,7 +65,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "ibkr", nom: "Interactive Brokers", code: "IBKR", color: "#7C93C9", emoji: "🟢", lastVerified: "29/09/2026",
+    ...brokerIdentities.ibkr, color: "#7C93C9", emoji: "🟢", lastVerified: "29/09/2026",
     frais: { resume: "Dès 0,05 %", detail: "Actions France : min 1,25 € dégressif · 3 € fixe SmartRouting" },
     boursomarkets: { resume: "Sans objet" },
     dca: { resume: "Contesté*", detail: "PEA : oui août/septembre 2026, non dans d’autres analyses" },
@@ -84,7 +85,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "fortuneo", nom: "Fortuneo", code: "FO", color: "#8C7AE6", emoji: "🟣", lastVerified: "29/09/2026",
+    ...brokerIdentities.fortuneo, color: "#8C7AE6", emoji: "🟣", lastVerified: "29/09/2026",
     // Brochure officielle 09/02/2026 p. 10 : formule Starter, Euronext / Equiduct.
     // Le contrat Fortuneo établit que le PEA Jeune n’est pas commercialisé.
     frais: { rank: 2, resume: "0€ le 1er ordre/mois", detail: "Starter · Euronext/Equiduct · ≤500€, puis 0,35%" },
@@ -106,7 +107,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "xtb", nom: "XTB", code: "XTB", color: "#5C9EAD", emoji: "⚫", lastVerified: "29/09/2026",
+    ...brokerIdentities.xtb, color: "#5C9EAD", emoji: "⚫", lastVerified: "29/09/2026",
     // PDF XTB 2026 : le minimum de 10€ ne s'applique pas au PEA ; conservation >250K€ facturée.
     // Page PEA officielle : espèces sans intérêts, pas de transfert entrant ni de PEA pour
     // les personnes fiscalement rattachées. XTB annonce DCA PEA et PEA-PME à venir.
@@ -129,7 +130,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "caidf", nom: "CA Île-de-France", code: "CA", color: "#B08968", emoji: "🟠", lastVerified: "29/09/2026",
+    ...brokerIdentities.caidf, color: "#B08968", emoji: "🟠", lastVerified: "29/09/2026",
     // Brochure régionale au 01/04/2026, pages 27-31.
     // https://ca-paris.credit-agricole.fr/Reglementaire/Tarifs/2026/CADIF_tarif2026_PART/conditions_tarifaires_particuliers_caidf_04_2026.pdf
     frais: { resume: "Initial 0,50 %", detail: "Intégral PEA : 0,48 % ≤500 €, 0,18 % ≤1 000 €, puis 0,12 % · abonnement sous conditions" },
@@ -151,7 +152,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "bd", nom: "Bourse Direct", code: "BD", color: "#C98B72", emoji: "🟤", lastVerified: "29/09/2026",
+    ...brokerIdentities.bd, color: "#C98B72", emoji: "🟤", lastVerified: "29/09/2026",
     frais: { rank: 2, resume: "Palier dès 0,99€", detail: "PEA ≤198€ : 0,5% · puis jusqu’à 0,09%" },
     boursomarkets: { resume: "Sans objet" },
     dca: { rank: 1, resume: "Oui, PEA & CTO", detail: "ETF éligibles : 0€ de courtage ; actions : tarif habituel" },
@@ -171,7 +172,7 @@ export const BROKERS = [
     },
   },
   {
-    id: "saxo", nom: "Saxo Bank", code: "SX", color: "#AAB4CC", emoji: "⚪", lastVerified: "29/09/2026",
+    ...brokerIdentities.saxo, color: "#AAB4CC", emoji: "⚪", lastVerified: "29/09/2026",
     frais: { rank: 1, resume: "Dès 2€", detail: "Classic Euronext : 0,08% (min 2€) · offre 0€ sur 70 actions sous conditions" },
     boursomarkets: { resume: "Sans objet" },
     dca: { resume: "Oui hors PEA", detail: "Plan programmé sans courtage à l’achat · PEA exclu" },
