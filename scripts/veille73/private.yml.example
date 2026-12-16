@@ -1,0 +1,41 @@
+# Dépôt privé dédié uniquement. Aucune installation dans .github du projet public.
+name: Veille interne
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: ['off', probe, week]
+        default: 'off'
+  # Après décision séparée, régler les heures UTC sur le départ choisi.
+  # schedule:
+  #   - cron: '17 1,7,13,19 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: veille73
+  cancel-in-progress: false
+jobs:
+  read:
+    if: >-
+      github.event.repository.private == true && github.ref == 'refs/heads/main' &&
+      vars.VEILLE_STOP == 'NO' &&
+      ((inputs.mode == 'probe' && vars.VEILLE_ALLOW == 'ALLOW-probe') ||
+       ((inputs.mode == 'week' || github.event_name == 'schedule') && vars.VEILLE_ALLOW == 'ALLOW-week'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 39
+    env:
+      PILOT_MODE: ${{ inputs.mode || 'week' }}
+      PRIVATE: ${{ github.event.repository.private }}
+      APPROVAL: ${{ vars.VEILLE_ALLOW }}
+      PILOT_START: ${{ inputs.mode == 'probe' && vars.PROBE_START || vars.WEEK_START }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: state-${{ env.PILOT_MODE }}
+          path: ledger
+          fetch-depth: 1
+      - run: python3 -I -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runner; runner.main()"
