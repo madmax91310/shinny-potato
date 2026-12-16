@@ -1,6 +1,7 @@
 import PublicationChecks from '../../design-system/PublicationChecks'
 import { brokerDuel } from './duelText'
-import { PARTIAL_PUBLICATION_SCOPE } from './publicationScope.js'
+import snapshot from '../../data/automated-broker-tariffs.json' with { type: 'json' }
+import { PARTIAL_PUBLICATION_SCOPE, profileReservation } from './publicationScope.js'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import { useState, Fragment } from 'react'
@@ -96,14 +97,15 @@ function EvidencePanel({ selected }) {
         const broker = byId(id)
         return (
           <details className="bc-evidence-broker" key={id}>
-            <summary>{broker.nom} · {EVIDENCE_FIELDS.filter(([field]) => BROKER_EVIDENCE[id][field].status === 'confirmé').length}/{EVIDENCE_FIELDS.length} champs confirmés avec preuves</summary>
+            <summary>{broker.nom} · {EVIDENCE_FIELDS.filter(([field]) => BROKER_EVIDENCE[id][field].status === 'confirmé' && !profileReservation(id, field, snapshot)).length}/{EVIDENCE_FIELDS.length} champs confirmés avec preuves</summary>
             <ul>
               {EVIDENCE_FIELDS.map(([field, label]) => {
                 const entry = BROKER_EVIDENCE[id][field]
-                const scope = entry.status === 'partiel' ? PARTIAL_PUBLICATION_SCOPE[id]?.[field] : null
+                const reservation = profileReservation(id, field, snapshot)
+                const scope = !reservation && entry.status === 'partiel' ? PARTIAL_PUBLICATION_SCOPE[id]?.[field] : null
                 return (
                   <li key={field}>
-                    <strong>{label} · {entry.status}</strong> — {entry.summary}
+                    <strong>{label} · {reservation ? 'à vérifier' : entry.status}</strong> — {reservation?.reason ?? entry.summary}
                     {scope && <p><strong>Périmètre publiable :</strong> {scope.published} <strong>Informations exclues :</strong> {scope.excluded}</p>}
                     {entry.automatedEvidence?.method?.startsWith('Rapprochement') && <span> · {entry.automatedEvidence.method}.</span>}
                     {entry.refs?.map(({ document, page }) => {
@@ -158,6 +160,13 @@ function ComparisonCard({ selected }) {
       </h1>
       <p className="bc-subtitle">PEA, frais &amp; investissement programmé — espèces non investies uniquement, hors livrets et fonds</p>
 
+      {selected.flatMap(id => ['jeune','cash'].map(field => {
+        const check = profileReservation(id, field, snapshot)
+        return check && <p className="bc-hint" key={id+field}>
+          {check.reason} {check.date && <>Dernière lecture conservée du {fmtDay(check.date)}. </>}
+          {check.url && <a href={id === 'bd' ? OFFICIAL_SOURCES.bdCto.url : check.url} target="_blank" rel="noreferrer">Contrôler la source</a>}
+        </p>
+      }))}
       <div className="bc-head-row" style={gridStyle}>
         {brokers.map((b) => (
           <div className="bc-head-cell" key={b.id}>
@@ -181,7 +190,7 @@ function ComparisonCard({ selected }) {
         <div className="bc-cells" style={gridStyle}>
           {brokers.map((b) => (
             <div className="bc-pea-pills" key={b.id}>
-              {envelopes.map(([field, label]) => <PeaPill key={field} val={b.pea[field]} label={`${label}${BROKER_EVIDENCE[b.id][field].status === 'corroboré' ? '*' : ''}`} />)}
+              {envelopes.map(([field, label]) => <PeaPill key={field} val={profileReservation(b.id, field, snapshot) ? null : b.pea[field]} label={`${label}${BROKER_EVIDENCE[b.id][field].status === 'corroboré' ? '*' : ''}`} />)}
             </div>
           ))}
         </div>

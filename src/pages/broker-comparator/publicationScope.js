@@ -24,3 +24,15 @@ export const PARTIAL_PUBLICATION_SCOPE = {
     transfert: { published: 'Transfert entrant possible avec conservation de l’antériorité fiscale ; tarif sortant documenté.', excluded: 'Frais entrants et remboursement éventuel.' },
   },
 }
+
+// These are checks on the comparison table, independent from the text and logo export.
+export function profileReservation(id, field, snapshot) {
+  const key = id + ':profile:' + field
+  const proof = snapshot.brokers[id]?.profile?.[field]
+  if (!snapshot.profileCollection?.failures?.[key]) return null
+  const reason = {
+    'xtb:profile:jeune': 'XTB France · PEA Jeune à vérifier. La FAQ ne confirme plus la condition de rattachement fiscal.',
+    'bd:profile:cash': 'Bourse Direct · Rémunération des liquidités du CTO à vérifier. La règle du PEA ne permet pas de conclure.',
+  }[key]
+  return reason ? {reason, date:proof?.checkedAt, url:proof?.sourceUrl} : null
+}
