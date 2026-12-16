@@ -79,6 +79,25 @@ class Monthly(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,r'Incomplete/stale Yahoo history for BTCE\.DE: missing months in daily data: [1-9]\d* \(first 2020-07, last .*monthly data: [1-9]'):
             collect_yahoo(BITWISE_XETRA,NOW,fetch)
 
+    def test_bitwise_xetra_extension_requires_unchanged_adjusted_overlap(self):
+        key = BITWISE_XETRA['id']
+        source = next(item for item in json.loads(pathlib.Path(__file__).with_name(
+            'monthly-automation.json').read_text())['series'] if item['id'] == key)
+        prior = {**source, 'points': [['2020-07', 10], ['2020-08', 12]],
+                 'periodEnd': '2020-08', 'checkedAt': '2020-09-04'}
+        for prefix, valid in [(prior['points'], True), (prior['points'][:1], False),
+                              ([['2020-07', 11], ['2020-08', 12]], False)]:
+            with self.subTest(prefix=prefix):
+                candidate = {**prior, 'points': prefix + [['2020-09', 14]],
+                             'periodEnd': '2020-09', 'checkedAt': '2020-10-04'}
+                merged, report = refresh({'series': [source]}, {key: copy.deepcopy(prior)},
+                                         {}, NOW, lambda *_: candidate)
+                self.assertEqual(merged[key], candidate if valid else prior)
+                row = report['series'][0]
+                self.assertEqual(row['status'], 'validated' if valid else 'failed')
+                if not valid:
+                    self.assertIn('overlap', row['reason'])
+
     def test_bitwise_gap_preserves_both_histories_and_other_series_can_update(self):
         registry=json.loads((pathlib.Path(__file__).resolve().parents[1]
                              / 'src/data/automated-etf-monthly.json').read_text())

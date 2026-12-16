@@ -548,6 +548,13 @@ def refresh(config, current, baseline, now=None, collect=collect_one):
                 if previous['periodStart'] != active['periodStart'] and not extension:reject('Existing return convention changed')
                 if any(previous.get(key) != active.get(key) for key in ['symbol','variant','indexCode','isin','field','consumerScope','mic','ticker','valuationBasis','navCurrency','navProvider','productId','identityFrom','navHistoryKind','dwsIdentityBasis']):
                     reject('Existing exact series identity changed')
+                # BTCE.DE lost its pre-November history at the provider. Even
+                # a restored full series must reconcile every approved month
+                # before an automatic extension. Revisions need separate review.
+                if source['id'] == 'etfDE000A27Z304':
+                    approved = previous['points']
+                    if not approved or active['points'][:len(approved)] != approved:
+                        reject('BTCE.DE adjusted history overlap missing or revised')
                 # A stale response can also rescale historical adjusted levels.
                 # Date monotonicity is independent of whether the months changed.
                 prior_level=previous.get('latestLevel')or{}
