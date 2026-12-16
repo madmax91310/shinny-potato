@@ -6,10 +6,12 @@
     "maxAgeHours": 48,
     "artifact": "practical-observations",
     "tools": [
-      "Fiches pratiques"
+      "Fiches pratiques",
+      "Banque de tweets"
     ],
     "collectionSteps": [
-      "Collect observations: collect"
+      "Collect observations: collect",
+      "Collect observations: guides"
     ],
     "validationSteps": [
       "Validate observations: npm run audit:data-catalog",
@@ -17,7 +19,8 @@
       "Validate collected observations"
     ],
     "paths": [
-      "/fiches-pratiques"
+      "/fiches-pratiques",
+      "/banque-tweets"
     ]
   },
   "update-editorial-radar.yml": {

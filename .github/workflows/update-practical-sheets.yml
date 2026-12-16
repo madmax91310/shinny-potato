@@ -13,6 +13,9 @@ on:
     paths:
       - '.github/workflows/update-practical-sheets.yml'
       - 'scripts/*practical*'
+      - 'scripts/*guide*'
+      - 'src/pages/tweet-bank/**'
+      - 'public/data/etf-guide-review.json'
       - 'src/pages/practical-sheets/**'
       - 'src/data/*practical*'
 permissions:
@@ -33,7 +36,8 @@ jobs:
     outputs:
       candidate_status: ${{ steps.candidates.outcome }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
-      failed: ${{ steps.collect.outcome == 'failure' }}
+      guides_failed: ${{ steps.guides.outcome == 'failure' }}
+      failed: ${{ steps.collect.outcome == 'failure' || steps.guides.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -54,6 +58,12 @@ jobs:
         id: collect
         continue-on-error: true
         run: python scripts/collect_practical_sheets.py --apply --output "$RUNNER_TEMP/practical-observation.json"
+      - run: python -m unittest discover -s scripts -p test_guide_review.py
+      - run: node scripts/test-guide-rotation.mjs
+      - name: "Collect observations: guides"
+        id: guides
+        continue-on-error: true
+        run: python scripts/refresh_guides.py
       - name: Report source changes and failures
         if: always()
         run: |
@@ -84,6 +94,7 @@ jobs:
         with:
           name: practical-observations
           path: |
+            public/data/etf-guide-review.json
             ${{ runner.temp }}/practical-observation.json
             ${{ runner.temp }}/**/*.contract-plan.json
           retention-days: 35
@@ -95,7 +106,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          bash scripts/commit-validated-data.sh 'Refresh official practical sheet references' src/data/automated-practical-sheets.json
+          bash scripts/commit-validated-data.sh 'Refresh official practical sheet references' src/data/automated-practical-sheets.json public/data/etf-guide-review.json
   deploy:
     needs: refresh
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
@@ -111,7 +122,7 @@ jobs:
 
   report-failures:
     needs: [refresh, deploy]
-    if: ${{ always() && github.event_name != 'pull_request' && needs.refresh.outputs.failed == 'true' }}
+    if: ${{ always() && (needs.refresh.outputs.failed == 'true' && github.event_name != 'pull_request' || needs.refresh.outputs.guides_failed == 'true') }}
     runs-on: ubuntu-26.04
     steps:
       - run: |
