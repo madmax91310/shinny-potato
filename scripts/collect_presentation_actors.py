@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import pathlib
+import subprocess
 import os
 import re
 from bs4 import BeautifulSoup
@@ -93,7 +94,10 @@ def parse(id_, documents, today):
   required(r'récupère donc les 20% de TVA.*?impact économique net est donc bien en HT',fees)
   offers=[offer('gfi-patrimoine','GFI France Valley Patrimoine','Parts du GFI Patrimoine, hors autres produits France Valley ; communication publicitaire, DIC sur demande.',{'access':f'Minimum annoncé dans les caractéristiques : {fmt(ticket)} €. La page conserve ailleurs un ancien montant : retenir la rubrique du produit et confirmer avant souscription.','fees':f'Souscription : {fmt(entry)} % TTC maximum. Gestion du GFI : {fmt(management)} % TTC/an maximum sur la valeur des actifs. Dépositaire : 4 200 € TTC + 0,048 % jusqu’à 50 M€, 0,03 % entre 50 et 200 M€, 0,018 % au-delà. Acquisition : expertise environ 12–120 € TTC/ha, transaction {fmt(transaction)} % TTC, notaire/mutation environ {fmt(notary)} %. Donation/succession : procédure forfaitaire 1 200 € TTC. Frais du véhicule, bases distinctes ; TVA récupérée par le GFI, impact économique HT selon la page.','duration':f'Placement recommandé : au moins {fmt(horizon)} ans ; détention minimale ELTIF : {fmt(minimum)} mois. Ni le minimum de détention ni la recommandation ne garantissent une sortie.','income':'Exploitation forestière et évolution du prix des parts ; excédent d’exploitation réinvesti dans le fonds, revenus non garantis.','exit':'Revente dépendante des souscriptions ou acquisitions enregistrées ; pas de garantie de délai ni de prix.'},['DIC et conditions de souscription actualisées à obtenir'],[['Minimum annoncé',f'{fmt(ticket)} €'],['Souscription max.',f'{fmt(entry)} % TTC'],['Gestion max. / an',f'{fmt(management)} % TTC']])]
   dic=texts[3]
-  required(r'Nom du produit : GFI FRANCE VALLEY PATRIMOINE',dic)
+  # The ELTIF registration identifies the fund, not the share class.
+  required(r"Nom du produit : GFI FRANCE VALLEY PATRIMOINE Nom de l[’']Initiateur du PRIIP : FRANCE VALLEY Code ISIN : FR001400NIQ1\b",dic)
+  if any(dic.count(label)!=1 for label in ('Nom du produit :','Code ISIN :','Date de production du document')):
+   raise ValueError('Ambiguous France Valley DIC identity or edition')
   stamp=required(r'Date de production du document d’informations clés : (\d{2})/(\d{2})/(20\d{2})',dic)
   dic_date=f'{stamp[3]}-{stamp[2]}-{stamp[1]}'
   if dt.date.fromisoformat(dic_date)>today:raise ValueError('Future GFI key information document')
@@ -149,9 +153,33 @@ def parse(id_, documents, today):
   offers=[offer('projets','Projets Enerfip — convention investisseur','Règles de la plateforme ; taux, émetteur et échéance restent propres à chaque opération.',{'access':f'Minimum fixé par chaque levée, plancher de {fmt(ticket)} € dans la convention.','fees':f'Pas de frais directs ordinaires annoncés, avec exceptions contractuelles : {fmt(wallet)} € possible par virement entrant inférieur à 100 € ; 1 € possible pour un bulletin signé d’au moins 2 500 € non libéré en fin de levée. Frais indirects possibles si une société interposée les supporte ; détail sur demande.','duration':'Échéance du titre indiquée dans les termes et conditions de la levée ; aucune durée commune qualifiée.','income':'Intérêts ou résultat des titres souscrits ; taux et échéancier à lire dans la fiche de l’opération.','exit':'Remboursement dépendant de l’émetteur ; présence d’Enerdeal ne garantit ni acquéreur ni prix de revente.'},['Projet précis : FICI, émetteur, taux, échéance et frais indirects'],[['Plancher plateforme',f'{fmt(ticket)} €'],['Instrument','Selon projet'],['Durée','Selon titre']])]
  elif id_=='hectarea':
   ticket=val(r'Vous pouvez investir à partir de ([\d ]+)€ avec Hectarea',texts[2])
-  a,b=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% au moment de l’investissement',t.replace("l'investissement",'l’investissement')).groups())
-  c,d=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% sur les fermages',t).groups())
-  required(r'sur la plus-value lors du rachat',t)
+  fees_page=t.replace("’","'")
+  revised='revente du terrain, notre commission' in fees_page or 'Hectarea perçoit' in fees_page
+  if revised:
+   def rates(pattern,page=fees_page):
+    matches=re.findall(pattern,page)
+    if len(matches)!=1:raise ValueError('Missing or ambiguous Hectarea fee: '+pattern[:50])
+    return tuple(map(number,matches[0]))
+   spread=r'([\d,.]+) ?% à ([\d,.]+) ?%'
+   a,b=rates(r"commission de "+spread+r" au moment de l'investissement")
+   c,d=rates(r"sur certains projets, nous prenons une commission de "+spread+r" sur les fermages")
+   gain=val(r"À la revente du terrain, notre commission est de ([\d,.]+) % de la plus-value ?, seulement s'il y en a une",fees_page)
+   required(r'payée par le projet et comprise dans le montant collecté',t)
+   required(r'Les loyers annoncés en sont déjà nets',t)
+   required(r'Nous ne prenons aucun frais sur les montants sous gestion',t)
+   if ((a,b)!=rates('Le taux de commission est de '+spread)
+       or (c,d)!=rates('sur certains projets seulement, '+spread+' des fermages')
+       or gain!=val(r"Lors de la revente du terrain, Hectarea perçoit ([\d,.]+) % de la plus-value, seulement s'il y en a une",fees_page)
+       or fees_page.count('de la plus-value')!=2 or 'sur la plus-value lors du rachat' in fees_page):
+    raise ValueError('Conflicting Hectarea commissions')
+   bounded(gain,0,100,'Hectarea resale commission')
+   cutoff,cost=rates(r"offert dès ([\d,.]+) €, ([\d,.]+) € TTC de frais en de-çà",texts[1])
+   if (cutoff,cost)!=rates(r"montant inférieur à ([\d,.]+)€ \(([\d,.]+) € TTC de frais\)",texts[1]) or not 0<cost<cutoff or cost!=round(cost,2):
+    raise ValueError('Conflicting Hectarea withdrawal costs')
+  else:
+   a,b=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% au moment de l’investissement',t.replace("l'investissement",'l’investissement')).groups())
+   c,d=map(number,required(r'commission de ([\d,.]+)% à ([\d,.]+)% sur les fermages',t).groups())
+   required(r'sur la plus-value lors du rachat',t)
   if not 0<=a<=b<=100 or not 0<=c<=d<=100:raise ValueError('Inconsistent Hectarea commissions')
   threshold=val(r'Retrait.*?montant inférieur à ([\d,.]+)€',texts[1])
   required(r'versés systématiquement et mensuellement',texts[1])
@@ -159,6 +187,18 @@ def parse(id_, documents, today):
   offers=[offer('obligations-foncieres','Obligations foncières Hectarea','Offre obligataire dès 100 € ; exclut l’achat direct de terres dès 100 K€.',{'access':f'Obligations dès {fmt(ticket)} € annoncés ; émission et conditions propres au terrain.','fees':f'Structuration initiale : {fmt(a)} à {fmt(b)} %. Commissions de {fmt(c)} à {fmt(d)} % sur les fermages et la plus-value de rachat. Pas de frais sur les montants sous gestion annoncés. Retraits du portefeuille inférieurs à {fmt(threshold)} € : frais possibles, montant non chiffré sur la page.','duration':'Durée de l’obligation et calendrier de rachat propres au projet ; l’exemple de calcul de TRI ne fixe pas une durée commune.','income':'Fermages versés mensuellement sur le portefeuille ; démarrage parfois différé après le financement. Plus-value de rachat éventuelle, non garantie.','exit':'Le retrait des sommes disponibles du portefeuille ne constitue pas une revente des obligations ; conditions de sortie propres au titre.'},['Projet précis : échéance, émetteur, coupon et tarif de petit retrait'],[['Accès annoncé',f'{fmt(ticket)} €'],['Structuration',f'{fmt(a)}–{fmt(b)} %'],['Frais loyers / gain',f'{fmt(c)}–{fmt(d)} %']])]
   offers[0]['fields']['income']['sourceUrl']=urls[1]
   offers[0]['fields']['fees']['sourceUrls']=urls
+  offers[0]['fields']['access']['sourceUrl']=urls[2]
+  if revised:
+   minimum=val(r'Retrait à partir de ([\d,.]+) ?€',texts[1])
+   if not 0<minimum<cutoff:raise ValueError('Invalid Hectarea withdrawal minimum')
+   if threshold!=cutoff:raise ValueError('Conflicting Hectarea withdrawal threshold')
+   amount=f'{cost:.2f}'.replace('.',',')
+   offers[0]['fields']['fees']['value']=(
+    f'Structuration initiale payée par le projet et incluse dans la collecte : {fmt(a)} à {fmt(b)} %. '
+    f'Sur certains projets, commission de {fmt(c)} à {fmt(d)} % sur les fermages, déjà déduite des loyers annoncés. '
+    f'À la revente, {fmt(gain)} % de la plus-value uniquement en cas de gain. '
+    f'Pas de frais sur les montants sous gestion. Retrait dès {fmt(minimum)} € : {amount} € TTC sous {fmt(cutoff)} €, gratuit dès {fmt(cutoff)} €.')
+   offers[0]['highlights']=[['Fermages selon projet',f'{fmt(c)}–{fmt(d)} %'],['Sur gain à la revente',f'{fmt(gain)} %'],[f'Retrait de {fmt(minimum)} à < {fmt(cutoff)} €',f'{amount} € TTC']]
  elif id_=='bricks':
   ticket=val(r'à partir de ([\d ]+) euros')
   required(r'pas de frais d’entrée, ni frais de gestion',t);free=val(r'retraits \((\d+) gratuits par an\)')
@@ -236,12 +276,12 @@ def parse(id_, documents, today):
   for o in offers:
    o['scopeType']='platform'
    o['projectRequirements']=project_requirements[id_]
-   o['missing']=['Montant des frais de petits retraits non publié.'] if id_=='hectarea' else []
+   o['missing']=['Montant des frais de petits retraits non publié.'] if id_=='hectarea' and not revised else []
  if effective and dt.date.fromisoformat(effective)>today:raise ValueError('Future source terms')
  for o in offers:
   for f in o['fields'].values():
    f['checkedAt']=today.isoformat()
-   if effective:f['effectiveAt']=effective
+   if effective:f['sourceUpdatedAt' if id_=='hectarea' else 'effectiveAt']=effective
  return {'id':id_,'checkedAt':today.isoformat(),'verification':'public-terms','sources':[{'url':u,'sha256':hashlib.sha256(doc.encode()).hexdigest()} for u,doc in zip(urls,documents)],'offers':offers}
 
 def platform_activity(id_, documents, today):
@@ -280,7 +320,17 @@ def platform_activity(id_, documents, today):
 
 def collect(id_,today):
  raw=[fetch(u) for u in SOURCES[id_]]
- documents=[pdf_text(data) if u.endswith('.pdf') else data.decode() for u,data in zip(SOURCES[id_],raw)]
+ documents=[]
+ for url,data in zip(SOURCES[id_],raw):
+  if not url.endswith('.pdf'):
+   documents.append(data.decode())
+   continue
+  if not data.startswith(b'%PDF-') or not data.rstrip().endswith(b'%%EOF'):
+   raise ValueError('Missing or incomplete official PDF')
+  try:
+   documents.append(pdf_text(data))
+  except subprocess.SubprocessError as exc:
+   raise ValueError('Unreadable official PDF') from exc
  proof_dir=os.environ.get('ACTOR_SOURCE_PROOF_DIR')
  if proof_dir:
   dest=pathlib.Path(proof_dir);dest.mkdir(parents=True,exist_ok=True)
@@ -316,13 +366,17 @@ def refresh(previous,adapters,today):
    if record['id']!=id_ or record['checkedAt']!=today.isoformat() or not record['offers']:raise ValueError('Wrong actor or collection date')
    if len(record['offers'])!=len({o['id'] for o in record['offers']}):raise ValueError('Duplicate offer identities')
    old=previous.get(id_,{})
+   if id_=='hectarea' and old.get('offers') and not old['offers'][0]['missing'] and record['offers'][0]['missing']:
+    raise ValueError('Hectarea withdrawal evidence lost')
    if record['checkedAt']<old.get('checkedAt',''):raise ValueError('Regressing collection date')
    old_offers={o['id']:o for o in old.get('offers',[])};new={o['id']:o for o in record['offers']}
    if not old_offers.keys()<=new.keys():raise ValueError('Qualified offer disappeared')
    for key,o in new.items():
     if set(o['fields'])!=set(LABELS) or any(not f.get('value') or not f.get('sourceUrl','').startswith('https://') for f in o['fields'].values()):raise ValueError('Incomplete source-qualified terms')
-    old_dates=[f['effectiveAt'] for f in old_offers.get(key,{}).get('fields',{}).values() if f.get('effectiveAt')]
-    new_dates=[f['effectiveAt'] for f in o['fields'].values() if f.get('effectiveAt')]
+    def terms_date(f):
+     return f.get('effectiveAt') or (f.get('sourceUpdatedAt') if id_=='hectarea' else None)
+    old_dates=[terms_date(f) for f in old_offers.get(key,{}).get('fields',{}).values() if terms_date(f)]
+    new_dates=[terms_date(f) for f in o['fields'].values() if terms_date(f)]
     if old_dates and (not new_dates or min(new_dates)<max(old_dates)):raise ValueError('Regressing effective terms')
    result[id_]=record;observations.append({'id':id_,'name':id_,'status':'success'})
   except Exception as e:observations.append({'id':id_,'name':id_,'status':'failure','reason':str(e)[:500]})

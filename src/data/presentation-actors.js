@@ -1,3 +1,4 @@
+import { currentEvidence } from './evidence-freshness.js'
 import observations from './automated-presentation-actors.json' with { type: 'json' }
 // Qualitative actor presentations, manually checked against public official pages.
 // These are not project subscriptions or automatically refreshed performance records.
@@ -160,16 +161,18 @@ export function applyActorOffer(record, offerId = record.offers?.[0]?.id) {
     highlights: selected.highlights, checkedAt: observations[record.id]?.checkedAt ?? record.checkedAt,
     verification: 'public-terms',
     sources: [...new Map([...record.sources, ...Object.values(selected.fields).flatMap(field => (field.sourceUrls ?? [field.sourceUrl]).map(url => ({ label: 'Conditions publiques de l’offre', url })))].map(source => [source.url, source])).values()] }
+  if (record.id === 'france-valley' && offerId === 'gfi-patrimoine')
+    result.highlights = [['Support','Parts de GFI'],['Actif','Forêts'],['Liquidité','Limitée']]
   const activity=observations[record.id]?.activity
   if(activity?.status==='ceased')Object.assign(result,{
     activity, offer:'Cessation d’activité — information aux investisseurs existants',
     intro:`${record.name} annonce avoir cessé son activité. Le jugement de liquidation est daté du ${activity.judgmentAt.split('-').reverse().join('/')}.`,
     vehicle:'Investissements déjà souscrits, selon leurs contrats',
     distinction:'Cet avis de cessation ne décrit aucune nouvelle offre et ne garantit pas la récupération des sommes investies.',
-    mechanism:activity.notice,
+    mechanism:`Avis contrôlé le ${activity.checkedAt.split('-').reverse().join('/')} — ${activity.notice}`,
     access:'La plateforme a mis fin à ses activités. Les anciennes modalités de souscription sont conservées uniquement en archive.',
     income:'Le devenir des investissements existants reste à suivre dans leurs documents et auprès de leur gestionnaire.',
-    liquidity:'Le transfert vers Run Off est annoncé ; les accès ne sont pas encore ouverts selon l’avis contrôlé. Aucun délai de récupération ni montant remboursé n’est établi.',
+    liquidity:'Le suivi des investissements ne garantit aucun remboursement. Le délai et le montant d’une éventuelle récupération restent inconnus.',
     highlights:[['Statut','Activité cessée'],['Jugement',activity.judgmentAt.split('-').reverse().join('/')],['Suivi','Gestion extinctive']],
   })
   const cache = offerCache.get(record) ?? new Map()
@@ -225,14 +228,24 @@ function shortActorField(record, field) {
   if (field === 'exit' && record.id === 'france-valley') return 'La sortie dépend d’un acquéreur ou de nouvelles souscriptions. Prix et délai non garantis.'
   return value
 }
-export function buildActorTweet(record) {
+export function buildActorTweet(record, now = new Date()) {
+  const activity = record.activity
+  const datedNotice = activity && currentEvidence(activity.checkedAt, activity.checkedAt, 'product.default', now)
+    && activity.runoffAccess === 'open' && activity.runoffAccessCheckedAt === activity.checkedAt
+    && activity.runoffMigrationCheckedAt === activity.checkedAt
+    && activity.runoffDataMigration === 'in-progress' && !/pas encore ouverts/i.test(activity.notice)
   const offer = record.selectedOffer
   if(record.activity?.status==='ceased')return [
-    record.intro, record.mechanism,
+    record.intro, datedNotice ? record.mechanism : record.liquidity,
     `📦 ${record.vehicle}. ${record.distinction}`,
-    `🚪 ${record.liquidity}`,
+    datedNotice ? `🚪 ${record.liquidity}` : null,
     `⚠️ Le capital et les revenus ne sont pas garantis. ${record.risks}`,
     `Avis officiel contrôlé le ${record.activity.checkedAt.split('-').reverse().join('/')} : ${record.activity.sourceUrl}`,
+  ].filter(Boolean).join('\n\n')
+  if (record.id === 'france-valley' && offer.id === 'gfi-patrimoine') return [
+    `${record.intro} 👇`, `📦 Ce que tu détiens : ${record.vehicle}.\n${record.distinction}`,
+    '💸 Consulte le document d’informations clés de cette part pour connaître les frais et les conditions de détention.',
+    `⚠️ Le capital et les revenus ne sont pas garantis. ${record.risks}`, `💬 ${actorQuestions[record.family]}`,
   ].join('\n\n')
   return [
     `${record.intro} 👇`,

@@ -19,14 +19,35 @@ try {
     if (record.selectedOffer.scopeType === 'platform') {
       await page.getByRole('heading',{name:'Fonctionnement de la plateforme',exact:true}).waitFor()
       await page.getByRole('heading',{name:'Conditions propres à chaque projet',exact:true}).waitFor()
-      assert.equal(await page.getByRole('heading',{name:'Informations à compléter',exact:true}).count(),record.id === 'hectarea' ? 1 : 0)
-      if (record.id === 'hectarea') await page.getByText('Montant des frais de petits retraits non publié.',{exact:true}).waitFor()
+      assert.equal(await page.getByRole('heading',{name:'Informations à compléter',exact:true}).count(),0)
+      if (record.id === 'hectarea') await page.locator('.scpi-evidence').getByText(/1,20 € TTC/).waitFor()
     }
     await page.getByRole('tab',{name:'Texte',exact:true}).click()
     assert.equal(await page.locator('#actor-draft').inputValue(),buildActorTweet(record))
+    if (['tudigo', 'hectarea'].includes(record.id)) {
+      await page.getByRole('button',{name:'Copier le texte',exact:true}).click()
+      const original=await page.evaluate(()=>navigator.clipboard.readText())
+      assert.equal(original,buildActorTweet(record))
+      assert.doesNotMatch(original,/accès ne sont pas encore ouverts|8 à 12 % sur les fermages/)
+    }
+    const warning = page.locator('.workspace-actions [role=alert]')
+    if (record.id === 'france-valley') assert.match(await warning.innerText(), /DIC du 20.04.2026/)
+    if (record.id === 'tudigo' || record.id === 'hectarea') {
+      assert.equal(await warning.count(),0)
+      await page.locator('#actor-draft').fill(record.id === 'tudigo' ? 'Les accès ne sont pas encore ouverts' : '8 à 12 % sur les fermages')
+      await warning.waitFor()
+      assert(await page.getByRole('button',{name:'Copier le texte',exact:true}).isDisabled())
+      const retained = await page.locator('#actor-draft').inputValue()
+      await families.getByRole('button',{name:'Forêts et actifs naturels',exact:true}).click()
+      await families.getByRole('button',{name:ACTOR_FAMILIES.find(row=>row.id===record.family).label,exact:true}).click()
+      await page.getByRole('tab',{name:'Texte',exact:true}).click()
+      assert.equal(await page.locator('#actor-draft').inputValue(), retained)
+      assert(await page.getByRole('button',{name:'Copier le texte',exact:true}).isDisabled())
+    }
     await page.locator('#actor-draft').fill(`Retouche ${record.id}`)
     await page.getByRole('button',{name:'Copier le texte',exact:true}).click()
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),`Retouche ${record.id}`)
+    assert.equal(await warning.count(),record.id === 'france-valley' ? 1 : 0)
     await page.getByRole('tab',{name:'Image',exact:true}).click()
     const img=page.getByRole('img',{name:`Visuel de ${record.name}`,exact:true});await img.waitFor()
     const url=await img.getAttribute('src')
