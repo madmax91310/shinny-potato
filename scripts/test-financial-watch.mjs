@@ -112,3 +112,12 @@ assert.deepEqual(inventory(Date.parse('2026-12-16'),sample).slice(0,2).map(r=>r.
   ['etfDE000A27Z304','etfIE00B52SF786Nav'])
 assert.equal(producer({...sample[0],id:sample[1].id}),undefined)
 assert.equal(producer({...sample[0],sourceRegistry:'src/data/automated-monthly.json'}),undefined)
+
+const monthlyYaml="cron: '15 6 2,4,8,16 * *'\ncron: '45 6 * * *'"
+assert.equal(nextSlot(monthlyYaml,Date.parse('2026-12-15T17:17Z')),Date.parse('2026-12-16T06:15Z'))
+assert.equal(nextSlot(monthlyYaml,Date.parse('2026-12-16T06:15Z')),Date.parse('2026-12-16T06:45Z'))
+const btce={...sample[0],asOf:'2026-10',checkedAt:'2026-11-06'}
+const [due]=inventory(Date.parse('2026-12-16T17:17Z'),[btce])
+assert.equal(due.deadline,'2026-12-17T00:00:00.000Z')
+assert.equal(due.schedule,'trop tard')
+assert.equal(inventory(Date.parse(due.deadline),[btce])[0].window,'expiré')

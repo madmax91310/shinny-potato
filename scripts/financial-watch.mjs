@@ -98,21 +98,34 @@ export function deadline(row) {
   const observed=row.asOf.length<=7?Date.UTC(year,month??12,0):Date.parse(row.asOf.slice(0,10))
   return Math.min(check,observed+day*(dataDays+1))
 }
-// Only assign an exact next slot to daily jobs with an unambiguous UTC schedule.
+// A monthly retry can coexist with a full run on selected calendar days.
+// Only infer a recurring opportunity when at least one daily slot is present.
 export function nextSlot(yaml,now){
-  if(/timezone:/.test(yaml)||(yaml.match(/cron:/g)??[]).length!==1)return null
-  const match=yaml.match(/cron:\s*['"](\d+) (\d+) \* \* \*['"]/)
-  if(!match)return null
-  const slot=Math.floor(now/day)*day+(+match[2]*60 + +match[1])*60000
-  return slot<=now?slot+day:slot
+  if(/timezone:/.test(yaml))return null
+  const lines=yaml.split('\n').filter(line=>/^\s*(?:-\s*)?cron:/.test(line))
+  const rules=lines.map(line=>line.match(/cron:\s*['"](\d+) (\d+) (\*|\d+(?:,\d+)*) \* \*['"]/))
+  if(rules.some(r=>!r||+r[1]>59||+r[2]>23||
+    (r[3]!=='*'&&r[3].split(',').some(d=>+d<1||+d>31)))||
+    !rules.some(r=>r[3]==='*'))return null
+  let next=Infinity
+  const today=Math.floor(now/day)*day
+  for(const date of [today,today+day]){
+    for(const [,m,h,days] of rules){
+      if(days!=='*'&&!days.split(',').map(Number).includes(new Date(date).getUTCDate()))continue
+      const slot=date+(+h*60 + +m)*60000
+      if(slot>now)next=Math.min(next,slot)
+    }
+  }
+  return Number.isFinite(next)?next:null
 }
+export const publicationMargin=2*3600000
 export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOString().slice(0,10)).rows){
   const result=[]
   const slots=Object.fromEntries(workflows.map(w=>[w,nextSlot(readFileSync('.github/workflows/'+w+'.yml','utf8'),now)]))
   function add(row,end,workflow,hard=false){
     const hours=Number.isFinite(end)?(end-now)/3600000:null
     const slot=slots[workflow]
-    const schedule=!slot||hours===null?'à confirmer':slot>=end?'trop tard':'prévu avant'
+    const schedule=!slot||hours===null?'à confirmer':slot+publicationMargin>=end?'trop tard':'prévu avant'
     const {id,field,checkedAt,asOf,state,type}=row
     const seriesId=monthlySeries(row)
     result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,...(seriesId?{seriesId}:{}),
@@ -293,6 +306,8 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const summaries=Object.entries(windows).map(([days,{observed:r,unavailable}])=>
     days+' j • '+r.status+' • départs '+r.started+'/'+r.expected+' • absences '+r.missing+
     ' • succès initiaux '+r.firstSuccess+' • historiques indisponibles '+unavailable.length)
+  for(const row of late)alerts.push(row.id+' • '+row.field+' • '+row.workflow+
+    ' • aucun créneau avec 2 h de marge avant '+row.deadline+' • vérifier le reçu ou reprendre la part exacte')
   writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication,history,windows,asOf:new Date(now).toISOString()}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     ...summaries,'Créneaux UTC attribués par heure de création. La fin à 2 h utilise updated_at. Publication et origine des relances non déduites.',

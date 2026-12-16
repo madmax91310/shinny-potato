@@ -186,7 +186,13 @@ def collect_yahoo(config, now, fetch=get_json):
         excluded.append({'through':last_missing,'reason':'Incomplete daily/monthly coverage before the retained continuous window'})
         expected = [key for key in expected if key > last_missing]
     elif set(final) != set(expected) or (set(buckets) != set(expected) and not config.get('allowMissingMonthly')):
-        reject('Incomplete/stale Yahoo history')
+        def gaps(source):
+            absent = [key for key in expected if key not in source]
+            if not absent:
+                return '0'
+            return f'{len(absent)} (first {absent[0]}, last {absent[-1]})'
+        reject(f"Incomplete/stale Yahoo history for {config['symbol']}: "
+               f"missing months in daily data: {gaps(final)}, monthly data: {gaps(buckets)}")
     if not expected:
         reject('No complete continuous month remains')
     windows={}

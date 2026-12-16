@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {command,decision,plan} from './financial-recovery.mjs'
+import {command,decision,plan,recovery as assess,dispatch,readWithRetry} from './financial-recovery.mjs'
 import {windowOf} from './financial-watch.mjs'
 
 const day=86400000, start=Date.parse('2026-10-23'), iso=t=>new Date(t).toISOString()
@@ -53,3 +53,34 @@ const nav={...row,workflow:'update-market-monthly',field:'monthly',id:'IE00B52SF
 assert.equal(plan([{...nav,seriesId:undefined}],start+8*day).size,0)
 const targets=plan([nav,nav],start+8*day).get(nav.workflow)
 assert.deepEqual(command(nav.workflow,targets).slice(-2),['-f','series=etfIE00B52SF786Nav'])
+
+// A successful partial collection cannot renew a different certificate.
+const now=start+8*day
+const recent={...run,updated_at:iso(now-8*3600000)}
+const later={...proof(start+2*day),id:'IE00BD1F4M44'}
+const due=plan([later,row],now).get(workflow)
+assert.deepEqual([...assess([recent],due,now).targets.keys()],[row.id])
+assert.equal(assess([recent],due,now).status,'rattrapage')
+assert.equal(assess([{...recent,updated_at:iso(now-3600000)}],due,now).status,'passage récent')
+assert.equal(assess([{...recent,event:'workflow_dispatch',actor:{login:'github-actions[bot]'}}],due,now).status,'relance déjà effectuée')
+assert.equal(assess(Array(3).fill({...recent,conclusion:'failure'}),due,now).status,'arrêt après trois refus')
+assert.equal(command(workflow,due).at(-1),'assets='+row.id+','+later.id)
+const level={...row,workflow:'update-publication-observations',type:'anniversary-levels',field:'niveau',id:'nasdaq100'}
+assert.equal(command(level.workflow,plan([level],now).get(level.workflow)).at(-1),'anniversary_series=nasdaq100')
+let reads=0,posts=0
+const sent=()=>posts++
+const concurrent=()=>++reads===1?[recent]:[{...recent,status:'queued'}]
+assert.equal(dispatch(workflow,due,now,concurrent,()=>1,1,sent),'exécution en cours')
+let sha=0
+assert.throws(()=>dispatch(workflow,due,now,()=>[recent],()=>++sha,1,sent),/master/)
+assert.equal(posts,0)
+const timeout=Object.assign(new Error('timeout'),{code:'ETIMEDOUT'})
+assert.throws(()=>dispatch(workflow,due,now,()=>[recent],()=>1,1,()=>{posts++;throw timeout}))
+assert.equal(posts,1)
+let tries=0
+assert.equal(readWithRetry(()=>{if(++tries===1)throw timeout;return 'ok'},()=>{}),'ok')
+assert.equal(tries,2)
+assert.throws(()=>readWithRetry(()=>{tries++;throw Error('HTTP 429')},()=>{}))
+assert.equal(tries,3)
+const lastChance={...level,checkedAt:iso(now-3600000),deadline:iso(now+3*3600000),schedule:'trop tard'}
+assert(plan([lastChance],now).has(level.workflow))

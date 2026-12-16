@@ -30789,25 +30789,18 @@
     }
   },
   "IE00BD1F4M44": {
-    "checkedAt": "2026-12-16T07:16:07.067442+00:00",
+    "checkedAt": "2026-12-16T09:06:55.223823+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "listings",
+      "pea",
       "currencyHedge"
     ],
-    "pending": [
-      "pea"
-    ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
-      {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-        "error": "HTTP Error 404: Not Found"
-      },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance",
         "error": "HTTP Error 503: Service Unavailable"
@@ -30817,7 +30810,7 @@
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-16T06:18:49.760438+00:00",
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
         "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -30831,7 +30824,7 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-16T06:18:49.760438+00:00",
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
         "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -30845,7 +30838,7 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-16T06:18:49.760438+00:00",
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
         "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -30857,32 +30850,23 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-16T07:16:07.067442+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
+        "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
           "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-            "error": "HTTP Error 404: Not Found"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance",
-            "error": "HTTP Error 503: Service Unavailable"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-16T06:18:49.760438+00:00",
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
         "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -30896,7 +30880,7 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-16T06:18:49.760438+00:00",
+        "lastAttemptAt": "2026-12-16T09:06:55.223823+00:00",
         "lastSuccessAt": "2026-12-16",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",

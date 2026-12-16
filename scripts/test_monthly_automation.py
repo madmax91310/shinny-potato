@@ -76,7 +76,7 @@ class Monthly(unittest.TestCase):
                                                       exchangeTimezoneName='Europe/Berlin',instrumentType='EQUITY')
             return body
 
-        with self.assertRaisesRegex(ValueError,'Incomplete/stale Yahoo history'):
+        with self.assertRaisesRegex(ValueError,r'Incomplete/stale Yahoo history for BTCE\.DE: missing months in daily data: [1-9]\d* \(first 2020-07, last .*monthly data: [1-9]'):
             collect_yahoo(BITWISE_XETRA,NOW,fetch)
 
     def test_bitwise_gap_preserves_both_histories_and_other_series_can_update(self):
