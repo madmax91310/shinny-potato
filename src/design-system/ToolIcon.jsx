@@ -27,6 +27,7 @@ const PATHS = {
   '/fiches-etf': 'M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h6',
   '/tweets-factsheets': 'M4 3h12v5M4 3v18h12v-4M8 7h4m-4 4h3m3 2a4 4 0 1 0 8 0 4 4 0 1 0-8 0m7 3 3 4',
   '/faits-marquants-marches': 'M4 19V5m0 14h17M7 15l4-6 4 3 6-8',
+  '/france-en-cartes': 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
   '/france-100-menages': 'M4 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 18v-3a4 4 0 0 1 8 0v3m4 0v-3a4 4 0 0 1 8 0v3',
   '/banque-tweets': 'M3 4h18v5H3zM5 9v12h14V9m-10 4h6',
   '/bibliotheque-donnees': 'M3 3h12v18H3zM7 7h4m-4 4h3m6 2a4 4 0 1 0 8 0 4 4 0 1 0-8 0m7 3 3 4',
