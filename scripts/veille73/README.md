@@ -2,7 +2,7 @@
 
 Prototype hors production, sans import de l’application ni de la branche #1535.
 Aucun ordonnanceur installé. Le modèle reste hors de .github/workflows.
-Exécuter hors ligne avec `python3 -B scripts/veille73/test_pilot.py` (Python 3.11+, zone Europe/Paris).
+Exécuter hors ligne avec `python3 -B -m unittest discover -s scripts/veille73` (Python 3.11+, zone Europe/Paris).
 Les deux clones concurrents du test partagent uniquement un dépôt temporaire local.
 
 ## Diagnostic intermédiaire du 16 décembre 2026
@@ -63,53 +63,131 @@ Aucun texte intégral, aucune statistique extrapolée. Précision et rappel non 
 sans annotation indépendante. Le temps écoulé depuis la date affichée ne mesure
 ni la disponibilité du flux ni le délai de qualification.
 
-## Protocole proposé après clôture, sous décision distincte
+## Recette reproductible
 
-1. Vérifier la clôture du témoin et son bilan. Ne jamais copier son état.
-   Utiliser un dépôt GitHub **privé dédié**, sans autre workflow, main protégée,
-   accès limité. Copier uniquement les deux modules et le modèle revu dans ce dépôt.
-   Le dépôt applicatif public et ses workflows de publication ne conviennent pas
-   à la conservation de pistes privées. Aucune permission Issues, Pages ou déploiement.
-   contents:write est nécessaire aux commits sur la branche d’état uniquement.
-   Restreindre main par règles GitHub, sans exception pour le robot.
-2. Préparer hors ligne un état neuf dans une branche orpheline state-probe, puis
-   séparément state-week. Seul fichier requis à la racine, state.json contenant
-   le JSON de `dict(initial(T, 7), mode=M)` avec T seconde Unix UTC entière
-   et M probe ou week. Une branche manquante ou corrompue doit bloquer le lancement.
-   Ne jamais réinitialiser une semaine en cours, réécrire l’historique ou restaurer
-   un ancien compteur. Après panne, repartir de la dernière tête distante validée.
-3. Définir PROBE_START et WEEK_START séparément. VEILLE_STOP doit valoir NO
-   et VEILLE_ALLOW doit correspondre exactement à ALLOW-probe ou ALLOW-week.
-   Commencer uniquement par une exécution manuelle probe après clôture, créneau
-   initial de 30 min, deux GET maximum. Valider HTTP, XML, dates, canal,
-   autorisations de réutilisation et état distant avant décision sur la semaine.
-   Aucun suivi de redirection, aucune relance 403/429. Attendre au minimum 24 h
-   depuis la dernière requête du test avant la semaine, sans chevauchement.
-   Le format XML réel et les en-têtes doivent encore être confirmés sur runner.
-4. Si autorisé ensuite, aligner le cron UTC sur T et retirer la planification
-   à la fin. AMF toutes les six heures, DILA toutes les 24 h, départ inclus,
-   fin exclue. Bilan manuel week à T+168 h ou plus tard sans collecte. Pour arrêter,
-   committer STOP à la racine de la branche d’état et désactiver le workflow.
-   Une requête déjà en vol peut se terminer. Conserver les réservations.
-5. Le rapport Actions donne uniquement des compteurs et les absences par heure UTC.
-   Une lecture valide inclut un flux inchangé. Une réservation sans résultat
-   n’est jamais un succès. Objectif de pilotage strictement supérieur à 98 %,
-   donc 35/35, avec 28/28 AMF et 7/7 DILA. Échantillon insuffisant pour garantir
-   une disponibilité à long terme. Vérifier aussi les retards, les incidents et
-   les fiches par revue indépendante. Supprimer les données privées à l’issue
-   de la revue selon la politique de conservation retenue.
+Dans ce dossier, exécuter `python3 -B -m unittest discover`, puis
+`python3 -B test_scenarios.py` pour afficher les mesures. Le test de référence
+isole la condition de temporisation historique et reproduit les absences.
+Le décalage entre les deux déclenchements est 6 h moins 260,441 secondes,
+soit environ 4 min 21 s avec les heures arrondies. Une autre heure donne 72,331 s
+dans le test. En service, le calcul utilise le dernier départ de requête enregistré.
+Aucun changement de l’horloge système. Les deux tests d’intégration de stockage
+utilisent Git local et des clones distincts, sans valider le transport GitHub.
 
-Le calendrier attendu révèle les absences au passage suivant ou au bilan.
-Un déclenchement jusqu’à cinq minutes en avance attend l’ouverture. Aucun
-rattrapage hors fenêtre. Le registre conserve déclenchement, admissibilité,
-autorisation et résultat, avec une seule réservation par source et créneau.
-Le commit distant précède l’accès. La mise à jour exige le parent exact et son
-descendant direct. En cas de conflit, abandon. Si la réservation reste seule,
-on retient une borne prudente de 60 s pour le départ de la requête.
-Les réponses invalides laissent la dernière référence intacte.
+| Cas simulé | AMF | DILA | Tentées | Valides | Non tentées | Incertaines |
+|---|---:|---:|---:|---:|---:|---:|
+| 72 h référence | 9/12 | 2/3 | 11 | 11 | 4 | 0 |
+| 72 h corrigé | 10/12 | 2/3 | 12 | 12 | 3 | 0 |
+| Semaine nominale, avance de deux minutes ou doubles lancements, séparément | 28/28 | 7/7 | 35 | 35 | 0 | 0 |
+| Hors fenêtre ou expiration durant l’attente, séparément | 27/28 | 7/7 | 34 | 34 | 1 | 0 |
+| Runner absent à H+48 | 27/28 | 6/7 | 33 | 33 | 2 | 0 |
+| 403, 429 ou flux invalide à H+42, séparément | 27/28 | 7/7 | 35 | 34 | 0 | 0 |
+| Arrêt pendant l’attente à H+42 | 7/28 | 2/7 | 9 | 9 | 26 | 0 |
+| Panne après requête fictive à H+42 | 27/28 | 7/7 | 35 | 34 | 0 | 1 |
 
-Les planifications GitHub peuvent être retardées ou omises. Pour 28 passages
-hebdomadaires, une sonde et un bilan, plafond configuré de 30 × 39 = 1 170
-minutes de jobs hors relances, généralement bien moins. Contrôler le solde de
-minutes Linux privées et interdire la facturation avant activation. Vérifier les
-droits du jeton et la persistance sur clones propres. Aucun test distant exécuté.
+Aucun double appel ni transport de notification. Le simulateur voit le départ de
+la requête avant la panne. Le registre ne peut en certifier que 34. Une
+réservation sans résultat est incertaine, même si la panne a précédé le départ.
+L’objectif de pilotage supérieur à 98 % exige **35/35 réellement valides**,
+flux inchangés compris. Les dénominateurs restent fixes après arrêt ou panne.
+
+## Procédure future uniquement, après clôture confirmée
+
+Le dépôt applicatif public ne doit recevoir ni état, ni workflow actif, ni secret.
+Préférer un seul dépôt privé dédié, sans autre code. Le GITHUB_TOKEN du job a
+besoin de contents:write pour lire et écrire dans ce dépôt. Cette permission
+s’applique au dépôt entier. Protéger main, interdire les suppressions et mises
+à jour non linéaires des branches d’état, sans exception pour le robot.
+Le rapport et la seconde recette n’effectuent aucune écriture Git mais héritent
+du même droit du job. Aucun droit Issues, Pages, id-token ou administration.
+Un dépôt d’état distinct demanderait une identité supplémentaire autorisée sur
+ce second dépôt, par exemple une GitHub App limitée à son contenu. Le jeton
+standard du dépôt public ne le permet pas. Cela ajouterait une rotation de
+secrets, des permissions et des risques de traces publiques. Écarter cette option.
+
+1. Après confirmation séparée, contrôler la confidentialité, les accès, la
+   politique Actions et les limites de facturation. Copier les modules Python
+   du pilote dans scripts/veille73 du dépôt privé. Réserver les modèles à son
+   répertoire .github/workflows, avec extension .yml. Ne jamais activer le mode
+   debug. Aucune mise en cache ni artefact. Ne transmettre aucun contenu du témoin.
+2. Chaque état initial est un commit racine volontaire dans une **nouvelle**
+   branche orpheline state-MODE contenant uniquement state.json. Depuis le
+   répertoire des modules, `python3 -B prepare.py MODE T` écrit le JSON sur stdout.
+   Le rediriger vers un fichier neuf, hors des logs. T est une seconde Unix UTC
+   entière. Ni le chargement ni les exécutions planifiées ne créent de branche.
+   Refuser toute réinitialisation. Utiliser uniquement des branches vierges.
+3. Définir TEMOIN_CLOS=YES et VEILLE_STOP=NO après vérification. Pour la sonde,
+   installer private.yml.example sans planification. Choisir PROBE_START,
+   préparer state-probe avec ce T, régler VEILLE_ALLOW=ALLOW-probe et confirmer
+   manuellement probe dans la fenêtre. Un seul GET par flux, au moins 10 s entre
+   départs, 12 s et 1 Mo maximum par réponse. Aucun suivi de redirection ou
+   rattrapage. Vérifier deux succès, origines, dates, XML, droits de réutilisation
+   et état distant. Tout échec suspend la décision.
+4. Recette fictive distincte avec persistence.yml.example, state-fixture préparée
+   avec `fixture 1800000000`, VEILLE_ALLOW=ALLOW-fixture. Déclencher write puis
+   verify sur deux runners neufs. Exiger deux succès fictifs et une tête Git
+   identique avant et après verify. Aucun accès aux flux dans cette recette.
+5. Seulement après nouvelle autorisation, attendre au moins 24 h après la sonde.
+   Choisir WEEK_START=T sur une minute UTC entière. Préparer state-week et
+   générer le modèle privé via `python3 -B prepare.py template T`. Vérifier
+   avec actionlint, remplacer le modèle de sonde. Avec ALLOW-week, confirmer
+   manuellement week entre T−5 min et T+30 min, de préférence avant T.
+   Un premier commit enregistre ce départ. Les 27 passages suivants sont
+   planifiés toutes les 6 h, DILA chaque quatrième passage. Le 28e réveil
+   à T+168 h ne fait que le bilan. Si ce réveil manque, utiliser report après
+   échéance. Aucune lecture après la fin. Les crons sans année se répètent
+   annuellement, retirer le workflow dès clôture et supprimer les autorisations.
+6. Arrêt prioritaire par commit de STOP à la racine de la branche d’état, puis
+   bloquer VEILLE_STOP et annuler le job si nécessaire. Les variables de job
+   seules ne changent pas en cours de route. La tête distante est contrôlée
+   après attente et juste avant la requête. Une lecture déjà engagée peut finir.
+   En fin de revue, retirer les modèles, variables et branches de test selon la
+   politique de conservation approuvée. La suppression d’une branche ne garantit
+   pas l’effacement immédiat de son historique.
+
+### Récupération
+
+Sur conflit, ne jamais répéter la lecture. Chaque écriture ajoute un descendant
+direct avec contrôle atomique du parent exact. Un rejet laisse la tête concurrente
+intacte. Relire dans un clone neuf avec deux commits au minimum. Un état deferred
+sans autorisation compte comme manqué après fermeture, reserved comme incertain.
+La réservation pose une borne haute de départ de 60 s pour le calcul suivant.
+Ne reprendre que les futurs créneaux avec un état cohérent. Si la branche manque,
+si le parent est incohérent ou si la continuité est douteuse, bloquer les jobs,
+conserver les références Git restantes et inspecter les commits en lecture seule.
+Ne pas restaurer un ancien compteur ou forcer une réécriture. Si les réservations
+ne peuvent pas être prouvées, abandonner la série. Prévoir une nouvelle décision
+et un nouvel état indépendant après les intervalles minimaux. La protection des
+branches reste indispensable contre une suppression ou un retour forcé côté serveur.
+
+### Ressources et limites, estimation au 16 décembre 2026
+
+[Facturation](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
+[limites](https://docs.github.com/en/actions/reference/limits),
+[jeton](https://docs.github.com/en/actions/concepts/security/github_token),
+[planification](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Un cron GitHub peut être retardé ou omis. Standard Linux à 0,006 USD/min selon
+la documentation consultée. Coût non confirmé. Solde, droits privés et plafonds
+inaccessibles. Exiger un plafond empêchant toute dépense et contrôler le solde
+partagé mensuel avant tout départ.
+
+| Hypothèse | 7 jours | 182 jours théoriques, sans autorisation |
+|---|---:|---:|
+| Lectures AMF + DILA | 28 + 7 | 728 + 182 |
+| Jobs avec bilan unique | 29 | 729 |
+| 2 min/job sans attente supplémentaire | 58 min | 1 458 min |
+| Plafond configuré 39 min/job | 1 131 min | 28 431 min |
+| Corps téléchargés maximum | 35 Mo | 910 Mo |
+| Commits hors initialisation, au plus | 106 | 2 731 |
+| Somme maximale des versions à 2 Mo, avant compression Git | 212 Mo | 5 462 Mo |
+
+Ajouter une fois la sonde et deux recettes, 3 jobs, 2 GET et 45 minutes maximum.
+Les attentes sur runner sont facturables. Cinq minutes d’attente moyenne par
+passage ajouteraient 140 ou 3 640 minutes aux scénarios à 2 min. Le plafond
+inclut les attentes mais exclut les relances manuelles. Les volumes sont des
+bornes de snapshots, pas une mesure du stockage Git. Une version trop grosse
+bloque la sauvegarde et laisse la réservation incertaine. Aucun cache ou artefact
+Actions. Les opérations Git HTTPS ne sont pas des appels REST du pilote.
+La limite documentée de 1 000 requêtes API par heure et dépôt pour le jeton
+standard ne garantit pas la disponibilité Git. Revoir rétention et coût avant
+toute autre durée. Aucun lancement distant réalisé.

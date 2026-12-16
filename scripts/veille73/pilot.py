@@ -174,3 +174,23 @@ def run(load, commit, clock, sleep, fetch, enabled):
             last[source] = sent
         event["finished"] = clock()
         commit(state)
+
+
+def coverage(state, now):
+    """Le registre donne une borne basse des requêtes parties, jamais une estimation."""
+    totals = {}
+    for key, (t, source) in schedule(state).items():
+        m = totals.setdefault(source, dict(expected=0, attempted=0, ok=0, missed=0,
+                                           uncertain=0, pending=0, failed=0))
+        m["expected"] += 1
+        e = state["attempts"].get(key, {})
+        if e.get("result") == "reserved":
+            m["uncertain"] += 1
+        elif "requested" in e:
+            m["attempted"] += 1
+            m["ok" if e["result"] == "ok" else "failed"] += 1
+        elif now >= t + WINDOW or e.get("result") in ("interval", "window"):
+            m["missed"] += 1
+        else:
+            m["pending"] += 1
+    return totals

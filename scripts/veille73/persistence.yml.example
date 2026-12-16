@@ -1,0 +1,33 @@
+name: Recette privée sans flux
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        type: choice
+        options: ['off', write, verify]
+        default: 'off'
+permissions: {}
+jobs:
+  ledger:
+    if: >-
+      github.event.repository.private == true && github.ref == 'refs/heads/main' &&
+      vars.VEILLE_STOP == 'NO' && vars.TEMOIN_CLOS == 'YES' &&
+      vars.VEILLE_ALLOW == 'ALLOW-fixture' && inputs.command != 'off'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      PRIVATE: ${{ github.event.repository.private }}
+      APPROVAL: ${{ vars.VEILLE_ALLOW }}
+      COMMAND: ${{ inputs.command }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: state-fixture
+          path: ledger
+          fetch-depth: 2
+      - run: python3 -I -B -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runpy; runpy.run_module('persistence', run_name='__main__')"

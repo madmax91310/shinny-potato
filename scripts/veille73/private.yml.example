@@ -1,17 +1,18 @@
-# Dépôt privé dédié uniquement. Aucune installation dans .github du projet public.
+# Copie privée uniquement. Générer les 28 dates UTC avec prepare.py template.
 name: Veille interne
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: ['off', probe, week]
+        options: ['off', probe, week, report]
         default: 'off'
-  # Après décision séparée, régler les heures UTC sur le départ choisi.
-  # schedule:
-  #   - cron: '17 1,7,13,19 * * *'
-permissions:
-  contents: write
+      confirm:
+        description: Confirmer le départ manuel ou la lecture du bilan
+        type: boolean
+        default: false
+  # WEEK_SCHEDULE
+permissions: {}
 concurrency:
   group: veille73
   cancel-in-progress: false
@@ -19,13 +20,18 @@ jobs:
   read:
     if: >-
       github.event.repository.private == true && github.ref == 'refs/heads/main' &&
-      vars.VEILLE_STOP == 'NO' &&
-      ((inputs.mode == 'probe' && vars.VEILLE_ALLOW == 'ALLOW-probe') ||
-       ((inputs.mode == 'week' || github.event_name == 'schedule') && vars.VEILLE_ALLOW == 'ALLOW-week'))
+      vars.VEILLE_STOP == 'NO' && vars.TEMOIN_CLOS == 'YES' &&
+      ((github.event_name == 'schedule' && vars.VEILLE_ALLOW == 'ALLOW-week') ||
+       (github.event_name == 'workflow_dispatch' && inputs.confirm &&
+        ((inputs.mode == 'probe' && vars.VEILLE_ALLOW == 'ALLOW-probe') ||
+         ((inputs.mode == 'week' || inputs.mode == 'report') && vars.VEILLE_ALLOW == 'ALLOW-week'))))
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 39
     env:
-      PILOT_MODE: ${{ inputs.mode || 'week' }}
+      PILOT_MODE: ${{ inputs.mode == 'probe' && 'probe' || 'week' }}
+      PILOT_COMMAND: ${{ inputs.mode || 'scheduled' }}
       PRIVATE: ${{ github.event.repository.private }}
       APPROVAL: ${{ vars.VEILLE_ALLOW }}
       PILOT_START: ${{ inputs.mode == 'probe' && vars.PROBE_START || vars.WEEK_START }}
@@ -37,5 +43,5 @@ jobs:
         with:
           ref: state-${{ env.PILOT_MODE }}
           path: ledger
-          fetch-depth: 1
-      - run: python3 -I -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runner; runner.main()"
+          fetch-depth: 2
+      - run: python3 -I -B -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runner; runner.guarded(runner.main)"

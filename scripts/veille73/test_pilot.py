@@ -205,7 +205,7 @@ class Simulation(unittest.TestCase):
             first = Store(root/"a", START, "week")
             with self.assertRaises(subprocess.CalledProcessError):
                 first.load()
-            first.file.write_text(json.dumps(dict(initial(START, 7), mode="week")))
+            first.file.write_text(json.dumps(dict(initial(START, 7), mode="week", armed=True)))
             first.git("add", "state.json")
             first.git("-c", "user.name=test", "-c", "user.email=test@localhost", "commit", "-m", "init")
             first.git("push", "origin", "HEAD")
