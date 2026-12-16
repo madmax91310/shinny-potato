@@ -4,7 +4,7 @@ import {withInstrumentMetadata} from './instrument-metadata.js';
 import expansionRecords from './exposure-etf-expansion-records.json' with { type:'json' };
 import nonBondRecords from './non-bond-etf-records.json' with { type:'json' };
 import { LIFESTRATEGY_RECORDS } from './lifestrategy.js';
-import { latestCommonYears } from './annual-window.js';
+import { latestCommonYears, observedYears } from './annual-window.js';
 import { withCurrentStrategyYears } from './benchmark-changes.js';
 import baseRecords from './automated-etf.json' with { type: 'json' };
 import nativeFundDetails from './native-fund-details.json' with { type: 'json' };
@@ -27,7 +27,7 @@ export function newerCompatibleAnnualPerformance(previous, record, now = new Dat
       candidate.portfolioHistoryBasis !== previous.portfolioHistoryBasis) return previous;
   const options = { length: 1, now };
   const oldYear = latestCommonYears([previous.years], options)[0];
-  const newYear = latestCommonYears([candidate.years], options)[0];
+  const newYear = latestCommonYears([observedYears(candidate, now)], options)[0];
   const sourceUrl = candidate.sourceUrl ?? record.sourceUrl;
   if (!(newYear > (oldYear ?? -Infinity)) || !sourceUrl?.startsWith('https://') ||
       Object.entries(previous.years).some(([year, value]) => Number.isFinite(value) && candidate.years[year] !== value)) return previous;
@@ -59,10 +59,11 @@ export const AUTOMATED_AUM = Object.fromEntries(Object.entries(records).filter((
   return [isin, { sheet: label, index: label, source: { ...a, amountMillions: a.amount / 1e6, url: a.sourceUrl ?? r.sourceUrl, checkedAt: a.checkedAt, scope: a.scope === 'fund' ? 'Actif net du fonds' : 'Actif net de la part exacte' } }];
 }));
 export function buildAnnualPerformance(record, now = new Date()) {
-  const latest = latestCommonYears([record.performance.years], { length: 6, minimum: 1, now }).at(-1) ?? now.getUTCFullYear() - 1;
+  const observations = observedYears(record.performance, now);
+  const latest = latestCommonYears([observations], { length: 6, minimum: 1, now }).at(-1) ?? now.getUTCFullYear() - 1;
   const years = Array.from({ length: 6 }, (_, i) => latest - 5 + i);
-  return { ...record.performance, source: record.performance.sourceUrl ?? record.sourceUrl,
-    values: years.map(year => record.performance.years[year] ?? null), calendarYears: years,
+  return { ...record.performance, years: observations, source: record.performance.sourceUrl ?? record.sourceUrl,
+    values: years.map(year => observations[year] ?? null), calendarYears: years,
     periodStart: `${years[0]}-01-01`, periodEnd: `${years.at(-1)}-12-31` };
 }
 export const AUTOMATED_PERFORMANCE = Object.fromEntries(Object.entries(records).filter(([, r]) => r.performance).map(([isin, record]) => [isin, buildAnnualPerformance(record)]));

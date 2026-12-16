@@ -1,3 +1,4 @@
+import { currentEvidence } from '../src/data/evidence-freshness.js'
 import assert from 'node:assert/strict'
 import { CALENDAR_FX_YEARS as calendarYears, calendarRate, yearEndReferenceDate, convertCalendarReturn } from '../src/data/calendar-fx.js'
 import annualFx from '../src/data/annual-fx.json' with { type: 'json' }
@@ -26,7 +27,11 @@ assert(Number.isFinite(convertCalendarReturn(10,2026,'USD','EUR',partialFx)))
 // the official EUR series is used only once it covers the whole displayed period.
 const years = native.returns.map(row => row.year)
 const LAST = years.at(-1)
-const officialFor = (assetId, period) => period.every(year => Number.isFinite(official[assetId]?.EUR?.annualReturns[year]))
+const officialFor = (assetId, period) => {
+  const sheet = official[assetId]?.EUR
+  return sheet && currentEvidence(sheet.checkedAt ?? sheet.asOf, sheet.asOf, 'index.returns')
+    && period.every(year => sheet.asOf >= `${year}-12-31` && Number.isFinite(sheet.annualReturns[year]))
+}
 const worldOfficial = officialFor('msciWorld', years)
 assert.deepEqual(engine.getPerformanceCurrencies(item), ['EUR', 'USD'])
 assert.deepEqual(engine.getPerformanceEntries({ ...item, currency: 'USD' })[0], native)

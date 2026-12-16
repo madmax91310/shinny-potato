@@ -1,3 +1,4 @@
+import { coversOfficialPeriod } from '../../data/official-calendar.js'
 import annualIndices from '../../data/ranking-index-annual.json' with { type: 'json' }
 import { returnConvention } from '../../lib/return-convention.js'
 import official from '../../data/official-performance-currencies.json' with { type: 'json' }
@@ -15,7 +16,7 @@ export function factsheetCurrency(sheet) {
 function officialReturn(sheet, currency) {
   const record = official[officialIds[sheet.id]]?.[currency]
   return sheet.performance.kind === 'indice' && record?.currency === currency && record.variant === returnConvention(sheet.performance) && record.sourceUrl && record.asOf && sheet.returns.length &&
-    sheet.returns.every(([year]) => Number.isFinite(record.annualReturns[year])) ? record : null
+    coversOfficialPeriod(record, sheet.returns.map(([year]) => year)) ? record : null
 }
 export function factsheetCurrencies(sheet) {
   const source = factsheetCurrency(sheet)

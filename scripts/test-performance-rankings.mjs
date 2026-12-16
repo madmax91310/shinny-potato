@@ -141,9 +141,11 @@ assert(Number.isFinite(periodReturn(RANKING_ASSETS.etfIE00B579F325, '2024-12', '
 for (const asset of Object.values(RANKING_ASSETS).filter(a => a.symbol === 'SGLD.L' || a.id === 'euroGov13')) {
   for (let i = 2; i < asset.points.length; i++) assert(!(asset.points[i].price === asset.points[i - 1].price && asset.points[i].price === asset.points[i - 2].price), asset.id)
 }
-const annualFX = { months: { '2019-12': { rates: { EUR: 1, USD: 2 } }, '2020-12': { rates: { EUR: 1, USD: 4 } } } }
+const annualFX = { months: { '2019-12': { asOf:'2019-12-31', rates: { EUR: 1, USD: 2 } }, '2020-12': { asOf:'2020-12-31', rates: { EUR: 1, USD: 4 } } } }
 const annualUSD = convertAsset({ ...annual, years: { 2020: 10 } }, 'USD', annualFX)
 assert(Math.abs(annualUSD.years[2020] - 120) < 1e-10)
+annualFX.months['2020-12'].asOf='2020-12-30'
+assert.deepEqual(convertAsset(annual,'USD',annualFX).years,{})
 
 // The tweet compounds the exact full period, independently of the annual table.
 const years = buildRanking([a, b], { mode: 'years', startYear: 2020, endYear: 2025 })
@@ -292,7 +294,7 @@ for (const category of EXPOSURE_CATEGORIES) {
   const starts = category.ids.map(id => RANKING_ASSETS[id].points[0].date)
   assert.deepEqual(starts, [...starts].sort(), `${category.id} : les historiques les plus longs d’abord`)
 }
-const recent = [2, 1, 0].map(offset => lastCompleteYear() - offset)
+
 assert(ANNUAL_PEA_CATEGORIES.length >= 2)
 // The annual projection must retain the common registry's three-state tax status.
 // Unknown shares stay out of PEA selections without being labelled ineligible.
@@ -305,6 +307,9 @@ for (const record of Object.values(ANNUAL_ASSETS)) {
 }
 for (const category of ANNUAL_PEA_CATEGORIES) {
   assert(category.ids.length >= 2 && category.ids.length <= 6 && category.frequency === 'annual', category.id)
+  const end = Math.max(...Object.keys(ANNUAL_ASSETS[category.ids[0]].years).map(Number)
+    .filter(y=>y<=lastCompleteYear() && category.ids.every(id=>Number.isFinite(ANNUAL_ASSETS[id].years[y]))))
+  const recent = [end-2,end-1,end]
   for (const id of category.ids) {
     const record = ANNUAL_ASSETS[id]
     assert(record?.pea === true && record.currency === 'EUR', id)

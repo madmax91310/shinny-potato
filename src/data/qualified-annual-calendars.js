@@ -6,14 +6,17 @@ import { ETFS } from './etf-cards.js'
 import { isBnpDocfinderUrl } from './bnp-document-evidence.js'
 import { INSTRUMENTS_BY_ISIN }from './instruments.js'
 
-export function closedCalendarYears(values, now = new Date()) {
+export function closedCalendarYears(values, now = new Date(), asOf = now.toISOString().slice(0,10)) {
   return Object.fromEntries(Object.entries(values ?? {}).filter(([year, value]) => /^\d{4}$/.test(year)
-    && Number(year) >= 1900 && Number(year) < now.getUTCFullYear() && Number.isFinite(value) && value > -100))
+    && asOf >= `${year}-12-31` && Number(year) >= 1900 && Number(year) < now.getUTCFullYear() && Number.isFinite(value) && value > -100))
 }
 export function fundCalendarObservation(isin, record, identity, now = new Date(), {nativeCurrencies = ['EUR', 'USD']} = {}) {
   const performance = record?.performance, source = performance?.sourceUrl ?? record?.sourceUrl
-  const years = closedCalendarYears(performance?.years, now)
+  const years = closedCalendarYears(performance?.years, now, performance?.asOf ?? performance?.checkedAt ?? null)
   const asOf = performance?.asOf ?? (Object.keys(years).length ? `${Math.max(...Object.keys(years).map(Number))}-12-31` : null)
+  if (performance?.sha256 != null && !/^[a-f0-9]{64}$/.test(performance.sha256)) return null
+  const publication = performance?.documentPublicationDate
+  if (publication && (!Number.isFinite(Date.parse(performance.checkedAt)) || !currentAnnualEvidence(performance.checkedAt, publication, 'etf.performance', new Date(performance.checkedAt)) || publication < asOf)) return null
   if (!identity || typeof identity.name !== 'string' || !identity.name.trim() || identity.isin !== isin || /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(record?.productId ?? '') && record.productId !== isin
     || performance?.basis !== 'fund' || performance.portfolioHistoryBasis === 'proxy'
     || !/^calendar-year /i.test(performance.method ?? '')
@@ -35,10 +38,10 @@ export function qualifyFundCalendar(isin, record, identity, now = new Date(), op
 }
 export function qualifyIndexCalendar(id, record, now = new Date()) {
   const series = record?.returns, source = series?.source
-  const years = closedCalendarYears(Object.fromEntries(series?.values ?? []), now)
+  const years = closedCalendarYears(Object.fromEntries(series?.values ?? []), now, series?.asOf ?? null)
   // TOTAL alone does not establish whether withholding tax is deducted.
   const basis = { NET: 'index-net', GROSS: 'index-gross' }[series?.variant]
-  if (!basis || series.performance?.kind !== 'indice' || typeof series.performance.detail !== 'string' || !series.performance.detail.trim() || !['EUR', 'USD'].includes(series.currency)
+  if (new Set(series?.values?.map(([year]) => String(year))).size !== series?.values?.length || !basis || series.performance?.kind !== 'indice' || typeof series.performance.detail !== 'string' || !series.performance.detail.trim() || !['EUR', 'USD'].includes(series.currency)
     || typeof source?.url !== 'string' || !source.url.startsWith('https://') || !/^[a-f0-9]{64}$/.test(source.sha256 ?? '')
     || !Object.keys(years).length || !currentAnnualEvidence(source.checkedAt, series.asOf, 'index.returns', now)) return null
   const name = series.performance.detail.split(/[,·]/)[0].trim()

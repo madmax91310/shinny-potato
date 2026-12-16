@@ -31,6 +31,7 @@ try {
   const routes = [...TOOLS.map(tool => tool.to), ...EXTRA_ROUTES]
   for (const route of routes) {
     const page = await browser.newPage()
+    if (process.env.REHEARSAL_UTC) await page.clock.setFixedTime(new Date(process.env.REHEARSAL_UTC))
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     try {
