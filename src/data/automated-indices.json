@@ -42063,7 +42063,7 @@
   "sp500-equal-weight": {
     "facts": {
       "index": "S&P 500 Equal Weight",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "constituents": 503,
       "countries": [
         [
@@ -42074,91 +42074,91 @@
       "sectors": [
         [
           "Industrials",
-          16.962399
+          16.913902
         ],
         [
           "Financials",
-          14.732442
+          14.671981
         ],
         [
           "Information Technology",
-          13.775811
+          13.74511
         ],
         [
           "Health Care",
-          13.012193
+          13.049465
         ],
         [
           "Consumer Discretionary",
-          10.099954
+          10.050673
         ],
         [
           "Others",
-          7.691747
+          7.687464
         ],
         [
           "Consumer Staples",
-          7.055586
+          7.094831
         ],
         [
           "Real Estate",
-          6.046305
+          6.088853
         ],
         [
           "Utilities",
-          5.97713
+          6.07625
         ],
         [
           "Materials",
-          4.646434
+          4.621471
         ]
       ],
       "holdings": [
         [
           "MODERNA INC",
-          0.351621
+          0.342563
         ],
         [
           "PTC INC",
-          0.308728
-        ],
-        [
-          "APPLOVIN CORP-CLASS A",
-          0.298196
+          0.311677
         ],
         [
           "BIOGEN INC",
-          0.2905
+          0.291427
+        ],
+        [
+          "APPLOVIN CORP-CLASS A",
+          0.289534
         ],
         [
           "IDEXX LABORATORIES INC",
-          0.279753
+          0.274901
         ],
         [
           "ACCENTURE PLC -A",
-          0.275644
+          0.272118
         ],
         [
           "HASBRO INC",
-          0.270927
+          0.270592
         ],
         [
           "CHARTER COMMUNICATIONS INC A",
-          0.266237
+          0.26659
+        ],
+        [
+          "METTLER-TOLEDO INTERNATIONAL",
+          0.263614
         ],
         [
           "PALO ALTO NETWORKS INC",
-          0.266193
-        ],
-        [
-          "CARNIVAL CORP LTD",
-          0.26321
+          0.26248
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
         "checkedAt": "2026-12-16",
-        "sha256": "d7fac20070c491871325c27b70dcfe74808b72f8093a2bfe7a46be4cd21bf4a7",
+        "sha256": "0a2bfcd4bfd8cd2cbb680eef10e8a168f9b62abe818edb39cfc81f11bf37ea37",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "LU2991918421",
         "controlledFields": [
@@ -42923,6 +42923,119 @@
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
           "checkedAt": "2026-12-15",
           "sha256": "d7fac20070c491871325c27b70dcfe74808b72f8093a2bfe7a46be4cd21bf4a7",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU2991918421",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+      },
+      "2026-12-14": {
+        "index": "S&P 500 Equal Weight",
+        "asOf": "2026-12-14",
+        "constituents": 503,
+        "countries": [
+          [
+            "United States",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrials",
+            16.913902
+          ],
+          [
+            "Financials",
+            14.671981
+          ],
+          [
+            "Information Technology",
+            13.74511
+          ],
+          [
+            "Health Care",
+            13.049465
+          ],
+          [
+            "Consumer Discretionary",
+            10.050673
+          ],
+          [
+            "Others",
+            7.687464
+          ],
+          [
+            "Consumer Staples",
+            7.094831
+          ],
+          [
+            "Real Estate",
+            6.088853
+          ],
+          [
+            "Utilities",
+            6.07625
+          ],
+          [
+            "Materials",
+            4.621471
+          ]
+        ],
+        "holdings": [
+          [
+            "MODERNA INC",
+            0.342563
+          ],
+          [
+            "PTC INC",
+            0.311677
+          ],
+          [
+            "BIOGEN INC",
+            0.291427
+          ],
+          [
+            "APPLOVIN CORP-CLASS A",
+            0.289534
+          ],
+          [
+            "IDEXX LABORATORIES INC",
+            0.274901
+          ],
+          [
+            "ACCENTURE PLC -A",
+            0.272118
+          ],
+          [
+            "HASBRO INC",
+            0.270592
+          ],
+          [
+            "CHARTER COMMUNICATIONS INC A",
+            0.26659
+          ],
+          [
+            "METTLER-TOLEDO INTERNATIONAL",
+            0.263614
+          ],
+          [
+            "PALO ALTO NETWORKS INC",
+            0.26248
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-16",
+          "sha256": "0a2bfcd4bfd8cd2cbb680eef10e8a168f9b62abe818edb39cfc81f11bf37ea37",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "LU2991918421",
           "controlledFields": [
