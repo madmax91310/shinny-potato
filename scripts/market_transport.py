@@ -19,7 +19,8 @@ def _request(url, fetch):
     try:
         return fetch(url), url
     except urllib.error.HTTPError as error:
-        if error.code == 429:
+        if error.code == 429 or (error.code in (408, 500, 502, 503, 504)
+                                 and (error.headers or {}).get('Retry-After')):
             value = (error.headers or {}).get('Retry-After', '')
             try:
                 delay = int(value) if value.isascii() and value.isdigit() else parsedate_to_datetime(value).timestamp() - time.time()
@@ -38,6 +39,9 @@ def chart_response(url, fetch):
     try:
         return _request(url, fetch)
     except urllib.error.HTTPError as error:
+        # Never switch hosts to bypass an explicit provider deferral.
+        if (error.headers or {}).get('Retry-After'):
+            raise
         if error.code not in (403, 408, 500, 502, 503, 504): raise
     except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
         pass

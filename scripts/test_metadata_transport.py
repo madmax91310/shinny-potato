@@ -28,6 +28,18 @@ class MetadataTransportTests(unittest.TestCase):
                 self.advance(301)
                 self.assertEqual(self.transport.read(host+'three',self.fetch),b'response')
 
+    def test_retry_after_is_shared_across_shares(self):
+        from unittest.mock import patch
+        for code,header in [(429,'600'),(503,'Thu, 01 Jan 1970 00:10:00 GMT')]:
+            host=f'https://delayed{code}.test/'
+            def defer(url):raise HTTPError(url,code,'busy',{'Retry-After':header},None)
+            with patch('metadata_transport.time.time',return_value=0):
+                with self.assertRaises(HTTPError):self.transport.read(host+'one',defer)
+            self.advance(599)
+            with self.assertRaisesRegex(ValueError,'cooldown'):self.transport.read(host+'two',self.fetch)
+            self.advance(1)
+            self.assertEqual(self.transport.read(host+'two',self.fetch),b'response')
+
     def test_missing_document_does_not_block_other_shares(self):
         def absent(url):raise HTTPError(url,404,'missing',{},None)
         with self.assertRaises(HTTPError):self.transport.read('https://issuer.test/one',absent)

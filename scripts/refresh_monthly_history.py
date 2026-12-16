@@ -186,7 +186,13 @@ def collect_yahoo(config, now, fetch=get_json):
         excluded.append({'through':last_missing,'reason':'Incomplete daily/monthly coverage before the retained continuous window'})
         expected = [key for key in expected if key > last_missing]
     elif set(final) != set(expected) or (set(buckets) != set(expected) and not config.get('allowMissingMonthly')):
-        reject('Incomplete/stale Yahoo history')
+        def gaps(source):
+            absent = [key for key in expected if key not in source]
+            if not absent:
+                return '0'
+            return f'{len(absent)} (first {absent[0]}, last {absent[-1]})'
+        reject(f"Incomplete/stale Yahoo history for {config['symbol']}: "
+               f"missing months in daily data: {gaps(final)}, monthly data: {gaps(buckets)}")
     if not expected:
         reject('No complete continuous month remains')
     windows={}
@@ -542,6 +548,13 @@ def refresh(config, current, baseline, now=None, collect=collect_one):
                 if previous['periodStart'] != active['periodStart'] and not extension:reject('Existing return convention changed')
                 if any(previous.get(key) != active.get(key) for key in ['symbol','variant','indexCode','isin','field','consumerScope','mic','ticker','valuationBasis','navCurrency','navProvider','productId','identityFrom','navHistoryKind','dwsIdentityBasis']):
                     reject('Existing exact series identity changed')
+                # BTCE.DE lost its pre-November history at the provider. Even
+                # a restored full series must reconcile every approved month
+                # before an automatic extension. Revisions need separate review.
+                if source['id'] == 'etfDE000A27Z304':
+                    approved = previous['points']
+                    if not approved or active['points'][:len(approved)] != approved:
+                        reject('BTCE.DE adjusted history overlap missing or revised')
                 # A stale response can also rescale historical adjusted levels.
                 # Date monotonicity is independent of whether the months changed.
                 prior_level=previous.get('latestLevel')or{}

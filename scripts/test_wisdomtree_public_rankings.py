@@ -49,6 +49,16 @@ class PublicRankings(unittest.TestCase):
    with ThreadPoolExecutor(max_workers=4)as pool:results=list(pool.map(lambda _:complete_identity_mapping(NOW),range(4)))
    self.assertEqual(acquire.call_count,1);self.assertTrue(all(r==results[0]for r in results))
 
+ def test_missing_or_malformed_sedol_blocks_even_identity_discovery(self):
+  for isin in CLASS_CONFIG:
+   body=load(isin)
+   row=next(r for r in body if r['rankClassificationID']==1)
+   mapping={row['additionalInfo2']:'US0378331005'}
+   for value in ('',None,1234567,[]):
+    row['additionalInfo2']=value
+    with self.subTest(isin=isin,value=value),self.assertRaisesRegex(ValueError,'Missing/duplicate rankings security identifiers'):
+     parse_public_rankings(body,{'isin':isin},NOW,mapping,require_identity=False)
+
  def test_captured_fixture_hashes_match_the_committed_bodies(self):
   manifest=json.loads((FIX/'manifest.json').read_text())
   for isin,entry in manifest['observations'].items():

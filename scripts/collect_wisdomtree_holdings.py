@@ -290,7 +290,9 @@ def parse_public_rankings(payload,share,now,mapping,listing_ticker=None,*,requir
     dates={document_date(r['dt'][:10],now)for r in selected}
     if len(dates)!=1:raise ValueError('Mixed public rankings dates')
     sedols=[r.get('additionalInfo2')for r in selected]
-    if any(not re.fullmatch(r'[A-Z0-9]{7}',s or '')for s in sedols)or len(set(sedols))!=len(sedols):raise ValueError('Missing/duplicate rankings security identifiers')
+    if (any(not isinstance(s, str) or not re.fullmatch(r'[A-Z0-9]{7}', s) for s in sedols)
+            or len(set(sedols)) != len(sedols)):
+        raise ValueError('Missing/duplicate rankings security identifiers')
     weights=[r['pct']for r in selected]
     if any(type(w)not in (float,int)or not math.isfinite(w)or not 0<=w<=1 for w in weights)or abs(sum(weights)-1)>.0002:
         raise ValueError('Incomplete public fund ranking weights')

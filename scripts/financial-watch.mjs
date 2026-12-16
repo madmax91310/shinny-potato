@@ -1,4 +1,6 @@
 import {buildAssetFieldReport, etfFreshnessKey, freshness} from './report-asset-fields.mjs'
+import {monthlyFingerprint} from './lib/monthly-certificate.mjs'
+import {ASSETS} from '../src/data/market-history.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -29,10 +31,35 @@ for(const [workflow,configs] of [
   }
 }
 for(const id of Object.keys(read('lifestrategy')))producers.set(id,'update-lifestrategy')
+const metadata=new Set(JSON.parse(readFileSync('scripts/instrument-metadata-sources.json')).instruments.map(x=>x.isin))
+// Bind the actual consumed series, including NAV and legacy named series.
+// One ISIN may have several venues, currencies or valuation conventions.
+const routes=new Map(JSON.parse(readFileSync('scripts/monthly-automation.json')).series.map(s=>[s.id,s]))
+const monthly=new Map()
+for(const name of ['automated-etf-monthly','automated-monthly']){
+  for(const [id,record] of Object.entries(read(name))){
+    const route=routes.get(id)
+    const isin=record.isin??ASSETS[id]?.isin
+    if(!route||!isin||record.id!==id||(route.isin&&route.isin!==isin))continue
+    const fingerprint=monthlyFingerprint(record)
+    if(!fingerprint)continue
+    const key=JSON.stringify(['src/data/'+name+'.json',isin,fingerprint])
+    monthly.set(key,monthly.has(key)?null:id)
+  }
+}
+function monthlySeries(row){
+  if(row.type==='instrument'&&row.field==='monthly')
+    return monthly.get(JSON.stringify([row.sourceRegistry,row.id,row.seriesFingerprint]))
+}
+const derived=JSON.parse(readFileSync('scripts/generated-holdings-sources.json'))
+const waiting=new Map(read('automated-scpi').records.map(r=>[r.id,r.collectionStatus]))
 export function producer(row){
   if(row.type==='instrument'){
     if(row.field==='listings')return undefined // Mixed venue and issuer proofs, no single renewal slot.
-    if(row.field==='completeHoldings')return 'update-qualified-exposures'
+    if(row.field==='pea' && metadata.has(row.id))return 'update-instrument-metadata'
+    if(monthlySeries(row))return 'update-market-monthly'
+    if(row.field==='completeHoldings')return derived[row.id]?.parser==='lifestrategy-lookthrough'
+      ?'update-lifestrategy':'update-qualified-exposures'
     if(['performance','countries','sectors','holdings','aum','ter'].includes(row.field))return producers.get(row.id)
   }
   if(row.sourceRegistry==='src/data/non-bond-monthly-records.json')return 'update-non-bond-expansion'
@@ -50,7 +77,19 @@ function rule({type,field}) {
   if(['series','equity'].includes(type))return 'series.monthly'
   return ['annual','euroFunds'].includes(field)?'product.annual':'product.default'
 }
+// Same inclusive access and review limits as scpiWaitingForPublication.
+// This expires the waiting status, never certifies a new issuer document.
+export function waitingDeadline(status){
+  if(status?.status!=='waiting-publication')return null
+  const dates=[status.lastAccessSuccessAt,status.internalReviewDue??status.nextPublicationDue]
+  if(!dates.every(d=>typeof d==='string' && Number.isFinite(Date.parse(d)) &&
+    new Date(d).toISOString().slice(0,10)===d.slice(0,10)))return null
+  const [access,review]=dates.map(d=>Date.parse(d.slice(0,10)))
+  return Math.min(access+day*freshness('product.default').checkDays,review)+day
+}
 export function deadline(row) {
+  if(row.type==='scpi' && row.field==='snapshot' && row.state==='waiting-publication')
+    return waitingDeadline(waiting.get(row.id))
   if(!['current','publication-old','check-overdue'].includes(row.state)||typeof row.checkedAt!=='string')return null
   const {checkDays,dataDays}=freshness(rule(row))
   const check=Date.parse(row.checkedAt.slice(0,10))+day*(checkDays+1)
@@ -59,23 +98,37 @@ export function deadline(row) {
   const observed=row.asOf.length<=7?Date.UTC(year,month??12,0):Date.parse(row.asOf.slice(0,10))
   return Math.min(check,observed+day*(dataDays+1))
 }
-// Only assign an exact next slot to daily jobs with an unambiguous UTC schedule.
+// A monthly retry can coexist with a full run on selected calendar days.
+// Only infer a recurring opportunity when at least one daily slot is present.
 export function nextSlot(yaml,now){
-  if(/timezone:/.test(yaml)||(yaml.match(/cron:/g)??[]).length!==1)return null
-  const match=yaml.match(/cron:\s*['"](\d+) (\d+) \* \* \*['"]/)
-  if(!match)return null
-  const slot=Math.floor(now/day)*day+(+match[2]*60 + +match[1])*60000
-  return slot<=now?slot+day:slot
+  if(/timezone:/.test(yaml))return null
+  const lines=yaml.split('\n').filter(line=>/^\s*(?:-\s*)?cron:/.test(line))
+  const rules=lines.map(line=>line.match(/cron:\s*['"](\d+) (\d+) (\*|\d+(?:,\d+)*) \* \*['"]/))
+  if(rules.some(r=>!r||+r[1]>59||+r[2]>23||
+    (r[3]!=='*'&&r[3].split(',').some(d=>+d<1||+d>31)))||
+    !rules.some(r=>r[3]==='*'))return null
+  let next=Infinity
+  const today=Math.floor(now/day)*day
+  for(const date of [today,today+day]){
+    for(const [,m,h,days] of rules){
+      if(days!=='*'&&!days.split(',').map(Number).includes(new Date(date).getUTCDate()))continue
+      const slot=date+(+h*60 + +m)*60000
+      if(slot>now)next=Math.min(next,slot)
+    }
+  }
+  return Number.isFinite(next)?next:null
 }
+export const publicationMargin=2*3600000
 export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOString().slice(0,10)).rows){
   const result=[]
   const slots=Object.fromEntries(workflows.map(w=>[w,nextSlot(readFileSync('.github/workflows/'+w+'.yml','utf8'),now)]))
   function add(row,end,workflow,hard=false){
     const hours=Number.isFinite(end)?(end-now)/3600000:null
     const slot=slots[workflow]
-    const schedule=!slot||hours===null?'à confirmer':slot>=end?'trop tard':'prévu avant'
+    const schedule=!slot||hours===null?'à confirmer':slot+publicationMargin>=end?'trop tard':'prévu avant'
     const {id,field,checkedAt,asOf,state,type}=row
-    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,
+    const seriesId=monthlySeries(row)
+    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,...(seriesId?{seriesId}:{}),
       deadline:Number.isFinite(end)?new Date(end).toISOString():null,window:windowOf(hours)})
   }
   for(const row of rows){
@@ -253,6 +306,8 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const summaries=Object.entries(windows).map(([days,{observed:r,unavailable}])=>
     days+' j • '+r.status+' • départs '+r.started+'/'+r.expected+' • absences '+r.missing+
     ' • succès initiaux '+r.firstSuccess+' • historiques indisponibles '+unavailable.length)
+  for(const row of late)alerts.push(row.id+' • '+row.field+' • '+row.workflow+
+    ' • aucun créneau avec 2 h de marge avant '+row.deadline+' • vérifier le reçu ou reprendre la part exacte')
   writeFileSync('financial-watch.json',JSON.stringify({rows,conflicts,alerts,publication,history,windows,asOf:new Date(now).toISOString()}))
   console.log(['## Surveillance financière UTC',captureWorkflows.length+' producteurs avec archivage • '+workflows.length+' historiques programmés à contrôler',counts.join(' | '),
     ...summaries,'Créneaux UTC attribués par heure de création. La fin à 2 h utilise updated_at. Publication et origine des relances non déduites.',

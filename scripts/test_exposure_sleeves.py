@@ -6,6 +6,27 @@ class EquitySleeves(unittest.TestCase):
   p={'asOfDate':{'value':20261015}}
   p.update({k:{'value':v} for k,v in dict(isin=['US0000000001','FR0000000001','-'],issueName=['A','B','cash'],holdingPercent=[60,41,-1],assetClass=['Equity','Equity','FX'],countryOfRisk=['United States','France','European Union'],sectorName=['Technology','Financials','Cash']).items()})
   return {'componentsByNameMap':{'keyFundFacts':{'containersByNameMap':{'default':{'dataPointsByNameMap':{'isin':{'value':'EXACT'},'productStructure':{'value':'Physical'}}}}},'holdings':{'containersByNameMap':{'all':{'dataPointsByNameMap':p}}}}}
+ def test_us_reference_retries_only_empty_current_book(self):
+  from unittest.mock import Mock,patch
+  from collect_exposure_sleeves import us_reference
+  body=self.body()
+  body.update(productId='239710',currencyCode='USD')
+  facts=body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
+  del facts['isin']
+  facts['assetClass']={'value':'Equity'}
+  empty=copy.deepcopy(body)
+  for point in empty['componentsByNameMap']['holdings']['containersByNameMap']['all']['dataPointsByNameMap'].values():
+   point['value']=None
+  with patch('time.sleep'):
+   get=Mock(side_effect=[json.dumps(empty),json.dumps(body)])
+   ref,_,date=us_reference('239710','url',NOW,get)
+   self.assertEqual(date,'2026-10-15')
+   self.assertEqual(ref['sourceAttempts'][0]['status'],'empty-holdings-snapshot')
+   for invalid,n in [(empty,2),({**empty,'productId':'239716'},1),({**empty,'currencyCode':'EUR'},1)]:
+    get=Mock(return_value=json.dumps(invalid))
+    with self.assertRaises(ValueError):us_reference('239710','url',NOW,get)
+    self.assertEqual(get.call_count,n)
+
  def test_hedge_excluded_without_changing_source(self):
   body=self.body();original=copy.deepcopy(body);r,rows,_=equity_rows(body,'EXACT','https://official',NOW)
   self.assertEqual(body,original);self.assertEqual(r['equityNavPct'],101)

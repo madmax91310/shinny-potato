@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/financial-watch.yml'
       - 'scripts/*financial-watch.mjs'
+      - 'scripts/*financial-recovery.mjs'
+      - '.github/workflows/financial-recovery.yml'
       - 'scripts/check_candidate_integrity.py'
       - 'scripts/test_candidate_integrity.py'
 permissions:
@@ -23,6 +25,7 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/test-financial-watch.mjs
+      - run: node scripts/test-financial-recovery.mjs
       - run: python3 -m unittest discover -s scripts -p test_candidate_integrity.py
       - name: Diagnostic des preuves et des échéances
         env:

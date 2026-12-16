@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs'
+import {monthlyFingerprint} from './lib/monthly-certificate.mjs'
 import assert from 'node:assert/strict'
 import {publicationChecks,captureWorkflows,producer,windowOf,deadline,stalled,pending,nextSlot,inventory} from './financial-watch.mjs'
 assert.deepEqual([-1,0,24,48,150,336,337,null].map(windowOf),
@@ -90,3 +92,32 @@ assert.equal(score([]).status,'non observé')
 assert.equal(score(null).status,'historique inaccessible')
 assert.equal(score(rollingCycles('x',daily,[],now,false)).unknown,30)
 assert.equal(score(rollingCycles('x',daily,[],now,true)).missing,30)
+
+import {waitingDeadline} from './financial-watch.mjs'
+const wait={status:'waiting-publication',lastAccessSuccessAt:'2026-12-15',internalReviewDue:'2027-02-14'}
+assert.equal(waitingDeadline(wait),Date.parse('2026-12-23'))
+assert.equal(waitingDeadline({...wait,internalReviewDue:'2026-12-16'}),Date.parse('2026-12-17'))
+assert.equal(waitingDeadline({...wait,lastAccessSuccessAt:'2026-02-30'}),null)
+assert.equal(producer({...row,id:'IE00BMVB5K07',field:'completeHoldings'}),'update-lifestrategy')
+assert.equal(producer({...row,id:'IE00B1XNHC34',field:'pea'}),'update-instrument-metadata')
+const certificate={...row,id:'DE000A27Z304',field:'monthly',sourceRegistry:'src/data/automated-etf-monthly.json'}
+assert.equal(producer(certificate),undefined)
+assert.equal(producer({...certificate,seriesFingerprint:'0'.repeat(64)}),undefined)
+const etfRegistry='src/data/automated-etf-monthly.json'
+const funds=JSON.parse(readFileSync(etfRegistry))
+const sample=['etfDE000A27Z304','etfIE00B52SF786Nav'].map(seriesId=>({
+  ...certificate,id:funds[seriesId].isin,seriesFingerprint:monthlyFingerprint(funds[seriesId]),
+}))
+assert.deepEqual(inventory(Date.parse('2026-12-16'),sample).slice(0,2).map(r=>r.seriesId),
+  ['etfDE000A27Z304','etfIE00B52SF786Nav'])
+assert.equal(producer({...sample[0],id:sample[1].id}),undefined)
+assert.equal(producer({...sample[0],sourceRegistry:'src/data/automated-monthly.json'}),undefined)
+
+const monthlyYaml="cron: '15 6 2,4,8,16 * *'\ncron: '45 6 * * *'"
+assert.equal(nextSlot(monthlyYaml,Date.parse('2026-12-15T17:17Z')),Date.parse('2026-12-16T06:15Z'))
+assert.equal(nextSlot(monthlyYaml,Date.parse('2026-12-16T06:15Z')),Date.parse('2026-12-16T06:45Z'))
+const btce={...sample[0],asOf:'2026-10',checkedAt:'2026-11-06'}
+const [due]=inventory(Date.parse('2026-12-16T17:17Z'),[btce])
+assert.equal(due.deadline,'2026-12-17T00:00:00.000Z')
+assert.equal(due.schedule,'trop tard')
+assert.equal(inventory(Date.parse(due.deadline),[btce])[0].window,'expiré')
