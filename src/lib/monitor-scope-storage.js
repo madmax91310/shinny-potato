@@ -14,6 +14,8 @@ export async function expandScopeArchives(state) {
     if (!record(scope)) throw Error()
     scopes[key] = scope
   }
-  const {reportScopeStorage,reportScopeArchives,...rest} = state
+  const rest = {...state}
+  delete rest.reportScopeStorage
+  delete rest.reportScopeArchives
   return {...rest,reportScopes:scopes}
 }

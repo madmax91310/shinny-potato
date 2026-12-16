@@ -1,5 +1,6 @@
 import useCopyRequest from '../../design-system/useCopyRequest.js'
-import { useLibrary, Library } from './library.jsx'
+import { useLibrary } from './useLibrary.js'
+import { Library } from './library.jsx'
 import { compareWorld } from './comparison.js'
 import { overlapNotes } from './controls.js'
 import { displayWeights, percent } from './weights.js'

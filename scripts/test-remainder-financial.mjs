@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import {readFileSync}from'node:fs'
-import {createHash}from'node:crypto'
 const read=p=>JSON.parse(readFileSync(p)),old=read('reports/corrections-2026-10-22/reconciliation-90-ecarts.json').cases,newRows=read('reports/reliquat-2026-10-23/reconciliation-90-ecarts.json').cases
 assert.equal(newRows.length,90);assert.equal(new Set(newRows.map(r=>r.isin+'/'+r.year)).size,90)
 assert.deepEqual(newRows.map(r=>[r.isin,r.year]),old.map(r=>[r.isin,r.year]))

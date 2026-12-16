@@ -105,7 +105,7 @@ export async function backupApi(request,env,user) {
  }
  return json({restored:true})
 }
-const discoveryCode = 'export const THEMES = {'+Object.entries(Discovery.THEMES).map(([k,v])=>JSON.stringify(k)+':'+v.toString()).join(',')+'};\n'+Object.entries(Discovery).filter(([,v])=>typeof v==='function').map(([k,v])=>'export '+v.toString()).join('\n')
+const discoveryCode = 'export const THEMES = {'+Object.entries(Discovery.THEMES).map(([k,v])=>JSON.stringify(k)+':'+v.toString()).join(',')+'};\n'+Object.entries(Discovery).filter(([,v])=>typeof v==='function').map(([,v])=>'export '+v.toString()).join('\n')
 export async function preferencesApi(request,env,user) {
  if(!user)return json({error:'Connexion requise.'},401)
  if(!env.DB)return json({error:'Sauvegarde indisponible.'},503)

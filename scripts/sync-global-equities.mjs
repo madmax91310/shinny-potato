@@ -22,7 +22,8 @@ for(const c of candidatesFile.candidates){
   continue
  }
  if(c.symbol&&c.symbol!==record.symbol)throw new Error(`${c.id}: qualified symbol ${record.symbol} differs from the curated listing ${c.symbol}`)
- const {lastAttempt,...identity}=c
+ const identity={...c}
+ delete identity.lastAttempt
  promoted.push({...identity,symbol:record.symbol,currency:record.currency,country:security.country,sector:security.sector,
   periodStart:record.periodStart,identitySourceUrl:security.sourceUrl,checkedAt:record.checkedAt?.slice(0,10)??security.checkedAt.slice(0,10)})
 }

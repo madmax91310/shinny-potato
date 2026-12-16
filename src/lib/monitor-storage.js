@@ -31,7 +31,9 @@ async function expandProofChecks(state) {
     workflows.push([name,{...row,proofChecks:Object.fromEntries(checks)}])
   }
   if (used.size !== records.size) throw Error()
-  const {proofCheckStorage,proofCheckRecords,...rest} = state
+  const rest = {...state}
+  delete rest.proofCheckStorage
+  delete rest.proofCheckRecords
   return {...rest,workflows:Object.fromEntries(workflows)}
 }
 export async function decodeMonitorStorage(input, source) {

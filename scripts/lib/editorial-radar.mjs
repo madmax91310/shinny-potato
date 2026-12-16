@@ -88,6 +88,13 @@ export function shouldRefreshRadar(previous, { eventName, sourceRevision, now = 
   const elapsed = now.getTime() - Date.parse(previous.lastCheckedAt)
   return !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 15 * 60000
 }
+function decisionRecord(result) {
+  const record = { ...result }
+  delete record.before
+  delete record.after
+  return record
+}
+
 export function advanceRadar(previous, observations, { now = new Date(), sourceRevision = '', errors = [], purchasingSources = [], verifiedCompositions = [], compositionVerificationFailures = [], resume = false, migration = false, completeSources = [] } = {}) {
   previous=unpackRadarState(previous)
   if (previous && (previous.schemaVersion !== 1 || !previous.current || !previous.anchors || !Array.isArray(previous.events))) throw new Error('Historique radar invalide : conservation du fichier précédent.')
@@ -298,16 +305,14 @@ export function advanceRadar(previous, observations, { now = new Date(), sourceR
   if (seenBefore) {
     for (const event of [...state.events].reverse()) {
       if (!seenBefore.has(event.id)) continue
-      const {before,after,...record} = decide(state.radarJournal.topics,event,new Date(event.detectedAt),'migration')
-      event.radarDecision = record
+      event.radarDecision = decisionRecord(decide(state.radarJournal.topics,event,new Date(event.detectedAt),'migration'))
     }
   }
   for (const event of newEvents) {
     const result = decide(state.radarJournal.topics,event,now,baselines.get(observationKey(event)))
     decisions.push(result)
     if (!result.silent) candidates.push(event)
-    const {before,after,...record} = result
-    event.radarDecision = record
+    event.radarDecision = decisionRecord(result)
   }
   for (const issue of issues) decisions.push({category:'incident',sourceId:issue.sourceId ?? null,
     reason:issue.reason,lastVerifiedAt:stamp,delivery:'blocked',silent:true})
