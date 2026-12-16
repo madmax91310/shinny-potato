@@ -48,6 +48,16 @@ class ReviewedClauses(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse('bd', variant.replace('sauf autres marchés','tous marchés'), DAY)
 
+    def test_independent_bourse_direct_components(self):
+        text = (Path(__file__).parent/'fixtures/broker-tariffs/bd.txt').read_text()
+        text = text.replace('VIREMENTS ET TRANSFERTS','').replace('BOURSES ETRANGÈRES','').replace('NEW YORK (NYSE et NASDAQ)','NEW YORK  (NYSE et NASDAQ)')
+        for removed,field in [('Facturée trimestriellement','garde'),('sauf autres marchés','change'),('plafonné à 150 €','sortant')]:
+            errors={}
+            result=parse('bd',text.replace(removed,'...'),DAY,field_errors=errors)
+            self.assertEqual(list(errors),[field])
+            self.assertEqual(result['values']['fee0'],.99)
+            self.assertEqual(set(result['fields']),{'garde','change','sortant'}-{field})
+
     def test_conditional_revalidation_no_offline_success(self):
         url = 'https://example.org/official'
         with patch.dict(_public_bytes,{},clear=True),patch('collect_broker_tariffs.download') as get:

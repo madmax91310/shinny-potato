@@ -79,7 +79,7 @@ for (const id of ids) {
       const record = path===grid ? b : path?.split('.').reduce((obj,k)=>obj?.[k],b)
       const key = id+'.'+path
       const err = path===grid ? failures[id] : path?.startsWith('profile.') ? failures[key.replaceAll('.',':')]
-        : path?.startsWith('fields.') ? failures[Object.keys(failures).find(k=>k===id+':extras' && ['fields.change','fields.sortant','fields.garde'].includes(path) ||
+        : path?.startsWith('fields.') ? failures[key.replaceAll('.',':')] ?? failures[Object.keys(failures).find(k=>k===id+':extras' && ['fields.change','fields.sortant','fields.garde'].includes(path) ||
           k===id+'_amundi' && path==='fields.offerAmundi')]
         : registry.duelFailures?.[id+'.'+path?.split('.')[1]] ?? (path==='duel.cap' && registry.duelFailures?.['*.cap'])
       const until = record?.until

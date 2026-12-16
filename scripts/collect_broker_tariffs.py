@@ -22,8 +22,8 @@ SOURCES = {'bourso': 'https://www.boursobank.com/content/brochure_tarifaire/bour
 from broker_tariff_extensions import SOURCES as EXTENDED_SOURCES, SUPPLEMENT_SOURCES, parse as parse_extended, parse_supplement, base_supplements
 SOURCES.update(EXTENDED_SOURCES)
 MONTHS = {'janvier':1,'février':2,'mars':3,'avril':4,'mai':5,'juin':6,'juillet':7,'août':8,'septembre':9,'octobre':10,'novembre':11,'décembre':12}
-def parse(name, content, today, previous=None):
- if name in EXTENDED_SOURCES: return parse_extended(name,content,today,previous)
+def parse(name, content, today, previous=None, *, field_errors=None):
+ if name in EXTENDED_SOURCES: return parse_extended(name,content,today,previous,field_errors=field_errors)
  # Preserve column alignment. Only the labelled tariff table is eligible.
  if name == 'bourso':
   date = re.search(r'Tarifs applicables au (\d{1,2}) (\w+) (\d{4})',content)
@@ -169,7 +169,8 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
   return documents[url]
  for name,url in SOURCES.items():
   try:
-   content=fetch_once(url);observation=parse(name,content,today,baseline['brokers'].get(name))
+   field_errors={}
+   content=fetch_once(url);observation=parse(name,content,today,baseline['brokers'].get(name),field_errors=field_errors)
    observation['sourceUrl']=content.source_url
    observation['discoveryUrl']=content.discovery_url
    for field in observation.get('fields',{}).values():
@@ -178,6 +179,10 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    previous_fields=baseline['brokers'].get(name,{}).get('fields',{})
    observation['fields']={**previous_fields,**observation.get('fields',{})}
    observation['profile']=baseline['brokers'].get(name,{}).get('profile',{})
+   for field,reason in field_errors.items():
+    failures[name+':fields:'+field]=reason
+    if field in observation['fields']:
+     observation['fields'][field]={**observation['fields'][field],'suspended':reason}
    if name in ('bourso','fortuneo'):
     try:observation['fields'].update(base_supplements(name,content,observation))
     except Exception as exc:failures[name+':extras']=str(exc)

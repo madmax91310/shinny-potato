@@ -28,7 +28,7 @@ def metadata(s,url,today,date=None,previous=None,anchor=None):
 def item(values,full,meta,scope):
  if not values or any(not isinstance(v,(float,int)) or not 0<=v<=100000000 for v in values.values()):raise ValueError('Valeurs hors bornes')
  return {**meta,'scope':scope,'values':values,'copy':{'resume':full,'full':full}}
-def parse(name,s,today,previous=None):
+def parse(name,s,today,previous=None,*,field_errors=None):
  url=SOURCES[name]; fields={}
  if name=='ibkr':
   soup=BeautifulSoup(s,'html.parser')
@@ -178,33 +178,48 @@ def parse(name,s,today,previous=None):
     v['etfMinimumPea']=num(order[2])
     v['etfMinimumCto']=num(order[1])
   scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,matches[0].group())
-  # The live brochure, not a synthetic table, is required for these complements.
-  if 'Droits de garde / Conservation' in s and 'Transfert sortant de titres cotés en France' in s:
-   s=re.sub(r'[ \t]+',' ',s)
-   # The two section titles vary with the PDF extraction. Keep the actual
-   # market, custody, FX and PEA line anchors mandatory.
-   s=re.sub(r'BOURSES? [ÉE]TRANG[ÈE]RES?', 'BOURSES ETRANGÈRES',s)
-   s=re.sub(r'VIREMENTS? (?:ET|&) TRANSFERTS?', 'VIREMENTS ET TRANSFERTS',s)
-   require(s,'NEW YORK (NYSE et NASDAQ)','LONDRES (LSE)', 'VIREMENTS ET TRANSFERTS')
-   if 'BOURSES ETRANGÈRES' not in s:
-    raise ValueError('En-tête étranger absent')
-   foreign=s.split('BOURSES ETRANGÈRES')[1].split('SERVICE DE RÈGLEMENT DIFFÉRÉ')[0]
-   require(foreign,'sauf autres marchés : taux appliqué à Bourse Direct','Facturée trimestriellement','hors Union européenne et Espace économique européen')
-   fx=get(r'Commission de change : taux appliqué à Bourse Direct \+ ([\d,]+)% par opération',foreign)
-   custody=get(r'Droits de garde / Conservation\d* : ([\d,]+)% annuel',foreign)
-   fields['change']=item({'rate':fx},f'Taux appliqué à Bourse Direct + {fmt(fx)} % par opération ; autres marchés : taux appliqué à Bourse Direct.',meta,'Bourse Direct ; change boursier ; exception autres marchés conservée')
-   fields['garde']=item({'fee':0,'foreignAnnualRate':custody},f'0 € hors Bourses étrangères ; conservation étrangère {fmt(custody)} % par an, facturée trimestriellement.',meta,'Bourse Direct ; droits de garde et conservation étrangère')
-   transfer=s.split('VIREMENTS ET TRANSFERTS')[1].split('AUTRES OPERATIONS')[0]
-   require(transfer,'Transfert sortant de titres cotés à l’étranger – PEA, PEA-PME, PEA JEUNES')
-   listed=get(r'Transfert sortant de titres cotés en France\s+([\d,]+) € / ligne',transfer)
-   abroad=get(r'Transfert sortant de titres cotés à l’étranger – PEA, PEA-PME, PEA JEUNES\s+([\d,]+) € / ligne',transfer)
-   unlisted=get(r'Transfert sortant de titres non cotés\s+([\d,]+) € / ligne',transfer)
-   maximum=get(r'plafonné à ([\d,]+) € pour les comptes de type PEA',transfer)
-   if listed!=abroad:raise ValueError('Tarifs de transfert PEA France/étranger divergents')
-   fields['sortant']=item({'perLine':listed,'unlistedPerLine':unlisted,'maximum':maximum},f'{fmt(listed)} € par ligne cotée, {fmt(unlisted)} € par ligne non cotée, maximum {fmt(maximum)} € pour le PEA.',meta,'Bourse Direct ; transfert sortant PEA ; colonne CTO étrangère exclue')
+  # Qualify the rows on their own pages. PDF column spacing and the decorative
+  # section titles vary across Poppler builds. Never flatten the Euronext grid.
+  if 'NEW YORK' in s or 'Transfert sortant de titres cotés' in s:
+   pages=[' '.join(page.split()) for page in s.split('\f')]
+   def section(anchor):
+    matches=[(i,page) for i,page in enumerate(pages,1) if anchor in page]
+    if len(matches)!=1:raise ValueError('Page absente ou ambiguë : '+anchor)
+    return matches[0]
+   def qualify_field(key):
+    if key=='sortant':
+     page,transfer=section('Transfert sortant de titres cotés en France')
+     require(transfer,'Transfert sortant de titres cotés à l’étranger – Compte titres ordinaire')
+     require(transfer,'Transfert sortant de titres cotés à l’étranger – PEA, PEA-PME, PEA JEUNES')
+     listed=get(r'Transfert sortant de titres cotés en France\s+([\d,]+) € / ligne',transfer)
+     abroad=get(r'Transfert sortant de titres cotés à l’étranger – PEA, PEA-PME, PEA JEUNES\s+([\d,]+) € / ligne',transfer)
+     unlisted=get(r'Transfert sortant de titres non cotés\s+([\d,]+) € / ligne',transfer)
+     maximum=get(r'plafonné à ([\d,]+) € pour les comptes de type PEA',transfer)
+     if listed!=abroad:raise ValueError('Tarifs de transfert PEA France/étranger divergents')
+     fields['sortant']=item({'perLine':listed,'unlistedPerLine':unlisted,'maximum':maximum},f'{fmt(listed)} € par ligne cotée, {fmt(unlisted)} € par ligne non cotée, maximum {fmt(maximum)} € pour le PEA.',meta,'Bourse Direct ; transfert sortant PEA ; colonne CTO étrangère exclue')
+    else:
+     page,foreign=section('NEW YORK (NYSE et NASDAQ)')
+     require(foreign,'LONDRES (LSE)', 'hors Union européenne et Espace économique européen')
+     if key=='change':
+      require(foreign,'sauf autres marchés : taux appliqué à Bourse Direct')
+      fx=get(r'Commission de change : taux appliqué à Bourse Direct \+ ([\d,]+)% par opération',foreign)
+      fields['change']=item({'rate':fx},f'Taux appliqué à Bourse Direct + {fmt(fx)} % par opération ; autres marchés : taux appliqué à Bourse Direct.',meta,'Bourse Direct ; change boursier ; exception autres marchés conservée')
+     else:
+      require(foreign,'Facturée trimestriellement')
+      if not re.search(r'Droits de garde 0\s*€ 0\s*€',foreign):
+       raise ValueError('Garde domestique non confirmée pour les deux colonnes')
+      custody=get(r'Droits de garde / Conservation\d* : ([\d,]+)% annuel',foreign)
+      fields['garde']=item({'fee':0,'foreignAnnualRate':custody},f'0 € hors Bourses étrangères ; conservation étrangère {fmt(custody)} % par an, facturée trimestriellement.',meta,'Bourse Direct ; droits de garde et conservation étrangère')
+    fields[key]['page']=page
+   for key in ('change','garde','sortant'):
+    try:qualify_field(key)
+    except ValueError as exc:
+     if field_errors is None:raise
+     field_errors[key]=str(exc)
  else:raise ValueError('Courtier non pris en charge')
- anchors={'saxo':{'garde':'0€ Droits de garde*','change':'Commission de change sur les devises','sortant':'Transfert sortant de PEA/PEA-PME'},'xtb':{'change':'Toutes les conversions de devises liées','garde':'Frais de garde8)','sortant':'Frais de sortie OMI du PEA'},'caidf':{'garde':'Droits de garde sur compte-titres et sur PEA','sortant':'Frais de transfert total ou partiel hors Crédit Agricole'},'bd':{'garde':'Droits de garde / Conservation','change':'Commission de change : taux appliqué à Bourse Direct','sortant':'VIREMENTS ET TRANSFERTS'}}
+ anchors={'saxo':{'garde':'0€ Droits de garde*','change':'Commission de change sur les devises','sortant':'Transfert sortant de PEA/PEA-PME'},'xtb':{'change':'Toutes les conversions de devises liées','garde':'Frais de garde8)','sortant':'Frais de sortie OMI du PEA'},'caidf':{'garde':'Droits de garde sur compte-titres et sur PEA','sortant':'Frais de transfert total ou partiel hors Crédit Agricole'}}
  for key,o in fields.items():
+  if name=='bd':continue
   anchor=anchors[name][key];o['page']=next(i for i,p in enumerate(s.split('\f'),1) if anchor in p and (name!='caidf' or key!='garde' or 'Les droits de garde sont prélevés' in p))
  result=item(v,full,meta,scope);result['fields']=fields
  short={'saxo':f"{fmt(v.get('rate',0))} % · min {fmt(v.get('minimum',0))} €",'xtb':f"0 % jusqu’à {v.get('threshold',0):,.0f} €/mois".replace(',',' '),'caidf':f"Initial {fmt(v.get('initial',0))} % / Integral dès {fmt(v.get('large',0))} %",'ibkr':f"Dès {fmt(v.get('rate',0))} % · min {fmt(v.get('minimum',0))} €",'tr':f"{fmt(v.get('minimum',0))} € hors plans"}
