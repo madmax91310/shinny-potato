@@ -13,7 +13,16 @@ const inputs=new Map([
 ])
 export function plan(rows,now){
   const groups=new Map()
-  for(const row of rows){
+  // A repeated certificate must never trigger recovery for a superseded date.
+  const latest = new Map()
+  for (const row of rows) {
+    if (!inputs.has(row.workflow) || row.type !== 'instrument') continue
+    const key = JSON.stringify([row.workflow,row.id,row.field])
+    const previous = latest.get(key)
+    if (!previous || Date.parse(row.checkedAt) > Date.parse(previous.checkedAt))
+      latest.set(key,row)
+  }
+  for(const row of latest.values()){
     if(!inputs.has(row.workflow)||row.type!=='instrument'||
        !/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(row.id)||
        !['current','check-overdue','publication-old'].includes(row.state))continue

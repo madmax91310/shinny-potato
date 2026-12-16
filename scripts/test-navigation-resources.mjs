@@ -1,5 +1,6 @@
 import './test-report-reader.mjs'
 import { ISSUE_KINDS } from '../src/pages/data-review/review-inbox.js'
+import { buildReview, parisToday, scheduledReview } from '../src/pages/data-review/lib.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
@@ -26,7 +27,19 @@ const { server, requests, origin } = await serveNavigation((path,req,res) => {
 })
 const browser = await chromium.launch()
 try {
-  const page = await browser.newPage({viewport:{width:390,height:844}})
+  // A fixed fixture crosses the 30-day boundary even when today's data
+  // has no change. The browser uses its own build day (including DST).
+  const incident = Date.parse('2026-12-16T00:00:00+01:00')
+  const category = offset => scheduledReview({checkedAt:'2026-10-15'},
+    {registry:'src/data/instrument-facts.js'}, parisToday(new Date(incident + offset))).category
+  assert.deepEqual([-1000,0,1000].map(category), ['current','soon','soon'])
+  const day = parisToday()
+  const midnight = [22,23].map(hour => Date.parse(day+'T'+hour+':00:00Z'))
+    .find(time => parisToday(new Date(time)) !== day)
+  assert(Number.isFinite(midnight))
+  const page = await browser.newPage({timezoneId:'Europe/Paris',viewport:{width:390,height:844}})
+  // Recovery compares the very same reporting day, even on a slow runner.
+  await page.clock.setFixedTime(midnight - 1000)
   await page.addInitScript(() => {
     const original = window.fetch
     window.fetch = (url,options) => {
@@ -90,6 +103,29 @@ try {
   await page.reload()
   assert.deepEqual(await settled(),counts)
   await page.getByText('Bilan stabilisé',{exact:false}).first().waitFor()
+  // The editorial calendar changes at Paris midnight, independently of the
+  // revalidated files. Compare the entire vector with the daily review delta.
+  function calendar(time) {
+    const totals = {}
+    for (const {category} of buildReview(parisToday(new Date(time))).items) {
+      const kind = category === 'stale' ? 'due' :
+        ['scheduled','soon','ending'].includes(category) ? 'waiting' : 'editorial'
+      totals[kind] = (totals[kind] ?? 0) + 1
+    }
+    return totals
+  }
+  const before = calendar(midnight - 1000), after = calendar(midnight)
+  const expected = Object.keys(ISSUE_KINDS).map((key,i) =>
+    String(Number(counts[i]) + (after[key] ?? 0) - (before[key] ?? 0)))
+  requests.length = 0
+  for (const time of [midnight, midnight + 1000]) {
+    await page.clock.setFixedTime(time)
+    await page.reload()
+    const actual = await settled()
+    console.log(new Date(time).toISOString(), counts, actual)
+    assert.deepEqual(actual, expected)
+    check(304)
+  }
   console.log('Home, retry, history, single requests, revalidation, new version, outage, stale monitor and recovery verified.')
 } finally {
   await browser.close()

@@ -833,6 +833,22 @@ def merge_field_observation(field, previous, observed):
     # Consumers must keep using the individual row dates and source hashes.
     return {**observed,'value':[rows[k]for k in sorted(rows)]}
 
+def renewal_order(sources, records, now):
+    """Serve the earliest PEA deadlines before a shared host can enter cooldown."""
+    def priority(source):
+        receipt = records.get(source['isin'], {}).get('pea')
+        if not receipt or 'pea' not in source.get('fields', FIELDS):
+            return dt.date.max
+        try:
+            checked = dt.date.fromisoformat(receipt['checkedAt'][:10])
+        except (ValueError, KeyError, TypeError):
+            return dt.date.max
+        if checked > now.date():
+            return dt.date.max
+        return checked
+    return sorted(sources, key=priority)
+
+
 def select_sources(sources, requested):
     """Reject misspelled/empty explicit scopes before any request or write."""
     if requested is None:return sources
@@ -856,7 +872,7 @@ def main():
     def one(s):return s['isin'],*collect(s,now)
     errors=[];updated=[];successes=[];within_grace=[]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for isin,values,failures in pool.map(one,sources):
+        for isin,values,failures in pool.map(one,renewal_order(sources, records, now)):
             errors.extend({**failure,'id':f"{isin}:{failure['field']}:qualification",'lastAttemptAt':now.isoformat()} for failure in failures if failure.get('qualificationRequired'))
             old=records.get(isin,{})
             for field,value in values.items():

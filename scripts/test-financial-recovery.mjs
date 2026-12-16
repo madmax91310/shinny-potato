@@ -15,6 +15,9 @@ for(const delta of [-1,0,1]){
   assert.deepEqual(command(workflow,group).slice(-2),['-f','assets='+row.id])
   assert.equal(plan([proof(now)],now).size,0)
 }
+for(const rows of [[row,proof(start+8*day)],[proof(start+8*day),row]]){
+  assert.equal(plan(rows,start+8*day).size,0)
+}
 const run={status:'completed',updated_at:iso(start),conclusion:'success',event:'schedule'}
 assert.equal(decision([],start),'historique absent')
 assert.equal(decision([{...run,status:'pending'}],start+2*day),'exécution en cours')

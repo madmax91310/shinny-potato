@@ -4,6 +4,17 @@ from collect_instrument_metadata import select_sources
 
 class TargetedScope(unittest.TestCase):
     def setUp(self):self.sources=[{'isin':'FR0007054358'},{'isin':'IE00B0M62S72'}]
+    def test_oldest_pea_first_without_extending_scope(self):
+        import datetime as dt
+        from collect_instrument_metadata import renewal_order
+        now = dt.datetime.fromisoformat('2026-12-16T07:00:00+00:00')
+        sources = [{'isin': k} for k in ['missing', 'fresh', 'due', 'tie', 'future']]
+        records = {k: {'pea': {'checkedAt': '2026-12-' + day}}
+                   for k, day in [('fresh', '15'), ('due', '08'), ('tie', '08'), ('future', '17')]}
+        order = renewal_order(sources, records, now)
+        self.assertEqual([s['isin'] for s in order], ['due', 'tie', 'fresh', 'missing', 'future'])
+        self.assertEqual(renewal_order(sources[:2], records, now), sources[:2][::-1])
+
     def test_default_preserves_full_scope(self):self.assertEqual(select_sources(self.sources,None),self.sources)
     def test_spaces_commas_case_and_duplicates(self):self.assertEqual(select_sources(self.sources,[' fr0007054358,FR0007054358 ']),self.sources[:1])
     def test_empty_explicit_scope_fails(self):
