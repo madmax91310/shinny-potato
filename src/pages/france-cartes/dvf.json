@@ -1,50 +1,48 @@
 {
   "year": 2025,
   "fetched": "2026-12-16",
+  "published": "2026-10-20",
+  "url": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz",
+  "sha256": "85854e21f21151e94748e6bf11657f801951854179f381b7f6abfeb9d80040a9",
   "data": {
     "01": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/01.csv.gz",
-      "sha256": "0c1e4d18f35475012af4c54bafb993605a4c3b918ea6ae26d9f98261bfcb264e",
       "excluded": {
-        "multiligne": 9551,
-        "horsChamp": 2561,
-        "lots": 56
+        "multiligne": 9626,
+        "horsChamp": 3024,
+        "lots": 135,
+        "invalide": 7
       },
       "Appartement": {
-        "n": 323,
-        "median": 2057.3529411764707
+        "n": 338,
+        "median": 2047.6310483870968
       },
       "Maison": {
-        "n": 1613,
-        "median": 2528.5714285714284
+        "n": 1615,
+        "median": 2529.4117647058824
       }
     },
     "02": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/02.csv.gz",
-      "sha256": "dd7af1030ff6f34453e6be856c46121761d3508fa47b1ca8e6d2edbf79a2cec9",
       "excluded": {
-        "horsChamp": 1602,
-        "multiligne": 6680,
-        "lots": 18,
-        "invalide": 1
+        "horsChamp": 1757,
+        "multiligne": 6865,
+        "lots": 20,
+        "invalide": 10
       },
       "Appartement": {
-        "n": 114,
-        "median": 1290.3225806451612
+        "n": 117,
+        "median": 1296.2962962962963
       },
       "Maison": {
-        "n": 1401,
-        "median": 1282.051282051282
+        "n": 1431,
+        "median": 1281.8181818181818
       }
     },
     "03": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/03.csv.gz",
-      "sha256": "50443acb1dd7f3d61793bec18445a6a5a8f196cec30116ce02c190d30f60cfc5",
       "excluded": {
-        "multiligne": 5533,
-        "horsChamp": 1242,
+        "multiligne": 5539,
+        "horsChamp": 1249,
         "lots": 23,
-        "invalide": 1
+        "invalide": 2
       },
       "Appartement": {
         "n": 85,
@@ -56,133 +54,122 @@
       }
     },
     "04": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/04.csv.gz",
-      "sha256": "1760d79e80b125633236d83b4d8e4cc2c4801dc50dce4755687c7839b02de549",
       "excluded": {
-        "multiligne": 2877,
-        "horsChamp": 732,
-        "lots": 63
+        "multiligne": 2973,
+        "horsChamp": 841,
+        "lots": 64,
+        "invalide": 1
       },
       "Appartement": {
-        "n": 369,
-        "median": 2154.7619047619046
+        "n": 376,
+        "median": 2165.3025793650795
       },
       "Maison": {
-        "n": 674,
+        "n": 690,
         "median": 2409.418213828425
       }
     },
     "05": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/05.csv.gz",
-      "sha256": "fe4cb6bb35bc84096ecaaa49b4643c79b565505468ae7e05b08e8792fe6aa9b2",
       "excluded": {
-        "horsChamp": 1115,
-        "multiligne": 3348,
-        "lots": 70
-      },
-      "Appartement": {
-        "n": 649,
-        "median": 2756.7567567567567
-      },
-      "Maison": {
-        "n": 399,
-        "median": 2841.994680851064
-      }
-    },
-    "06": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/06.csv.gz",
-      "sha256": "4bd72468e8ca00ff99e5774730faf2cc9339c94a19b8c6db8cb95255370d07f0",
-      "excluded": {
-        "multiligne": 22435,
-        "horsChamp": 6271,
-        "lots": 627
-      },
-      "Appartement": {
-        "n": 4386,
-        "median": 5000.0
-      },
-      "Maison": {
-        "n": 874,
-        "median": 5126.393861892583
-      }
-    },
-    "07": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/07.csv.gz",
-      "sha256": "3fa632f1a39351db1e62f24e7ce3bbbf7beb712246d256844e1327f5de064a78",
-      "excluded": {
-        "horsChamp": 1596,
-        "multiligne": 5448,
-        "lots": 35
-      },
-      "Appartement": {
-        "n": 169,
-        "median": 1333.3333333333333
-      },
-      "Maison": {
-        "n": 895,
-        "median": 1972.549019607843
-      }
-    },
-    "08": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/08.csv.gz",
-      "sha256": "1e55c71a9451a499214bdd0a49174219800cf765b1a57da03a509f9d52e5479d",
-      "excluded": {
-        "horsChamp": 1024,
-        "lots": 17,
-        "multiligne": 3530,
+        "horsChamp": 1583,
+        "lots": 77,
+        "multiligne": 3351,
         "invalide": 2
       },
       "Appartement": {
-        "n": 76,
+        "n": 650,
+        "median": 2762.993762993763
+      },
+      "Maison": {
+        "n": 400,
+        "median": 2845.0479733369243
+      }
+    },
+    "06": {
+      "excluded": {
+        "multiligne": 22476,
+        "horsChamp": 6338,
+        "lots": 629,
+        "invalide": 9
+      },
+      "Appartement": {
+        "n": 4388,
+        "median": 5000.0
+      },
+      "Maison": {
+        "n": 875,
+        "median": 5130.434782608696
+      }
+    },
+    "07": {
+      "excluded": {
+        "horsChamp": 1699,
+        "multiligne": 5525,
+        "lots": 37,
+        "invalide": 3
+      },
+      "Appartement": {
+        "n": 178,
+        "median": 1356.7323481116584
+      },
+      "Maison": {
+        "n": 900,
+        "median": 1973.5626453971418
+      }
+    },
+    "08": {
+      "excluded": {
+        "horsChamp": 1921,
+        "lots": 17,
+        "multiligne": 3529,
+        "invalide": 27
+      },
+      "Appartement": {
+        "n": 82,
         "median": 971.5909090909091
       },
       "Maison": {
-        "n": 822,
-        "median": 1358.7161280973774
+        "n": 824,
+        "median": 1360.0240216194575
       }
     },
     "09": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/09.csv.gz",
-      "sha256": "53f7c135ea9bc60900c2fb3bb00593bb4b08ef1ae4a7249335014223f6441c66",
       "excluded": {
-        "multiligne": 3020,
-        "horsChamp": 851,
-        "invalide": 2,
+        "multiligne": 3117,
+        "horsChamp": 937,
+        "invalide": 5,
         "lots": 4
       },
       "Appartement": {
-        "n": 79,
+        "n": 83,
         "median": 1400.0
       },
       "Maison": {
-        "n": 652,
-        "median": 1379.1557971014493
+        "n": 676,
+        "median": 1397.1153846153848
       }
     },
     "10": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/10.csv.gz",
-      "sha256": "01e626f3cf69ab41667b9384ffaf0b8bc7413cf247df0aea5d36e5033fe372ce",
       "excluded": {
-        "horsChamp": 1108,
-        "multiligne": 4149,
-        "lots": 20
+        "horsChamp": 1392,
+        "multiligne": 4614,
+        "lots": 32,
+        "invalide": 1
       },
       "Appartement": {
-        "n": 173,
-        "median": 1828.9473684210527
+        "n": 215,
+        "median": 1885.4166666666667
       },
       "Maison": {
-        "n": 738,
-        "median": 1715.1675485008818
+        "n": 804,
+        "median": 1714.2857142857142
       }
     },
     "11": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/11.csv.gz",
-      "sha256": "10dbf950de94c7aff92e822c1d65a826a932247276df6ff98e71006745b3c4b7",
       "excluded": {
-        "multiligne": 6609,
-        "horsChamp": 2386,
-        "invalide": 5,
+        "multiligne": 6613,
+        "horsChamp": 2430,
+        "invalide": 13,
         "lots": 53
       },
       "Appartement": {
@@ -190,17 +177,16 @@
         "median": 2040.8163265306123
       },
       "Maison": {
-        "n": 2637,
-        "median": 1680.3418803418804
+        "n": 2640,
+        "median": 1679.306742640076
       }
     },
     "12": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/12.csv.gz",
-      "sha256": "45fd259834fa9f4db1f0f634418cd2326cb670e7c966d0cf025b4ccadb8fe5b5",
       "excluded": {
-        "horsChamp": 1572,
-        "multiligne": 5234,
-        "lots": 14
+        "horsChamp": 2072,
+        "multiligne": 5224,
+        "lots": 14,
+        "invalide": 8
       },
       "Appartement": {
         "n": 104,
@@ -212,47 +198,41 @@
       }
     },
     "13": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/13.csv.gz",
-      "sha256": "0264df880534d34d7d10cbfebe6029c5e2ad2f2d9aad165721146cc95efae704",
       "excluded": {
-        "lots": 641,
-        "horsChamp": 6195,
-        "multiligne": 22600,
-        "invalide": 4
+        "lots": 646,
+        "horsChamp": 6558,
+        "multiligne": 22607,
+        "invalide": 46
       },
       "Appartement": {
-        "n": 4388,
+        "n": 4390,
         "median": 3285.714285714286
       },
       "Maison": {
-        "n": 3660,
+        "n": 3664,
         "median": 3735.7754762818054
       }
     },
     "14": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/14.csv.gz",
-      "sha256": "c191074266343dfc6ff025820351f6b77787f84eb34b7beefe3724f444664825",
       "excluded": {
-        "multiligne": 10971,
-        "horsChamp": 2770,
-        "lots": 84,
-        "invalide": 1
+        "multiligne": 11322,
+        "horsChamp": 3237,
+        "lots": 94,
+        "invalide": 59
       },
       "Appartement": {
-        "n": 657,
-        "median": 3733.3333333333335
+        "n": 687,
+        "median": 3696.4285714285716
       },
       "Maison": {
-        "n": 2415,
-        "median": 2657.718120805369
+        "n": 2484,
+        "median": 2658.270825108567
       }
     },
     "15": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/15.csv.gz",
-      "sha256": "554e5dcafca953638820128c483d2908102a4a9e9e1796ba98d8a6e1e61ed5d4",
       "excluded": {
-        "multiligne": 2596,
-        "horsChamp": 768,
+        "multiligne": 2590,
+        "horsChamp": 896,
         "lots": 9
       },
       "Appartement": {
@@ -265,12 +245,11 @@
       }
     },
     "16": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/16.csv.gz",
-      "sha256": "94f511765a0ddf230c15a4519ede7e2f511bc3a6c5d9e307ce03cedc36ae677d",
       "excluded": {
-        "multiligne": 6192,
-        "horsChamp": 1656,
-        "lots": 7
+        "multiligne": 6171,
+        "horsChamp": 2065,
+        "lots": 7,
+        "invalide": 5
       },
       "Appartement": {
         "n": 56,
@@ -282,29 +261,27 @@
       }
     },
     "17": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/17.csv.gz",
-      "sha256": "5e0aca5ee5e92aaa786f6425cf5d120c6e0fa18071878a7030fde16df65e5e9b",
       "excluded": {
-        "multiligne": 11686,
-        "horsChamp": 4461,
-        "lots": 49
+        "multiligne": 11771,
+        "horsChamp": 5373,
+        "lots": 51,
+        "invalide": 39
       },
       "Appartement": {
-        "n": 598,
-        "median": 4159.1125
+        "n": 605,
+        "median": 4158.85
       },
       "Maison": {
-        "n": 3371,
-        "median": 2786.4077669902913
+        "n": 3380,
+        "median": 2786.6465064459653
       }
     },
     "18": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/18.csv.gz",
-      "sha256": "f1023f7cedaa78414330ef37e01d1e32723078d6c3336f21004aa134cb694429",
       "excluded": {
-        "multiligne": 4811,
-        "horsChamp": 1082,
-        "lots": 18
+        "multiligne": 4802,
+        "horsChamp": 1340,
+        "lots": 18,
+        "invalide": 10
       },
       "Appartement": {
         "n": 93,
@@ -316,65 +293,59 @@
       }
     },
     "19": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/19.csv.gz",
-      "sha256": "2d68b632a9b5484ddb5df0b9f63ecc45890e0c14385ee84fd12cf2425e3ebdfa",
       "excluded": {
-        "horsChamp": 1127,
-        "multiligne": 4530,
-        "lots": 9
+        "horsChamp": 1384,
+        "multiligne": 4533,
+        "lots": 82,
+        "invalide": 6
       },
       "Appartement": {
         "n": 74,
         "median": 1506.0
       },
       "Maison": {
-        "n": 765,
-        "median": 1470.0
+        "n": 768,
+        "median": 1466.0919540229884
       }
     },
     "21": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/21.csv.gz",
-      "sha256": "577b69046482d176f3656736988178c298564f8bd5096202dcd0525ffa0517cf",
       "excluded": {
-        "multiligne": 7926,
-        "horsChamp": 2447,
-        "lots": 98,
-        "invalide": 2
+        "multiligne": 8508,
+        "horsChamp": 2754,
+        "lots": 103,
+        "invalide": 12
       },
       "Appartement": {
-        "n": 474,
-        "median": 2823.529411764706
+        "n": 515,
+        "median": 2848.8372093023254
       },
       "Maison": {
-        "n": 1301,
-        "median": 2395.3488372093025
+        "n": 1378,
+        "median": 2386.3636363636365
       }
     },
     "22": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/22.csv.gz",
-      "sha256": "80f289338e657e941cd66ec9bbeb74231397f7c2f6a4d30362f825f92408c8a1",
       "excluded": {
-        "multiligne": 9876,
-        "horsChamp": 3319,
-        "lots": 32
+        "multiligne": 10279,
+        "horsChamp": 4169,
+        "lots": 32,
+        "invalide": 78
       },
       "Appartement": {
-        "n": 252,
-        "median": 2507.5757575757575
+        "n": 262,
+        "median": 2539.3527204502816
       },
       "Maison": {
-        "n": 2240,
-        "median": 2102.418414918415
+        "n": 2324,
+        "median": 2096.2916139907293
       }
     },
     "23": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/23.csv.gz",
-      "sha256": "be658559f17f3ec6e1a2416af460be08c9f8d6957082616d09df01d5083b9328",
       "excluded": {
-        "multiligne": 3192,
-        "horsChamp": 866,
+        "multiligne": 3176,
+        "horsChamp": 951,
         "lots": 2,
-        "invalide": 1
+        "invalide": 9
       },
       "Appartement": {
         "n": 6,
@@ -386,121 +357,110 @@
       }
     },
     "24": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/24.csv.gz",
-      "sha256": "2e6bdcc2f2866132a53a762e59ab05556697f9cf7f260303dff40382f1b70395",
       "excluded": {
-        "multiligne": 8581,
-        "horsChamp": 2070,
+        "multiligne": 8667,
+        "horsChamp": 2410,
         "lots": 13,
-        "invalide": 5
+        "invalide": 14
       },
       "Appartement": {
         "n": 117,
         "median": 1634.920634920635
       },
       "Maison": {
-        "n": 1088,
-        "median": 1505.6306306306305
+        "n": 1101,
+        "median": 1500.0
       }
     },
     "25": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/25.csv.gz",
-      "sha256": "9d329bfc431f26c19ba9b405dbc7b8c880704b88e2a4db74bb5deff2956c676f",
       "excluded": {
-        "multiligne": 7723,
-        "horsChamp": 2092,
-        "lots": 109
+        "multiligne": 7977,
+        "horsChamp": 2306,
+        "lots": 115,
+        "invalide": 16
       },
       "Appartement": {
-        "n": 305,
-        "median": 2131.5789473684213
+        "n": 320,
+        "median": 2131.603427172583
       },
       "Maison": {
-        "n": 1161,
+        "n": 1179,
         "median": 2102.3655913978496
       }
     },
     "26": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/26.csv.gz",
-      "sha256": "0859c69867d45f245ef9c2861e6a8000def9a1f291f77a7b25bc2750e4a3e53e",
       "excluded": {
-        "multiligne": 6897,
-        "horsChamp": 1948,
-        "lots": 51
+        "multiligne": 7258,
+        "horsChamp": 2142,
+        "lots": 52
       },
       "Appartement": {
-        "n": 359,
-        "median": 1792.6829268292684
+        "n": 391,
+        "median": 1779.5238095238096
       },
       "Maison": {
-        "n": 1513,
-        "median": 2333.3333333333335
+        "n": 1574,
+        "median": 2340.1030927835054
       }
     },
     "27": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/27.csv.gz",
-      "sha256": "3b7c561700e1b29885b44237c64317c9b7c6a716e9c487fec0b4d714c58a8c5c",
       "excluded": {
-        "multiligne": 7702,
-        "horsChamp": 1508,
-        "lots": 16
+        "multiligne": 7713,
+        "horsChamp": 1684,
+        "lots": 16,
+        "invalide": 23
       },
       "Appartement": {
-        "n": 127,
-        "median": 1964.2857142857142
+        "n": 128,
+        "median": 1913.5154061624648
       },
       "Maison": {
-        "n": 1669,
-        "median": 1920.0
+        "n": 1677,
+        "median": 1917.8082191780823
       }
     },
     "28": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/28.csv.gz",
-      "sha256": "f4218d59de2988761208b64256be3143dddd8e9ba04c22c232f5f11db35c00a7",
       "excluded": {
-        "multiligne": 5603,
-        "horsChamp": 1165,
-        "lots": 11
+        "multiligne": 5598,
+        "horsChamp": 1240,
+        "lots": 11,
+        "invalide": 12
       },
       "Appartement": {
         "n": 146,
         "median": 2151.3888888888887
       },
       "Maison": {
-        "n": 1345,
+        "n": 1347,
         "median": 1946.6019417475727
       }
     },
     "29": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/29.csv.gz",
-      "sha256": "b8aa5120e934056f13f10df0e1a1f0f09088956bd9e2229798f05787ebea7523",
       "excluded": {
-        "horsChamp": 3758,
-        "multiligne": 12139,
-        "lots": 107,
-        "invalide": 5
+        "horsChamp": 4419,
+        "multiligne": 13476,
+        "lots": 120,
+        "invalide": 61
       },
       "Appartement": {
-        "n": 570,
-        "median": 2448.9795918367345
+        "n": 630,
+        "median": 2442.222222222222
       },
       "Maison": {
-        "n": 3350,
-        "median": 2264.2754716981135
+        "n": 3680,
+        "median": 2261.904761904762
       }
     },
     "30": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/30.csv.gz",
-      "sha256": "2a341ee9eaf13c9a6cda51c9ff51b862b30d59049c9ddde3173c23323b186698",
       "excluded": {
-        "multiligne": 10451,
-        "horsChamp": 2942,
-        "lots": 91,
-        "invalide": 1
+        "multiligne": 10482,
+        "horsChamp": 3530,
+        "lots": 92,
+        "invalide": 5
       },
       "Appartement": {
-        "n": 673,
-        "median": 2197.0588235294117
+        "n": 674,
+        "median": 2198.529411764706
       },
       "Maison": {
         "n": 2569,
@@ -508,102 +468,90 @@
       }
     },
     "31": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/31.csv.gz",
-      "sha256": "8da73df467384c35cd9d1146cc526fb678784be708aeb1138287ea3c4c117003",
       "excluded": {
-        "multiligne": 18895,
-        "horsChamp": 4034,
+        "multiligne": 18894,
+        "horsChamp": 4172,
         "lots": 84,
-        "invalide": 3
+        "invalide": 20
       },
       "Appartement": {
-        "n": 1388,
-        "median": 3697.826086956522
+        "n": 1389,
+        "median": 3700.0
       },
       "Maison": {
-        "n": 3456,
-        "median": 2728.9450354609926
+        "n": 3457,
+        "median": 2728.723404255319
       }
     },
     "32": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/32.csv.gz",
-      "sha256": "a43150861d819afbae92e71b7662d798b3bd0815d915fd2c5aefbdb1f364240d",
       "excluded": {
-        "horsChamp": 742,
-        "multiligne": 3260,
+        "horsChamp": 781,
+        "multiligne": 3272,
         "lots": 10,
-        "invalide": 1
+        "invalide": 2
       },
       "Appartement": {
         "n": 81,
         "median": 1806.9565217391305
       },
       "Maison": {
-        "n": 618,
+        "n": 620,
         "median": 1504.6125
       }
     },
     "33": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/33.csv.gz",
-      "sha256": "e1a50b26105c60225ba66b7d49eba939ee5d67e25903f2dee29959230f658661",
       "excluded": {
-        "multiligne": 21819,
-        "horsChamp": 5047,
-        "lots": 128,
-        "invalide": 3
+        "multiligne": 21786,
+        "horsChamp": 11729,
+        "lots": 143,
+        "invalide": 5783
       },
       "Appartement": {
-        "n": 1806,
+        "n": 1808,
         "median": 4057.5
       },
       "Maison": {
-        "n": 4805,
+        "n": 4811,
         "median": 3348.623853211009
       }
     },
     "34": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/34.csv.gz",
-      "sha256": "45745325d534e6d39cb9b22c0b0912e5c660bb52f5bfe1cf1c09519c12493bfd",
       "excluded": {
-        "multiligne": 18457,
-        "horsChamp": 5489,
+        "multiligne": 18493,
+        "horsChamp": 5669,
         "lots": 243,
-        "invalide": 2
+        "invalide": 11
       },
       "Appartement": {
-        "n": 2325,
+        "n": 2327,
         "median": 3257.2727272727275
       },
       "Maison": {
-        "n": 4721,
+        "n": 4727,
         "median": 2725.3012048192772
       }
     },
     "35": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/35.csv.gz",
-      "sha256": "83f194c9d23b5a10c5ba6784381a99d5912d97063ec26bdf71d88caaedb4f624",
       "excluded": {
-        "multiligne": 14563,
-        "horsChamp": 4569,
-        "lots": 118,
-        "invalide": 6
+        "multiligne": 14503,
+        "horsChamp": 5247,
+        "lots": 121,
+        "invalide": 43
       },
       "Appartement": {
         "n": 601,
         "median": 4074.074074074074
       },
       "Maison": {
-        "n": 3640,
-        "median": 2643.3951813901967
+        "n": 3646,
+        "median": 2643.059720680185
       }
     },
     "36": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/36.csv.gz",
-      "sha256": "4dc6b6de40aaa94cb28216fda97c71327975ebd5c2b9e4a51e0d158cc04a2b88",
       "excluded": {
-        "multiligne": 4050,
-        "horsChamp": 1183,
-        "invalide": 1,
+        "multiligne": 4038,
+        "horsChamp": 1531,
+        "invalide": 21,
         "lots": 3
       },
       "Appartement": {
@@ -616,137 +564,123 @@
       }
     },
     "37": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/37.csv.gz",
-      "sha256": "cf007f4df450d6cfc938668f422ff86e1445d2f185a472ca29c19feb93bae8e0",
       "excluded": {
-        "multiligne": 8751,
-        "horsChamp": 2487,
+        "multiligne": 8738,
+        "horsChamp": 2683,
         "lots": 63,
-        "invalide": 2
+        "invalide": 23
       },
       "Appartement": {
         "n": 487,
         "median": 2756.7567567567567
       },
       "Maison": {
-        "n": 1651,
-        "median": 2383.720930232558
+        "n": 1652,
+        "median": 2382.8717010713353
       }
     },
     "38": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/38.csv.gz",
-      "sha256": "4f878c1d8b1ffcc89ceafec3370959af5c7153726313396214938aef01a22a5e",
       "excluded": {
-        "multiligne": 15410,
-        "horsChamp": 4324,
-        "lots": 124,
-        "invalide": 1
+        "multiligne": 17183,
+        "horsChamp": 4989,
+        "lots": 138,
+        "invalide": 31
       },
       "Appartement": {
-        "n": 1218,
-        "median": 2621.810810810811
+        "n": 1384,
+        "median": 2640.873015873016
       },
       "Maison": {
-        "n": 2251,
-        "median": 2743.5897435897436
+        "n": 2444,
+        "median": 2737.7976190476193
       }
     },
     "39": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/39.csv.gz",
-      "sha256": "5a65990054717b5dbe0c2c7c158a46a8378d07d90c9b6cd8b5f11d71faf41922",
       "excluded": {
-        "multiligne": 4002,
-        "horsChamp": 1314,
-        "lots": 42,
-        "invalide": 1
+        "multiligne": 4256,
+        "horsChamp": 1518,
+        "lots": 46,
+        "invalide": 33
       },
       "Appartement": {
-        "n": 140,
+        "n": 155,
         "median": 1800.0
       },
       "Maison": {
-        "n": 649,
-        "median": 1732.5581395348838
+        "n": 692,
+        "median": 1724.5689655172414
       }
     },
     "40": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/40.csv.gz",
-      "sha256": "c4b65d23b3c289854bd7b043010290b3d6ebb4a5adef99c30ac16d108b784109",
       "excluded": {
-        "multiligne": 7363,
-        "horsChamp": 2080,
-        "lots": 21
+        "multiligne": 7419,
+        "horsChamp": 2264,
+        "lots": 21,
+        "invalide": 3
       },
       "Appartement": {
-        "n": 390,
-        "median": 2690.6832298136646
+        "n": 391,
+        "median": 2685.714285714286
       },
       "Maison": {
-        "n": 1590,
-        "median": 2760.5929487179487
+        "n": 1605,
+        "median": 2758.6206896551726
       }
     },
     "41": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/41.csv.gz",
-      "sha256": "2592be44bf2bf4fd942bde161f66ef5f469f5beda69c54ddfe8f4f47e812c181",
       "excluded": {
-        "multiligne": 5327,
-        "horsChamp": 1605,
-        "lots": 12,
-        "invalide": 2
+        "multiligne": 5314,
+        "horsChamp": 1976,
+        "lots": 13,
+        "invalide": 6
       },
       "Appartement": {
         "n": 63,
         "median": 1843.3695652173913
       },
       "Maison": {
-        "n": 841,
-        "median": 1526.7175572519084
+        "n": 844,
+        "median": 1524.6951219512196
       }
     },
     "42": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/42.csv.gz",
-      "sha256": "3c7d5c78f97bf81fada615c0fd01e3ace5e03b73e52214ce4be0762c189c0f61",
       "excluded": {
-        "multiligne": 10985,
-        "horsChamp": 2952,
-        "lots": 215,
-        "invalide": 1
+        "multiligne": 11069,
+        "horsChamp": 3129,
+        "lots": 220,
+        "invalide": 9
       },
       "Appartement": {
-        "n": 512,
-        "median": 1388.888888888889
+        "n": 524,
+        "median": 1371.2606837606836
       },
       "Maison": {
-        "n": 1423,
-        "median": 2033.3333333333333
+        "n": 1428,
+        "median": 2029.5588705807072
       }
     },
     "43": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/43.csv.gz",
-      "sha256": "175d08dd4eb35a2c0b81dcf347da3592b9ee3b3221adb95c4bc4f8db9b2ed07f",
       "excluded": {
-        "multiligne": 3951,
-        "horsChamp": 1573,
+        "multiligne": 4347,
+        "horsChamp": 1875,
         "lots": 15,
         "invalide": 1
       },
       "Appartement": {
-        "n": 85,
-        "median": 1418.3908045977012
+        "n": 94,
+        "median": 1376.0089186176142
       },
       "Maison": {
-        "n": 670,
-        "median": 1352.0658263305322
+        "n": 731,
+        "median": 1374.6666666666667
       }
     },
     "44": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/44.csv.gz",
-      "sha256": "83bf2a5a2640fa9b23867d9a0937a22a864c04fbe8fbc9f35d7c82f23f30a0ae",
       "excluded": {
-        "multiligne": 19812,
-        "horsChamp": 5874,
-        "lots": 212
+        "multiligne": 19756,
+        "horsChamp": 6468,
+        "lots": 213,
+        "invalide": 12
       },
       "Appartement": {
         "n": 1108,
@@ -758,63 +692,58 @@
       }
     },
     "45": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/45.csv.gz",
-      "sha256": "0d5abe737d373621820041d221bbec9f3a0a8b4a5c8c7520b9d80dc3a3c4443d",
       "excluded": {
-        "multiligne": 8502,
-        "horsChamp": 1867,
-        "lots": 50,
-        "invalide": 1
+        "multiligne": 8569,
+        "horsChamp": 1983,
+        "lots": 55,
+        "invalide": 13
       },
       "Appartement": {
         "n": 319,
         "median": 2714.285714285714
       },
       "Maison": {
-        "n": 1851,
-        "median": 1931.8181818181818
+        "n": 1868,
+        "median": 1930.0119047619048
       }
     },
     "46": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/46.csv.gz",
-      "sha256": "b46da86c16b5b2102c9864a5d498c7c36df64a31eaea375c465503e843087bcf",
       "excluded": {
-        "multiligne": 3745,
-        "horsChamp": 1009,
-        "lots": 7
+        "multiligne": 3746,
+        "horsChamp": 1046,
+        "lots": 8,
+        "invalide": 1
       },
       "Appartement": {
         "n": 59,
         "median": 1575.7575757575758
       },
       "Maison": {
-        "n": 483,
-        "median": 1393.939393939394
+        "n": 484,
+        "median": 1393.691008445107
       }
     },
     "47": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/47.csv.gz",
-      "sha256": "629ad73a98b89878b4b24146c7c45072077b17992cb881eb4eb1b180a49bcb79",
       "excluded": {
-        "multiligne": 4830,
-        "horsChamp": 1139,
-        "lots": 13
+        "multiligne": 4834,
+        "horsChamp": 1183,
+        "lots": 13,
+        "invalide": 4
       },
       "Appartement": {
         "n": 137,
         "median": 1585.3658536585365
       },
       "Maison": {
-        "n": 1309,
-        "median": 1389.4736842105262
+        "n": 1310,
+        "median": 1389.8413197172035
       }
     },
     "48": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/48.csv.gz",
-      "sha256": "65f3179d96449274f3a0a4d9a7bf6cc5bb4f82c5d216cd1589c361ca2d5c0212",
       "excluded": {
-        "horsChamp": 580,
-        "multiligne": 1375,
+        "horsChamp": 642,
+        "multiligne": 1371,
+        "invalide": 23,
         "lots": 1
       },
       "Appartement": {
@@ -827,66 +756,59 @@
       }
     },
     "49": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/49.csv.gz",
-      "sha256": "522c16e2b140563ae249fc94eb16ee5412498b376a83f166f219780b47f34e69",
       "excluded": {
-        "multiligne": 10469,
-        "horsChamp": 3421,
-        "lots": 51,
-        "invalide": 1
+        "multiligne": 10540,
+        "horsChamp": 3648,
+        "invalide": 7,
+        "lots": 51
       },
       "Appartement": {
-        "n": 365,
-        "median": 3473.913043478261
+        "n": 367,
+        "median": 3469.387755102041
       },
       "Maison": {
-        "n": 2646,
+        "n": 2667,
         "median": 2205.8823529411766
       }
     },
     "50": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/50.csv.gz",
-      "sha256": "948fd921d8f3d4d5a82e344cb3f86b017323f7bcf02cfa3e538fb3654c9f8c35",
       "excluded": {
-        "multiligne": 8972,
-        "horsChamp": 2713,
+        "multiligne": 8880,
+        "horsChamp": 7030,
         "lots": 20,
-        "invalide": 2
+        "invalide": 384
       },
       "Appartement": {
         "n": 238,
         "median": 2685.8974358974356
       },
       "Maison": {
-        "n": 1596,
-        "median": 2143.6507936507933
+        "n": 1597,
+        "median": 2142.8571428571427
       }
     },
     "51": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/51.csv.gz",
-      "sha256": "a1fcd6a4918d7fdb7383ec1dfc28b1744ae3541c351cffde84efc48481d19f07",
       "excluded": {
-        "multiligne": 6650,
-        "horsChamp": 2253,
-        "lots": 31
+        "multiligne": 7156,
+        "horsChamp": 2470,
+        "lots": 34,
+        "invalide": 4
       },
       "Appartement": {
-        "n": 523,
-        "median": 2618.6363636363635
+        "n": 562,
+        "median": 2604.3557168784027
       },
       "Maison": {
-        "n": 1421,
-        "median": 2018.55421686747
+        "n": 1522,
+        "median": 2015.6594078786395
       }
     },
     "52": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/52.csv.gz",
-      "sha256": "ebbb9831a252fc0edc3e0d31105d7f5bcfa48763567fb64f926d44e79ff6e2f7",
       "excluded": {
-        "multiligne": 2731,
-        "horsChamp": 912,
-        "lots": 5,
-        "invalide": 1
+        "multiligne": 2712,
+        "horsChamp": 1146,
+        "invalide": 8,
+        "lots": 6
       },
       "Appartement": {
         "n": 14,
@@ -898,134 +820,122 @@
       }
     },
     "53": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/53.csv.gz",
-      "sha256": "e9976276101dbe467ce53fcfd0d0311766772f06d8c390b1ba4d625f0aeddd5a",
       "excluded": {
-        "multiligne": 4392,
-        "horsChamp": 1148,
-        "lots": 12,
-        "invalide": 1
+        "multiligne": 4400,
+        "horsChamp": 1247,
+        "invalide": 27,
+        "lots": 12
       },
       "Appartement": {
         "n": 99,
         "median": 2027.027027027027
       },
       "Maison": {
-        "n": 1488,
-        "median": 1700.120433560819
+        "n": 1493,
+        "median": 1702.127659574468
       }
     },
     "54": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/54.csv.gz",
-      "sha256": "4bfe344032209c6e29126eb14675d288dac07530d9c02bf718127b2ea9f50d79",
       "excluded": {
-        "multiligne": 9293,
-        "horsChamp": 2457,
-        "lots": 76
+        "multiligne": 9457,
+        "horsChamp": 2673,
+        "lots": 80,
+        "invalide": 24
       },
       "Appartement": {
-        "n": 550,
-        "median": 2035.7142857142858
+        "n": 584,
+        "median": 2029.7619047619048
       },
       "Maison": {
-        "n": 2234,
-        "median": 1991.7142857142858
+        "n": 2244,
+        "median": 1986.588184931507
       }
     },
     "55": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/55.csv.gz",
-      "sha256": "96d5e38eeeb7ec4930ef0d4703cb0ed94704882b975acf014fac054ce14c486b",
       "excluded": {
-        "horsChamp": 861,
-        "multiligne": 2797,
-        "lots": 9
+        "horsChamp": 1023,
+        "multiligne": 2869,
+        "lots": 10,
+        "invalide": 11
       },
       "Appartement": {
-        "n": 41,
+        "n": 43,
         "median": null
       },
       "Maison": {
-        "n": 678,
-        "median": 1045.4545454545455
+        "n": 695,
+        "median": 1040.0
       }
     },
     "56": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/56.csv.gz",
-      "sha256": "25abc304d8fbf00f25c39d0c20e5807c7563aeda56649689cf6ab91e21e0ea55",
       "excluded": {
-        "multiligne": 11444,
-        "horsChamp": 3961,
-        "lots": 51,
-        "invalide": 2
+        "horsChamp": 4324,
+        "multiligne": 11548,
+        "lots": 52,
+        "invalide": 19
       },
       "Appartement": {
-        "n": 461,
-        "median": 3020.8333333333335
+        "n": 464,
+        "median": 3028.2738095238096
       },
       "Maison": {
-        "n": 3163,
-        "median": 2734.375
+        "n": 3180,
+        "median": 2736.03216374269
       }
     },
     "58": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/58.csv.gz",
-      "sha256": "eaf1fed265598c9259b2b49eeb4283efb7842526dd9a29658501a123c22d0d65",
       "excluded": {
-        "multiligne": 4071,
-        "horsChamp": 930,
-        "lots": 4
+        "multiligne": 4076,
+        "horsChamp": 972,
+        "lots": 4,
+        "invalide": 1
       },
       "Appartement": {
         "n": 30,
         "median": null
       },
       "Maison": {
-        "n": 602,
+        "n": 604,
         "median": 1024.7252747252746
       }
     },
     "59": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/59.csv.gz",
-      "sha256": "aa01d0f06392f0aaa45247489f57e3866a1b419041c3288180674236d72a2093",
       "excluded": {
-        "multiligne": 24941,
-        "horsChamp": 5565,
+        "multiligne": 25015,
+        "horsChamp": 6461,
         "lots": 126,
-        "invalide": 8
+        "invalide": 72
       },
       "Appartement": {
-        "n": 1462,
-        "median": 3071.590909090909
+        "n": 1532,
+        "median": 3110.833854818523
       },
       "Maison": {
-        "n": 10818,
-        "median": 2012.6602564102564
+        "n": 10825,
+        "median": 2012.5
       }
     },
     "60": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/60.csv.gz",
-      "sha256": "1236cd11d1cb7001b35405aa4ea40b2f022f2795c9ef520bdf519610544b8146",
       "excluded": {
-        "multiligne": 8604,
-        "horsChamp": 1958,
-        "lots": 27,
-        "invalide": 5
+        "multiligne": 8633,
+        "horsChamp": 2405,
+        "lots": 31,
+        "invalide": 14
       },
       "Appartement": {
-        "n": 296,
-        "median": 2283.333333333333
+        "n": 305,
+        "median": 2241.3793103448274
       },
       "Maison": {
-        "n": 2593,
-        "median": 2287.3563218390805
+        "n": 2594,
+        "median": 2286.535303776683
       }
     },
     "61": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/61.csv.gz",
-      "sha256": "b4972404c4a879bdd2c6db2e520033ec8cdc44a5a8cd529ead65de6370c5a8bd",
       "excluded": {
-        "horsChamp": 931,
-        "multiligne": 4183,
+        "horsChamp": 2185,
+        "multiligne": 4172,
+        "invalide": 167,
         "lots": 4
       },
       "Appartement": {
@@ -1038,154 +948,139 @@
       }
     },
     "62": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/62.csv.gz",
-      "sha256": "74f69c9e3d20723dbea27bd6208714f90b389dba9741e3223f281aaa0238af26",
       "excluded": {
-        "multiligne": 13680,
-        "horsChamp": 3550,
-        "lots": 56,
-        "invalide": 1
+        "multiligne": 14991,
+        "horsChamp": 4812,
+        "lots": 65,
+        "invalide": 38
       },
       "Appartement": {
-        "n": 462,
-        "median": 2303.846153846154
+        "n": 552,
+        "median": 2257.865591397849
       },
       "Maison": {
-        "n": 5233,
-        "median": 1748.2517482517483
+        "n": 5641,
+        "median": 1750.0
       }
     },
     "63": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/63.csv.gz",
-      "sha256": "15618a54d7d739cdfd5a55f89bbbd4828674de14eaed32b06ab3c8109dd65241",
       "excluded": {
-        "horsChamp": 3663,
-        "multiligne": 10452,
-        "lots": 57,
-        "invalide": 2
+        "horsChamp": 3990,
+        "multiligne": 10440,
+        "lots": 106,
+        "invalide": 10
       },
       "Appartement": {
-        "n": 421,
-        "median": 2166.6666666666665
+        "n": 422,
+        "median": 2168.333333333333
       },
       "Maison": {
-        "n": 2128,
-        "median": 1885.464023025264
+        "n": 2133,
+        "median": 1884.0579710144928
       }
     },
     "64": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/64.csv.gz",
-      "sha256": "899e36953bc565b010b12c8377ddc2093941dcf9d7a205df594f756e695ee565",
       "excluded": {
-        "multiligne": 10474,
-        "horsChamp": 2538,
-        "lots": 135
+        "multiligne": 10468,
+        "horsChamp": 3222,
+        "lots": 138,
+        "invalide": 17
       },
       "Appartement": {
-        "n": 947,
-        "median": 3325.0
+        "n": 952,
+        "median": 3325.9615384615386
       },
       "Maison": {
-        "n": 1245,
-        "median": 2564.68085106383
+        "n": 1253,
+        "median": 2574.08
       }
     },
     "65": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/65.csv.gz",
-      "sha256": "44aa45e74b30bbab6d78add9987dae593d05fada1a7cf42ef412221514dec4a9",
       "excluded": {
-        "multiligne": 4292,
-        "horsChamp": 1118,
-        "lots": 31
+        "multiligne": 4279,
+        "horsChamp": 1239,
+        "lots": 43,
+        "invalide": 8
       },
       "Appartement": {
         "n": 392,
         "median": 1673.4726443768996
       },
       "Maison": {
-        "n": 625,
-        "median": 1760.7843137254902
+        "n": 626,
+        "median": 1759.1562018065652
       }
     },
     "66": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/66.csv.gz",
-      "sha256": "1b21ea810724015382b38201f796ad3cae2b0ddfe1f9a8c41af53f75acc1c5c7",
       "excluded": {
-        "multiligne": 7962,
-        "horsChamp": 2875,
-        "lots": 80,
-        "invalide": 1
+        "multiligne": 7968,
+        "horsChamp": 4111,
+        "lots": 99,
+        "invalide": 1305
       },
       "Appartement": {
-        "n": 960,
-        "median": 2469.0989010989015
+        "n": 961,
+        "median": 2471.4285714285716
       },
       "Maison": {
-        "n": 3499,
-        "median": 2349.5145631067962
+        "n": 3504,
+        "median": 2351.1209179170346
       }
     },
     "69": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/69.csv.gz",
-      "sha256": "2120cc63131f9e7eb9c4cd95f8e4225a058dd62313ce7633b06fa68f7eadbc63",
       "excluded": {
-        "multiligne": 22254,
-        "horsChamp": 5580,
-        "lots": 205,
-        "invalide": 6
+        "multiligne": 22451,
+        "horsChamp": 6133,
+        "invalide": 95,
+        "lots": 203
       },
       "Appartement": {
-        "n": 2265,
-        "median": 4107.142857142857
+        "n": 2337,
+        "median": 4074.074074074074
       },
       "Maison": {
-        "n": 2113,
+        "n": 2121,
         "median": 3470.0
       }
     },
     "70": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/70.csv.gz",
-      "sha256": "5edfae541b61425cba44c27a9233cfd7a759f75e741cff8cbe742c9be0e43268",
       "excluded": {
-        "horsChamp": 1275,
-        "multiligne": 4010,
+        "horsChamp": 1333,
+        "multiligne": 4018,
         "lots": 5,
         "invalide": 1
       },
       "Appartement": {
-        "n": 52,
-        "median": 958.0113500597372
+        "n": 53,
+        "median": 965.925925925926
       },
       "Maison": {
-        "n": 552,
-        "median": 1178.3179387457462
+        "n": 555,
+        "median": 1176.4705882352941
       }
     },
     "71": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/71.csv.gz",
-      "sha256": "4af6e9e723fcbbdf3c1bf7f860bc574c2eb9a66d246e5d1811ba5c0381fd71d7",
       "excluded": {
-        "multiligne": 8807,
-        "horsChamp": 2191,
-        "lots": 41
+        "multiligne": 8848,
+        "horsChamp": 2438,
+        "lots": 42,
+        "invalide": 13
       },
       "Appartement": {
-        "n": 218,
-        "median": 1567.7668539325841
+        "n": 234,
+        "median": 1548.8095238095239
       },
       "Maison": {
-        "n": 1327,
-        "median": 1524.3902439024391
+        "n": 1331,
+        "median": 1519.3333333333333
       }
     },
     "72": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/72.csv.gz",
-      "sha256": "32dfe0a4f77a124444cef752b519407a7357b00d4edf82d22fba774aea04ae3b",
       "excluded": {
-        "multiligne": 7858,
-        "horsChamp": 2247,
-        "lots": 12,
-        "invalide": 1
+        "multiligne": 7800,
+        "horsChamp": 2842,
+        "invalide": 41,
+        "lots": 12
       },
       "Appartement": {
         "n": 181,
@@ -1197,210 +1092,187 @@
       }
     },
     "73": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/73.csv.gz",
-      "sha256": "c097f397fe19b3cdee7d8bf15ee5907c90050294695b91778da8ca3c2e7f0375",
       "excluded": {
-        "multiligne": 9718,
-        "horsChamp": 3129,
-        "lots": 177,
+        "multiligne": 9863,
+        "horsChamp": 4460,
+        "lots": 179,
         "invalide": 3
       },
       "Appartement": {
-        "n": 1053,
-        "median": 4247.826086956522
+        "n": 1062,
+        "median": 4243.3682266009855
       },
       "Maison": {
-        "n": 703,
-        "median": 3327.2727272727275
+        "n": 706,
+        "median": 3313.092105263158
       }
     },
     "74": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/74.csv.gz",
-      "sha256": "453a1675ff2d33559c8e58f1b56d2dc2be372061902d28e80a5e553b01a53a1d",
       "excluded": {
-        "multiligne": 16876,
-        "horsChamp": 4232,
-        "lots": 169,
-        "invalide": 2
+        "multiligne": 17383,
+        "horsChamp": 4840,
+        "lots": 187,
+        "invalide": 26
       },
       "Appartement": {
-        "n": 865,
-        "median": 4482.142857142857
+        "n": 900,
+        "median": 4463.879142300195
       },
       "Maison": {
-        "n": 1126,
-        "median": 4485.890302066773
+        "n": 1152,
+        "median": 4488.613613613614
       }
     },
     "75": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/75.csv.gz",
-      "sha256": "b8110139f4f2c1c83fce33e6a5a7d7f17ab95ffccbc255292edc08f6781a8e51",
       "excluded": {
-        "horsChamp": 7657,
-        "multiligne": 22809,
-        "lots": 2705,
-        "invalide": 5
+        "horsChamp": 8379,
+        "multiligne": 23186,
+        "lots": 2753,
+        "invalide": 513
       },
       "Appartement": {
-        "n": 7529,
-        "median": 9544.444444444445
+        "n": 7714,
+        "median": 9523.809523809523
       },
       "Maison": {
-        "n": 106,
-        "median": 12986.111111111111
+        "n": 107,
+        "median": 13111.111111111111
       }
     },
     "76": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/76.csv.gz",
-      "sha256": "ab72aab7db85c6e0528befa2c76701745cdab4ac4db492c41dcc46978c282aa0",
       "excluded": {
-        "multiligne": 13820,
-        "horsChamp": 2893,
-        "lots": 150,
-        "invalide": 3
+        "multiligne": 13821,
+        "invalide": 33,
+        "horsChamp": 3243,
+        "lots": 152
       },
       "Appartement": {
-        "n": 1319,
-        "median": 2569.6969696969695
+        "n": 1363,
+        "median": 2558.139534883721
       },
       "Maison": {
-        "n": 3997,
+        "n": 4001,
         "median": 2142.8571428571427
       }
     },
     "77": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/77.csv.gz",
-      "sha256": "a3586bd33f23485387965402d354862e1835c3caa9d1e25474e0147c5be88f39",
       "excluded": {
-        "multiligne": 15684,
-        "horsChamp": 2896,
-        "lots": 112,
-        "invalide": 2
+        "multiligne": 15719,
+        "horsChamp": 3392,
+        "lots": 115,
+        "invalide": 28
       },
       "Appartement": {
-        "n": 586,
-        "median": 3129.166666666667
+        "n": 593,
+        "median": 3108.695652173913
       },
       "Maison": {
-        "n": 3677,
-        "median": 3043.478260869565
+        "n": 3682,
+        "median": 3043.7171524128044
       }
     },
     "78": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/78.csv.gz",
-      "sha256": "56a864345398486b78496e488f8f7000bcc976687ddb5072f0ab2129a0bd1731",
       "excluded": {
-        "horsChamp": 2506,
-        "multiligne": 14161,
-        "lots": 194,
-        "invalide": 1
+        "horsChamp": 3045,
+        "multiligne": 14207,
+        "lots": 196,
+        "invalide": 9
       },
       "Appartement": {
-        "n": 648,
+        "n": 652,
         "median": 4547.60505050505
       },
       "Maison": {
-        "n": 3414,
+        "n": 3418,
         "median": 3750.0
       }
     },
     "79": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/79.csv.gz",
-      "sha256": "636d1343a264e456ad289e4bd44e3112b681cb4eb680e9434f5ec0ca05a3f7c5",
       "excluded": {
-        "multiligne": 6243,
-        "horsChamp": 2024,
+        "multiligne": 6220,
+        "horsChamp": 2545,
         "lots": 3,
-        "invalide": 1
+        "invalide": 126
       },
       "Appartement": {
-        "n": 92,
-        "median": 1347.7525252525252
+        "n": 96,
+        "median": 1323.7477477477478
       },
       "Maison": {
-        "n": 1555,
-        "median": 1559.322033898305
+        "n": 1556,
+        "median": 1558.881796169932
       }
     },
     "80": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/80.csv.gz",
-      "sha256": "73206cee952770f2f613b0d9940479f6f57cc387d965ad3e31b70a5ebe31ba4a",
       "excluded": {
-        "multiligne": 7023,
-        "horsChamp": 1769,
+        "multiligne": 7038,
+        "horsChamp": 1940,
         "lots": 40,
-        "invalide": 4
+        "invalide": 8
       },
       "Appartement": {
-        "n": 226,
-        "median": 2819.8125
+        "n": 239,
+        "median": 2797.6190476190477
       },
       "Maison": {
-        "n": 1884,
-        "median": 1853.7433155080214
+        "n": 1889,
+        "median": 1852.9411764705883
       }
     },
     "81": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/81.csv.gz",
-      "sha256": "f46b4c8794a84276f412ae0a4f58d1487c1b36a2869146a8024958c1e45437c3",
       "excluded": {
-        "multiligne": 4385,
-        "horsChamp": 1184,
+        "multiligne": 5169,
+        "horsChamp": 1462,
         "lots": 17,
-        "invalide": 1
+        "invalide": 11
       },
       "Appartement": {
-        "n": 174,
-        "median": 1947.8260869565217
+        "n": 201,
+        "median": 1945.6521739130435
       },
       "Maison": {
-        "n": 1118,
-        "median": 1595.872340425532
+        "n": 1298,
+        "median": 1595.655845580171
       }
     },
     "82": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/82.csv.gz",
-      "sha256": "b9f5a52c2a1d869a28e4b88d20214dfd0264165557633d2b079d721d475833b0",
       "excluded": {
-        "multiligne": 3823,
-        "horsChamp": 918,
-        "lots": 17
+        "multiligne": 3849,
+        "horsChamp": 958,
+        "lots": 17,
+        "invalide": 2
       },
       "Appartement": {
-        "n": 141,
-        "median": 1860.9756097560976
+        "n": 142,
+        "median": 1861.5222876366695
       },
       "Maison": {
-        "n": 804,
-        "median": 1747.8604818410643
+        "n": 809,
+        "median": 1744.1860465116279
       }
     },
     "83": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/83.csv.gz",
-      "sha256": "4eb1e06a00da9933f7d5a71756483736e87b91f8a87b60f89e1f168aa9133baf",
       "excluded": {
-        "multiligne": 19892,
-        "horsChamp": 4928,
-        "lots": 378,
-        "invalide": 1
+        "multiligne": 19912,
+        "horsChamp": 5302,
+        "lots": 379,
+        "invalide": 139
       },
       "Appartement": {
-        "n": 2805,
-        "median": 3168.141592920354
+        "n": 2808,
+        "median": 3169.4366501187133
       },
       "Maison": {
-        "n": 2897,
+        "n": 2902,
         "median": 3888.8888888888887
       }
     },
     "84": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/84.csv.gz",
-      "sha256": "8b412655c866801aef708a970b66e14adb499448346c294d76942d21863c30d2",
       "excluded": {
-        "multiligne": 7038,
-        "horsChamp": 2045,
+        "multiligne": 7032,
+        "horsChamp": 2192,
         "lots": 92,
-        "invalide": 1
+        "invalide": 12
       },
       "Appartement": {
         "n": 734,
@@ -1412,205 +1284,187 @@
       }
     },
     "85": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/85.csv.gz",
-      "sha256": "fc1f46201919ca18b2cf24a955f5ae0ada977f76ead9e060893d0e45e3cde621",
       "excluded": {
-        "horsChamp": 5236,
-        "multiligne": 11722,
+        "horsChamp": 5916,
+        "multiligne": 11669,
         "lots": 20,
-        "invalide": 1
+        "invalide": 42
       },
       "Appartement": {
         "n": 302,
         "median": 3214.629847238543
       },
       "Maison": {
-        "n": 3884,
-        "median": 2537.1752349364288
+        "n": 3885,
+        "median": 2537.037037037037
       }
     },
     "86": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/86.csv.gz",
-      "sha256": "ea2bcfb6502a531aa78d4c87b2f8546f49f3e7fa867d4e36cd7cfd344fdaf7f8",
       "excluded": {
-        "horsChamp": 2096,
-        "multiligne": 6638,
-        "lots": 14
+        "horsChamp": 2464,
+        "multiligne": 6884,
+        "invalide": 2,
+        "lots": 15
       },
       "Appartement": {
-        "n": 197,
+        "n": 199,
         "median": 2304.3478260869565
       },
       "Maison": {
-        "n": 1329,
-        "median": 1647.0588235294117
+        "n": 1367,
+        "median": 1645.5696202531647
       }
     },
     "87": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/87.csv.gz",
-      "sha256": "1f41df69c4b47ef6ba0efd5818db02eadc80b8ac016d5666a5a22d7af95de027",
       "excluded": {
-        "multiligne": 6052,
-        "horsChamp": 1461,
-        "lots": 34,
-        "invalide": 3
+        "multiligne": 6055,
+        "horsChamp": 1664,
+        "lots": 35,
+        "invalide": 19
       },
       "Appartement": {
         "n": 152,
         "median": 1473.611111111111
       },
       "Maison": {
-        "n": 1037,
-        "median": 1624.468085106383
+        "n": 1040,
+        "median": 1623.9223542415032
       }
     },
     "88": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/88.csv.gz",
-      "sha256": "86d5db073c1b808a7bad88278e098b5ab216c4e3db0cc81920f414f4087cb231",
       "excluded": {
-        "multiligne": 5931,
-        "horsChamp": 1978,
-        "lots": 71
+        "multiligne": 6109,
+        "horsChamp": 2213,
+        "lots": 72,
+        "invalide": 11
       },
       "Appartement": {
-        "n": 121,
-        "median": 1410.375
+        "n": 125,
+        "median": 1414.8936170212767
       },
       "Maison": {
-        "n": 882,
-        "median": 1359.313725490196
+        "n": 908,
+        "median": 1356.25
       }
     },
     "89": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/89.csv.gz",
-      "sha256": "3febded4a7b6fbcc005fdd10f074f4e7d3820a2098273010f99a195409e35187",
       "excluded": {
-        "multiligne": 5649,
-        "horsChamp": 1574,
+        "multiligne": 5689,
+        "horsChamp": 1735,
         "lots": 11,
-        "invalide": 1
+        "invalide": 19
       },
       "Appartement": {
-        "n": 77,
-        "median": 1466.6666666666667
+        "n": 78,
+        "median": 1454.2635658914728
       },
       "Maison": {
-        "n": 1026,
+        "n": 1034,
         "median": 1466.0919540229884
       }
     },
     "90": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/90.csv.gz",
-      "sha256": "e8786920724fcc643eac0aa16a85e3353faa2967e3ee5c97123d4a58b82e259c",
       "excluded": {
-        "multiligne": 1707,
-        "horsChamp": 396,
-        "lots": 22
-      },
-      "Appartement": {
-        "n": 94,
-        "median": 1293.3517156862745
-      },
-      "Maison": {
-        "n": 294,
-        "median": 1710.9356435643563
-      }
-    },
-    "91": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/91.csv.gz",
-      "sha256": "643628da2a7d403adda3b1c2f0efb3e6f65dc46002eaa375444b3db5fe262112",
-      "excluded": {
-        "multiligne": 11339,
-        "horsChamp": 2111,
-        "lots": 87
-      },
-      "Appartement": {
-        "n": 487,
-        "median": 2875.6625
-      },
-      "Maison": {
-        "n": 3601,
-        "median": 3340.2061855670104
-      }
-    },
-    "92": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/92.csv.gz",
-      "sha256": "9d555ba6f36c9b96c1fd2df2540c0187352c7e0d6ca7be35a96c420f714ac1fc",
-      "excluded": {
-        "multiligne": 18231,
-        "lots": 748,
-        "horsChamp": 4051,
+        "multiligne": 1749,
+        "horsChamp": 456,
+        "lots": 23,
         "invalide": 1
       },
       "Appartement": {
-        "n": 1809,
-        "median": 6718.75
+        "n": 95,
+        "median": 1296.078431372549
       },
       "Maison": {
-        "n": 1337,
+        "n": 301,
+        "median": 1704.9019607843138
+      }
+    },
+    "91": {
+      "excluded": {
+        "multiligne": 11395,
+        "horsChamp": 2507,
+        "lots": 88,
+        "invalide": 39
+      },
+      "Appartement": {
+        "n": 514,
+        "median": 2871.164583333333
+      },
+      "Maison": {
+        "n": 3608,
+        "median": 3340.18505999662
+      }
+    },
+    "92": {
+      "excluded": {
+        "multiligne": 18302,
+        "lots": 752,
+        "horsChamp": 4157,
+        "invalide": 16
+      },
+      "Appartement": {
+        "n": 1836,
+        "median": 6712.698412698413
+      },
+      "Maison": {
+        "n": 1339,
         "median": 7158.730158730159
       }
     },
     "93": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/93.csv.gz",
-      "sha256": "a51a7d95e406dbf74499b3e045ec9e525520782a2b33e6fb4cc2692d55e2e94d",
       "excluded": {
-        "multiligne": 12011,
-        "lots": 329,
-        "horsChamp": 2358,
-        "invalide": 1
+        "multiligne": 12132,
+        "lots": 337,
+        "horsChamp": 2605,
+        "invalide": 4
       },
       "Appartement": {
-        "n": 1184,
-        "median": 4731.989247311828
+        "n": 1207,
+        "median": 4737.704918032787
       },
       "Maison": {
-        "n": 2012,
-        "median": 3797.2849018528714
+        "n": 2016,
+        "median": 3798.73417721519
       }
     },
     "94": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/94.csv.gz",
-      "sha256": "d67bb457fc1d17007eb84d7a7a6071545bac5268ddd3e00c29705726d467ebcc",
       "excluded": {
-        "multiligne": 13624,
-        "lots": 291,
-        "horsChamp": 2441
+        "multiligne": 13690,
+        "lots": 294,
+        "horsChamp": 2692,
+        "invalide": 1
       },
       "Appartement": {
-        "n": 933,
-        "median": 5125.0
+        "n": 953,
+        "median": 5135.135135135135
       },
       "Maison": {
-        "n": 1768,
-        "median": 4672.373188405797
+        "n": 1766,
+        "median": 4673.913043478261
       }
     },
     "95": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/95.csv.gz",
-      "sha256": "f49547dc6c2559310f114512b2e85c873d6532bb85691349a23a908a356dc4f1",
       "excluded": {
-        "horsChamp": 1763,
-        "multiligne": 10358,
-        "lots": 147
+        "horsChamp": 2044,
+        "multiligne": 10386,
+        "lots": 151,
+        "invalide": 21
       },
       "Appartement": {
-        "n": 456,
-        "median": 3433.392857142857
+        "n": 460,
+        "median": 3412.2351059576167
       },
       "Maison": {
-        "n": 3088,
-        "median": 3457.427536231884
+        "n": 3090,
+        "median": 3454.67596390484
       }
     },
     "2A": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/2A.csv.gz",
-      "sha256": "02fd2a2fe7a0291ba16061750d01086edaf2227400407ed4518565dc0d7a4419",
       "excluded": {
-        "multiligne": 2036,
-        "horsChamp": 914,
-        "lots": 63,
-        "invalide": 2
+        "horsChamp": 971,
+        "invalide": 10,
+        "multiligne": 2033,
+        "lots": 63
       },
       "Appartement": {
         "n": 494,
@@ -1622,16 +1476,14 @@
       }
     },
     "2B": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/2B.csv.gz",
-      "sha256": "5ec958b9140ddb2cdffa23c2752a88363bd043d2607d51002e09b03d014acb4b",
       "excluded": {
-        "multiligne": 2330,
-        "horsChamp": 1051,
+        "multiligne": 2309,
+        "horsChamp": 1265,
         "lots": 92,
-        "invalide": 2
+        "invalide": 18
       },
       "Appartement": {
-        "n": 459,
+        "n": 461,
         "median": 3095.2380952380954
       },
       "Maison": {
@@ -1640,74 +1492,69 @@
       }
     },
     "971": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/971.csv.gz",
-      "sha256": "1ff9cf2e3368c163623fecfb3b0f4b6b52386a604b8ac035cc9f6fe67da40a13",
       "excluded": {
-        "horsChamp": 957,
-        "multiligne": 1322,
-        "lots": 11,
+        "horsChamp": 1045,
+        "multiligne": 1388,
+        "lots": 12,
         "invalide": 6
       },
       "Appartement": {
-        "n": 450,
-        "median": 3337.7250409165304
+        "n": 492,
+        "median": 3384.090909090909
       },
       "Maison": {
-        "n": 623,
-        "median": 1913.0434782608695
+        "n": 649,
+        "median": 1887.7551020408164
       }
     },
     "972": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/972.csv.gz",
-      "sha256": "41423544c214d701608ae3921dd5de75a05438116aed3c395b49e5372d773ccd",
       "excluded": {
-        "multiligne": 1143,
-        "horsChamp": 502,
+        "multiligne": 1409,
+        "horsChamp": 625,
         "lots": 2,
-        "invalide": 1
+        "invalide": 2
       },
       "Appartement": {
-        "n": 279,
-        "median": 2975.609756097561
+        "n": 335,
+        "median": 3029.230769230769
       },
       "Maison": {
-        "n": 436,
-        "median": 2111.8189851343623
+        "n": 523,
+        "median": 2100.840336134454
       }
     },
     "973": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/973.csv.gz",
-      "sha256": "c219fb5fbe06e29c562b97b436903d3ae7e3a71766be54a0c91af9e904e4c449",
       "excluded": {
-        "multiligne": 678,
-        "horsChamp": 441,
-        "lots": 10
+        "multiligne": 665,
+        "horsChamp": 804,
+        "invalide": 153,
+        "lots": 11
       },
       "Appartement": {
         "n": 136,
         "median": 2766.311300639659
       },
       "Maison": {
-        "n": 294,
-        "median": 2449.1537578886973
+        "n": 295,
+        "median": 2440.4761904761904
       }
     },
     "974": {
-      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/974.csv.gz",
-      "sha256": "5d3cb8c5b5278633c60921ea99ef394ac3db17de9a5a99bde4a0d32c83b7c71b",
       "excluded": {
-        "multiligne": 3859,
-        "horsChamp": 1470,
-        "lots": 3
+        "multiligne": 4062,
+        "horsChamp": 1570,
+        "lots": 3,
+        "invalide": 15
       },
       "Appartement": {
-        "n": 230,
-        "median": 2893.1184210526317
+        "n": 240,
+        "median": 2847.6973684210525
       },
       "Maison": {
-        "n": 1622,
-        "median": 2546.8123861566482
+        "n": 1691,
+        "median": 2566.6666666666665
       }
     }
-  }
+  },
+  "rules": "ventes-uniques-2"
 }

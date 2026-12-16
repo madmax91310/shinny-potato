@@ -1,5 +1,46 @@
 {
-  "franceCartes": {"months":{"dvf":[5,11],"ircom":[6,11],"insee":[1,6,12],"filosofi":[3,9]}, "checkDays": 190, "dvfExpiryMonth": 7, "populationExpiryMonth": 7, "minimumDepartments": 90},
+  "franceCartes": {
+    "months": {
+      "dvf": [
+        5,
+        7,
+        11
+      ],
+      "ircom": [
+        6,
+        11
+      ],
+      "insee": [
+        1,
+        6,
+        12
+      ],
+      "filosofi": [
+        3,
+        6,
+        9,
+        12
+      ]
+    },
+    "checkDays": 190,
+    "dvfExpiryMonth": 7,
+    "populationExpiryMonth": 7,
+    "minimumDepartments": 90,
+    "day": 18,
+    "retryAgeDays": 150,
+    "lag": {
+      "dvf": 1,
+      "ircom": 2,
+      "insee": 3,
+      "filosofi": 3
+    },
+    "release": {
+      "dvf": 5,
+      "ircom": 6,
+      "insee": 1,
+      "filosofi": 9
+    }
+  },
   "schemaVersion": 1,
   "description": "Single freshness policy: how long a field may go without a successful check (checkDays) and how old its publication may be (dataDays) before it is reported. Read by report-asset-fields.mjs, collect_instrument_metadata.py and collect_scpi.py. Per-workflow run cadence stays in automation-workflows.json (maxAgeHours).",
   "fields": {
