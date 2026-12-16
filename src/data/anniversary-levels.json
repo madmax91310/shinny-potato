@@ -237,8 +237,8 @@
     "checkedAt": "2026-12-16T03:09:06.107603+00:00"
   },
   "nasdaq100": {
-    "value": 32202.58,
-    "asOf": "2026-12-11",
+    "value": 31489.87,
+    "asOf": "2026-12-15",
     "currency": "USD",
     "parser": "fred-document",
     "symbol": "XNDX",
@@ -249,24 +249,24 @@
     "sourceUrls": [
       "https://fred.stlouisfed.org/data/NASDAQXNDX"
     ],
-    "sha256": "76faa1236851935fdf2d9d446e459bdf53346e91b54edd14ceca4666c139327c",
+    "sha256": "dd95b09707aaa5a2446d22ac190c194096311a37e3095e11704d3e8f4784723c",
     "sourceHashes": {
-      "https://fred.stlouisfed.org/data/NASDAQXNDX": "76faa1236851935fdf2d9d446e459bdf53346e91b54edd14ceca4666c139327c"
+      "https://fred.stlouisfed.org/data/NASDAQXNDX": "dd95b09707aaa5a2446d22ac190c194096311a37e3095e11704d3e8f4784723c"
     },
     "quoteMethod": "official-fred-xndx-document",
     "sourceEvidence": {
       "seriesId": "NASDAQXNDX",
       "provider": "Nasdaq, Inc.",
-      "asOf": "2026-12-11",
-      "value": 32202.58,
-      "publisherUpdated": "2026-12-11 10:45 PM CST",
-      "sourceDateRange": "1999-03-04 to 2026-12-11",
-      "sha256": "76faa1236851935fdf2d9d446e459bdf53346e91b54edd14ceca4666c139327c",
-      "session": "2026-12-11"
+      "asOf": "2026-12-15",
+      "value": 31489.87,
+      "publisherUpdated": "2026-12-15 10:45 PM CST",
+      "sourceDateRange": "1999-03-04 to 2026-12-15",
+      "sha256": "dd95b09707aaa5a2446d22ac190c194096311a37e3095e11704d3e8f4784723c",
+      "session": "2026-12-15"
     },
     "method": "Clôture officielle XNDX Total Return USD, dividendes bruts réinvestis ; série Nasdaq NASDAQXNDX publiée par FRED, séance et date de publication contrôlées",
     "maxAgeDays": 7,
-    "checkedAt": "2026-12-14T15:58:53.848211+00:00"
+    "checkedAt": "2026-12-16T09:25:52.391232+00:00"
   },
   "soxx": {
     "value": 129.36000061035156,
