@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-16T03:50:27.178Z",
+  "checkedAt": "2026-12-16T18:42:55.587Z",
   "total": 708,
   "outside": 64,
-  "complete": 637,
+  "complete": 639,
   "gaps": [
     {
       "asset": "lifestrategy20",
@@ -113,58 +113,6 @@
       }
     },
     {
-      "asset": "equalweight",
-      "isin": "IE00BLNMYC90",
-      "name": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
-      "kind": "etf",
-      "provider": "DWS",
-      "countries": {
-        "coverage": 0,
-        "eligible": 100,
-        "outside": false,
-        "missing": 100,
-        "reasons": [
-          "Poids signés incompatibles avec un donut"
-        ],
-        "asOf": null
-      },
-      "sectors": {
-        "coverage": 0,
-        "eligible": 100,
-        "outside": false,
-        "missing": 100,
-        "reasons": [
-          "Poids signés incompatibles avec un donut"
-        ],
-        "asOf": null
-      }
-    },
-    {
-      "asset": "IE00B5WHFQ43",
-      "isin": "IE00B5WHFQ43",
-      "name": "iShares MSCI Mexico Capped UCITS ETF",
-      "kind": "etf",
-      "provider": "iShares",
-      "countries": {
-        "coverage": 0,
-        "eligible": 100,
-        "outside": false,
-        "missing": 100,
-        "reasons": [
-          "Poids signés incompatibles avec un donut"
-        ],
-        "asOf": null
-      },
-      "sectors": {
-        "coverage": 100,
-        "eligible": 100,
-        "outside": false,
-        "missing": 0,
-        "reasons": [],
-        "asOf": "2026-12-14"
-      }
-    },
-    {
       "asset": "IE0003R87OG3",
       "isin": "IE0003R87OG3",
       "name": "Avantis Global Small Cap Value UCITS ETF USD Acc",
@@ -176,7 +124,7 @@
         "outside": false,
         "missing": 0.8199999999996237,
         "reasons": [],
-        "asOf": "2026-12-14"
+        "asOf": "2026-12-15"
       },
       "sectors": {
         "coverage": 100,
