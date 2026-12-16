@@ -1,4 +1,6 @@
 import {buildAssetFieldReport, etfFreshnessKey, freshness} from './report-asset-fields.mjs'
+import {monthlyFingerprint} from './lib/monthly-certificate.mjs'
+import {ASSETS} from '../src/data/market-history.js'
 import {resolveAnniversaryLevel} from '../src/data/anniversary-levels.js'
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -30,15 +32,32 @@ for(const [workflow,configs] of [
 }
 for(const id of Object.keys(read('lifestrategy')))producers.set(id,'update-lifestrategy')
 const metadata=new Set(JSON.parse(readFileSync('scripts/instrument-metadata-sources.json')).instruments.map(x=>x.isin))
-const monthly=new Set(JSON.parse(readFileSync('scripts/monthly-automation.json')).series
-  .filter(x=>x.isin && x.id==='etf'+x.isin).map(x=>x.isin))
+// Bind the actual consumed series, including NAV and legacy named series.
+// One ISIN may have several venues, currencies or valuation conventions.
+const routes=new Map(JSON.parse(readFileSync('scripts/monthly-automation.json')).series.map(s=>[s.id,s]))
+const monthly=new Map()
+for(const name of ['automated-etf-monthly','automated-monthly']){
+  for(const [id,record] of Object.entries(read(name))){
+    const route=routes.get(id)
+    const isin=record.isin??ASSETS[id]?.isin
+    if(!route||!isin||record.id!==id||(route.isin&&route.isin!==isin))continue
+    const fingerprint=monthlyFingerprint(record)
+    if(!fingerprint)continue
+    const key=JSON.stringify(['src/data/'+name+'.json',isin,fingerprint])
+    monthly.set(key,monthly.has(key)?null:id)
+  }
+}
+function monthlySeries(row){
+  if(row.type==='instrument'&&row.field==='monthly')
+    return monthly.get(JSON.stringify([row.sourceRegistry,row.id,row.seriesFingerprint]))
+}
 const derived=JSON.parse(readFileSync('scripts/generated-holdings-sources.json'))
 const waiting=new Map(read('automated-scpi').records.map(r=>[r.id,r.collectionStatus]))
 export function producer(row){
   if(row.type==='instrument'){
     if(row.field==='listings')return undefined // Mixed venue and issuer proofs, no single renewal slot.
     if(row.field==='pea' && metadata.has(row.id))return 'update-instrument-metadata'
-    if(row.field==='monthly' && row.sourceRegistry==='src/data/automated-etf-monthly.json' && monthly.has(row.id))return 'update-market-monthly'
+    if(monthlySeries(row))return 'update-market-monthly'
     if(row.field==='completeHoldings')return derived[row.id]?.parser==='lifestrategy-lookthrough'
       ?'update-lifestrategy':'update-qualified-exposures'
     if(['performance','countries','sectors','holdings','aum','ter'].includes(row.field))return producers.get(row.id)
@@ -95,7 +114,8 @@ export function inventory(now,rows=buildAssetFieldReport(new Date(now).toISOStri
     const slot=slots[workflow]
     const schedule=!slot||hours===null?'à confirmer':slot>=end?'trop tard':'prévu avant'
     const {id,field,checkedAt,asOf,state,type}=row
-    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,
+    const seriesId=monthlySeries(row)
+    result.push({id,field,type,state,asOf,checkedAt,workflow,hard,schedule,...(seriesId?{seriesId}:{}),
       deadline:Number.isFinite(end)?new Date(end).toISOString():null,window:windowOf(hours)})
   }
   for(const row of rows){

@@ -23,8 +23,7 @@ export function plan(rows,now){
       latest.set(key,row)
   }
   for(const row of latest.values()){
-    if(!inputs.has(row.workflow)||row.type!=='instrument'||
-       !/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(row.id)||
+    if(!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(row.id)||
        !['current','check-overdue','publication-old'].includes(row.state))continue
     const input=inputs.get(row.workflow)
     const field={assets:'pea',isins:'aum',series:'monthly',null:'completeHoldings'}[input]
@@ -33,7 +32,9 @@ export function plan(rows,now){
     const lead=Math.min(72*hour,(end-checked)/2)
     if(now<end-lead)continue
     const group=groups.get(row.workflow)??new Map()
-    group.set(row.id,{id:row.id,checkedAt:row.checkedAt,deadline:row.deadline})
+    if(input==='series'&&!row.seriesId)continue
+    group.set(row.id,{id:row.id,checkedAt:row.checkedAt,deadline:row.deadline,
+      ...(input==='series'?{seriesId:row.seriesId}:{})})
     groups.set(row.workflow,group)
   }
   return groups
@@ -51,7 +52,7 @@ export function decision(history,now){
 export function command(workflow,group){
   if(!inputs.has(workflow)||!group.size)throw Error('Périmètre absent')
   const key=inputs.get(workflow)
-  const ids=[...group.keys()].sort().map(id=>key==='series'?'etf'+id:id)
+  const ids=[...group.values()].map(row=>key==='series'?row.seriesId:row.id).sort()
   return ['workflow','run',workflow+'.yml','--ref','master',...(key?['-f',key+'='+ids.join(',')]:[])]
 }
 if(fileURLToPath(import.meta.url)===process.argv[1]){

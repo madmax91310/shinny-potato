@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs'
+import {monthlyFingerprint} from './lib/monthly-certificate.mjs'
 import assert from 'node:assert/strict'
 import {publicationChecks,captureWorkflows,producer,windowOf,deadline,stalled,pending,nextSlot,inventory} from './financial-watch.mjs'
 assert.deepEqual([-1,0,24,48,150,336,337,null].map(windowOf),
@@ -98,4 +100,15 @@ assert.equal(waitingDeadline({...wait,internalReviewDue:'2026-12-16'}),Date.pars
 assert.equal(waitingDeadline({...wait,lastAccessSuccessAt:'2026-02-30'}),null)
 assert.equal(producer({...row,id:'IE00BMVB5K07',field:'completeHoldings'}),'update-lifestrategy')
 assert.equal(producer({...row,id:'IE00B1XNHC34',field:'pea'}),'update-instrument-metadata')
-assert.equal(producer({...row,id:'DE000A27Z304',field:'monthly',sourceRegistry:'src/data/automated-etf-monthly.json'}),'update-market-monthly')
+const certificate={...row,id:'DE000A27Z304',field:'monthly',sourceRegistry:'src/data/automated-etf-monthly.json'}
+assert.equal(producer(certificate),undefined)
+assert.equal(producer({...certificate,seriesFingerprint:'0'.repeat(64)}),undefined)
+const etfRegistry='src/data/automated-etf-monthly.json'
+const funds=JSON.parse(readFileSync(etfRegistry))
+const sample=['etfDE000A27Z304','etfIE00B52SF786Nav'].map(seriesId=>({
+  ...certificate,id:funds[seriesId].isin,seriesFingerprint:monthlyFingerprint(funds[seriesId]),
+}))
+assert.deepEqual(inventory(Date.parse('2026-12-16'),sample).slice(0,2).map(r=>r.seriesId),
+  ['etfDE000A27Z304','etfIE00B52SF786Nav'])
+assert.equal(producer({...sample[0],id:sample[1].id}),undefined)
+assert.equal(producer({...sample[0],sourceRegistry:'src/data/automated-monthly.json'}),undefined)

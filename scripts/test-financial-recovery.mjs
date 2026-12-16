@@ -48,3 +48,8 @@ assert.deepEqual(baseline,{recoveries:0,expiredDays:8,refusals:2})
 assert.equal(recovery.expiredDays,4)
 assert.equal(recovery.recoveries,4)
 console.log('Simulation uniquement',{baseline,recovery})
+
+const nav={...row,workflow:'update-market-monthly',field:'monthly',id:'IE00B52SF786',seriesId:'etfIE00B52SF786Nav'}
+assert.equal(plan([{...nav,seriesId:undefined}],start+8*day).size,0)
+const targets=plan([nav,nav],start+8*day).get(nav.workflow)
+assert.deepEqual(command(nav.workflow,targets).slice(-2),['-f','series=etfIE00B52SF786Nav'])

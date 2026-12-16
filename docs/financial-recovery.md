@@ -18,3 +18,5 @@ python -m unittest discover -s scripts -p test_audit_workflows.py
 ```
 
 En cas d’incident, suspendre uniquement le nouveau workflow, examiner les demandes encore actives, puis annuler le commit de code par PR depuis master à jour. Garder les preuves nouvelles qualifiées. Reconstruire les projections, vérifier les empreintes et le SHA servi après déploiement. Ne jamais restaurer globalement un instantané antérieur.
+
+Pour un historique mensuel, le rattrapage utilise la clé du registre consommé. Il vérifie l’ISIN, le fichier et l’empreinte de la série (devise, méthode et points). Une correspondance absente ou ambiguë ne déclenche aucune demande. Par exemple, la valeur liquidative et le cours de Bourse d’une même part ne sont pas interchangeables. Les contrôles PEA les plus anciens passent en premier dans le périmètre sélectionné, sans ajout de requêtes ni remise à zéro du délai de reprise.
