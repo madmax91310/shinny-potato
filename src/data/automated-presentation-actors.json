@@ -704,7 +704,7 @@
   },
   "hectarea": {
     "id": "hectarea",
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-16",
     "verification": "public-terms",
     "sources": [
       {
@@ -730,56 +730,56 @@
             "label": "Accès",
             "value": "Obligations dès 100 € annoncés ; émission et conditions propres au terrain.",
             "sourceUrl": "https://www.hectarea.io/aide/investir",
-            "checkedAt": "2026-12-15",
-            "effectiveAt": "2026-07-22"
+            "checkedAt": "2026-12-16",
+            "sourceUpdatedAt": "2026-07-22"
           },
           "fees": {
             "label": "Frais publiés",
-            "value": "Structuration initiale payée par le projet et incluse dans la collecte : 8 à 10 %. Sur certains projets, commission de 5 à 12 % sur les fermages, déjà déduite des loyers annoncés. À la revente, 10 % de la plus-value uniquement en cas de gain. Pas de frais sur les montants sous gestion. Retrait inférieur à 50 € : 1,20 € TTC.",
+            "value": "Structuration initiale payée par le projet et incluse dans la collecte : 8 à 10 %. Sur certains projets, commission de 5 à 12 % sur les fermages, déjà déduite des loyers annoncés. À la revente, 10 % de la plus-value uniquement en cas de gain. Pas de frais sur les montants sous gestion. Retrait dès 10 € : 1,20 € TTC sous 50 €, gratuit dès 50 €.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
             "sourceUrls": [
               "https://www.hectarea.io/aide/fonctionnement",
               "https://www.hectarea.io/aide/portefeuille",
               "https://www.hectarea.io/aide/investir"
             ],
-            "checkedAt": "2026-12-15",
-            "effectiveAt": "2026-07-22"
+            "checkedAt": "2026-12-16",
+            "sourceUpdatedAt": "2026-07-22"
           },
           "duration": {
             "label": "Durée",
             "value": "Durée de l’obligation et calendrier de rachat propres au projet ; l’exemple de calcul de TRI ne fixe pas une durée commune.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
-            "checkedAt": "2026-12-15",
-            "effectiveAt": "2026-07-22"
+            "checkedAt": "2026-12-16",
+            "sourceUpdatedAt": "2026-07-22"
           },
           "income": {
             "label": "Revenus",
             "value": "Fermages versés mensuellement sur le portefeuille ; démarrage parfois différé après le financement. Plus-value de rachat éventuelle, non garantie.",
             "sourceUrl": "https://www.hectarea.io/aide/portefeuille",
-            "checkedAt": "2026-12-15",
-            "effectiveAt": "2026-07-22"
+            "checkedAt": "2026-12-16",
+            "sourceUpdatedAt": "2026-07-22"
           },
           "exit": {
             "label": "Sortie",
             "value": "Le retrait des sommes disponibles du portefeuille ne constitue pas une revente des obligations ; conditions de sortie propres au titre.",
             "sourceUrl": "https://www.hectarea.io/aide/fonctionnement",
-            "checkedAt": "2026-12-15",
-            "effectiveAt": "2026-07-22"
+            "checkedAt": "2026-12-16",
+            "sourceUpdatedAt": "2026-07-22"
           }
         },
         "missing": [],
         "highlights": [
           [
-            "Accès annoncé",
-            "100 €"
-          ],
-          [
-            "Structuration",
-            "8–10 %"
-          ],
-          [
             "Fermages selon projet",
             "5–12 %"
+          ],
+          [
+            "Sur gain à la revente",
+            "10 %"
+          ],
+          [
+            "Retrait de 10 à < 50 €",
+            "1,20 € TTC"
           ]
         ],
         "warnings": [],

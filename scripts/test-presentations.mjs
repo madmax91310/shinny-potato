@@ -98,7 +98,7 @@ for (const id of ['bricks','enerfip','hectarea','matis']) {
     const text=buildActorTweet(record)
     for (const clause of ['sur les fermages','de la plus-value uniquement en cas de gain','1,20 € TTC']) assert(text.includes(clause))
     assert(!text.includes('et la plus-value de rachat'))
-    assert.equal(record.highlights[2][0],'Fermages selon projet')
+    assert.deepEqual(record.highlights.map(([label])=>label),['Fermages selon projet','Sur gain à la revente','Retrait de 10 à < 50 €'])
   }
   const catalog=DATA_CATALOG.find(row=>row.id === `actor:${id}`)
   assert(catalog.fields.some(row=>row.label?.includes('Conditions variables') || row.name?.includes('Conditions variables')))

@@ -36,6 +36,9 @@ class ActorTermsTests(unittest.TestCase):
   self.assertIn('5 à 12 % sur les fermages',fees)
   self.assertIn('10 % de la plus-value',fees)
   self.assertIn('1,20 € TTC',fees)
+  self.assertIn('Retrait dès 10 €',fees)
+  self.assertNotIn('effectiveAt',offer['fields']['fees'])
+  self.assertEqual(offer['highlights'][1],['Sur gain à la revente','10 %'])
   self.assertFalse(offer['missing'])
   previous={'hectarea':parse('hectarea',docs,day)}
   retained,report=refresh(previous,{'hectarea':lambda date:parse('hectarea',self.fixtures()['hectarea'],date)},day)
@@ -43,7 +46,7 @@ class ActorTermsTests(unittest.TestCase):
   self.assertEqual(report['observations'][0]['status'],'failure')
   for index,old,new in [(0,'5 % à 12 % des','6 % à 12 % des'),(0,'perçoit 10 %','perçoit 9 %'),
                         (0,'sur certains projets seulement','sur tous les projets'),(0,'seulement s\'il y en a une','sans condition'),
-                        (1,'1.2 € TTC de frais en','2 € TTC de frais en'),(1,'offert dès 50','offert dès 60')]:
+                        (1,'1.2 € TTC de frais en','2 € TTC de frais en'),(1,'offert dès 50','offert dès 60'),(1,'à partir de 10€','à partir de 80€')]:
    bad=docs.copy()
    bad[index]=bad[index].replace(old,new)
    self.assertNotEqual(bad,docs)

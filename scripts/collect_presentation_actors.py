@@ -189,14 +189,16 @@ def parse(id_, documents, today):
   offers[0]['fields']['fees']['sourceUrls']=urls
   offers[0]['fields']['access']['sourceUrl']=urls[2]
   if revised:
+   minimum=val(r'Retrait à partir de ([\d,.]+) ?€',texts[1])
+   if not 0<minimum<cutoff:raise ValueError('Invalid Hectarea withdrawal minimum')
    if threshold!=cutoff:raise ValueError('Conflicting Hectarea withdrawal threshold')
    amount=f'{cost:.2f}'.replace('.',',')
    offers[0]['fields']['fees']['value']=(
     f'Structuration initiale payée par le projet et incluse dans la collecte : {fmt(a)} à {fmt(b)} %. '
     f'Sur certains projets, commission de {fmt(c)} à {fmt(d)} % sur les fermages, déjà déduite des loyers annoncés. '
     f'À la revente, {fmt(gain)} % de la plus-value uniquement en cas de gain. '
-    f'Pas de frais sur les montants sous gestion. Retrait inférieur à {fmt(cutoff)} € : {amount} € TTC.')
-   offers[0]['highlights'][2]=['Fermages selon projet',f'{fmt(c)}–{fmt(d)} %']
+    f'Pas de frais sur les montants sous gestion. Retrait dès {fmt(minimum)} € : {amount} € TTC sous {fmt(cutoff)} €, gratuit dès {fmt(cutoff)} €.')
+   offers[0]['highlights']=[['Fermages selon projet',f'{fmt(c)}–{fmt(d)} %'],['Sur gain à la revente',f'{fmt(gain)} %'],[f'Retrait de {fmt(minimum)} à < {fmt(cutoff)} €',f'{amount} € TTC']]
  elif id_=='bricks':
   ticket=val(r'à partir de ([\d ]+) euros')
   required(r'pas de frais d’entrée, ni frais de gestion',t);free=val(r'retraits \((\d+) gratuits par an\)')
@@ -279,7 +281,7 @@ def parse(id_, documents, today):
  for o in offers:
   for f in o['fields'].values():
    f['checkedAt']=today.isoformat()
-   if effective:f['effectiveAt']=effective
+   if effective:f['sourceUpdatedAt' if id_=='hectarea' else 'effectiveAt']=effective
  return {'id':id_,'checkedAt':today.isoformat(),'verification':'public-terms','sources':[{'url':u,'sha256':hashlib.sha256(doc.encode()).hexdigest()} for u,doc in zip(urls,documents)],'offers':offers}
 
 def platform_activity(id_, documents, today):
@@ -371,8 +373,10 @@ def refresh(previous,adapters,today):
    if not old_offers.keys()<=new.keys():raise ValueError('Qualified offer disappeared')
    for key,o in new.items():
     if set(o['fields'])!=set(LABELS) or any(not f.get('value') or not f.get('sourceUrl','').startswith('https://') for f in o['fields'].values()):raise ValueError('Incomplete source-qualified terms')
-    old_dates=[f['effectiveAt'] for f in old_offers.get(key,{}).get('fields',{}).values() if f.get('effectiveAt')]
-    new_dates=[f['effectiveAt'] for f in o['fields'].values() if f.get('effectiveAt')]
+    def terms_date(f):
+     return f.get('effectiveAt') or (f.get('sourceUpdatedAt') if id_=='hectarea' else None)
+    old_dates=[terms_date(f) for f in old_offers.get(key,{}).get('fields',{}).values() if terms_date(f)]
+    new_dates=[terms_date(f) for f in o['fields'].values() if terms_date(f)]
     if old_dates and (not new_dates or min(new_dates)<max(old_dates)):raise ValueError('Regressing effective terms')
    result[id_]=record;observations.append({'id':id_,'name':id_,'status':'success'})
   except Exception as e:observations.append({'id':id_,'name':id_,'status':'failure','reason':str(e)[:500]})

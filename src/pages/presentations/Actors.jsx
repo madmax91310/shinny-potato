@@ -55,8 +55,9 @@ export default function Actors({ family }) {
           <h3>{record.selectedOffer?.scopeType === 'platform' ? 'Fonctionnement de la plateforme' : 'L’offre présentée'}</h3><p>{record.offer}</p><p>{record.selectedOffer?.scope}</p>
           {record.selectedOffer?.availability?.status === 'closed' && <p className="data-warning">Souscriptions clôturées le {dateLabel(record.selectedOffer.availability.asOf)}. <a href={record.selectedOffer.availability.sourceUrl} target="_blank" rel="noreferrer">Statut publié par l’acteur</a></p>}
           <h3>Ce que tu détiens</h3><p>{record.vehicle}</p><p>{record.distinction}</p>
-          <h3>Fonctionnement</h3><p>{record.mechanism}</p>
-          <h3>Accès, revenus et sortie</h3><p>{record.access}</p><p>{record.income}</p><p>{record.liquidity}</p>
+          <h3>Fonctionnement</h3><p>{record.activity && !buildActorTweet(record).includes(record.mechanism) ? 'Gestion extinctive. Consulter le dernier avis de la plateforme.' : record.mechanism}</p>
+          <h3>Accès, revenus et sortie</h3>
+          {record.selectedOffer.id === 'gfi-patrimoine' && <p role="alert">Anciennes conditions uniquement. DIC de la part à renouveler avant toute reprise.</p>}<p>{record.access}</p><p>{record.income}</p><p>{record.liquidity}</p>
           {record.selectedOffer && <>
             <h3>{record.activity?.status === 'ceased' ? 'Archive des conditions antérieures — aucune nouvelle offre' : 'Frais et durée de l’offre'}</h3>
             {[record.selectedOffer.fields.fees, record.selectedOffer.fields.duration].map(field => <p key={field.label}>{field.value}{field.effectiveAt && <> Conditions datées du {dateLabel(field.effectiveAt)}.</>}</p>)}
