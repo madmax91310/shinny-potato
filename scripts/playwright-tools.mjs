@@ -630,6 +630,8 @@ async function testBrokerComparator(page) {
         const selected = page.locator('.bc-broker-select input:checked')
         while (await selected.count()) await selected.first().uncheck()
         for (const id of ids) await page.locator('#chk-'+id).check()
+        const views = page.locator('.bc-scope .workspace-view-switch')
+        if (width === 390) await views.getByText('Aperçu',{exact:true}).click()
         const preview = await page.locator('.bc-tweet-textarea').inputValue()
         const copy = page.getByRole('button',{name:'Copier le tweet',exact:true})
         valid &&= preview === buildBrokerPost(ids)
@@ -638,7 +640,14 @@ async function testBrokerComparator(page) {
         if (!blocked) {
           await copy.click()
           if (await page.evaluate(() => navigator.clipboard.readText()) !== preview) throw new Error('Copie différente de l’aperçu : '+ids.join('/')+' à '+width+' px')
-          console.log('Copie conforme',ids.join('/'),width+' px',preview.length+' caractères')
+          const edited = preview + '\n\nVotre expérience ?'
+          await page.locator('.bc-tweet-textarea').fill(edited)
+          await page.getByRole('button',{name:'Copier le tweet',exact:true}).click()
+          if (await page.evaluate(() => navigator.clipboard.readText()) !== edited) throw new Error('Modification perdue')
+          console.log('Copie conforme avant et après édition',ids.join('/'),width+' px',preview.length+' caractères')
+        }
+        if (width === 390) {
+          await views.getByText('Réglages',{exact:true}).click()
         }
         valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
       }
@@ -667,6 +676,15 @@ async function testBrokerComparator(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   await page.setViewportSize({ width: 1280, height: 720 });
+  if (process.argv.includes('--broker')) {
+    // Une horloge avancée ne modifie ni les données publiées ni la machine.
+    await page.clock.setFixedTime(new Date(Date.now()+9*86400000))
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await page.locator('.bc-select-warning[role=alert]').waitFor()
+    valid &&= await page.getByRole('button',{name:'Copier le tweet',exact:true}).isDisabled()
+    const [png] = await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Télécharger l’image PNG'}).click()])
+    valid &&= png.suggestedFilename().endsWith('.png')
+  }
   record('Comparatif courtiers', valid, '28 duels : texte long, réserves, sources, copie après modification et image PNG');
 }
 

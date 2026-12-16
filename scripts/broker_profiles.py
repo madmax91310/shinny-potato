@@ -76,6 +76,7 @@ def statement(broker, field, texts, qualification_texts=None, today=None):
     if qualified is not None:
         return qualified
     source = DOCUMENTS[broker][field][0]
+    if (broker,field)==('bd','cash') and 'peaCashRules' in texts: source='peaCashRules'
     text = texts[source]
     def proved(pattern, available, copy, status='confirmé', document=source):
         m = find(pattern, texts[document])
@@ -100,6 +101,11 @@ def statement(broker, field, texts, qualification_texts=None, today=None):
         if broker=='xtb':
             if field=='pea': return proved(r'PEA.{0,130}?XTB|XTB.{0,130}?PEA',True,'PEA proposé ✅')
             if field=='pme': return proved(r"XTB prévoit d'élargir son offre avec des plans d'investissement programmés et un volet PEA-PME à venir",False,'PEA-PME annoncé à venir ; pas de disponibilité actuelle confirmée.')
+            comparison = texts.get('xtbComparison','')
+            if re.search(r"XTB (?:propose|commercialise|permet d.ouvrir) (?:désormais )?(?:un |le )?PEA Jeune", text+' '+comparison, re.I):
+                raise ValueError('Conflit de souscription PEA Jeune XTB')
+            if 'ne dispose pas de PEA Jeune' in comparison:
+                return proved(r"XTB ne propose pas encore le transfert d.un PEA existant depuis une autre banque \(il faut ouvrir un PEA neuf\) et ne dispose pas de PEA Jeune ni de PEA-PME pour l.instant",False,'XTB ne propose pas de PEA Jeune actuellement.',document='xtbComparison')
             return proved(r"Actuellement, XTB ne permet pas aux personnes fiscalement rattachées d'ouvrir un PEA",False,'PEA non accessible aux majeurs fiscalement rattachés selon la FAQ XTB.')
         if broker=='fortuneo': return proved(r'Le PEA jeune n.est pas commercialisé par Fortuneo',False,'PEA Jeune non commercialisé ❌')
         if broker=='saxo': return proved(r'Saxo Banque ne propose pas.{0,100}?PEA Jeune',False,'PEA Jeune non proposé ❌')
@@ -182,6 +188,9 @@ def statement(broker, field, texts, qualification_texts=None, today=None):
             return True,'confirmé','Intérêts possibles sur le compte général sous conditions et après activation ; espèces du PEA exclues.',source,clause[0]
         # A PEA exclusion says nothing about cash held in a separate CTO.
         exclusion={'bourso':r'(?:sommes|espèces).{0,160}?ne donnent pas.{0,160}?lieu à rémunération|(?:sommes|espèces).{0,160}?donnent pas lieu à rémunération', 'fortuneo':r'compte espèces ne donnent pas lieu à rémunération', 'caidf':r'argent détenu sur ce compte espèces n.est pas rémunéré', 'bd':r'(?:espèces|liquidités).{0,100}?(?:non rémunéré|pas.{0,30}?intérêt|ne.{0,30}?intérêt)'}[broker]
+        if broker=='bd' and 'peaCashRules' in texts:
+            # The legal PEA rule is independent from any statement on ordinary accounts.
+            return None,'partiel','Espèces du PEA non rémunérées ; rémunération des espèces du CTO non établie.', 'peaCashRules',pea_cash_rule(texts['peaCashRules'])
         m=find(exclusion,text)
         return None,'partiel','Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics.',source,m[0]
     if field=='boursomarkets':
@@ -290,13 +299,28 @@ def collect_profiles(baseline,today,fetcher):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         cache.update(pool.map(fetch,sorted(urls)))
     from broker_profile_discovery import discover
-    extra,catalog,discovery_report,discovery_failures=discover(fetcher,SOURCES,DOCUMENTS,cache)
+    # Scope discovery to the active documents. An obsolete PEA article cannot
+    # veto a current official CTO document or its own, independent legal rule.
+    routes=DOCUMENTS
+    rule=cache[SOURCES['peaCashRules']['url']]
+    if not isinstance(rule,Exception):
+        try:
+            pea_cash_rule(clean(rule))
+        except ValueError:
+            pass
+        else:
+            routes={**DOCUMENTS,'bd':{**DOCUMENTS['bd'],'cash':['bdCto','peaCashRules']}}
+    extra,catalog,discovery_report,discovery_failures=discover(fetcher,SOURCES,routes,cache)
     baseline['profileDiscovery']={'checkedAt':today,'fields':discovery_report}
     failures={};count=0
-    for broker,fields in DOCUMENTS.items():
+    for broker,fields in routes.items():
         for field,keys in fields.items():
             try:
                 raws={key:cache[SOURCES[key]['url']] for key in keys}
+                if (broker,field)==('xtb','jeune'):
+                    comparison=cache[SOURCES['xtbComparison']['url']]
+                    if not isinstance(comparison,Exception):
+                        raws['xtbComparison']=comparison
                 for raw in raws.values():
                     if isinstance(raw,Exception):raise raw
                 discovery_error=discovery_failures.get(f'{broker}:profile:{field}:discovery')
@@ -309,5 +333,8 @@ def collect_profiles(baseline,today,fetcher):
                     raise ValueError('Clause précédemment confirmée absente : dernière preuve conservée')
                 baseline['brokers'][broker].setdefault('profile',{})[field]=observation;count+=1
             except Exception as error:
+                if 'Conflit' in str(error) or 'concurrentes' in str(error):
+                    old=baseline['brokers'].get(broker,{}).get('profile',{}).get(field)
+                    if old: old['suspended']=str(error)
                 failures[f'{broker}:profile:{field}']=str(error)
     return failures,count

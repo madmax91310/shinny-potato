@@ -81,7 +81,9 @@ def fetch_content(url):
   validator=lambda target:same_article(url,target)
  if url==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]:
   validator=lambda target:target==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]
- raw,actual_url=download(url,url_validator=validator,return_source=True)
+ raw,actual_url=download(url,headers={'Cache-Control':'no-cache'},url_validator=validator,return_source=True)
+ if not raw.strip() or re.search(br'<title[^>]*>[^<]*(?:access denied|forbidden|service unavailable|error (?:4|5)\d\d)',raw[:65536],re.I):
+  raise ValueError('Réponse vide ou page d’erreur HTTP 200')
  if tr_article:validate_article(url,actual_url,raw.decode('utf-8'))
  # WordPress download pages expose a rotating, public link to the real PDF.
  if 'groupe.boursedirect.fr/download/' in url and not raw.startswith(b'%PDF'):
@@ -144,6 +146,8 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    if name in ('bourso','fortuneo'):
     try:observation['fields'].update(base_supplements(name,content,observation))
     except Exception as exc:failures[name+':extras']=str(exc)
+   if 'facts' in baseline['brokers'].get(name,{}):
+    observation['facts']=baseline['brokers'][name]['facts']
    if 'duel' in baseline['brokers'].get(name,{}):
     observation['duel']=baseline['brokers'][name]['duel']
    baseline['brokers'][name]=observation;validated.append(name)
@@ -161,7 +165,11 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    if observation.get('publicationMonth') and previous.get('publicationMonth') and observation['publicationMonth']<previous['publicationMonth']:
     raise ValueError('Régression du mois de publication du contrat')
    baseline['brokers'][broker].setdefault('fields',{})[field]=observation
-  except Exception as exc:failures[key]=str(exc)
+  except Exception as exc:
+   failures[key]=str(exc)
+   if field=='offerAmundi' and isinstance(exc,ValueError) and not isinstance(documents.get(url),Exception):
+    old=baseline['brokers'].get(broker,{}).get('fields',{}).get(field)
+    if old:old['suspended']=str(exc)[:280]
  from broker_profiles import collect_profiles
  profile_failures,profile_count=collect_profiles(baseline,today,fetch_once)
  failures.update(profile_failures)
@@ -169,13 +177,19 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
  if duels:
   from broker_tariff_duels import renew
   issues=renew(baseline['brokers'],today,fetch_once,SOURCES,validated)
+  from broker_tariff_facts import renew_facts
+  issues.update(renew_facts(baseline['brokers'],today,fetch_once,SOURCES,validated))
   baseline['duelFailures']=issues
+  grouped={}
   for key,reason in issues.items():
-   print(f'::warning title=Comparatif courtiers — {key}::{reason}')
+   grouped.setdefault((key.split('.')[0],reason),[]).append(key)
+  for (_,reason),keys in grouped.items():
+   print(f'::warning title=Comparatif courtiers — {", ".join(keys)}::{reason}')
   for name,broker in baseline['brokers'].items():
-   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{})}
+   records={'tarif':broker,'pea':broker.get('profile',{}).get('pea',{}),**broker.get('duel',{}),**broker.get('facts',{})}
    if name=='tr':records['directPrice']=broker.get('fields',{}).get('directPrice',{})
    for key,proof in records.items():
+    if name+'.'+key in issues:continue
     checked=proof.get('checkedAt')
     if not checked or (dt.date.fromisoformat(today)-dt.date.fromisoformat(checked)).days>=5:
      print(f'::warning title=Comparatif courtiers — {name}.{key}::Dernier contrôle {checked}, limite 7 jours. Vérifier la source et relancer la collecte.')

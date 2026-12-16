@@ -13,7 +13,7 @@ for (const {id:a} of BROKERS) for (const {id:b} of BROKERS) {
   if(a===b){assert.equal(post,'');continue}
   const title=id=>id==='saxo'?'SAXO BANQUE':names[id].toUpperCase()
   assert.equal(post.split('\n')[0], '🥊 '+title(a)+' VS '+title(b))
-  assert(!/undefined|NaN|\[|\]|VERDICT|POINTS FAIBLES|gratuit|\btu\b|\bton\b|visuel|https?:|\*|<[^>]+>/i.test(post))
+  assert(!/undefined|\bNaN\b|\[|\]|VERDICT|POINTS FAIBLES|gratuit|\btu\b|\bton\b|visuel|https?:|\*|<[^>]+>/i.test(post))
   assert.equal(post,brokerDuel([a,b]).text)
   assert(!post.includes('VIP'))
   verifyFormat(post,a,b)
@@ -54,7 +54,7 @@ console.log('28 duels, 56 ordres, historique, conditions, omissions et blocages 
 function simulated(date, includeBd) {
   const snapshot = structuredClone(rates)
   for(const [id,o] of Object.entries(snapshot)){
-    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile),...Object.values(o.duel)]) {
+    for(const entry of [o,...Object.values(o.fields),...Object.values(o.profile),...Object.values(o.duel),...Object.values(o.facts ?? {})]) {
       entry.checkedAt=date
       delete entry.suspended
       if(entry.asOf>date) entry.asOf=null
@@ -99,10 +99,11 @@ assert.equal(selected.checks[0].date,day)
 assert.equal(selected.checks[0].url,retained.tr.profile.dca.sourceUrl)
 assert.equal(brokerDuel(['tr','xtb'],retained,day,{}).checks.length,0)
 delete retained.xtb.profile.dca
-assert.equal(brokerDuel(['tr','xtb'],retained,day,failures).checks.length,0)
+assert.equal(brokerDuel(['tr','xtb'],retained,day,failures).checks.length,1)
 assert(brokerDuel(['tr','xtb'],conflict,day,{}).checks.some(c=>c.blocked && c.reason.includes('inactivité')))
 
 function verifyFormat(post,a,b) {
+  assert.doesNotMatch(post,/\. +\p{Extended_Pictographic}/u)
   assert.doesNotMatch(post,/Tarifs consultés|Comparatif des formules|Tarifs en ligne|hors fiscalité|promotions non mentionnées|\n{3}|[ \t]+$|^ /mi)
   const order = ['📁','🇫🇷','🇪🇺','🇺🇸','🌍','💶','🔄','💱','🏦','📤','📝','💬']
   const chunks = post.split('\n\n')
@@ -128,6 +129,15 @@ function verifyFormat(post,a,b) {
 
 const reference = ['bourso','fortuneo']
 const fixture = simulated(day,true)
+function syntheticFact(values) {
+  return {...fixture.fortuneo.duel.cap,statement:'Extrait de test',values}
+}
+fixture.fortuneo.facts = {
+  selection:{...syntheticFact({}),isins:['FR0013346681']},
+  europe:syntheticFact({rate:0.21,minimum:22,additional:32}),
+  usPlans:syntheticFact({fee:9.5,threshold:10500,rate:0.13}),
+}
+fixture.bourso.facts = {europe:syntheticFact({fee:11.95,threshold:4100,rate:0.3})}
 const campaign = fixture.fortuneo.fields.offerAmundi
 Object.assign(campaign,{start:day,until:'2026-12-14'})
 campaign.values.minimumOrder = 550
@@ -140,10 +150,14 @@ for (const ids of [reference,[...reference].reverse()]) {
   assert.match(text,/Fortuneo\n\n(?:• .*\n){3}• PEA Jeune ❌/)
   assert.match(text,/ETF sur PEA et CTO à Paris et Amsterdam : 110 €/)
   assert.match(text,/14 décembre 2026 inclus.*\n• .*550 €/)
+  assert.match(text,/Vous achetez un ETF chaque mois/)
+  assert.match(text,/BoursoBank \(Découverte\)\n\n• 11,95 € jusqu’à 4 100 €/)
+  assert.match(text,/Fortuneo \(Starter\)\n\n• Allemagne.*\n• 0,21 %/)
+  assert.match(text,/Avec Progress ou Trader Pro chez Fortuneo\n\n• 9,50 € jusqu’à 10 500 €/ )
   assert.match(text,/0,0025 point de cours/)
   assert.match(text,/J\+1 majoré de 0,12 %/)
-  assert.match(text,/ne précisent pas si vous pouvez programmer/)
-  assert.deepEqual(text.match(/^(?:📁|🇫🇷|🇺🇸|🌍|💶|🔄|💱|🏦|📤|📝|💬)/gm),['📁','🇫🇷','🇺🇸','🌍','💶','🔄','💱','🏦','📤','📝','💬'])
+  assert.doesNotMatch(text,/achats d’ETF sur PEA reste à vérifier|documents consultés/)
+  assert.deepEqual(text.match(/^(?:📁|🇫🇷|🇪🇺|🇺🇸|🌍|💶|🔄|💱|🏦|📤|📝|💬)/gm),['📁','🇫🇷',...(fixture.bourso.facts?.europe && fixture.fortuneo.facts?.europe ? ['🇪🇺'] : []),'🇺🇸','🌍','💶','🔄','💱','🏦','📤','📝','💬'])
 }
 assert.match(brokerDuel(reference,fixture,campaign.until).text,/550 €/)
 assert.doesNotMatch(brokerDuel(reference,fixture,'2026-12-15').text,/550 €|14 décembre/)
@@ -156,3 +170,18 @@ delete fixture.bourso.fields.minimumOrder.values.etfEuronext
 const limited=brokerDuel(reference,fixture,day).text
 assert.doesNotMatch(limited,/550 €|PEA Jeune ❌|ETF sur PEA et CTO à Paris/)
 assert.match(limited,/Actions hors BoursoMarkets sur PEA/)
+
+// La dernière preuve reste fraîche à minuit le 1er janvier. L’offre, elle, expire.
+const yearEnd = simulated('2026-12-30',true)
+const amundi = yearEnd.fortuneo.fields.offerAmundi
+yearEnd.fortuneo.facts = {selection:{...fixture.fortuneo.facts.selection,checkedAt:'2026-12-30'}}
+Object.assign(amundi,{start:'2026-09-01',until:'2026-12-31'})
+for(const date of ['2026-12-30','2026-12-31','2027-01-01']) {
+  const {text}=brokerDuel(reference,yearEnd,date)
+  assert.equal(text.includes('31 décembre 2026'),date < '2027')
+  assert.match(text,/BoursoMarkets/)
+}
+Object.assign(amundi,{start:'2027-01-01',until:'2027-02-28',checkedAt:'2027-01-01'})
+assert.match(brokerDuel(reference,yearEnd,'2027-01-01').text,/28 février 2027/)
+yearEnd.fortuneo.facts.selection.suspended='liste modifiée'
+assert.doesNotMatch(brokerDuel(reference,yearEnd,'2027-01-01').text,/28 février 2027/)

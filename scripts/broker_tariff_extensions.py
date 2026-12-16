@@ -173,6 +173,10 @@ def parse(name,s,today,previous=None):
   order=re.search(r'minimum d’un ordre à l’achat est de (\d+)\s*€ pour les compte[s]?-titres ordinaires et de (\d+)\s*€ pour les comptes de type PEA et PEA-PME',note,re.I)
   if order:
    v['buyMinimumPea']=num(order[2])
+   v['buyMinimumCto']=num(order[1])
+   if 'TRACKERS ETF' in header:
+    v['etfMinimumPea']=num(order[2])
+    v['etfMinimumCto']=num(order[1])
   scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,matches[0].group())
   # The live brochure, not a synthetic table, is required for these complements.
   if 'BOURSES ETRANGÈRES' in s and 'VIREMENTS ET TRANSFERTS' in s:

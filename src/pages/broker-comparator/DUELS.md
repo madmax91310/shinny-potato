@@ -51,3 +51,28 @@ L’aperçu et le bouton de copie utilisent le même texte brut, y compris aprè
 Exécuter `python -m unittest discover -s scripts -p "test_broker_tariff*.py"`, puis npm run audit:broker-evidence, puis node scripts/test-broker-duels.mjs, node scripts/test-broker-automation.mjs, node scripts/test-broker-tweet-data.mjs, node scripts/test-regulatory-consumers.mjs, npm run build et node scripts/playwright-tools.mjs --broker.
 
 Les 28 paires ont été contrôlées dans les deux ordres par test unitaire. Sous Chromium 160.0.8195.19 à 390 et 1 366 px, 21 copies conformes et 7 blocages sur chaque largeur. Les 28 PNG de 1 600 × 900 ont les mêmes empreintes SHA-256 que ceux de l’audit sur d4e349a9967a9c87ae796546757877344fbb2e8d. Le dernier déploiement Pages réussi identifié avant intervention est d29fe1bdcfdb610098ad96a8b5e2cab3407d31ae. Le comparateur, les logos et le module de téléchargement sont identiques entre ces deux bases.
+
+## Collecte complémentaire et matrice X (16 décembre 2026)
+
+Le registre consommé par l’application est produit par `collect_broker_tariffs.py --apply`. Le workflow `update-regulatory-data.yml` lance la collecte tous les jours à 08 h 45 UTC (09 h 45 à Paris en hiver, 10 h 45 en été), à la fusion des changements du collecteur sur master et sur demande. Les horaires GitHub sont indicatifs. La PR applique les résultats dans son checkout éphémère. Le commit des données et la publication Pages sont réservés à master. Les artefacts de chaque passage restent accessibles 35 jours.
+
+Pour rejouer dans un checkout isolé, avec Poppler et les dépendances Python et Node du workflow, depuis la racine :
+
+```sh
+python3 -m unittest discover -s scripts -p 'test_broker_tariff*.py'
+python3 scripts/collect_broker_tariffs.py --output /tmp/broker-observation.json
+node scripts/broker-matrix.mjs /tmp/broker-observation.json /tmp/broker-matrix.json
+node scripts/test-broker-pipeline.mjs
+node scripts/test-broker-duels.mjs
+npm run audit:broker-evidence
+npm run build
+node scripts/playwright-tools.mjs --broker
+```
+
+La commande sans `--apply` est une observation. Pour tester dans le navigateur les données de ce passage, ajouter `--apply` à la commande Python avant le build, uniquement dans le checkout isolé. Le code de sortie 1 du collecteur peut accompagner des résultats partiels. Examiner les erreurs même si le build passe. Sur la branche par défaut, relancer le workflow depuis Actions après avoir vérifié le dernier artefact. Ce déclenchement relance également le volet fiscal.
+
+`broker-matrix.json` est distinct des 88 cellules historiques de la carte. Pour chaque rubrique X, `details` référence les enregistrements de `proofs` et garde les sous-champs sans source. Le numérateur compte les faits étayés et les cas justifiés sans objet sur PEA. Un statut négatif n’est pas une donnée manquante. Les incidents se superposent à l’état de la dernière preuve. Les tableaux ne donnent ni score ni classement. La couverture d’une rubrique ne certifie pas les autres produits d’un établissement. Les 56 textes, les blocages et les absences de données sont dans `duels`. Le résumé GitHub et les avertissements par source signalent les reprises. À partir du cinquième jour, contrôler la source avant la fin du septième jour inclus. Les échéances des campagnes restent indépendantes, selon le jour civil à Paris.
+
+Les clauses supplémentaires de `broker_tariff_facts.py` utilisent les mêmes téléchargements que les grilles, sauf pages produit indépendantes. Les colonnes de Fortuneo et la concordance entre sa fiche Starter et la brochure sont contrôlées. La liste Amundi est relue séparément. Le montant indiqué sur la page générale du CTO n’établit aucun minimum spécifique aux ETF sur Euronext. Les frais du Plan d’Épargne sont rapprochés entre la FAQ et la page du produit, sans les ajouter au coût d’un ETF détenu en direct. Les DIC individuels ne sont pas collectés. Le document XTB retenu porte sur sa propre offre en France. Le plafond légal du PEA Jeune ne vaut pas preuve de commercialisation. Pour Bourse Direct, la règle Service-Public concerne uniquement les espèces du PEA. Le CTO reste une recherche indépendante. Une erreur de téléchargement ne renouvelle aucune preuve.
+
+En cas d’alerte, distinguer la panne de transport, la disparition d’une clause et la contradiction. Lire le passage et ses notes dans le document en vigueur, comparer la date d’effet, le territoire, la formule et les colonnes. Pour une évolution structurelle, ajouter un extrait daté, une variante contradictoire et adapter la règle après relecture. Ne pas modifier les dates ou les empreintes pour lever une alerte. Après reprise, vérifier la nouvelle preuve dans l’artefact, le SHA de données et la version réellement publiée. Les clauses complémentaires suspendues ne sont plus rendues. Les clauses historiquement verrouillées par empreinte restent soumises à relecture en cas de changement.
