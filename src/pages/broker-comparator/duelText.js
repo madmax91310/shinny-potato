@@ -31,7 +31,7 @@ const pct = n => n.toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFrac
 const bullets = (...items) => items.filter(Boolean).map(item => '• ' + item).join('\n')
 const valid = (values, ...keys) => keys.every(key => Number.isFinite(values?.[key]) && values[key] >= 0)
 const recent = (day, today) => /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today && Date.parse(today) - Date.parse(day) <= 7 * 86400000
-const fresh = (record, today) => !!record?.sourceUrl && !record.suspended && (!record.asOf || record.asOf <= today) && recent(record.checkedAt, today)
+const fresh = (record, today) => !!record?.sourceUrl && (!record.start || record.start <= today) && (!record.until || today <= record.until) && !record.suspended && (!record.asOf || record.asOf <= today) && recent(record.checkedAt, today)
 const rateKeys = {
   fortuneo: ['freeFee','threshold','rate'], saxo: ['rate','minimum'],
   bourso: ['minimum','threshold','rate'], tr: ['minimum'], xtb: ['threshold','rate'],
@@ -102,6 +102,37 @@ function addFacts(row,id,o,today) {
     const extra = bullets(...items)
     if (extra) row[field] = [row[field],extra].filter(Boolean).join('\n')
   }
+  if (id === 'xtb') {
+    const promo = fact('peaMarket','threshold','fee')
+    const market = fact('cashMarket','threshold','rate','minimum')
+    if (promo && market && fresh(o,today) && promo.threshold===o.values.threshold &&
+        market.threshold===promo.threshold && market.rate===o.values.rate && promo.fee===0) {
+      row.etf = bullets(`PEA : ${euro(promo.fee)} de commission sur les ETF jusqu’à ${euro(promo.threshold)} de transactions par mois civil, tous comptes cumulés. Au-delà, ${pct(market.rate)} sans minimum.`,
+        row.fx && 'Des frais de conversion peuvent s’appliquer.')
+      add('custody','Tenue du PEA : 0 €. Le PEA et son compte lié sont exonérés des frais d’inactivité.')
+    }
+    if (market && fact('germanOrder') && fresh(o,today) && market.threshold===o.values.threshold && market.rate===o.values.rate)
+      row.europe = bullets(`Actions au comptant cotées en Allemagne : 0 % jusqu’à ${euro(market.threshold)} de transactions mensuelles, tous comptes cumulés. Sur la part excédentaire, ${pct(market.rate)}, minimum ${euro(market.minimum)} hors PEA.`)
+  }
+  if (id === 'tr' && fact('revenueFx'))
+    row.fx = bullets('Revenus en devises : conversion en euros au cours vendeur pour les crédits et au cours acheteur pour les débits, avec une marge selon la devise.')
+  if (id === 'caidf') {
+    const foreign = fact('foreign','rate','minimum')
+    if (fact('foreignCurrency')) row.fx = bullets('Au taux pratiqué par la caisse au moment de l’opération. Le compte en euros est débité à l’achat et crédité à la vente. Des frais peuvent s’ajouter.')
+    if (foreign && fact('wallStreet') && row.fx)
+      row.us = bullets(`NYSE et Nasdaq, ordre étranger par Internet : ${pct(foreign.rate)}, minimum ${euro(foreign.minimum)}, hors intermédiaire et frais de marché.`)
+    const transfer = fact('transferCto','perLine','limit')
+    if (transfer) add('transfer',`CTO hors Crédit Agricole : ${euro(transfer.perLine)} par ligne, plafond de ${euro(transfer.limit)} par compte.`)
+  }
+  if (id === 'saxo') {
+    if (row.plan && fact('funding')) add('plan','Un virement mensuel alimente le plan. Les versements ponctuels restent possibles.')
+    if (row.etf && fact('etfScope')) add('etf','PEA et compte-titres, sans limite de montant ni de nombre d’ordres.')
+  }
+  if (id === 'ibkr') {
+    const ntf = fact('ntf','days')
+    if (ntf) row.refund = true
+    if (ntf) row.etf = bullets(`Programme NTF d’IB Ireland : les commissions sont d’abord facturées, puis remboursées sur les ETF éligibles conservés au moins ${ntf.days} jours. Vérifiez l’éligibilité de votre compte et du titre avant l’ordre.`)
+  }
   const europe = fact('europe','rate')
   if (europe && fresh(o,today)) {
     if (id === 'bourso' && valid(europe,'fee','threshold')) row.europe = bullets(
@@ -117,7 +148,7 @@ function addFacts(row,id,o,today) {
       `${id === 'saxo' ? 'Allemagne (Xetra)' : 'Allemagne (routage SmartRouting)'} : ${pct(europe.rate)} avec un minimum de ${euro(europe.minimum)}.`)
   }
   const t = fact('transfer')
-  if (t && row.transfer) {
+  if (t) {
     if (id === 'bourso' && valid(t,'domestic','foreign')) add('transfer',`CTO : ${euro(t.domestic)} par ligne déposée en France et ${euro(t.foreign)} hors de France.`)
     if (id === 'fortuneo' && valid(t,'domestic','foreign','special')) add('transfer',
       `CTO : ${euro(t.domestic)} par ligne en Bourse française, ${euro(t.foreign)} en Bourse étrangère ou pour les FCP et SICAV.`,
@@ -162,7 +193,7 @@ function addFacts(row,id,o,today) {
   }
   if (id === 'bd' && fresh(o,today)) {
     const us = fact('us','fee','threshold','rate')
-    if (row.fx && us) row.us = bullets(
+    if (us) row.us = bullets(
       `NYSE et Nasdaq en ligne : ${euro(us.fee)} jusqu’à ${euro(us.threshold)} inclus.`,
       `${pct(us.rate)} sur tout l’ordre au-delà. Frais de courtier étranger inclus, hors taxes locales.`)
     const v=o.values
@@ -195,10 +226,14 @@ function details(id, o, today, blocks, checks) {
   if (id === 'xtb' && !proof('inactivity',{monthly:10,tradingDays:365,depositDays:90})) block(o?.duel?.inactivity, 'frais et exceptions d’inactivité non reconfirmés')
   const row = {}
   if (!confirmed(p.pea)) block(p.pea, 'accès au PEA non documenté à jour')
-  else row.accounts = bullets('CTO ✅', 'PEA ✅', ...[['pme','PEA-PME'],['jeune','PEA Jeune']].map(([key,label]) => {
+  else {
+    const cto = {xtb:o.duel?.inactivity,bourso:o.facts?.opening,fortuneo:o.facts?.venues,
+      tr:fields.gardeCto,ibkr:o.duel?.fractions,caidf:o.facts?.cto,saxo:o.facts?.transfer,bd:o.facts?.plan}[id]
+    row.accounts = bullets(current(cto) && 'CTO ✅', 'PEA ✅', ...[['pme','PEA-PME'],['jeune','PEA Jeune']].map(([key,label]) => {
     const entry = p[key]
     return current(entry) && entry.status === 'confirmé' && typeof entry.available === 'boolean' && `${label} ${entry.available ? '✅' : '❌'}`
   }))
+  }
   if (!current(o)) block(o, 'barème non vérifié depuis le ' + (o?.checkedAt ?? 'dernier contrôle'))
   const direct = fields.directPrice
   if (id === 'tr' && !current(direct)) block(direct, 'frais Direct Price non vérifiés à jour')
@@ -244,7 +279,7 @@ function details(id, o, today, blocks, checks) {
       current(etf) && valid(etf.values,'etfEuronext') && `ETF sur PEA et CTO à Paris et Amsterdam : ${euro(etf.values.etfEuronext)}`)
   }
   if (id === 'bd' && current(o) && valid(v,'buyMinimumPea')) row.minimum = bullets(`Actions sur PEA : ${euro(v.buyMinimumPea)}`)
-  if (current(p.dca)) {
+  if (current(p.dca) && p.dca.status === 'confirmé') {
     if (id === 'bourso' && confirmed(p.dca)) {
       const amount = p.dca.copy?.full?.match(/dès ([\d ,]+) €\/fonds\/mois, négociation gratuite/)
       if (amount) {
@@ -267,7 +302,7 @@ function details(id, o, today, blocks, checks) {
   if (id === 'bourso' && confirmed(p.garde)) row.custody = 'Pas de droits de garde sur les titres cotés.'
   if (current(guard)) {
     if (id === 'bd' && valid(g,'fee','foreignAnnualRate')) row.custody = `${euro(g.fee)} hors Bourses étrangères. Sur les Bourses étrangères : ${pct(g.foreignAnnualRate)} par an, facturés chaque trimestre.`
-    if (id === 'saxo' && g?.fee === 0) row.custody = 'Aucun sur les titres cotés. Le non-coté en PEA fait exception.'
+    if (id === 'saxo' && g?.fee === 0) row.custody = 'Pas de droits de garde sur les titres cotés. Le non-coté en PEA fait exception.'
     if (id === 'fortuneo' && proof('account',{fee:0}) && g?.fee === 0) row.custody = 'Pas de droits de garde ni de frais de tenue de compte.'
     if (id === 'ibkr' && g?.fee === 0) row.custody = 'Pas de droits de garde ni de frais de tenue sur PEA.'
     if (id === 'caidf' && guard.copy?.full?.includes('Integral')) row.custody = 'Exonération avec Invest Store Intégral.'
@@ -277,6 +312,16 @@ function details(id, o, today, blocks, checks) {
     const fee = o.duel.inactivity.values
     row.custody = [row.custody, `Inactivité : jusqu’à ${euro(fee.monthly)} par mois hors PEA et compte lié, sans position ouverte, sans opération d’ouverture ou de clôture depuis ${fee.tradingDays} jours et sans dépôt depuis ${fee.depositDays} jours.`].filter(Boolean).join('\n• ')
   }
+  if (row.paris && id === 'ibkr' && valid(v,'rate','minimum','directRate','directMinimum'))
+    row.paris += '\n' + bullets(
+      `Dégressif, premier palier : ${pct(v.rate)}, minimum ${euro(v.minimum)}, hors frais de tiers.`,
+      `Routage direct : ${pct(v.directRate)}, minimum ${euro(v.directMinimum)}.`)
+  if (row.paris && id === 'caidf' && valid(v,'initial'))
+    row.paris += '\n' + bullets(`Avec Invest Store Initial sur PEA : ${pct(v.initial)}.`)
+  if (row.plan && id === 'tr' && confirmed(p.dca))
+    row.etf = bullets('Sur PEA, les achats via un plan d’épargne sur ETF éligibles sont sans frais d’exécution.')
+  if (row.plan && id === 'bd' && confirmed(p.dca))
+    row.etf = bullets('PEA et CTO : aucun courtage sur les achats programmés d’ETF de la sélection.')
   addFacts(row,id,o,today)
   return row
 }
@@ -286,21 +331,35 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
     return {text:'', blocks:['Sélectionnez deux courtiers distincts.'], omitted:[]}
   const blocks = [], omitted = [], checks = []
   const rows = ids.map(id => details(id, observations[id], today, blocks, checks))
-  // TR ne documente ici que le CTO, IBKR uniquement le PEA.
-  if (ids.includes('tr') && ids.includes('ibkr')) rows.forEach(row => delete row.custody)
   const [a,b] = ids.map(id => names[id][0])
   const sections = []
   const markers = ['🟢', '🔵']
   const commonTax = rows[0].tax && rows[0].tax === rows[1].tax
-  const extended = ids.every(id => ['bourso','fortuneo'].includes(id))
+  const coverage = []
+  const paths = {accounts:'profile.pea',paris:'grid',europe:'facts.europe',us:'duel.us',etf:'fields.offerAmundi',
+    minimum:'fields.minimumOrder',plan:'profile.dca',fx:'fields.change',custody:'fields.garde',transfer:'fields.sortant',tax:'profile.ifu'}
+  function reason(id,field) {
+    const o = observations[id]
+    const path = field === 'us' && id === 'bd' ? 'facts.us' : paths[field]
+    const source = path === 'grid' ? o : path.split('.').reduce((v,k)=>v?.[k],o)
+    if (source?.suspended) return source.suspended
+    if (source?.until < today) return 'offre terminée le ' + source.until
+    if (source?.start > today || source?.asOf > today) return 'prise d’effet future'
+    if (source?.checkedAt && !recent(source.checkedAt,today)) return 'preuve hors délai du ' + source.checkedAt
+    if (failures?.[id+':'+path.replace('.',':')]) return 'échec de collecte'
+    if (!source || source.status === 'non établi') return 'aucune preuve qualifiée pour ce périmètre'
+    if (field === 'us' && !fresh(o?.fields?.change,today)) return 'change non vérifié'
+    return 'conditions ou pièces complémentaires insuffisantes'
+  }
   for (const [field, label] of Object.entries(headings)) {
     const missing = ids.filter((_,i) => !rows[i][field])
-    if (missing.length) {
-      omitted.push({field, missing})
-      // Les minimums et offres propres à un courtier ne décrivent jamais son concurrent.
-      if (missing.length === 2 || !['minimum','etf','custody','plan'].includes(field)) continue
-    }
+    const reasons = Object.fromEntries(missing.map(id=>[id,reason(id,field)]))
+    const entry = {field,label,missing,reasons}
+    coverage.push(entry)
+    if (missing.length) omitted.push(entry)
+    if (missing.length === 2) continue
     let heading = label
+    if (field === 'etf' && rows.some(r=>r.refund)) heading = '🌍 ETF sans frais de courtage ou avec remboursement'
     if (field === 'custody') {
       const charges = rows.map(r => r.custody).join(' ')
       if (!charges.includes('Inactivité :')) heading = charges.includes('Abonnement mensuel')
@@ -308,8 +367,10 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
     }
     if (field === 'paris') {
       if (ids.includes('tr') || ids.includes('xtb')) heading = '🇫🇷 Actions françaises sur PEA'
-      else if (extended) heading += ', Amsterdam et Bruxelles'
+      else if (ids.every(id=>/Paris.*(?:Amsterdam.*Bruxelles|Bruxelles.*Amsterdam)/i.test(observations[id]?.scope))) heading += ', Amsterdam et Bruxelles'
+      else if (ids.includes('ibkr')) heading = '🇫🇷 Actions françaises sur PEA'
     }
+    entry.label = heading
     const lines = ids.map((id,i) => {
       if (!rows[i][field]) return
       const [name,,formula] = names[id]
@@ -328,19 +389,23 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
       const mention = formula && ['paris','europe','us','custody'].includes(field) ? ` (${formula})` : ''
       const title = `${markers[i]} ${name}${mention}`
       if (field === 'tax') return `${title} : ✅${commonTax ? '' : ' ' + rows[i].tax}`
-      const scope = field === 'paris' && !heading.includes('sur PEA') ? (['bourso','fortuneo'].includes(id) ? ' · CTO et PEA' : ' · PEA') : ''
+      const scope = field !== 'paris' ? '' : ['bourso','fortuneo'].includes(id) ? ' · CTO et PEA'
+        : heading.includes('sur PEA') ? '' : ' · PEA'
       const body = rows[i][field]
       return `${title}${scope}\n\n${body.startsWith('• ') ? body : '• ' + body}`
     })
-    sections.push(heading,...lines)
+    sections.push(heading,...lines.filter(Boolean))
     if (field === 'paris' && !blocks.length)
       sections.push(`Sur PEA, les frais de courtage des actions cotées dans l’Union européenne sont plafonnés à ${pct(observations[ids[0]].duel.cap.values.rate)} du montant de l’ordre si son exécution est entièrement dématérialisée.`)
     if (field === 'tax' && commonTax) sections.push('Les deux établissements fournissent un IFU si vous avez des opérations à déclarer.')
   }
-  const intro = extended && rows.every(row => row.us && row.accounts && row.etf)
+  const intro = rows.every(row => row.us && row.accounts && row.etf && !row.refund)
     ? `Vous achetez un ETF chaque mois sur votre PEA ? Vous passez aussi des ordres à Wall Street sur votre compte-titres ?\n\nChez ${a} et ${b}, les frais dépendent du marché, du montant de l’ordre et de la formule choisie.`
-    : rows.every(row => row.us) ? 'Combien coûte un ordre à Paris ou aux États-Unis ?'
-    : 'Combien coûte un ordre sur votre PEA ?'
+    : rows.every(row => row.us)
+      ? `Vous passez des ordres sur votre PEA ? Vous achetez aussi des actions américaines sur votre compte-titres ?\n\nChez ${a} et ${b}, le mode de calcul des frais varie selon le marché et la formule choisie.`
+      : rows.every(row => row.plan)
+        ? `Vous investissez régulièrement sur votre PEA ? Comment passer de l’ordre ponctuel aux achats programmés ?\n\nVoici les tarifs de ${a} et ${b} et les possibilités de programmation selon le compte utilisé.`
+        : `Combien coûte un ordre sur votre PEA ? Quels frais faut-il prévoir pour vos titres ?\n\nPassons en revue les conditions de ${a} et ${b} pour gérer votre portefeuille.`
   const text = [
     '🥊 ' + ids.map(id => names[id][1]).join(' VS '), intro,
     ids.includes('xtb') && '🤝 Je suis affilié à XTB. Ce comparatif est réalisé de ma propre initiative, sans rémunération pour ce post ni lien affilié.',
@@ -348,5 +413,5 @@ export function brokerDuel(ids, observations = BROKER_TARIFFS, today = new Intl.
     `💬 Vous êtes plutôt ${a} ou ${b} ?`,
     'Et surtout, qu’est-ce qui vous a fait choisir l’un plutôt que l’autre ?',
   ].filter(Boolean).join('\n\n')
-  return {text, blocks, omitted, checks}
+  return {text, blocks, omitted, checks, coverage}
 }

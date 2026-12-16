@@ -222,7 +222,7 @@ export default function App() {
   const [selected, setSelected] = useState(['tr', 'bourso'])
   const [edit, setEdit] = useState(null)
   const [copied, setCopied] = useState(false)
-  const { text, blocks, checks } = brokerDuel(selected)
+  const { text, blocks, checks, coverage } = brokerDuel(selected)
   const [, refresh] = useState(0)
   useEffect(() => {
     const update = () => refresh(version => version + 1)
@@ -282,6 +282,13 @@ export default function App() {
         <PublicationChecks checks={checks?.filter(check => check.blocked || tweet.includes(check.line))} />
         <Button disabled={blocks.length > 0 || !!staleEdit || !tweet.trim()} onClick={copyTweet}>{copied ? "Copié ✓" : "Copier le tweet"}</Button></>}>
       <section className="tool-settings">
+      {coverage && <details className="bc-panel">
+        <summary>Contrôle du texte · {coverage.filter(c=>c.missing.length<2).length}/11 rubriques affichées · {coverage.filter(c=>!c.missing.length).length}/11 bilatérales</summary>
+        {coverage.map(({field,label,missing,reasons})=><p key={field}>
+          <strong>{label}</strong> {missing.length===2 && ' — rubrique absente'}
+          {missing.length ? missing.map(id=><span key={id}><br/>{byId(id).code} — {reasons[id]}</span>) : ' · deux côtés renseignés'}
+        </p>)}
+      </details>}
       <div className="bc-panel">
         <h2>Prochain duel de la série</h2>
         <p className="bc-hint">Les duels déjà publiés restent cliquables si tu veux régénérer un visuel.</p>

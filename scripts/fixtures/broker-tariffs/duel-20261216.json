@@ -1,0 +1,833 @@
+{
+  "bourso": {
+    "values": {
+      "minimum": 1.99,
+      "threshold": 500.0,
+      "rate": 0.6
+    },
+    "asOf": "2026-11-18",
+    "checkedAt": "2026-12-16",
+    "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+    "scope": "Découverte ; actions Euronext Paris, Amsterdam, Bruxelles ; ordre en ligne",
+    "page": 35,
+    "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+    "fields": {
+      "change": {
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "page": 37,
+        "scope": "Bourse hors zone euro ; point de cours, pas pourcentage",
+        "values": {
+          "fxPoints": 0.0025
+        },
+        "copy": {
+          "resume": "Taux J+1 majoré de 0,0025 point de cours ; ce n’est pas un pourcentage fixe.",
+          "full": "Taux J+1 majoré de 0,0025 point de cours ; ce n’est pas un pourcentage fixe."
+        }
+      },
+      "sortant": {
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "page": 52,
+        "scope": "Transfert sortant PEA ; distinct du CTO",
+        "values": {
+          "perLine": 15.0,
+          "maximum": 150.0
+        },
+        "copy": {
+          "resume": "15 € par ligne, maximum 150 €.",
+          "full": "15 € par ligne, maximum 150 €."
+        }
+      },
+      "entrant": {
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/aide-en-ligne/bourse/mobilite-bourse/question/proposez-vous-une-offre-en-cas-de-transfert-de-compte-bourse-53103659",
+        "sha256": "0a14e96383e44aecd75fd11c1f4256cf90a86daee4346a740595cbf9a24583ad",
+        "page": null,
+        "scope": "bourso ; entrant ; conditions explicites de la page officielle",
+        "values": {
+          "maximum": 3000.0,
+          "requestMonths": 3.0,
+          "multiplier": 2
+        },
+        "copy": {
+          "resume": "Possible ✅ Premier transfert total : frais remboursés au double, jusqu’à 3 000 €, sans dépasser la valeur du compte, sous conditions. Justificatif à envoyer dans les 3 mois ; compte toujours ouvert au remboursement.",
+          "full": "Possible ✅ Premier transfert total : frais remboursés au double, jusqu’à 3 000 €, sans dépasser la valeur du compte, sous conditions. Justificatif à envoyer dans les 3 mois ; compte toujours ouvert au remboursement."
+        }
+      },
+      "minimumOrder": {
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "page": 47,
+        "statement": "CTO (hors boursomarkets) : Montant d'ordre minimum à l'achat - ETF - ETN - ETC (Paris, Amsterdam) et Horaires Etendus 100 € | CTO (boursomarkets) : Montant d'ordre minimum à l'achat - ETF - ETN - ETC (Paris, Amsterdam) et Horaires Etendus 100 € | PEA ; PEA 18-25 ans et PEA-PME (hors boursomarkets) : Montant d'ordre minimum à l'achat - ETF - ETN - ETC (Paris, Amsterdam) et Horaires Etendus 100 € | PEA (boursomarkets) : Montant d'ordre minimum à l'achat - ETF - ETN - ETC (Paris, Amsterdam) et Horaires Etendus 100 €",
+        "scope": "BoursoBank ; minimum par ordre ETF Paris/Amsterdam ; comptes CTO et PEA avec/sans BoursoMarkets",
+        "values": {
+          "etfEuronext": 100
+        },
+        "copy": {
+          "resume": "Ordre minimum ETF sur Paris/Amsterdam : 100 €, y compris sur PEA.",
+          "full": "Ordre minimum ETF sur Paris/Amsterdam : 100 €, y compris sur PEA."
+        }
+      }
+    },
+    "profile": {
+      "dca": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "Plan d’Épargne dès 10 €/fonds/mois, négociation gratuite ; frais des fonds selon DIC.",
+          "full": "Plan d’Épargne dès 10 €/fonds/mois, négociation gratuite ; frais des fonds selon DIC."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "bourso ; dca ; portée exacte des sources publiques",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "values": {},
+        "decisiveDocument": "boursoTariff",
+        "statement": "Plan d'épargne (hors CTO Business) Droit d'entrée gratuit Commission de négociation gratuit Droit de garde gratuit Droit de sortie gratuit Frais de gestion voir DIC Montant d'investissement minimum par fonds par mois Minimum : 10 €",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+            "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a"
+          }
+        ]
+      },
+      "pea": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA proposé ✅",
+          "full": "PEA proposé ✅"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "bourso ; pea ; portée exacte des sources publiques",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "values": {},
+        "decisiveDocument": "boursoTariff",
+        "statement": "PEA",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+            "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a"
+          }
+        ]
+      },
+      "pme": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA-PME proposé ✅",
+          "full": "PEA-PME proposé ✅"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "bourso ; pme ; portée exacte des sources publiques",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "values": {},
+        "decisiveDocument": "boursoTariff",
+        "statement": "PEA-PME",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+            "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a"
+          }
+        ]
+      },
+      "jeune": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA Jeune proposé ✅",
+          "full": "PEA Jeune proposé ✅"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "bourso ; jeune ; portée exacte des sources publiques",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "values": {},
+        "decisiveDocument": "boursoTariff",
+        "statement": "PEA 18-25 ans",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+            "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a"
+          }
+        ]
+      },
+      "ifu": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "IFU fourni selon les opérations à déclarer ; modalités dans la source officielle.",
+          "full": "IFU fourni selon les opérations à déclarer ; modalités dans la source officielle."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
+        "scope": "bourso ; ifu ; portée exacte des sources publiques",
+        "sha256": "99d8537817938ea356c4033581044855a16fcdc3d5a0b20027d90dfd2305f9e4",
+        "values": {},
+        "decisiveDocument": "boursoIfu",
+        "statement": "télécharger votre Imprimé Fiscal Unique",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/aide-en-ligne/fiscalite/ifu-imprime-fiscal-unique/qu-est-ce-qu-un-ifu-imprime-fiscal-unique/question/comment-telecharger-votre-imprime-fiscal-unique-ifu-2790948361",
+            "sha256": "99d8537817938ea356c4033581044855a16fcdc3d5a0b20027d90dfd2305f9e4"
+          }
+        ]
+      },
+      "cash": {
+        "available": null,
+        "status": "partiel",
+        "copy": {
+          "resume": "Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics.",
+          "full": "Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf",
+        "scope": "bourso ; cash ; portée exacte des sources publiques",
+        "sha256": "574eaf3d3b4134aa007d110e4a7607646a97da37f55092adf3629f3573cd4017",
+        "values": {},
+        "decisiveDocument": "boursoContract",
+        "statement": "espèces soit toujours créditeur. Les BOURSORAMA. sommes déposées sur le compte espèces ne donnent pas lieu à rémunération",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursorama.com/content/pdf/conditions-generales/conditions-generales.pdf",
+            "sha256": "984aa1eed8805a19ea7352452b500e74d8a5781eb3fdaa740c36d79fef3983d0"
+          },
+          {
+            "sourceUrl": "https://www.boursobank.com/bourse/cto-compte-titres-ordinaire",
+            "sha256": "004744ce9dc643d2fbd227c130154da30c3a35411120e435a58bec52ea7cf38e"
+          }
+        ]
+      },
+      "boursomarkets": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "BoursoMarkets : sélection d’ETF Amundi sans courtage à l’achat. Vérifier la pastille de l’ISIN ; la vente suit le tarif applicable.",
+          "full": "BoursoMarkets : sélection d’ETF Amundi sans courtage à l’achat. Vérifier la pastille de l’ISIN ; la vente suit le tarif applicable."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/bourse/boursomarkets-courtage-bourse-gratuit",
+        "scope": "bourso ; boursomarkets ; portée exacte des sources publiques",
+        "sha256": "685ac2224eaff2346a3b49f75caac9ff297d53020c73992787b410dff9e8049e",
+        "values": {},
+        "decisiveDocument": "boursoMarkets",
+        "statement": "ou sortie ETF Amundi Oui Vide ETN Crypto-actifs CoinShares Oui Vide OPCVM BlackRock, Amundi,",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/bourse/boursomarkets-courtage-bourse-gratuit",
+            "sha256": "685ac2224eaff2346a3b49f75caac9ff297d53020c73992787b410dff9e8049e"
+          }
+        ]
+      },
+      "garde": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "Aucun droit de garde annoncé dans le barème Bourse.",
+          "full": "Aucun droit de garde annoncé dans le barème Bourse."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "bourso ; garde ; portée exacte des sources publiques",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "values": {},
+        "decisiveDocument": "boursoTariff",
+        "statement": "Droits de garde gratuits",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+            "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a"
+          }
+        ]
+      }
+    },
+    "duel": {
+      "minimum": {
+        "checkedAt": "2026-12-16",
+        "asOf": "2026-11-18",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "Découverte · achats actions Euronext hors BoursoMarkets, PEA et CTO",
+        "values": {
+          "pea": 100,
+          "cto": 20
+        },
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "clauseSha256": "ebdc03e0596fd7a617b5ab7ed869cbff90cfa610df851cc1988667c645535603"
+      },
+      "us": {
+        "checkedAt": "2026-12-16",
+        "asOf": "2026-11-18",
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "scope": "Découverte · CTO particulier, Bourses américaines",
+        "values": {
+          "fee": 6.95,
+          "threshold": 6000,
+          "rate": 0.12,
+          "buyMinimum": 20
+        },
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "clauseSha256": "0a2d9ac33f0034359dc08dd080345979ea9690306483bf5d30010e9115460435"
+      },
+      "cap": {
+        "checkedAt": "2026-12-16",
+        "asOf": null,
+        "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+        "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+        "values": {
+          "rate": 0.5
+        },
+        "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+        "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
+      }
+    },
+    "facts": {
+      "europe": {
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "page": 37,
+        "scope": "CTO · Bourses européennes hors grille Euronext",
+        "statement": "bourses européennes (liste des marchés accessibles est consultable sur le site Boursorama.com ) Frais de courtage par ordre 11,95 € jusqu'à 4 000 € puis 0,30 % au-delà",
+        "clauseSha256": "8dc56b24c944f1ef7ca1360d237aa74959227ffae747ad04720f98f2aae4394c",
+        "values": {
+          "fee": 11.95,
+          "threshold": 4000.0,
+          "rate": 0.3
+        }
+      },
+      "transfer": {
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "page": 52,
+        "scope": "CTO · lieu de dépôt",
+        "statement": "Transfert de titres vers établissement tiers (ORD) - Titres déposés en France 17,85 € par ligne Transfert de titres vers établissement tiers (ORD) - Titres déposés hors France 29,80 € par ligne",
+        "clauseSha256": "69dfbf275c79459aacfa43cb45e7a2f726359bf153bd58a13fb7b5810d352e97",
+        "values": {
+          "domestic": 17.85,
+          "foreign": 29.8
+        }
+      },
+      "subscription": {
+        "sourceUrl": "https://www.boursobank.com/content/brochure_tarifaire/boursorama_bt.pdf",
+        "sha256": "4e223c66610bf5abe4c5f6a7bf7f05a7853fb4314b26d2ec5c37b6b213deeb7a",
+        "asOf": "2026-11-18",
+        "checkedAt": "2026-12-16",
+        "page": 44,
+        "scope": "Découverte · abonnement mensuel gratuit",
+        "statement": "Autres frais découverte Droits de garde gratuits Abonnement mensuel gratuit",
+        "clauseSha256": "19be950c792896ca8f64576366026621297354a59ac567a3d2deb9194bf30fd9",
+        "values": {}
+      },
+      "opening": {
+        "sourceUrl": "https://www.boursobank.com/bourse/cto-compte-titres-ordinaire",
+        "sha256": "004744ce9dc643d2fbd227c130154da30c3a35411120e435a58bec52ea7cf38e",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "CTO · ouverture",
+        "statement": "Ouvrir un compte titres ordinaire (CTO) - Bourse | BoursoBank",
+        "clauseSha256": "79b00a4641acb3c31518cc868fa90e738e53505791c698b81e4db20e7a5da9e3",
+        "values": {}
+      },
+      "plan": {
+        "sourceUrl": "https://www.boursobank.com/bourse/plan-epargne",
+        "sha256": "54f183dbaf44df367d3885ad35bfcc10ab072c08a0486abc5ea84ba11510f007",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "Plan d’Épargne · gestion et administration annuelles des fonds",
+        "statement": "La valeur de votre investissement supportera annuellement 0,59% de frais de gestion et autres frais administratifs et d'exploitation. Les ETF composant les 8 fonds d'ETF",
+        "clauseSha256": "0416275199ee665b5c33e637ff8411d5af98bf10f1c7d9d27eaba593abc7425e",
+        "values": {
+          "annual": 0.59,
+          "funds": 8.0
+        }
+      },
+      "planFaq": {
+        "sourceUrl": "https://www.boursobank.com/aide-en-ligne/bourse/plan-d-epargne/question/quels-sont-les-frais-associes-au-plan-d-epargne-41162016",
+        "sha256": "638bdccccd43a21d3f712550028460fce26d55e7a75e90a0ad139210742e593e",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "Plan d’Épargne · frais inclus dans la valeur liquidative",
+        "statement": "Frais de commission : 0 € ; Frais de gestion et autres frais adminitratifs ou d'exploitation : 0,59 % par an tout compris. Les frais de gestion et autres frais administratifs ou d'exploitation impactent la valeur liquidative du fonds",
+        "clauseSha256": "70e8459c650948b5eb4811d2655de92838ae2c1263f3ed1ac353c976df3ea72e",
+        "values": {
+          "commission": 0.0,
+          "annual": 0.59
+        }
+      }
+    }
+  },
+  "fortuneo": {
+    "values": {
+      "freeFee": 0.0,
+      "threshold": 500.0,
+      "rate": 0.35
+    },
+    "asOf": "2026-08-06",
+    "checkedAt": "2026-12-16",
+    "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+    "scope": "Starter ; Euronext Paris, Bruxelles, Amsterdam ou Equiduct ; premier ordre mensuel sous le seuil ; anciens tarifs possibles",
+    "page": 10,
+    "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+    "fields": {
+      "change": {
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "page": 13,
+        "scope": "Conversions Bourse ; frais intermédiaire conservés",
+        "values": {
+          "rate": 0.12
+        },
+        "copy": {
+          "resume": "Taux J+1 et commission appliquée par l’intermédiaire + 0,12 %.",
+          "full": "Taux J+1 et commission appliquée par l’intermédiaire + 0,12 %."
+        }
+      },
+      "sortant": {
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "page": 13,
+        "scope": "Transfert sortant PEA ; distinction coté/non coté",
+        "values": {
+          "perLine": 15.0,
+          "nonListed": 50.0,
+          "maximum": 150.0
+        },
+        "copy": {
+          "resume": "15 € par ligne cotée, 50 € pour les titres non cotés ou nominatifs hors Euroclear, maximum 150 €.",
+          "full": "15 € par ligne cotée, 50 € pour les titres non cotés ou nominatifs hors Euroclear, maximum 150 €."
+        }
+      },
+      "garde": {
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "page": 10,
+        "scope": "Garde Bourse Fortuneo",
+        "values": {
+          "fee": 0
+        },
+        "copy": {
+          "resume": "Aucun ✅",
+          "full": "Aucun ✅"
+        }
+      },
+      "entrant": {
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/faq/fortuneo-rembourse-t-il-les-frais-de-transfert-dun-compte-bourse",
+        "sha256": "854373f99848fc4f820c35a97c720dbf909d6bb291bd61b18264f091eb71a2c1",
+        "page": null,
+        "scope": "fortuneo ; entrant ; conditions explicites de la page officielle",
+        "values": {
+          "maximum": 2000.0,
+          "high": 5000.0,
+          "middle": 150.0,
+          "lower": 3000.0,
+          "small": 100.0,
+          "requestMonths": 3.0
+        },
+        "copy": {
+          "resume": "Possible ✅ Premier transfert remboursé jusqu’à 100 € si l’encours est inférieur à 3 000 €, 150 € de 3 000 à moins de 5 000 €, ou 2 000 € à partir de 5 000 €, sous conditions. Justificatif dans les 3 mois suivant l’ouverture.",
+          "full": "Possible ✅ Premier transfert remboursé jusqu’à 100 € si l’encours est inférieur à 3 000 €, 150 € de 3 000 à moins de 5 000 €, ou 2 000 € à partir de 5 000 €, sous conditions. Justificatif dans les 3 mois suivant l’ouverture."
+        }
+      },
+      "offerAmundi": {
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/page-data/bourse/page-data.json",
+        "sha256": "f9267354177580a837e2fd2d247523b8d2e9a34a07fb7866439690f81fb55215",
+        "page": null,
+        "statement": "Entre le 1er septembre 2026 et le 31 décembre 2026 inclus (période susceptible d'être renouvelée), les clients Fortuneo bénéficient chaque mois de la gratuité des frais de courtage sur tous les ordres d'achats exécutés, d'un montant compris entre 500 € et 100 000 € inclus, sur les ETF AMUNDI éligibles, dont la liste est consultable via le lien suivant https://www.fortuneo.fr/bourse/freetrade-amundi/etf. La liste des ETF éligibles à la présente offre est susceptibles d’évoluer. Le cas échéant, l’information sera portée à la connaissance des clients Fortuneo. Offre réservée aux clients de Fortuneo. Fortuneo perçoit une rémunération de la société de gestion proportionnelle au montant des ordres d'achats exécutés sur ces ETF. L'offre peut être arrêtée à tout moment sous réserve de la diffusion d'une information préalable, dans un délai raisonnable, sur les pages du site fortuneo.fr faisant mention de l'offre. Cette offre promotionnelle ne constitue pas un conseil en investissement de la part de Fortuneo ni d’Amundi. Les clients doivent évaluer eux-mêmes l'opportunité économique et financière d'investir ou de ne pas investir dans les produits et services concernés. Produits présentant un risque de perte en capital.",
+        "referenceUrl": "https://www.fortuneo.fr/bourse",
+        "eligibleSelectionUrl": "https://www.fortuneo.fr/bourse/freetrade-amundi/etf",
+        "offerFootnoteId": "5UziVhSlPm6u0Hqd0GjCh4",
+        "controlledFields": [
+          "path",
+          "slug",
+          "accountScope",
+          "cardTitle.purchaseFee",
+          "cardDescription.orderBounds",
+          "embeddedFootnote.identity",
+          "footnote.purchaseOrders",
+          "footnote.orderBounds",
+          "footnote.start",
+          "footnote.until",
+          "footnote.eligibleSelection",
+          "footnote.rescission"
+        ],
+        "scope": "fortuneo ; offerAmundi ; conditions explicites de la page officielle",
+        "values": {
+          "purchaseFee": 0,
+          "minimumOrder": 500.0,
+          "maximumOrder": 100000.0
+        },
+        "copy": {
+          "resume": "ETF Amundi de la sélection : 0 € de courtage sur chaque achat de 500 à 100 000 €, sur PEA et CTO, sous conditions.",
+          "full": "ETF Amundi de la sélection : 0 € de courtage sur chaque achat de 500 à 100 000 €, sur PEA et CTO, sous conditions."
+        },
+        "start": "2026-09-01",
+        "until": "2026-12-31"
+      }
+    },
+    "profile": {
+      "dca": {
+        "available": null,
+        "status": "non établi",
+        "copy": {
+          "resume": "Achats automatiques sur PEA : disponibilité non confirmée par les sources officielles du service.",
+          "full": "Achats automatiques sur PEA : disponibilité non confirmée par les sources officielles du service."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/bourse/ordres-intelligents",
+        "scope": "fortuneo ; dca ; portée exacte des sources publiques",
+        "sha256": "e7a37d748de4b8b6ffe424447a867df1334fdf266f6693ffc748d1c125f1f494",
+        "values": {},
+        "decisiveDocument": "fortuneoSmartOrders",
+        "statement": "Fortuneo",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/bourse/ordres-intelligents",
+            "sha256": "289ac31e8bc2cc0c7f6aae537862b2f2ead692fc9b74c0cbe4544cfb93d7e59f"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+            "sha256": "8e127d89e45e91efd4167b8490fb66e3a5371fde5a1e9545cb6c68c78bd739fc"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/bourse",
+            "sha256": "87d3a7f6165efccc121f042bc335043542ac024b1d097c4e89dd82695c25f1fe"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sommes-minimales-sont-necessaires-pour-ouvrir-un-compte-contrat-chez-fortuneo",
+            "sha256": "3664d980a28efe0edcf757c689e646ff3c9f029d109971ba79512621e38bfd44"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sont-les-valeurs-eligibles-aux-ordres-intelligents",
+            "sha256": "9ce6e167debab302cfda50c37e39c4862c7efd03c65a923906d4ea8308bcd553"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quels-sont-les-differents-types-dordres-en-bourse",
+            "sha256": "d08c52f3bf0c22b165d2275ff49ff1c07c10410352e703fd232c3a3e90ac6786"
+          }
+        ]
+      },
+      "pea": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA proposé ✅",
+          "full": "PEA proposé ✅"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "scope": "fortuneo ; pea ; portée exacte des sources publiques",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "values": {},
+        "decisiveDocument": "fortuneoTariff",
+        "statement": "PEA",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+            "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64"
+          }
+        ]
+      },
+      "pme": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA-PME proposé ✅",
+          "full": "PEA-PME proposé ✅"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "scope": "fortuneo ; pme ; portée exacte des sources publiques",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "values": {},
+        "decisiveDocument": "fortuneoTariff",
+        "statement": "PEA PME",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+            "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64"
+          }
+        ]
+      },
+      "jeune": {
+        "available": false,
+        "status": "confirmé",
+        "copy": {
+          "resume": "PEA Jeune non commercialisé ❌",
+          "full": "PEA Jeune non commercialisé ❌"
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+        "scope": "fortuneo ; jeune ; portée exacte des sources publiques",
+        "sha256": "8e127d89e45e91efd4167b8490fb66e3a5371fde5a1e9545cb6c68c78bd739fc",
+        "values": {},
+        "decisiveDocument": "fortuneoContract",
+        "statement": "Le PEA jeune n’est pas commercialisé par Fortuneo",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+            "sha256": "8e127d89e45e91efd4167b8490fb66e3a5371fde5a1e9545cb6c68c78bd739fc"
+          }
+        ]
+      },
+      "ifu": {
+        "available": true,
+        "status": "confirmé",
+        "copy": {
+          "resume": "IFU fourni selon les opérations à déclarer ; modalités dans la source officielle.",
+          "full": "IFU fourni selon les opérations à déclarer ; modalités dans la source officielle."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu",
+        "scope": "fortuneo ; ifu ; portée exacte des sources publiques",
+        "sha256": "b3afeeb066240dbbea8a79493d6d756ab7e5467c1a022256d92f1ecd54941eca",
+        "values": {},
+        "decisiveDocument": "fortuneoIfu",
+        "statement": "Vous pourrez alors télécharger votre IFU",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/comment-telecharger-mon-imprime-fiscal-unique-ifu",
+            "sha256": "b3afeeb066240dbbea8a79493d6d756ab7e5467c1a022256d92f1ecd54941eca"
+          }
+        ]
+      },
+      "cash": {
+        "available": null,
+        "status": "partiel",
+        "copy": {
+          "resume": "Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics.",
+          "full": "Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics."
+        },
+        "checkedAt": "2026-12-16",
+        "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+        "scope": "fortuneo ; cash ; portée exacte des sources publiques",
+        "sha256": "96957e809073b3380c964e015c07d4e3bf384ce1d0e2a0b8e7eecf6b4e123860",
+        "values": {},
+        "decisiveDocument": "fortuneoContract",
+        "statement": "compte espèces ne donnent pas lieu à rémunération",
+        "checkedSources": [
+          {
+            "sourceUrl": "https://www.fortuneo.fr/datas/files/fortuneo_cg.pdf",
+            "sha256": "8e127d89e45e91efd4167b8490fb66e3a5371fde5a1e9545cb6c68c78bd739fc"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sont-les-fonctions-du-compte-espece",
+            "sha256": "f9bc06b11d742ec276c5d6caf63b860ec43105558d11c6e542034744b93dafb6"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quelle-est-la-difference-entre-le-compte-especes-et-le-compte-titres",
+            "sha256": "6201bd472d50011e77dce8c3bdd0c966808ec0947cc3df7b54a514370b1c7be6"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/bourse",
+            "sha256": "87d3a7f6165efccc121f042bc335043542ac024b1d097c4e89dd82695c25f1fe"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/comment-alimenter-un-compte-titres-ordinaire-ou-un-compte-especes",
+            "sha256": "7fc9ecbe916d4977693bba513123d738462d674ac143e58eb3e823a717678ff0"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/comment-transferer-un-pea-pea-pme-ou-un-compte-titres-ordinaire-chez-fortuneo",
+            "sha256": "8c02eb38f71848969c526735ea3cfbb44a932a56a25700feb59b24e78b60c37c"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/quelles-sommes-minimales-sont-necessaires-pour-ouvrir-un-compte-contrat-chez-fortuneo",
+            "sha256": "3664d980a28efe0edcf757c689e646ff3c9f029d109971ba79512621e38bfd44"
+          },
+          {
+            "sourceUrl": "https://www.fortuneo.fr/faq/qui-peut-ouvrir-un-compte-bourse",
+            "sha256": "b12948c2f229f11e4e7fb05cffe11290128d464b6fb5a19d352bf9683b91d62a"
+          }
+        ]
+      }
+    },
+    "duel": {
+      "us": {
+        "checkedAt": "2026-12-16",
+        "asOf": "2026-08-06",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "scope": "Starter · NYSE/Nasdaq, colonne 1 et courtier étranger",
+        "values": {
+          "rate": 0.2,
+          "minimum": 20,
+          "thirdParty": 30
+        },
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "clauseSha256": "1a29804fdab69709d647c50f51b296bc3480572fd6bb05b3493ad6d88b93c72d"
+      },
+      "account": {
+        "checkedAt": "2026-12-16",
+        "asOf": "2026-08-06",
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "scope": "Starter · tenue de compte et garde",
+        "values": {
+          "fee": 0
+        },
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "clauseSha256": "ed977cca90312e657e6e13dff6cf2db876edec1eba6807a056918d62a536a246"
+      },
+      "cap": {
+        "checkedAt": "2026-12-16",
+        "asOf": null,
+        "sourceUrl": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/plafonnement-des-frais-de-transaction-sur-un-pea-le-canal-de-transmission-dun-ordre-ne-suffit-pas",
+        "scope": "AMF · PEA, actions cotées UE, exécution intégralement dématérialisée",
+        "values": {
+          "rate": 0.5
+        },
+        "sha256": "3157524e31a8b0753692d3b0790393ef378cf901d4edf54173e9355184fdb142",
+        "clauseSha256": "a49dcdb8c5b99487364c241e53d7581f61a6803d4acf275077b79eec9587ce42"
+      }
+    },
+    "facts": {
+      "europe": {
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "page": 10,
+        "scope": "Trois formules · Francfort, Xetra, London SETS, LSE, Swiss Stock Exchange et Virt-x · minimum achat réservé au PEA/PEA-PME",
+        "statement": "Marchés Allemand (Francfort et 0,20 % min. 20 € + 30 € de frais de brokers étrangers Xetra), Anglais (London SETS, dans la limite du maximum légal autorisé sur les PEA/PEA PME.(2) London Stock Exchange), Suisse Montant d'ordre minimum à l'achat pour les PEA/PEA PME : 400 € (hors frais de courtage) (Swiss Stock Exchange et Virt-x)",
+        "clauseSha256": "2487e23d76903b1773d7e753e346fc40090a46734b12bd35ebd0a436a83cba10",
+        "values": {
+          "rate": 0.2,
+          "minimum": 20.0,
+          "additional": 30.0,
+          "peaBuy": 400.0
+        }
+      },
+      "usPlans": {
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "page": 10,
+        "scope": "CTO · AMEX, NYSE, Nasdaq · Starter puis cellule commune Progress et Trader Pro",
+        "statement": "Marchés US (American Stock 0,20 % min. 20 € + 30 € de frais 9,50 € pour un ordre inférieur ou égal à 10 000 €, Exchange, New-York Stock de brokers étrangers 0,12 % au-delà Exchange et Nasdaq)",
+        "clauseSha256": "3abe6b7234a1428eb467ef53b211999e8d4dfa499c51380baf104a6a3611bb19",
+        "values": {
+          "starterRate": 0.2,
+          "starterMinimum": 20.0,
+          "starterAdditional": 30.0,
+          "fee": 9.5,
+          "threshold": 10000.0,
+          "rate": 0.12
+        }
+      },
+      "parisPlans": {
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "page": 10,
+        "scope": "Internet · Euronext Paris, Bruxelles, Amsterdam et Equiduct · seuils inclus",
+        "statement": "TARIF STARTER TARIF PROGRESS TARIF TRADER PRO AU CHOIX(1) 4,90 € 9,50 € 0€ pour un ordre inférieur pour un ordre inférieur Frais de courtage par ordre exécu- le 1er ordre inférieur ou égal ou égal à 3 000 €, ou égal à 10 000€, té sur EURONEXT Paris, Bruxelles, à 500 € chaque mois 0,15 % pour un ordre supérieur, 0,10 % pour un ordre supérieur, Amsterdam ou EQUIDUCT(3) sinon 0,35 % par ordre",
+        "clauseSha256": "637e1f8fb9b5158c1f8243375044c993863ebb9a024a642b5d6093292c4e8973",
+        "values": {
+          "progressFee": 4.9,
+          "traderFee": 9.5,
+          "first": 0.0,
+          "progressLimit": 3000.0,
+          "traderLimit": 10000.0,
+          "firstLimit": 500.0,
+          "progressRate": 0.15,
+          "traderRate": 0.1,
+          "starterRate": 0.35
+        }
+      },
+      "transfer": {
+        "sourceUrl": "https://www.fortuneo.fr/files/tarifs_fortuneo.pdf",
+        "sha256": "77d0d7731301c1576c5739a18d852c720ee6b07488dc05eced500a9952795b64",
+        "asOf": "2026-08-06",
+        "checkedAt": "2026-12-16",
+        "page": 13,
+        "scope": "CTO · France, étranger, hors Euroclear ou non coté",
+        "statement": "Transfert ou donation de titres Bourse France vers un autre établissement ou vers le compte d’un tiers** . . . . . . . . . . . . . . . . . . . . 15 € par ligne(2) ■ Transfert ou donation de titres Bourses étrangères et FCP/SICAV vers un autre établissement ou vers le compte d’un tiers** . . . . . . . . 15 € par ligne(2) ■ Transfert ou donation de titres en nominatif non enregistrés Euroclear ou non cotés** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50 € par ligne(2)",
+        "clauseSha256": "8a6c39df715df45b3e4b8bb3a6899fd5ba1cba3987fb193dd31d85d5f7cccf7d",
+        "values": {
+          "domestic": 15.0,
+          "foreign": 15.0,
+          "special": 50.0
+        }
+      },
+      "activity": {
+        "sourceUrl": "https://www.fortuneo.fr/bourse/compte-titres",
+        "sha256": "86f6c934f0f8ee9de2617ecbd788320f682969dcde86b7b7899752f84dbc17f6",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "Starter · sans condition d’activité ou d’encours",
+        "statement": "Starter La formule la plus accessible, idéale pour découvrir la Bourse en investissant de petits montants jusqu’à 500 €. 0 € pour le 1er ordre ≤ 500 € chaque mois Sinon 0,35 % par ordre Aucune condition d’encours ou d’activité Éligible PEA / PEA-PME-ETI / Compte-titres ordinaire Progress",
+        "clauseSha256": "4913139be2cf6f1a2a206a77360438a35b4289635d32c9898c44e8acca9f60d7",
+        "values": {
+          "first": 0.0,
+          "threshold": 500.0,
+          "rate": 0.35
+        }
+      },
+      "venues": {
+        "sourceUrl": "https://www.fortuneo.fr/bourse/compte-titres",
+        "sha256": "86f6c934f0f8ee9de2617ecbd788320f682969dcde86b7b7899752f84dbc17f6",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "CTO en ligne · ouverture et marchés",
+        "statement": "100 % en ligne De l’ouverture au passage d’ordre, investissez 100 % en ligne. + de 10 marchés accessibles De quoi diversifier géographiquement votre portefeuille : Euronext (Paris-Bruxelles-Amsterdam), American Stock Exchange, NYSE (New-York Stock Exchange), Nasdaq, Francfort, London SETS, London Stock Exchange, Swiss Stock Exchange, Virt-x, Xetra.",
+        "clauseSha256": "e409cec74c5fd63f48e2683c7a174428ac5c22841f16b298a67187db3b86312f",
+        "values": {}
+      },
+      "opening": {
+        "sourceUrl": "https://www.fortuneo.fr/bourse/compte-titres",
+        "sha256": "86f6c934f0f8ee9de2617ecbd788320f682969dcde86b7b7899752f84dbc17f6",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "CTO · dépôt initial et exemple général, ni minimum ETF ni seuil de promotion",
+        "statement": "Ouvrez votre compte bourse, alimentez-le en versant 100€ minimum, ensuite vous pouvez passer des ordres dès 1€ chez Fortuneo. Ouvrir un CTO",
+        "clauseSha256": "4201bea80e941481e98804cecd054894ab2ef4a180c6f32a8fde26d5f284a686",
+        "values": {
+          "deposit": 100.0,
+          "generalOrder": 1.0
+        }
+      },
+      "selection": {
+        "sourceUrl": "https://www.fortuneo.fr/bourse/freetrade-amundi/etf",
+        "sha256": "e801354daaf4548aea12cf8f16a949ff3376550834784d95341ae9928c4f87a1",
+        "asOf": null,
+        "checkedAt": "2026-12-16",
+        "page": null,
+        "scope": "Sélection officielle Amundi et éligibilité PEA",
+        "statement": "Freetrade Amundi : les ETF éligibles Découvrez l'ensemble des ETF disponibles dans la freetrade Amundi",
+        "clauseSha256": "68f17ce510cb11efd3abdd5fb2f691b88d244d21e8ef53e703fbff9e3e158866",
+        "values": {},
+        "isins": [
+          "FR0000021842"
+        ]
+      }
+    }
+  }
+}

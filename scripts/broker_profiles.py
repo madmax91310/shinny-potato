@@ -195,7 +195,10 @@ def statement(broker, field, texts, qualification_texts=None, today=None):
         return None,'partiel','Espèces du PEA non rémunérées ; rémunération du cash CTO non confirmée par les documents publics.',source,m[0]
     if field=='boursomarkets':
         find(r'0 € à l.achat',text)
-        return proved(r'ETF Amundi Investment Solutions Oui Vide',True,'BoursoMarkets : sélection d’ETF Amundi sans courtage à l’achat. Vérifier la pastille de l’ISIN ; la vente suit le tarif applicable.')
+        rows = re.findall(r'ETF Amundi(?: Investment Solutions)? (?:Oui|Non|Vide) (?:Oui|Non|Vide)', text)
+        if len(rows) != 1 or not rows[0].endswith(' Oui Vide'):
+            raise ValueError('Conditions d’achat ou de vente Amundi à relire')
+        return proved(r'ETF Amundi(?: Investment Solutions)? Oui Vide',True,'BoursoMarkets : sélection d’ETF Amundi sans courtage à l’achat. Vérifier la pastille de l’ISIN ; la vente suit le tarif applicable.')
     if field=='garde':
         if broker=='bourso': return proved(r'Droits de garde\s+GRATUITS?',True,'Aucun droit de garde annoncé dans le barème Bourse.')
         # Public TR custody help describes CTO, not PEA-specific fees.

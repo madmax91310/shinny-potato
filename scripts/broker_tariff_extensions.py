@@ -179,7 +179,15 @@ def parse(name,s,today,previous=None):
     v['etfMinimumCto']=num(order[1])
   scope='Bourse Direct ; Internet Euronext ; colonne PEA/PEA-PME/Jeunes';meta=metadata(s,url,today,date,previous,matches[0].group())
   # The live brochure, not a synthetic table, is required for these complements.
-  if 'BOURSES ETRANGÈRES' in s and 'VIREMENTS ET TRANSFERTS' in s:
+  if 'Droits de garde / Conservation' in s and 'Transfert sortant de titres cotés en France' in s:
+   s=re.sub(r'[ \t]+',' ',s)
+   # The two section titles vary with the PDF extraction. Keep the actual
+   # market, custody, FX and PEA line anchors mandatory.
+   s=re.sub(r'BOURSES? [ÉE]TRANG[ÈE]RES?', 'BOURSES ETRANGÈRES',s)
+   s=re.sub(r'VIREMENTS? (?:ET|&) TRANSFERTS?', 'VIREMENTS ET TRANSFERTS',s)
+   require(s,'NEW YORK (NYSE et NASDAQ)','LONDRES (LSE)', 'VIREMENTS ET TRANSFERTS')
+   if 'BOURSES ETRANGÈRES' not in s:
+    raise ValueError('En-tête étranger absent')
    foreign=s.split('BOURSES ETRANGÈRES')[1].split('SERVICE DE RÈGLEMENT DIFFÉRÉ')[0]
    require(foreign,'sauf autres marchés : taux appliqué à Bourse Direct','Facturée trimestriellement','hors Union européenne et Espace économique européen')
    fx=get(r'Commission de change : taux appliqué à Bourse Direct \+ ([\d,]+)% par opération',foreign)

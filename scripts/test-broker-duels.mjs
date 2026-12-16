@@ -40,12 +40,13 @@ const check=sample(pair,r=>{
   delete r.fortuneo.fields.change
 })
 assert.match(check.text,/650 €.*0,37 %/s)
-assert(!check.text.includes('💱') && !check.text.includes('🇺🇸'))
+assert(check.text.includes('💱') && check.text.includes('🇺🇸'))
+assert.deepEqual(check.omitted.filter(x=>['fx','us'].includes(x.field)).map(x=>x.missing),[['fortuneo'],['fortuneo']])
 assert(sample(pair,r=>delete r.saxo.values.minimum).blocks.length)
 assert(sample(pair,r=>delete r.fortuneo.sourceUrl).blocks.length)
 assert(sample(pair,r=>r.saxo.checkedAt='2026-12-05').blocks.length)
 assert(sample(pair,r=>delete r.saxo).blocks.length)
-assert(!sample(pair,r=>delete r.saxo.profile.ifu).text.includes('📝'))
+assert.match(sample(pair,r=>delete r.saxo.profile.ifu).text,/📝[^]*🟢 Fortuneo : ✅[^🔵]*💬/u)
 assert(brokerDuel(pair,simulated(day,true),'2026-12-21').blocks.length)
 for(const ids of [[],['tr'],['tr','tr'],['tr','bd','saxo'],['tr','other']])assert(brokerDuel(ids).blocks.length)
 console.log('28 duels, 56 ordres, historique, conditions, omissions et blocages vérifiés.')
@@ -87,7 +88,7 @@ assert.equal(count(isolated,day),15)
 delete isolated.saxo.duel.us
 const optional=brokerDuel(pair,isolated,day)
 assert.equal(optional.blocks.length,0)
-assert(!optional.text.includes('🇺🇸'))
+assert.match(optional.text,/🇺🇸[^]*🟢 Fortuneo/)
 assert(optional.omitted.some(r=>r.field==='us' && r.missing.join()==='saxo'))
 
 const retained = simulated(day,true)
@@ -133,6 +134,7 @@ function syntheticFact(values) {
   return {...fixture.fortuneo.duel.cap,statement:'Extrait de test',values}
 }
 fixture.fortuneo.facts = {
+  venues:syntheticFact({}),
   selection:{...syntheticFact({}),isins:['FR0013346681']},
   europe:syntheticFact({rate:0.21,minimum:22,additional:32}),
   usPlans:syntheticFact({fee:9.5,threshold:10500,rate:0.13}),
@@ -185,3 +187,29 @@ Object.assign(amundi,{start:'2027-01-01',until:'2027-02-28',checkedAt:'2027-01-0
 assert.match(brokerDuel(reference,yearEnd,'2027-01-01').text,/28 février 2027/)
 yearEnd.fortuneo.facts.selection.suspended='liste modifiée'
 assert.doesNotMatch(brokerDuel(reference,yearEnd,'2027-01-01').text,/28 février 2027/)
+
+// Projection of the real 16 December branch artefact, independent of today's tariffs.
+import {readFileSync} from 'node:fs'
+const historical = ext => readFileSync(new URL('./fixtures/broker-tariffs/duel-20261216.'+ext,import.meta.url),'utf8')
+const locked = brokerDuel(reference,JSON.parse(historical('json')),'2026-12-16',{})
+assert.deepEqual(locked.blocks,[])
+assert.equal(locked.text,historical('txt'))
+assert.equal(locked.coverage.filter(c=>!c.missing.length).length,9)
+for(const {a,b} of DUELS) {
+  const versions = [[a,b],[b,a]].map(ids=>brokerDuel(ids))
+  for (const [index,result] of versions.entries()) {
+    assert.equal(result.coverage.length,11)
+    assert.equal(result.text.split('Voici le comparatif 👇').length,2)
+    assert(!result.text.includes('\n\n\n'))
+    assert(!/Tarifs consultés le|Comparatif des formules/.test(result.text))
+    for(const [n,c] of result.coverage.entries()){
+      assert.equal(result.text.split('\n').includes(c.label),c.missing.length<2)
+      assert.deepEqual(c.missing.slice().sort(),versions[1-index].coverage[n].missing.slice().sort())
+      assert(c.missing.every(id=>c.reasons[id]))
+    }
+  }
+  // Match each block to the same broker after reversal, including alternative plans.
+  const blocksOf = result => result.text.split(/\n\n(?=🟢|🔵)/u).slice(1).map(block=>
+    block.slice(2).split(/\n\n(?=📁|🇫🇷|🇪🇺|🇺🇸|🌍|💶|🔄|💱|🏦|📤|📝|💬|Sur PEA, les frais|Les deux établissements)/u)[0]).sort()
+  assert.deepEqual(...versions.map(blocksOf))
+}

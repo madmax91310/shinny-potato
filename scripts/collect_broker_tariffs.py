@@ -8,6 +8,8 @@ import json
 import pathlib
 import re
 import urllib.parse
+import urllib.error
+from threading import Lock
 from bs4 import BeautifulSoup
 from issuer_documents import download, pdf_text
 from collect_regulatory_data import unique
@@ -60,6 +62,39 @@ def parse(name, content, today, previous=None):
  return {'values':values,'asOf':published,'checkedAt':today,'sourceUrl':SOURCES[name], 'scope':scope,
   'page': next(i for i,p in enumerate(content.split('\f'),1) if ('Courtage Actions Euronext (Paris, Amsterdam, Bruxelles) et Horaires Etendus' if name == 'bourso' else 'TARIFS DE COURTAGE BOURSE') in p),
   'method':'Tableau de courtage de la brochure officielle ; forfait et marché exacts', 'sha256':hashlib.sha256(content.encode()).hexdigest()}
+# Only cache public bytes with an origin validator within the same process/day.
+# An error never serves a stale copy. A 304 still goes through every parser.
+_public_bytes = {}
+_cache_lock = Lock()
+
+
+def conditional_document(url, validator):
+ day=dt.datetime.now(dt.timezone.utc).date()
+ with _cache_lock:
+  previous=_public_bytes.get(url)
+ headers={'Cache-Control':'no-cache'}
+ if previous and previous[0]==day:
+  headers.update(previous[1])
+ try:
+  raw,meta=download(url,headers=headers,url_validator=validator,return_metadata=True)
+ except urllib.error.HTTPError as error:
+  if (error.code!=304 or not previous or previous[0]!=day or error.geturl()!=url
+      or (validator and not validator(url))):
+   raise
+  return previous[2],url
+ if isinstance(meta,str):return raw,meta
+ actual=meta['url']
+ validators={target:meta['headers'][source] for source,target in
+             [('ETag','If-None-Match'),('Last-Modified','If-Modified-Since')]
+             if meta['headers'].get(source)}
+ with _cache_lock:
+  _public_bytes.pop(url,None)
+  if actual==url and validators and len(raw)<=2_000_000:
+   if len(_public_bytes)>=16:_public_bytes.pop(next(iter(_public_bytes)))
+   _public_bytes[url]=(day,validators,raw)
+ return raw,actual
+
+
 def fetch_content(url):
  from broker_public_faq import PREFIX, read_answer
  from broker_profile_discovery import POLICIES,allowed
@@ -81,7 +116,7 @@ def fetch_content(url):
   validator=lambda target:same_article(url,target)
  if url==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]:
   validator=lambda target:target==SUPPLEMENT_SOURCES['fortuneo_amundi'][2]
- raw,actual_url=download(url,headers={'Cache-Control':'no-cache'},url_validator=validator,return_source=True)
+ raw,actual_url=conditional_document(url,validator)
  if not raw.strip() or re.search(br'<title[^>]*>[^<]*(?:access denied|forbidden|service unavailable|error (?:4|5)\d\d)',raw[:65536],re.I):
   raise ValueError('Réponse vide ou page d’erreur HTTP 200')
  if tr_article:validate_article(url,actual_url,raw.decode('utf-8'))
@@ -146,10 +181,9 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
    if name in ('bourso','fortuneo'):
     try:observation['fields'].update(base_supplements(name,content,observation))
     except Exception as exc:failures[name+':extras']=str(exc)
-   if 'facts' in baseline['brokers'].get(name,{}):
-    observation['facts']=baseline['brokers'][name]['facts']
-   if 'duel' in baseline['brokers'].get(name,{}):
-    observation['duel']=baseline['brokers'][name]['duel']
+   for group in ('duel','facts'):
+    if group in baseline['brokers'].get(name,{}):
+     observation[group]=baseline['brokers'][name][group]
    baseline['brokers'][name]=observation;validated.append(name)
   except Exception as exc:
    selected=getattr(documents.get(url),'source_url',url)
@@ -179,6 +213,8 @@ def collect(baseline,today,fetcher=fetch_content, *, duels=False):
   issues=renew(baseline['brokers'],today,fetch_once,SOURCES,validated)
   from broker_tariff_facts import renew_facts
   issues.update(renew_facts(baseline['brokers'],today,fetch_once,SOURCES,validated))
+  from broker_tariff_clauses import renew_clauses
+  issues.update(renew_clauses(baseline['brokers'],today,fetch_once,SOURCES,validated))
   baseline['duelFailures']=issues
   grouped={}
   for key,reason in issues.items():

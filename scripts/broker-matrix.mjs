@@ -61,9 +61,21 @@ for (const id of ids) {
       plafondPEA:only('bourso fortuneo bd caidf xtb saxo','fields.sortant'),plafondCTO:null},
     IFU:{document:profile('ifu'),bénéficiaires:only('bd ibkr',profile('ifu')),conditions:only('tr',profile('ifu'))},
   }
+  // The inventory is fixed. A reviewed clause can fill an existing gap only.
+  const scoped = {}
+  for(const [key,fact] of Object.entries(b.facts??{})) {
+    if(!fact.covers || !fact.statement || !fact.scope || !/^[a-f0-9]{64}$/.test(fact.clauseSha256)) continue
+    for(const target of fact.covers) {
+      const [group,field] = target.split('.')
+      assert(Object.hasOwn(sections[group],field),target)
+      assert(!scoped[target],target)
+      scoped[target]='facts.'+key
+    }
+  }
   for(const [section,schema] of Object.entries(sections)) {
     const details={}
-    for(const [field,path] of Object.entries(schema)) {
+    for(const [field,original] of Object.entries(schema)) {
+      const path = scoped[section+'.'+field] ?? original
       const record = path===grid ? b : path?.split('.').reduce((obj,k)=>obj?.[k],b)
       const key = id+'.'+path
       const err = path===grid ? failures[id] : path?.startsWith('profile.') ? failures[key.replaceAll('.',':')]
@@ -89,7 +101,7 @@ for (const id of ids) {
       const notApplicable=section==='DCA' && ['ibkr','xtb'].includes(id) && ['fréquence','minimum','négociation','fraisAnnuels','définition'].includes(field)
         && details.service.status==='non'
       details[field]={status:notApplicable?'sans objet sur PEA':status,proof:notApplicable?id+'.profile.dca':record?key:null,
-        mode:notApplicable?'automatique':record?.reviewed?'manuel':record && path?.startsWith('duel.')?'automatique, clause revue':record?'automatique':'sans source qualifiée',
+        mode:notApplicable?'automatique':record?.reviewed?'manuel':record && (record.covers || path?.startsWith('duel.'))?'automatique, clause revue':record?'automatique':'sans source qualifiée',
         incident:err||undefined,reason:notApplicable?'Service exclu du PEA par la source':record?.suspended ??
           (status==='inconnu' ? record?.copy?.full ?? 'Aucune preuve qualifiée pour ce périmètre' : undefined)}
     }
@@ -99,9 +111,16 @@ for (const id of ids) {
   }
 }
 assert.equal(cells.length,88)
+for (const id of ids) assert.equal(cells.filter(c=>c.id===id).reduce((s,c)=>s+c.total,0),88)
 const duels=ids.flatMap(a=>ids.filter(b=>a!==b).map(b=>{
-  const {text,blocks,omitted}=brokerDuel([a,b],brokers,today,registry.profileCollection?.failures)
-  return {a,b,blocks,omitted,characters:text.length,copyable:!blocks.length,limited:cells.some(c=>[a,b].includes(c.id)&&c.status!=='complète'),text}
+  const {text,blocks,omitted,coverage,checks}=brokerDuel([a,b],brokers,today,registry.profileCollection?.failures)
+  const displayed=coverage.filter(c=>c.missing.length<2).length
+  const bilateral=coverage.filter(c=>!c.missing.length).length
+  const limited=bilateral<11 || cells.some(c=>[a,b].includes(c.id)&&c.status!=='complète')
+  const status=blocks.length?'bloqué':limited?'partiel':'complet'
+  assert.equal(coverage.length,11)
+  assert.equal(displayed,coverage.filter(c=>text.split('\n').includes(c.label)).length)
+  return {a,b,blocks,omitted,coverage,displayed,bilateral,status,checks,characters:text.length,copyable:!blocks.length,limited,text}
 }))
 assert.equal(duels.length,56)
 const summary={modes:count(cells.flatMap(c=>Object.values(c.details).map(d=>d.mode))),

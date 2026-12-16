@@ -626,7 +626,7 @@ async function testBrokerComparator(page) {
     await page.context().grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(BASE).origin })
     for (const width of [390,1366]) {
       await page.setViewportSize({width,height:844})
-      for (const ids of [['bourso','fortuneo'],['fortuneo','bourso'],['xtb','saxo']]) {
+      for (const ids of BROKER_DUELS.flatMap(({a,b}) => [[a,b],[b,a]])) {
         const selected = page.locator('.bc-broker-select input:checked')
         while (await selected.count()) await selected.first().uncheck()
         for (const id of ids) await page.locator('#chk-'+id).check()
