@@ -420,6 +420,19 @@ class PairedAum(unittest.TestCase):
    publication.prefer_precise_rankings(row,dict(countries=field))
    self.assertEqual(row['record']['countries'],entry if digest==field['sha256'] else field)
 
+ def test_new_identity_pdf_must_leave_the_entire_api_book_intact(self):
+  pdf='https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13'
+  old=dict(sourceUrl='https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WTAI%20LN&isoCode=en-GB',
+           rankClassificationID=6,asOf='2026-12-14',checkedAt='2026-12-15',sha256='a'*64,
+           identityAsOf='2026-10-30',identitySha256='b'*64,identitySourceUrl=pdf,rows=[dict(weightPct=10)])
+  perf=dict(sourceUrl=pdf,asOf='2026-11-30',sha256='c'*64,checkedAt='2026-12-16')
+  fresh=dict(old,identityAsOf=perf['asOf'],identitySha256=perf['sha256'],checkedAt=perf['checkedAt'],modifiedAt=perf['checkedAt'])
+  for delta in ({},dict(rows=[dict(weightPct=11)]),dict(sha256='d'*64),dict(identitySourceUrl=pdf+'x'),
+                dict(identityAsOf='2026-10-30'),dict(identitySha256='e'*64),dict(modifiedAt='2026-12-17')):
+   row=dict(isin='IE00BDVPNG13',record=dict(performance=perf,countries={**fresh,**delta}))
+   publication.prefer_precise_rankings(row,dict(countries=old))
+   self.assertEqual(row['record']['countries'],old if delta else fresh)
+
  def test_unilateral_control_or_different_observation_cannot_publish(self):
   from issuer_routes import ROUTES
   share = dict(isin='IE00BKLF1R75',sourceUrl='https://example.test/issuer')

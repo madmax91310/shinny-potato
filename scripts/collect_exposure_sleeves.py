@@ -152,6 +152,34 @@ def classification_coverage(record):
 def retain_previous_classification(previous,incoming,errors):
     return bool(errors and previous and classification_coverage(incoming)+.001<classification_coverage(previous))
 
+def us_reference(code, url, now, get):
+    from collect_etf_pilot import partial_holdings_response
+    import time
+    attempts = []
+    for attempt in range(2):
+        raw = get(url, 'br-us-'+code+'.json')
+        body = json.loads(raw)
+        if str(body['productId']) != code or code not in US_FUNDS:
+            raise ValueError('Classification source product mismatch')
+        digest = hashlib.sha256(raw.encode()).hexdigest()
+        facts = body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
+        if facts['assetClass']['value'] != 'Equity':
+            raise ValueError('Unexpected US classification source')
+        # US references identify the portfolio by product ID, not a share ISIN.
+        # Retry only an empty current book, never substitute a prior month.
+        partial = partial_holdings_response(body, None, code, 'USD')
+        if not partial:
+            reference, rows, stamp = equity_rows(body, None, url, now, classification_only=True)
+            reference['responseSha256'] = digest
+            if attempts:
+                reference['sourceAttempts'] = attempts
+            return reference, rows, stamp
+        attempts.append({'url': url, 'sha256': digest, 'status': partial})
+        if attempt == 0:
+            time.sleep(2)
+    raise ValueError(f'BlackRock {code}: {partial} twice, no dated current reference ({digest})')
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--apply',action='store_true');ap.add_argument('--cache',type=Path);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     now=dt.datetime.now(UTC);path=ROOT/'src/data/exposure-sleeves.json';previous=json.loads(path.read_text()) if path.exists() else {};fresh={};errors=[];index={};successful=set();classification_references={}
@@ -178,11 +206,7 @@ def main():
     for code in US_FUNDS:
         url=us_api.format(code)
         try:
-            raw=get(url,'br-us-'+code+'.json')
-            body=json.loads(raw)
-            if str(body['productId'])!=code:raise ValueError('Classification source product mismatch')
-            reference,rows,stamp=equity_rows(body,None,url,now,classification_only=True)
-            reference['responseSha256']=hashlib.sha256(raw.encode()).hexdigest()
+            reference,rows,stamp=us_reference(code,url,now,get)
             classification_references[code]=reference
             successful.add(code)
             for r in rows:

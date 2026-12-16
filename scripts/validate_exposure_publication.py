@@ -189,6 +189,28 @@ def qualified_pdf_with_retained_allocations(row, outcome, configured, checked, p
 RANKINGS = ('countries', 'sectors', 'holdings')
 
 
+def renewed_wtai_identity(old, new, performance):
+    # The PDF identifies the share. It supplies no ranking weights. Require
+    # the identical API receipt and an independently parsed newer factsheet.
+    pdf = 'https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BDVPNG13'
+    api = 'https://dataspanapi.wisdomtree.com/funddetails/rankings/?ticker=WTAI%20LN&isoCode=en-GB'
+    if (new.get('sourceUrl') != api or not old.get('rows')
+            or new.get('identitySourceUrl') != pdf or performance.get('sourceUrl') != pdf
+            or not re.fullmatch('[a-f0-9]{64}', str(new.get('identitySha256')))
+            or new['identitySha256'] != performance.get('sha256')
+            or new['identitySha256'] == old.get('identitySha256')
+            or new.get('identityAsOf') != performance.get('asOf')
+            or new.get('modifiedAt') != new.get('checkedAt') or performance.get('checkedAt') != new.get('checkedAt')):
+        return False
+    try:
+        if not (dt.date.fromisoformat(old['identityAsOf']) < dt.date.fromisoformat(new['identityAsOf'])
+                <= dt.date.fromisoformat(new['checkedAt'])):
+            return False
+    except (ValueError, KeyError, TypeError):
+        return False
+    return {**old, **{k: new[k] for k in ('identityAsOf', 'identitySha256', 'modifiedAt', 'checkedAt')}} == new
+
+
 def prefer_precise_rankings(candidate, previous):
     """Keep the original API receipt when the page only rounds the very same book."""
     if candidate.get('isin') != 'IE00BDVPNG13':
@@ -202,7 +224,8 @@ def prefer_precise_rankings(candidate, previous):
                 and new.get('sourceUrl','').startswith('https://dataspanapi.wisdomtree.com/funddetails/rankings/?')
                 and re.fullmatch('[a-f0-9]{64}',str(new.get('sha256')))
                 and new.get('checkedAt','') > old.get('checkedAt','')
-                and {**old, 'checkedAt':new['checkedAt']} == new):
+                and ({**old, 'checkedAt':new['checkedAt']} == new
+                     or renewed_wtai_identity(old, new, record.get('performance', {})))):
             continue
         if (old.get('rankClassificationID') is not None and
                 old.get('asOf') == new.get('asOf') and old != new):
