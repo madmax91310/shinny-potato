@@ -33,3 +33,10 @@ export function observedYears(performance, now = new Date()) {
     /^\d{4}$/.test(year) && Number(year) <= lastCompleteYear(now) && `${year}-12-31` <= through
       && Number.isFinite(value) && value >= -100))
 }
+
+export function observedIndexYears(series, now = new Date()) {
+  if (!Array.isArray(series?.values) || !series.asOf) return {}
+  const years = Object.fromEntries(series.values)
+  if (Object.keys(years).length !== series.values.length) return {}
+  return observedYears({years, asOf:series.asOf, checkedAt:series.source?.checkedAt}, now)
+}

@@ -1,4 +1,4 @@
-import { latestCommonYears, observedYears } from './annual-window.js';
+import { latestCommonYears, observedIndexYears } from './annual-window.js';
 import automatedIndices from './automated-indices.json' with { type: 'json' };
 import { PROPERTY_INFRA_RETURNS } from './property-infrastructure-additions.js';
 import { WORLD_FACTOR_RETURNS } from './world-factor-additions.js';
@@ -484,9 +484,7 @@ export function getCurrentIndexReturnSeries(id, asOf, { rolling = false, length 
   const sourceId = variant === 'NET' && ['world', 'acwi'].includes(id) ? `${id}-net` : id;
   const current = automatedIndices[sourceId]?.returns;
   if (!current || current.currency !== previous.metadata.currency || current.variant !== variant || current.asOf < asOf) return previous;
-  const observations = Object.fromEntries(current.values);
-  if (Object.keys(observations).length !== current.values.length) return previous;
-  const covered = observedYears({years: observations, asOf: current.asOf, checkedAt: current.source?.checkedAt});
+  const covered = observedIndexYears(current);
   const years = new Set(rolling ? latestCommonYears([covered], { length: length ?? previous.values.length }) : previous.values.map(([year]) => year));
   if (!years.size) return previous;
   const values = current.values.filter(([year]) => years.has(year) && Object.hasOwn(covered, year));

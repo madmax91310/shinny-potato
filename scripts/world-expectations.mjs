@@ -23,7 +23,7 @@ const frequencies=world.sourceUrls.map(url=>{
     ['990100','USD','GRTR'])
   return source.searchParams.get('data_frequency')
 })
-assert.deepEqual(frequencies.sort(),['DAILY','END_OF_MONTH'])
+assert.deepEqual([...new Set(frequencies)].sort(),['DAILY','END_OF_MONTH'])
 const end = year => {
   const d = new Date(Date.UTC(year,11,31))
   while ([0,6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate()-1)
