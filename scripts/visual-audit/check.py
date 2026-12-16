@@ -1,6 +1,6 @@
 from playwright.async_api import async_playwright
 import asyncio,sys,os,json,re
-routes='fiches-etf comparatif-etf comparateur-indices classements-performances performance-depuis il-y-a-x-ans le-budget-de le-dca-de pouvoir-achat fiche-lexique presentations presentations?famille=scpi tweets-factsheets calculateur-investissement generateur-portefeuilles duels-portefeuilles portefeuilles-investisseurs france-100-menages fiches-pratiques comparatif-courtiers flux-etf portefeuilles-publics dilemme banque-tweets radar-editorial hey-grok faits-marquants-marches idees-classements'.split()
+routes='fiches-etf comparatif-etf comparateur-indices classements-performances performance-depuis il-y-a-x-ans le-budget-de le-dca-de pouvoir-achat fiche-lexique presentations presentations?famille=scpi tweets-factsheets calculateur-investissement generateur-portefeuilles duels-portefeuilles portefeuilles-investisseurs france-100-menages fiches-pratiques comparatif-courtiers - - dilemme banque-tweets radar-editorial hey-grok faits-marquants-marches idees-classements'.split()
 base=os.getenv('BASE','http://127.0.0.1:8765/shinny-potato/')
 routes.append('tweet-midi')
 async def freeze(p):
@@ -24,5 +24,5 @@ async def main():
  sem=asyncio.Semaphore(5)
  async with async_playwright() as a:
   b=await a.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
-  await asyncio.gather(*(run(i,int(w),b) for w in sys.argv[1:] for i in range(len(routes))))
+  await asyncio.gather(*(run(i,int(w),b) for w in sys.argv[1:] for i in range(len(routes)) if routes[i]!='-'))
 if __name__=='__main__':asyncio.run(main())

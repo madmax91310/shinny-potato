@@ -15,7 +15,7 @@ export const captureWorkflows = readdirSync('.github/workflows')
     .test(readFileSync('.github/workflows/'+name,'utf8')))
   .map(name=>name.slice(0,-4)).sort()
 const workflows = [...new Set([publication,'update-non-bond-expansion',...captureWorkflows,
-  'update-market-monthly','refresh-automated-index-sheets','update-investor-13f','update-etf-flows'])]
+  'update-market-monthly','refresh-automated-index-sheets','update-investor-13f'])]
 const producers=new Map()
 for(const [workflow,configs] of [
   ['collect-etf-pilot',['etf-pilot','additional-etf-sources','amundi-etf','ssga-etf']],

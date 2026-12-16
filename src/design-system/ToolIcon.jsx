@@ -1,7 +1,5 @@
 const PATHS = {
-  '/flux-etf': 'M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4',
   '/comparateur-indices': 'M3 3v18h18M6 14l4-6 4 3 6-7M6 18l5-3 4 2 5-5',
-  '/portefeuilles-publics': 'M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 12v4',
   '/le-budget-de': 'M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h3m4 0h1M8 16h3m4 0h1',
   '/idees-classements': 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   '/classements-performances': 'M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 5 4m7-7h4v3a4 4 0 0 1-5 4M12 13v5m-5 3v-3h10v3H7',

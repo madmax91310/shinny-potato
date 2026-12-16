@@ -59,33 +59,10 @@ async def test(b,w,key):
     assert await card.locator('figure a').first.get_attribute('href')==await card.locator('figure img').get_attribute('src')
     checks+=['archive marquée','copie publication bloquée','brouillon marqué','aperçu et lien pleine taille']
    else:
-    if i==20:
-     text=await p.locator('.flows-weekly-text').first.inner_text()
-     # Use the actual signed USD observations from the current public weekly recap.
-     dates=re.search(r'du (\d+) au (\d+) (\w+) (\d{4})',text)
-     months='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
-     assert dates, text[:62]
-     start,end,month,year=dates.groups()
-     for idx,day in enumerate([start,end]):
-      await p.locator('input[type=date]').nth(idx).fill(f'{year}-{months.index(month)+1:02d}-{int(day):02d}')
-     await p.locator('input[type=url]').fill('https://madmax91310.github.io/shinny-potato/flux-etf')
-     await p.locator('input[maxlength="80"]').fill('ETFIQ · ETF cotés aux États-Unis · sélection par zone')
-     await p.locator('input[name=manual-currency][value=USD]').check()
-     values=re.findall(r'^\d+\. (.+?) ([+−-][\d,]+) (Md?)\$',text,re.M)
-     for idx,j in enumerate([0,4,5]):
-      if idx:await act('Ajouter un flux')
-      label,value,unit=values[j]
-      await p.get_by_label(f'Nom du flux {idx+1}',exact=True).fill(label)
-      await p.get_by_label(f'Montant du flux {idx+1}',exact=True).fill(value.replace('−','-'))
-      await p.locator('.flows-manual-line').nth(idx).get_by_text('Millions' if unit=='M' else 'Milliards',exact=True).click()
-     await p.locator('.flows-check input[type=checkbox]').first.check()
-     await act('Voir le résultat')
-     checks.append('3 lignes du récap ETFIQ')
-    else:
-     args=db[key+'-360'][1]
-     for x in args[3] if len(args)>3 else []:
-      if x.startswith('js:'):await p.evaluate(x[3:])
-      else:await act(x)
+    args=db[key+'-360'][1]
+    for x in args[3] if len(args)>3 else []:
+     if x.startswith('js:'):await p.evaluate(x[3:])
+     else:await act(x)
     if i==12:
      im,file=await save(btn('Télécharger la composition'))
      await act('Prévisualiser la composition')
@@ -126,7 +103,6 @@ async def test(b,w,key):
    if i==18:
     codes=set(re.findall(r'^[A-Z]{2}[A-Z0-9]{9}\d$',labels,re.M)[-3:])
     assert len(codes)==3 and all(c in clip for c in codes)
-   if i==20:assert all(values[j][0] in labels for j in [0,4,5])
    report.write_text(json.dumps(dict(route=route,width=w,size=im.size,filename=file,checks=checks,copyChars=len(clip),sha256=hashlib.sha256(Path('png/'+name+'.png').read_bytes()).hexdigest()),ensure_ascii=False))
    print('OK',name,checks,flush=True)
   except Exception as e:
@@ -136,7 +112,7 @@ async def test(b,w,key):
 async def main():
  async with async_playwright() as a:
   b=await a.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
-  keys='0-base 12-equal 3-sixplus 4-paire 7-bandeau 10-assurance 16-court 18-trois 20-echelles 23-archive 23-banque'.split()
+  keys='0-base 12-equal 3-sixplus 4-paire 7-bandeau 10-assurance 16-court 18-trois 23-archive 23-banque'.split()
   await asyncio.gather(*(test(b,w,k) for w in [390,1366,360] for k in keys if len(sys.argv)<2 or re.search(sys.argv[1],k+'-'+str(w))))
   await b.close()
 asyncio.run(main())

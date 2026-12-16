@@ -3,7 +3,6 @@ on:
   workflow_run:
     workflows:
       - Update editorial radar
-      - Update weekly ETF flows
       - Update active ETF issuer data
       - Update exact instrument metadata
       - Update active monthly market histories
@@ -27,7 +26,6 @@ on:
       - Rehearse future data refreshes
       - Revue hebdomadaire des données
       - Deploy to GitHub Pages
-      - Refresh public portfolio allocations
     types: [completed]
   workflow_dispatch:
   schedule:

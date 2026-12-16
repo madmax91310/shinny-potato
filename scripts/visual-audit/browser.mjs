@@ -5,19 +5,17 @@ import {staticBrowser,staticBase} from '../static-browser.mjs'
 import matrix from './matrix.json' with {type:'json'}
 import manifest from '../../src/pages/dca-profiles/holdings-manifest.json' with {type:'json'}
 const holdings=JSON.parse(await readFile(`src/pages/dca-profiles/holdings-${manifest.equalweight}.json`))
-const paths={0:'fiches-etf',3:'classements-performances',4:'performance-depuis',7:'le-dca-de',10:'presentations',12:'tweets-factsheets',16:'portefeuilles-investisseurs',18:'fiches-pratiques',20:'flux-etf',23:'banque-tweets'}
+const paths={0:'fiches-etf',3:'classements-performances',4:'performance-depuis',7:'le-dca-de',10:'presentations',12:'tweets-factsheets',16:'portefeuilles-investisseurs',18:'fiches-pratiques',23:'banque-tweets'}
 const {browser,context}=await staticBrowser(360)
 try {
- for(const key of ['0-base','3-sixplus','4-paire','7-bandeau','10-assurance','12-equal','16-court','18-trois','20-echelles','23-archive','23-banque']){
+ for(const key of ['0-base','3-sixplus','4-paire','7-bandeau','10-assurance','12-equal','16-court','18-trois','23-archive','23-banque']){
   console.log(key)
   const [, [id,,,actions=[],query='',index=0]]=matrix[key+'-360']
   const page=await context.newPage()
   if(id===7)await page.clock.setFixedTime(new Date(Date.parse(holdings.equalweight.asOf)+4*86400000))
   await page.addInitScript(()=>{
     window.draws=[]
-    const proto=CanvasRenderingContext2D.prototype, draw=proto.fillText, rect=proto.fillRect
-    window.bars=[]
-    proto.fillRect=function(x,y,w,h){if(h===26 && this.canvas.width===1200)window.bars.push(w);return rect.apply(this,arguments)}
+    const proto=CanvasRenderingContext2D.prototype, draw=proto.fillText
     proto.fillText=function(t,x,y){
       window.draws.push([String(t),x,y,parseFloat(this.font.match(/[\d.]+px/)[0]),this.measureText(t).width])
       return draw.apply(this,arguments)
@@ -43,7 +41,7 @@ try {
   const [file]=await Promise.all([page.waitForEvent('download'),link.evaluate(e=>e.click())])
   const bytes=await readFile(await file.path())
   assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a')
-  const {draws,bars,w,h,corner}=await page.evaluate(async ([src,index])=>{
+  const {draws,w,h,corner}=await page.evaluate(async ([src,index])=>{
     const img=new Image()
     img.src=src
     await img.decode()
@@ -57,7 +55,7 @@ try {
       ctx.drawImage(preview,0,0)
       if(encoded!==c.toDataURL())throw Error('Écart aperçu/PNG')
     }
-    return {draws,bars,w:c.width,h:c.height,corner:[...ctx.getImageData(80,90,1,1).data]}
+    return {draws,w:c.width,h:c.height,corner:[...ctx.getImageData(80,90,1,1).data]}
   },['data:image/png;base64,'+bytes.toString('base64'),index])
   const last=re=>draws.findLast(([s])=>re.test(s))
   const text=source+await page.locator('body').innerText()
@@ -104,7 +102,6 @@ try {
     assert.equal(new Set(codes.map(r=>r[0])).size,3)
     assert(codes.every(r=>r[3]>=42 && r[4]<410))
   }
-  if(id===20)assert.deepEqual(bars.slice(-2),[530,.53])
   if(id===23){
     assert.match(file.suggestedFilename(),index?/archive-non-validee-20-etf/:/archive-non-validee-8-etf/)
     assert(last(/^ARCHIVE · FRAIS NON VALIDÉS$/)[3]>=32)

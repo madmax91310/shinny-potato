@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { editorialWeek, parisDay } from '../src/data/editorial-calendar.js'
 
+import { tools as archiveTools } from '../src/pages/tweet-bank/selection.js'
+assert(!Object.values(archiveTools).some(([, route]) => ['flux-etf', 'portefeuilles-publics'].includes(route)), 'Aucun lien actif vers une publication retirée')
+assert.equal(archiveTools.investor[1], 'portefeuilles-investisseurs')
+assert.equal(archiveTools.dca[1], 'le-dca-de')
+
 const civil = iso => parisDay(new Date(iso))
 const start = civil('2026-12-14')
 const key = e => e.href ?? e.path ?? e.title

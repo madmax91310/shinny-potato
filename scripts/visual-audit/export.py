@@ -8,7 +8,6 @@ async def test(b,i,w,tag='',acts=[],query='',nth=0):
   await freeze(p)
   if i==9:await p.add_init_script("window.fixedLexique=true")
   p.set_default_timeout(18000)
-  if i==21 and tag.startswith('page'):await p.add_init_script("localStorage.setItem('el-public-portfolios-v1',"+json.dumps(open('fixture.json').read())+")")
   p.on('response',lambda r:print(k,r.status,r.url[:125]) if r.status>=400 else None)
   await p.add_init_script("""window.clip='';navigator.clipboard.writeText=async t=>{window.clip=t};window.metrics=[];let c=CanvasRenderingContext2D.prototype,o=c.fillText;c.fillText=function(t,x,y,m){let a=this.getTransform(),w=Math.min(this.measureText(t).width,m||1e6);window.metrics.push([String(t),Math.round(x*a.a+a.e),Math.round(y*a.d+a.f),Math.round(w*a.a),this.textAlign,this.font,this.canvas.width,this.canvas.height]);return o.apply(this,arguments)}""")
   try:
@@ -62,4 +61,4 @@ async def batch(cases):
  async with async_playwright() as a:
   b=await a.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
   await asyncio.gather(*(test(b,*c) for c in cases))
-if __name__=='__main__':asyncio.run(batch([(i,w) for w in [390,1366] for i in range(22)]+[(i,360) for i in [0,1,3,4,5,6,8,9,16,19]]))
+if __name__=='__main__':asyncio.run(batch([(i,w) for w in [390,1366] for i in range(20)]+[(i,360) for i in [0,1,3,4,5,6,8,9,16,19]]))

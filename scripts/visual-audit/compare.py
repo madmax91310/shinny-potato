@@ -4,8 +4,8 @@ from pathlib import Path
 from PIL import Image, ImageChops
 root=Path(__file__).parent
 db=json.loads((root/'matrix.json').read_text())
-targets=set('0-controle 3-sixplus 4-paire 7-bandeau 10-controle 12-equal 16-modele 18-trois 20-echelles 23-archive 23-banque'.split())
-assert len(db)==280 and len({v[0] for v in db.values()}-targets)==63
+targets=set('0-controle 3-sixplus 4-paire 7-bandeau 10-controle 12-equal 16-modele 18-trois 23-archive 23-banque'.split())
+assert len(db)==248 and len({v[0] for v in db.values()}-targets)==56
 out=csv.writer(sys.stdout,delimiter=';')
 out.writerow(['scenario','modele','largeur','hauteur','pixels_modifies','zone','avant_RGBA','apres_RGBA'])
 changed=set()
