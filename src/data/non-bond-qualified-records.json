@@ -27,17 +27,17 @@
     "terPct": 0.3,
     "index": "MSCI Developed World Islamic Index (NET) (USD)",
     "aum": {
-      "amount": 1556679950.2,
+      "amount": 1553802855.38,
       "currency": "USD",
       "scope": "share-class",
-      "asOf": "2026-12-14"
+      "asOf": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 67.58
+          "weightPct": 67.62
         },
         {
           "name": "Japan",
@@ -45,27 +45,27 @@
         },
         {
           "name": "United Kingdom",
-          "weightPct": 4.2
+          "weightPct": 4.17
         },
         {
           "name": "France",
-          "weightPct": 3.85
+          "weightPct": 3.84
         },
         {
           "name": "Canada",
-          "weightPct": 3.74
+          "weightPct": 3.75
         },
         {
           "name": "Germany",
-          "weightPct": 2.63
+          "weightPct": 2.64
         },
         {
           "name": "Netherlands",
-          "weightPct": 2.5
+          "weightPct": 2.49
         },
         {
           "name": "Switzerland",
-          "weightPct": 1.78
+          "weightPct": 1.77
         },
         {
           "name": "Australia",
@@ -81,21 +81,21 @@
         },
         {
           "name": "Other",
-          "weightPct": 3.59
+          "weightPct": 3.58
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries"
     },
     "sectors": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 40.42
+          "weightPct": 40.53
         },
         {
           "name": "Industrials",
-          "weightPct": 12.93
+          "weightPct": 12.88
         },
         {
           "name": "Health Care",
@@ -103,7 +103,7 @@
         },
         {
           "name": "Energy",
-          "weightPct": 11.86
+          "weightPct": 11.68
         },
         {
           "name": "Materials",
@@ -111,11 +111,11 @@
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 7.7
+          "weightPct": 7.78
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 3.85
+          "weightPct": 3.87
         },
         {
           "name": "Real Estate",
@@ -123,7 +123,7 @@
         },
         {
           "name": "Utilities",
-          "weightPct": 0.84
+          "weightPct": 0.86
         },
         {
           "name": "Communication",
@@ -131,7 +131,7 @@
         },
         {
           "name": "Financials",
-          "weightPct": 0.04
+          "weightPct": 0.03
         },
         {
           "name": "Cash and/or Derivatives",
@@ -158,58 +158,58 @@
       }
     },
     "holdings": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "basis": "fund",
       "rows": [
         {
           "name": "MICROSOFT",
-          "weightPct": 13.00815,
+          "weightPct": 12.9541,
           "isin": "US5949181045"
         },
         {
           "name": "TESLA INC",
-          "weightPct": 4.47473,
+          "weightPct": 4.56349,
           "isin": "US88160R1014"
         },
         {
           "name": "MICRON TECHNOLOGY",
-          "weightPct": 3.60573,
+          "weightPct": 3.65877,
           "isin": "US5951121038"
         },
         {
           "name": "ADVANCED MICRO DEVICES",
-          "weightPct": 2.87466,
+          "weightPct": 2.95459,
           "isin": "US0079031078"
         },
         {
           "name": "JOHNSON & JOHNSON",
-          "weightPct": 2.68863,
+          "weightPct": 2.67445,
           "isin": "US4781601046"
         },
         {
           "name": "EXXONMOBIL HOLDINGS CORP",
-          "weightPct": 2.68063,
+          "weightPct": 2.62451,
           "isin": "US30233Q1085"
         },
         {
           "name": "ASML HOLDING",
-          "weightPct": 2.17731,
+          "weightPct": 2.16919,
           "isin": "NL0010273215"
         },
         {
           "name": "CISCO SYSTEMS INC",
-          "weightPct": 2.02406,
+          "weightPct": 2.03407,
           "isin": "US17275R1023"
         },
         {
           "name": "PROCTER & GAMBLE",
-          "weightPct": 1.7245,
+          "weightPct": 1.73249,
           "isin": "US7427181091"
         },
         {
-          "name": "CHEVRON",
-          "weightPct": 1.54671,
-          "isin": "US1667641005"
+          "name": "PALO ALTO NETWORKS",
+          "weightPct": 1.56048,
+          "isin": "US6974351057"
         }
       ]
     },
@@ -263,10 +263,10 @@
     ],
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 1.043244,
+        "value": 1.05333,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
@@ -276,27 +276,27 @@
         "value": 376.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
         "scope": "Fund portfolio"
       },
       "priceEarnings": {
-        "value": 25.23465,
+        "value": 25.03464,
         "label": "PER du portefeuille selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
         "scope": "Fund portfolio"
       },
       "priceBook": {
-        "value": 3.96638,
+        "value": 3.94757,
         "label": "Cours / actif net comptable selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
@@ -313,32 +313,32 @@
         "scope": "Fund portfolio"
       }
     },
-    "checkedAt": "2026-12-16T03:05:07.662994+00:00",
-    "pageSha256": "6e5797ff9622836c4a82fb667f6089706f1419da884583cbc27b5fe5036cf24f",
+    "checkedAt": "2026-12-16T18:03:15.773464+00:00",
+    "pageSha256": "7f0044336990e71e4260939a2ce47c13bce252f889bab107d9a1e6bc6f2bbb34",
     "automatedRecord": {
       "currency": "USD",
       "productId": 251394,
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "provider": "iShares",
       "aum": {
-        "amount": 1556679950.2,
+        "amount": 1553802855.38,
         "currency": "USD",
         "scope": "share-class",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "modifiedAt": "2026-12-16"
       },
       "sectors": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "Information Technology",
-            "weightPct": 40.42,
+            "weightPct": 40.53,
             "label": "Information Technology"
           },
           {
             "name": "Industrials",
-            "weightPct": 12.93,
+            "weightPct": 12.88,
             "label": "Industrials"
           },
           {
@@ -348,7 +348,7 @@
           },
           {
             "name": "Energy",
-            "weightPct": 11.86,
+            "weightPct": 11.68,
             "label": "Energy"
           },
           {
@@ -358,12 +358,12 @@
           },
           {
             "name": "Consumer Discretionary",
-            "weightPct": 7.7,
+            "weightPct": 7.78,
             "label": "Consumer Discretionary"
           },
           {
             "name": "Consumer Staples",
-            "weightPct": 3.85,
+            "weightPct": 3.87,
             "label": "Consumer Staples"
           },
           {
@@ -373,7 +373,7 @@
           },
           {
             "name": "Utilities",
-            "weightPct": 0.84,
+            "weightPct": 0.86,
             "label": "Utilities"
           },
           {
@@ -383,7 +383,7 @@
           },
           {
             "name": "Financials",
-            "weightPct": 0.04,
+            "weightPct": 0.03,
             "label": "Financials"
           },
           {
@@ -397,11 +397,11 @@
         "modifiedAt": "2026-12-16"
       },
       "countries": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "United States",
-            "weightPct": 67.58
+            "weightPct": 67.62
           },
           {
             "name": "Japan",
@@ -409,27 +409,27 @@
           },
           {
             "name": "United Kingdom",
-            "weightPct": 4.2
+            "weightPct": 4.17
           },
           {
             "name": "France",
-            "weightPct": 3.85
+            "weightPct": 3.84
           },
           {
             "name": "Canada",
-            "weightPct": 3.74
+            "weightPct": 3.75
           },
           {
             "name": "Germany",
-            "weightPct": 2.63
+            "weightPct": 2.64
           },
           {
             "name": "Netherlands",
-            "weightPct": 2.5
+            "weightPct": 2.49
           },
           {
             "name": "Switzerland",
-            "weightPct": 1.78
+            "weightPct": 1.77
           },
           {
             "name": "Australia",
@@ -445,7 +445,7 @@
           },
           {
             "name": "Other",
-            "weightPct": 3.59
+            "weightPct": 3.58
           }
         ],
         "sourceComponent": "exposureBreakdowns.geography.countries",
@@ -453,58 +453,58 @@
         "modifiedAt": "2026-12-16"
       },
       "holdings": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "basis": "fund",
         "rows": [
           {
             "name": "MICROSOFT",
-            "weightPct": 13.00815,
+            "weightPct": 12.9541,
             "isin": "US5949181045"
           },
           {
             "name": "TESLA INC",
-            "weightPct": 4.47473,
+            "weightPct": 4.56349,
             "isin": "US88160R1014"
           },
           {
             "name": "MICRON TECHNOLOGY",
-            "weightPct": 3.60573,
+            "weightPct": 3.65877,
             "isin": "US5951121038"
           },
           {
             "name": "ADVANCED MICRO DEVICES",
-            "weightPct": 2.87466,
+            "weightPct": 2.95459,
             "isin": "US0079031078"
           },
           {
             "name": "JOHNSON & JOHNSON",
-            "weightPct": 2.68863,
+            "weightPct": 2.67445,
             "isin": "US4781601046"
           },
           {
             "name": "EXXONMOBIL HOLDINGS CORP",
-            "weightPct": 2.68063,
+            "weightPct": 2.62451,
             "isin": "US30233Q1085"
           },
           {
             "name": "ASML HOLDING",
-            "weightPct": 2.17731,
+            "weightPct": 2.16919,
             "isin": "NL0010273215"
           },
           {
             "name": "CISCO SYSTEMS INC",
-            "weightPct": 2.02406,
+            "weightPct": 2.03407,
             "isin": "US17275R1023"
           },
           {
             "name": "PROCTER & GAMBLE",
-            "weightPct": 1.7245,
+            "weightPct": 1.73249,
             "isin": "US7427181091"
           },
           {
-            "name": "CHEVRON",
-            "weightPct": 1.54671,
-            "isin": "US1667641005"
+            "name": "PALO ALTO NETWORKS",
+            "weightPct": 1.56048,
+            "isin": "US6974351057"
           }
         ],
         "checkedAt": "2026-12-16",
@@ -588,10 +588,10 @@
       },
       "metrics": {
         "twelveMonTrlYld": {
-          "value": 1.043244,
+          "value": 1.05333,
           "label": "Rendement des distributions sur 12 mois",
           "unit": "%",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
           "scope": "Exact share, trailing 12 months",
@@ -602,7 +602,7 @@
           "value": 376.0,
           "label": "Nombre de positions hors liquidités et dérivés",
           "unit": "positions",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
           "scope": "Fund portfolio",
@@ -610,10 +610,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceEarnings": {
-          "value": 25.23465,
+          "value": 25.03464,
           "label": "PER du portefeuille selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
           "scope": "Fund portfolio",
@@ -621,10 +621,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceBook": {
-          "value": 3.96638,
+          "value": 3.94757,
           "label": "Cours / actif net comptable selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
           "scope": "Fund portfolio",
@@ -679,47 +679,47 @@
       "asOf": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 25.74
+          "weightPct": 25.59
         },
         {
           "name": "Spain",
-          "weightPct": 17.87
+          "weightPct": 18.02
         },
         {
           "name": "Italy",
-          "weightPct": 14.62
+          "weightPct": 14.71
         },
         {
           "name": "France",
-          "weightPct": 8.54
+          "weightPct": 8.6
         },
         {
           "name": "Netherlands",
-          "weightPct": 5.33
+          "weightPct": 5.32
         },
         {
           "name": "Sweden",
-          "weightPct": 4.57
+          "weightPct": 4.56
         },
         {
           "name": "Germany",
-          "weightPct": 3.65
+          "weightPct": 3.64
         },
         {
           "name": "Finland",
-          "weightPct": 2.85
+          "weightPct": 2.86
         },
         {
           "name": "Austria",
-          "weightPct": 2.67
+          "weightPct": 2.66
         },
         {
           "name": "Denmark",
-          "weightPct": 2.58
+          "weightPct": 2.57
         },
         {
           "name": "Cash and/or Derivatives",
@@ -727,13 +727,13 @@
         },
         {
           "name": "Other",
-          "weightPct": 10.87
+          "weightPct": 10.77
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries"
     },
     "sectors": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "Banks",
@@ -764,57 +764,57 @@
       }
     },
     "holdings": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "basis": "fund",
       "rows": [
         {
           "name": "HSBC HOLDINGS PLC",
-          "weightPct": 13.19322,
+          "weightPct": 13.12536,
           "isin": "GB0005405286"
         },
         {
           "name": "BANCO SANTANDER",
-          "weightPct": 8.14708,
+          "weightPct": 8.25603,
           "isin": "ES0113900J37"
         },
         {
           "name": "UNICREDIT",
-          "weightPct": 6.24647,
+          "weightPct": 6.30695,
           "isin": "IT0005239360"
         },
         {
           "name": "BANCO BILBAO VIZCAYA ARGENTARIA",
-          "weightPct": 6.22263,
+          "weightPct": 6.25481,
           "isin": "ES0113211835"
         },
         {
           "name": "BNP PARIBAS SA",
-          "weightPct": 5.03141,
+          "weightPct": 5.07445,
           "isin": "FR0000131104"
         },
         {
           "name": "INTESA SANPAOLO",
-          "weightPct": 4.61074,
+          "weightPct": 4.61763,
           "isin": "IT0000072618"
         },
         {
           "name": "ING GROEP",
-          "weightPct": 4.04973,
+          "weightPct": 4.04984,
           "isin": "NL0011821202"
         },
         {
           "name": "BARCLAYS PLC",
-          "weightPct": 3.4084,
+          "weightPct": 3.36247,
           "isin": "GB0031348658"
         },
         {
           "name": "LLOYDS BANKING GROUP PLC",
-          "weightPct": 3.3814,
+          "weightPct": 3.3614,
           "isin": "GB0008706128"
         },
         {
           "name": "NATWEST GROUP PLC",
-          "weightPct": 2.98866,
+          "weightPct": 2.98546,
           "isin": "GB00BM8PJY71"
         }
       ]
@@ -858,10 +858,10 @@
     ],
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 4.089202,
+        "value": 4.197639,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
@@ -871,27 +871,27 @@
         "value": 62.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
         "scope": "Fund portfolio"
       },
       "priceEarnings": {
-        "value": 11.39697,
+        "value": 11.37651,
         "label": "PER du portefeuille selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
         "scope": "Fund portfolio"
       },
       "priceBook": {
-        "value": 1.4184,
+        "value": 1.41669,
         "label": "Cours / actif net comptable selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
@@ -908,8 +908,8 @@
         "scope": "Fund portfolio"
       }
     },
-    "checkedAt": "2026-12-16T03:05:07.662994+00:00",
-    "pageSha256": "4c4e1de71466866b6ac16948a19dfd14e286b77d78e7f41d0077e3d16bd76cfb",
+    "checkedAt": "2026-12-16T18:03:15.773464+00:00",
+    "pageSha256": "6b8ed9725770ddf8020061cb7645134cae0323fed853a42ed4a0c0fd97c95ec1",
     "automatedRecord": {
       "currency": "EUR",
       "productId": 251934,
@@ -924,7 +924,7 @@
         "modifiedAt": "2026-12-16"
       },
       "sectors": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "Banks",
@@ -942,47 +942,47 @@
         "modifiedAt": "2026-12-16"
       },
       "countries": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "United Kingdom",
-            "weightPct": 25.74
+            "weightPct": 25.59
           },
           {
             "name": "Spain",
-            "weightPct": 17.87
+            "weightPct": 18.02
           },
           {
             "name": "Italy",
-            "weightPct": 14.62
+            "weightPct": 14.71
           },
           {
             "name": "France",
-            "weightPct": 8.54
+            "weightPct": 8.6
           },
           {
             "name": "Netherlands",
-            "weightPct": 5.33
+            "weightPct": 5.32
           },
           {
             "name": "Sweden",
-            "weightPct": 4.57
+            "weightPct": 4.56
           },
           {
             "name": "Germany",
-            "weightPct": 3.65
+            "weightPct": 3.64
           },
           {
             "name": "Finland",
-            "weightPct": 2.85
+            "weightPct": 2.86
           },
           {
             "name": "Austria",
-            "weightPct": 2.67
+            "weightPct": 2.66
           },
           {
             "name": "Denmark",
-            "weightPct": 2.58
+            "weightPct": 2.57
           },
           {
             "name": "Cash and/or Derivatives",
@@ -990,7 +990,7 @@
           },
           {
             "name": "Other",
-            "weightPct": 10.87
+            "weightPct": 10.77
           }
         ],
         "sourceComponent": "exposureBreakdowns.geography.countries",
@@ -998,57 +998,57 @@
         "modifiedAt": "2026-12-16"
       },
       "holdings": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "basis": "fund",
         "rows": [
           {
             "name": "HSBC HOLDINGS PLC",
-            "weightPct": 13.19322,
+            "weightPct": 13.12536,
             "isin": "GB0005405286"
           },
           {
             "name": "BANCO SANTANDER",
-            "weightPct": 8.14708,
+            "weightPct": 8.25603,
             "isin": "ES0113900J37"
           },
           {
             "name": "UNICREDIT",
-            "weightPct": 6.24647,
+            "weightPct": 6.30695,
             "isin": "IT0005239360"
           },
           {
             "name": "BANCO BILBAO VIZCAYA ARGENTARIA",
-            "weightPct": 6.22263,
+            "weightPct": 6.25481,
             "isin": "ES0113211835"
           },
           {
             "name": "BNP PARIBAS SA",
-            "weightPct": 5.03141,
+            "weightPct": 5.07445,
             "isin": "FR0000131104"
           },
           {
             "name": "INTESA SANPAOLO",
-            "weightPct": 4.61074,
+            "weightPct": 4.61763,
             "isin": "IT0000072618"
           },
           {
             "name": "ING GROEP",
-            "weightPct": 4.04973,
+            "weightPct": 4.04984,
             "isin": "NL0011821202"
           },
           {
             "name": "BARCLAYS PLC",
-            "weightPct": 3.4084,
+            "weightPct": 3.36247,
             "isin": "GB0031348658"
           },
           {
             "name": "LLOYDS BANKING GROUP PLC",
-            "weightPct": 3.3814,
+            "weightPct": 3.3614,
             "isin": "GB0008706128"
           },
           {
             "name": "NATWEST GROUP PLC",
-            "weightPct": 2.98866,
+            "weightPct": 2.98546,
             "isin": "GB00BM8PJY71"
           }
         ],
@@ -1133,10 +1133,10 @@
       },
       "metrics": {
         "twelveMonTrlYld": {
-          "value": 4.089202,
+          "value": 4.197639,
           "label": "Rendement des distributions sur 12 mois",
           "unit": "%",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
           "scope": "Exact share, trailing 12 months",
@@ -1147,7 +1147,7 @@
           "value": 62.0,
           "label": "Nombre de positions hors liquidités et dérivés",
           "unit": "positions",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
           "scope": "Fund portfolio",
@@ -1155,10 +1155,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceEarnings": {
-          "value": 11.39697,
+          "value": 11.37651,
           "label": "PER du portefeuille selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
           "scope": "Fund portfolio",
@@ -1166,10 +1166,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceBook": {
-          "value": 1.4184,
+          "value": 1.41669,
           "label": "Cours / actif net comptable selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251934&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
           "scope": "Fund portfolio",
@@ -1228,47 +1228,47 @@
       "asOf": "2026-12-15"
     },
     "countries": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "Germany",
-          "weightPct": 32.57
+          "weightPct": 32.64
         },
         {
           "name": "Switzerland",
-          "weightPct": 24.17
+          "weightPct": 24.25
         },
         {
           "name": "United Kingdom",
-          "weightPct": 12.05
+          "weightPct": 11.95
         },
         {
           "name": "France",
-          "weightPct": 10.56
+          "weightPct": 10.57
         },
         {
           "name": "Italy",
-          "weightPct": 7.15
+          "weightPct": 7.19
         },
         {
           "name": "Netherlands",
-          "weightPct": 4.88
+          "weightPct": 4.87
         },
         {
           "name": "Finland",
-          "weightPct": 3.08
+          "weightPct": 3.07
         },
         {
           "name": "Norway",
-          "weightPct": 1.55
+          "weightPct": 1.53
         },
         {
           "name": "Belgium",
-          "weightPct": 1.36
+          "weightPct": 1.34
         },
         {
           "name": "Poland",
-          "weightPct": 1.01
+          "weightPct": 0.99
         },
         {
           "name": "Cash and/or Derivatives",
@@ -1276,13 +1276,13 @@
         },
         {
           "name": "Other",
-          "weightPct": 1.29
+          "weightPct": 1.28
         }
       ],
       "sourceComponent": "exposureBreakdowns.geography.countries"
     },
     "sectors": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "rows": [
         {
           "name": "Insurance",
@@ -1313,57 +1313,57 @@
       }
     },
     "holdings": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "basis": "fund",
       "rows": [
         {
           "name": "ALLIANZ",
-          "weightPct": 20.75774,
+          "weightPct": 20.7675,
           "isin": "DE0008404005"
         },
         {
           "name": "ZURICH INSURANCE GROUP AG",
-          "weightPct": 12.86749,
+          "weightPct": 12.91379,
           "isin": "CH0011075394"
         },
         {
           "name": "AXA SA",
-          "weightPct": 9.84884,
+          "weightPct": 9.84217,
           "isin": "FR0000120628"
         },
         {
           "name": "MUENCHENER RUECKVERSICHERUNGS-GESE",
-          "weightPct": 8.75131,
+          "weightPct": 8.80648,
           "isin": "DE0008430026"
         },
         {
-          "name": "ASSICURAZIONI GENERALI",
-          "weightPct": 5.69373,
-          "isin": "IT0000062072"
-        },
-        {
           "name": "SWISS RE AG",
-          "weightPct": 5.67497,
+          "weightPct": 5.71703,
           "isin": "CH0126881561"
         },
         {
+          "name": "ASSICURAZIONI GENERALI",
+          "weightPct": 5.70297,
+          "isin": "IT0000062072"
+        },
+        {
           "name": "SWISS LIFE HOLDING AG",
-          "weightPct": 3.41873,
+          "weightPct": 3.4067,
           "isin": "CH0014852781"
         },
         {
           "name": "PRUDENTIAL PLC",
-          "weightPct": 3.30403,
+          "weightPct": 3.25683,
           "isin": "GB0007099541"
         },
         {
           "name": "AVIVA PLC",
-          "weightPct": 3.14529,
+          "weightPct": 3.12767,
           "isin": "GB00BPQY8M80"
         },
         {
           "name": "SAMPO CLASS A",
-          "weightPct": 3.08333,
+          "weightPct": 3.06973,
           "isin": "FI4000552500"
         }
       ]
@@ -1396,10 +1396,10 @@
     ],
     "metrics": {
       "twelveMonTrlYld": {
-        "value": 3.277308,
+        "value": 3.301319,
         "label": "Rendement des distributions sur 12 mois",
         "unit": "%",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
@@ -1409,27 +1409,27 @@
         "value": 28.0,
         "label": "Nombre de positions hors liquidités et dérivés",
         "unit": "positions",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
         "scope": "Fund portfolio"
       },
       "priceEarnings": {
-        "value": 14.13915,
+        "value": 14.14926,
         "label": "PER du portefeuille selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
         "scope": "Fund portfolio"
       },
       "priceBook": {
-        "value": 2.19194,
+        "value": 2.19197,
         "label": "Cours / actif net comptable selon l’émetteur",
         "unit": "fois",
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checkedAt": "2026-12-16",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
         "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
@@ -1446,8 +1446,8 @@
         "scope": "Fund portfolio"
       }
     },
-    "checkedAt": "2026-12-16T03:05:07.662994+00:00",
-    "pageSha256": "f1f5c26f57eeef5f7436993f117a5cb3b5922b07646e97272f4474103a075526",
+    "checkedAt": "2026-12-16T18:03:15.773464+00:00",
+    "pageSha256": "cef87901da89e14989555f385f85082d98cb752f6fb8325fdd6deab8fa6fbd47",
     "automatedRecord": {
       "currency": "EUR",
       "productId": 251950,
@@ -1462,7 +1462,7 @@
         "modifiedAt": "2026-12-16"
       },
       "sectors": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "Insurance",
@@ -1480,47 +1480,47 @@
         "modifiedAt": "2026-12-16"
       },
       "countries": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "rows": [
           {
             "name": "Germany",
-            "weightPct": 32.57
+            "weightPct": 32.64
           },
           {
             "name": "Switzerland",
-            "weightPct": 24.17
+            "weightPct": 24.25
           },
           {
             "name": "United Kingdom",
-            "weightPct": 12.05
+            "weightPct": 11.95
           },
           {
             "name": "France",
-            "weightPct": 10.56
+            "weightPct": 10.57
           },
           {
             "name": "Italy",
-            "weightPct": 7.15
+            "weightPct": 7.19
           },
           {
             "name": "Netherlands",
-            "weightPct": 4.88
+            "weightPct": 4.87
           },
           {
             "name": "Finland",
-            "weightPct": 3.08
+            "weightPct": 3.07
           },
           {
             "name": "Norway",
-            "weightPct": 1.55
+            "weightPct": 1.53
           },
           {
             "name": "Belgium",
-            "weightPct": 1.36
+            "weightPct": 1.34
           },
           {
             "name": "Poland",
-            "weightPct": 1.01
+            "weightPct": 0.99
           },
           {
             "name": "Cash and/or Derivatives",
@@ -1528,7 +1528,7 @@
           },
           {
             "name": "Other",
-            "weightPct": 1.29
+            "weightPct": 1.28
           }
         ],
         "sourceComponent": "exposureBreakdowns.geography.countries",
@@ -1536,57 +1536,57 @@
         "modifiedAt": "2026-12-16"
       },
       "holdings": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "basis": "fund",
         "rows": [
           {
             "name": "ALLIANZ",
-            "weightPct": 20.75774,
+            "weightPct": 20.7675,
             "isin": "DE0008404005"
           },
           {
             "name": "ZURICH INSURANCE GROUP AG",
-            "weightPct": 12.86749,
+            "weightPct": 12.91379,
             "isin": "CH0011075394"
           },
           {
             "name": "AXA SA",
-            "weightPct": 9.84884,
+            "weightPct": 9.84217,
             "isin": "FR0000120628"
           },
           {
             "name": "MUENCHENER RUECKVERSICHERUNGS-GESE",
-            "weightPct": 8.75131,
+            "weightPct": 8.80648,
             "isin": "DE0008430026"
           },
           {
-            "name": "ASSICURAZIONI GENERALI",
-            "weightPct": 5.69373,
-            "isin": "IT0000062072"
-          },
-          {
             "name": "SWISS RE AG",
-            "weightPct": 5.67497,
+            "weightPct": 5.71703,
             "isin": "CH0126881561"
           },
           {
+            "name": "ASSICURAZIONI GENERALI",
+            "weightPct": 5.70297,
+            "isin": "IT0000062072"
+          },
+          {
             "name": "SWISS LIFE HOLDING AG",
-            "weightPct": 3.41873,
+            "weightPct": 3.4067,
             "isin": "CH0014852781"
           },
           {
             "name": "PRUDENTIAL PLC",
-            "weightPct": 3.30403,
+            "weightPct": 3.25683,
             "isin": "GB0007099541"
           },
           {
             "name": "AVIVA PLC",
-            "weightPct": 3.14529,
+            "weightPct": 3.12767,
             "isin": "GB00BPQY8M80"
           },
           {
             "name": "SAMPO CLASS A",
-            "weightPct": 3.08333,
+            "weightPct": 3.06973,
             "isin": "FI4000552500"
           }
         ],
@@ -1671,10 +1671,10 @@
       },
       "metrics": {
         "twelveMonTrlYld": {
-          "value": 3.277308,
+          "value": 3.301319,
           "label": "Rendement des distributions sur 12 mois",
           "unit": "%",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The yield an investor would have received if they had held the fund over the last twelve months assuming the most recent NAV. The 12-Month yield is calculated by assuming any income distributions over the past twelve months and dividing by the sum of the most recent NAV and any capital gain distributions made over the past twelve months. This yield calculation does not take into account any dividends received and held by the fund, but are awaiting the next distribution date. This can cause deviation with index level yield values.",
           "scope": "Exact share, trailing 12 months",
@@ -1685,7 +1685,7 @@
           "value": 28.0,
           "label": "Nombre de positions hors liquidités et dérivés",
           "unit": "positions",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The number of holdings in the fund excluding cash positions and derivatives exposures. Derivatives are contracts used by the fund to gain exposure to an investment without buying it directly.  They can be used in a number of ways. For example a &#39;currency forward&#39; derivative contract can be used to &#39;hedge&#39; or aim to mitigate the effects of changes in exchange rates.",
           "scope": "Fund portfolio",
@@ -1693,10 +1693,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceEarnings": {
-          "value": 14.13915,
+          "value": 14.14926,
           "label": "PER du portefeuille selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to earnings ratio (P/E) is a fundamental measure used to determine if an investment is valued appropriately. Each holdings&#39; P/E is the latest closing price divided by the latest 12 months&#39; earnings per share. Negative earnings are excluded, extraordinary items are excluded, and P/E ratios over 60 are set to 60.",
           "scope": "Fund portfolio",
@@ -1704,10 +1704,10 @@
           "modifiedAt": "2026-12-16"
         },
         "priceBook": {
-          "value": 2.19194,
+          "value": 2.19197,
           "label": "Cours / actif net comptable selon l’émetteur",
           "unit": "fois",
-          "asOf": "2026-12-14",
+          "asOf": "2026-12-15",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251950&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "method": "The price to book (P/B) value ratio is a fundamental measure used to determine if an investment is valued appropriately. The book value of a company is a measure of how much a company&#39;s assets are worth assuming the company&#39;s debts are paid off. Negative book values are excluded from this calculation and holding price to book ratios over 25 are set to 25.",
           "scope": "Fund portfolio",
