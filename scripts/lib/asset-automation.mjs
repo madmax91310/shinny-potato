@@ -47,7 +47,7 @@ export function assetAutomation(inventory,now=inventory.generatedAt){
   const kind=field.nature.kind
   const binding=explicitFieldProducer(field,inventory.workflows)
   let state=EXCLUDED.has(kind)?'excluded':kind==='reference'?'reference':connection?.requiresAction||field.requiresConnection||field.provenanceGap||kind==='unavailable'?'blocked':connection&&PASSIVE.has(connection.actionState)?'not-required':connection?.actionState==='current'&&scheduled.length?'connected':'qualification-needed'
-  if(state==='qualification-needed'&&proof?.kind==='exact-share-characteristics'&&scheduled.length)state='connected'
+  if(state==='qualification-needed'&&['exact-share-characteristics','exact-comparator-calendar'].includes(proof?.kind)&&scheduled.length)state='connected'
   if(state==='connected'&&(!field.sourceUrls.length||!field.checkedAt||field.checkedAt.slice(0,10)>now.slice(0,10)))state='blocked'
   if(state==='qualification-needed'&&binding&&field.sourceUrls.length&&field.checkedAt&&field.sourceStatus==='documented')state='scheduled-evidence'
   if(!['excluded','reference','not-required'].includes(state)&&field.checkedAt){

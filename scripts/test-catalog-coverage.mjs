@@ -63,7 +63,7 @@ for (const record of navHistories) {
 console.log(`NAV ranking consumers: ${navHistories.length} existing histories match the actual engine; no new admission or source certificate.`)
 
 // A reprinted annual table must cover the identical years and convention.
-import {characteristicProof,calendarProof} from './lib/catalog-revalidation.mjs'
+import {characteristicProof,calendarProof,comparatorProof} from './lib/catalog-revalidation.mjs'
 import {INDEX_RETURNS,getCurrentIndexReturnSeries} from '../src/data/index-returns.js'
 import {applyAutomatedCharacteristics} from '../src/data/automated-characteristics.js'
 {
@@ -95,4 +95,14 @@ import {applyAutomatedCharacteristics} from '../src/data/automated-characteristi
   assert(!validate(series,{...published,id:'acwi'}))
   assert(!validate(series,{...published,sourceUrl:null}))
   assert(!calendarProof('world',series,published,new Date(+new Date(published.checkedAt)+41*86400000)))
+}
+{
+  const now = new Date('2026-12-16')
+  const row = {id,field:'performance',actionState:'current',automationConfigured:true,present:true,checkedAt:'2026-12-16',asOf:'2025',sourceUrl:'https://example.org/fund'}
+  const metadata = {scope:'Part '+id,periodStart:'2023-01-01',periodEnd:'2025-12-31',asOf:'2025-12-31',currency:'EUR'}
+  const performance = {basis:'fund',checkedAt:row.checkedAt,currency:'EUR',years:{2023:1,2024:-2,2025:3},method:'calendar-year share total return, income reinvested, fund fees included'}
+  const check = changes => comparatorProof(id,{metadata,value:[1,-2,3]},{[id]:{sourceUrl:row.sourceUrl,performance:{...performance,...changes}}},row,now)
+  assert(check({}))
+  for (const changes of [{basis:'index'},{currency:'USD'},{strategySince:'2024-01-02'},{years:{2023:1,2024:-2,2025:3.001}},{years:null},{checkedAt:'2025-01-01'}])
+    assert(!check(changes))
 }
