@@ -49,7 +49,7 @@ for (const id of Object.keys(topics)) {
   )
   assert(m.description.length <= 1000)
   assert(
-    m.tweet.includes(m.producer) && !/[\[\]]|undefined|NaN/.test(m.tweet),
+    m.tweet.includes(m.producer) && !/[[\]]|undefined|NaN/.test(m.tweet),
     id,
   )
   assert.equal(generate(id, 200000, m.expires).tweet, '')
