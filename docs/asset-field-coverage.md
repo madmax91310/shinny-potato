@@ -16,7 +16,7 @@ Les états décrivent les observations enregistrées, pas une garantie réseau. 
 | Domicile | 282/286 | 282 | 0 | 0 |
 | Réplication | 282/286 | 282 | 0 | 0 |
 | Cotations | 282/286 | 282 | 0 | 0 |
-| Éligibilité PEA | 259/286 | 245 | 14 | 0 |
+| Éligibilité PEA | 259/286 | 251 | 8 | 0 |
 | Couverture de change | 282/286 | 282 | 0 | 0 |
 
 Le rapport JSON détaillé est publié à `data/asset-field-coverage.json` et accessible depuis Données à revoir. Il contient chaque actif, champ, source, date de contrôle, date de publication et motif de lacune.
