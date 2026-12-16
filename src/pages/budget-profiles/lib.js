@@ -6,42 +6,15 @@ import { budgetFinancialReference } from './completion.js'
 import { reconcileBudgetDraftLines } from './draft-reconciliation.js'
 import { expenseGroup } from './expense-groups.js'
 import { budgetCompletions } from './budget-completions.js'
-import { validAnnualProvision, provisionLabel } from './row-input.js'
+import { provisionLabel } from './row-input.js'
 import { BUDGET_EDITORIAL, BUDGET_NOEMIE_PREVIOUS_ENTRY, NOEMIE_ID, BUDGET_PROFILES, BUDGET_PUBLICATION_CONTEXT, EXPENSE_CATEGORIES } from './data.js'
 
-export const MAX_BUDGET_LINES = 24
+import { validAmount, validBudget } from './validation.js'
+export { MAX_BUDGET_LINES, validBudget } from './validation.js'
 export const euro = (value, currency = 'EUR') => Number(value).toLocaleString('fr-FR', { style: 'currency', currency, minimumFractionDigits: Number.isInteger(Math.round(Number(value) * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 })
 export const dateLabel = date => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`))
 export const budgetKind = profile => profile.kind === 'participant' ? 'Budget communiqué' : budgetQualification(profile) || 'Budget'
 const cents = value => Math.round(value * 100)
-const validAmount = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 10000000
-const safeText = (value, max) => typeof value === 'string' && value.length <= max
-const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
-
-export function validBudget(profile) {
-  return !!profile && safeText(profile.id, 100) && profile.id.length > 0 && (profile.currency === undefined || ['EUR', 'CHF'].includes(profile.currency)) && safeText(profile.name, 70) &&
-    (profile.age === null || Number.isInteger(profile.age) && profile.age >= 18 && profile.age <= 110) &&
-    ['job', 'location', 'household', 'period', 'incomeBasis', 'incomeNote'].every(key => safeText(profile[key], 250)) &&
-    ['declared', 'planned', 'participant', 'prepared'].includes(profile.kind) && typeof profile.approximate === 'boolean' &&
-    ['income', 'expenses', 'savings'].every(key => Array.isArray(profile[key]) && profile[key].length <= MAX_BUDGET_LINES &&
-      profile[key].every(row => row && safeText(row.label, 90) && (row.amount === null || validAmount(row.amount)) && validAnnualProvision(row) && (key === 'expenses' || row.annualProvision === undefined) &&
-        (row.constraint === undefined || key === 'expenses' && ['fixed', 'flexible', 'mixed'].includes(row.constraint)) &&
-        (row.inKind === undefined || key === 'income' && typeof row.inKind === 'boolean') &&
-        (row.transferStatus === undefined || key === 'savings' && ['paid', 'planned'].includes(row.transferStatus)))) &&
-    (profile.capacity === null || validAmount(profile.capacity)) &&
-    ['context', 'caveat', 'hook', 'question'].every(key => safeText(profile[key], 3000)) &&
-    (profile.source === null || typeof profile.source === 'object' && ['publisher', 'title', 'url'].every(key => safeText(profile.source[key], 1500)) && /^https:\/\//.test(profile.source.url)) &&
-    (profile.publishedAt === null || validDate(profile.publishedAt)) &&
-    (profile.checkedAt === null || validDate(profile.checkedAt)) &&
-    (!profile.source || validDate(profile.checkedAt)) &&
-    ['preparedAt', 'editorialReviewedAt'].every(key => profile[key] === undefined || validDate(profile[key])) &&
-    (profile.country === undefined || safeText(profile.country, 100)) &&
-    (profile.family === undefined || ['', 'single', 'couple', 'other'].includes(profile.family)) &&
-    (profile.children === undefined || ['', 'yes', 'no'].includes(profile.children)) &&
-    (profile.housing === undefined || ['', 'tenant', 'owner', 'other'].includes(profile.housing)) &&
-    (profile.budgetAsOf === undefined || typeof profile.budgetAsOf === 'string' && (/^\d{4}$/.test(profile.budgetAsOf) || validDate(profile.budgetAsOf)))
-}
-
 export function analyzeBudget(profile) {
   const errors = []
   if (!validBudget(profile)) return { errors: ['Le budget contient des données invalides.'] }

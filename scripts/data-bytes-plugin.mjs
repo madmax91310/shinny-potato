@@ -48,6 +48,9 @@ export function dataBytesReport() {
         if (output.type !== 'chunk') continue
         const sizes = { code: 0, data: 0 }
         for (const [id, module] of Object.entries(output.modules ?? {})) sizes[isDataModule(id) ? 'data' : 'code'] += module.renderedLength ?? 0
+        if (Object.keys(output.modules ?? {}).some(id => /[/\\]budget-profiles[/\\](?:lib|data)\.js$/.test(normalise(id)))) {
+          sizes.budgetCatalog = true
+        }
         report[output.fileName] = sizes
       }
       this.emitFile({ type: 'asset', fileName: DATA_BYTES_FILE, source: JSON.stringify(report, null, 2) + '\n' })

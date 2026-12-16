@@ -1,8 +1,9 @@
+import { readReport } from './report-reader.js'
 import {lazy,Suspense,useEffect,useState} from 'react'
 const FinancialCases=lazy(()=>import('./FinancialCases.jsx'))
 export default function FinancialReconciliation(){
  const [report,setReport]=useState(null),[error,setError]=useState(false),[opened,setOpened]=useState(false)
- useEffect(()=>{const controller=new AbortController();fetch(`${import.meta.env.BASE_URL}data/financial-reconciliation.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{if(r.schemaVersion!==1||!Array.isArray(r.rows)||r.summary.total!==r.rows.length)throw Error();setReport(r)}).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[])
+ useEffect(()=>{const controller=new AbortController();readReport(`${import.meta.env.BASE_URL}data/financial-reconciliation.json`,controller.signal).then(r=>{if(r.schemaVersion!==1||!Array.isArray(r.rows)||r.summary.total!==r.rows.length)throw Error();setReport(r)}).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[])
  if(error)return <p role="status">Le suivi des écarts financiers n’a pas pu être chargé.</p>
  if(!report)return null
  return <section className="dr-reminders" aria-label="Écarts financiers à expliquer">

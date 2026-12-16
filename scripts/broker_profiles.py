@@ -19,7 +19,7 @@ DOCUMENTS = {
  'bourso': {'dca':['boursoTariff'], 'pea':['boursoTariff'], 'pme':['boursoTariff'], 'jeune':['boursoTariff'], 'ifu':['boursoIfu'], 'cash':['boursoContract'], 'boursomarkets':['boursoMarkets'], 'garde':['boursoTariff']},
  'fortuneo': {'dca':['fortuneoSmartOrders','fortuneoContract'], 'pea':['fortuneoTariff'], 'pme':['fortuneoTariff'], 'jeune':['fortuneoContract'], 'ifu':['fortuneoIfu'], 'cash':['fortuneoContract','fortuneoCashFunctions','fortuneoCashCto']},
  'ibkr': {'dca':['ibkrPea','ibkrDca','ibkrFractionalFaq','ibkrRecurringEligibilityFaq','ibkrDcaRequirement'], 'pea':['ibkrPea'], 'pme':['ibkrPea','ibkrPmeFaq'], 'jeune':['ibkrPea','ibkrYoungFaq'], 'ifu':['ibkrPea'], 'cash':['ibkrInterest','peaCashRules'], 'change':['ibkrFxFaq'], 'entrant':['ibkrTransfer','ibkrPea']},
- 'xtb': {'dca':['xtbComparison'], 'pea':['xtbPea'], 'pme':['xtbComparison'], 'jeune':['xtbPea'], 'ifu':['xtbIfu'], 'cash':['xtbInterest','xtbPea']},
+ 'xtb': {'dca':['xtbComparison'], 'pea':['xtbPea'], 'pme':['xtbComparison'], 'jeune':['xtbPea'], 'ifu':['xtbIfu'], 'cash':['xtbInterest','xtbPea','peaCashRules']},
  'caidf': {'dca':['caPeb','caTariff'], 'pea':['caTariff'], 'pme':['caTariff'], 'jeune':['caIdfPea'], 'ifu':['caTariff','caInvest'], 'cash':['caIdfPeaPme','caIdfContract','caCtoContract'], 'change':['caTariff','caCtoContract']},
  'bd': {'dca':['bdPlans'], 'pea':['bdTariff'], 'pme':['bdTariff'], 'jeune':['bdTariff'], 'ifu':['bdContract'], 'cash':['bdPea','bdCto'], 'entrant':['bdTariffPage']},
  'saxo': {'dca':['saxoAutoinvest','saxoPepsHelp'], 'pea':['saxoTariff'], 'pme':['saxoTariff'], 'jeune':['saxoPeaHelp'], 'ifu':['saxoTariff'], 'cash':['saxoInterest']},
@@ -157,10 +157,23 @@ def statement(broker, field, texts, qualification_texts=None, today=None):
             pea_cash_rule(texts['peaCashRules'])
             return True,'confirmé',f'Espèces du PEA non rémunérées. Hors PEA : espèces éligibles rémunérées selon la devise et la valeur du compte ; premiers {money} € EUR non rémunérés.',source,m[0]
         if broker=='xtb':
-            m=find(r'Au-delà de ([\d ]+) EUR.{0,150}?([\d]+) jours',text)
-            threshold=amount(m[1]);days=int(m[2]);find(r'taux d.intérêt sont variables',text)
-            find(r'(?:espèces|fonds|argent).{0,120}?(?:ne.{0,25}?intérêts|pas.{0,25}?intérêts|non rémun)',texts['xtbPea'])
-            return True,'confirmé',f'Fonds libres éligibles hors PEA : taux variable ; préférentiel pendant {days} jours jusqu’à {fmt(threshold)} €, puis taux standard.',source,m[0]
+            terms = (r"Des taux d.intérêt préférentiels s.appliquent pendant les (\d+) premiers jours à compter de la date de signature du contrat, "
+                     r"et ce dans la limite de l.équivalent de ([\d ]+) EUR de fonds disponibles, tous comptes confondus du client\. "
+                     r"Au-delà de ([\d ]+) EUR de fonds disponibles, ainsi qu.à l.issue de cette période de (\d+) jours, "
+                     r"ce sont les taux standards qui s.appliquent\. Les taux d.intérêt sont variables")
+            matches=list(re.finditer(terms,text,re.I))
+            if len(matches)!=1: raise ValueError('Conditions de rémunération XTB absentes ou ambiguës')
+            m=matches[0]
+            days,threshold=int(m[1]),amount(m[2])
+            if days!=int(m[4]) or threshold!=amount(m[3]) or days<=0 or threshold<=0:
+                raise ValueError('Périodes ou plafonds XTB contradictoires')
+            find(r'XTB paie des intérêts sur les fonds non investis détenus sur le compte',text)
+            find(r'compte de trading',text)
+            find(r'PEA',texts['xtbPea'])
+            if re.search(r'(?:espèces|liquidités|fonds)(?: du PEA)? (?:sont rémunérés?|sont rémunérées|rapportent des intérêts|génèrent des intérêts)',texts['xtbPea'],re.I):
+                raise ValueError('Rémunération du PEA à clarifier avec XTB')
+            pea_cash_rule(texts['peaCashRules'])
+            return True,'confirmé',f'Fonds libres éligibles hors PEA : taux variable, préférentiel les {days} premiers jours après signature jusqu’à {fmt(threshold)} € tous comptes confondus, puis taux standard.',source,m[0]
         if broker=='tr':
             # Scope to the special PEA section, not a statute reproduced later.
             m=find(r'PEA\s+Deposits\s+and\s+Investments(.{0,10000}?)C\s*\.',text)
@@ -239,7 +252,7 @@ def parse(broker,field,raws,today,sources=None):
     if broker == 'caidf' and field == 'dca':
         supporting['caTariff'] = find(r"Mise en place d.un Plan d.Epargne Boursier \(PEB\) Nous consulter", texts['caTariff'])[0]
     if broker == 'xtb' and field == 'cash':
-        supporting['xtbPea'] = find(r'(?:espèces|fonds|argent).{0,120}?(?:ne.{0,25}?intérêts|pas.{0,25}?intérêts|non rémun)', texts['xtbPea'])[0]
+        supporting['peaCashRules'] = pea_cash_rule(texts['peaCashRules'])
     if broker == 'tr' and field == 'garde' and available is None:
         supporting['trFees'] = find(r'Il n.y a pas de frais de garde', texts['trFees'])[0]
     if broker == 'ibkr' and field == 'entrant':

@@ -206442,7 +206442,7 @@
   "venueTickerObservations": {
     "IE000YYE6WK5|VVX US|USD": {
       "sourceUrl": "https://api.openfigi.com/v3/mapping",
-      "checkedAt": "2026-12-15T04:14:24.067620+00:00",
+      "checkedAt": "2026-12-16T03:44:52.174561+00:00",
       "request": [
         {
           "idType": "TICKER",
@@ -206460,8 +206460,8 @@
       "issuerBinding": {
         "subjectIsin": "IE000YYE6WK5",
         "sourceUrl": "https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194761&pageid=233172&ticker=UCTDFNS&reactlang=en&reactctr=uk",
-        "sourceSha256": "78451130fe5d4404ca7b172c068231f40d0879040f8bf999dec87800fc331e12",
-        "asOf": "2026-12-14",
+        "sourceSha256": "00e376fc55f934a83f77a44b2746263ce45a54d0f10426169151c38ae55bc13a",
+        "asOf": "2026-12-15",
         "ticker": "VVX US",
         "currency": "USD",
         "assetClass": "Stock"
@@ -206566,7 +206566,7 @@
     },
     "IE00BDFBTQ78|MLX AU|AUD": {
       "sourceUrl": "https://api.openfigi.com/v3/mapping",
-      "checkedAt": "2026-12-15T04:14:24.067620+00:00",
+      "checkedAt": "2026-12-16T03:44:52.174561+00:00",
       "request": [
         {
           "idType": "TICKER",
@@ -206584,8 +206584,8 @@
       "issuerBinding": {
         "subjectIsin": "IE00BDFBTQ78",
         "sourceUrl": "https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194761&pageid=233154&ticker=UCTGDIG&reactlang=en&reactctr=uk",
-        "sourceSha256": "a4e7b47198a466e55ca71258486c53d7bf700621c9bfe322a56bcbd5b5bec8c2",
-        "asOf": "2026-12-14",
+        "sourceSha256": "a21ed4db5dd2d253aada7314540238b1c240b750f7c0bc29cfa5161ee7eeaa4a",
+        "asOf": "2026-12-15",
         "ticker": "MLX AU",
         "currency": "AUD",
         "assetClass": "Stock"
@@ -206628,7 +206628,7 @@
     },
     "IE00BDFBTQ78|SLS CN|CAD": {
       "sourceUrl": "https://api.openfigi.com/v3/mapping",
-      "checkedAt": "2026-12-15T04:14:24.067620+00:00",
+      "checkedAt": "2026-12-16T03:44:52.174561+00:00",
       "request": [
         {
           "idType": "TICKER",
@@ -206646,8 +206646,8 @@
       "issuerBinding": {
         "subjectIsin": "IE00BDFBTQ78",
         "sourceUrl": "https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194761&pageid=233154&ticker=UCTGDIG&reactlang=en&reactctr=uk",
-        "sourceSha256": "a4e7b47198a466e55ca71258486c53d7bf700621c9bfe322a56bcbd5b5bec8c2",
-        "asOf": "2026-12-14",
+        "sourceSha256": "a21ed4db5dd2d253aada7314540238b1c240b750f7c0bc29cfa5161ee7eeaa4a",
+        "asOf": "2026-12-15",
         "ticker": "SLS CN",
         "currency": "CAD",
         "assetClass": "Stock"
@@ -206749,6 +206749,80 @@
         }
       ],
       "sha256": "2f80d5c2c82e4d543b11eaa704a9a3328f6c7f99aae2a6256a21d8173fa66778"
+    }
+  },
+  "venueTickerLastAttempts": {
+    "IE00BDFBTQ78|USA CN|CAD": {
+      "sourceUrl": "https://api.openfigi.com/v3/mapping",
+      "checkedAt": "2026-12-16T03:44:52.174561+00:00",
+      "request": [
+        {
+          "idType": "TICKER",
+          "idValue": "USA",
+          "exchCode": "CN",
+          "currency": "CAD"
+        },
+        {
+          "idType": "ID_ISIN",
+          "idValue": "CA03062D8035",
+          "exchCode": "CN",
+          "currency": "CAD"
+        }
+      ],
+      "issuerBinding": {
+        "subjectIsin": "IE00BDFBTQ78",
+        "sourceUrl": "https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194761&pageid=233154&ticker=UCTGDIG&reactlang=en&reactctr=uk",
+        "sourceSha256": "a21ed4db5dd2d253aada7314540238b1c240b750f7c0bc29cfa5161ee7eeaa4a",
+        "asOf": "2026-12-15",
+        "ticker": "USA CN",
+        "currency": "CAD",
+        "assetClass": "Stock"
+      },
+      "response": [
+        {
+          "error": "There was an error while processing this request."
+        }
+      ],
+      "sha256": "43121336339afc1066238c94bfce1c73f681d5ad60c91245e25d39376f9b2ba9",
+      "ticker": "USA CN",
+      "error": "Missing exact published venue ticker lookup",
+      "status": "rejected-identity-proof"
+    },
+    "IE00BDFBTQ78|ARU AU|AUD": {
+      "sourceUrl": "https://api.openfigi.com/v3/mapping",
+      "checkedAt": "2026-12-16T03:44:52.174561+00:00",
+      "request": [
+        {
+          "idType": "TICKER",
+          "idValue": "ARU",
+          "exchCode": "AU",
+          "currency": "AUD"
+        },
+        {
+          "idType": "ID_ISIN",
+          "idValue": "AU000000ARU5",
+          "exchCode": "AU",
+          "currency": "AUD"
+        }
+      ],
+      "issuerBinding": {
+        "subjectIsin": "IE00BDFBTQ78",
+        "sourceUrl": "https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194761&pageid=233154&ticker=UCTGDIG&reactlang=en&reactctr=uk",
+        "sourceSha256": "a21ed4db5dd2d253aada7314540238b1c240b750f7c0bc29cfa5161ee7eeaa4a",
+        "asOf": "2026-12-15",
+        "ticker": "ARU AU",
+        "currency": "AUD",
+        "assetClass": "Stock"
+      },
+      "response": [
+        {
+          "error": "There was an error while processing this request."
+        }
+      ],
+      "sha256": "43121336339afc1066238c94bfce1c73f681d5ad60c91245e25d39376f9b2ba9",
+      "ticker": "ARU AU",
+      "error": "Missing exact published venue ticker lookup",
+      "status": "rejected-identity-proof"
     }
   }
 }
