@@ -128,3 +128,15 @@ for (const id of ['tr','bourso','fortuneo','bd']) for (const [key, review] of Ob
  assert.equal(BROKER_EVIDENCE[id][key].status, 'corroboré');
  assert(DATA_CATALOG.find(r => r.id === `broker:${id}`).fields.some(f => f.value.description === review.copy.full));
 }
+
+import {profileReservation} from '../src/pages/broker-comparator/publicationScope.js'
+{
+ const snapshot = {brokers:BROKER_TARIFFS,profileCollection:{failures:{'xtb:profile:jeune':'Clause absente','bd:profile:cash':'Collecte indisponible'}}}
+ assert.match(profileReservation('xtb','jeune',snapshot).reason,/rattachement fiscal/)
+ assert.match(profileReservation('bd','cash',snapshot).reason,/liquidités du CTO/)
+ assert.equal(profileReservation('xtb','cash',snapshot),null)
+ assert.equal(profileReservation('tr','jeune',snapshot),null)
+ snapshot.profileCollection.failures={}
+ assert.equal(profileReservation('xtb','jeune',snapshot),null)
+ assert.equal(profileReservation('bd','cash',snapshot),null)
+}
