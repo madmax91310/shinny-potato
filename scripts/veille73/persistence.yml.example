@@ -1,3 +1,4 @@
+# Importer uniquement dans le dépôt privé du pilote.
 name: Recette privée sans flux
 on:
   workflow_dispatch:
@@ -6,28 +7,43 @@ on:
         type: choice
         options: ['off', write, verify]
         default: 'off'
+      expected:
+        description: SHA de state-fixture préalablement vérifié
+        required: true
+        type: string
 permissions: {}
+concurrency:
+  group: veille73-fixture
+  cancel-in-progress: false
 jobs:
   ledger:
     if: >-
+      github.repository == 'madmax91310/el-radar-amf-dila-168' &&
       github.event.repository.private == true && github.ref == 'refs/heads/main' &&
-      vars.VEILLE_STOP == 'NO' && vars.TEMOIN_CLOS == 'YES' &&
-      vars.VEILLE_ALLOW == 'ALLOW-fixture' && inputs.command != 'off'
+      github.run_attempt == 1 &&
+      ((github.run_number == 1 && inputs.command == 'write') ||
+       (github.run_number == 2 && inputs.command == 'verify'))
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     env:
       PRIVATE: ${{ github.event.repository.private }}
       APPROVAL: ${{ vars.VEILLE_ALLOW }}
       COMMAND: ${{ inputs.command }}
+      EXPECTED: ${{ inputs.expected }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Contrôler les variables sans révéler leur contenu
+        env:
+          READY: ${{ vars.VEILLE_STOP == 'NO' && vars.TEMOIN_CLOS == 'YES' && vars.VEILLE_ALLOW == 'ALLOW-fixture' }}
+        run: test "$READY" = true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: state-fixture
           path: ledger
           fetch-depth: 2
+      - run: test "$(git -C ledger rev-parse HEAD)" = "$EXPECTED"
       - run: python3 -I -B -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runpy; runpy.run_module('persistence', run_name='__main__')"

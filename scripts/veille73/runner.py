@@ -92,7 +92,21 @@ def fetch(source):
             modified = stamp.timestamp()
             return parse(source, response.read(1_000_001), modified, time.time())
     except HTTPError as error:
-        raise ConnectionError(error.code) from None
+        failed = ConnectionError(error.code)
+        after = error.headers.get("Retry-After") if error.headers else None
+        if after is not None or error.code in (403, 404, 429):
+            failed.retry_until = None  # absence de délai fiable, suspension par source
+            if after and error.code not in (403, 404):
+                try:
+                    if re.fullmatch(r"[0-9]{1,9}", after):
+                        failed.retry_until = time.time() + int(after)
+                    else:
+                        stamp = parsedate_to_datetime(after)
+                        if stamp.tzinfo:
+                            failed.retry_until = stamp.timestamp()
+                except (ValueError, TypeError, OverflowError):
+                    pass
+        raise failed from None
 
 
 class Store:
@@ -181,23 +195,47 @@ class Store:
         self.git("push", "--force-with-lease=" + branch + ":" + parent, "origin", "HEAD:" + branch)
 
 
-def execute(store, command, clock, sleep, transport):
+def verified_floor(probe, trusted_head, start):
+    """Référence privée immuable contrôlée avant chaque passage hebdomadaire."""
+    if (probe.mode != "probe" or not re.fullmatch("[0-9a-f]{40}", trusted_head)
+            or probe.git("rev-parse", "HEAD") != trusted_head or not probe.current()):
+        raise ValueError("sonde non vérifiable")
+    evidence = probe.load()
+    expected = {f"{probe.start}/{src}" for src in PERIOD}
+    if not evidence["armed"] or set(evidence["attempts"]) != expected:
+        raise ValueError("sonde incomplète")
+    for src, interval in PERIOD.items():
+        event = evidence["attempts"][f"{probe.start}/{src}"]
+        last = evidence["last"][src]
+        if (event["result"] != "ok" or last != event["requested"]
+                or not last <= event["finished"] <= start or start < last + interval):
+            raise ValueError("sonde invalide ou départ prématuré")
+    return dict(evidence["last"])
+
+
+def execute(store, command, clock, sleep, transport, probe=None, trusted_head=""):
     state = store.load()
     now = clock()
     if command == "report" or now >= store.start + 7 * 86400:
         return
     if not store.current():
         raise ValueError("arrêt ou tête obsolète")
+    floor = verified_floor(probe, trusted_head, store.start) if probe else {}
+    if state["armed"] and any(state["last"].get(k, 0) < t for k, t in floor.items()):
+        raise ValueError("historique incomplet")
     if command == store.mode:
         if state["armed"] or not store.start - 300 <= now < store.start + WINDOW:
             raise ValueError("départ hors fenêtre ou déjà enregistré")
+        state["last"].update(floor)
         state["armed"] = True
         store.commit(state)
     elif command != "scheduled" or store.mode != "week" or not state["armed"]:
         raise ValueError("départ explicite requis")
     if store.mode == "probe" and clock() >= store.start + WINDOW:
         return
-    run(store.load, store.commit, clock, sleep, transport, store.current)
+    def enabled():
+        return store.current() and (not probe or probe.current())
+    run(store.load, store.commit, clock, sleep, transport, enabled)
 
 
 def main():
@@ -216,7 +254,14 @@ def main():
     command = env.get("PILOT_COMMAND")
     if env.get("GITHUB_EVENT_NAME") != ("schedule" if command == "scheduled" else "workflow_dispatch"):
         raise SystemExit("événement interdit")
-    execute(store, command, time.time, time.sleep, timed_fetch)
+    probe = None
+    if env.get("GITHUB_RUN_ATTEMPT") != "1":
+        raise SystemExit("relance interdite")
+    if mode == "week":
+        probe = Store(Path("proof"), int(env["PROBE_START"]), "probe")
+        if probe.git("remote", "get-url", "origin") != store.git("remote", "get-url", "origin"):
+            raise SystemExit("sonde étrangère")
+    execute(store, command, time.time, time.sleep, timed_fetch, probe, env.get("PROBE_HEAD", ""))
     state = store.load()
     summary = report(state, time.time()) if mode == "week" else {
         k.split("/")[1]: v["result"] for k, v in state["attempts"].items()}

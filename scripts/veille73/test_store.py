@@ -42,7 +42,7 @@ class Storage(unittest.TestCase):
 
     def fake(self, source):
         persisted = json.loads(self.git("--git-dir=repo", "show", "HEAD:state.json"))
-        self.assertEqual(persisted["attempts"][f"{T}/{source}"]["result"], "reserved")
+        self.assertEqual(persisted["attempts"][f"{T + (self.now - T) // STEP * STEP}/{source}"]["result"], "reserved")
         self.calls.append(source)
         return [dict(title="fixture", url="example", published="2026-12-01" + (
             "T00:00:00Z" if source == "amf" else ""))]
@@ -178,3 +178,41 @@ class Storage(unittest.TestCase):
             trigger = self.now
             run(lambda: s, lambda state: None, lambda: self.now, self.sleep, lambda _: [], lambda: True)
             self.assertAlmostEqual(self.now - trigger, expected, places=5)
+
+    def test_suspend_only_unresolved_source(self):
+        with patch.object(self, "fake", side_effect=RuntimeError()), self.assertRaises(RuntimeError):
+            self.dispatch(self.a)
+        self.now = T + 4 * STEP
+        b = self.clone("reboot")
+        self.dispatch(b, "scheduled")
+        self.assertEqual(self.calls, ["dila"])
+        self.assertEqual(b.load()["attempts"][f"{T}/amf"]["result"], "reserved")
+        self.assertNotIn(f"{self.now}/amf", b.load()["attempts"])
+
+    def test_pinned_probe_and_first_common_slot(self):
+        from runner import verified_floor
+        first = T - 86410
+        self.git("clone", "repo", "probe")
+        p = Store(self.root/"probe", first, "probe")
+        p.git("checkout", "--orphan", "state-probe")
+        p.file.write_text(json.dumps(prepare("probe", first)))
+        p.git("add", "state.json")
+        p.git("-c", "user.name=test", "-c", "user.email=t@localhost", "commit", "-m", "init")
+        p.git("push", "origin", "HEAD")
+        self.now = first
+        execute(p, "probe", lambda:self.now, self.sleep, lambda src:[
+            dict(title="fixture", url="example", published="2025-01-01" +
+                 ("T00:00:00Z" if src == "amf" else ""))])
+        trusted = p.git("rev-parse", "HEAD")
+        for head, start in ((trusted,T-1), ("0"*40,T), ("",T)):
+            with self.assertRaises(ValueError):
+                verified_floor(p,head,start)
+        self.assertEqual(verified_floor(p,trusted,T), {"amf":first, "dila":T-86400})
+        self.now = T
+        execute(self.a, "week", lambda:self.now, self.sleep, self.fake, p, trusted)
+        self.assertEqual(len(self.a.load()["attempts"]),2)
+        self.assertEqual(self.calls,["amf","dila"])
+        p.git("push","origin",":refs/heads/state-probe")
+        self.now = T+STEP
+        with self.assertRaises(ValueError):
+            execute(self.a,"scheduled",lambda:self.now,self.sleep,self.fail,p,trusted)

@@ -1,6 +1,7 @@
 """Recette privée entre deux runners, sans appel au transport HTTP."""
 import os
 from pathlib import Path
+from pilot import run
 from runner import Store, execute, CLOSE, guarded
 import time
 
@@ -29,6 +30,10 @@ def exercise(store, command):
             or any(set(state["known"][k]) != {"example"} for k in ("amf", "dila"))
             or state["cards"]):
         raise ValueError("recette incomplète")
+    if command == "verify":
+        def forbidden(*_):
+            raise ValueError("doublon")
+        run(store.load, forbidden, lambda: FIXED + 30, forbidden, forbidden, store.current)
 
 
 def main():

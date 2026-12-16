@@ -34,6 +34,8 @@ def initial(start, days):
 def qualify(row, source, now):
     """Une notice ne suffit jamais à établir une urgence financière."""
     title = unicodedata.normalize("NFKD", row["title"].lower()).encode("ascii", "ignore").decode()
+    # La marque seule ne constitue pas un thème financier.
+    title = re.sub(r"\bcaisses? d[\x27 ]?epargne\b", " ", title)
     group = None
     if source == "amf" and re.search(r"investisseurs particuliers.*age et sexe|femmes et investissement", title):
         group = "participation/" + row["published"][:10]
@@ -65,16 +67,22 @@ def observe(state, source, rows, now):
     old = state["known"].get(source, {})
     updated = old.copy()
     counts = dict(stock=0, ambiguous=0, duplicates=0, unchanged=0, changed=0, ignored=0)
-    cards, seen = [], {}
+    cards, seen, reviews = [], {}, []
+
+    def review(reason):
+        if state.get("mode") == "week":
+            reviews.append(dict(source=source, url=key, published=published,
+                                detected=now, title=row["title"], reason=reason))
+
     for row in rows:
         key, published = row["url"], row["published"]
         rev = row.get("revision") or digest(" ".join(row["title"].split()))
         if key in seen:
-            if seen[key] != rev:
+            if seen[key] != (rev, published, row.get("modified")):
                 raise ValueError("identité contradictoire")
             counts["duplicates"] += 1
             continue
-        seen[key] = rev
+        seen[key] = (rev, published, row.get("modified"))
         dila = source == "dila"
         when = date.fromisoformat(published) if dila else datetime.fromisoformat(published)
         if not dila and when.tzinfo is None:
@@ -85,7 +93,10 @@ def observe(state, source, rows, now):
         future = published > day(now) if dila else when.timestamp() > now
         if future or modified and not published <= modified <= day(now):
             counts["ambiguous"] += 1
+            review("date incohérente")
         elif key in old:
+            if old[key]["revision"] != rev:
+                review("révision à vérifier")
             counts["unchanged" if old[key]["revision"] == rev else "ambiguous"] += 1
         else:
             updated[key] = dict(revision=rev, published=published, modified=modified)
@@ -97,12 +108,17 @@ def observe(state, source, rows, now):
             card = qualify(row, source, now)
             if card["category"] == "ignoré":
                 counts["ignored"] += 1
+                review(card["reason"])
             else:
                 cards.append(card)
     if not updated or old and not seen.keys() & old.keys():
         raise ValueError("rupture")
     state["known"][source] = updated
     state["cards"].extend(cards)
+    if reviews:
+        journal = state.setdefault("reviews", {})
+        for item in reviews:
+            journal.setdefault(digest(repr(tuple(item[k] for k in ("source", "url", "published", "title", "reason")))), item)
     return counts
 
 
@@ -128,11 +144,20 @@ def run(load, commit, clock, sleep, fetch, enabled):
     for key, (t, source) in schedule(state).items():
         if not t - 300 <= trigger < t + WINDOW or key in state["attempts"]:
             continue
+        # Une tentative privée non soldée suspend cette source, même au créneau
+        # suivant. L'autre flux reste indépendant. Les replays sans mode gardent
+        # la politique historique pour reproduire les résultats du témoin.
+        if state.get("mode") in ("week", "probe") and any(
+                k.endswith("/" + source) and e["result"] == "reserved"
+                for k, e in state["attempts"].items()):
+            continue
         end = min(t + WINDOW, state["start"] + state["days"] * 86400)
         if not enabled() or clock() >= end:
             return
         last = state["last"]
-        due = max(t, last.get(source, 0) + PERIOD[source], max(last.values(), default=0) + 10)
+        blocked = max((e.get("retryUntil", 0) for k, e in state["attempts"].items()
+                       if k.endswith("/" + source)), default=0)
+        due = max(t, blocked, last.get(source, 0) + PERIOD[source], max(last.values(), default=0) + 10)
         event = dict(planned=t, triggered=trigger, eligible=due, authorized=None, result="deferred")
         state["attempts"][key] = event
         if due + TIMEOUT >= end:
@@ -166,6 +191,8 @@ def run(load, commit, clock, sleep, fetch, enabled):
                 event["counts"] = observe(state, source, rows, clock())
                 event["result"] = "ok"
             except ConnectionError as error:
+                if hasattr(error, "retry_until"):
+                    event["retryUntil"] = error.retry_until or state["start"] + state["days"] * 86400
                 event["result"] = {403: "403", 429: "429"}.get(error.args[0], "network")
             except (TimeoutError, OSError):
                 event["result"] = "network"

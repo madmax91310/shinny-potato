@@ -19,7 +19,7 @@ concurrency:
 jobs:
   read:
     if: >-
-      github.event.repository.private == true && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 && github.event.repository.private == true && github.ref == 'refs/heads/main' &&
       vars.VEILLE_STOP == 'NO' && vars.TEMOIN_CLOS == 'YES' &&
       ((github.event_name == 'schedule' && vars.VEILLE_ALLOW == 'ALLOW-week') ||
        (github.event_name == 'workflow_dispatch' && inputs.confirm &&
@@ -30,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 39
     env:
+      PROBE_START: ${{ vars.PROBE_START }}
+      PROBE_HEAD: ${{ vars.PROBE_HEAD }}
       PILOT_MODE: ${{ inputs.mode == 'probe' && 'probe' || 'week' }}
       PILOT_COMMAND: ${{ inputs.mode || 'scheduled' }}
       PRIVATE: ${{ github.event.repository.private }}
@@ -43,5 +45,11 @@ jobs:
         with:
           ref: state-${{ env.PILOT_MODE }}
           path: ledger
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        if: env.PILOT_MODE == 'week'
+        with:
+          ref: state-probe
+          path: proof
           fetch-depth: 2
       - run: python3 -I -B -c "import sys; sys.path.insert(0, 'scripts/veille73'); import runner; runner.guarded(runner.main)"
