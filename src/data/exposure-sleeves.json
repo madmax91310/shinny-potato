@@ -1,18 +1,17 @@
 {
   "IE00B441G979": {
-    "checkedAt": "2026-12-15",
-    "equityNavPct": 99.96278,
+    "checkedAt": "2026-12-16",
+    "equityNavPct": 100.25849,
     "excludedClasses": [
       "Cash",
       "Cash Collateral and Margins",
-      "FX",
       "Forwards",
       "Futures",
       "Money Market"
     ],
     "countries": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-countries",
@@ -20,101 +19,101 @@
       "rows": [
         {
           "name": "United States",
-          "weightPct": 72.50900785272265
+          "weightPct": 72.38557053871448
         },
         {
           "name": "Japan",
-          "weightPct": 5.596843145018576
+          "weightPct": 5.679060197296014
         },
         {
           "name": "United Kingdom",
-          "weightPct": 3.6323119465064897
+          "weightPct": 3.6374176391445743
         },
         {
           "name": "Canada",
-          "weightPct": 3.4918996850627826
+          "weightPct": 3.475326628198769
         },
         {
           "name": "Switzerland",
-          "weightPct": 2.3901896285797575
+          "weightPct": 2.3899621867434875
         },
         {
           "name": "France",
-          "weightPct": 2.363209586608136
+          "weightPct": 2.371998620765184
         },
         {
           "name": "Germany",
-          "weightPct": 2.096960488693892
+          "weightPct": 2.1129981111824065
         },
         {
           "name": "Australia",
-          "weightPct": 1.567253331690055
+          "weightPct": 1.5630396986828752
         },
         {
           "name": "Netherlands",
-          "weightPct": 1.2449633753683127
+          "weightPct": 1.2525223549646514
         },
         {
           "name": "Spain",
-          "weightPct": 0.9315367179664273
+          "weightPct": 0.9357810994360679
         },
         {
           "name": "Sweden",
-          "weightPct": 0.8564287627855087
+          "weightPct": 0.8570845222185176
         },
         {
           "name": "Italy",
-          "weightPct": 0.7755386554875726
+          "weightPct": 0.7802930205711259
         },
         {
           "name": "Hong Kong",
-          "weightPct": 0.446286107689282
+          "weightPct": 0.4480019597342829
         },
         {
           "name": "Denmark",
-          "weightPct": 0.42555839283381286
+          "weightPct": 0.4207324486933725
         },
         {
           "name": "Singapore",
-          "weightPct": 0.38017149983223764
+          "weightPct": 0.3864809853010952
         },
         {
           "name": "Belgium",
-          "weightPct": 0.3107356558110929
+          "weightPct": 0.30845268066574716
         },
         {
           "name": "Israel",
-          "weightPct": 0.2730916447101611
+          "weightPct": 0.28172177737765647
         },
         {
           "name": "Finland",
-          "weightPct": 0.2622276011131342
+          "weightPct": 0.2653640604401682
         },
         {
           "name": "Norway",
-          "weightPct": 0.1565982858820053
+          "weightPct": 0.1583806019819369
         },
         {
           "name": "Ireland",
-          "weightPct": 0.10121767321797175
+          "weightPct": 0.10134802548891372
         },
         {
           "name": "Austria",
-          "weightPct": 0.0872224642011757
+          "weightPct": 0.08724448173915247
         },
         {
           "name": "Portugal",
-          "weightPct": 0.05651103340663395
+          "weightPct": 0.0563443554755313
         },
         {
           "name": "New Zealand",
-          "weightPct": 0.0442364648122031
+          "weightPct": 0.044874005183999886
         }
       ]
     },
     "sectors": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-sectors",
@@ -122,63 +121,64 @@
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 27.56061806204267
+          "weightPct": 27.35781278971985
         },
         {
           "name": "Financials",
-          "weightPct": 16.244516208932964
+          "weightPct": 16.218397065425588
         },
         {
           "name": "Industrials",
-          "weightPct": 11.129362348666168
+          "weightPct": 11.173208373674884
         },
         {
           "name": "Health Care",
-          "weightPct": 10.696021059038188
+          "weightPct": 10.72252334939415
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 9.217600791014416
+          "weightPct": 9.338919826141412
         },
         {
           "name": "Communication",
-          "weightPct": 7.875521269016329
+          "weightPct": 7.834408836598278
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 5.681874793798253
+          "weightPct": 5.722617605750896
         },
         {
           "name": "Energy",
-          "weightPct": 4.11247066158024
+          "weightPct": 4.121107349611989
         },
         {
           "name": "Materials",
-          "weightPct": 3.218007742481754
+          "weightPct": 3.192886707150685
         },
         {
           "name": "Utilities",
-          "weightPct": 2.6405027951403506
+          "weightPct": 2.675853187096673
         },
         {
           "name": "Real Estate",
-          "weightPct": 1.6235042682886567
+          "weightPct": 1.6422649094356
         }
       ]
     }
   },
   "IE00BQT3WG13": {
-    "checkedAt": "2026-12-15",
-    "equityNavPct": 99.85065,
+    "checkedAt": "2026-12-16",
+    "equityNavPct": 99.84391,
     "excludedClasses": [
       "Cash",
       "Cash Collateral and Margins",
       "FX",
-      "Futures"
+      "Futures",
+      "Money Market"
     ],
     "countries": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=273192&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-countries",
@@ -186,13 +186,13 @@
       "rows": [
         {
           "name": "China",
-          "weightPct": 100.0000000000001
+          "weightPct": 99.99999999999999
         }
       ]
     },
     "sectors": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=273192&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "fund",
       "compatibility": "equity-holdings-sectors",
@@ -200,55 +200,55 @@
       "rows": [
         {
           "name": "Information Technology",
-          "weightPct": 25.054508909055674
+          "weightPct": 24.900026451287815
         },
         {
           "name": "Financials",
-          "weightPct": 22.59830056188918
+          "weightPct": 22.47478088548415
         },
         {
           "name": "Industrials",
-          "weightPct": 13.293273503978195
+          "weightPct": 13.414709019308235
         },
         {
           "name": "Materials",
-          "weightPct": 11.271093377959986
+          "weightPct": 11.346781190760655
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 8.780273338230648
+          "weightPct": 8.788517997742678
         },
         {
           "name": "Health Care",
-          "weightPct": 4.813408826081752
+          "weightPct": 4.802325950576255
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 4.3163464634431525
+          "weightPct": 4.410864919052149
         },
         {
           "name": "Utilities",
-          "weightPct": 4.2365472833677105
+          "weightPct": 4.246929031525308
         },
         {
           "name": "Energy",
-          "weightPct": 4.002407595744244
+          "weightPct": 3.9785901814141695
         },
         {
           "name": "Communication",
-          "weightPct": 1.2183395901779308
+          "weightPct": 1.2214365402957474
         },
         {
           "name": "Real Estate",
-          "weightPct": 0.4155005500715318
+          "weightPct": 0.4150378325528318
         }
       ]
     }
   },
   "US8740391003": {
     "countries": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-countries",
@@ -261,8 +261,8 @@
       ]
     },
     "sectors": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-sectors",
@@ -278,9 +278,9 @@
   "IE000UL6CLP7": {
     "sectors": {
       "asOf": "2026-12-10",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://lt.morningstar.com/1c6qh1t6k9/snapshotpdf/default.aspx?1=1&BaseCurrencyId=USD&ClientFund=0&Id=0P0001OWZV&InvestmentType=FO&LanguageId=en-GB&SecurityToken=0P0001OWZV%5D22%5D0%5DETEXG%24XLON",
-      "sha256": "5a6761ca8a495207d7a4c24e5f9bcde6086cf65886f39db061786c68f5d4d5d0",
+      "sha256": "24ae62846294633399f4de238967b038fdcdf2fd10a26b6e248e0eb56704220f",
       "basis": "fund",
       "compatibility": "morningstar-equity-sectors",
       "classificationLabel": "Secteurs actions Morningstar",
@@ -338,9 +338,9 @@
   },
   "IE0003R87OG3": {
     "countries": {
-      "asOf": "2026-12-11",
-      "holdingsAsOf": "2026-12-14",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "holdingsAsOf": "2026-12-15",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.avantisinvestors.com/ucitsetf/en-de/total-holdings/295032351307042/",
       "sourceUrls": [
         "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/119/?type=etf",
@@ -356,28 +356,28 @@
       "compatibility": "exact-isin-lookthrough-countries",
       "weightBasis": "original-fund-nav-percentage",
       "normalizationApplied": false,
-      "sourceCoverage": 99.23,
+      "sourceCoverage": 99.22,
       "method": "Published equity positions joined by exact ISIN to dated issuer security classifications; original fund NAV weights unchanged; unknown positions and unrepresented NAV remain unallocated; no renormalisation",
       "rows": [
         {
           "name": "United States",
-          "weightPct": 66.29000000000033
+          "weightPct": 66.00000000000043
         },
         {
           "name": "Japan",
-          "weightPct": 10.329999999999956
+          "weightPct": 10.439999999999953
         },
         {
           "name": "United Kingdom",
-          "weightPct": 3.5499999999999927
+          "weightPct": 3.549999999999993
         },
         {
           "name": "Canada",
-          "weightPct": 3.299999999999995
+          "weightPct": 3.3599999999999945
         },
         {
           "name": "Australia",
-          "weightPct": 2.7399999999999936
+          "weightPct": 2.8299999999999934
         },
         {
           "name": "Sweden",
@@ -389,15 +389,15 @@
         },
         {
           "name": "Israel",
-          "weightPct": 1.3300000000000007
+          "weightPct": 1.3200000000000007
         },
         {
           "name": "France",
-          "weightPct": 1.1200000000000006
+          "weightPct": 1.1300000000000006
         },
         {
           "name": "Germany",
-          "weightPct": 1.0900000000000005
+          "weightPct": 1.1000000000000005
         },
         {
           "name": "Bermuda",
@@ -405,7 +405,7 @@
         },
         {
           "name": "Italy",
-          "weightPct": 0.8600000000000004
+          "weightPct": 0.8300000000000003
         },
         {
           "name": "Norway",
@@ -421,11 +421,11 @@
         },
         {
           "name": "Belgium",
-          "weightPct": 0.49
+          "weightPct": 0.5
         },
         {
           "name": "Spain",
-          "weightPct": 0.44000000000000006
+          "weightPct": 0.45000000000000007
         },
         {
           "name": "Hong Kong",
@@ -457,7 +457,7 @@
         },
         {
           "name": "Greece",
-          "weightPct": 0.05
+          "weightPct": 0.06
         },
         {
           "name": "New Zealand",
@@ -470,11 +470,19 @@
           "weightPct": 0.02
         },
         {
+          "isin": "IT0005244402",
+          "weightPct": 0.01
+        },
+        {
           "isin": "IT0001469383",
           "weightPct": 0.01
         },
         {
           "isin": "NO0010633951",
+          "weightPct": 0.0
+        },
+        {
+          "isin": "DK0061027356",
           "weightPct": 0.0
         },
         {
@@ -494,11 +502,11 @@
           "weightPct": 0.0
         },
         {
-          "isin": "DK0010295922",
+          "isin": "BMG0534V1256",
           "weightPct": 0.0
         },
         {
-          "isin": "BMG0534V1256",
+          "isin": "DK0010295922",
           "weightPct": 0.0
         },
         {
@@ -526,6 +534,10 @@
           "weightPct": 0.0
         },
         {
+          "isin": "GB00BV9DPV21",
+          "weightPct": 0.0
+        },
+        {
           "isin": "DE000A0JBPG2",
           "weightPct": 0.0
         }
@@ -535,15 +547,15 @@
   "IE00BM8R0J59": {
     "underlierEvidence": {
       "sourceUrl": "https://globalxetfs.eu/funds/qyld/",
-      "checkedAt": "2026-12-15",
-      "sha256": "3fc5bd4d68d9242cf8a774859197e11c9dd3bf19d7206ce1ce2c790513c9996d",
+      "checkedAt": "2026-12-16",
+      "sha256": "6e67068aebb7fd5797aae22d576f0fa80cc270e6b1afa88f462c87e9227d83ae",
       "underlier": "Nasdaq-100"
     }
   },
   "GB0009895292": {
     "countries": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-countries",
@@ -556,8 +568,8 @@
       ]
     },
     "sectors": {
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15",
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&locale=en_GB&portfolioId=251891&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "basis": "equity",
       "compatibility": "issuer-sectors",
