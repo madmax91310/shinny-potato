@@ -123,3 +123,19 @@ for (const id of ['msci-world-minimum-volatility-usd', 'stoxx600']) {
   const base = SHEETS.find(s => s.id === id)
   assert.ok(factsheetInCurrency(base, id === 'stoxx600' ? 'USD' : 'EUR').performance.detail.includes(base.index))
 }
+
+// Retain the reviewed Russell identities even when the four leading holdings rotate.
+const { readFileSync } = await import('node:fs')
+const { createHash } = await import('node:crypto')
+const indexSources = JSON.parse(readFileSync(new URL('../public/asset-art/index-logos/sources.json', import.meta.url)))
+for (const [name, id] of Object.entries({
+  'CARETRUST REIT INC': 'caretrust',
+  'TG THERAPEUTICS INC': 'tg-therapeutics',
+  'KRYSTAL BIOTECH INC': 'krystal-bio',
+  'RYMAN HOSPITALITY PROP': 'ryman',
+})) {
+  const logo = companyLogoIdentity({ id: 'russell-2000' }, name)
+  assert.equal(logo?.id, id, name)
+  const bytes = readFileSync(new URL('../public/asset-art/' + logo.file, import.meta.url))
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), logo.sha256 ?? indexSources[id].sha256, name)
+}
