@@ -3,7 +3,7 @@
 import io, zipfile, statistics, itertools, math
 from collections import Counter
 
-METHOD = "appartement-annexes-v1"
+METHOD = "appartement-annexes-v2"
 KEYS = [
     "Date mutation",
     "Valeur fonciere",
@@ -61,12 +61,16 @@ def classify(rows, counts):
             counts["signal_" + k] += 1
     if not multi and not lots and valid:
         counts["ancienne"] += 1
+    if not a[7] or not a[8] or not a[10] or not a[11]:
+        return "cleIncomplete"
     if disp:
         return "dispositions"
     if parcel:
         return "parcelles"
-    if duplicate:
-        return "doublon"
+    # La liste des lots peut être reproduite sur plusieurs dépendances
+    # indiscernables. Leur nombre ne change ni le prix ni la surface.
+    if duplicate and many and len(set(apps)) < len(apps):
+        return "appartementRepete"
     if many:
         return "bloc"
     if any(r is not a and r[5] != "Dépendance".encode() for r in rows):
@@ -77,6 +81,8 @@ def classify(rows, counts):
         return "prixSurface"
     if not 200 <= value / area <= 25000:
         counts["atypiquesConserves"] += 1
+    if duplicate:
+        counts["dontDependancesRepetees"] += 1
     counts["retenues"] += 1
     return value / area
 
@@ -91,6 +97,14 @@ def historic(blob, year, codes, audit=None):
             header = raw.readline().strip().decode("ascii").split("|")
             if len(set(header)) != len(header):
                 raise ValueError("entête DVF")
+            hidden = [
+                header.index(k)
+                for k in (
+                    "Identifiant de document",
+                    "Reference document",
+                    "Identifiant local",
+                )
+            ]
             indices = [header.index(k) for k in KEYS]
 
             def records():
@@ -98,6 +112,10 @@ def historic(blob, year, codes, audit=None):
                     fields = line.rstrip(b"\r\n").split(b"|")
                     if len(fields) != len(header):
                         raise ValueError("Schéma DVF brut")
+                    if any(fields[i] for i in hidden):
+                        raise ValueError(
+                            "Identifiants DVF disponibles, revoir le regroupement"
+                        )
                     row = [fields[i] for i in indices]
                     code = row[2].decode("ascii")
                     if code == "97":
@@ -109,6 +127,9 @@ def historic(blob, year, codes, audit=None):
                     # Full original line distinguishes separate lots with identical attributes.
                     yield (*row, line)
 
+            # Enveloppe de collision nationale par fichier, jamais une preuve
+            # d'identité. classify écarte les dispositions, parcelles et
+            # logements multiples AVANT de comptabiliser un prix unique.
             for _, group in itertools.groupby(records(), lambda r: r[:2]):
                 rows = list(group)
                 c = rows[0][2].decode()

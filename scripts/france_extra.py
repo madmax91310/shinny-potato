@@ -23,6 +23,7 @@ def catalog():
     return json.loads(download(CATALOG))
 
 
+@lru_cache(maxsize=2)
 def product(key):
     d = next(x for x in catalog() if x["identifier"] == key)
     year, p = max(
@@ -333,14 +334,14 @@ def evolution(prev, codes):
         if (m := re.search(r"/valeursfoncieres-(\d{4})\.txt\.zip$", r["url"]))
     }
     year = max(files)
-    if year >= date.today().year:
+    if year >= date.today().year or year < prev["year"]:
         raise ValueError("Dernière année complète indisponible")
     series = {}
     for y in range(year - 5, year + 1):
         old = prev["series"].get(str(y))
         r = files.get(y)
         if not r:
-            if not old or old["year"] != y:
+            if not old or old["year"] != y or y >= year - 3:
                 raise ValueError("Archive manquante")
             series[str(y)] = old
             continue

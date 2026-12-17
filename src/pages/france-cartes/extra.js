@@ -40,8 +40,11 @@ export const extraTopics = {
   loyer: 'Loyer indicatif • Appartement de 52 m²',
   credit: 'Surface à crédit • Simulation',
   evolution: 'Appartements • Évolution sur cinq ans',
+  owners: 'Ménages propriétaires',
 }
 export const keys = {
+  appartement: 'evolution',
+  prix: 'evolution',
   decile: 'decile',
   loyer: 'loyer',
   credit: 'evolution',
@@ -54,12 +57,16 @@ export function extraTheme(id, source, now, params) {
     case 'owners':
       return {
         title: 'Ménages propriétaires de leur résidence principale',
+        detail: (r) =>
+          fmt(Math.round(r['100'])) +
+          ' ménages propriétaires sur ' +
+          fmt(Math.round(r._T)),
         subtitle: 'Recensement',
         unit: '%',
         cuts: [45, 50, 55, 60, 65],
         measure: (r) =>
           r['100'] > 0 && r['100'] <= r._T ? (100 * r['100']) / r._T : null,
-        note: 'Part des résidences principales occupées par leur propriétaire.',
+        note: 'Part des résidences principales occupées par leur propriétaire, accédants inclus. Les cinq statuts d’occupation sont rapprochés du total avant arrondi.',
         words: [
           'Ménages propriétaires de leur résidence principale',
           'Dans votre département, quelle part des ménages est propriétaire de son logement ?',

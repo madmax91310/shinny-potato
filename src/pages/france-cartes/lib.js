@@ -1,3 +1,4 @@
+import owners from './owners.json' with { type: 'json' }
 import decile from './decile.json' with { type: 'json' }
 import loyer from './loyer.json' with { type: 'json' }
 import evolution from './evolution.json' with { type: 'json' }
@@ -116,6 +117,7 @@ export const sources = {
   decile,
   loyer,
   evolution,
+  owners,
 }
 export function generate(
   id,
@@ -137,6 +139,7 @@ export function generate(
       keys[id] ??
       (theme?.tax ? 'ircom' : social ? 'filosofi' : theme ? 'insee' : 'dvf'),
     source = datasets[sourceKey] ?? { data: {} }
+  const apartment = id === 'appartement' || price
   const { year, fetched } = source
   const expires = Math.min(
     Date.parse(source.checked ?? fetched) + rules.checkDays * 86400000,
@@ -158,13 +161,25 @@ export function generate(
     theme?.title ??
     (price ? 'Combien coûtent 60 m² ?' : `Combien de m² pour ${amount} ?`)
   const subtitle =
-    (theme?.subtitle ?? kind + 's • ventes simples • prix médian au m²') +
+    (theme?.subtitle ??
+      kind +
+        (apartment
+          ? 's • annexes éventuelles incluses • prix médian au m²'
+          : 's • ventes simples • prix médian au m²')) +
     ' • ' +
     year
   const rows = Object.entries(geo)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([code, g]) => {
-      const info = theme ? source.data[code] : source.data[code]?.[kind]
+      const record = source.data[code]
+      const info = theme
+        ? record
+        : apartment && record
+          ? {
+              n: record.n1,
+              median: record.n1 >= 50 && record.after > 0 ? record.after : null,
+            }
+          : record?.[kind]
       const raw = !info
         ? null
         : theme
@@ -250,9 +265,16 @@ export function generate(
   const base = {
     signed: id === 'evolution',
     reference,
-    detail: extra?.detail,
+    detail: apartment
+      ? (r) =>
+          fmt(r.n) +
+          ' ventes' +
+          (r.median
+            ? ' • ' + fmt(r.median) + ' €/m²'
+            : ' • Échantillon insuffisant')
+      : extra?.detail,
     secondary:
-      id === 'credit'
+      id === 'credit' || apartment
         ? undefined
         : (source.weight ?? source.series?.[year - 5]),
     credits,
@@ -283,7 +305,9 @@ export function generate(
     method: extra
       ? theme.note +
         ' Le classement utilise les valeurs non arrondies. Deux chiffres identiques à l’affichage peuvent différer avant arrondi.'
-      : theme?.note,
+      : apartment
+        ? 'DVF • Un appartement avec ses dépendances éventuelles sur une parcelle et une disposition. Prix global compté une seule fois, divisé par la surface de l’appartement. Ventes mixtes et ambiguës exclues. Médiane dès 50 ventes.'
+        : theme?.note,
     url:
       source.url ??
       'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees',
@@ -411,7 +435,9 @@ export function generate(
         : 'En ' + year + ' • '
   const explanation = theme
     ? note
-    : `${note} Estimation sur les ventes simples de ${year}, hors frais et travaux, sans garantie d’offre. Avec les dépendances, le classement peut changer.`
+    : apartment
+      ? `${note} Le prix comprend les dépendances éventuelles. Estimation sur les ventes de ${year}, hors frais et travaux, sans garantie d’offre.`
+      : `${note} Estimation sur les ventes simples de ${year}, hors frais et travaux, sans garantie d’offre. Avec les dépendances, le classement peut changer.`
   const range =
     id === 'niveau'
       ? `De ${here(b)} à ${here(a)}${gap >= 10000 ? ', les écarts sont considérables.' : '.'}`
@@ -585,7 +611,7 @@ export function weekOf(now) {
 const groups = [
   ['appartement', 'maison', 'prix', 'credit', 'evolution', 'loyer'],
   ['salaires', 'pensions', 'niveau', 'decile'],
-  ['impot', 'pauvrete', 'communes'],
+  ['impot', 'pauvrete', 'communes', 'owners'],
 ]
 export function suggestions(
   history,

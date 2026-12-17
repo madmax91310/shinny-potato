@@ -102,7 +102,7 @@ export function attribution(key, source, reference, id) {
   if (key === 'loyer' && source.surface !== 52) return ''
   if (
     key === 'evolution' &&
-    (source.method !== 'appartement-annexes-v1' ||
+    (source.method !== 'appartement-annexes-v2' ||
       [year, year - 5].some(
         (y) => source.series?.[y]?.method !== source.method,
       ))
@@ -121,7 +121,7 @@ export function attribution(key, source, reference, id) {
   }
   const secondary = key === 'loyer' ? source.weight : source.series?.[year - 5]
   if (
-    ['loyer', 'decile', 'evolution'].includes(key) &&
+    ['owners', 'loyer', 'decile', 'evolution'].includes(key) &&
     !/^[a-f0-9]{64}$/.test(source.fileHash)
   )
     return ''
@@ -168,7 +168,7 @@ export function attribution(key, source, reference, id) {
         )
       )
         return ''
-      if (id !== 'credit')
+      if (id === 'evolution')
         entries.push(
           'DVF ' +
             secondary.year +
@@ -179,7 +179,17 @@ export function attribution(key, source, reference, id) {
         )
     }
   }
-  if (['owners', 'credit', 'decile', 'loyer', 'evolution'].includes(id))
+  if (
+    [
+      'appartement',
+      'prix',
+      'owners',
+      'credit',
+      'decile',
+      'loyer',
+      'evolution',
+    ].includes(id)
+  )
     entries.push(
       id === 'credit'
         ? 'Simulation Épargnant Libre, taux conventionnel'

@@ -325,6 +325,16 @@ def check(old, new):
         raise ValueError("Périmètre modifié")
     for code, ref in old["data"].items():
         row = new["data"][code]
+        if "_T" in ref:
+            from france_owners import valid_status
+
+            if (
+                not valid_status(row)
+                or abs(row["_T"] / ref["_T"] - 1) > 0.1
+                or abs(row["100"] / ref["100"] - 1) > 0.15
+            ):
+                raise ValueError("Statuts RP " + code)
+            continue
         if "annual" in ref:
             if (
                 not 0 < row["median"] <= row["annual"]
@@ -393,6 +403,11 @@ def check(old, new):
 
 
 def latest(source, prev=None):
+    if source == "owners":
+        from france_extra import product, RP
+        from france_owners import owners
+
+        return dict(owners(*product(RP)), rules=RULES)
     if source in ("decile", "loyer", "evolution"):
         import france_extra as extra
 

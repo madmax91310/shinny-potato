@@ -32,6 +32,45 @@ def atomic(path, data):
     os.replace(f.name, path)
 
 
+def verify_bundle(folder):
+    """Refuser une synchronisation interrompue, même si les fichiers existent."""
+    import france_extra as extra
+
+    status = json.loads((folder / "status.json").read_text())
+    rows = {}
+    for key in policy["months"]:
+        item = json.loads((folder / (key + ".json")).read_text())
+        record = status[key]
+        if (
+            item["sha256"] != record["sha256"]
+            or item["rules"] != fc.RULES
+            or not date.fromisoformat(item["published"])
+            <= date.fromisoformat(item["fetched"])
+            <= date.fromisoformat(record["checked"])
+            <= date.today()
+        ):
+            raise ValueError("État incohérent " + key)
+        if key in ("owners", "loyer", "evolution", "decile"):
+            obj = {
+                k: v
+                for k, v in item.items()
+                if k not in ("fetched", "fileHash", "sha256", "rules")
+            }
+            if (
+                extra.seal(dict(obj, sha256=item["fileHash"]))["sha256"]
+                != item["sha256"]
+            ):
+                raise ValueError("Empreinte invalide " + key)
+        rows[key] = item
+    history = rows["evolution"]
+    if (
+        extra.changes(history["series"], history["year"])["data"] != history["data"]
+        or rows["loyer"]["surface"] != 52
+        or rows["loyer"]["weight"]["sha256"] != rows["owners"]["fileHash"]
+    ):
+        raise ValueError("Dépendances incompatibles")
+
+
 def sync(folder, today, force=False, fetch=fc.latest):
     folder.mkdir(exist_ok=True, parents=True)
     state = folder / "status.json"
@@ -40,16 +79,23 @@ def sync(folder, today, force=False, fetch=fc.latest):
     import france_extra
 
     france_extra.catalog.cache_clear()
+    france_extra.product.cache_clear()
+    prior = {}
+    pair = ("loyer", "owners")
+    from france_history import METHOD
+
     for source in policy["months"]:
         file = folder / (source + ".json")
         prev = json.loads((file if file.exists() else fc.ROOT / file.name).read_text())
         # Remplacer uniquement les anciens formats connus par le socle compatible.
         if (source == "loyer" and "surface" not in prev) or (
-            source == "evolution" and "method" not in prev
+            source == "evolution" and prev.get("method") != METHOD
         ):
             prev = json.loads((fc.ROOT / file.name).read_text())
             atomic(file, prev)
             status.pop(source, None)
+        if source in pair:
+            prior[source] = prev
         if not file.exists():
             atomic(file, prev)
         status.setdefault(source, dict(checked=prev["fetched"], sha256=prev["sha256"]))
@@ -64,7 +110,7 @@ def sync(folder, today, force=False, fetch=fc.latest):
             continue
         try:
             candidate = fetch(source, prev) if fetch is fc.latest else fetch(source)
-            if source in ("decile", "loyer", "evolution"):
+            if source in ("decile", "loyer", "evolution", "owners"):
                 if (
                     not candidate.get("url")
                     or not candidate.get("fileHash")
@@ -133,6 +179,23 @@ def sync(folder, today, force=False, fetch=fc.latest):
                 str(exc)[:180],
                 file=sys.stderr,
             )
+    # Aucun commit de synchronisation avant réconciliation du ZIP RP commun.
+    rent, owners = [json.loads((folder / (k + ".json")).read_text()) for k in pair]
+    if rent["weight"]["sha256"] != owners["fileHash"]:
+        for k in pair:
+            old = prior[k]
+            if prior["loyer"]["weight"]["sha256"] != prior["owners"]["fileHash"]:
+                old = json.loads((fc.ROOT / (k + ".json")).read_text())
+            atomic(folder / (k + ".json"), old)
+            status[k] = dict(
+                checked=old["fetched"],
+                sha256=old["sha256"],
+                error="Révisions RP incompatibles",
+                attempt=today.isoformat(),
+            )
+            if k not in errors:
+                errors.append(k)
+    france_extra.product.cache_clear()
     atomic(state, status)
     return errors
 

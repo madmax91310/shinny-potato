@@ -1,8 +1,17 @@
-"""Proposition isolée, sans appel depuis la collecte planifiée."""
+"""Recensement partagé avec les poids de la carte des loyers."""
 
 import json, sys
 from pathlib import Path
 from france_extra import RP, product, records, seal, digest
+
+
+def valid_status(row):
+    return (
+        set(row) == {"100", "211", "212_222", "221", "300", "_T"}
+        and all(0 <= n < 10000000 for n in row.values())
+        and 0 < row["100"] < row["_T"]
+        and abs(sum(row.values()) - 2 * row["_T"]) <= 0.01
+    )
 
 
 def owners(blob, meta):
@@ -35,10 +44,7 @@ def owners(blob, meta):
     if len(data) != 100 or "976" in data:
         raise ValueError("Périmètre")
     for row in data.values():
-        if (
-            not 0 < row["100"] < row["_T"]
-            or abs(sum(row.values()) - 2 * row["_T"]) > 0.01
-        ):
+        if not valid_status(row):
             raise ValueError("Dénominateur")
     return seal(dict(**meta, data=data))
 

@@ -35,7 +35,10 @@ class TestFrance(unittest.TestCase):
         for rows, expected in [
             ([app], 3000),
             ([app, dep], 3000),
-            ([app, app], "doublon"),
+            ([app, dep, dep], 3000),
+            ([app, dep, (*dep[:-1], b"parking")], 3000),
+            ([app, changed(8, b"autre")], "parcelles"),
+            ([app, app], "appartementRepete"),
             ([app, changed(14, b"b")], "bloc"),
             ([app, changed(7, b"2")], "dispositions"),
             ([app, changed(11, b"2")], "parcelles"),
@@ -45,6 +48,114 @@ class TestFrance(unittest.TestCase):
             ([changed(12, b"10")], "terrainVolume"),
         ]:
             self.assertEqual(classify(rows, Counter()), expected)
+
+    def test_file_boundaries(self):
+        import io, zipfile
+        from france_history import historic, KEYS
+
+        header = KEYS + [
+            "Identifiant de document",
+            "Reference document",
+            "Identifiant local",
+            "1er lot",
+        ]
+
+        def sale(month, parcel="1", lot="A", kind="Appartement", disp="1"):
+            return [
+                f"01/{month:02}/2025",
+                "100000,00",
+                "91",
+                "Vente",
+                "1",
+                kind,
+                "40",
+                disp,
+                "001",
+                "",
+                "AA",
+                parcel,
+                "",
+                "",
+                "",
+                "",
+                "",
+                lot,
+            ]
+
+        def batch(rows):
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, "w") as archive:
+                archive.writestr(
+                    "dvf.txt",
+                    "\n".join("|".join(row) for row in [header, *rows]) + "\n",
+                )
+            audit = {}
+            result = historic(stream.getvalue(), 2025, ["91"], audit)
+            return result["91"]["n"], audit["91"]
+
+        annual = [sale(i) for i in range(1, 13)]
+        self.assertEqual(batch(annual)[0], 12)
+        self.assertEqual(batch(annual)[0], 12)
+        # Collision même commune, date et montant, parcelles différentes.
+        for last, reason in [
+            (sale(12, "2"), "parcelles"),
+            (sale(12, lot="B"), "bloc"),
+            (sale(12, disp="2"), "dispositions"),
+            (sale(12), "appartementRepete"),
+        ]:
+            n, stats = batch(annual + [last])
+            self.assertEqual((n, stats[reason]), (11, 1))
+        n, stats = batch(annual + [sale(12, kind="Dépendance")] * 2)
+        self.assertEqual((n, stats["dontDependancesRepetees"]), (12, 1))
+        with self.assertRaises(ValueError):
+            batch(annual[1:])
+        annual[0][-2] = "identifiant"
+        with self.assertRaises(ValueError):
+            batch(annual)
+
+    def test_rp_and_history(self):
+        import france_extra as e
+        from france_owners import valid_status
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from check_france_cartes import sync
+        from contextlib import redirect_stdout, redirect_stderr
+        import io
+
+        def get(k):
+            return json.loads((fc.ROOT / (k + ".json")).read_text())
+
+        o = get("owners")
+        self.assertEqual(set(o["data"]), set(get("loyer")["data"]))
+        self.assertTrue(all(valid_status(r) for r in o["data"].values()))
+        self.assertFalse(valid_status({"100": 60, "211": 40, "_T": 100}))
+        h = get("evolution")
+        with patch.object(
+            e,
+            "download",
+            return_value=json.dumps(
+                {"license": "lov2", "resources": [{"url": h["url"]}]}
+            ),
+        ):
+            with self.assertRaisesRegex(ValueError, "Archive manquante"):
+                e.evolution(h, fc.CODES)
+        today = date.fromisoformat(o["fetched"])
+
+        def changed(k):
+            item = get(k)
+            item["fetched"] = today.isoformat()
+            if k == "owners":
+                item.update(fileHash="e" * 64, sha256="b" * 64)
+            return item
+
+        with TemporaryDirectory() as tmp, redirect_stdout(
+            io.StringIO()
+        ), redirect_stderr(io.StringIO()):
+            folder = Path(tmp)
+            self.assertEqual(
+                set(sync(folder, today, True, changed)), {"owners", "loyer"}
+            )
+            self.assertEqual(json.loads((folder / "owners.json").read_text()), o)
 
     def test_reference(self):
         import france_extra as e

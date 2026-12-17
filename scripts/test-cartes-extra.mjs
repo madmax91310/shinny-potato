@@ -20,8 +20,8 @@ let balance = loan.capital
 for (let n = 0; n < 300; n++)
   balance = balance * (1 + 0.035 / 12) - (700 - (loan.capital * 0.002) / 12)
 assert(Math.abs(balance) < 1e-6)
-const cards = ['decile', 'loyer', 'credit', 'evolution']
-assert.deepEqual(Object.keys(topics).slice(-4), cards)
+const cards = ['decile', 'loyer', 'credit', 'evolution', 'owners']
+assert.deepEqual(Object.keys(topics).slice(-5), cards)
 for (const id of cards) {
   const card = make(id)
   const expected = []
@@ -32,6 +32,15 @@ for (const id of cards) {
       a = sources.evolution.series[card.year].data[c],
       h = sources.evolution.series
     let value
+    if (id === 'owners' && sources.owners.data[c]) {
+      const r = sources.owners.data[c]
+      const total = ['100', '211', '212_222', '221', '300'].reduce(
+        (t, k) => t + r[k],
+        0,
+      )
+      assert(Math.abs(total - r._T) < 0.01)
+      value = (100 * r['100']) / r._T
+    }
     if (id === 'decile' && d) {
       assert(d.annual >= d.median)
       value = d.annual / 12
@@ -155,3 +164,47 @@ for (const row of Object.values(slightDrop.evolution.data))
 const rounded = make('evolution', slightDrop)
 assert(rounded.rows.every((r) => r.raw == null || Object.is(r.value, 0)))
 assert(rounded.tweet.includes('0 %') && !rounded.tweet.includes('-0 %'))
+
+const oldBundle = structuredClone(sources)
+delete oldBundle.owners
+oldBundle.evolution.method = 'appartement-annexes-v1'
+oldBundle.evolution.sha256 = '9'.repeat(64)
+remote = oldBundle
+globalThis.fetch = async (url) => ({
+  ok: true,
+  json: async () =>
+    url.endsWith('status.json')
+      ? Object.fromEntries(
+          Object.entries(remote).map(([k, v]) => [
+            k,
+            { sha256: v.sha256, checked: v.fetched },
+          ]),
+        )
+      : remote[url.split('/').pop().split('.')[0]],
+})
+const safeBundle = await refresh(now)
+assert(safeBundle.owners.warning && safeBundle.evolution.warning)
+for (const id of ['appartement', 'prix', 'credit', 'evolution'])
+  assert.equal(make(id, safeBundle).tweet, make(id).tweet)
+remote = structuredClone(sources)
+remote.owners.fileHash = '3'.repeat(64)
+remote.owners.sha256 = '4'.repeat(64)
+assert((await refresh(now)).loyer.warning)
+remote = sources
+assert(!(await refresh(now)).loyer.warning)
+for (const r of make('appartement').rows) {
+  const c = r.code
+  const median =
+    sources.evolution.series[sources.evolution.year].data[c]?.median
+  if (median) {
+    assert.equal(r.raw, 200000 / median)
+    assert.equal(
+      make('prix').rows.find((x) => x.code === c).raw,
+      (median * 60) / 1000,
+    )
+    assert.equal(
+      make('credit').rows.find((x) => x.code === c).raw,
+      loan.capital / median,
+    )
+  }
+}

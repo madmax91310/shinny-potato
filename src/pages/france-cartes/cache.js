@@ -64,6 +64,11 @@ export function validate(key, source, record, now) {
         if (!Number.isFinite(r[k]) || r[k] < 0)
           throw Error('Indicateur invalide')
       if (
+        (key === 'owners' &&
+          (!(r._T > r['100'] && r['100'] > 0) ||
+            Math.abs(
+              r['100'] + r['211'] + r['212_222'] + r['221'] + r['300'] - r._T,
+            ) > 0.01)) ||
         (key === 'decile' &&
           (!(r.median > 0) || r.annual < r.median || r.annual > 250000)) ||
         (key === 'loyer' &&
@@ -113,7 +118,8 @@ async function get(name) {
 }
 export async function refresh(now) {
   const records = await get('status').catch(() => ({}))
-  return Object.fromEntries(
+  const local = {}
+  const result = Object.fromEntries(
     await Promise.all(
       Object.entries(sources).map(async ([key, base]) => {
         const storageKey = 'france-cartes:source:' + key
@@ -126,6 +132,7 @@ export async function refresh(now) {
           /* La version intégrée reste disponible. */
         }
         try {
+          local[key] = best
           const record = records[key]
           if (!record || record.checked < (best.checked ?? best.fetched))
             throw Error('Manquant')
@@ -138,11 +145,6 @@ export async function refresh(now) {
           )
             throw Error('Régression de millésime')
           best = validate(key, source, record, now)
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(best))
-          } catch {
-            /* stockage facultatif */
-          }
         } catch {
           best = {
             ...best,
@@ -153,4 +155,27 @@ export async function refresh(now) {
       }),
     ),
   )
+
+  if (result.loyer.weight.sha256 !== result.owners.fileHash) {
+    const previous =
+      local.loyer.weight.sha256 === local.owners.fileHash ? local : sources
+    for (const key of ['loyer', 'owners'])
+      result[key] = {
+        ...previous[key],
+        warning:
+          'Révisions du recensement incompatibles. Version locale conservée.',
+      }
+  }
+  for (const [key, value] of Object.entries(result)) {
+    try {
+      if (value.checked)
+        localStorage.setItem(
+          'france-cartes:source:' + key,
+          JSON.stringify(value),
+        )
+    } catch {
+      /* stockage facultatif */
+    }
+  }
+  return result
 }
