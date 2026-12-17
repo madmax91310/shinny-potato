@@ -1,3 +1,4 @@
+import { producers, attribution, composeTweet } from './credits.js'
 import ircom from './ircom.json' with { type: 'json' }
 import filo from './filosofi.json' with { type: 'json' }
 import geo from './geo.json' with { type: 'json' }
@@ -18,7 +19,11 @@ export const topics = {
 }
 // Agrégat publié par l’Insee, jamais calculé sur les médianes départementales.
 const national = {
-  2023: { annual: 25840, url: 'https://www.insee.fr/fr/statistiques/8984748' },
+  2023: {
+    annual: 25840,
+    published: '2026-05-05',
+    url: 'https://www.insee.fr/fr/statistiques/8984748',
+  },
 }
 const rules = policy.franceCartes
 export const fmt = (n) => n.toLocaleString('fr-FR').replaceAll('\u202f', ' ')
@@ -116,7 +121,7 @@ export function generate(
         : theme
           ? 'insee'
           : 'dvf',
-    source = datasets[sourceKey]
+    source = datasets[sourceKey] ?? { data: {} }
   const { year, fetched } = source
   const expires = Math.min(
     Date.parse(source.checked ?? fetched) + rules.checkDays * 86400000,
@@ -176,13 +181,7 @@ export function generate(
         : count < rules.minimumDepartments
           ? 'Couverture insuffisante pour un classement national.'
           : ''
-  const producer = theme?.tax
-    ? 'DGFiP, IRCOM'
-    : social
-      ? 'Insee, Filosofi'
-      : theme
-        ? 'Insee, recensement'
-        : 'DGFiP, DVF via data.gouv.fr'
+  const producer = producers[sourceKey]
   const short = rows.filter((r) => r.info && r.raw === null).map((r) => r.code)
   const coverage = theme?.tax
     ? count + ' départements sur 101.'
@@ -216,22 +215,7 @@ export function generate(
     high.every((r) => r.code.length === 2 || r.code === '974')
       ? national[year]
       : undefined
-  const credits = [
-    (social ? 'Insee, Filosofi (Insee, DGFiP, Cnaf, Cnav, CCMSA)' : producer) +
-      ' • ' +
-      year +
-      ' • mise à jour du ' +
-      source.published +
-      ' • Licence Ouverte 2.0',
-    source.url,
-    reference &&
-      'Médiane agrégée • Insee, Filosofi ' + year + ' • ' + reference.url,
-    'Fond dérivé des contours administratifs 2025, IGN / data.gouv.fr • https://www.data.gouv.fr/datasets/contours-administratifs',
-    'Fond sous ODbL 1.0 • https://opendatacommons.org/licenses/odbl/1-0/',
-    'Données du fond • https://raw.githubusercontent.com/madmax91310/shinny-potato/master/src/pages/france-cartes/geo.json',
-  ]
-    .filter(Boolean)
-    .join('\n')
+  const credits = attribution(sourceKey, source, reference)
   const base = {
     reference,
     credits,
@@ -243,7 +227,11 @@ export function generate(
     published: source.published,
     count,
     expires,
-    error,
+    error: credits
+      ? error
+      : 'Attribution incomplète pour ' +
+        topics[id] +
+        '. Vérifiez la source et sa date de mise à jour. Export suspendu.',
     title,
     subtitle,
     producer,
@@ -260,7 +248,7 @@ export function generate(
       source.url ??
       'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees',
   }
-  if (error) return { ...base, tweet: '' }
+  if (base.error) return { ...base, tweet: '' }
   // La carte conserve ses unités compactes. Le texte utilise les euros de Filosofi.
   const value = (r) => (id === 'niveau' ? r.info.MED_SL : r.value)
   const textUnit = id === 'niveau' ? '€' : unit
@@ -424,7 +412,8 @@ export function generate(
     }
   }
   paragraphs.push(comparison, '💡 ' + explanation, ending)
-  return { ...base, tweet: paragraphs.filter(Boolean).join('\n\n') }
+  const body = paragraphs.filter(Boolean).join('\n\n')
+  return { ...base, body, tweet: composeTweet(body, credits) }
 }
 function place(r) {
   if (['75', '976'].includes(r.code)) return 'à ' + r.name

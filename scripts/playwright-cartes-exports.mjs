@@ -100,13 +100,7 @@ for (const engine of [chromium, webkit]) {
       await page.locator('.fc input[type=number]').fill('200000')
       for (const id of Object.keys(topics)) {
         await choose(select.first(), id)
-        if (engine === chromium) {
-          await btn('Copier les crédits').click()
-          assert.equal(
-            await page.evaluate(() => navigator.clipboard.readText()),
-            generate(id, 200000).credits,
-          )
-        }
+        assert.equal(await btn('Copier les crédits').count(), 0)
         for (const palette of Object.keys(palettes)) {
           await btn(palette).click()
           await view('Aperçu')
@@ -175,6 +169,22 @@ for (const engine of [chromium, webkit]) {
             await writeFile(out + '/' + id + palette + '.png', png)
           if (out && id === 'niveau' && palette === 'Atlas')
             await page.screenshot({ path: out + '/' + name + width + '.png' })
+          await tab('Texte')
+          assert.equal(await field.inputValue(), current.tweet)
+          assert(
+            await field.evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+          )
+          assert.equal(
+            (await download('Télécharger le texte')).toString(),
+            current.tweet,
+          )
+          if (engine === chromium) {
+            await btn('Copier le tweet').click()
+            assert.equal(
+              await page.evaluate(() => navigator.clipboard.readText()),
+              current.tweet,
+            )
+          }
           await view('Réglages')
         }
         for (const angle of Object.keys(angles)) {

@@ -1,3 +1,4 @@
+import { mapSource, composeTweet } from './credits.js'
 import ChoicePicker from '../../design-system/ChoicePicker'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { useEffect, useMemo, useState } from 'react'
@@ -95,7 +96,17 @@ export default function App() {
     model.revision,
   ].join('/')
   const edit = (value) => setDrafts({ ...drafts, [draftKey]: value })
-  const tweet = drafts[draftKey] ?? model.tweet
+  const tweet = composeTweet(drafts[draftKey] ?? model.body, model.credits)
+  function editTweet(value) {
+    // Seul le corps est modifiable. Recomposer aussi après un collage intégral.
+    const marker = value.indexOf('\n\n📊 ')
+    if (marker >= 0) edit(value.slice(0, marker))
+    else if (
+      !value.includes(mapSource.license) &&
+      !value.includes(mapSource.derived)
+    )
+      edit(value)
+  }
   const row = model.rows.find((r) => r.code === dept)
   const week = weekOf(now)
   const renewal =
@@ -348,16 +359,8 @@ export default function App() {
             )}
             <p>{model.coverage}</p>
             <p>
-              Pour diffuser le PNG, joignez les crédits dans une légende
-              visible. Ils ne figurent ni sur la carte ni dans le tweet.
+              Les crédits sont inclus dans le tweet. Gardez-les avec le PNG.
             </p>
-            <Button
-              disabled={locked}
-              variant="secondary"
-              onClick={() => copy(model.credits)}
-            >
-              Copier les crédits
-            </Button>
             <details>
               <summary>Méthode et sources</summary>
               <p>
@@ -382,27 +385,23 @@ export default function App() {
               <a href={model.url}>
                 {model.producer} • {model.year}
               </a>
-              <p>Statistiques sous Licence Ouverte 2.0.</p>
+              <p>
+                Statistiques sous Licence Ouverte {model.tax ? '1.0' : '2.0'}.
+              </p>
               {model.reference && (
                 <p>
                   <a href={model.reference.url}>
                     Insee • Médiane de France métropolitaine et de La Réunion en{' '}
-                    {model.year}
+                    {model.year} • publication du {model.reference.published}
                   </a>
                 </p>
               )}
               <p>
-                <a href="https://www.data.gouv.fr/datasets/contours-administratifs">
-                  Contours 2025 • IGN et data.gouv.fr
+                <a href={mapSource.url}>
+                  Contours {mapSource.year} • IGN et DINUM (data.gouv.fr)
                 </a>{' '}
-                •{' '}
-                <a href="https://opendatacommons.org/licenses/odbl/1-0/">
-                  ODbL 1.0
-                </a>{' '}
-                •{' '}
-                <a href="https://raw.githubusercontent.com/madmax91310/shinny-potato/master/src/pages/france-cartes/geo.json">
-                  Fond dérivé (JSON)
-                </a>
+                • <a href={mapSource.license}>ODbL 1.0</a> •{' '}
+                <a href={mapSource.derived}>Fond dérivé (JSON)</a>
               </p>
             </details>
             <p>
@@ -471,7 +470,7 @@ export default function App() {
                 )}
                 <textarea
                   value={tweet}
-                  onChange={(e) => edit(e.target.value)}
+                  onChange={(e) => editTweet(e.target.value)}
                   rows={20}
                 />
               </label>

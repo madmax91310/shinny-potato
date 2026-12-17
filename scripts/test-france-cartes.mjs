@@ -1,3 +1,7 @@
+import {
+  attribution,
+  composeTweet,
+} from '../src/pages/france-cartes/credits.js'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {
@@ -52,10 +56,15 @@ for (const id of Object.keys(topics)) {
   assert(m.description.length <= 1000)
   assert(
     m.credits.includes(m.producer) &&
-      !m.tweet.includes(m.producer) &&
+      !m.body.includes(m.producer) &&
       !/[[\]]|undefined|NaN/.test(m.tweet),
     id,
   )
+  assert.equal(m.tweet, m.body + '\n\n' + m.credits)
+  assert.equal(m.tweet.split('📊 ').length, 2)
+  assert.equal(m.credits.split('\n').length, 1)
+  assert(m.credits.includes(m.published.split('-').reverse().join('/')))
+  assert.equal(m.credits.match(/https:\/\/[^ ]+/g).length, 3)
   assert.equal(generate(id, 200000, m.expires).tweet, '')
   if (!m.method)
     for (const c of ['57', '67', '68', '976'])
@@ -102,7 +111,7 @@ if (
   '6d7fff2db2be0fe499ae18426c807e82ab458bf21941d627dd64e427816254b0'
 ) {
   assert.equal(
-    level().tweet,
+    level().body,
     readFileSync(
       new URL('./fixtures/france-cartes/niveau-2023.txt', import.meta.url),
       'utf8',
@@ -143,3 +152,43 @@ assert.equal(revised.rows.find((r) => r.code === '92').value, 35)
 assert(revised.tweet.includes(String(input.filosofi.year)))
 records['75'].MED_SL = 35126
 assert.match(level().tweet, /16 125 € de différence par an/)
+
+assert(!level().credits.includes('médiane nationale'))
+assert(level().credits.includes('Filosofi ' + input.filosofi.year))
+const original = generate('niveau', 200000, now)
+if (original.reference) {
+  assert.equal(original.credits.split('Filosofi').length, 2)
+  assert(
+    original.credits.includes(
+      original.reference.published.split('-').reverse().join('/'),
+    ),
+  )
+  assert.equal(
+    attribution('filosofi', sources.filosofi, {
+      ...original.reference,
+      published: sources.filosofi.published,
+    }),
+    attribution('filosofi', sources.filosofi),
+  )
+  assert.equal(
+    attribution('filosofi', sources.filosofi, {
+      ...original.reference,
+      published: null,
+    }),
+    '',
+  )
+}
+for (const change of [
+  { published: null },
+  { published: '2026-02-31' },
+  { url: dvf.url },
+  { year: undefined },
+  { sha256: '' },
+]) {
+  const datasets = { ...sources, filosofi: { ...sources.filosofi, ...change } }
+  const card = (id) => generate(id, 200000, now, 'classement', '75', datasets)
+  assert.match(card('niveau').error, /Attribution incomplète/)
+  assert.equal(card('niveau').tweet, '')
+  assert(card('appartement').tweet)
+}
+assert.equal(composeTweet('Brouillon', ''), '')
