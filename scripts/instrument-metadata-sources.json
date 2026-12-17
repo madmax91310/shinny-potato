@@ -559,7 +559,7 @@
           "excerpt": "LU0328475792 | Borsa Italiana | XSX6 IM | EUR | XSX6.MI",
           "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
           "checkedAt": "2026-12-17",
-          "sha256": "a21a61e02b4ac41a931b1aba8fe342cac37da91c72f0c9ee898e1b101d7a1cfa",
+          "sha256": "2c77cfa7c922b0bdfdbfb095779c0b378b82f47a9339989cea6e9b46c3ff0e79",
           "evidenceId": "LU0328475792-ETFP-XSX6-EUR"
         },
         {
@@ -571,7 +571,7 @@
           "excerpt": "LU0328475792 | XETRA | XSX6 GY | EUR | XSX6.DE",
           "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
           "checkedAt": "2026-12-17",
-          "sha256": "a21a61e02b4ac41a931b1aba8fe342cac37da91c72f0c9ee898e1b101d7a1cfa",
+          "sha256": "2c77cfa7c922b0bdfdbfb095779c0b378b82f47a9339989cea6e9b46c3ff0e79",
           "evidenceId": "LU0328475792-XETR-XSX6-EUR"
         },
         {
@@ -583,23 +583,22 @@
           "excerpt": "LU0328475792 | London Stock Exchange | XSX6 LN | GBX | XSX6.L",
           "sourceUrl": "https://etf.deutsche-am.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
           "checkedAt": "2026-12-17",
-          "sha256": "a21a61e02b4ac41a931b1aba8fe342cac37da91c72f0c9ee898e1b101d7a1cfa",
+          "sha256": "2c77cfa7c922b0bdfdbfb095779c0b378b82f47a9339989cea6e9b46c3ff0e79",
           "evidenceId": "LU0328475792-XLON-XSX6-GBX"
         }
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/LU0328475792/pdpMetaTagsTealium",
+        "sourceUrl": "https://www.quantalys.com/Fonds/418698",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/LU0328475792/pdpMetaTagsTealium",
-        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/LU0328475792/pdpMetaTagsTealium",
+        "https://www.quantalys.com/Fonds/418698",
         "https://www.justetf.com/fr/etf-profile.html?isin=LU0328475792",
         "https://etf.dws.com/api/pdp/fr-fr/etf/LU0328475792/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-stoxx-europe-600-uci-LU0328475792-XSX6-EUR-ETFP/seance",
-        "https://www.quantalys.com/Fonds/418698"
+        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-stoxx-europe-600-uci-LU0328475792-XSX6-EUR-ETFP/seance"
       ]
     },
     {
@@ -1064,10 +1063,10 @@
           "exchange": "Borsa Italiana",
           "currency": "EUR",
           "symbol": "FWRA.MI",
-          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T15:53:52\", \"inav\": 8.176976, \"listingBloombergTicker\": \"FWRA IM\", \"listingBloombergTickerInav\": \"FWRAINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRAEUiv.P\", \"listingRic\": \"FWRA.MI\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T16:02:52\", \"inav\": 8.174401, \"listingBloombergTicker\": \"FWRA IM\", \"listingBloombergTickerInav\": \"FWRAINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRAEUiv.P\", \"listingRic\": \"FWRA.MI\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000716YHJ7?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "ddb13cbfaa5cb4924706b94289dc4a8b67c12ebf69f65e9be151caddb25c616d",
+          "sha256": "798986fcffa4d9a0dd99ddfa8f4ce9770b171c4f91bbeed3710f04e48fe667bc",
           "evidenceId": "IE000716YHJ7-ETFP-FWRA-EUR"
         },
         {
@@ -1076,10 +1075,10 @@
           "exchange": "Xetra",
           "currency": "EUR",
           "symbol": "FWIA.DE",
-          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T15:53:52\", \"inav\": 8.176976, \"listingBloombergTicker\": \"FWIA GY\", \"listingBloombergTickerInav\": \"FWRAINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"FWIA\", \"listingReutersInav\": \"FWRAEUiv.P\", \"listingRic\": \"FWIA.DE\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T16:02:52\", \"inav\": 8.174401, \"listingBloombergTicker\": \"FWIA GY\", \"listingBloombergTickerInav\": \"FWRAINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"FWIA\", \"listingReutersInav\": \"FWRAEUiv.P\", \"listingRic\": \"FWIA.DE\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000716YHJ7?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "ddb13cbfaa5cb4924706b94289dc4a8b67c12ebf69f65e9be151caddb25c616d",
+          "sha256": "798986fcffa4d9a0dd99ddfa8f4ce9770b171c4f91bbeed3710f04e48fe667bc",
           "evidenceId": "IE000716YHJ7-XETR-FWIA-EUR"
         },
         {
@@ -1088,10 +1087,10 @@
           "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "FWRA.L",
-          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T15:53:52\", \"inav\": 8.749364, \"listingBloombergTicker\": \"FWRA LN\", \"listingBloombergTickerInav\": \"FWRAIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRAUSiv.P\", \"listingRic\": \"FWRA.L\", \"listingSedol\": \"BMZLPZ1\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T16:02:52\", \"inav\": 8.747344, \"listingBloombergTicker\": \"FWRA LN\", \"listingBloombergTickerInav\": \"FWRAIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRAUSiv.P\", \"listingRic\": \"FWRA.L\", \"listingSedol\": \"BMZLPZ1\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000716YHJ7?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "ddb13cbfaa5cb4924706b94289dc4a8b67c12ebf69f65e9be151caddb25c616d",
+          "sha256": "798986fcffa4d9a0dd99ddfa8f4ce9770b171c4f91bbeed3710f04e48fe667bc",
           "evidenceId": "IE000716YHJ7-XLON-FWRA-USD"
         },
         {
@@ -1100,10 +1099,10 @@
           "exchange": "London Stock Exchange",
           "currency": "GBX",
           "symbol": "FWRG.L",
-          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T15:53:52\", \"inav\": 6.862758, \"listingBloombergTicker\": \"FWRG LN\", \"listingBloombergTickerInav\": \"FWRAINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FWRG\", \"listingReutersInav\": \"FWRAGBiv.P\", \"listingRic\": \"FWRG.L\", \"listingSedol\": \"BMZLQ03\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T16:02:52\", \"inav\": 6.859909, \"listingBloombergTicker\": \"FWRG LN\", \"listingBloombergTickerInav\": \"FWRAINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FWRG\", \"listingReutersInav\": \"FWRAGBiv.P\", \"listingRic\": \"FWRG.L\", \"listingSedol\": \"BMZLQ03\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000716YHJ7?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "ddb13cbfaa5cb4924706b94289dc4a8b67c12ebf69f65e9be151caddb25c616d",
+          "sha256": "798986fcffa4d9a0dd99ddfa8f4ce9770b171c4f91bbeed3710f04e48fe667bc",
           "evidenceId": "IE000716YHJ7-XLON-FWRG-GBX"
         },
         {
@@ -1112,10 +1111,10 @@
           "exchange": "SIX Swiss Exchange",
           "currency": "CHF",
           "symbol": "FWRA.S",
-          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T15:53:52\", \"inav\": 7.604836, \"listingBloombergTicker\": \"FWRA SW\", \"listingBloombergTickerInav\": \"FWRAINC\", \"listingCurrency\": \"CHF\", \"listingExchangeName\": \"SIX Swiss Exchange\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRACHiv.P\", \"listingRic\": \"FWRA.S\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000716YHJ7 | {\"effectiveDate\": \"2026-12-17T16:02:52\", \"inav\": 7.601759, \"listingBloombergTicker\": \"FWRA SW\", \"listingBloombergTickerInav\": \"FWRAINC\", \"listingCurrency\": \"CHF\", \"listingExchangeName\": \"SIX Swiss Exchange\", \"listingExchangeTicker\": \"FWRA\", \"listingReutersInav\": \"FWRACHiv.P\", \"listingRic\": \"FWRA.S\", \"listingValor\": \"125615212\", \"listingWKN\": \"A3D7QX\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000716YHJ7?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "ddb13cbfaa5cb4924706b94289dc4a8b67c12ebf69f65e9be151caddb25c616d",
+          "sha256": "798986fcffa4d9a0dd99ddfa8f4ce9770b171c4f91bbeed3710f04e48fe667bc",
           "evidenceId": "IE000716YHJ7-XSWX-FWRA-CHF"
         }
       ],
@@ -1142,10 +1141,10 @@
           "exchange": "Xetra",
           "currency": "EUR",
           "symbol": "FTWD.DE",
-          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T15:53:51\", \"inav\": 7.765085, \"listingBloombergTicker\": \"FTWD GY\", \"listingBloombergTickerInav\": \"FTWDINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"FTWD\", \"listingReutersInav\": \"FTWDEUiv.P\", \"listingRic\": \"FTWD.DE\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T16:02:51\", \"inav\": 7.762364, \"listingBloombergTicker\": \"FTWD GY\", \"listingBloombergTickerInav\": \"FTWDINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"FTWD\", \"listingReutersInav\": \"FTWDEUiv.P\", \"listingRic\": \"FTWD.DE\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE0000QLH0G6?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "f4a9c60452363d7ee16873e499923a67f382943605491eff44c3e1abf396bcef",
+          "sha256": "bf96ab1342ba57d92690f5c41be963406612586cd7d054f96564700c6641cfcd",
           "evidenceId": "IE0000QLH0G6-XETR-FTWD-EUR"
         },
         {
@@ -1154,10 +1153,10 @@
           "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "FTWD.L",
-          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T15:53:51\", \"inav\": 8.308524, \"listingBloombergTicker\": \"FTWD LN\", \"listingBloombergTickerInav\": \"FTWDIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FTWD\", \"listingReutersInav\": \"FTWDUSiv.P\", \"listingRic\": \"FTWD.L\", \"listingSedol\": \"BMZLQ47\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T16:02:51\", \"inav\": 8.306506, \"listingBloombergTicker\": \"FTWD LN\", \"listingBloombergTickerInav\": \"FTWDIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FTWD\", \"listingReutersInav\": \"FTWDUSiv.P\", \"listingRic\": \"FTWD.L\", \"listingSedol\": \"BMZLQ47\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE0000QLH0G6?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "f4a9c60452363d7ee16873e499923a67f382943605491eff44c3e1abf396bcef",
+          "sha256": "bf96ab1342ba57d92690f5c41be963406612586cd7d054f96564700c6641cfcd",
           "evidenceId": "IE0000QLH0G6-XLON-FTWD-USD"
         },
         {
@@ -1166,10 +1165,10 @@
           "exchange": "London Stock Exchange",
           "currency": "GBX",
           "symbol": "FTWG.L",
-          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T15:53:51\", \"inav\": 6.517103, \"listingBloombergTicker\": \"FTWG LN\", \"listingBloombergTickerInav\": \"FTWDINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FTWG\", \"listingReutersInav\": \"FTWDGBiv.P\", \"listingRic\": \"FTWG.L\", \"listingSedol\": \"BMZLQ58\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE0000QLH0G6 | {\"effectiveDate\": \"2026-12-17T16:02:51\", \"inav\": 6.514243, \"listingBloombergTicker\": \"FTWG LN\", \"listingBloombergTickerInav\": \"FTWDINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"FTWG\", \"listingReutersInav\": \"FTWDGBiv.P\", \"listingRic\": \"FTWG.L\", \"listingSedol\": \"BMZLQ58\", \"listingValor\": \"125615414\", \"listingWKN\": \"A3D7QY\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE0000QLH0G6?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "f4a9c60452363d7ee16873e499923a67f382943605491eff44c3e1abf396bcef",
+          "sha256": "bf96ab1342ba57d92690f5c41be963406612586cd7d054f96564700c6641cfcd",
           "evidenceId": "IE0000QLH0G6-XLON-FTWG-GBX"
         }
       ],
@@ -1313,7 +1312,7 @@
           "excerpt": "IE00BLCHJB90 | Borsa Italiana | EUR | BOTZ IM | 18 Nov 2021 | BP6JFS8",
           "sourceUrl": "https://globalxetfs.eu/funds/botz",
           "checkedAt": "2026-12-17",
-          "sha256": "ed4b08fde359eeb36ee03fd0bdf7f4169dc7cbbf34b7db10c0a9c490ca553c8d",
+          "sha256": "353f84a43b27e5bcc301965969e4b2ed39d873aa7a98a196393862fb5a6f983a",
           "evidenceId": "IE00BLCHJB90-ETFP-BOTZ-EUR"
         },
         {
@@ -1324,7 +1323,7 @@
           "excerpt": "IE00BLCHJB90 | Deutsche Börse Xetra | EUR | XB0T GY | 18 Nov 2021 | BP6JFP5",
           "sourceUrl": "https://globalxetfs.eu/funds/botz",
           "checkedAt": "2026-12-17",
-          "sha256": "ed4b08fde359eeb36ee03fd0bdf7f4169dc7cbbf34b7db10c0a9c490ca553c8d",
+          "sha256": "353f84a43b27e5bcc301965969e4b2ed39d873aa7a98a196393862fb5a6f983a",
           "evidenceId": "IE00BLCHJB90-XETR-XB0T-EUR"
         },
         {
@@ -1335,7 +1334,7 @@
           "excerpt": "IE00BLCHJB90 | London Stock Exchange | USD | BOTZ LN | 18 Nov 2021 | BP6JFM2",
           "sourceUrl": "https://globalxetfs.eu/funds/botz",
           "checkedAt": "2026-12-17",
-          "sha256": "ed4b08fde359eeb36ee03fd0bdf7f4169dc7cbbf34b7db10c0a9c490ca553c8d",
+          "sha256": "353f84a43b27e5bcc301965969e4b2ed39d873aa7a98a196393862fb5a6f983a",
           "evidenceId": "IE00BLCHJB90-XLON-BOTZ-USD"
         },
         {
@@ -1346,7 +1345,7 @@
           "excerpt": "IE00BLCHJB90 | SIX Swiss Exchange | CHF | BOTZ SW | 06 Dec 2021 | BP6JFR7",
           "sourceUrl": "https://globalxetfs.eu/funds/botz",
           "checkedAt": "2026-12-17",
-          "sha256": "ed4b08fde359eeb36ee03fd0bdf7f4169dc7cbbf34b7db10c0a9c490ca553c8d",
+          "sha256": "353f84a43b27e5bcc301965969e4b2ed39d873aa7a98a196393862fb5a6f983a",
           "evidenceId": "IE00BLCHJB90-XSWX-BOTZ-CHF"
         }
       ],
@@ -1374,7 +1373,7 @@
           "excerpt": "IE000NDWFGA5 | Borsa Italiana | EUR | URNU IM | 25 May 2022 | BMFQD63",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu",
           "checkedAt": "2026-12-17",
-          "sha256": "79ed2671b2f6c3c1cca1c9bad3741ea020a73676c00e3db1e08dca252cdc0903",
+          "sha256": "1b6701d7f00d2c2c0eeb3688848afe0f0c1e1620cdc68b3ba283179cf29ddf16",
           "evidenceId": "IE000NDWFGA5-ETFP-URNU-EUR"
         },
         {
@@ -1385,7 +1384,7 @@
           "excerpt": "IE000NDWFGA5 | Deutsche Börse Xetra | EUR | URNU GY | 22 Apr 2022 | BMFQD52",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu",
           "checkedAt": "2026-12-17",
-          "sha256": "79ed2671b2f6c3c1cca1c9bad3741ea020a73676c00e3db1e08dca252cdc0903",
+          "sha256": "1b6701d7f00d2c2c0eeb3688848afe0f0c1e1620cdc68b3ba283179cf29ddf16",
           "evidenceId": "IE000NDWFGA5-XETR-URNU-EUR"
         },
         {
@@ -1396,7 +1395,7 @@
           "excerpt": "IE000NDWFGA5 | London Stock Exchange | GBP | URNG LN | 22 Apr 2022 | BMFQD41",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu",
           "checkedAt": "2026-12-17",
-          "sha256": "79ed2671b2f6c3c1cca1c9bad3741ea020a73676c00e3db1e08dca252cdc0903",
+          "sha256": "1b6701d7f00d2c2c0eeb3688848afe0f0c1e1620cdc68b3ba283179cf29ddf16",
           "evidenceId": "IE000NDWFGA5-XLON-URNG-GBP"
         },
         {
@@ -1407,7 +1406,7 @@
           "excerpt": "IE000NDWFGA5 | London Stock Exchange | USD | URNU LN | 22 Apr 2022 | BMFQCR7",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu",
           "checkedAt": "2026-12-17",
-          "sha256": "79ed2671b2f6c3c1cca1c9bad3741ea020a73676c00e3db1e08dca252cdc0903",
+          "sha256": "1b6701d7f00d2c2c0eeb3688848afe0f0c1e1620cdc68b3ba283179cf29ddf16",
           "evidenceId": "IE000NDWFGA5-XLON-URNU-USD"
         },
         {
@@ -1418,7 +1417,7 @@
           "excerpt": "IE000NDWFGA5 | SIX Swiss Exchange | CHF | URNU SW | 31 May 2022 | BMFQD74",
           "sourceUrl": "https://globalxetfs.eu/funds/urnu",
           "checkedAt": "2026-12-17",
-          "sha256": "79ed2671b2f6c3c1cca1c9bad3741ea020a73676c00e3db1e08dca252cdc0903",
+          "sha256": "1b6701d7f00d2c2c0eeb3688848afe0f0c1e1620cdc68b3ba283179cf29ddf16",
           "evidenceId": "IE000NDWFGA5-XSWX-URNU-CHF"
         }
       ],
@@ -1446,7 +1445,7 @@
           "excerpt": "IE00BMH5Y871 | Borsa Italiana | EUR | BUG IM | 18 Nov 2021 | BP6JFL1",
           "sourceUrl": "https://globalxetfs.eu/funds/bug",
           "checkedAt": "2026-12-17",
-          "sha256": "ba70dacd4d8342c7245699a91ed82bb377422eb82c86c0d67f1e8ce380ffd52d",
+          "sha256": "94f31dd7c2ff1ef18e80fc02a75ae76b86c3b3f3610f5abfca0c2289ef52952f",
           "evidenceId": "IE00BMH5Y871-ETFP-BUG-EUR"
         },
         {
@@ -1457,7 +1456,7 @@
           "excerpt": "IE00BMH5Y871 | Deutsche Börse Xetra | EUR | BUG GY | 18 Nov 2021 | BP6JFJ9",
           "sourceUrl": "https://globalxetfs.eu/funds/bug",
           "checkedAt": "2026-12-17",
-          "sha256": "ba70dacd4d8342c7245699a91ed82bb377422eb82c86c0d67f1e8ce380ffd52d",
+          "sha256": "94f31dd7c2ff1ef18e80fc02a75ae76b86c3b3f3610f5abfca0c2289ef52952f",
           "evidenceId": "IE00BMH5Y871-XETR-BUG-EUR"
         },
         {
@@ -1468,7 +1467,7 @@
           "excerpt": "IE00BMH5Y871 | London Stock Exchange | USD | BUG LN | 18 Nov 2021 | BP6JFG6",
           "sourceUrl": "https://globalxetfs.eu/funds/bug",
           "checkedAt": "2026-12-17",
-          "sha256": "ba70dacd4d8342c7245699a91ed82bb377422eb82c86c0d67f1e8ce380ffd52d",
+          "sha256": "94f31dd7c2ff1ef18e80fc02a75ae76b86c3b3f3610f5abfca0c2289ef52952f",
           "evidenceId": "IE00BMH5Y871-XLON-BUG-USD"
         },
         {
@@ -1479,7 +1478,7 @@
           "excerpt": "IE00BMH5Y871 | London Stock Exchange | GBP | BUGG LN | 18 Nov 2021 | BP6JFH7",
           "sourceUrl": "https://globalxetfs.eu/funds/bug",
           "checkedAt": "2026-12-17",
-          "sha256": "ba70dacd4d8342c7245699a91ed82bb377422eb82c86c0d67f1e8ce380ffd52d",
+          "sha256": "94f31dd7c2ff1ef18e80fc02a75ae76b86c3b3f3610f5abfca0c2289ef52952f",
           "evidenceId": "IE00BMH5Y871-XLON-BUGG-GBP"
         },
         {
@@ -1490,7 +1489,7 @@
           "excerpt": "IE00BMH5Y871 | SIX Swiss Exchange | CHF | BUGU SW | 06 Dec 2021 | BP6JFK0",
           "sourceUrl": "https://globalxetfs.eu/funds/bug",
           "checkedAt": "2026-12-17",
-          "sha256": "ba70dacd4d8342c7245699a91ed82bb377422eb82c86c0d67f1e8ce380ffd52d",
+          "sha256": "94f31dd7c2ff1ef18e80fc02a75ae76b86c3b3f3610f5abfca0c2289ef52952f",
           "evidenceId": "IE00BMH5Y871-XSWX-BUGU-CHF"
         }
       ],
@@ -1561,16 +1560,17 @@
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://www.quantalys.com/Fonds/418626",
+        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/LU0274209237/pdpMetaTagsTealium",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/LU0274209237/pdpMetaTagsTealium",
-        "https://www.quantalys.com/Fonds/418626",
+        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/LU0274209237/pdpMetaTagsTealium",
         "https://www.justetf.com/fr/etf-profile.html?isin=LU0274209237",
         "https://etf.dws.com/api/pdp/fr-fr/etf/LU0274209237/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-msci-europe-ucits-et-LU0274209237-XMEU-EUR-ETFP/seance"
+        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-msci-europe-ucits-et-LU0274209237-XMEU-EUR-ETFP/seance",
+        "https://www.quantalys.com/Fonds/418626"
       ]
     },
     {
@@ -2092,16 +2092,17 @@
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://www.quantalys.com/Fonds/418582",
+        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
-        "https://www.quantalys.com/Fonds/418582",
+        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE00BJ0KDQ92",
         "https://etf.dws.com/api/pdp/fr-fr/etf/IE00BJ0KDQ92/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-msci-world-ucits-etf-IE00BJ0KDQ92-XDWD-EUR-ETFP/seance"
+        "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/xtrackers-msci-world-ucits-etf-IE00BJ0KDQ92-XDWD-EUR-ETFP/seance",
+        "https://www.quantalys.com/Fonds/418582"
       ]
     },
     {
@@ -2158,16 +2159,17 @@
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://www.quantalys.com/Fonds/540138",
+        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BK1PV551/pdpMetaTagsTealium",
-        "https://www.quantalys.com/Fonds/540138",
+        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BK1PV551/pdpMetaTagsTealium",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE00BK1PV551",
         "https://etf.dws.com/api/pdp/fr-fr/etf/IE00BK1PV551/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/london-stock-exchange/xtrackers-ie-plc-msci-world-IE00BK1PV551-XDWP-GBP-XLON/seance"
+        "https://www.boursedirect.fr/fr/marche/london-stock-exchange/xtrackers-ie-plc-msci-world-IE00BK1PV551-XDWP-GBP-XLON/seance",
+        "https://www.quantalys.com/Fonds/540138"
       ]
     },
     {
@@ -7061,18 +7063,17 @@
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BLNMYC90/pdpMetaTagsTealium",
+        "sourceUrl": "https://www.quantalys.com/Fonds/418592",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
         "https://etf.dws.com/en-ch/IE00BLNMYC90-s-p-500-equal-weight-ucits-etf-1c/",
-        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BLNMYC90/pdpMetaTagsTealium",
+        "https://www.quantalys.com/Fonds/418592",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE00BLNMYC90",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
         "https://etf.dws.com/api/pdp/fr-fr/etf/IE00BLNMYC90/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/x-sp-ew-dr-IE00BLNMYC90-XDEW-CHF-XSWX/seance",
-        "https://www.quantalys.com/Fonds/418592"
+        "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/x-sp-ew-dr-IE00BLNMYC90-XDEW-CHF-XSWX/seance"
       ]
     },
     {
@@ -7451,17 +7452,16 @@
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BM67HS53/pdpMetaTagsTealium",
+        "sourceUrl": "https://www.quantalys.com/Fonds/418601",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-        "https://etf.deutsche-am.com/api/pdp/fr-fr/etf/IE00BM67HS53/pdpMetaTagsTealium",
+        "https://www.quantalys.com/Fonds/418601",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE00BM67HS53",
         "https://etf.deutsche-am.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
         "https://etf.dws.com/api/pdp/fr-fr/etf/IE00BM67HS53/pdpMetaTagsTealium",
-        "https://www.boursedirect.fr/fr/marche/london-stock-exchange/xtrackers-ie-plc-msci-world-IE00BM67HS53-XDWM-USD-XLON/seance",
-        "https://www.quantalys.com/Fonds/418601"
+        "https://www.boursedirect.fr/fr/marche/london-stock-exchange/xtrackers-ie-plc-msci-world-IE00BM67HS53-XDWM-USD-XLON/seance"
       ]
     },
     {
@@ -8507,10 +8507,10 @@
           "exchange": "Borsa Italiana",
           "currency": "EUR",
           "symbol": "CMOD.MI",
-          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T15:56:47\", \"inav\": 29.448726, \"listingBloombergTicker\": \"CMOD IM\", \"listingBloombergTickerInav\": \"CMODINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"CMOD\", \"listingReutersInav\": \"CMODEUiv.P\", \"listingRic\": \"CMOD.MI\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T16:05:47\", \"inav\": 29.451719, \"listingBloombergTicker\": \"CMOD IM\", \"listingBloombergTickerInav\": \"CMODINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"CMOD\", \"listingReutersInav\": \"CMODEUiv.P\", \"listingRic\": \"CMOD.MI\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE00BD6FTQ80?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "7c355c195daa8a915cec51f32977fa4e61b18507907ba619776de58de998fb86",
+          "sha256": "da148c96d8d7c05e9cb358fab9b3fcfac71e69a5244926cc84191268a0971fd4",
           "evidenceId": "IE00BD6FTQ80-ETFP-CMOD-EUR"
         },
         {
@@ -8519,10 +8519,10 @@
           "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "CMOD.L",
-          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T15:56:47\", \"inav\": 31.512493, \"listingBloombergTicker\": \"CMOD LN\", \"listingBloombergTickerInav\": \"CMODIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"CMOD\", \"listingReutersInav\": \"CMODUSiv.P\", \"listingRic\": \"CMOD.L\", \"listingSedol\": \"BYX9528\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T16:05:47\", \"inav\": 31.523353, \"listingBloombergTicker\": \"CMOD LN\", \"listingBloombergTickerInav\": \"CMODIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"CMOD\", \"listingReutersInav\": \"CMODUSiv.P\", \"listingRic\": \"CMOD.L\", \"listingSedol\": \"BYX9528\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE00BD6FTQ80?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "7c355c195daa8a915cec51f32977fa4e61b18507907ba619776de58de998fb86",
+          "sha256": "da148c96d8d7c05e9cb358fab9b3fcfac71e69a5244926cc84191268a0971fd4",
           "evidenceId": "IE00BD6FTQ80-XLON-CMOD-USD"
         },
         {
@@ -8531,10 +8531,10 @@
           "exchange": "London Stock Exchange",
           "currency": "GBX",
           "symbol": "CMOP.L",
-          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T15:56:47\", \"inav\": 24.720334, \"listingBloombergTicker\": \"CMOP LN\", \"listingBloombergTickerInav\": \"CMOPIN\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"CMOP\", \"listingReutersInav\": \"CMODGBiv.P\", \"listingRic\": \"CMOP.L\", \"listingSedol\": \"BD1X3S7\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE00BD6FTQ80 | {\"effectiveDate\": \"2026-12-17T16:05:47\", \"inav\": 24.711503, \"listingBloombergTicker\": \"CMOP LN\", \"listingBloombergTickerInav\": \"CMOPIN\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"CMOP\", \"listingReutersInav\": \"CMODGBiv.P\", \"listingRic\": \"CMOP.L\", \"listingSedol\": \"BD1X3S7\", \"listingValor\": \"34400611\", \"listingWKN\": \"A2AUD2\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE00BD6FTQ80?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "7c355c195daa8a915cec51f32977fa4e61b18507907ba619776de58de998fb86",
+          "sha256": "da148c96d8d7c05e9cb358fab9b3fcfac71e69a5244926cc84191268a0971fd4",
           "evidenceId": "IE00BD6FTQ80-XLON-CMOP-GBX"
         }
       ],
@@ -9226,7 +9226,7 @@
       "peaExpectation": {
         "value": true,
         "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B53L3W79",
-        "checkedAt": "2026-12-16"
+        "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -9731,7 +9731,7 @@
       "peaExpectation": {
         "value": true,
         "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=DE000A0H08Q4",
-        "checkedAt": "2026-12-16"
+        "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251961&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -10290,10 +10290,10 @@
           "mic": "XPAR",
           "exchange": "Euronext Paris",
           "currency": "EUR",
-          "excerpt": "CH0454664001 | Euronext Paris | ABTC FP | EUR | issuer response 2026-12-17T15:10:34.401Z",
+          "excerpt": "CH0454664001 | Euronext Paris | ABTC FP | EUR | issuer response 2026-12-17T16:10:26.144Z",
           "sourceUrl": "https://api.secondary.21shares.com/api/product_details/ABTC",
           "checkedAt": "2026-12-17",
-          "sha256": "5a530b49c2c80da02fe07cd5fb6b905136864f057dcdeb3c460ae25add4ec21f",
+          "sha256": "6946d3d9c162ad43d18600077a61a670b9cad8cac464b59f9a5c1d3dc28999aa",
           "evidenceId": "CH0454664001-XPAR-ABTC-EUR"
         }
       ],
@@ -10363,7 +10363,7 @@
           "excerpt": "IE00B4K6B022 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"IE00B4K6B022\", \"issuer_code\": \"165410\", \"mic\": \"XPAR\", \"name\": \"HSBC EUROSTX50 ETF\", \"product_data\": \"IE00B4K6B022-XPAR\", \"symbol\": \"50E\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/IE00B4K6B022-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "5e4620b8e6efee7cde68d025af8fb669465e4da9b900622d1ba97333a59a7598",
+          "sha256": "075afe4555919a25c0404a9c72639f54e1052fb0eb90a903aefd569ec1d5b2b5",
           "evidenceId": "IE00B4K6B022-XPAR-50E-EUR"
         },
         {
@@ -10399,19 +10399,19 @@
           "excerpt": "IE0002XZSHO1 | Nyse Euronext - Euronext Paris WPEA EUR 03/avr./2024 BMGCDM6 WPEA PA WPEA.PA",
           "sourceUrl": "https://www.blackrock.com/fr/particuliers/products/335178/ishares-msci-world-swap-pea-ucits-etf",
           "checkedAt": "2026-12-17",
-          "sha256": "5e0ddbddd6f862941e96ffd43479c33edc2477df25d9e45c675dd32fda4827da",
+          "sha256": "96aec16cda367d2cb9125b3fcbb485d9934f3223d8b095fbf6aba427beb4464a",
           "evidenceId": "IE0002XZSHO1-XPAR-WPEA-EUR"
         }
       ],
       "peaExpectation": {
         "value": true,
-        "sourceUrl": "https://www.blackrock.com/fr/particuliers/products/335178/ishares-msci-world-swap-pea-ucits-etf",
+        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE0002XZSHO1",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.blackrock.com/fr/particuliers/literature/fact-sheet/wpea-ishares-msci-world-swap-pea-ucits-etf-fund-fact-sheet-fr-fr.pdf",
-        "https://www.blackrock.com/fr/particuliers/products/335178/ishares-msci-world-swap-pea-ucits-etf",
-        "https://www.justetf.com/fr/etf-profile.html?isin=IE0002XZSHO1"
+        "https://www.justetf.com/fr/etf-profile.html?isin=IE0002XZSHO1",
+        "https://www.blackrock.com/fr/particuliers/products/335178/ishares-msci-world-swap-pea-ucits-etf"
       ]
     },
     {
@@ -10425,14 +10425,14 @@
           "excerpt": "IE000DQLYVB9 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"IE000DQLYVB9\", \"issuer_code\": \"189417\", \"mic\": \"XPAR\", \"name\": \"ISHETFSP500XPAR\", \"product_data\": \"IE000DQLYVB9-XPAR\", \"symbol\": \"SPEA\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/IE000DQLYVB9-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "0c9418c40a3c3f846d67025b7dd6889317d44bec3b55429c269b00346ac9c470",
+          "sha256": "cc1bdd565f653fca1d4e4b68c156fc508da7d3ea78c657712839a8509ac2a425",
           "evidenceId": "IE000DQLYVB9-XPAR-SPEA-EUR"
         }
       ],
       "peaExpectation": {
         "value": true,
         "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE000DQLYVB9",
-        "checkedAt": "2026-12-16"
+        "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.blackrock.com/fr/particuliers/literature/fact-sheet/spea-ishares-s-p-500-swap-pea-ucits-etf-fund-fact-sheet-fr-fr.pdf",
@@ -10588,7 +10588,7 @@
           "excerpt": "DE000A27Z304 | XETRA | EUR | BTCE GY | BTCE.DE",
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-17",
-          "sha256": "c30ca45803793f3b6888998bdf448fe02f1d66667995e32e6a9b6970f6dc0db9",
+          "sha256": "04a84a94c65554e1a60b40d9e7eba09ab90fd480461595cf642448dbb58dcbcf",
           "evidenceId": "DE000A27Z304-XETR-BTCE-EUR"
         },
         {
@@ -10612,7 +10612,7 @@
           "excerpt": "DE000A27Z304 | XETRA | USD | BTCF GY | BTCF.DE",
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-17",
-          "sha256": "c30ca45803793f3b6888998bdf448fe02f1d66667995e32e6a9b6970f6dc0db9",
+          "sha256": "04a84a94c65554e1a60b40d9e7eba09ab90fd480461595cf642448dbb58dcbcf",
           "evidenceId": "DE000A27Z304-XETR-BTCF-USD"
         },
         {
@@ -10624,7 +10624,7 @@
           "excerpt": "DE000A27Z304 | LSE | GBP | BTCE LN | BTCE.L",
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-17",
-          "sha256": "c30ca45803793f3b6888998bdf448fe02f1d66667995e32e6a9b6970f6dc0db9",
+          "sha256": "04a84a94c65554e1a60b40d9e7eba09ab90fd480461595cf642448dbb58dcbcf",
           "evidenceId": "DE000A27Z304-XLON-BTCE-GBP"
         },
         {
@@ -10636,7 +10636,7 @@
           "excerpt": "DE000A27Z304 | LSE | USD | BTCF LN | BTCF.L",
           "sourceUrl": "https://bitwiseinvestments.eu/products/bitwise-physical-bitcoin-etp/",
           "checkedAt": "2026-12-17",
-          "sha256": "c30ca45803793f3b6888998bdf448fe02f1d66667995e32e6a9b6970f6dc0db9",
+          "sha256": "04a84a94c65554e1a60b40d9e7eba09ab90fd480461595cf642448dbb58dcbcf",
           "evidenceId": "DE000A27Z304-XLON-BTCF-USD"
         }
       ],
@@ -10830,7 +10830,7 @@
           "excerpt": "IE00BM8R0J59 | Deutsche Börse Xetra | EUR | QYLE GY | 23 Nov 2022 | BMFQDC9",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-XETR-QYLE-EUR"
         },
         {
@@ -10841,7 +10841,7 @@
           "excerpt": "IE00BM8R0J59 | Borsa Italiana | EUR | QYLD IM | 24 Nov 2022 | BMFQDD0",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-ETFP-QYLD-EUR"
         },
         {
@@ -10852,7 +10852,7 @@
           "excerpt": "IE00BM8R0J59 | London Stock Exchange | USD | QYLD LN | 23 Nov 2022 | BMFQD85",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-XLON-QYLD-USD"
         },
         {
@@ -10863,7 +10863,7 @@
           "excerpt": "IE00BM8R0J59 | London Stock Exchange | GBP | QYLP LN | 23 Nov 2022 | BMFQD96",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-XLON-QYLP-GBP"
         },
         {
@@ -10874,7 +10874,7 @@
           "excerpt": "IE00BM8R0J59 | Bolsa Mexicana De Valores | MXN | QYLDUN MM | 31 Mar 2023 | BLGV906",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-XMEX-QYLDUN-MXN"
         },
         {
@@ -10885,7 +10885,7 @@
           "excerpt": "IE00BM8R0J59 | SIX Swiss Exchange | CHF | QYLD SW | 12 Apr 2023 | BMFQDF2",
           "sourceUrl": "https://globalxetfs.eu/funds/qyld",
           "checkedAt": "2026-12-17",
-          "sha256": "de4b7bd75c348d4a3962ab8ce4a3230ff3e61d12dae32f15c31d415b8e7b0d8a",
+          "sha256": "8d6fe910642615208463d7e2c451e7ef4d665d18d3bf4d9ed57a957750ce7919",
           "evidenceId": "IE00BM8R0J59-XSWX-QYLD-CHF"
         }
       ],
@@ -11016,7 +11016,7 @@
           "excerpt": "IE00BD4TXV59 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"IE00BD4TXV59\", \"issuer_code\": \"199245\", \"mic\": \"ETFP\", \"name\": \"UBSETFMSTRUSETFP\", \"product_data\": \"IE00BD4TXV59-ETFP\", \"symbol\": \"WRDA\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/IE00BD4TXV59-ETFP",
           "checkedAt": "2026-12-17",
-          "sha256": "8e5c306b47105b82f293ba61ab48467dd3de621a71e392950eb10d35caa5dc37",
+          "sha256": "0a41fa4d94e492062c04cfc6e03188c363e58fe78664d7bac6f54f4c3da47b3b",
           "evidenceId": "IE00BD4TXV59-ETFP-WRDA-EUR"
         },
         {
@@ -11143,13 +11143,13 @@
           "excerpt": "FR0011550185 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"FR0011550185\", \"issuer_code\": \"600162\", \"mic\": \"XPAR\", \"name\": \"BNPP SP500 EUR C\", \"product_data\": \"FR0011550185-XPAR\", \"symbol\": \"ESE\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/FR0011550185-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "251235a971501ab10d85d247cfb12b61c26a7ec9013e2f692cabd07f75afc601",
+          "sha256": "2c805331fcca79573a3d154abed89c78a5c633634056d9f9e0e386dc9c2c278a",
           "evidenceId": "FR0011550185-XPAR-ESE-EUR"
         }
       ],
       "peaExpectation": {
         "value": true,
-        "sourceUrl": "https://docfinder.bnpparibas-am.com/api/files/82f289ca-02b1-440c-bd34-f89cacbaa2eb/512",
+        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=FR0011550185",
         "checkedAt": "2026-12-17"
       },
       "urls": [
@@ -11169,14 +11169,14 @@
           "excerpt": "FR0011550193 | {\"default_period\": {\"range\": \"5D\", \"type\": \"intraday\"}, \"isin\": \"FR0011550193\", \"issuer_code\": \"600162\", \"mic\": \"XPAR\", \"name\": \"BNPP Stoxx 600C\", \"product_data\": \"FR0011550193-XPAR\", \"symbol\": \"ETZ\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/FR0011550193-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "135c4245bc766a5984a260945f7d1bc386519feda934f6feab2bee6cba5e120b",
+          "sha256": "c73b36f3bb23f04fca2248cb08e5ef9827484831c349f945a581067e020632fb",
           "evidenceId": "FR0011550193-XPAR-ETZ-EUR"
         }
       ],
       "peaExpectation": {
         "value": true,
         "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=FR0011550193",
-        "checkedAt": "2026-12-16"
+        "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://docfinder.bnpparibas-am.com/api/files/d47c8209-02ff-41c7-8263-d5e0025566c0/512",
@@ -11195,7 +11195,7 @@
           "excerpt": "IE000QDFFK00 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"IE000QDFFK00\", \"issuer_code\": \"600338\", \"mic\": \"XPAR\", \"name\": \"BNPETFNNDXXPAR\", \"product_data\": \"IE000QDFFK00-XPAR\", \"symbol\": \"ANAU\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/IE000QDFFK00-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "7f4027d1f0327a23b4125a686e6048eee34b55eb4dbf9c88899213d522e4b190",
+          "sha256": "447047884fb979cfc0863bb39e9c506e5d7f3a80b60f2d33e78a9eff98aab959",
           "evidenceId": "IE000QDFFK00-XPAR-ANAU-EUR"
         },
         {
@@ -11245,7 +11245,7 @@
       ],
       "peaExpectation": {
         "value": true,
-        "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=FR001400ZGO4",
         "checkedAt": "2026-12-17"
       },
       "urls": [
@@ -11471,7 +11471,7 @@
           "excerpt": "IE0003Z9E2Y3 | Borsa Italiana | EUR | COPX IM | 17 Feb 2022 | BMQ85R3",
           "sourceUrl": "https://globalxetfs.eu/funds/copx",
           "checkedAt": "2026-12-17",
-          "sha256": "df8c4ec679c97f6ac47572337e0991e796fe2be0589fcc90f6d57f625f467335",
+          "sha256": "32b3bd5a7867009deecc27634a065db95979235fb91967fdefdc8b8e9d4854cb",
           "evidenceId": "IE0003Z9E2Y3-ETFP-COPX-EUR"
         },
         {
@@ -11482,7 +11482,7 @@
           "excerpt": "IE0003Z9E2Y3 | Deutsche Börse Xetra | EUR | 4COP GY | 24 Nov 2021 | BMQ85P1",
           "sourceUrl": "https://globalxetfs.eu/funds/copx",
           "checkedAt": "2026-12-17",
-          "sha256": "df8c4ec679c97f6ac47572337e0991e796fe2be0589fcc90f6d57f625f467335",
+          "sha256": "32b3bd5a7867009deecc27634a065db95979235fb91967fdefdc8b8e9d4854cb",
           "evidenceId": "IE0003Z9E2Y3-XETR-4COP-EUR"
         },
         {
@@ -11493,7 +11493,7 @@
           "excerpt": "IE0003Z9E2Y3 | London Stock Exchange | GBP | COPG LN | 24 Nov 2021 | BMQ85N9",
           "sourceUrl": "https://globalxetfs.eu/funds/copx",
           "checkedAt": "2026-12-17",
-          "sha256": "df8c4ec679c97f6ac47572337e0991e796fe2be0589fcc90f6d57f625f467335",
+          "sha256": "32b3bd5a7867009deecc27634a065db95979235fb91967fdefdc8b8e9d4854cb",
           "evidenceId": "IE0003Z9E2Y3-XLON-COPG-GBP"
         },
         {
@@ -11504,7 +11504,7 @@
           "excerpt": "IE0003Z9E2Y3 | London Stock Exchange | USD | COPX LN | 24 Nov 2021 | BMQ85M8",
           "sourceUrl": "https://globalxetfs.eu/funds/copx",
           "checkedAt": "2026-12-17",
-          "sha256": "df8c4ec679c97f6ac47572337e0991e796fe2be0589fcc90f6d57f625f467335",
+          "sha256": "32b3bd5a7867009deecc27634a065db95979235fb91967fdefdc8b8e9d4854cb",
           "evidenceId": "IE0003Z9E2Y3-XLON-COPX-USD"
         },
         {
@@ -11515,7 +11515,7 @@
           "excerpt": "IE0003Z9E2Y3 | SIX Swiss Exchange | CHF | COPX SW | 11 Feb 2022 | BMQ85Q2",
           "sourceUrl": "https://globalxetfs.eu/funds/copx",
           "checkedAt": "2026-12-17",
-          "sha256": "df8c4ec679c97f6ac47572337e0991e796fe2be0589fcc90f6d57f625f467335",
+          "sha256": "32b3bd5a7867009deecc27634a065db95979235fb91967fdefdc8b8e9d4854cb",
           "evidenceId": "IE0003Z9E2Y3-XSWX-COPX-CHF"
         }
       ],
@@ -11793,7 +11793,7 @@
           "excerpt": "IE000UL6CLP7 | London Stock Exchange | USD | SILV LN | 06 May 2022 | BMFQCQ6",
           "sourceUrl": "https://globalxetfs.eu/funds/silv",
           "checkedAt": "2026-12-17",
-          "sha256": "85a45514c188046f8dddf800a71d7c0c2d381975080162ce0f4b6c84df64bc3b",
+          "sha256": "0603ad8f5be10fadeccd13db929fa29bf2a900a278b09306ea98743302b82024",
           "evidenceId": "IE000UL6CLP7-XLON-SILV-USD"
         },
         {
@@ -11804,7 +11804,7 @@
           "excerpt": "IE000UL6CLP7 | Borsa Italiana | EUR | SILV IM | 25 May 2022 | BMFQD29",
           "sourceUrl": "https://globalxetfs.eu/funds/silv",
           "checkedAt": "2026-12-17",
-          "sha256": "85a45514c188046f8dddf800a71d7c0c2d381975080162ce0f4b6c84df64bc3b",
+          "sha256": "0603ad8f5be10fadeccd13db929fa29bf2a900a278b09306ea98743302b82024",
           "evidenceId": "IE000UL6CLP7-ETFP-SILV-EUR"
         },
         {
@@ -11815,7 +11815,7 @@
           "excerpt": "IE000UL6CLP7 | Deutsche Börse Xetra | EUR | SLVR GY | 06 May 2022 | BMFQD18",
           "sourceUrl": "https://globalxetfs.eu/funds/silv",
           "checkedAt": "2026-12-17",
-          "sha256": "85a45514c188046f8dddf800a71d7c0c2d381975080162ce0f4b6c84df64bc3b",
+          "sha256": "0603ad8f5be10fadeccd13db929fa29bf2a900a278b09306ea98743302b82024",
           "evidenceId": "IE000UL6CLP7-XETR-SLVR-EUR"
         },
         {
@@ -11826,7 +11826,7 @@
           "excerpt": "IE000UL6CLP7 | London Stock Exchange | GBP | SILG LN | 06 May 2022 | BMFQD07",
           "sourceUrl": "https://globalxetfs.eu/funds/silv",
           "checkedAt": "2026-12-17",
-          "sha256": "85a45514c188046f8dddf800a71d7c0c2d381975080162ce0f4b6c84df64bc3b",
+          "sha256": "0603ad8f5be10fadeccd13db929fa29bf2a900a278b09306ea98743302b82024",
           "evidenceId": "IE000UL6CLP7-XLON-SILG-GBP"
         },
         {
@@ -11837,7 +11837,7 @@
           "excerpt": "IE000UL6CLP7 | SIX Swiss Exchange | CHF | SILV SW | 31 May 2022 | BMFQD30",
           "sourceUrl": "https://globalxetfs.eu/funds/silv",
           "checkedAt": "2026-12-17",
-          "sha256": "85a45514c188046f8dddf800a71d7c0c2d381975080162ce0f4b6c84df64bc3b",
+          "sha256": "0603ad8f5be10fadeccd13db929fa29bf2a900a278b09306ea98743302b82024",
           "evidenceId": "IE000UL6CLP7-XSWX-SILV-CHF"
         }
       ],
@@ -14199,7 +14199,7 @@
       "peaExpectation": {
         "value": true,
         "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B53QG562",
-        "checkedAt": "2026-12-16"
+        "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=253729&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
@@ -14353,6 +14353,8 @@
         "https://bourse.fortuneo.fr/api/search?term=IE00B0M62S72",
         "https://extraetf.com/fr/etf-profile/IE00B0M62S72",
         "https://www.quantalys.com/Recherche/RechercheRapide?inputSearch=IE00B0M62S72",
+        "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-etf-eur-dist-IDVU-IE00B0M62S72-46",
+        "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-etf-eur-dist-IDVU-IE00B0M62S72-918",
         "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-ucits-etf-eur-dis-IDVU-IE00B0M62S72-46",
         "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-ucits-etf-eur-dis-IDVU-IE00B0M62S72-918"
       ],
@@ -14379,6 +14381,30 @@
         {
           "field": "pea",
           "sources": [
+            {
+              "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B0M62S72",
+              "value": true,
+              "checkedAt": "2026-12-17",
+              "sha256": "8ffec49c3ae5301de37ea1b529665fc5632109077bfa29cfc25e68bf1ceeffc5"
+            },
+            {
+              "sourceUrl": "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-etf-eur-dist-IDVU-IE00B0M62S72-46",
+              "value": false,
+              "checkedAt": "2026-12-17",
+              "sha256": "f3b8813bdcb5545ad75d724a07c21dbe61af171bc01d6e30227e61a66ea01ad9"
+            },
+            {
+              "sourceUrl": "https://www.quantalys.com/Fonds/17300",
+              "value": false,
+              "checkedAt": "2026-12-17",
+              "sha256": "7775dbe36cebb8ab92d808c64b3068eb31e7f86e9d1e8ac7ab5c5bc91eda2a18"
+            },
+            {
+              "sourceUrl": "https://bourse.fortuneo.fr/trackers/cours-ishares-euro-dividend-etf-eur-dist-IDVU-IE00B0M62S72-918",
+              "value": false,
+              "checkedAt": "2026-12-17",
+              "sha256": "bcb1f264e22771696e3ae6b795c3339b35f6c8c39b9800acea8ae60166fb5164"
+            },
             {
               "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B0M62S72",
               "value": true,
@@ -17573,7 +17599,7 @@
           "excerpt": "GB00B15KXV33 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"GB00B15KXV33\", \"issuer_code\": \"132346\", \"mic\": \"XPAR\", \"name\": \"WT CRUDE OIL\", \"product_data\": \"GB00B15KXV33-XPAR\", \"symbol\": \"CRUDP\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/GB00B15KXV33-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "b9e132ad749869c42c7be3f886171bc7bda01384ae8f55b076a491b0f53caccd",
+          "sha256": "9107441e78206cab902300e7c4a8997142abf9ca140fb01003d9476a8f43a3a4",
           "evidenceId": "GB00B15KXV33-XPAR-CRUDP-EUR"
         }
       ],
@@ -17638,7 +17664,7 @@
           "excerpt": "JE00BN7KB334 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"JE00BN7KB334\", \"issuer_code\": \"132346\", \"mic\": \"XPAR\", \"name\": \"WT NATURAL GAS\", \"product_data\": \"JE00BN7KB334-XPAR\", \"symbol\": \"NGASP\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/JE00BN7KB334-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "34da8bf9e9b9010a8a3283879217535d2b2c33bb79fbfee7c49228fed8be2afe",
+          "sha256": "647da6359d6b1fe1220aa3458b3eb09adb05593a7467ebe90c31cd5a4c818564",
           "evidenceId": "JE00BN7KB334-XPAR-NGASP-EUR"
         }
       ],
@@ -17797,7 +17823,7 @@
           "excerpt": "JE00BN7KB664 | {\"default_period\": {\"range\": \"1D\", \"type\": \"intraday\"}, \"isin\": \"JE00BN7KB664\", \"issuer_code\": \"132346\", \"mic\": \"XPAR\", \"name\": \"WT WHEAT\", \"product_data\": \"JE00BN7KB664-XPAR\", \"symbol\": \"WEATP\", \"type\": \"TRACK\", \"url_type\": \"etfs\"} | Currency EUR",
           "sourceUrl": "https://live.euronext.com/en/product/etfs/JE00BN7KB664-XPAR",
           "checkedAt": "2026-12-17",
-          "sha256": "9d145eb7baa4eb557f81e7bb969d6985c072632cf226e474e09b7e8c58e51a4e",
+          "sha256": "daa09b3ca339a77a95623b8b1957362f0374b8938e819eab00d08f433e4d89a1",
           "evidenceId": "JE00BN7KB664-XPAR-WEATP-EUR"
         }
       ],
@@ -17825,10 +17851,10 @@
           "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "IEWQ.L",
-          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T15:59:58\", \"inav\": 7.683969, \"listingBloombergTicker\": \"IEWQ LN\", \"listingBloombergTickerInav\": \"IEWQIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQUSiv.P\", \"listingRic\": \"IEWQ.L\", \"listingSedol\": \"BN6L4W7\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T16:11:58\", \"inav\": 7.695192, \"listingBloombergTicker\": \"IEWQ LN\", \"listingBloombergTickerInav\": \"IEWQIN\", \"listingCurrency\": \"USD\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQUSiv.P\", \"listingRic\": \"IEWQ.L\", \"listingSedol\": \"BN6L4W7\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "d3b93c1605812253596e3d9e06f639c5a17c808c1d817a4d5460f5b7996a80b9",
+          "sha256": "06be652be899cbab4c7ad531a6ede26d4485b3639984062d9e817c15cfd3cb90",
           "evidenceId": "IE000L2SA8K5-XLON-IEWQ-USD"
         },
         {
@@ -17837,10 +17863,10 @@
           "exchange": "Borsa Italiana",
           "currency": "EUR",
           "symbol": "IEWQ.MI",
-          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T15:59:58\", \"inav\": 7.181817, \"listingBloombergTicker\": \"IEWQ IM\", \"listingBloombergTickerInav\": \"IEWQINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQEUiv.P\", \"listingRic\": \"IEWQ.MI\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T16:11:58\", \"inav\": 7.18898, \"listingBloombergTicker\": \"IEWQ IM\", \"listingBloombergTickerInav\": \"IEWQINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Euronext Milan\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQEUiv.P\", \"listingRic\": \"IEWQ.MI\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "d3b93c1605812253596e3d9e06f639c5a17c808c1d817a4d5460f5b7996a80b9",
+          "sha256": "06be652be899cbab4c7ad531a6ede26d4485b3639984062d9e817c15cfd3cb90",
           "evidenceId": "IE000L2SA8K5-ETFP-IEWQ-EUR"
         },
         {
@@ -17849,10 +17875,10 @@
           "exchange": "Xetra",
           "currency": "EUR",
           "symbol": "EWQA.DE",
-          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T15:59:58\", \"inav\": 7.181817, \"listingBloombergTicker\": \"EWQA GY\", \"listingBloombergTickerInav\": \"IEWQINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"EWQA\", \"listingReutersInav\": \"IEWQEUiv.P\", \"listingRic\": \"EWQA.DE\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T16:11:58\", \"inav\": 7.18898, \"listingBloombergTicker\": \"EWQA GY\", \"listingBloombergTickerInav\": \"IEWQINE\", \"listingCurrency\": \"EUR\", \"listingExchangeName\": \"Deutsche Börse (Xetra)\", \"listingExchangeTicker\": \"EWQA\", \"listingReutersInav\": \"IEWQEUiv.P\", \"listingRic\": \"EWQA.DE\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "d3b93c1605812253596e3d9e06f639c5a17c808c1d817a4d5460f5b7996a80b9",
+          "sha256": "06be652be899cbab4c7ad531a6ede26d4485b3639984062d9e817c15cfd3cb90",
           "evidenceId": "IE000L2SA8K5-XETR-EWQA-EUR"
         },
         {
@@ -17861,10 +17887,10 @@
           "exchange": "London Stock Exchange",
           "currency": "GBX",
           "symbol": "EWQX.L",
-          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T15:59:58\", \"inav\": 6.027446, \"listingBloombergTicker\": \"EWQX LN\", \"listingBloombergTickerInav\": \"IEWQINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"EWQX\", \"listingReutersInav\": \"IEWQGBiv.P\", \"listingRic\": \"EWQX.L\", \"listingSedol\": \"BN6L4X8\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T16:11:58\", \"inav\": 6.031353, \"listingBloombergTicker\": \"EWQX LN\", \"listingBloombergTickerInav\": \"IEWQINS\", \"listingCurrency\": \"GBX\", \"listingExchangeName\": \"London Stock Exchange\", \"listingExchangeTicker\": \"EWQX\", \"listingReutersInav\": \"IEWQGBiv.P\", \"listingRic\": \"EWQX.L\", \"listingSedol\": \"BN6L4X8\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "d3b93c1605812253596e3d9e06f639c5a17c808c1d817a4d5460f5b7996a80b9",
+          "sha256": "06be652be899cbab4c7ad531a6ede26d4485b3639984062d9e817c15cfd3cb90",
           "evidenceId": "IE000L2SA8K5-XLON-EWQX-GBX"
         },
         {
@@ -17873,24 +17899,24 @@
           "exchange": "SIX Swiss Exchange",
           "currency": "CHF",
           "symbol": "IEWQ.S",
-          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T15:59:58\", \"inav\": 6.68055, \"listingBloombergTicker\": \"IEWQ SW\", \"listingBloombergTickerInav\": \"IEWQINC\", \"listingCurrency\": \"CHF\", \"listingExchangeName\": \"SIX Swiss Exchange\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQCHiv.P\", \"listingRic\": \"IEWQ.S\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
+          "excerpt": "IE000L2SA8K5 | {\"effectiveDate\": \"2026-12-17T16:11:58\", \"inav\": 6.684496, \"listingBloombergTicker\": \"IEWQ SW\", \"listingBloombergTickerInav\": \"IEWQINC\", \"listingCurrency\": \"CHF\", \"listingExchangeName\": \"SIX Swiss Exchange\", \"listingExchangeTicker\": \"IEWQ\", \"listingReutersInav\": \"IEWQCHiv.P\", \"listingRic\": \"IEWQ.S\", \"listingValor\": \"126756532\", \"listingWKN\": \"A3EE27\", \"settlementCycle\": \"T+2\", \"source\": \"Refinitiv\"}",
           "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
           "checkedAt": "2026-12-17",
-          "sha256": "d3b93c1605812253596e3d9e06f639c5a17c808c1d817a4d5460f5b7996a80b9",
+          "sha256": "06be652be899cbab4c7ad531a6ede26d4485b3639984062d9e817c15cfd3cb90",
           "evidenceId": "IE000L2SA8K5-XSWX-IEWQ-CHF"
         }
       ],
       "peaExpectation": {
         "value": false,
-        "sourceUrl": "https://www.francetransactions.com/bourse/etf/invesco-nasdaq-100-equal-wght-etf-acc-ie000l2sa8k5.html",
+        "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000L2SA8K5?idType=isin",
         "checkedAt": "2026-12-17"
       },
       "urls": [
         "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE000L2SA8K5_factsheet_en.pdf",
-        "https://www.francetransactions.com/bourse/etf/invesco-nasdaq-100-equal-wght-etf-acc-ie000l2sa8k5.html",
+        "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000L2SA8K5?idType=isin",
         "https://www.justetf.com/fr/etf-profile.html?isin=IE000L2SA8K5",
         "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData",
-        "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000L2SA8K5?idType=isin",
+        "https://www.francetransactions.com/bourse/etf/invesco-nasdaq-100-equal-wght-etf-acc-ie000l2sa8k5.html",
         "https://dng-api.invesco.com/cache/v1/accounts/fr_FR/shareclasses/IE000L2SA8K5?expand=marketdata&idType=isin&variationType=exchangeTradingInformationWithMarketData"
       ]
     },
