@@ -53,7 +53,10 @@ try {
     await budget.fill('250000')
     assert.equal(await text.inputValue(), generate('appartement', 250000).tweet)
     await budget.fill('200000')
-    assert.equal(await text.inputValue(), 'Modifié')
+    assert.equal(
+      await text.inputValue(),
+      'Modifié\n\n' + generate('appartement', 200000).credits,
+    )
     await button('Marquer comme utilisé').click()
     await button('Annuler l’utilisation').click()
     for (const topic of Object.keys(topics).filter(

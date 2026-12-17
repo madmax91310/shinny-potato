@@ -35,6 +35,7 @@
   color: var(--ui-ink);
 }
 .fc-editor textarea {
+  overflow-wrap: anywhere;
   line-height: 1.55;
 }
 .fc-settings p,

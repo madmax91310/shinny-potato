@@ -141,9 +141,20 @@ for (const id of Object.keys(topics)) {
   for (const angle of Object.keys(angles)) {
     const m = generate(id, 200000, start, angle)
     const first = m.tweet.split('\n')[0]
-    assert(/\d/.test(first))
+    assert(first.startsWith('🇫🇷 ') ? first.endsWith('?') : /\d/.test(first))
+    assert(/\d/.test(m.tweet))
+    assert(!/\/101|Classement avant arrondi|DGFiP|Insee|ODbL/.test(m.body))
     assert(
-      m.tweet.includes(m.count + '/101') && m.tweet.includes(String(m.year)),
+      m.tweet.includes('💡') &&
+        m.body.endsWith('? 👇') &&
+        m.tweet.endsWith('\n\n' + m.credits),
+    )
+    assert(
+      m.coverage.includes(m.count + ' départements sur 101') &&
+        m.subtitle.includes(String(m.year)) &&
+        ((id === 'niveau' && angle === 'classement' && m.reference) ||
+          m.body.includes(String(m.year))) &&
+        m.credits.includes(String(m.year)),
     )
     openings.add(first)
   }

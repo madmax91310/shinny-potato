@@ -1,3 +1,4 @@
+import { mapSource, composeTweet } from './credits.js'
 import ChoicePicker from '../../design-system/ChoicePicker'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { useEffect, useMemo, useState } from 'react'
@@ -95,7 +96,17 @@ export default function App() {
     model.revision,
   ].join('/')
   const edit = (value) => setDrafts({ ...drafts, [draftKey]: value })
-  const tweet = drafts[draftKey] ?? model.tweet
+  const tweet = composeTweet(drafts[draftKey] ?? model.body, model.credits)
+  function editTweet(value) {
+    // Seul le corps est modifiable. Recomposer aussi après un collage intégral.
+    const marker = value.indexOf('\n\n📊 ')
+    if (marker >= 0) edit(value.slice(0, marker))
+    else if (
+      !value.includes(mapSource.license) &&
+      !value.includes(mapSource.derived)
+    )
+      edit(value)
+  }
   const row = model.rows.find((r) => r.code === dept)
   const week = weekOf(now)
   const renewal =
@@ -347,6 +358,9 @@ export default function App() {
               </strong>
             )}
             <p>{model.coverage}</p>
+            <p>
+              Les crédits sont inclus dans le tweet. Gardez-les avec le PNG.
+            </p>
             <details>
               <summary>Méthode et sources</summary>
               <p>
@@ -359,8 +373,10 @@ export default function App() {
                   : id === 'prix'
                     ? 'Médiane multipliée par 60. '
                     : ''}
-                Classement avant arrondi, écart entre valeurs affichées. Ex æquo
-                au même rang. ND hors classement.
+                Classement avant arrondi. Les écarts du texte utilisent les
+                valeurs indiquées dans le texte, en euros pour le niveau de vie.
+                Les cartes en k€ sont arrondies au millier. Ex æquo au même
+                rang. ND signifie « non disponible » et reste hors classement.
               </p>
               <p>
                 Source datée du {model.published} • données récupérées le{' '}
@@ -370,9 +386,22 @@ export default function App() {
                 {model.producer} • {model.year}
               </a>
               <p>
-                <a href="https://www.data.gouv.fr/datasets/contours-administratifs">
-                  Contours 2025 • IGN et data.gouv.fr • ODbL
-                </a>
+                Statistiques sous Licence Ouverte {model.tax ? '1.0' : '2.0'}.
+              </p>
+              {model.reference && (
+                <p>
+                  <a href={model.reference.url}>
+                    Insee • Médiane de France métropolitaine et de La Réunion en{' '}
+                    {model.year} • publication du {model.reference.published}
+                  </a>
+                </p>
+              )}
+              <p>
+                <a href={mapSource.url}>
+                  Contours {mapSource.year} • IGN et DINUM (data.gouv.fr)
+                </a>{' '}
+                • <a href={mapSource.license}>ODbL 1.0</a> •{' '}
+                <a href={mapSource.derived}>Fond dérivé (JSON)</a>
               </p>
             </details>
             <p>
@@ -441,7 +470,7 @@ export default function App() {
                 )}
                 <textarea
                   value={tweet}
-                  onChange={(e) => edit(e.target.value)}
+                  onChange={(e) => editTweet(e.target.value)}
                   rows={20}
                 />
               </label>

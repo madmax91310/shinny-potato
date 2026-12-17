@@ -100,6 +100,7 @@ for (const engine of [chromium, webkit]) {
       await page.locator('.fc input[type=number]').fill('200000')
       for (const id of Object.keys(topics)) {
         await choose(select.first(), id)
+        assert.equal(await btn('Copier les crédits').count(), 0)
         for (const palette of Object.keys(palettes)) {
           await btn(palette).click()
           await view('Aperçu')
@@ -122,9 +123,23 @@ for (const engine of [chromium, webkit]) {
           const current = generate(id, 200000)
           assert.equal(await img.getAttribute('alt'), current.description)
           const trace = await page.evaluate(() => window.drawing)
+          assert.equal(trace[0][0], current.title)
+          assert.equal(trace[0][2], 540)
+          assert(trace[0][4] <= 1020)
+          assert.equal(trace[1][0], 'Paris et couronne')
+          assert.equal(trace.at(-9)[0], 'En ' + current.unit)
+          assert.equal(trace.at(-2)[0], 'ND')
+          assert.deepEqual(
+            trace.filter((r) => r[3] >= 1248).map((r) => r.slice(0, 3)),
+            [['Épargnant Libre', '#92e1d1', 540]],
+          )
+          const [, , , , , top, bottom] = trace.at(-1)
+          assert(Math.abs((top + bottom) / 2 - 1299) < 0.1)
+          assert(top > 1248 && bottom < 1350)
+          assert.equal(trace.length, 2 + 2 * current.rows.length + 9)
           const bounds = []
           current.rows.forEach((r, index) => {
-            const [label, value] = trace.slice(3 + 2 * index, 5 + 2 * index)
+            const [label, value] = trace.slice(2 + 2 * index, 4 + 2 * index)
             const color =
               r.raw === null
                 ? '#c5c8cd'
@@ -152,8 +167,24 @@ for (const engine of [chromium, webkit]) {
           )
           if (out && !mobile && engine === chromium)
             await writeFile(out + '/' + id + palette + '.png', png)
-          if (out && mobile && id === 'appartement' && palette === 'Atlas')
+          if (out && id === 'niveau' && palette === 'Atlas')
             await page.screenshot({ path: out + '/' + name + width + '.png' })
+          await tab('Texte')
+          assert.equal(await field.inputValue(), current.tweet)
+          assert(
+            await field.evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+          )
+          assert.equal(
+            (await download('Télécharger le texte')).toString(),
+            current.tweet,
+          )
+          if (engine === chromium) {
+            await btn('Copier le tweet').click()
+            assert.equal(
+              await page.evaluate(() => navigator.clipboard.readText()),
+              current.tweet,
+            )
+          }
           await view('Réglages')
         }
         for (const angle of Object.keys(angles)) {
