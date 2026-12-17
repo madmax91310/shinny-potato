@@ -347,6 +347,17 @@ export default function App() {
               </strong>
             )}
             <p>{model.coverage}</p>
+            <p>
+              Pour diffuser le PNG, joignez les crédits dans une légende
+              visible. Ils ne figurent ni sur la carte ni dans le tweet.
+            </p>
+            <Button
+              disabled={locked}
+              variant="secondary"
+              onClick={() => copy(model.credits)}
+            >
+              Copier les crédits
+            </Button>
             <details>
               <summary>Méthode et sources</summary>
               <p>
@@ -359,8 +370,10 @@ export default function App() {
                   : id === 'prix'
                     ? 'Médiane multipliée par 60. '
                     : ''}
-                Classement avant arrondi, écart entre valeurs affichées. Ex æquo
-                au même rang. ND hors classement.
+                Classement avant arrondi. Les écarts du texte utilisent les
+                valeurs indiquées dans le texte, en euros pour le niveau de vie.
+                Les cartes en k€ sont arrondies au millier. Ex æquo au même
+                rang. ND signifie « non disponible » et reste hors classement.
               </p>
               <p>
                 Source datée du {model.published} • données récupérées le{' '}
@@ -369,9 +382,26 @@ export default function App() {
               <a href={model.url}>
                 {model.producer} • {model.year}
               </a>
+              <p>Statistiques sous Licence Ouverte 2.0.</p>
+              {model.reference && (
+                <p>
+                  <a href={model.reference.url}>
+                    Insee • Médiane de France métropolitaine et de La Réunion en{' '}
+                    {model.year}
+                  </a>
+                </p>
+              )}
               <p>
                 <a href="https://www.data.gouv.fr/datasets/contours-administratifs">
-                  Contours 2025 • IGN et data.gouv.fr • ODbL
+                  Contours 2025 • IGN et data.gouv.fr
+                </a>{' '}
+                •{' '}
+                <a href="https://opendatacommons.org/licenses/odbl/1-0/">
+                  ODbL 1.0
+                </a>{' '}
+                •{' '}
+                <a href="https://raw.githubusercontent.com/madmax91310/shinny-potato/master/src/pages/france-cartes/geo.json">
+                  Fond dérivé (JSON)
                 </a>
               </p>
             </details>

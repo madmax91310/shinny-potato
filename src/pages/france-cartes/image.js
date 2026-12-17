@@ -43,7 +43,6 @@ export function draw(model, palette) {
   }
   box(0, 0, 1080, 1350, paper)
   text(model.title, 540, 58, 66, ink, 800, 1020)
-  text(model.subtitle, 540, 117, 32, '#36605e', 600, 1010)
   box(20, 660, 235, 268, '#edf0e9', 22)
   text('Paris et couronne', 137, 685, 24)
   const cuts = model.cuts
@@ -136,30 +135,13 @@ export function draw(model, palette) {
     text(s, x + 60, 1203, 29, labelColor(colors[i] || nd), 700, 112)
   })
   box(0, 1248, 1080, 102, ink)
-  text(
-    model.producer.replace('DGFiP, DVF via data.gouv.fr', 'DGFiP • DVF') +
-      ' ' +
-      model.year +
-      '   ·   ' +
-      model.count +
-      '/101',
-    30,
-    1280,
-    31,
-    paper,
-    700,
-    690,
-    'left',
-  )
-  text('Epargnant Libre', 1048, 1280, 32, '#92e2cc', 700, 320, 'right')
-  text(
-    'ND = non disponible    •    Fond IGN / data.gouv.fr 2025, ODbL',
-    540,
-    1321,
-    28,
-    paper,
-    400,
-    1020,
-  )
+  const signature = 'Épargnant Libre'
+  ctx.font = '700 40px Arial, sans-serif'
+  ctx.fillStyle = '#92E1D1'
+  // Le milieu de la boîte typographique diffère de celui des glyphes accentués.
+  const metrics = ctx.measureText(signature)
+  const offset =
+    (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2
+  ctx.fillText(signature, 540, 1248 + 102 / 2 + offset, 1060)
   return canvas
 }
