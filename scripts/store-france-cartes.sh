@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Arbre autonome de cinq agrégats. Aucun checkout ni push sur la branche de code.
+# Arbre autonome de sept sources et leur état. Aucun checkout ni push sur la branche de code.
 set -euo pipefail
 previous=$1
 tree=$(
-  for name in dvf insee ircom filosofi status; do
+  for name in dvf insee ircom filosofi decile loyer evolution status; do
     blob=$(git hash-object -w "france-cache/$name.json")
     printf '100644 blob %s\t%s.json\n' "$blob" "$name"
   done | git mktree

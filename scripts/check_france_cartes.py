@@ -37,9 +37,14 @@ def sync(folder, today, force=False, fetch=fc.latest):
     state = folder / "status.json"
     status = json.loads(state.read_text()) if state.exists() else {}
     errors = []
+    import france_extra
+
+    france_extra.catalog.cache_clear()
     for source in policy["months"]:
         file = folder / (source + ".json")
         prev = json.loads((file if file.exists() else fc.ROOT / file.name).read_text())
+        if not file.exists():
+            atomic(file, prev)
         status.setdefault(source, dict(checked=prev["fetched"], sha256=prev["sha256"]))
         record = status[source]
         checked = record.get("checked", prev["fetched"])
@@ -51,7 +56,29 @@ def sync(folder, today, force=False, fetch=fc.latest):
         ):
             continue
         try:
-            candidate = fetch(source)
+            candidate = fetch(source, prev) if fetch is fc.latest else fetch(source)
+            if source in ("decile", "loyer", "evolution"):
+                if (
+                    not candidate.get("url")
+                    or not candidate.get("fileHash")
+                    or (
+                        source == "loyer"
+                        and (
+                            not candidate["weight"]["url"]
+                            or candidate["weight"]["year"] < candidate["year"] - 4
+                        )
+                    )
+                ):
+                    raise ValueError("Attribution")
+                if (
+                    source == "evolution"
+                    and sum(
+                        bool(r["before"] and r["after"])
+                        for r in candidate["data"].values()
+                    )
+                    < policy["minimumDepartments"]
+                ):
+                    raise ValueError("Couverture")
             change = fc.check(prev, candidate)
             if (
                 candidate["rules"] != fc.RULES

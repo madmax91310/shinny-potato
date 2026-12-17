@@ -325,6 +325,32 @@ def check(old, new):
         raise ValueError("Périmètre modifié")
     for code, ref in old["data"].items():
         row = new["data"][code]
+        if "annual" in ref:
+            if (
+                not 0 < row["median"] <= row["annual"]
+                or abs(row["annual"] / ref["annual"] - 1) > 0.25
+            ):
+                raise ValueError("D9 " + code)
+            continue
+        if "pooled" in ref:
+            if (
+                not 0 < 0.9 * row["total"] <= row["used"] <= row["total"] + 0.001
+                or abs(row["amount"] / row["used"] / (ref["amount"] / ref["used"]) - 1)
+                > 0.3
+            ):
+                raise ValueError("Loyer " + code)
+            continue
+        if "before" in ref:
+            for field, n in [("before", "n0"), ("after", "n1")]:
+                if (
+                    (row[n] >= 40) != (row[field] is not None)
+                    or row[n] < 0.7 * ref[n]
+                    or row[field]
+                    and ref[field]
+                    and abs(row[field] / ref[field] - 1) > 0.4
+                ):
+                    raise ValueError("DVF " + code)
+            continue
         if "MED_SL" in ref or "homes" in ref:
             if any(abs(row[k] / ref[k] - 1) > 0.25 for k in ref):
                 raise ValueError(code)
@@ -360,7 +386,20 @@ def check(old, new):
     )
 
 
-def latest(source):
+def latest(source, prev=None):
+    if source in ("decile", "loyer", "evolution"):
+        import france_extra as extra
+
+        if source == "decile":
+            result = extra.decile(*extra.product(extra.FILO))
+        elif source == "loyer":
+            result = extra.rent_source()
+        else:
+            result = extra.evolution(
+                prev or json.loads((ROOT / "evolution.json").read_text()), CODES
+            )
+        return dict(extra.seal(result), rules=RULES)
+
     if source == "dvf":
         result = collect()
     elif source == "insee":
