@@ -1,0 +1,112 @@
+.fc-settings section,
+.fc-editor {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  font-size: 14px;
+}
+.fc-settings section + section {
+  margin-top: 14px;
+}
+.fc h2 {
+  font-weight: 700;
+  font-size: 17px;
+}
+.fc label,
+.fc-field {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fc :is(input, textarea) {
+  border: 1px solid var(--ui-line);
+  background: #fff;
+  border-radius: 9px;
+  padding: 11px;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ui-ink);
+}
+.fc-editor textarea {
+  line-height: 1.55;
+}
+.fc-settings p,
+.fc-editor p {
+  color: var(--ui-muted);
+  line-height: 1.55;
+  font-size: 13px;
+}
+.fc-settings :is(summary, a),
+.fc-editor summary,
+.fc-idea {
+  color: var(--ui-accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.fc-settings a {
+  text-decoration: underline;
+}
+.fc-stat {
+  padding: 10px 14px;
+  background: var(--ui-accent-soft);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.fc-stat b {
+  display: block;
+  color: var(--ui-accent);
+  font-size: 25px;
+}
+.fc-palettes {
+  display: flex;
+  gap: 6px;
+}
+.fc-palettes button {
+  flex: 1;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+}
+.fc-palettes button[aria-pressed='true'] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.fc-palettes span {
+  display: block;
+  height: 10px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+}
+.fc-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.fc-presets button {
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  font-size: 13px;
+}
+.fc-presets [aria-pressed='true'] {
+  color: white;
+  background: var(--ui-accent);
+}
+.fc strong[role] {
+  color: #8e4214;
+}
+.fc-editor small {
+  color: var(--ui-muted);
+  font-weight: 400;
+}

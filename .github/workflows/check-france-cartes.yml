@@ -1,0 +1,87 @@
+name: France en cartes • contrôle des sources
+on:
+  schedule:
+    - cron: '27 6 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [codex/france-en-cartes]
+    paths:
+      - .github/workflows/check-france-cartes.yml
+      - scripts/france_collect.py
+      - scripts/check_france_cartes.py
+      - src/pages/france-cartes/**
+      - scripts/test_france_collect.py
+      - src/data/freshness-policy.json
+permissions:
+  contents: read
+concurrency:
+  group: france-cartes-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  essais:
+    if: github.repository == 'madmax91310/shinny-potato' && github.event.repository.visibility == 'public' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src/pages/france-cartes
+            src/data/freshness-policy.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r scripts/python-installer-requirements.txt
+      - run: python -m pip install -c scripts/python-constraints.txt xlrd==2.0.2
+      - run: python scripts/test_france_collect.py
+      - name: Première collecte isolée
+        run: |
+          python scripts/check_france_cartes.py --all
+          sha256sum france-cache/*.json > empreintes
+      - name: Seconde collecte avec le même cache
+        if: always() && !cancelled()
+        run: |
+          python scripts/check_france_cartes.py --all
+          sha256sum -c empreintes
+  actualisation:
+    if: github.event_name == 'schedule' && github.repository == 'madmax91310/shinny-potato' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            scripts
+            src/pages/france-cartes
+            src/data/freshness-policy.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r scripts/python-installer-requirements.txt
+      - run: python -m pip install -c scripts/python-constraints.txt xlrd==2.0.2
+      - run: python scripts/test_france_collect.py
+      - name: Synchroniser uniquement la branche des agrégats
+        run: |
+          set -euo pipefail
+          ref=refs/heads/france-cartes-data
+          previous=$(git ls-remote origin "$ref" | cut -f1)
+          mkdir france-cache
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 origin "$ref"
+            for f in status dvf insee ircom filosofi; do
+              git show "FETCH_HEAD:$f.json" > "france-cache/$f.json"
+            done
+          else
+            cp src/pages/france-cartes/{dvf,insee,ircom,filosofi}.json france-cache/
+          fi
+          rc=0
+          python scripts/check_france_cartes.py --folder france-cache || rc=$?
+          bash scripts/store-france-cartes.sh "$previous"
+          exit "$rc"

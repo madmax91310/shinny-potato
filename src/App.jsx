@@ -28,6 +28,7 @@ const MarketFacts = lazy(() => import('./pages/market-facts/App'))
 const TweetBank = lazy(() => import('./pages/tweet-bank/App'))
 const FactsheetTweets = lazy(() => import('./pages/factsheet-tweets/App'))
 const DataSearch = lazy(() => import('./pages/data-search/App'))
+const FranceCartes = lazy(() => import('./pages/france-cartes/App'))
 const HouseholdApp = lazy(() => import('./pages/france-100-menages/App'))
 const DataReview = lazy(() => import('./pages/data-review/App'))
 const Presentations = lazy(() => import('./pages/presentations/App'))
@@ -56,6 +57,7 @@ const TOOL_ELEMENTS = {
   '/fiches-pratiques': <PracticalSheets />,
   '/radar-editorial': <EditorialRadar />,
   '/presentations': <Presentations />,
+  '/france-en-cartes': <FranceCartes />,
   '/france-100-menages': <HouseholdApp />,
   '/donnees-a-revoir': <DataReview />,
   '/bibliotheque-donnees': <DataSearch />,
