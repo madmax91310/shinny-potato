@@ -159,4 +159,4 @@ for (const id of Object.keys(topics)) {
     openings.add(first)
   }
 }
-assert.equal(openings.size, 27)
+assert.equal(openings.size, Object.keys(topics).length * 3)

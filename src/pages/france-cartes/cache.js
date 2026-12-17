@@ -1,3 +1,4 @@
+import { attribution } from './credits.js'
 import { sources } from './lib.js'
 import policy from '../../data/freshness-policy.json' with { type: 'json' }
 const rules = policy.franceCartes
@@ -13,6 +14,7 @@ export function late(key, checked, now) {
 export function validate(key, source, record, now) {
   const base = sources[key]
   if (
+    !attribution(key, source) ||
     source.rules !== base.rules ||
     source.year < base.year ||
     !Number.isInteger(source.year) ||
@@ -29,7 +31,23 @@ export function validate(key, source, record, now) {
     throw Error('Métadonnées invalides')
   for (const code of Object.keys(base.data)) {
     const r = source.data[code]
-    if (key === 'dvf') {
+    if (key === 'evolution') {
+      const first = source.series[source.year - 5].data[code],
+        last = source.series[source.year].data[code]
+      for (const [price, n, ref] of [
+        [r.before, r.n0, first],
+        [r.after, r.n1, last],
+      ]) {
+        if (
+          !Number.isInteger(n) ||
+          n < 0 ||
+          ref.n !== n ||
+          ref.median !== price ||
+          (n < 40 ? price !== null : !(price > 0 && Number.isFinite(price)))
+        )
+          throw Error('Périodes DVF incompatibles')
+      }
+    } else if (key === 'dvf') {
       for (const type of ['Appartement', 'Maison']) {
         const { n, median } = r[type]
         if (
@@ -44,6 +62,14 @@ export function validate(key, source, record, now) {
         if (!Number.isFinite(r[k]) || r[k] < 0)
           throw Error('Indicateur invalide')
       if (
+        (key === 'decile' &&
+          (!(r.median > 0) || r.annual < r.median || r.annual > 250000)) ||
+        (key === 'loyer' &&
+          (!(r.total > 0) ||
+            r.used < 0.9 * r.total ||
+            r.used > r.total + 0.001 ||
+            r.pooled > r.used + 0.001 ||
+            !(r.amount / r.used > 0 && r.amount / r.used < 250))) ||
         (key === 'insee' && (!r.total || r.small > r.total)) ||
         (key === 'ircom' &&
           (!r.homes || !r.employees || !r.retired || r.taxed > r.homes)) ||
@@ -52,6 +78,18 @@ export function validate(key, source, record, now) {
         throw Error('Périmètre invalide')
     }
   }
+  if (
+    key === 'evolution' &&
+    Object.values(source.data).filter((r) => r.before && r.after).length <
+      rules.minimumDepartments
+  )
+    throw Error('Couverture DVF')
+  if (
+    key === 'decile' &&
+    source.national != null &&
+    !(Number.isFinite(source.national) && source.national > 0)
+  )
+    throw Error('Référence D9')
   return {
     ...source,
     checked: record.checked,
@@ -89,6 +127,8 @@ export async function refresh(now) {
           if (!record || record.checked < (best.checked ?? best.fetched))
             throw Error('Manquant')
           const source = best.sha256 === record.sha256 ? best : await get(key)
+          if (source.year < best.year || source.published < best.published)
+            throw Error('Régression de millésime')
           best = validate(key, source, record, now)
           try {
             localStorage.setItem(storageKey, JSON.stringify(best))

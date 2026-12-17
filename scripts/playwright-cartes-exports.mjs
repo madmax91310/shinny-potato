@@ -147,7 +147,10 @@ for (const engine of [chromium, webkit]) {
                     current.cuts.filter((c) => r.value >= c).length
                   ]
             assert.equal(label[0], r.code)
-            assert.equal(value[0], String(r.value))
+            assert.equal(
+              value[0],
+              (id === 'evolution' && r.value > 0 ? '+' : '') + String(r.value),
+            )
             assert.equal(value[1], labelColor(color))
             for (const [, , x, y, w, top, bottom] of [label, value]) {
               assert(x - w / 2 >= 0 && x + w / 2 <= 1080 && y > 0 && y < 1350)
@@ -248,7 +251,7 @@ for (const engine of [chromium, webkit]) {
         browser.version(),
         width,
         'px',
-        '27 PNG, 27 textes',
+        Object.keys(topics).length * 3 + ' PNG et autant de textes',
         'OK',
       )
       await page.close()

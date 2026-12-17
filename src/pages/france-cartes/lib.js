@@ -1,3 +1,7 @@
+import decile from './decile.json' with { type: 'json' }
+import loyer from './loyer.json' with { type: 'json' }
+import evolution from './evolution.json' with { type: 'json' }
+import { extraTheme, extraTopics, keys, defaults } from './extra.js'
 import { producers, attribution, composeTweet } from './credits.js'
 import ircom from './ircom.json' with { type: 'json' }
 import filo from './filosofi.json' with { type: 'json' }
@@ -16,6 +20,7 @@ export const topics = {
   pensions: 'Pensions et retraites par foyer',
   impot: 'Foyers imposés',
   communes: 'Habitants des petites communes',
+  ...extraTopics,
 }
 // Agrégat publié par l’Insee, jamais calculé sur les médianes départementales.
 const national = {
@@ -99,7 +104,15 @@ const family = (id) =>
       : themes[id]
         ? 'revenus'
         : 'immobilier'
-export const sources = { dvf, ircom, filosofi: filo, insee }
+export const sources = {
+  dvf,
+  ircom,
+  filosofi: filo,
+  insee,
+  decile,
+  loyer,
+  evolution,
+}
 export function generate(
   id,
   budget,
@@ -107,26 +120,31 @@ export function generate(
   angle = 'classement',
   department = '75',
   datasets = sources,
+  params = defaults,
 ) {
-  const theme = themes[id],
+  const extra = extraTheme(id, datasets[keys[id]] ?? {}, now, params)
+  const theme = extra ?? themes[id],
     social = family(id) === 'revenus',
     price = id === 'prix',
     area = !theme && !price,
     house = id === 'maison'
   const kind = house ? 'Maison' : 'Appartement',
-    sourceKey = theme?.tax
-      ? 'ircom'
-      : social
-        ? 'filosofi'
-        : theme
-          ? 'insee'
-          : 'dvf',
+    sourceKey =
+      keys[id] ??
+      (theme?.tax ? 'ircom' : social ? 'filosofi' : theme ? 'insee' : 'dvf'),
     source = datasets[sourceKey] ?? { data: {} }
   const { year, fetched } = source
   const expires = Math.min(
     Date.parse(source.checked ?? fetched) + rules.checkDays * 86400000,
     Date.UTC(
-      year + (theme?.tax ? 3 : theme ? 4 : 2),
+      year +
+        (['loyer', 'evolution', 'credit'].includes(id)
+          ? 2
+          : theme?.tax
+            ? 3
+            : theme
+              ? 4
+              : 2),
       (theme ? rules.populationExpiryMonth : rules.dvfExpiryMonth) - 1,
     ),
   )
@@ -173,8 +191,9 @@ export function generate(
   const high = rank(rows, -1),
     low = rank(rows, 1)
   const count = high.length
-  const error =
-    area && (!Number.isInteger(budget) || budget < 10000 || budget > 800000)
+  const error = extra?.invalid
+    ? 'Vérifiez les hypothèses du crédit et la mensualité disponible.'
+    : area && (!Number.isInteger(budget) || budget < 10000 || budget > 800000)
       ? 'Saisissez un budget entier entre 10 000 et 800 000 €.'
       : now >= expires
         ? 'Données à actualiser. Export suspendu.'
@@ -183,19 +202,27 @@ export function generate(
           : ''
   const producer = producers[sourceKey]
   const short = rows.filter((r) => r.info && r.raw === null).map((r) => r.code)
-  const coverage = theme?.tax
-    ? count + ' départements sur 101.'
-    : `${count} départements sur 101. ` +
-      (social
-        ? 'Guadeloupe, Martinique, Guyane et Mayotte non couvertes.'
-        : theme
-          ? 'Mayotte hors champ.'
-          : 'Bas-Rhin, Haut-Rhin, Moselle et Mayotte hors DVF.' +
-            (short.length
-              ? ' Moins de 50 ventes retenues dans les départements ' +
-                short.join(', ') +
-                '.'
-              : ''))
+  const coverage = extra
+    ? count +
+      ' départements sur 101. Hors classement (ND) • ' +
+      rows
+        .filter((r) => r.raw == null)
+        .map((r) => r.code)
+        .join(', ') +
+      '.'
+    : theme?.tax
+      ? count + ' départements sur 101.'
+      : `${count} départements sur 101. ` +
+        (social
+          ? 'Guadeloupe, Martinique, Guyane et Mayotte non couvertes.'
+          : theme
+            ? 'Mayotte hors champ.'
+            : 'Bas-Rhin, Haut-Rhin, Moselle et Mayotte hors DVF.' +
+              (short.length
+                ? ' Moins de 50 ventes retenues dans les départements ' +
+                  short.join(', ') +
+                  '.'
+                : ''))
   const description =
     title +
     ' ' +
@@ -203,7 +230,7 @@ export function generate(
     '. Par code départemental en ' +
     unit +
     ' (ND = indisponible). ' +
-    rows.map((r) => r.code + ' ' + r.value).join(', ')
+    rows.map((r) => r.code + ' ' + r.value).join(extra ? ',' : ', ')
   const cuts =
     theme?.cuts ??
     (price
@@ -215,9 +242,12 @@ export function generate(
     high.every((r) => r.code.length === 2 || r.code === '974')
       ? national[year]
       : undefined
-  const credits = attribution(sourceKey, source, reference)
+  const credits = attribution(sourceKey, source, reference, id)
   const base = {
+    signed: id === 'evolution',
     reference,
+    detail: extra?.detail,
+    secondary: source.weight ?? source.series?.[year - 5],
     credits,
     rows,
     sourceKey,
@@ -252,7 +282,11 @@ export function generate(
   // La carte conserve ses unités compactes. Le texte utilise les euros de Filosofi.
   const value = (r) => (id === 'niveau' ? r.info.MED_SL : r.value)
   const textUnit = id === 'niveau' ? '€' : unit
-  const quantity = (r) => fmt(value(r)) + ' ' + textUnit
+  const quantity = (r) =>
+    (id === 'evolution' && value(r) > 0 ? '+' : '') +
+    fmt(value(r)) +
+    ' ' +
+    textUnit
   const extremes = price ? [low, high] : [high, low]
   const [a, b] = extremes.map((side) => side[0])
   const selected = extremes[0].find((r) => r.code === department)
@@ -270,85 +304,89 @@ export function generate(
     (unit === '%' ? 'point' + (gap > 1 ? 's' : '') : textUnit) +
     ' de différence'
   const here = (r) => quantity(r) + ' ' + place(r)
-  const [subject, question, upper, lower, note, ending] = {
-    niveau: [
-      'Niveau de vie médian annuel',
-      'Quel est le niveau de vie médian dans votre département ?',
-      'où le niveau de vie médian est le plus élevé',
-      'où il est le plus faible',
-      'Ce montant tient compte des revenus du ménage, des prestations sociales, des impôts et de la composition du foyer.',
-      'Et vous, le chiffre de votre département vous surprend-il ? 👇',
-    ],
-    appartement: [
-      'Surface estimée d’un appartement pour ' + amount,
-      'Quelle surface d’appartement peut-on envisager avec ' + amount + ' ?',
-      'où la surface estimée est la plus grande',
-      'où elle est la plus petite',
-      'Le budget est divisé par le prix médian du m² des appartements.',
-      'Et chez vous, quelle surface voyez-vous dans les annonces à ce prix ? 👇',
-    ],
-    maison: [
-      'Surface estimée d’une maison pour ' + amount,
-      'Quelle surface de maison peut-on envisager avec ' +
-        amount +
-        ' dans votre département ?',
-      'où la surface estimée est la plus grande',
-      'où elle est la plus petite',
-      'La surface estimée correspond au budget divisé par le prix médian du m² des maisons.',
-      'Quelle surface de maison trouve-t-on pour ce budget près de chez vous ? 👇',
-    ],
-    prix: [
-      'Prix estimé d’un appartement de 60 m²',
-      'Combien coûte un appartement de 60 m² dans votre département ?',
-      'où le budget estimé est le plus bas',
-      'où il est le plus élevé',
-      'On multiplie le prix médian du m² des appartements par 60.',
-      'Quel budget prévoiriez-vous pour un 60 m² près de chez vous ? 👇',
-    ],
-    salaires: [
-      'Traitements et salaires déclarés par foyer',
-      'Combien les foyers de votre département déclarent-ils en traitements et salaires sur un an ?',
-      'où la moyenne est la plus élevée',
-      'où elle est la plus faible',
-      'La moyenne porte sur les foyers fiscaux qui déclarent ces revenus, avant déduction forfaitaire. Un même foyer peut déclarer plusieurs salaires.',
-      'La moyenne de votre département correspond-elle à ce que vous imaginiez ? 👇',
-    ],
-    pensions: [
-      'Pensions et retraites déclarées par foyer',
-      'Quel montant de pensions et de retraites les foyers déclarent-ils chaque année ?',
-      'où la moyenne est la plus élevée',
-      'où elle est la plus faible',
-      'La moyenne inclut les retraites, pensions et rentes avant déduction forfaitaire. Un foyer fiscal concerné peut réunir plusieurs bénéficiaires.',
-      'Et chez vous, quel montant moyen lisez-vous sur la carte ? 👇',
-    ],
-    impot: [
-      'Part des foyers fiscaux imposés',
-      'Quelle part des foyers fiscaux est imposée sur le revenu dans votre département ?',
-      'où cette part est la plus élevée',
-      'où elle est la plus faible',
-      'On rapporte le nombre de foyers imposés à l’ensemble des foyers fiscaux du département. Un foyer correspond à une déclaration.',
-      'Chez vous, cette part dépasse-t-elle un foyer sur deux ? 👇',
-    ],
-    pauvrete: [
-      'Taux de pauvreté',
-      'Quelle part de la population vit sous le seuil de pauvreté dans votre département ?',
-      'où le taux de pauvreté est le plus élevé',
-      'où il est le plus faible',
-      'Le seuil de pauvreté correspond à 60 % du niveau de vie médian national. On compte les personnes dont le niveau de vie est inférieur à ce seuil.',
-      'Quel est le taux de pauvreté dans votre département ? 👇',
-    ],
-    communes: [
-      'Part de la population vivant dans une commune de moins de 2 000 habitants',
-      'Dans votre département, quelle part de la population vit dans une commune de moins de 2 000 habitants ?',
-      'où cette part est la plus élevée',
-      'où elle est la plus faible',
-      'On compte les habitants de ces communes parmi tous ceux du département. Une part arrondie à 0 % peut être positive.',
-      'Dans votre département, ces communes regroupent-elles la majorité des habitants ? 👇',
-    ],
-  }[id]
-  const comparison = reference
-    ? `À titre de comparaison, le niveau de vie médian en France métropolitaine et à La Réunion s'établit à ${fmt(reference.annual)} € par an, soit ${fmt(Math.round(reference.annual / 12))} € par mois.`
-    : ''
+  const [subject, question, upper, lower, note, ending] =
+    extra?.words ??
+    {
+      niveau: [
+        'Niveau de vie médian annuel',
+        'Quel est le niveau de vie médian dans votre département ?',
+        'où le niveau de vie médian est le plus élevé',
+        'où il est le plus faible',
+        'Ce montant tient compte des revenus du ménage, des prestations sociales, des impôts et de la composition du foyer.',
+        'Et vous, le chiffre de votre département vous surprend-il ? 👇',
+      ],
+      appartement: [
+        'Surface estimée d’un appartement pour ' + amount,
+        'Quelle surface d’appartement peut-on envisager avec ' + amount + ' ?',
+        'où la surface estimée est la plus grande',
+        'où elle est la plus petite',
+        'Le budget est divisé par le prix médian du m² des appartements.',
+        'Et chez vous, quelle surface voyez-vous dans les annonces à ce prix ? 👇',
+      ],
+      maison: [
+        'Surface estimée d’une maison pour ' + amount,
+        'Quelle surface de maison peut-on envisager avec ' +
+          amount +
+          ' dans votre département ?',
+        'où la surface estimée est la plus grande',
+        'où elle est la plus petite',
+        'La surface estimée correspond au budget divisé par le prix médian du m² des maisons.',
+        'Quelle surface de maison trouve-t-on pour ce budget près de chez vous ? 👇',
+      ],
+      prix: [
+        'Prix estimé d’un appartement de 60 m²',
+        'Combien coûte un appartement de 60 m² dans votre département ?',
+        'où le budget estimé est le plus bas',
+        'où il est le plus élevé',
+        'On multiplie le prix médian du m² des appartements par 60.',
+        'Quel budget prévoiriez-vous pour un 60 m² près de chez vous ? 👇',
+      ],
+      salaires: [
+        'Traitements et salaires déclarés par foyer',
+        'Combien les foyers de votre département déclarent-ils en traitements et salaires sur un an ?',
+        'où la moyenne est la plus élevée',
+        'où elle est la plus faible',
+        'La moyenne porte sur les foyers fiscaux qui déclarent ces revenus, avant déduction forfaitaire. Un même foyer peut déclarer plusieurs salaires.',
+        'La moyenne de votre département correspond-elle à ce que vous imaginiez ? 👇',
+      ],
+      pensions: [
+        'Pensions et retraites déclarées par foyer',
+        'Quel montant de pensions et de retraites les foyers déclarent-ils chaque année ?',
+        'où la moyenne est la plus élevée',
+        'où elle est la plus faible',
+        'La moyenne inclut les retraites, pensions et rentes avant déduction forfaitaire. Un foyer fiscal concerné peut réunir plusieurs bénéficiaires.',
+        'Et chez vous, quel montant moyen lisez-vous sur la carte ? 👇',
+      ],
+      impot: [
+        'Part des foyers fiscaux imposés',
+        'Quelle part des foyers fiscaux est imposée sur le revenu dans votre département ?',
+        'où cette part est la plus élevée',
+        'où elle est la plus faible',
+        'On rapporte le nombre de foyers imposés à l’ensemble des foyers fiscaux du département. Un foyer correspond à une déclaration.',
+        'Chez vous, cette part dépasse-t-elle un foyer sur deux ? 👇',
+      ],
+      pauvrete: [
+        'Taux de pauvreté',
+        'Quelle part de la population vit sous le seuil de pauvreté dans votre département ?',
+        'où le taux de pauvreté est le plus élevé',
+        'où il est le plus faible',
+        'Le seuil de pauvreté correspond à 60 % du niveau de vie médian national. On compte les personnes dont le niveau de vie est inférieur à ce seuil.',
+        'Quel est le taux de pauvreté dans votre département ? 👇',
+      ],
+      communes: [
+        'Part de la population vivant dans une commune de moins de 2 000 habitants',
+        'Dans votre département, quelle part de la population vit dans une commune de moins de 2 000 habitants ?',
+        'où cette part est la plus élevée',
+        'où elle est la plus faible',
+        'On compte les habitants de ces communes parmi tous ceux du département. Une part arrondie à 0 % peut être positive.',
+        'Dans votre département, ces communes regroupent-elles la majorité des habitants ? 👇',
+      ],
+    }[id]
+  const comparison =
+    extra?.comparison ??
+    (reference
+      ? `À titre de comparaison, le niveau de vie médian en France métropolitaine et à La Réunion s'établit à ${fmt(reference.annual)} € par an, soit ${fmt(Math.round(reference.annual / 12))} € par mois.`
+      : '')
   const rounded = Math.round(gap / 1000) * 1000
   const annualGap =
     rounded > gap && rounded - gap <= gap * 0.05
@@ -356,11 +394,15 @@ export function generate(
       : gapLabel
   const difference = id === 'niveau' ? annualGap + ' par an !' : gapLabel + ' !'
   const period =
-    angle !== 'classement' || !theme || reference
-      ? ''
-      : theme.tax
-        ? 'Revenus de ' + year + ' • '
-        : 'En ' + year + ' • '
+    id === 'credit' && angle === 'classement'
+      ? 'Ventes de ' + year + ' • '
+      : id === 'evolution' && angle === 'classement'
+        ? 'De ' + (year - 5) + ' à ' + year + ' • '
+        : angle !== 'classement' || !theme || reference
+          ? ''
+          : theme.tax
+            ? 'Revenus de ' + year + ' • '
+            : 'En ' + year + (id === 'decile' ? ', par mois • ' : ' • ')
   const explanation = theme
     ? note
     : `${note} Estimation sur les ventes simples de ${year}, hors frais et travaux, sans garantie d’offre. Avec les dépendances, le classement peut changer.`
@@ -370,7 +412,11 @@ export function generate(
       : `${here(a)} contre ${here(b)}.`
   const sample = (r) =>
     `${r.name} — ${fmt(Math.round(r.info.median))} €/m² sur ${fmt(r.info.n)} ventes`
-  const context = theme ? '' : [a, b].map(sample).join('\n')
+  const context = extra
+    ? count + ' départements comparés sur 101. Classement avant arrondi.'
+    : theme
+      ? ''
+      : [a, b].map(sample).join('\n')
   const paragraphs = []
   if (angle === 'local') {
     const near = extremes[0]
@@ -395,7 +441,11 @@ export function generate(
       context,
     )
   } else {
-    paragraphs.push('🇫🇷 ' + question, period + range, difference, context)
+    const opening =
+      id === 'evolution' && a.raw > 0 && b.raw < 0
+        ? 'Dans quels départements le prix des appartements a-t-il le plus augmenté en cinq ans ?'
+        : question
+    paragraphs.push('🇫🇷 ' + opening, period + range, difference, context)
     const numbers = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
     for (const [i, side] of extremes.entries()) {
       const first = side.filter((r) => r.place <= 5)
@@ -411,6 +461,7 @@ export function generate(
       )
     }
   }
+  if (extra && angle === 'local') paragraphs.push(context)
   paragraphs.push(comparison, '💡 ' + explanation, ending)
   const body = paragraphs.filter(Boolean).join('\n\n')
   return { ...base, body, tweet: composeTweet(body, credits) }
@@ -507,8 +558,8 @@ export function weekOf(now) {
   return +date
 }
 const groups = [
-  ['appartement', 'maison', 'prix'],
-  ['salaires', 'pensions', 'niveau'],
+  ['appartement', 'maison', 'prix', 'credit', 'evolution', 'loyer'],
+  ['salaires', 'pensions', 'niveau', 'decile'],
   ['impot', 'pauvrete', 'communes'],
 ]
 export function suggestions(
