@@ -1,6 +1,6 @@
 # Couverture des expositions
 
-Contrôle automatique : 2026-12-16T18:42:55.587Z.
+Contrôle automatique : 2026-12-17T14:59:40.547Z.
 
 708 actifs distincts ; 639 avec au moins 99,5 % de pays et secteurs ; 64 hors classification ; 5 à compléter. Les alias d’un même ISIN sont comptés une fois.
 
@@ -12,4 +12,4 @@ Les actifs hors classification ne sont pas des lacunes. Une date expirée, une t
 | Vanguard LifeStrategy 40% Equity UCITS ETF (EUR) Accumulating | IE00BMVB5M21 | 0.00 % | 0.00 % | Ventilation absente |
 | Vanguard LifeStrategy 60% Equity UCITS ETF (EUR) Accumulating | IE00BMVB5P51 | 0.00 % | 0.00 % | Ventilation absente |
 | Vanguard LifeStrategy 80% Equity UCITS ETF (EUR) Accumulating | IE00BMVB5R75 | 0.00 % | 0.00 % | Ventilation absente |
-| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.18 % | 100.00 % | Table partielle |
+| Avantis Global Small Cap Value UCITS ETF USD Acc | IE0003R87OG3 | 99.31 % | 100.00 % | Table partielle |
