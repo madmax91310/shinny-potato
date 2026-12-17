@@ -63,7 +63,7 @@ const themes = {
     unit: 'k€',
     cuts: [21, 23, 25, 27, 29],
     measure: (r) => r.MED_SL / 1000,
-    note: 'La moitié des personnes vit sous ce niveau de vie annuel. Il tient compte de la composition du ménage.',
+    note: 'Revenu disponible annuel du ménage par unité de consommation. La moitié des personnes se situe sous la médiane.',
   },
   pauvrete: {
     title: 'Quel taux de pauvreté ?',
@@ -71,7 +71,7 @@ const themes = {
     unit: '%',
     cuts: [10, 13, 16, 19, 22],
     measure: (r) => r.PR_MD60,
-    note: 'Le seuil correspond à 60 % du niveau de vie médian national.',
+    note: 'Part des personnes sous 60 % du niveau de vie médian national.',
   },
   communes: {
     title: 'Vivre dans une petite commune',
@@ -79,7 +79,7 @@ const themes = {
     unit: '%',
     cuts: [5, 15, 25, 35, 45],
     measure: (r) => (100 * r.small) / r.total,
-    note: 'Population municipale des communes de moins de 2 000 habitants rapportée à celle du département.',
+    note: 'Population municipale des communes de moins de 2 000 habitants rapportée à celle du département. Une part arrondie à 0 % peut être positive.',
   },
 }
 const family = (id) =>
@@ -239,7 +239,7 @@ export function generate(
           '. ' +
           r.name +
           ' — ' +
-          r.value +
+          fmt(r.value) +
           ' ' +
           unit +
           (r.tie ? ' (ex æquo)' : ''),
@@ -258,55 +258,95 @@ export function generate(
     }
   const diff = high[0].value - low[0].value
   const gap =
-    diff +
+    fmt(diff) +
     ' ' +
     (unit === '%' ? 'point' + (diff > 1 ? 's' : '') : unit) +
     ' de différence'
-  const subject = house ? 'de maison' : 'd’appartement'
-  const question = questions[id]
-  const contrast = `${quantity(a)} ${place(a)} contre ${quantity(b)} ${place(b)}`
-  const headline = area
-    ? `Au prix médian du m², ce budget représente environ ${contrast}.`
-    : `${contrast}.`
   const note = theme
     ? theme.note
-    : `Estimation hors frais et travaux, sans garantie d’offre. Inclure les ventes avec dépendances peut modifier le classement.`
+    : 'Estimation au prix médian du m², hors frais et travaux, sans garantie d’offre. Avec les dépendances, le classement peut changer.'
   const footer = `${theme ? '' : 'Ventes simples • '}${year} • ${producer} • ${count}/101 départements`
-  const ending = area
-    ? 'Et chez vous, avec ce budget, quelle surface trouvez-vous ? 👇'
-    : endings[id]
-  const limit = theme
-    ? '\n\n' + theme.subtitle
-    : `\n\nCalcul sur ${fmt(a.info.n)} ventes simples ${place(a)} et ${fmt(b.info.n)} ${place(b)}.`
   const sides = labels[id] ?? [
     'Les plus grandes surfaces théoriques',
     'Les plus petites surfaces théoriques',
   ]
   const sections = price ? [low, high] : [high, low]
   const lists = sections.map((s, i) => sides[i] + '\n' + list(s)).join('\n\n')
-  const intro = area
-    ? `Avec ${amount}, quelle surface ${subject} peut-on envisager dans votre département ?`
-    : question
-  let body = `🇫🇷 ${intro}\n\n${headline}\nSoit ${gap}.${limit}\n\n${lists}`
+  const geoValue = (r) => quantity(r) + ' ' + place(r)
+  const x = geoValue(a),
+    y = geoValue(b)
+  const ratio = area ? fmt(Math.round((a.raw / b.raw) * 10) / 10) : null
+  const sample = (r) =>
+    `${r.name} • ${fmt(Math.round(r.info.median))} €/m² sur ${fmt(r.info.n)} ventes`
+  const stories = {
+    appartement: [
+      `🇫🇷 ${y}, ${x}. Le budget est le même.`,
+      `Avec ${amount}, la surface estimée d’un appartement est environ ${ratio} fois plus grande ${place(a)} ${/^[aeiou]/.test(place(b)) || place(b).startsWith('à') ? 'qu’' : 'que '}${place(b)}.`,
+      `${gap} pour un appartement à ${amount}.`,
+      'Et chez vous, quelle surface voyez-vous dans les annonces à ce prix ? 👇',
+    ],
+    maison: [
+      `Pour une maison, ${amount} représentent environ ${x} contre ${y}.`,
+      'Le calcul porte sur la surface bâtie de la maison.',
+      `Maison • Entre ${article(a)} et ${article(b)}, ${gap} avec ${amount}.`,
+      'Quelle surface de maison trouve-t-on pour ce budget près de chez vous ?',
+    ],
+    prix: [
+      `Un appartement de 60 m² à ${x} ou à ${y} ?`,
+      'La carte donne un ordre de grandeur pour la même surface dans chaque département couvert.',
+      `${gap} pour 60 m² entre ces deux départements.`,
+      'Quel budget faudrait-il pour un 60 m² chez vous ?',
+    ],
+    salaires: [
+      `Traitements et salaires déclarés par foyer • ${x}, ${y}.`,
+      'Deux salaires peuvent figurer sur une seule déclaration. Où se situe la moyenne de votre département ?',
+      `Sur un an, ${gap} en moyenne par foyer pour les traitements et salaires.`,
+      'Quelle moyenne annuelle voyez-vous chez vous ?',
+    ],
+    pensions: [
+      `Les foyers déclarent en moyenne ${x} en pensions et retraites, contre ${y}.`,
+      'Combien les foyers concernés déclarent-ils sur un an dans votre département ?',
+      `Pensions et retraites • ${gap} par foyer sur une année.`,
+      'Quel montant moyen lisez-vous sur la carte près de chez vous ?',
+    ],
+    impot: [
+      `${x} contre ${y} • c’est la part des foyers fiscaux imposés.`,
+      'Dans quels départements cette part dépasse-t-elle un foyer sur deux ?',
+      `Impôt sur le revenu • ${gap} entre ${article(a)} et ${article(b)}.`,
+      'Chez vous, plus ou moins de la moitié des foyers sont-ils imposés ?',
+    ],
+    niveau: [
+      `Le niveau de vie médian annuel atteint ${x} et ${y}.`,
+      'Pour comparer deux ménages, la carte tient compte du nombre de personnes et de leur âge.',
+      `${gap} de niveau de vie médian annuel entre ces deux départements.`,
+      'Quelle médiane annuelle lisez-vous dans votre département ?',
+    ],
+    pauvrete: [
+      `${x}, ${y}. C’est la part de la population sous le seuil de pauvreté.`,
+      'Dans quels départements cette part dépasse-t-elle une personne sur cinq ?',
+      `Taux de pauvreté • ${gap} entre ${article(a)} et ${article(b)}.`,
+      'Quelle part de la population vit sous ce seuil chez vous ?',
+    ],
+    communes: [
+      `Les communes de moins de 2 000 habitants regroupent ${quantity(a)} de la population ${place(a)}, contre ${y}.`,
+      'Dans quels départements ces communes regroupent-elles la majorité des habitants ?',
+      `Petites communes • ${gap} entre ${article(a)} et ${article(b)}.`,
+      'Chez vous, quelle part des habitants vit dans ces petites communes ?',
+    ],
+  }
+  const [opening, lead, duel, ending] = stories[id]
+  const evidence = theme ? '' : '\n\n' + pair.map(sample).join('\n')
+  let body = `${opening}\n\n${lead}${area ? ' Soit ' + gap + '.' : ''}${evidence}\n\n${lists}`
   if (angle === 'duel') {
     const details = theme
-      ? theme.subtitle
-      : `Prix médians au m² des ${house ? 'maisons' : 'appartements'} sur les ventes simples`
-    body =
-      `${contrast}.\n\n${intro}\n\n${details}\n` +
-      pair
-        .map(
-          (r) =>
-            `${r.name} • ${theme ? quantity(r) : fmt(Math.round(r.info.median)) + ' €/m² sur ' + fmt(r.info.n) + ' ventes'}`,
-        )
-        .join('\n') +
-      `\n\nSoit ${gap}.`
+      ? theme.subtitle +
+        '\n' +
+        pair.map((r) => r.name + ' — ' + quantity(r)).join('\n')
+      : x + ' contre ' + y + '.' + evidence
+    body = duel + '\n\n' + details
   }
   if (local) {
     const rankRow = sections[0].find((r) => r.code === department)
-    const detail = theme
-      ? theme.subtitle
-      : `${house ? 'Maisons' : 'Appartements'} • ${fmt(selected.info.n)} ventes simples • médiane de ${fmt(Math.round(selected.info.median))} €/m²`
     const near = sections[0]
       .filter((r) => r.code !== department)
       .sort(
@@ -314,34 +354,28 @@ export function generate(
           Math.abs(a.raw - selected.raw) - Math.abs(b.raw - selected.raw),
       )
       .slice(0, 2)
+    const value = quantity(selected)
+    const localLine = {
+      appartement: `Avec ${amount}, on estime la surface d’un appartement à ${value}`,
+      maison: `Avec ${amount}, la surface estimée d’une maison atteint ${value}`,
+      prix: `Pour 60 m² en appartement, comptez environ ${value}`,
+      salaires: `${value} de traitements et salaires par an en moyenne par foyer concerné`,
+      pensions: `Pensions et retraites déclarées, ${value} par an en moyenne par foyer concerné`,
+      impot: `${value} des foyers fiscaux sont imposés`,
+      niveau: `La médiane annuelle du niveau de vie atteint ${value}`,
+      pauvrete: `${value} des personnes vivent sous le seuil de pauvreté`,
+      communes: `Part des habitants en commune de moins de 2 000 habitants • ${value}`,
+    }
+    const position = `Rang ${rankRow.place} sur ${count}${rankRow.tie ? ' (ex æquo)' : ''}, ${price ? 'du moins cher au plus cher' : 'de la valeur la plus élevée à la plus faible'}.`
     body =
-      `📍 ${selected.name} • ${quantity(selected)}${area ? ' pour ' + amount : ''}\n\n${intro}\n${detail}.\n\nRang ${rankRow.place} sur ${count}${rankRow.tie ? ' (ex æquo)' : ''}, ${price ? 'du moins cher au plus cher' : 'de la valeur la plus élevée à la plus faible'}.\n\nLes deux valeurs les plus proches\n` +
+      `📍 ${selected.name} • ${localLine[id]}.\n\n${theme ? '' : sample(selected) + '\n'}${position}\n\nLes deux valeurs les plus proches\n` +
       near.map((r) => r.name + ' — ' + quantity(r)).join('\n')
   }
-  return { ...base, tweet: `${body}\n\n${note}\n${footer}\n\n${ending}` }
-}
-const questions = {
-  prix: 'Quel budget prévoir pour un appartement de 60 m² dans votre département ?',
-  niveau: 'Quel est le niveau de vie médian dans votre département ?',
-  pauvrete:
-    'Quelle part de la population vit sous le seuil de pauvreté dans votre département ?',
-  impot:
-    'Quelle part des foyers fiscaux paie l’impôt sur le revenu dans votre département ?',
-  communes:
-    'Combien de personnes sur 100 vivent dans une commune de moins de 2 000 habitants près de chez vous ?',
-  salaires:
-    'Combien les foyers déclarent-ils en traitements et salaires sur une année ?',
-  pensions:
-    'Combien les foyers déclarent-ils en retraites et pensions sur une année ?',
-}
-const endings = {
-  prix: 'Et chez vous, combien coûte un 60 m² ?',
-  niveau: 'Où se situe votre département ?',
-  pauvrete: 'Quel est le taux dans votre département ?',
-  impot: 'Et chez vous, quelle part des foyers est imposée ?',
-  communes: 'Combien d’habitants compte votre commune ?',
-  salaires: 'Quelle est la moyenne dans votre département ?',
-  pensions: 'Et dans votre département, quel montant est déclaré ?',
+  const rounding = angle === 'duel' ? '' : ' Classement avant arrondi.'
+  return {
+    ...base,
+    tweet: `${body}\n\n${note}${rounding}\n${footer}\n\n${ending}`,
+  }
 }
 const labels = {
   prix: ['Les budgets les plus bas', 'Les budgets les plus élevés'],
@@ -384,6 +418,7 @@ function place(r) {
 }
 function article({ name, code }) {
   if (['75', '976'].includes(code)) return name
+  if (code === '974') return name
   if (/^(La |Le |Les )/.test(name)) return name[0].toLowerCase() + name.slice(1)
   if (
     [

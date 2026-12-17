@@ -95,3 +95,25 @@ npm run verify:factsheet-tweets
 ```
 
 La recette navigateur vérifie 27 PNG et 27 textes par moteur sur ordinateur, la navigation et l’export à 360, 375 et 430 px, les deux Corses, les cinq DROM, le Territoire de Belfort, le budget libre et quatre budgets usuels. Chromium teste le presse-papiers, les deux moteurs le fichier texte. Émulation Linux, sans appareil physique. Le test des fiches d’indices échoue aussi sur 5529f49 sur l’identité graphique de CARETRUST REIT INC. Aucun seuil de contrôle réduit.
+
+## Finalisation du 17 décembre • comparaison sur la livraison d’octobre
+
+[606 lignes, 101 départements × 3 sujets × 2 méthodes](france-cartes-comparaison.csv). Reproduire après la commande d’audit ci-dessus et comparaison du résultat avec france-cartes-dvf.csv.
+
+```sh
+cmp audit.csv docs/france-cartes-dvf.csv
+python scripts/compare_france_dvf.py > comparaison.csv
+cmp comparaison.csv docs/france-cartes-comparaison.csv
+```
+
+A conserve les seules ventes simples définies ci-dessus. B inclut A et ajoute les mutations avec annexes admissibles, un prix par mutation et la seule surface du logement au dénominateur. Les dépendances peuvent augmenter le prix attribué au m² du logement. L’échantillon change aussi. Le signe du déplacement de la médiane n’est donc pas imposé. On conserve **A** pour les trois cartes. Il s’agit d’estimer une surface résidentielle ou le prix de 60 m². A limite le mélange avec des annexes non ventilables, au prix d’une sélection plus stricte. Les deux méthodes gardent le seuil de 50 ventes. B est une analyse de sensibilité, avec un avantage en effectif. Ni A ni B ne garantissent un bien à ce prix.
+
+Les exclusions du CSV sont les autres mutations du département, y compris les autres types. Voir le fichier DVF pour le détail des filtres. Quartiles en €/m², résultats en m² ou en milliers d’euros pour 60 m². Le premier rang correspond à la plus grande surface ou au prix le plus faible. Les colonnes inverses partent de l’autre extrémité. Les écarts sont B moins A. Une case de rang vide indique une valeur non publiable ou hors du champ commun. La colonne des égalités apparentes donne les codes de même affichage mais de rang distinct, par exemple 90 et 02 à 154 m² en A. Les égalités exactes partagent le rang.
+
+|Sujets et champ|Cinq premiers A → B|Cinq derniers, depuis le dernier A → B|
+|---|---|---|
+|Appartements et 60 m², 90 → 96|70 08 90 02 79 → 58 08 52 70 55|75 92 94 06 93 → 75 92 06 94 74|
+|Mêmes sujets, 90 communs|70 08 90 02 79 → 08 70 02 90 43|75 92 94 06 93 → 75 92 06 94 74|
+|Maisons, 97 communs|23 58 55 52 36 → 23 55 58 52 36|75 92 06 94 74 → mêmes cinq|
+
+La Haute-Saône passe du rang 1 au rang 2 à champ commun et au rang 4 en incluant les nouveaux entrants. Seule la Creuse reste sous le seuil en B pour les appartements. Le texte privilégie les estimations chiffrées, mentionne la sensibilité et indique les effectifs. Les 27 ouvertures et les parcours complets aux quatre largeurs sont maintenant contrôlés par les scripts de rotation et d’export. Le correctif Russell 2000 réutilise les marques CareTrust et Ryman et ajoute celles de TG Therapeutics et Krystal Biotech, avec vérification des quatre fichiers par empreinte. Il remplace le constat d’échec initial des fiches.

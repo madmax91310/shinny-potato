@@ -77,13 +77,29 @@ for (const engine of [chromium, webkit]) {
           await field.inputValue(),
           generate('appartement', budget).tweet,
         )
+        await view('Aperçu')
+        await tab('Texte')
+        const expected = generate('appartement', budget).tweet
+        assert.equal(
+          (await download('Télécharger le texte')).toString(),
+          expected,
+        )
+        if (engine === chromium) {
+          await btn('Copier le tweet').click()
+          assert.equal(
+            await page.evaluate(() => navigator.clipboard.readText()),
+            expected,
+          )
+        }
+        await view('Réglages')
       }
+      console.log(name, width, '5 budgets OK')
       await page.locator('.fc input').fill('0')
       assert(await btn('Télécharger le PNG').isDisabled())
       await page.locator('.fc input').fill('200000')
-      for (const id of mobile ? ['appartement'] : Object.keys(topics)) {
+      for (const id of Object.keys(topics)) {
         await select.first().selectOption(id)
-        for (const palette of mobile ? ['Atlas'] : Object.keys(palettes)) {
+        for (const palette of Object.keys(palettes)) {
           await btn(palette).click()
           await view('Aperçu')
           await tab('Image')
@@ -135,7 +151,7 @@ for (const engine of [chromium, webkit]) {
           )
           if (out && !mobile && engine === chromium)
             await writeFile(out + '/' + id + palette + '.png', png)
-          if (out && mobile)
+          if (out && mobile && id === 'appartement' && palette === 'Atlas')
             await page.screenshot({ path: out + '/' + name + width + '.png' })
           await view('Réglages')
         }
@@ -185,13 +201,22 @@ for (const engine of [chromium, webkit]) {
         )
         if (!model.error) assert.equal(await field.inputValue(), model.tweet)
       }
+      await page.clock.setFixedTime(
+        new Date(generate('appartement', 200000).expires + 86400000),
+      )
+      await page.reload()
+      await page
+        .getByText('Données à actualiser. Export suspendu.', { exact: true })
+        .first()
+        .waitFor({ state: 'attached' })
+      assert(await btn('Télécharger le PNG').isDisabled())
       assert.deepEqual(errors, [])
       console.log(
         name,
         browser.version(),
         width,
         'px',
-        mobile ? '1 PNG, 3 textes' : '27 PNG, 27 textes',
+        '27 PNG, 27 textes',
         'OK',
       )
       await page.close()

@@ -9,6 +9,9 @@ on:
       - .github/workflows/check-france-cartes.yml
       - scripts/france_collect.py
       - scripts/check_france_cartes.py
+      - src/pages/france-cartes/**
+      - scripts/test_france_collect.py
+      - src/data/freshness-policy.json
 permissions:
   contents: read
 concurrency:

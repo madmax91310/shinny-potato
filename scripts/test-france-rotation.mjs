@@ -136,3 +136,16 @@ assert(
     fallback,
   ).tweet,
 )
+const openings = new Set()
+for (const id of Object.keys(topics)) {
+  for (const angle of Object.keys(angles)) {
+    const m = generate(id, 200000, start, angle)
+    const first = m.tweet.split('\n')[0]
+    assert(/\d/.test(first))
+    assert(
+      m.tweet.includes(m.count + '/101') && m.tweet.includes(String(m.year)),
+    )
+    openings.add(first)
+  }
+}
+assert.equal(openings.size, 27)
