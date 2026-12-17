@@ -29,7 +29,7 @@ for (const id of cards) {
     const c = row.code
     const d = sources.decile.data[c],
       l = sources.loyer.data[c],
-      a = sources.dvf.data[c]?.Appartement,
+      a = sources.evolution.series[card.year].data[c],
       h = sources.evolution.series
     let value
     if (id === 'decile' && d) {
@@ -38,7 +38,7 @@ for (const id of cards) {
     }
     if (id === 'loyer' && l) {
       assert(l.used >= 0.9 * l.total)
-      value = (l.amount / l.used) * 60
+      value = (l.amount / l.used) * 52
     }
     if (id === 'credit' && a?.median) value = loan.capital / a.median
     if (id === 'evolution') {
@@ -74,7 +74,7 @@ delete data.decile.national
 assert(
   !make('decile', data).tweet.includes('En France métropolitaine, ce seuil'),
 )
-data.dvf.data['91'].Appartement.median = null
+data.evolution.data['91'].after = null
 assert.equal(make('credit', data).rows.find((r) => r.code === '91').raw, null)
 for (const factor of [0.8, 1.2]) {
   for (const row of Object.values(data.evolution.data))
@@ -135,3 +135,17 @@ assert.throws(() =>
 console.log(
   'Classements complets, calculs, blocages et transitions simulées vérifiés.',
 )
+
+for (const surface of [60, undefined, 53]) {
+  remote.loyer = { ...sources.loyer, sha256: 'b'.repeat(64), surface }
+  assert(!make('loyer', remote).tweet)
+  const safe = await refresh(now)
+  assert.equal(safe.loyer.surface, 52)
+  assert(safe.loyer.warning)
+}
+remote.loyer = sources.loyer
+assert(!(await refresh(now)).loyer.warning)
+globalThis.fetch = async () => ({ ok: false, status: 404 })
+assert.equal((await refresh(now)).loyer.surface, 52)
+for (const id of cards) assert(!make(id).tweet.includes('avant arrondi'))
+assert(Math.abs(loan.capital - 135320.55) < 0.005)

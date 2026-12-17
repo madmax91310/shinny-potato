@@ -45,7 +45,7 @@ export function validate(key, source, record, now) {
           n < 0 ||
           ref.n !== n ||
           ref.median !== price ||
-          (n < 40 ? price !== null : !(price > 0 && Number.isFinite(price)))
+          (n < 50 ? price !== null : !(price > 0 && Number.isFinite(price)))
         )
           throw Error('Périodes DVF incompatibles')
       }
@@ -70,6 +70,7 @@ export function validate(key, source, record, now) {
           (!(r.total > 0) ||
             r.used < 0.9 * r.total ||
             r.used > r.total + 0.001 ||
+            r.fragile > r.used + 0.001 ||
             r.pooled > r.used + 0.001 ||
             !(r.amount / r.used > 0 && r.amount / r.used < 250))) ||
         (key === 'insee' && (!r.total || r.small > r.total)) ||

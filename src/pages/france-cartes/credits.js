@@ -8,8 +8,10 @@ export const mapSource = {
     'https://raw.githubusercontent.com/madmax91310/shinny-potato/8fdcbc083302f3310599a3ea1030febfafaf4461/src/pages/france-cartes/geo.json',
 }
 export const producers = {
+  owners: 'Source : Insee, recensement de la population',
   decile: 'Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi',
-  loyer: 'Ministère de la Transition écologique, Carte des loyers',
+  loyer:
+    'Ministère de la Transition écologique, Carte des loyers, appartement de 52 m²',
   evolution: 'DGFiP, DVF',
   filosofi: 'Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi',
   insee: 'Source : Insee, populations de référence',
@@ -35,6 +37,13 @@ function matches(key, { year, url }) {
             year +
             '/',
         ) && url.endsWith('/pred-app-mef-dhup.csv')
+      )
+    case 'owners':
+      return (
+        url ===
+        'https://api.insee.fr/melodi/file/DS_RP_TD_LOGEMENT_CARACT_PRINC/DS_RP_TD_LOGEMENT_CARACT_PRINC_' +
+          year +
+          '_CSV_FR'
       )
     case 'evolution':
       return (
@@ -88,6 +97,15 @@ export function attribution(key, source, reference, id) {
     Number(published.slice(0, 4)) < year ||
     typeof url !== 'string' ||
     !matches(key, source)
+  )
+    return ''
+  if (key === 'loyer' && source.surface !== 52) return ''
+  if (
+    key === 'evolution' &&
+    (source.method !== 'appartement-annexes-v1' ||
+      [year, year - 5].some(
+        (y) => source.series?.[y]?.method !== source.method,
+      ))
   )
     return ''
   const dates = new Set(['MAJ ' + date(published)])
@@ -150,17 +168,18 @@ export function attribution(key, source, reference, id) {
         )
       )
         return ''
-      entries.push(
-        'DVF ' +
-          secondary.year +
-          (secondary.url.includes('cquest')
-            ? ', archive CQuest du '
-            : ', MAJ ') +
-          date(secondary.published),
-      )
+      if (id !== 'credit')
+        entries.push(
+          'DVF ' +
+            secondary.year +
+            (secondary.url.includes('cquest')
+              ? ', archive CQuest du '
+              : ', MAJ ') +
+            date(secondary.published),
+        )
     }
   }
-  if (['credit', 'decile', 'loyer', 'evolution'].includes(id))
+  if (['owners', 'credit', 'decile', 'loyer', 'evolution'].includes(id))
     entries.push(
       id === 'credit'
         ? 'Simulation Épargnant Libre, taux conventionnel'

@@ -333,6 +333,8 @@ def check(old, new):
                 raise ValueError("D9 " + code)
             continue
         if "pooled" in ref:
+            if new.get("surface") != 52 or not 0 <= row["fragile"] <= row["used"]:
+                raise ValueError("Référence ANIL")
             if (
                 not 0 < 0.9 * row["total"] <= row["used"] <= row["total"] + 0.001
                 or abs(row["amount"] / row["used"] / (ref["amount"] / ref["used"]) - 1)
@@ -341,9 +343,13 @@ def check(old, new):
                 raise ValueError("Loyer " + code)
             continue
         if "before" in ref:
+            from france_history import METHOD
+
+            if new.get("method") != METHOD:
+                raise ValueError("Méthode DVF")
             for field, n in [("before", "n0"), ("after", "n1")]:
                 if (
-                    (row[n] >= 40) != (row[field] is not None)
+                    (row[n] >= 50) != (row[field] is not None)
                     or row[n] < 0.7 * ref[n]
                     or row[field]
                     and ref[field]

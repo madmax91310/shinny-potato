@@ -43,6 +43,13 @@ def sync(folder, today, force=False, fetch=fc.latest):
     for source in policy["months"]:
         file = folder / (source + ".json")
         prev = json.loads((file if file.exists() else fc.ROOT / file.name).read_text())
+        # Remplacer uniquement les anciens formats connus par le socle compatible.
+        if (source == "loyer" and "surface" not in prev) or (
+            source == "evolution" and "method" not in prev
+        ):
+            prev = json.loads((fc.ROOT / file.name).read_text())
+            atomic(file, prev)
+            status.pop(source, None)
         if not file.exists():
             atomic(file, prev)
         status.setdefault(source, dict(checked=prev["fetched"], sha256=prev["sha256"]))

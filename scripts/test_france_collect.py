@@ -6,6 +6,70 @@ import france_collect as fc
 
 
 class TestFrance(unittest.TestCase):
+    def test_apartment_package(self):
+        from collections import Counter
+        from france_history import classify
+
+        app = (
+            b"date",
+            120000.0,
+            b"91",
+            b"Vente",
+            b"2",
+            b"Appartement",
+            b"40",
+            b"1",
+            b"commune",
+            b"",
+            b"A",
+            b"1",
+            b"",
+            b"",
+            b"a",
+        )
+
+        def changed(i, v):
+            return (*app[:i], v, *app[i + 1 :])
+
+        dep = changed(5, "Dépendance".encode())
+        for rows, expected in [
+            ([app], 3000),
+            ([app, dep], 3000),
+            ([app, app], "doublon"),
+            ([app, changed(14, b"b")], "bloc"),
+            ([app, changed(7, b"2")], "dispositions"),
+            ([app, changed(11, b"2")], "parcelles"),
+            ([app, changed(5, b"Maison")], "autreLocal"),
+            ([changed(6, b"")], "prixSurface"),
+            ([changed(3, b"VEFA")], "horsVente"),
+            ([changed(12, b"10")], "terrainVolume"),
+        ]:
+            self.assertEqual(classify(rows, Counter()), expected)
+
+    def test_reference(self):
+        import france_extra as e
+
+        old = json.loads((fc.ROOT / "loyer.json").read_text())
+        for surface in (60, 53, None):
+            with self.assertRaises(ValueError):
+                fc.check(old, dict(old, surface=surface))
+        slug = e.RENT + "2026"
+        with patch.object(
+            e,
+            "download",
+            side_effect=[
+                json.dumps({"data": [{"slug": slug}]}),
+                json.dumps(
+                    {
+                        "license": "lov2",
+                        "description": "Pour un appartement (toutes typologies confondues) : surface de 54 m², loyers sont fournis charges comprises pour des biens types loués vides, 3ème trimestre 2026, Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin",
+                    }
+                ),
+            ],
+        ):
+            with self.assertRaisesRegex(ValueError, "Méthode ANIL"):
+                e.rent_source()
+
     def test_pipeline(self):
         from check_france_cartes import sync, deadline
         from tempfile import TemporaryDirectory

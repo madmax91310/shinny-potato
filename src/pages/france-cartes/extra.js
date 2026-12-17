@@ -37,19 +37,38 @@ export function borrowing(params = defaults) {
 const fmt = (n) => n.toLocaleString('fr-FR').replaceAll('\u202f', ' ')
 export const extraTopics = {
   decile: 'Seuil des 10 % les plus aisés',
-  loyer: 'Loyer indicatif • Appartement de 60 m²',
+  loyer: 'Loyer indicatif • Appartement de 52 m²',
   credit: 'Surface à crédit • Simulation',
   evolution: 'Appartements • Évolution sur cinq ans',
 }
 export const keys = {
   decile: 'decile',
   loyer: 'loyer',
-  credit: 'dvf',
+  credit: 'evolution',
+  owners: 'owners',
   evolution: 'evolution',
 }
 export function extraTheme(id, source, now, params) {
   const { year, weight } = source
   switch (id) {
+    case 'owners':
+      return {
+        title: 'Ménages propriétaires de leur résidence principale',
+        subtitle: 'Recensement',
+        unit: '%',
+        cuts: [45, 50, 55, 60, 65],
+        measure: (r) =>
+          r['100'] > 0 && r['100'] <= r._T ? (100 * r['100']) / r._T : null,
+        note: 'Part des résidences principales occupées par leur propriétaire.',
+        words: [
+          'Ménages propriétaires de leur résidence principale',
+          'Dans votre département, quelle part des ménages est propriétaire de son logement ?',
+          'où la part de propriétaires est la plus élevée',
+          'où elle est la plus faible',
+          'Chaque ménage occupe une résidence principale. On compte ceux qui en sont propriétaires, même s’ils remboursent encore un emprunt. Les résidences secondaires et les logements vacants sont exclus.',
+          'Pensiez-vous que cette proportion était aussi élevée dans certains départements ? 👇',
+        ],
+      }
     case 'decile':
       return {
         title: 'Les 10 % les plus aisés • Seuil mensuel',
@@ -74,19 +93,22 @@ export function extraTheme(id, source, now, params) {
           'Quel niveau de vie faut-il pour faire partie des 10 % les plus aisés de votre département ?',
           'où le seuil est le plus élevé',
           'où il est le plus bas',
-          'Pour une personne seule, ce seuil correspond au revenu disponible mensuel à partir duquel elle entre dans les 10 % les plus aisés. Pour un foyer, on tient compte du nombre et de l’âge de ses membres. Ce seuil se distingue du salaire, du patrimoine et de la moyenne des 10 % les plus aisés.',
+          'Pour une personne seule, le niveau de vie correspond au revenu disponible après impôts directs, prestations sociales comprises. Le salaire n’en est qu’une composante. Pour les familles, le calcul tient compte du nombre et de l’âge des personnes.',
           'Le seuil de votre département vous surprend-il ? 👇',
         ],
       }
     case 'loyer':
       return {
-        title: '60 m² • Loyer indicatif par mois, charges comprises',
+        title: '52 m² • Loyer indicatif par mois, charges comprises',
         subtitle: 'Appartement vide, annonces du 3ᵉ trimestre',
         unit: '€',
-        cuts: [600, 700, 800, 900, 1100],
+        cuts: [500, 600, 700, 800, 1000],
         measure: (r) =>
-          r.total > 0 && r.used >= 0.9 * r.total && r.amount > 0
-            ? (60 * r.amount) / r.used
+          source.surface === 52 &&
+          r.total > 0 &&
+          r.used >= 0.9 * r.total &&
+          r.amount > 0
+            ? (52 * r.amount) / r.used
             : null,
         detail: (r) =>
           fmt(Math.round(r.used)) +
@@ -94,21 +116,23 @@ export function extraTheme(id, source, now, params) {
           fmt(Math.round(r.total)) +
           ' • ' +
           fmt(Math.round((100 * r.pooled) / r.used)) +
-          ' % en maille',
+          ' % en maille • ' +
+          fmt(Math.round((100 * r.fragile) / r.used)) +
+          ' % du parc retenu en communes fragiles (R² inférieur à 0,5 ou moins de 30 annonces locales)',
         note:
           'Prix au m² du modèle 52 m², toutes typologies, pondéré par les appartements privés loués vides (recensement ' +
           weight?.year +
-          '). Chaque commune ou arrondissement intervient une fois, avec son propre poids, y compris en maille. Au moins 30 annonces au niveau estimé, largeur de l’intervalle au plus égale au prix et couverture du parc ≥ 90 %.',
+          '). Estimation Épargnant Libre sur annonces, charges comprises. Chaque commune ou arrondissement intervient une fois, avec son propre poids, y compris en maille. Au moins 30 annonces au niveau estimé, largeur de l’intervalle au plus égale au prix et couverture du parc ≥ 90 %.',
         words: [
-          'Loyer mensuel indicatif d’un appartement de 60 m²',
-          'Quel loyer prévoir pour un appartement de 60 m² dans votre département ?',
+          'Loyer mensuel indicatif d’un appartement de 52 m²',
+          'Quel loyer prévoir pour un appartement de 52 m² dans votre département ?',
           'où le loyer estimé est le plus élevé',
           'où il est le plus bas',
           'Cette estimation d’Épargnant Libre part des loyers d’annonces du 3ᵉ trimestre ' +
             year +
             ' pour un appartement vide de 52 m², toutes typologies confondues, charges comprises. Le prix au m² est pondéré par le parc privé loué vide de ' +
             weight?.year +
-            ', puis multiplié par 60. Le prix au m² peut varier avec la surface. Les loyers signés peuvent aussi différer.',
+            '. Les loyers des baux signés peuvent différer.',
           'Ces estimations correspondent-elles aux annonces que vous voyez près de chez vous ? 👇',
         ],
       }
@@ -143,19 +167,14 @@ export function extraTheme(id, source, now, params) {
         cuts: [35, 50, 65, 80, 100],
         invalid: !loan,
         measure: (r) =>
-          loan && r.Appartement?.median > 0 && r.Appartement.n >= 50
-            ? loan.capital / r.Appartement.median
-            : null,
+          loan && r.after > 0 && r.n1 >= 50 ? loan.capital / r.after : null,
         detail: (r) =>
-          r.Appartement.median
-            ? fmt(r.Appartement.n) +
-              ' ventes • ' +
-              fmt(r.Appartement.median) +
-              ' €/m²'
+          r.after
+            ? fmt(r.n1) + ' ventes • ' + fmt(r.after) + ' €/m²'
             : 'Moins de 50 ventes',
         note:
           note +
-          ' Capital divisé par le prix médian non arrondi des appartements DVF. Ventes simples sur une ligne, au plus un lot, surface bâtie et prix positifs. Minimum de 50 ventes.',
+          ' Capital divisé par le prix médian non arrondi des appartements DVF. Un appartement par vente, dépendances éventuelles comprises dans le prix, sur une parcelle et une disposition. Minimum de 50 ventes.',
         words: [
           'Surface d’appartement à crédit avec ' + amount + ' nets par mois',
           'Avec ' +
@@ -166,7 +185,7 @@ export function extraTheme(id, source, now, params) {
           note +
             '\n\nCela permettrait d’emprunter ' +
             fmt(Math.round(loan?.capital ?? 0)) +
-            ' €, sans apport sur le prix. Frais d’acquisition et de garantie payés séparément. La surface repose sur le prix médian au m² des appartements vendus en ' +
+            ' €, sans apport sur le prix. Frais d’acquisition et de garantie payés séparément. La surface repose sur le prix médian au m² des appartements vendus avec leurs éventuelles dépendances en ' +
             year +
             '. Simulation indicative, sans garantie de financement.',
           'Cette surface vous suffirait-elle pour vous loger dans votre département ? 👇',
@@ -181,7 +200,7 @@ export function extraTheme(id, source, now, params) {
         unit: '%',
         cuts: [-5, 0, 10, 20, 30],
         measure: (r) =>
-          r.before > 0 && r.after > 0 && r.n0 >= 40 && r.n1 >= 40
+          r.before > 0 && r.after > 0 && r.n0 >= 50 && r.n1 >= 50
             ? 100 * (r.after / r.before - 1)
             : null,
         detail: (r) =>
@@ -192,7 +211,7 @@ export function extraTheme(id, source, now, params) {
         note:
           'Variation nominale cumulée de ' +
           period +
-          '. Ventes simples sur une ligne, appartement, au plus un lot, prix et surface bâtie positifs. Au moins 40 observations par année pour limiter le poids d’une vente isolée. Les prix de deux logements différents peuvent évoluer différemment.',
+          '. Un appartement par vente, dépendances éventuelles incluses, une parcelle et une disposition. Au moins 50 observations par année pour limiter le poids d’une vente isolée. Les prix de deux logements différents peuvent évoluer différemment.',
         words: [
           'Variation du prix médian au m² des appartements depuis ' +
             (year - 5),
@@ -201,7 +220,7 @@ export function extraTheme(id, source, now, params) {
           'où elle est la plus faible',
           'De ' +
             period +
-            ', on compare le prix médian au m² des appartements vendus, sans corriger l’inflation. La taille, l’état et le quartier des biens vendus peuvent changer. Cette variation cumulée ne mesure donc pas la revalorisation d’un même appartement.',
+            ', on compare le prix médian au m² des appartements vendus, dépendances éventuelles comprises, sans corriger l’inflation. La taille, l’état et le quartier des biens vendus peuvent changer. Cette variation cumulée ne mesure donc pas la revalorisation d’un même appartement.',
           'Retrouvez-vous cette évolution dans votre quartier ? 👇',
         ],
       }

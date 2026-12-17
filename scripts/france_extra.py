@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import csv, hashlib, io, json, re, zipfile
 from datetime import date
 from issuer_documents import download
+from france_history import METHOD
 
 CATALOG = "https://api.insee.fr/melodi/catalog/all"
 RP = "DS_RP_TD_LOGEMENT_CARACT_PRINC"
@@ -180,8 +181,11 @@ def rent(blob, meta, counts, weight):
     totals = {}
     for c, n in counts.items():
         dep = c[:3] if c.startswith("97") else c[:2]
-        totals.setdefault(dep, dict(total=0, used=0, pooled=0, amount=0))["total"] += n
+        totals.setdefault(
+            dep, dict(total=0, used=0, pooled=0, amount=0, fragile=0, fragileAmount=0)
+        )["total"] += n
     seen = set()
+    zones = {}
     for r in csv.DictReader(io.StringIO(blob.decode("latin1")), delimiter=";"):
         c = r["INSEE_C"]
         if (
@@ -194,9 +198,14 @@ def rent(blob, meta, counts, weight):
         p, low, high = [
             float(r[k].replace(",", ".")) for k in ("loypredm2", "lwr.IPm2", "upr.IPm2")
         ]
+        score = float(r["R2_adj"].replace(",", "."))
+        if not -1 <= score <= 1 or int(r["nbobs_com"]) < 0:
+            raise ValueError("Fiabilité ANIL")
         if not 0 < low <= p <= high < 250:
             raise ValueError("Intervalle")
         pooled = r["TYPPRED"] == "maille"
+        if pooled and zones.setdefault(r["id_zone"], p) != p:
+            raise ValueError("Maille incohérente")
         if (
             not counts.get(c)
             or int(r["nbobs_mail" if pooled else "nbobs_com"]) < 30
@@ -207,6 +216,9 @@ def rent(blob, meta, counts, weight):
         n = counts[c]
         d["used"] += n
         d["amount"] += p * n
+        if score < 0.5 or int(r["nbobs_com"]) < 30:
+            d["fragile"] += n
+            d["fragileAmount"] += p * n
         if pooled:
             d["pooled"] += n
     data = {
@@ -219,7 +231,7 @@ def rent(blob, meta, counts, weight):
         or weight["published"] > date.today().isoformat()
     ):
         raise ValueError("Millésime RP")
-    return dict(**meta, data=data, weight=weight)
+    return dict(**meta, data=data, weight=weight, surface=52)
 
 
 def rent_source():
@@ -233,7 +245,8 @@ def rent_source():
     if d["license"] != "lov2" or not all(
         k in d["description"]
         for k in [
-            "52 m²",
+            "Pour un appartement (toutes typologies confondues) : surface de 52 m²",
+            "loyers sont fournis charges comprises pour des biens types loués vides",
             "3ème trimestre " + str(year),
             "charges comprises",
             "Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin",
@@ -275,7 +288,8 @@ def changes(series, year):
     for y in range(year - 5, year + 1):
         item = series[str(y)]
         if (
-            item["year"] != y
+            item.get("method") != METHOD
+            or item["year"] != y
             or not item["url"].endswith(f"/valeursfoncieres-{y}.txt.zip")
             or not re.fullmatch("[a-f0-9]{64}", item["sha256"])
             or not date.fromisoformat(item["published"])
@@ -301,6 +315,7 @@ def changes(series, year):
         url=last["url"],
         published=last["published"],
         sha256=last["sha256"],
+        method=METHOD,
         series=series,
         data=data,
     )
@@ -357,6 +372,7 @@ def evolution(prev, codes):
             checksum=checksum,
             published=r["last_modified"][:10],
             fetched=date.today().isoformat(),
+            method=METHOD,
             data=historic(blob, y, codes),
         )
         if (

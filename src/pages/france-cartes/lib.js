@@ -40,7 +40,11 @@ export function rank(rows, direction) {
   let place = 0
   return sorted.map((r, i) => {
     if (sorted[i - 1]?.raw !== r.raw) place = i + 1
-    return { ...r, place, tie: sorted[i + 1]?.raw === r.raw || place !== i + 1 }
+    return {
+      ...r,
+      place,
+      tie: sorted[i + 1]?.raw === r.raw || place !== i + 1,
+    }
   })
 }
 const themes = {
@@ -176,7 +180,7 @@ export function generate(
         ...g,
         info,
         reason: !info
-          ? Object.hasOwn(sources[sourceKey].data, code)
+          ? Object.hasOwn((sources[sourceKey] ?? source).data, code)
             ? 'Données absentes'
             : 'Hors source'
           : raw === null
@@ -247,7 +251,10 @@ export function generate(
     signed: id === 'evolution',
     reference,
     detail: extra?.detail,
-    secondary: source.weight ?? source.series?.[year - 5],
+    secondary:
+      id === 'credit'
+        ? undefined
+        : (source.weight ?? source.series?.[year - 5]),
     credits,
     rows,
     sourceKey,
@@ -273,7 +280,10 @@ export function generate(
     fetched,
     area,
     tax: theme?.tax,
-    method: theme?.note,
+    method: extra
+      ? theme.note +
+        ' Le classement utilise les valeurs non arrondies. Deux chiffres identiques à l’affichage peuvent différer avant arrondi.'
+      : theme?.note,
     url:
       source.url ??
       'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees',
@@ -394,15 +404,11 @@ export function generate(
       : gapLabel
   const difference = id === 'niveau' ? annualGap + ' par an !' : gapLabel + ' !'
   const period =
-    id === 'credit' && angle === 'classement'
-      ? 'Ventes de ' + year + ' • '
-      : id === 'evolution' && angle === 'classement'
-        ? 'De ' + (year - 5) + ' à ' + year + ' • '
-        : angle !== 'classement' || !theme || reference
-          ? ''
-          : theme.tax
-            ? 'Revenus de ' + year + ' • '
-            : 'En ' + year + (id === 'decile' ? ', par mois • ' : ' • ')
+    angle !== 'classement' || !theme || reference
+      ? ''
+      : theme.tax
+        ? 'Revenus de ' + year + ' • '
+        : 'En ' + year + ' • '
   const explanation = theme
     ? note
     : `${note} Estimation sur les ventes simples de ${year}, hors frais et travaux, sans garantie d’offre. Avec les dépendances, le classement peut changer.`
@@ -413,20 +419,7 @@ export function generate(
   const sample = (r) =>
     `${r.name} — ${fmt(Math.round(r.info.median))} €/m² sur ${fmt(r.info.n)} ventes`
   const context = extra
-    ? count +
-      ' départements comparés sur 101.' +
-      (angle === 'classement' &&
-      extremes.some((side) =>
-        side.some(
-          (r, i) =>
-            i > 0 &&
-            r.place <= 5 &&
-            r.value === side[i - 1].value &&
-            r.raw !== side[i - 1].raw,
-        ),
-      )
-        ? ' Deux chiffres identiques à l’affichage peuvent différer avant arrondi.'
-        : '')
+    ? count + ' départements comparés sur 101.'
     : theme
       ? ''
       : [a, b].map(sample).join('\n')
@@ -454,11 +447,30 @@ export function generate(
       context,
     )
   } else {
-    const opening =
-      id === 'evolution' && a.raw > 0 && b.raw < 0
-        ? 'Dans quels départements le prix des appartements a-t-il le plus augmenté en cinq ans ?'
-        : question
-    paragraphs.push('🇫🇷 ' + opening, period + range, difference, context)
+    if (extra) {
+      const intro = {
+        decile: `En ${year}, pour entrer dans les 10 % les plus aisés, une personne seule devait disposer de ${quantity(a)} par mois ${place(a)}. Le seuil était de ${quantity(b)} ${place(b)}.`,
+        loyer: `Au 3ᵉ trimestre ${year}, le loyer mensuel estimé atteignait ${here(a)}, contre ${here(b)}. Charges comprises.`,
+        credit: `À mensualité égale, vous pourriez acheter ${here(a)}, contre ${here(b)}, aux prix de ${year}.`,
+        evolution: `De ${year - 5} à ${year}, le prix médian au m² a varié de ${here(a)}, contre ${here(b)}.`,
+        owners: `En ${year}, les propriétaires représentaient ${quantity(a)} des ménages ${place(a)}, contre ${here(b)}.`,
+      }[id]
+      const double =
+        id === 'decile' &&
+        b.raw > 0 &&
+        a.raw > 2 * b.raw &&
+        a.value > 2 * b.value
+      const delta =
+        gap === 0
+          ? a.raw === b.raw
+            ? 'Tous les départements sont à égalité.'
+            : 'Les valeurs sont identiques après arrondi.'
+          : double
+            ? 'C’est plus du double ! Soit ' + gapLabel + ' !'
+            : difference
+      paragraphs.push('🇫🇷 ' + question, intro, delta, context)
+    } else
+      paragraphs.push('🇫🇷 ' + question, period + range, difference, context)
     const numbers = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
     for (const [i, side] of extremes.entries()) {
       const first = side.filter((r) => r.place <= 5)
