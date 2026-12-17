@@ -189,7 +189,7 @@ export function generate(
               : 'Données absentes'
             : '',
         raw,
-        value: raw == null ? 'ND' : Math.round(raw),
+        value: raw == null ? 'ND' : Math.round(raw) + 0, // Normaliser −0 après arrondi.
       }
     })
   const high = rank(rows, -1),
