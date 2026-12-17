@@ -79,6 +79,76 @@ class TestFrance(unittest.TestCase):
             )
             self.assertLess(deadline("dvf", today), today)
 
+    def test_extra_sources(self):
+        from check_france_cartes import sync, atomic
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        import france_extra as extra
+        from contextlib import redirect_stdout, redirect_stderr
+        import io
+
+        def get(k):
+            return json.loads((fc.ROOT / (k + ".json")).read_text())
+
+        d = get("decile")
+        now = date.fromisoformat(d["fetched"])
+
+        def stable(k):
+            return {**get(k), "fetched": now.isoformat()}
+
+        with TemporaryDirectory() as tmp, redirect_stdout(
+            io.StringIO()
+        ), redirect_stderr(io.StringIO()):
+            folder = Path(tmp)
+            for k in ("dvf", "ircom", "filosofi", "insee"):
+                atomic(folder / (k + ".json"), get(k))
+            self.assertFalse(sync(folder, now, True, stable))
+            before = {p.name: p.read_bytes() for p in folder.iterdir()}
+            self.assertFalse(sync(folder, now, True, stable))
+            self.assertEqual(before, {p.name: p.read_bytes() for p in folder.iterdir()})
+
+            def damaged(k):
+                value = stable(k)
+                if k == "decile":
+                    value["data"]["91"]["annual"] = 1
+                if k == "loyer":
+                    del value["weight"]["url"]
+                if k == "evolution":
+                    del value["data"]["91"]
+                return value
+
+            self.assertEqual(
+                set(sync(folder, now, True, damaged)), {"decile", "loyer", "evolution"}
+            )
+            for k in ("decile", "loyer", "evolution"):
+                self.assertEqual(
+                    before[k + ".json"], (folder / (k + ".json")).read_bytes()
+                )
+            self.assertFalse(sync(folder, now, True, stable))
+            self.assertEqual(before, {p.name: p.read_bytes() for p in folder.iterdir()})
+        # Rotation pure de l’archive, sans inventer des transactions futures.
+        h = get("evolution")
+        y = h["year"]
+        archive = h["series"]
+        future = {str(i): archive[str(i)] for i in range(y - 4, y + 1)}
+        future[str(y + 1)] = {
+            **archive[str(y)],
+            "year": y + 1,
+            "url": archive[str(y)]["url"].replace(str(y) + ".txt", str(y + 1) + ".txt"),
+        }
+        rolled = extra.changes(future, y + 1)
+        self.assertEqual(
+            rolled["data"]["91"]["before"], archive[str(y - 4)]["data"]["91"]["median"]
+        )
+        with self.assertRaises((KeyError, ValueError)):
+            extra.changes({}, y)
+        with self.assertRaises(ValueError):
+            extra.rent(
+                b"INSEE_C;DEP;TYPPRED\n91001;91;inconnu\n", {}, {"91001": 100}, {}
+            )
+        with self.assertRaises(ValueError):
+            fc.check(get("loyer"), {**get("loyer"), "data": {}})
+
     def test_calendar(self):
         self.assertIn("dvf", due(date(2027, 5, 22)))
         self.assertNotIn("dvf", due(date(2027, 3, 22)))
