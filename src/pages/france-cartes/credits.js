@@ -136,6 +136,10 @@ export function attribution(key, source, reference, id) {
       )
     } else {
       if (
+        typeof secondary.url !== 'string' ||
+        source.series[year]?.sha256 !== source.fileHash ||
+        source.series[year]?.url !== url ||
+        source.series[year]?.published !== published ||
         secondary.year !== year - 5 ||
         !(
           matches('evolution', secondary) ||

@@ -1,6 +1,7 @@
 """Sources complémentaires des cartes. Les observations individuelles ne sont jamais publiées."""
 
 from functools import lru_cache
+from concurrent.futures import ThreadPoolExecutor
 import csv, hashlib, io, json, re, zipfile
 from datetime import date
 from issuer_documents import download
@@ -36,22 +37,23 @@ def product(key):
         raise ValueError("Produit Insee")
     size = p["byteSize"]
     if size > 20000000:
-        parts = []
-        for start in range(0, size, 10000000):
+        # Certains serveurs répondent par le ZIP entier dès la première requête.
+        def chunk(start):
             end = min(size, start + 10000000)
             part = download(
                 url,
                 headers={"Range": f"bytes={start}-{end-1}"},
-                max_bytes=size,
+                max_bytes=size if not start else end - start,
                 timeout=90,
             )
-            if start == 0 and len(part) == size:
-                parts = [part]
-                break
-            if len(part) != end - start:
+            if len(part) != end - start and not (not start and len(part) == size):
                 raise ValueError("Tranche incomplète")
-            parts.append(part)
-        blob = b"".join(parts)
+            return part
+
+        blob = chunk(0)
+        if len(blob) < size:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                blob += b"".join(pool.map(chunk, range(len(blob), size, 10000000)))
     else:
         blob = download(url, max_bytes=size, timeout=90)
     if len(blob) != size:
@@ -107,6 +109,8 @@ def decile(blob, meta):
         if not 10000 < v < 250000:
             raise ValueError("D9")
         if r["GEO"] == "FM":
+            if national is not None:
+                raise ValueError("Doublon national")
             national = v
             continue
         if r["GEO"] in data:
@@ -118,6 +122,7 @@ def decile(blob, meta):
         row = data[r["GEO"]]
         if (
             r["UNIT_MEASURE"] != "EUR_YR"
+            or r["UNIT_MULT"] != "0"
             or int(r["TIME_PERIOD"]) != meta["year"]
             or r["OBS_STATUS"] != "A"
             or "median" in row
@@ -209,6 +214,11 @@ def rent(blob, meta, counts, weight):
     }
     if len(data) < 90:
         raise ValueError("Couverture des loyers")
+    if (
+        not (meta["year"] - 4 <= weight["year"] <= meta["year"])
+        or weight["published"] > date.today().isoformat()
+    ):
+        raise ValueError("Millésime RP")
     return dict(**meta, data=data, weight=weight)
 
 
@@ -262,6 +272,17 @@ def seal(result):
 
 
 def changes(series, year):
+    for y in range(year - 5, year + 1):
+        item = series[str(y)]
+        if (
+            item["year"] != y
+            or not item["url"].endswith(f"/valeursfoncieres-{y}.txt.zip")
+            or not re.fullmatch("[a-f0-9]{64}", item["sha256"])
+            or not date.fromisoformat(item["published"])
+            <= date.fromisoformat(item["fetched"])
+            <= date.today()
+        ):
+            raise ValueError("Archive DVF incohérente")
     first = series[str(year - 5)]
     last = series[str(year)]
     data = {
@@ -338,6 +359,10 @@ def evolution(prev, codes):
             fetched=date.today().isoformat(),
             data=historic(blob, y, codes),
         )
-        if old and old["sha256"] == series[str(y)]["sha256"]:
+        if (
+            old
+            and old["sha256"] == series[str(y)]["sha256"]
+            and old["published"] == series[str(y)]["published"]
+        ):
             series[str(y)]["fetched"] = old["fetched"]
     return changes(series, year)

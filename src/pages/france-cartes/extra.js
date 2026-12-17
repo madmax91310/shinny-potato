@@ -123,7 +123,7 @@ export function extraTheme(id, source, now, params) {
         (debt ? fmt(debt) + ' € d’autres mensualités' : 'aucun autre crédit') +
         '. Sur ' +
         years +
-        ' ans, ' +
+        (years === 1 ? ' an, ' : ' ans, ') +
         fmt(loan?.monthly ?? 0) +
         ' € par mois assurance comprise (' +
         fmt(share) +
@@ -176,7 +176,7 @@ export function extraTheme(id, source, now, params) {
     case 'evolution': {
       const period = year - 5 + ' à ' + year
       return {
-        title: 'Appartements • Évolution du m² de ' + period,
+        title: 'Appartements • Prix au m², évolution de ' + period,
         subtitle: 'Variation cumulée du prix médian au m²',
         unit: '%',
         cuts: [-5, 0, 10, 20, 30],

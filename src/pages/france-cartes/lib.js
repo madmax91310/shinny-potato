@@ -413,7 +413,20 @@ export function generate(
   const sample = (r) =>
     `${r.name} — ${fmt(Math.round(r.info.median))} €/m² sur ${fmt(r.info.n)} ventes`
   const context = extra
-    ? count + ' départements comparés sur 101. Classement avant arrondi.'
+    ? count +
+      ' départements comparés sur 101.' +
+      (angle === 'classement' &&
+      extremes.some((side) =>
+        side.some(
+          (r, i) =>
+            i > 0 &&
+            r.place <= 5 &&
+            r.value === side[i - 1].value &&
+            r.raw !== side[i - 1].raw,
+        ),
+      )
+        ? ' Deux chiffres identiques à l’affichage peuvent différer avant arrondi.'
+        : '')
     : theme
       ? ''
       : [a, b].map(sample).join('\n')

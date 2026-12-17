@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict'
+import {
+  generate,
+  rank,
+  sources,
+  topics,
+} from '../src/pages/france-cartes/lib.js'
+import { refresh, validate } from '../src/pages/france-cartes/cache.js'
+import { borrowing, defaults } from '../src/pages/france-cartes/extra.js'
+const now = Date.parse(sources.decile.fetched)
+const make = (id, data = sources, params = defaults) =>
+  generate(id, 200000, now, 'classement', '91', data, params)
+const loan = borrowing()
+assert.equal(loan.monthly, 700)
+assert.equal(borrowing({ ...defaults, rate: 0, insurance: 0 }).capital, 210000)
+assert(!borrowing({ ...defaults, debt: 700 }))
+assert(!borrowing({ ...defaults, rate: -1 }))
+assert(borrowing({ ...defaults, rate: 4 }).capital < loan.capital)
+let balance = loan.capital
+for (let n = 0; n < 300; n++)
+  balance = balance * (1 + 0.035 / 12) - (700 - (loan.capital * 0.002) / 12)
+assert(Math.abs(balance) < 1e-6)
+const cards = ['decile', 'loyer', 'credit', 'evolution']
+assert.deepEqual(Object.keys(topics).slice(-4), cards)
+for (const id of cards) {
+  const card = make(id)
+  const expected = []
+  for (const row of card.rows) {
+    const c = row.code
+    const d = sources.decile.data[c],
+      l = sources.loyer.data[c],
+      a = sources.dvf.data[c]?.Appartement,
+      h = sources.evolution.series
+    let value
+    if (id === 'decile' && d) {
+      assert(d.annual >= d.median)
+      value = d.annual / 12
+    }
+    if (id === 'loyer' && l) {
+      assert(l.used >= 0.9 * l.total)
+      value = (l.amount / l.used) * 60
+    }
+    if (id === 'credit' && a?.median) value = loan.capital / a.median
+    if (id === 'evolution') {
+      const before = h[card.year - 5].data[c]?.median,
+        after = h[card.year].data[c]?.median
+      if (before && after) value = ((after - before) * 100) / before
+    }
+    if (value == null) assert.equal(row.raw, null)
+    else {
+      assert(Math.abs(value - row.raw) < 1e-7)
+      expected.push([c, value])
+    }
+  }
+  for (const sign of [-1, 1]) {
+    const sorted = expected.sort(
+      (a, b) => sign * (a[1] - b[1]) || a[0].localeCompare(b[0]),
+    )
+    assert.deepEqual(
+      rank(card.rows, sign).map((r) => r.code),
+      sorted.map((r) => r[0]),
+    )
+  }
+  assert(card.tweet.includes('Épargnant Libre'))
+  assert.equal(card.tweet.split('📊').length, 2)
+  const bad = structuredClone(sources)
+  delete bad[card.sourceKey].published
+  assert(!make(id, bad).tweet)
+}
+const data = structuredClone(sources)
+delete data.loyer.weight.published
+assert(!make('loyer', data).tweet)
+delete data.decile.national
+assert(
+  !make('decile', data).tweet.includes('En France métropolitaine, ce seuil'),
+)
+data.dvf.data['91'].Appartement.median = null
+assert.equal(make('credit', data).rows.find((r) => r.code === '91').raw, null)
+for (const factor of [0.8, 1.2]) {
+  for (const row of Object.values(data.evolution.data))
+    if (row.before && row.after) row.after = row.before * factor
+  const m = make('evolution', data)
+  assert(!m.tweet.includes('augmenté'))
+  assert(m.tweet.includes('ex æquo'))
+}
+const store = new Map()
+globalThis.localStorage = {
+  getItem: (k) => store.get(k) ?? null,
+  setItem: (k, v) => store.set(k, v),
+}
+let remote = {}
+globalThis.fetch = async (url) => ({
+  ok: true,
+  json: async () =>
+    url.endsWith('status.json')
+      ? Object.fromEntries(
+          Object.entries(remote).map(([k, v]) => [
+            k,
+            { sha256: v.sha256, checked: v.fetched },
+          ]),
+        )
+      : remote[url.split('/').pop().split('.')[0]],
+})
+for (const k of ['dvf', 'ircom', 'filosofi', 'insee']) remote[k] = sources[k]
+const old = await refresh(now)
+for (const id of cards) assert.equal(make(id, old).tweet, make(id).tweet)
+const next = structuredClone(sources.decile)
+next.year++
+next.url = next.url.replace(
+  '_' + sources.decile.year + '_',
+  '_' + next.year + '_',
+)
+next.sha256 = 'd'.repeat(64)
+next.data['91'].annual += 120
+remote.decile = next
+const live = await refresh(now)
+assert.equal(live.decile.year, next.year)
+assert(make('decile', live).credits.includes('Filosofi ' + next.year))
+remote.decile = { ...next, sha256: 'c'.repeat(64), data: {} }
+const fallback = await refresh(now)
+assert(fallback.decile.warning)
+assert.equal(fallback.decile.sha256, next.sha256)
+remote.decile = { ...next, sha256: 'e'.repeat(64) }
+assert.equal((await refresh(now)).decile.sha256, 'e'.repeat(64))
+const history = structuredClone(sources.evolution)
+history.data['91'].before++
+assert.throws(() =>
+  validate(
+    'evolution',
+    history,
+    { checked: history.fetched, sha256: history.sha256 },
+    now,
+  ),
+)
+console.log(
+  'Classements complets, calculs, blocages et transitions simulées vérifiés.',
+)

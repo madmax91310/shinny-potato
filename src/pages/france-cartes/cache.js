@@ -18,7 +18,9 @@ export function validate(key, source, record, now) {
     source.rules !== base.rules ||
     source.year < base.year ||
     !Number.isInteger(source.year) ||
-    source.year >= new Date(now).getUTCFullYear() ||
+    source.year >=
+      new Date(now).getUTCFullYear() +
+        (key === 'loyer' && new Date(now).getUTCMonth() >= 9 ? 1 : 0) ||
     !/^[a-f0-9]{64}$/.test(source.sha256) ||
     record.sha256 !== source.sha256 ||
     !(
@@ -127,7 +129,12 @@ export async function refresh(now) {
           if (!record || record.checked < (best.checked ?? best.fetched))
             throw Error('Manquant')
           const source = best.sha256 === record.sha256 ? best : await get(key)
-          if (source.year < best.year || source.published < best.published)
+          if (
+            source.year < best.year ||
+            source.published < best.published ||
+            source.weight?.year < best.weight?.year ||
+            source.weight?.published < best.weight?.published
+          )
             throw Error('Régression de millésime')
           best = validate(key, source, record, now)
           try {

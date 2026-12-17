@@ -15,7 +15,10 @@ try {
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     const button = (name) => page.getByRole('button', { name, exact: true })
-    await page.goto('http://127.0.0.1:4173/shinny-potato/france-en-cartes')
+    await page.goto(
+      (process.env.CARTES_ORIGIN || 'http://127.0.0.1:4173') +
+        '/shinny-potato/france-en-cartes',
+    )
     await page.locator('.fc').waitFor()
     const budget = page.locator('.fc input[type=number]')
     const text = page.locator('.fc textarea')

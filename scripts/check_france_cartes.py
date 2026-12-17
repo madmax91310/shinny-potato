@@ -79,6 +79,17 @@ def sync(folder, today, force=False, fetch=fc.latest):
                     < policy["minimumDepartments"]
                 ):
                     raise ValueError("Couverture")
+            if source == "loyer" and (
+                candidate["weight"]["year"] < prev["weight"]["year"]
+                or candidate["weight"]["published"] < prev["weight"]["published"]
+            ):
+                raise ValueError("Régression du recensement")
+            if (
+                not candidate.get("url")
+                or not candidate.get("sha256")
+                or date.fromisoformat(candidate["published"]) > today
+            ):
+                raise ValueError("Attribution absente")
             change = fc.check(prev, candidate)
             if (
                 candidate["rules"] != fc.RULES
