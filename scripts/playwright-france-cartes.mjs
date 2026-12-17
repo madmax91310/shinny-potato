@@ -1,3 +1,4 @@
+import { choose } from './card-selection.mjs'
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -16,7 +17,7 @@ try {
     const button = (name) => page.getByRole('button', { name, exact: true })
     await page.goto('http://127.0.0.1:4173/shinny-potato/france-en-cartes')
     await page.locator('.fc').waitFor()
-    const budget = page.locator('.fc input')
+    const budget = page.locator('.fc input[type=number]')
     const text = page.locator('.fc textarea')
     assert(
       (await page.evaluate(() => document.documentElement.scrollWidth)) <=
@@ -58,7 +59,7 @@ try {
     for (const topic of Object.keys(topics).filter(
       (t) => t !== 'appartement',
     )) {
-      await page.locator('.fc select').first().selectOption(topic)
+      await choose(page.locator('.fc [data-selector]').first(), topic)
       assert.equal(await text.inputValue(), generate(topic, 200000).tweet)
     }
     assert.deepEqual(errors, [])

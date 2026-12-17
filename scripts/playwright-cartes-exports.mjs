@@ -1,3 +1,4 @@
+import { choose } from './card-selection.mjs'
 import { chromium, webkit } from 'playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -48,7 +49,7 @@ for (const engine of [chromium, webkit]) {
       })
       page.on('pageerror', (e) => errors.push(e.message))
       const btn = (n) => page.getByRole('button', { name: n, exact: true })
-      const select = page.locator('.fc select')
+      const select = page.locator('.fc [data-selector]')
       const field = page.locator('.fc textarea')
       const img = page.locator('.fc .publication-image-stage img')
       const view = async (text) => {
@@ -72,7 +73,7 @@ for (const engine of [chromium, webkit]) {
       await btn('Renouveler les suggestions').click()
       assert.notDeepEqual(await suggestions(), initial)
       for (const budget of [150000, 250000, 300000, 200000, 123456]) {
-        await page.locator('.fc input').fill(String(budget))
+        await page.locator('.fc input[type=number]').fill(String(budget))
         assert.equal(
           await field.inputValue(),
           generate('appartement', budget).tweet,
@@ -94,11 +95,11 @@ for (const engine of [chromium, webkit]) {
         await view('Réglages')
       }
       console.log(name, width, '5 budgets OK')
-      await page.locator('.fc input').fill('0')
+      await page.locator('.fc input[type=number]').fill('0')
       assert(await btn('Télécharger le PNG').isDisabled())
-      await page.locator('.fc input').fill('200000')
+      await page.locator('.fc input[type=number]').fill('200000')
       for (const id of Object.keys(topics)) {
-        await select.first().selectOption(id)
+        await choose(select.first(), id)
         for (const palette of Object.keys(palettes)) {
           await btn(palette).click()
           await view('Aperçu')
@@ -156,7 +157,7 @@ for (const engine of [chromium, webkit]) {
           await view('Réglages')
         }
         for (const angle of Object.keys(angles)) {
-          await select.nth(1).selectOption(angle)
+          await choose(select.nth(1), angle)
           await view('Aperçu')
           await tab('Texte')
           const text = generate(id, 200000, Date.now(), angle).tweet
@@ -176,10 +177,10 @@ for (const engine of [chromium, webkit]) {
             await writeFile(out + '/' + id + '-' + angle + '.txt', text)
           await view('Réglages')
         }
-        await select.nth(1).selectOption('classement')
+        await choose(select.nth(1), 'classement')
       }
-      await select.first().selectOption('appartement')
-      await select.nth(1).selectOption('local')
+      await choose(select.first(), 'appartement')
+      await choose(select.nth(1), 'local')
       for (const c of [
         '2A',
         '2B',
@@ -193,7 +194,7 @@ for (const engine of [chromium, webkit]) {
         '90',
         '75',
       ]) {
-        await select.last().selectOption(c)
+        await choose(select.last(), c)
         const model = generate('appartement', 200000, Date.now(), 'local', c)
         assert.equal(
           await btn('Télécharger le PNG').isDisabled(),

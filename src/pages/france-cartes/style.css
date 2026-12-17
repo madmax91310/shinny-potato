@@ -16,13 +16,14 @@
   font-weight: 700;
   font-size: 17px;
 }
-.fc label {
+.fc label,
+.fc-field {
   display: grid;
   gap: 5px;
   font-weight: 600;
   min-width: 0;
 }
-.fc :is(select, input, textarea) {
+.fc :is(input, textarea) {
   border: 1px solid var(--ui-line);
   background: #fff;
   border-radius: 9px;

@@ -1,3 +1,4 @@
+import ChoicePicker from '../../design-system/ChoicePicker'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 import { useEffect, useMemo, useState } from 'react'
 import { downloadPublicationBlob } from '../../design-system/downloadBlob.js'
@@ -206,26 +207,34 @@ export default function App() {
         <div className="tool-settings fc-settings">
           <section>
             <h2>Composer la carte</h2>
-            <label>
-              Sujet
-              <select value={id} onChange={(e) => choose(e.target.value)}>
+            <div className="fc-field">
+              <span>Sujet</span>
+              <ChoicePicker
+                aria-label="Sujet"
+                value={id}
+                onChange={(e) => choose(e.target.value)}
+              >
                 {Object.entries(topics).map(([v, t]) => (
                   <option value={v} key={v}>
                     {t}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label>
-              Angle du texte
-              <select value={angle} onChange={(e) => setAngle(e.target.value)}>
+              </ChoicePicker>
+            </div>
+            <div className="fc-field">
+              <span>Angle du texte</span>
+              <ChoicePicker
+                aria-label="Angle du texte"
+                value={angle}
+                onChange={(e) => setAngle(e.target.value)}
+              >
                 {Object.entries(angles).map(([v, t]) => (
                   <option key={v} value={v}>
                     {t}
                   </option>
                 ))}
-              </select>
-            </label>
+              </ChoicePicker>
+            </div>
             {model.area && (
               <label>
                 Budget du bien (€)
@@ -281,16 +290,20 @@ export default function App() {
           </section>
           <section>
             <h2>Vérifier les chiffres</h2>
-            <label>
-              Département
-              <select value={dept} onChange={(e) => setDept(e.target.value)}>
+            <div className="fc-field">
+              <span>Département</span>
+              <ChoicePicker
+                aria-label="Département"
+                value={dept}
+                onChange={(e) => setDept(e.target.value)}
+              >
                 {model.rows.map((r) => (
                   <option key={r.code} value={r.code}>
                     {r.code} · {r.name}
                   </option>
                 ))}
-              </select>
-            </label>
+              </ChoicePicker>
+            </div>
             {!locked && (
               <div className="fc-stat">
                 <b>
