@@ -318,9 +318,17 @@ def check(old, new):
         )
     ):
         raise ValueError("Régression de millésime ou empreinte recyclée")
-    if set(new["data"]) != set(old["data"]) or new["year"] not in (
-        old["year"],
-        old["year"] + 1,
+    # Insee went directly from PMUN 2023 to 2025 on 18 December 2026.
+    # Only this reviewed archive may bridge the missing release in old caches.
+    population_bridge = (
+        old["year"] == 2023
+        and new["year"] == 2025
+        and new.get("url") == "https://api.insee.fr/melodi/file/DS_POPULATIONS_REFERENCE/DS_POPULATIONS_REFERENCE_2025_CSV_FR"
+        and new.get("sha256") == "432150e3124615268821e627de6a51ec9ae3dd6bf51e1da72c22350cc09accf5"
+        and all(set(row) == {"small", "total"} for row in old["data"].values())
+    )
+    if set(new["data"]) != set(old["data"]) or (
+        new["year"] not in (old["year"], old["year"] + 1) and not population_bridge
     ):
         raise ValueError("Périmètre modifié")
     for code, ref in old["data"].items():

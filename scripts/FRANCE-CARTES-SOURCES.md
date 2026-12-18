@@ -90,3 +90,7 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 node scripts/playwright-france-cartes.mjs
 CARTES_RESULTS=/tmp/exports-cartes node scripts/playwright-cartes-exports.mjs
 ```
+
+### Populations municipales • mise à jour du 18 décembre 2026
+
+Le [catalogue Insee sur data.gouv.fr](https://www.data.gouv.fr/datasets/populations-de-reference/) passe de 2023 à 2025. Les populations au 1er janvier 2025, dans la géographie du 1er janvier 2026, entrent en vigueur le 1er janvier 2027. La carte décrit la population observée en 2025. Pour reprendre un cache de 2023, seule l’archive 2025 vérifiée par URL et empreinte peut franchir cet intervalle. Les contrôles des totaux PMUN communaux et départementaux, du périmètre et des variations restent obligatoires. Cette mise à jour concerne uniquement la part des habitants des communes de moins de 2 000 habitants. Les poids des loyers et les statuts d’occupation proviennent du RP logement distinct.

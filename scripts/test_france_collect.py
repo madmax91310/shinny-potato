@@ -5,6 +5,14 @@ from unittest.mock import patch
 import france_collect as fc
 
 
+def bundle_date():
+    # Simulate collection only after all the embedded releases were available.
+    return max(
+        date.fromisoformat(json.loads((fc.ROOT / (key + ".json")).read_text())["fetched"])
+        for key in ("dvf", "ircom", "filosofi", "insee", "decile", "owners", "loyer", "evolution")
+    )
+
+
 class TestFrance(unittest.TestCase):
     def test_apartment_package(self):
         from collections import Counter
@@ -139,7 +147,7 @@ class TestFrance(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "Archive manquante"):
                 e.evolution(h, fc.CODES)
-        today = date.fromisoformat(o["fetched"])
+        today = bundle_date()
 
         def changed(k):
             item = get(k)
@@ -208,7 +216,7 @@ class TestFrance(unittest.TestCase):
             folder = Path(tmp)
 
             # Horloge calée sur les observations, indépendante du jour d'exécution de la CI.
-            today = date.fromisoformat(copy("dvf")["fetched"])
+            today = bundle_date()
             self.assertFalse(sync(folder, today, True, simulated))
             file = folder / "dvf.json"
             old = file.stat().st_mtime_ns
@@ -266,7 +274,7 @@ class TestFrance(unittest.TestCase):
             return json.loads((fc.ROOT / (k + ".json")).read_text())
 
         d = get("decile")
-        now = date.fromisoformat(d["fetched"])
+        now = bundle_date()
 
         def stable(k):
             return {**get(k), "fetched": now.isoformat()}
@@ -323,6 +331,17 @@ class TestFrance(unittest.TestCase):
             )
         with self.assertRaises(ValueError):
             fc.check(get("loyer"), {**get("loyer"), "data": {}})
+
+    def test_population_gap(self):
+        old = dict(year=2023, data={"01": dict(total=100, small=10)})
+        new = dict(old, year=2025,
+                   url="https://api.insee.fr/melodi/file/DS_POPULATIONS_REFERENCE/DS_POPULATIONS_REFERENCE_2025_CSV_FR",
+                   sha256="432150e3124615268821e627de6a51ec9ae3dd6bf51e1da72c22350cc09accf5")
+        self.assertEqual(fc.check(old, new), "Nouveau millésime")
+        for change in (dict(sha256="0" * 64), dict(year=2026), dict(url=""),
+                       dict(data={}), dict(data={"01": dict(total=120, small=10)})):
+            with self.assertRaises(ValueError):
+                fc.check(old, dict(new, **change))
 
     def test_calendar(self):
         self.assertIn("dvf", due(date(2027, 5, 22)))
