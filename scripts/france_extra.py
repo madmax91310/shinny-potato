@@ -23,8 +23,29 @@ def catalog():
     return json.loads(download(CATALOG))
 
 
-@lru_cache(maxsize=2)
 def product(key):
+    result = _product_result(key)
+    if isinstance(result, str):
+        raise OSError(result)
+    return result
+
+
+@lru_cache(maxsize=2)
+def _product_result(key):
+    # lru_cache alone retries exceptions for every consumer of the same ZIP.
+    # Cache only the diagnostic, never a traceback retaining large buffers.
+    try:
+        return _read_product(key)
+    except OSError as exc:
+        return f"Insee {key} {type(exc).__name__} {exc}"
+
+
+def reset_products():
+    catalog.cache_clear()
+    _product_result.cache_clear()
+
+
+def _read_product(key):
     d = next(x for x in catalog() if x["identifier"] == key)
     year, p = max(
         (int(m[1]), p)
@@ -46,16 +67,22 @@ def product(key):
                 url,
                 headers={"Range": f"bytes={start}-{end-1}"},
                 max_bytes=size if not start else end - start,
-                timeout=90,
+                timeout=60,
+                max_attempts=2,
             )
             if len(part) != end - start and not (not start and len(part) == size):
                 raise ValueError("Tranche incomplète")
             return part
 
-        blob = chunk(0)
-        if len(blob) < size:
-            with ThreadPoolExecutor(max_workers=3) as pool:
-                blob += b"".join(pool.map(chunk, range(len(blob), size, 10000000)))
+        try:
+            blob = chunk(0)
+            if len(blob) < size:
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    blob += b"".join(pool.map(chunk, range(len(blob), size, 10000000)))
+        except TimeoutError:
+            # One independent full response from the exact catalogue URL.
+            # Discard partial ranges. Integrity and business checks still apply.
+            blob = download(url, max_bytes=size, timeout=90, max_attempts=1)
     else:
         blob = download(url, max_bytes=size, timeout=90)
     if len(blob) != size:

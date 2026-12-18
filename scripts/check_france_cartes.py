@@ -78,8 +78,7 @@ def sync(folder, today, force=False, fetch=fc.latest):
     errors = []
     import france_extra
 
-    france_extra.catalog.cache_clear()
-    france_extra.product.cache_clear()
+    france_extra.reset_products()
     prior = {}
     pair = ("loyer", "owners")
     from france_history import METHOD
@@ -195,7 +194,7 @@ def sync(folder, today, force=False, fetch=fc.latest):
             )
             if k not in errors:
                 errors.append(k)
-    france_extra.product.cache_clear()
+    france_extra.reset_products()
     atomic(state, status)
     return errors
 

@@ -14,6 +14,37 @@ def bundle_date():
 
 
 class TestFrance(unittest.TestCase):
+    def test_shared_insee_outage_and_recovery(self):
+        import france_extra as extra
+
+        key = extra.RP
+        name = key + "_2023_CSV_FR"
+        url = f"https://api.insee.fr/melodi/file/{key}/{name}"
+        size = 20_000_001
+        source = dict(id=name, accessURL=url, byteSize=size, modified="2026-07-28")
+        extra.reset_products()
+        self.addCleanup(extra.reset_products)
+        with patch.object(extra, "download") as fetch, patch.object(
+            extra, "catalog", return_value=[dict(identifier=key, product=[source])]
+        ):
+            fetch.side_effect = TimeoutError("read")
+            for _ in range(2):
+                with self.assertRaisesRegex(OSError, key + " TimeoutError"):
+                    extra.product(key)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual(fetch.call_args_list[0].kwargs["max_attempts"], 2)
+            fetch.assert_called_with(url, max_bytes=size, timeout=90, max_attempts=1)
+            extra.reset_products()
+            fetch.side_effect = [TimeoutError(), b"short"]
+            with self.assertRaisesRegex(ValueError, "Taille Insee"):
+                extra.product(key)
+            extra.reset_products()
+            blob = b"0" * size
+            fetch.side_effect = [TimeoutError(), blob]
+            for _ in range(2):
+                self.assertEqual(extra.product(key)[1]["sha256"], extra.digest(blob))
+            self.assertEqual(fetch.call_count, 6)
+
     def test_apartment_package(self):
         from collections import Counter
         from france_history import classify
