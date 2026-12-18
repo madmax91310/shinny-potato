@@ -3,7 +3,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5189'],{stdio:'ignore'})
-for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:5189/shinny-potato/')).ok)break}catch{}await new Promise(resolve=>setTimeout(resolve,100))}
+for(let i=0;i<600;i++){try{if((await fetch('http://127.0.0.1:5189/shinny-potato/')).ok)break}catch{}await new Promise(resolve=>setTimeout(resolve,100))}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']})
 try{
  const page=await browser.newPage({viewport:{width:390,height:900}})
