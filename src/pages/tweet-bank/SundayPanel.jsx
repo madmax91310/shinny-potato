@@ -25,7 +25,7 @@ export default function SundayPanel({ tweets, drafts, setDrafts, resetFilters, l
   }
   return <section className="tb-sunday-intro">
         <h2>Question dimanche</h2>
-        <p>Une question le dimanche soir pour parler argent, choix et vécu. Personnalise le texte, puis copie-le. Coche « Publié » après publication.</p>
+        <p>Une question pour parler argent, choix et vécu. Personnalise le texte, puis copie-le. Coche « Publié » après publication.</p>
         <p>Chaque question publiée reste au repos pendant {COOLDOWN_DAYS} jours, puis peut être tirée à nouveau. Après une nouvelle publication, clique sur « Marquer republié aujourd’hui » pour relancer le délai.</p>
         <p>Questions personnelles, modifications et dates sont conservées dans ce navigateur.</p>
         <Button type="button" disabled={!list.some(t => !isInCooldown(groupDates[t.id]))} onClick={() => setRandomId(randomAvailableQuestion(list, groupDates)?.id ?? null)}>Tirer une question disponible</Button>

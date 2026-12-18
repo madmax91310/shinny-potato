@@ -2,10 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import ToolIcon from '../design-system/ToolIcon'
 import { HOME_TOOLS, LIBRARY } from '../tools'
-import { editorialWeek, parisDay, periods, scheduleLabel } from '../data/editorial-calendar'
+import { editorialWeek, parisDay, periods } from '../data/editorial-calendar'
 import { readLocalPreference, writeLocalPreference } from '../lib/publication-preferences.js'
 import './home.css'
-import { peekWorkspace } from './budget-profiles/workspace.js'
 import Illustration from './Illustration'
 import RadarStatus from './RadarStatus'
 
@@ -14,50 +13,27 @@ const DEFAULT_FAVORITES = ['/radar-editorial', '/le-dca-de', '/generateur-portef
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const validFavorites = value => Array.isArray(value) && value.every(path => typeof path === 'string')
 
-function Slots({ entries }) {
-  const primary = entries.filter(entry => entry.planned || entry.optional)
-  const others = entries.filter(entry => !entry.planned && !entry.optional)
-  function row(entry) {
-    const { path, href, title } = entry
-    const name = title ?? HOME_TOOLS.find(tool => tool.to === path)?.title
-    const content = <div><h2>{name}</h2><small className="workspace-publication-day">{scheduleLabel(entry)}{!path && ' · Rappel'}</small></div>
-    return <div key={href ?? path ?? name} className={`home-tool-entry ${entry.planned ? 'home-planned' : entry.optional ? 'home-optional' : ''}`}>
-      {path ? <Link state={{ fromLibrary: true }} className="agenda-row workspace-tool-card" to={href ?? path}>
+function Slot({ entry }) {
+  if (!entry) return <p className="home-free">Libre</p>
+  const { path, title } = entry
+  const content = <div><h2>{title}</h2><small className="workspace-publication-day">✓ Prévu{!path && ' · Rappel'}</small></div>
+  return <div className="home-tool-entry home-planned">
+    {path ? <Link state={{ fromLibrary: true }} className="agenda-row workspace-tool-card" to={path}>
       <ToolIcon to={path}/>{content}<b aria-hidden="true">›</b>
     </Link> : <div className="agenda-row home-reminder">{content}</div>}
-    </div>
-  }
-  return <>{primary.map(row)}
-    {others.length > 1 ? <details><summary>{others.length} alternatives</summary>{others.map(row)}</details> : others.map(row)}
-  </>
+  </div>
 }
 
 const range = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
 const readToday = () => parisDay(new Date())
 
-function publishedDates() {
-  const { readable, value } = peekWorkspace()
-  return readable ? Object.values(value.publicationDates).filter(Boolean) : []
-}
-
 function Calendar({ saved, remember }) {
   const [today, setToday] = useState(readToday)
-  const [publishedBudgets, setPublishedBudgets] = useState(publishedDates)
   const [selection, select] = useState(saved.day ?? null)
   const dayButtons = useRef([])
   const selected = selection ?? today
-  const { monday, cycle, days } = editorialWeek(selected, publishedBudgets)
+  const { monday, cycle, days } = editorialWeek(selected)
   const dayIndex = selected - monday
-
-  useEffect(() => {
-    const syncBudgets = () => setPublishedBudgets(publishedDates())
-    window.addEventListener('storage', syncBudgets)
-    window.addEventListener('pageshow', syncBudgets)
-    return () => {
-      window.removeEventListener('storage', syncBudgets)
-      window.removeEventListener('pageshow', syncBudgets)
-    }
-  }, [])
 
   useEffect(() => {
     let timer
@@ -126,9 +102,7 @@ function Calendar({ saved, remember }) {
         <div className="home-day-band"><h2>{day.day} {day.date.getUTCDate()}</h2>{monday + i === today && <span>Aujourd’hui</span>}</div>
         {periods.map(([period, label]) => <div className="home-period" data-period={period} key={period}>
           <h3>{label}</h3>
-          {!day[period].length && !day[period + 'Note'] && <p className="home-free">Libre</p>}
-          <Slots entries={day[period]}/>
-          {day[period + 'Note'] && <p className="home-day-note">{day[period + 'Note']}</p>}
+          <Slot entry={day[period]}/>
         </div>)}
       </section>)}
     </div>

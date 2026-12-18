@@ -5,7 +5,10 @@ import {EDITORIAL_WEEK,periods,publicationLabel} from '../src/data/editorial-cal
 import {TOOLS} from '../src/tools.js'
 const labels=JSON.parse(readFileSync(new URL('../src/data/editorial-publication-labels.json',import.meta.url),'utf8'))
 const seen=new Set()
-for(const day of EDITORIAL_WEEK)for(const [period] of periods)for(const slot of day[period]??[]) {
+for(const day of EDITORIAL_WEEK)for(const [period] of periods){
+  const slot = day[period]
+  if (!slot?.path) continue
+  assert.equal(TOOLS.find(tool => tool.to === slot.path).publicationDay, publicationLabel(slot.path))
   seen.add(slot.path)
   assert(Object.hasOwn(labels,slot.path))
   assert.equal(labels[slot.path],publicationLabel(slot.path),slot.path)
