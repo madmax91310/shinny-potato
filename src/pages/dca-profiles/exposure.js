@@ -1,11 +1,21 @@
 import { isManualLine, outsideClassification } from './placements.js'
+import { countryName } from './country.js'
 import { frenchCharacteristic } from '../../data/french-characteristics.js'
 export const EXPOSURE_MAX_AGE_DAYS=93
 export const EXPOSURE_MAX_SPREAD_DAYS=45
-export const MIN_VISIBLE_MISSING_EXPOSURE=0.01
+// Points of portfolio. Below 1/1000 of a six-decimal source unit.
+export const MIN_VISIBLE_MISSING_EXPOSURE=1e-9
+const cleanDelta=n=>Math.abs(n)<MIN_VISIBLE_MISSING_EXPOSURE?0:n
+export const sourceAggregate=name=>/^(autres?|others?|other\/cash|cash & others|liquidités et autres)$/i.test(name)
+
 const day=86400000
 const aliases={'korea':'Corée du Sud','korea, republic of':'Corée du Sud','republic of korea':'Corée du Sud','etats-unis':'États-Unis','communication':'Communication','unassigned':'Non classé','basic materials':'Matériaux','consumer defensive':'Consommation de base','consumer cyclical':'Consommation cyclique','financial services':'Services financiers'}
-const nameOf = name => aliases[name.toLowerCase()] || frenchCharacteristic(name)
+const nameOf = name => Object.hasOwn(aliases,name.toLowerCase())?aliases[name.toLowerCase()]:frenchCharacteristic(name)
+function validRow(row){
+ return typeof row?.name==='string'&&row.name.trim()&&
+  (row.label==null||(typeof row.label==='string'&&row.label.trim()))&&
+  Number.isFinite(row.weightPct)&&row.weightPct>=0&&row.weightPct<=100
+}
 const neutral={gold:'Or',silver:'Argent',btc:'Bitcoin',eth:'Ethereum'}
 function stamp(date){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return NaN
@@ -15,6 +25,10 @@ function stamp(date){
 // Approximation from recent compatible observations; each source keeps its actual date.
 // This is intentionally local to DCA, not a relaxation of historical comparison rules.
 export function dcaExposure(lines,references,field,now=new Date(),{synthesis=false}={}){
+ const canonical=row=>{
+  const label=(row.label||row.name).trim()
+  return (field==='countries'&&countryName(label))||nameOf(label)
+ }
  const groups=new Map(),neutralRows=[],excluded=[]
  const today=Date.parse(new Date(now).toISOString().slice(0,10)+'T00:00:00Z')
  for(let l of lines.filter(l=>l.weight>0)){
@@ -32,12 +46,13 @@ export function dcaExposure(lines,references,field,now=new Date(),{synthesis=fal
   if(!reason){
    const date=stamp(o.asOf),age=(today-date)/day
    if(!Number.isFinite(date)||age<0||age>EXPOSURE_MAX_AGE_DAYS)reason='Observation trop ancienne ou date invalide'
-   else if(!o.sourceUrl||!['fund','index','equity'].includes(o.basis)||!o.compatibility||!o.rows?.length)reason='Méthode ou source non qualifiée'
-   else if(o.rows.some(row=>Number.isFinite(row.weightPct)&&(row.weightPct<0||row.weightPct>100)))reason='Poids signés incompatibles avec un donut'
-   else if(o.rows.some(row=>!row.name||!Number.isFinite(row.weightPct)||row.weightPct<0||row.weightPct>100)||new Set(o.rows.map(row=>row.name.toLowerCase())).size!==o.rows.length)reason='Ventilation invalide'
+   else if(r.synthetic&&o.basis==='fund')reason='Panier de substitution exclu'
+   else if(!o.sourceUrl||!['fund','index','equity'].includes(o.basis)||!o.compatibility||!Array.isArray(o.rows)||!o.rows.length)reason='Méthode ou source non qualifiée'
+   else if(o.rows.some(row=>Number.isFinite(row?.weightPct)&&(row.weightPct<0||row.weightPct>100)))reason='Poids signés incompatibles avec un donut'
+   else if(!o.rows.every(validRow)||new Set(o.rows.map(row=>canonical(row).toLowerCase())).size!==o.rows.length)reason='Ventilation invalide'
   }
   const sum=!reason?o.rows.reduce((s,row)=>s+row.weightPct,0):0
-  if(!reason&&(sum<=0||sum>100.5))reason='Total de ventilation invalide'
+  if(!reason&&(sum<=0||sum>100.5))reason='Total de ventilation invalide · '+sum+' %'
   if(reason){excluded.push({asset:l.asset,label:l.label,weight:l.weight,reason});continue}
   // A published overview combines issuer labels, not supposedly identical taxonomies.
   // Strict comparisons retain their original contracts. Dates and all validity checks still apply.
@@ -54,15 +69,17 @@ export function dcaExposure(lines,references,field,now=new Date(),{synthesis=fal
    while(items.length&&(stamp(latest)-stamp(items[0].o.asOf))/day<=EXPOSURE_MAX_SPREAD_DAYS)cluster.push(items.shift())
    const rows=new Map(),contributions=new Map(),observations=[];let coverage=0
    for(const {line:l,o,sum} of cluster){
-    const scale=sum>100?100/sum:1 // Only source rounding excess, never fill a short table.
+    const delta=cleanDelta(sum-100)
+    const scale=delta>0?100/sum:1 // Only source rounding excess, never fill a short table.
     coverage+=l.weight*Math.min(sum,100)/100
     for(const row of o.rows){
-     const name=nameOf(row.label||row.name),weight=l.weight*row.weightPct*scale/100
+     const name=canonical(row),weight=l.weight*row.weightPct*scale/100
      rows.set(name,(rows.get(name)||0)+weight)
      if(!contributions.has(name))contributions.set(name,[])
-     contributions.get(name).push({asset:l.asset,label:l.label,weight,withinAsset:row.weightPct*scale})
+     contributions.get(name).push({asset:l.asset,label:l.label,weight,sourcePct:row.weightPct,withinAsset:row.weightPct*scale})
     }
-    observations.push({asset:l.asset,label:l.label,asOf:o.asOf,basis:o.basis,sourceUrl:o.sourceUrl,sourceUrls:o.sourceUrls||[o.sourceUrl],method:o.method||o.compatibility,classification:o.compatibility,weight:l.weight})
+    observations.push({sourceTotal:sum,scale,deficit:delta<0?-delta*l.weight/100:0,excess:delta>0?delta*l.weight/100:0,
+     isin:l.isin,status:o.status,asset:l.asset,label:l.label,asOf:o.asOf,basis:o.basis,sourceUrl:o.sourceUrl,sourceUrls:o.sourceUrls||[o.sourceUrl],method:o.method||o.compatibility,classification:o.compatibility,weight:l.weight})
    }
    result.push({asOf:latest,oldest:cluster.at(-1).o.asOf,basis:[...new Set(observations.map(o=>o.basis))].join('+'),classification,indicative:synthesis,coverage,observations,sources:[...new Set(observations.flatMap(o=>o.sourceUrls))],rows:[...rows].map(([name,weight])=>({name,weight,contributions:contributions.get(name).sort((a,b)=>b.weight-a.weight)})).filter(r=>r.weight>0).sort((a,b)=>b.weight-a.weight)})
   }
@@ -77,7 +94,8 @@ export function exposureDisplay(exposure){
  const omitted=[...(exposure.excluded||[]),...exposure.groups.slice(1).flatMap(g=>(g.observations||[]).map(o=>({
   ...o,reason:g.classification===group?.classification?'Dates trop éloignées pour ce graphique':'Méthode géographique ou sectorielle différente'
  })))]
- return {coverage:group?.coverage||0,missing:Math.max(0,100-(group?.coverage||0)-(exposure.neutralWeight||0)),omitted}
+ const balance=cleanDelta(100-(group?.coverage||0)-(exposure.neutralWeight||0))
+ return {coverage:group?.coverage||0,missing:Math.max(0,balance),excess:Math.max(0,-balance),omitted}
 }
 
 // Portfolio overview only: published country/sector labels, with source methods retained.
@@ -92,10 +110,12 @@ export function exposureView(exposure){
  const display=exposureDisplay(exposure)
  const eligible=Math.max(0,100-(exposure.neutralWeight||0))
  const group=exposure.groups[0]
+ const partial=display.missing>0||group?.rows.some(r=>sourceAggregate(r.name)||r.name==='Non classé')
+ const retained=group?.observations?.some(o=>o.status)
  const scale=eligible>0?100/eligible:0
  return {...display,eligible,group,excludedAssets:exposure.neutralRows||[],
   rows:(group?.rows||[]).map(row=>({...row,portfolioWeight:row.weight,weight:row.weight*scale})),
   missing:display.missing*scale,portfolioMissing:display.missing,
-  scope:eligible>0?`Périmètre pays/secteurs · ${Number(eligible.toFixed(2)).toLocaleString('fr-FR')} % du portefeuille`:'Aucun support concerné',
+  scope:eligible>0?`Actifs concernés · ${Number(eligible.toFixed(2)).toLocaleString('fr-FR')} % du portefeuille${partial?' · détail partiel':''}${retained?' · données conservées':''}`:'Aucun support concerné',
  }
 }

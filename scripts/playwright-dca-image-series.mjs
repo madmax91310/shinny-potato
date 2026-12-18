@@ -36,7 +36,7 @@ try{
  assert.ok(!result.drawn.some(t=>t.text==='100 %'||t.text==='du patrimoine'||t.text==='du portefeuille'))
  assert.ok(!result.drawn.some(t=>t.text==='0 € / mois'))
  assert.equal(result.pages.length,4)
- assert.ok(result.drawn.some(t=>t.text.includes('Périmètre pays/secteurs')))
+ assert.ok(result.drawn.some(t=>t.text.includes('Actifs concernés')))
  await mkdir('test-artifacts',{recursive:true})
  const {writeFile}=await import('node:fs/promises')
  await writeFile('test-artifacts/dca-series-allocation.png',Buffer.from(result.png.split(',')[1],'base64'))

@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
 const base='http://127.0.0.1:4371/shinny-potato/'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4371'],{stdio:'ignore'})
-for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+for(let i=0;i<600;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
 let browser
 try{
 browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})})
@@ -60,6 +60,22 @@ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{exec
   assert.equal(await weights.nth(0).inputValue(),'80')
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.screenshot({path:`/tmp/simple-exposure-${width}.png`,fullPage:true})
+  await page.close()
+ }
+ for(const isin of ['FR0013412020','FR0011440478']){
+  const page=await browser.newPage()
+  await page.goto(base+'le-dca-de')
+  await page.getByPlaceholder('Nom, ticker ou ISIN').fill(isin)
+  await page.locator('.dca-simple-results button').click()
+  await page.locator('.dca-simple-line input').fill('100')
+  await page.locator('.dca-simple-preview img').waitFor()
+  await page.reload()
+  await page.locator('.dca-simple-preview img').waitFor()
+  await page.getByText(/^Détails des données/).click()
+  const pending=page.waitForEvent('download')
+  await page.getByText('Télécharger le détail des expositions (JSON)').click()
+  const data=JSON.parse(await readFile(await (await pending).path(),'utf8'))
+  for(const field of ['countries','sectors'])assert.deepEqual(data[field].group.observations.map(o=>o.isin),[isin])
   await page.close()
  }
  console.log('Simple exposure: desktop/mobile, four images, validation and retained allocation passed')

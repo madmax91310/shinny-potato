@@ -6,6 +6,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import PageHeader from '../../design-system/PageHeader'
 import { ASSETS } from './data.js'
 import { MAX_EXPOSURE_POSITIONS, analyzeProfile, references, pct } from './engine.js'
+import { donutData } from './breakdown.js'
+import { startPublicationDownload } from '../../design-system/publicationActions.js'
 import { exposureDisplay, exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
 import AllocationEditor, { newLine, confirmLines } from './AllocationEditor.jsx'
 import ImageExport from './ImageExport.jsx'
@@ -13,6 +15,13 @@ import ImageOptions from './ImageOptions.jsx'
 import Portfolios from './Portfolios.jsx'
 import { useImageExport } from './useImageExport.js'
 const Analytics = lazy(() => import('./Analytics.jsx'))
+function exportBreakdown(analysis,limit){
+ const report=Object.fromEntries(['countries','sectors'].map(field=>[field,donutData(analysis,field,limit)]))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+ link.download='expositions-detail.json'
+ try{startPublicationDownload(link)}finally{setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+}
 const draftKey='simple-exposure-draft'
 const validDraft=d=>d&&Array.isArray(d.lines)&&d.lines.length<=MAX_EXPOSURE_POSITIONS&&d.lines.every(l=>l&&(Object.hasOwn(ASSETS,l.asset)||validManualIdentity(l))&&typeof l.label==='string'&&l.label.length<=250&&(l.weight===null||Number.isFinite(l.weight)))&&['all','both','countries','sectors','overlap'].includes(d.field)&&[3,4,6].includes(d.exposureLimit)
 export default function SimpleExposure({isin}){
@@ -47,18 +56,20 @@ export default function SimpleExposure({isin}){
     {!analysis.errors.length&&<details className="dca-note">
      <summary>Détails des données · pays {pct(exposureDisplay(analysis.countries).coverage)} · secteurs {pct(exposureDisplay(analysis.sectors).coverage)}</summary>
      <p>Synthèse indicative des répartitions publiées. Les méthodes des sources peuvent différer ; les ETF synthétiques utilisent une exposition d’indice documentée, sans leur panier de substitution. Les donuts sont rapportés au périmètre pays/secteurs indiqué. Les supports d’épargne, fonds en euros, métaux, cryptos et supports explicitement obligataires ou monétaires restent dans l’allocation, hors de ces donuts. Les données manquantes gardent leur poids dans les donuts ; elles ne sont pas redistribuées.</p>
+     <button className="dca-secondary" onClick={()=>exportBreakdown(analysis,exposureLimit)}>Télécharger le détail des expositions (JSON)</button>
      {['countries','sectors'].map(f=>{const e=analysis[f],d=exposureDisplay(e);return <div key={f}>
-      <strong>{f==='countries'?'Géographie':'Secteurs'} : {pct(d.coverage)} ventilés{e.neutralWeight>0?` · ${pct(e.neutralWeight)} hors classification`:''}{d.missing>=MIN_VISIBLE_MISSING_EXPOSURE?` · ${pct(d.missing)} non ventilés`:''}</strong>
+      <strong>{f==='countries'?'Géographie':'Secteurs'} : {pct(d.coverage)} documentés{e.neutralWeight>0?` · ${pct(e.neutralWeight)} hors classification`:''}{d.missing>=MIN_VISIBLE_MISSING_EXPOSURE?` · ${pct(d.missing)} non ventilés`:''}</strong>
       {d.omitted.map((o,i)=><p key={`${o.asset}-${i}`}>{o.label||o.asset} : {o.reason} ({pct(o.weight)}).</p>)}
-      {e.groups[0]?.observations.map(o=><p key={o.asset}><a href={o.sourceUrl} target="_blank" rel="noreferrer">{o.label||o.asset}</a> · {o.asOf} · {o.basis==='index'?'exposition d’indice':o.basis==='equity'?'action':'fonds'}</p>)}
+      {e.groups[0]?.observations.map(o=><p key={o.asset}><a href={o.sourceUrl} target="_blank" rel="noreferrer">{o.label||o.asset}</a> · {o.asOf} · {o.basis==='index'?'exposition d’indice':o.basis==='equity'?'action':'fonds'}{o.status&&` · ${o.status}`}{o.deficit>0&&` · déficit de source, ${pct(o.deficit)} du portefeuille`}{o.excess>0&&` · excédent de source, ${pct(o.excess)} du portefeuille, poids ajustés au prorata`}</p>)}
      </div>})}
     </details>}
   {!analysis.errors.length&&<details className="dca-analysis-drawer" onToggle={e=>setShowAnalysis(e.currentTarget.open)}>
    <summary>Voir l’analyse détaillée</summary>
     {!analysis.errors.length&&<details className="dca-note dca-exposure-detail">
      <summary>Tous les pays et secteurs</summary>
-     {['countries','sectors'].map(f=>{const v=exposureView(analysis[f]);return <section key={f}>
+     {['countries','sectors'].map(f=>{const v=exposureView(analysis[f]),parts=donutData(analysis,f,exposureLimit).rows.find(r=>r.components?.source!==undefined)?.components;return <section key={f}>
       <h3>{f==='countries'?'Pays':'Secteurs'}</h3><p>{v.scope}</p>
+      {parts&&<p>Dans les autres expositions du graphique · catégories identifiées {pct(parts.identified)} · agrégats des sources {pct(parts.source)}{parts.missing+parts.unclassified>0&&` · non classés ${pct(parts.missing+parts.unclassified)}`}</p>}
       {v.eligible>0?<table><thead><tr><th>Exposition</th><th>Part du périmètre</th><th>Part du portefeuille</th></tr></thead><tbody>
        {v.rows.map(row=><tr key={row.name}><td>{row.name}</td><td>{pct(row.weight)}</td><td>{pct(row.portfolioWeight)}</td></tr>)}
        {v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<tr><td>Non ventilé ici</td><td>{pct(v.missing)}</td><td>{pct(v.portfolioMissing)}</td></tr>}
