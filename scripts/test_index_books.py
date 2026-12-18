@@ -81,3 +81,25 @@ class IndexBooks(unittest.TestCase):
             if change == 'ok':
                 self.assertIn('asOfDate=20261216',calls[-1])
                 self.assertEqual(result['2026-12-16']['asOf'],'2026-12-16')
+
+
+class DirectDwsPortfolio(unittest.TestCase):
+    def test_missing_index_cannot_certify_a_proxy(self):
+        from collect_dws_etf import parse_product
+        share = {'isin': 'LU0274209237', 'currency': 'USD'}
+        facts = {'ISIN': share['isin'], 'Share class currency': 'USD', 'UCITS compliant': True,
+                 'Fund all-in fee (TER)': '0.12%', 'Investment methodology': 'Direct Replication (physically)'}
+        def parse(portfolio_only=True):
+            sections = {'keyFacts': [dict(key=k, value=v) for k,v in facts.items()]}
+            return parse_product({'pdpResult': {'pageSections': sections}}, share, None,
+                                 portfolio_only=portfolio_only)
+        self.assertEqual(parse(), {'replication': 'Direct Replication (physically)'})
+        with self.assertRaises(KeyError):
+            parse(False)
+        for key, wrong in [('ISIN', 'XX'), ('Share class currency', 'EUR'),
+                           ('Investment methodology', 'Synthetic'), ('UCITS compliant', False)]:
+            old = facts[key]
+            facts[key] = wrong
+            with self.assertRaises(ValueError):
+                parse()
+            facts[key] = old

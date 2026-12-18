@@ -55,7 +55,7 @@ def items(value):
             yield from items(child)
 
 
-def parse_product(body, share, now):
+def parse_product(body, share, now, *, portfolio_only=False):
     sections = body['pdpResult']['pageSections']
     facts = {}
     for item in items(sections['keyFacts']):
@@ -76,6 +76,13 @@ def parse_product(body, share, now):
     tables = [t['table'] for t in tabs if t['header'] == 'Calendar year']
     if len(tables) > 1:
         reject('DWS calendar-year table missing or ambiguous')
+    # A direct portfolio has its own exact share and replication proof.
+    # No index can be inferred from its marketing name or securities.
+    if portfolio_only and 'indexKeyFacts' not in sections and not share.get('collectIdentity'):
+        if (facts.get('UCITS compliant') is not True or
+                facts.get('Investment methodology') != 'Direct Replication (physically)'):
+            reject('Missing direct DWS portfolio evidence')
+        return {'replication': facts['Investment methodology']}
     index = next((p['value'] for p in items(sections['indexKeyFacts']) if p['key'] == 'Index name'), None)
     result = {**share, 'productId': share['isin'], 'terPct': ter, 'index': index,
               'distribution': facts['Income treatment'],
