@@ -49,3 +49,7 @@ const historicalOnly = !performances[annualId] &&
   !duels.some(a=>a.isin===isin && a.basis==='fund-nav')
 const annual = {isin, historicalOnly, path, digest:hash('dist/'+path), registry:hash('src/data/automated-etf.json')}
 writeFileSync('dist/anniversary-clock.json',JSON.stringify({version:1,files,annual,levels:hash('src/data/anniversary-levels.json')}))
+
+const { SHEETS } = await import('../src/data/index-factsheets.js')
+const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
+console.log(checkFactsheetLogos(SHEETS, 'dist'), 'logos de positions vérifiés dans le build')
