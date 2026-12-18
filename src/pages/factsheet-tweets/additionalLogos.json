@@ -24,7 +24,11 @@
       "CARETRUST REIT INC": "caretrust",
       "TG THERAPEUTICS INC": "tg-therapeutics",
       "KRYSTAL BIOTECH INC": "krystal-bio",
-      "RYMAN HOSPITALITY PROP": "ryman"
+      "RYMAN HOSPITALITY PROP": "ryman",
+      "PRAXIS PRECISION MEDICINES I": "praxis",
+      "PRAXIS PRECISION MEDICINES INC": "praxis",
+      "Praxis Precision Medicines Inc.": "praxis",
+      "PRAXIS PRECISION MEDICINES ORD": "praxis"
     },
     "topix": {
       "MITSUBISHI UFJ FINANCIAL GROUP": "mitsubishi-ufj",
@@ -38,7 +42,8 @@
       "ASTRAZENECA GBP": "astrazeneca"
     },
     "eurostoxx50": {
-      "TOTALENERGIES SE PARIS": "totalenergies"
+      "TOTALENERGIES SE PARIS": "totalenergies",
+      "ALLIANZ SE-REG": "allianz"
     },
     "msci-world-energy": {
       "CONOCOPHILLIPS": "conocophillips"
@@ -157,9 +162,18 @@
       "support": "light",
       "source": "https://www.krystalbio.com/wp-content/uploads/fbrfg/apple-touch-icon.png",
       "sha256": "fb8d94bf353ae64c26bbc8b77fbaa5d548656cea3aa6179370f126a124f9f10c"
+    },
+    "praxis": {
+      "file": "coulisses/praxis.jpg",
+      "support": "light",
+      "source": "https://ml.globenewswire.com/Resource/Download/20eaf206-b0ac-4391-9a35-6e35f33c2ac3",
+      "release": "https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html",
+      "usage": "Logo fourni par Praxis Precision Medicines, Inc. avec son communiqué GlobeNewswire du 15 décembre 2026. Identification éditoriale uniquement, sans modification ni parrainage. Marque et droits réservés à l’émetteur. Aucune licence générale de redistribution.",
+      "sha256": "b49ef5ca744a1dbb530a25c5f6f6a921c051d8f7bcec502c7eed7fa7b0c63f41"
     }
   },
   "bySecurity": {
-    "DE0005810055": "deutsche-boerse"
+    "DE0005810055": "deutsche-boerse",
+    "US74006W2070": "praxis"
   }
 }
