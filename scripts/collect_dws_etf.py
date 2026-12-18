@@ -22,6 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Explicit GICS industry-to-sector relationships for the two sector funds.
 # Unknown classifications remain unknown; do not infer a sector from a company name.
 INDUSTRY_SECTORS = {
+    # GICS 25504040, Specialty Retail, sector 25.
+    'Other Specialty Retail': 'Consumer Discretionary',
     **{name:'Utilities' for name in ['Electric Utilities','Gas Utilities','Multi-Utilities','Water Utilities','Independent Power Producers & Energy Traders','Renewable Electricity']},
     **{name: 'Industrials' for name in ['Aerospace & Defense', 'Electrical Components & Equipment',
        'Industrial Machinery & Supplies & Components', 'Construction Machinery & Heavy Transportation Equipment',
@@ -55,7 +57,7 @@ def items(value):
             yield from items(child)
 
 
-def parse_product(body, share, now, *, portfolio_only=False):
+def parse_product(body, share, now):
     sections = body['pdpResult']['pageSections']
     facts = {}
     for item in items(sections['keyFacts']):
@@ -76,14 +78,21 @@ def parse_product(body, share, now, *, portfolio_only=False):
     tables = [t['table'] for t in tabs if t['header'] == 'Calendar year']
     if len(tables) > 1:
         reject('DWS calendar-year table missing or ambiguous')
-    # A direct portfolio has its own exact share and replication proof.
-    # No index can be inferred from its marketing name or securities.
-    if portfolio_only and 'indexKeyFacts' not in sections and not share.get('collectIdentity'):
-        if (facts.get('UCITS compliant') is not True or
-                facts.get('Investment methodology') != 'Direct Replication (physically)'):
-            reject('Missing direct DWS portfolio evidence')
-        return {'replication': facts['Investment methodology']}
-    index = next((p['value'] for p in items(sections['indexKeyFacts']) if p['key'] == 'Index name'), None)
+    names = [p['value'] for p in items(sections.get('indexKeyFacts', {})) if p['key'] == 'Index name']
+    if share['isin'] == 'LU0274209237':
+        # The UK product page also publishes the benchmark explicitly in its
+        # description. Never use the marketing title as the index name.
+        expected = 'MSCI Total Return Net Europe Index'
+        text = body['pdpResult'].get('pageFrame', {}).get('productHeader', {}).get('texts', {}).get('descriptionArea', {}).get('text', '')
+        if text.startswith('The ' + expected + ' aims to reflect the performance of the following market:'):
+            if names and names != [expected]:
+                reject('Contradictory DWS benchmark proofs')
+            names = [expected]
+        if names != [expected]:
+            reject('Missing or changed DWS Europe benchmark')
+    elif 'indexKeyFacts' not in sections:
+        reject('Missing DWS index key facts')
+    index = names[0] if names else None
     result = {**share, 'productId': share['isin'], 'terPct': ter, 'index': index,
               'distribution': facts['Income treatment'],
               'replication': facts.get('Investment methodology'),

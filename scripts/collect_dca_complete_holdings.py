@@ -330,8 +330,7 @@ def main():
                 return isin,(h,[]),None
             if c.get('parser') == 'dws':
                 from collect_dws_etf import parse_product, parse_holdings
-                product = parse_product(json.loads(get_text(c['sourceUrl'], ('application/json',), 3_000_000)), c, now,
-                                        portfolio_only=isin not in proxy_isins)
+                product = parse_product(json.loads(get_text(c['sourceUrl'], ('application/json',), 3_000_000)), c, now)
                 if product.get('replication') != 'Direct Replication (physically)':
                     raise ValueError('Only physical DWS portfolios are qualified')
                 url = c['sourceUrl'].rsplit('/', 1)[0] + '/holdings'

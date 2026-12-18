@@ -84,22 +84,34 @@ class IndexBooks(unittest.TestCase):
 
 
 class DirectDwsPortfolio(unittest.TestCase):
-    def test_missing_index_cannot_certify_a_proxy(self):
+    def test_index_in_issuer_description(self):
         from collect_dws_etf import parse_product
         share = {'isin': 'LU0274209237', 'currency': 'USD'}
         facts = {'ISIN': share['isin'], 'Share class currency': 'USD', 'UCITS compliant': True,
-                 'Fund all-in fee (TER)': '0.12%', 'Investment methodology': 'Direct Replication (physically)'}
-        def parse(portfolio_only=True):
+                 'Income treatment':'Capitalizing', 'Fund all-in fee (TER)': '0.12%',
+                 'Investment methodology': 'Direct Replication (physically)'}
+        expected = 'MSCI Total Return Net Europe Index'
+        proof = 'The ' + expected + ' aims to reflect the performance of the following market:'
+        def parse(text, other=None):
             sections = {'keyFacts': [dict(key=k, value=v) for k,v in facts.items()]}
-            return parse_product({'pdpResult': {'pageSections': sections}}, share, None,
-                                 portfolio_only=portfolio_only)
-        self.assertEqual(parse(), {'replication': 'Direct Replication (physically)'})
-        with self.assertRaises(KeyError):
-            parse(False)
-        for key, wrong in [('ISIN', 'XX'), ('Share class currency', 'EUR'),
-                           ('Investment methodology', 'Synthetic'), ('UCITS compliant', False)]:
+            if other:
+                sections['indexKeyFacts'] = [dict(key='Index name', value=other)]
+            header = dict(texts=dict(descriptionArea=dict(text=text)))
+            return parse_product(dict(pdpResult=dict(pageSections=sections,
+                                 pageFrame=dict(productHeader=header))), share, None)
+        self.assertEqual(parse(proof)['index'], expected)
+        self.assertEqual(parse('',expected)['index'], expected)
+        for text, other in [('',None), ('MSCI Europe',None), (proof,'Other')]:
+            with self.assertRaises(ValueError):
+                parse(text,other)
+        for key, wrong in [('ISIN', 'XX'), ('Share class currency', 'EUR')]:
             old = facts[key]
             facts[key] = wrong
             with self.assertRaises(ValueError):
-                parse()
+                parse(proof)
             facts[key] = old
+
+    def test_exact_industry_only(self):
+        from collect_dws_etf import INDUSTRY_SECTORS
+        self.assertEqual(INDUSTRY_SECTORS['Other Specialty Retail'], 'Consumer Discretionary')
+        self.assertNotIn('Other Specialty', INDUSTRY_SECTORS)
