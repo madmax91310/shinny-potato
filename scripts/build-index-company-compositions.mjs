@@ -1,22 +1,34 @@
+import {fingerprint,promote} from './lib/index-promotion.mjs'
+
+
+import {isDeepStrictEqual} from 'node:util'
 import {dwsEqualWeight} from './lib/dws-equal-weight.mjs'
 import {producerContract} from './producer-result-contract.mjs'
 // Compact derived data. Full portfolios stay in the canonical holdings register.
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readdirSync } from 'node:fs'
 import {indexQualificationReport}from './index-qualification-report.mjs'
-import { SHEETS } from '../src/data/index-factsheets.js'
-import { INSTRUMENT_FACTS_BY_ISIN } from '../src/data/instrument-facts.js'
-import { INSTRUMENTS_BY_ISIN } from '../src/data/instruments.js'
-import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
-import holdings from '../src/data/dca-complete-holdings.json' with { type: 'json' }
-import holdingsStatus from '../src/data/dca-holdings-status.json' with { type: 'json' }
-import observations from '../src/data/index-company-observations.json' with { type: 'json' }
-import qualified from '../src/data/index-company-qualified.json' with { type: 'json' }
-import config from './index-company-sources.json' with { type: 'json' }
-import identities from '../src/data/index-company-identities.json' with { type: 'json' }
+const data = new URL('../src/data/',import.meta.url)
+const inputs = readdirSync(data).filter(name => name.endsWith('.json') && name !== 'index-company-compositions.json')
+  .map(name => new URL(name,data))
+inputs.push(...['index-company-sources','dca-complete-holdings-sources','index-legacy-books'].map(name=>new URL(name+'.json',import.meta.url)))
+const initial = fingerprint(inputs)
+const {checkBook,selectBook,snapshotMethod} = await import('./lib/index-book.mjs')
+const {recoverBooks} = await import('./lib/recover-index-books.mjs')
+const { SHEETS } = await import('../src/data/index-factsheets.js')
+const { INSTRUMENT_FACTS_BY_ISIN } = await import('../src/data/instrument-facts.js')
+const { INSTRUMENTS_BY_ISIN } = await import('../src/data/instruments.js')
+const { AUTOMATED_ETF } = await import('../src/data/automated-etf.js')
+const {default:holdings} = await import('../src/data/dca-complete-holdings.json',{with:{type:'json'}})
+const {default:holdingsStatus} = await import('../src/data/dca-holdings-status.json',{with:{type:'json'}})
+const {default:observations} = await import('../src/data/index-company-observations.json',{with:{type:'json'}})
+const {default:qualified} = await import('../src/data/index-company-qualified.json',{with:{type:'json'}})
+const {default:config} = await import('./index-company-sources.json',{with:{type:'json'}})
+const {default:identities} = await import('../src/data/index-company-identities.json',{with:{type:'json'}})
 import { calculateConcentration, retainQualifiedComposition, qualifyPhysicalProxyIdentity } from '../src/data/index-concentration-core.js'
-import {nativeIndexCompanyView,retainIndexCompanyView} from './lib/native-index-company-view.mjs'
+const {nativeIndexCompanyView,retainIndexCompanyView} = await import('./lib/native-index-company-view.mjs')
 import { emImiCompanyConcentration } from './lib/em-imi-company-concentration.mjs'
 
+const recovered = process.argv.includes('--recover') ? recoverBooks(config,holdings,AUTOMATED_ETF,qualified) : {}
 const expectedIndexIds = [...new Set([...SHEETS.map(d=>d.id),...config.additionalIndices.map(d=>d.id),...Object.keys(config.physicalProxies),...Object.keys(config.nativeReferences??{})])]
 const contractReportAt=process.argv.indexOf('--report')
 const individualContract=contractReportAt>=0?producerContract('index-company-qualification','index-company-qualification-observations',expectedIndexIds.map(id=>({id:'qualification:'+id,instrument:id,fields:['company-composition'],selected:true}))):null
@@ -69,28 +81,50 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
   }
   const proxy = config.physicalProxies[id]
   if (!proxy) continue
-  const full = holdings[proxy.isin], fund = AUTOMATED_ETF[proxy.isin]
+  const current = holdings[proxy.isin], fund = AUTOMATED_ETF[proxy.isin]
   const observed = fund?.characteristics
   const facts = INSTRUMENT_FACTS_BY_ISIN[proxy.isin] ?? { benchmark: observed?.index, replicationMethod: observed?.productStructure ?? observed?.replicationMethod, characteristicsSource: { url: fund?.sourceUrl, checkedAt: observed?.checkedAt } }
   try {
     const replication = qualifyPhysicalProxyIdentity(observed, proxy)
     if (facts?.benchmark !== proxy.benchmark || !/^(Physical|Physique|Physisch|Direct Replication \(physically\))/.test(facts.replicationMethod ?? '')) throw new Error('Benchmark exact ou réplication physique non confirmé')
-    if (full?.basis !== 'fund' || full.complete !== true) throw new Error('Composition physique complète absente')
-    if (full.rows.some(row => INSTRUMENT_FACTS_BY_ISIN[row.isin]?.replicationMethod)) throw new Error('Fonds sous-jacent présent : transparisation de même date exigée')
+    checkBook(current,proxy.isin,fund)
+    if (current.rows.some(row => INSTRUMENT_FACTS_BY_ISIN[row.isin]?.replicationMethod))
+      throw Error('Fonds sous-jacent présent : transparisation de même date exigée')
+    const saved = qualified[id]?.companies
+    if (!current.compositionFacts && saved?.available && saved.sourceIsin === proxy.isin &&
+        saved.asOf === current.asOf && saved.allocationProof?.matchedBookSha256 === current.sha256 &&
+        saved.allocationProof.method === snapshotMethod && saved.allocationProof.currency === fund.currency &&
+        saved.allocationProof.productId === String(fund.productId) &&
+        saved.visualFacts.asOf === current.asOf && /^[a-f0-9]{64}$/.test(saved.allocationSha256) &&
+        saved.allocationProof.basis === 'fund' && saved.sourceUrl === saved.allocationSourceUrl) {
+      output[id] = {...saved, retained:true}
+      continue
+    }
+    const recovery = recovered[proxy.isin]
+    if (recovery?.error) throw Error('Récupération datée refusée : ' + recovery.error)
+    const full = selectBook(current,fund,qualified[id]?.companies?.asOf,recovery)
+    if (full !== current) checkBook(full,proxy.isin,fund)
+    if (full !== current && full.rows.some(row => INSTRUMENT_FACTS_BY_ISIN[row.isin]?.replicationMethod)) throw new Error('Fonds sous-jacent présent : transparisation de même date exigée')
     // A single composition date for all three bands and the concentration visual.
     const embedded = full.compositionFacts
     const allocationFields = ['countries', 'sectors']
     const sameProof = (url, sha256) => Boolean(url && sha256 && allocationFields.every(key =>
       embedded?.[key]?.sourceUrl === url && embedded[key].sha256 === sha256))
-    const boundToBook = embedded?.method === 'same-snapshot-equity-country-of-risk-and-sector' ||
+    const boundToBook = embedded?.method === snapshotMethod ||
       (embedded?.method === 'same-dws-holdings-payload-allocations' && sameProof(full.sourceUrl, full.sha256)) ||
       (embedded?.method === 'same-date-state-street-published-allocations' && sameProof(full.identitySourceUrl, full.identitySha256))
     const embeddedMethod = boundToBook && embedded.asOf === full.asOf && embedded.basis === 'fund' && embeddedAllocationMethods.get(embedded.method)
+    if (embedded && !embeddedMethod) throw Error('Preuve de répartition non liée au portefeuille')
     const allocations = embeddedMethod ? embedded : fund
     if (!allocationFields.every(key => allocations?.[key]?.asOf === full.asOf && allocations[key].rows?.length)) {
       const date = block => block?.asOf ?? 'absente'
       throw new Error(`Dates des positions, pays et secteurs incompatibles (positions ${full.asOf}, pays ${date(allocations?.countries)}, secteurs ${date(allocations?.sectors)}) ; aucun mélange de photographies`)
     }
+    if (!embeddedMethod && allocationFields.some(key => {
+      const block = allocations[key]
+      return (block.basis && block.basis !== 'fund') || block.rows.some(row =>
+        !(row.name ?? row.label)?.trim() || !Number.isFinite(row.weightPct) || row.weightPct < 0)
+    })) throw Error('Répartition officielle invalide')
     const record = { ...full, checkedAt: full.checkedAt ?? holdingsStatus[proxy.isin]?.lastSuccessAt }
     const result = id === 'msci-em-imi' && proxy.isin === 'IE00BKM4GZ66'
       ? emImiCompanyConcentration(record, identities)
@@ -108,7 +142,12 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
       ...(embeddedMethod && embedded.countries.sourceUrl ? {
         allocationSourceUrl: embedded.countries.sourceUrl, allocationSha256: embedded.countries.sha256,
       } : {}),
-      refresh: holdingsStatus[proxy.isin],
+      ...(full.subjectIsin && embedded?.method === snapshotMethod ? {
+        allocationProof: {productId:full.productId,currency:full.currency,basis:full.basis,method:embedded.method,
+          matchedBookSha256:full.asOf === current.asOf ? current.sha256 : undefined,
+          identitySourceUrl:full.identitySourceUrl,identitySha256:full.identitySha256},
+      } : {}),
+      refresh: full === current ? holdingsStatus[proxy.isin] : {status:'validated',asOf:full.asOf,checkedAt:full.checkedAt},
       visualFacts: { asOf: full.asOf, countries: labelRows(allocations.countries.rows), sectors: labelRows(allocations.sectors.rows),
         holdings: result.top.map(row => [row.name, row.weightPct]), source: { url: full.sourceUrl, checkedAt: record.checkedAt },
         // A fund's security count is never presented as the index's count.
@@ -120,9 +159,20 @@ const failures = []
 for (const [id, candidate] of Object.entries(output)) {
   const saved = qualified[id]?.companies
   const previous = officialSpCompositions.has(id) && saved?.approximation ? undefined : saved
+  if (candidate.retained && candidate.allocationProof?.matchedBookSha256) continue
+  if (candidate.sourceIsin && previous?.sourceIsin === candidate.sourceIsin && candidate.asOf === previous.asOf) {
+    const economic = row => [row.top,row.identifiedWeight,row.visualFacts.countries,row.visualFacts.sectors]
+    if (!isDeepStrictEqual(economic(candidate),economic(previous))) {
+      candidate.available = false
+      candidate.reason = 'Conflit de composition à date égale'
+    } else {
+      output[id] = {...previous, retained:true}
+      continue
+    }
+  }
   output[id] = candidate.sourceBasis==='qualified-native-index'||previous?.sourceBasis==='qualified-native-index'
     ? retainIndexCompanyView(candidate,previous) : retainQualifiedComposition(candidate, previous)
-  if (!candidate.available && previous?.available) failures.push({ id, field: 'company-composition', error: candidate.reason })
+  if (!candidate.available && (previous?.available || (config.physicalProxies[id] && !config.nativeReferences?.[id]))) failures.push({ id, field: 'company-composition', error: candidate.reason })
   if(candidate.available&&output[id].retained&&output[id].refresh?.status==='failed')
     failures.push({id,field:'company-composition',error:output[id].refresh.error})
   if (process.argv.includes('--apply') && candidate.available && !output[id].retained &&
@@ -132,8 +182,10 @@ for (const [id, candidate] of Object.entries(output)) {
     ;(record.companiesHistory ??= {})[candidate.asOf] ??= candidate
   }
 }
-if (process.argv.includes('--apply')) writeFileSync(new URL('../src/data/index-company-qualified.json', import.meta.url), JSON.stringify(qualified, null, 2) + '\n')
-const reportAt = process.argv.indexOf('--report')
-if (reportAt >= 0) writeFileSync(process.argv[reportAt + 1], JSON.stringify(individualContract.finish(indexQualificationReport(output,failures,new Date().toISOString(),expectedIndexIds))) + '\n')
-writeFileSync(new URL('../src/data/index-company-compositions.json', import.meta.url), JSON.stringify(output) + '\n')
+const report = individualContract?.finish(indexQualificationReport(output,failures,new Date().toISOString(),expectedIndexIds))
+const unchanged = () => fingerprint(inputs) === initial
+if (!process.argv.includes('--apply') && !unchanged()) throw Error('Entrées modifiées, projection reportée')
+if (process.argv.includes('--apply')) promote(new URL('../src/data/index-company-qualified.json', import.meta.url), JSON.stringify(qualified, null, 2) + '\n', unchanged)
+promote(new URL('../src/data/index-company-compositions.json', import.meta.url), JSON.stringify(output) + '\n', () => true)
+if (report) writeFileSync(process.argv[contractReportAt + 1], JSON.stringify(report) + '\n')
 console.log(`Concentration: ${Object.values(output).filter(row => row.available).length}/${Object.keys(output).length} indices qualifiés`)
