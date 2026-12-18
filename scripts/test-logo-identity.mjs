@@ -60,3 +60,13 @@ try {
   } finally { rmSync(dir, {recursive:true, force:true}) }
 } finally { globalThis.fetch = originalFetch }
 console.log('Identités, rangs, conflits, empreintes et reprise validés sans collecte.')
+
+const equalWeight = { id: 'sp500-equal-weight' }
+for (const [label, code, issuer, wrong] of [
+  ['APPLOVIN CORP-CLASS A', 'US03831W1080', 'applovin', 'US09062X1037'],
+  ['BIOGEN INC', 'US09062X1037', 'biogen', 'US03831W1080'],
+]) {
+  assert.equal(logo(equalWeight, label, [code]).id, issuer)
+  assert.equal(logo(next, 'New label', [code]).id, issuer)
+  assert.equal(logo(equalWeight, label, [wrong]), null)
+}
