@@ -75,10 +75,10 @@ assert(!partial.rows.some(r=>r.name==='États-Unis'))
 for(const field of ['countries','sectors']){
  const exposure={groups:[snapshot(85.825,[{name:'A',weight:34.33},{name:'B',weight:51.495}])],neutralWeight:14.17}
  const donut=donutData({[field]:exposure},field)
- assert.deepEqual(donut.rows.map(row=>row.name),['A','B'])
+ assert.deepEqual(donut.rows.map(row=>row.name),['A','B','Non ventilé ici'])
  assert(Math.abs(donut.rows.reduce((sum,row)=>sum+row.weight,0)-100)<1e-8)
- assert.deepEqual(integerPercentages(donut.rows),[40,60])
- assert.equal(donut.scope,'Périmètre pays/secteurs · 85,83 % du portefeuille')
+ assert.deepEqual(integerPercentages(donut.rows),[40,60,0])
+ assert.equal(donut.scope,'Actifs concernés · 85,83 % du portefeuille · détail partiel')
  assert(Math.abs(exposureDisplay(exposure).missing-0.005)<1e-8)
 }
 assert.equal(donutData({countries:{groups:[]}}).rows[0].weight,100)

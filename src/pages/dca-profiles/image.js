@@ -1,12 +1,12 @@
 import { shortDonutName, holdingColor, holdingPercentage } from './donut-layout.js'
 import { fitImageCanvas } from './image-canvas.js'
 import { exposureRecords } from './records.js'
-import { exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
+import { donutData } from './breakdown.js'
+export { donutData }
 import { profilePositionLimit, analyzeProfile, prepareProfile, euro, pct, references } from './engine.js'
 import { publicLabel, incomeLabel, sortHoldings, sortContributions } from './lib.js'
 import { portfolioAnalytics, analyzedLines, analysisView, selectConcentrationGroup } from './analytics.js'
 const C={navy:'#071d36',ivory:'#fff4df',yellow:'#ffd342',muted:'#9eb7d2',panel:'#0d263e'}
-const colors=['#ffd342','#3899ff','#63dfbd','#bd9eff','#ff9b70','#b7ce6e','#ec99cd','#aec8df']
 export function allocationRows(lines){
  return sortHoldings(lines).map((l,i)=>({name:shortDonutName(publicLabel(l)),weight:l.weight,color:holdingColor(i)}))
 }
@@ -24,23 +24,6 @@ export function integerPercentages(rows){
  const remaining=100-values.reduce((s,v)=>s+v,0)
  for(let i=0;i<remaining;i++)values[order[i%order.length].i]++
  return values
-}
-// Most-covered compatible synthesis, preserving the actual source date range.
-// Keep meaningful missing coverage in grey. Close sub-precision gaps in the chart only.
-export function donutData(analysis,field='countries',limit=4){
- const view=exposureView(analysis[field]),{group}=view
- if(!view.eligible)return {...view,group:null,rows:[{name:'Sans objet',weight:100,color:'#57718e'}]}
- const count=[3,4,6].includes(Number(limit))?Number(limit):4
- const known=view.rows.filter(r=>r.weight>0)
- const named=known.filter(r=>!/^autres?$|^other$/i.test(r.name))
- const rows=named.slice(0,count).map((r,i)=>({...r,color:colors[i]}))
- const rest=known.reduce((s,r)=>s+r.weight,0)-rows.reduce((s,r)=>s+r.weight,0)
- if(rest>1e-9)rows.push({name:'Autres expositions',weight:rest,color:'#aec8df'})
- const total=rows.reduce((s,r)=>s+r.weight,0)
- const missing=Math.max(0,100-total)
- if(missing>=MIN_VISIBLE_MISSING_EXPOSURE)rows.push({name:'Non ventilé ici',weight:missing,color:'#57718e'})
- else if(missing>0)return {...view,group,rows:rows.map(row=>({...row,weight:100*row.weight/total}))}
- return {...view,group,rows}
 }
 // When most of the scope is unavailable, foreground that limitation.
 function centerRow(rows){

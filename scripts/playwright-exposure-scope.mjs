@@ -7,7 +7,7 @@ const base='http://127.0.0.1:4372/shinny-potato/'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4372'],{stdio:'ignore'})
 let browser,page
 try{
- for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+ for(let i=0;i<600;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})})
  page=await browser.newPage({viewport:{width:1440,height:1100}})
  const errors=[];page.on('pageerror',e=>errors.push(e.message))
@@ -52,7 +52,11 @@ try{
     boxes=[];labels=[];activeField=field
     const p={imageOnly:true,name:'',scope:'Portefeuille investi',exposureLimit:limit,lines:lines.map(([asset,weight])=>({asset,weight,label:references[asset]?.name||asset,isin:references[asset]?.isin||''}))}
     await renderDcaImage(p,field)
-    const scopes=labels.filter(t=>/Périmètre pays\/secteurs|Aucun support concerné/.test(t))
+    const scopes=labels.filter(t=>/^Actifs concernés · [0-9]+(?:,[0-9]+)? % du portefeuille|^Aucun support concerné$/.test(t))
+    if(lines[0][0]==='world'&&lines[0][1]===80){
+     const expected=Number((80*(references.world.equitySleeve?.weightPct??100)/100).toFixed(2)).toLocaleString('fr-FR')
+     if(!scopes.every(t=>t.startsWith('Actifs concernés · '+expected+' % du portefeuille')))throw Error('Incorrect portfolio scope')
+    }
     if(scopes.length!==(['all','both'].includes(field)?2:1))throw Error('Missing explicit analysis scope')
     if(lines.every(([asset])=>['gold','btc'].includes(asset))&&!scopes.every(t=>t==='Aucun support concerné'))throw Error('Non-applicable assets included in analysis scope')
     if(labels.some(t=>/couverture|ventilés|Synthèse indicative|Pourcentages arrondis|\d{4}-\d{2}-\d{2}/i.test(t)))throw Error('Technical annotation restored in image')
