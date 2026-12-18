@@ -36,6 +36,36 @@ assert(isIsin('IE00B4L5Y983')); assert(isIsin('IE000U9ODG19')); assert(isIsin('C
 assert(!isIsin('IE00B4L5Y984')); assert(!isIsin('ABCDEFGHIJK1'))
 assert.deepEqual(introducedIdentifiers('a.json', '{"IE00B4L5Y983":{"2026-10":1},"brookfield":{}}', '{"IE00B4L5Y983":{"2026-09":1}}'), ['brookfield'])
 
+
+// A new bond in a known ETF used to roll the entire registry back to the
+// code revision. The final Pages gate then saw different bytes after reset.
+const registry = 'src/data/automated-etf.json'
+const funds = (bond, other) => ({
+  IE00BZ048462: {holdings:{basis:'fund', rows:[
+    {name:'INTERNATIONAL BANK FOR RECONSTRUCT · '+bond, isin:bond, weightPct:0.78429},
+  ]}},
+  LU2970735911: {holdings:{basis:'fund', rows:[
+    {name:'ARDAGH METAL FRN Oct32', isin:other, weightPct:0.374198},
+  ]}},
+})
+const prior = funds('US459058KD44','XS2796600307')
+const nextFunds = funds('US459058KH57','XS3578798251')
+const introduced = (doc, file=registry) => introducedIdentifiers(file, JSON.stringify(doc), JSON.stringify(prior))
+assert.deepEqual(introduced(nextFunds), [])
+assert.deepEqual(introduced(funds('US459058KD44','XS3578798251')), [])
+assert.deepEqual(introduced(nextFunds,'data/other.json'), ['US459058KH57','XS3578798251'])
+for (const change of [
+  doc => {doc.US459058KH57 = {}},
+  doc => {doc.IE00BZ048462.reference = 'US459058KH57'},
+  doc => {doc.IE00BZ048462.holdings.basis = 'index'},
+  doc => {doc.IE00BZ048462.holdings.rows[0].weightPct = null},
+  doc => {doc.IE00BZ048462.holdings.rows[0].extra = true},
+]) {
+  const doc = structuredClone(nextFunds)
+  change(doc)
+  assert(introduced(doc).includes('US459058KH57'))
+}
+
 // 30/10: the first instrument:source-conflict counter blocked code/data
 // promotion although the instrument and state were already supported.
 const diagnosticReport = (status = 'unqualified', overrides = {}) => ({
@@ -101,6 +131,7 @@ try {
   write('data/returns.json', { IE00B4L5Y983: { '2026-08': 1.2 } })
   write('data/equities.json', { apple: { '2026-08': 3 } })
   write('data/levels.json', { etfIE00B4L5Y983: { '2026-08': 100 } })
+  write(registry, prior)
   write('data/holdings.json', { IE00B4L5Y983: [{ isin: 'CA11271J1075', weight: 0.2 }] })
   git('init', '-q'); git('config', 'user.email', 't@t'); git('config', 'user.name', 't')
   git('add', '.'); git('commit', '-qm', 'published')
@@ -111,16 +142,18 @@ try {
   write('data/equities.json', { apple: { '2026-08': 3, '2026-09': 2 }, brookfield: { '2026-09': 1 } })
   write('data/levels.json', { etfIE00B4L5Y983: { '2026-08': 100, '2026-09': 101 } })
   write('data/holdings.json', { IE00B4L5Y983: [{ isin: 'CA11271J1075', weight: 0.21 }] })
+  write(registry, nextFunds)
   write('data/new-asset.json', { isin: 'IE000U9ODG19', weight: 1 })
   git('add', '.'); git('commit', '-qm', 'new assets + fresh data')
   const head = git('rev-parse', 'HEAD')
-  const result = compose({ published, data: head, cwd: unknown, allowed: ['data'] })
+  const result = compose({ published, data: head, cwd: unknown, allowed: ['data', registry] })
   assert.deepEqual(result.heldBack, [
     { file: 'data/equities.json', ids: ['brookfield'] },
     { file: 'data/new-asset.json', ids: ['IE000U9ODG19'] },
     { file: 'data/returns.json', ids: ['IE000U9ODG19'] },
   ])
-  assert.deepEqual(result.files, ['data/holdings.json', 'data/levels.json'])
+  assert.deepEqual(result.files, ['data/holdings.json', 'data/levels.json', registry])
+  assert.equal(git('hash-object',registry),git('rev-parse',head+':'+registry),'overlay must preserve all data bytes')
   assert.deepEqual(read('data/returns.json'), { IE00B4L5Y983: { '2026-08': 1.2 } }, 'a file naming an unknown asset keeps its published version')
   assert.equal(existsSync(path.join(unknown, 'data/new-asset.json')), false, 'a new file naming an unknown asset stays absent')
   assert.deepEqual(read('data/levels.json'), { etfIE00B4L5Y983: { '2026-08': 100, '2026-09': 101 } }, 'a refresh of a known asset is published')
