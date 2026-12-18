@@ -1,4 +1,5 @@
-import { editorialWeek, parisDay } from '../src/data/editorial-calendar.js'
+import { reference } from './editorial-reference.mjs'
+import { editorialWeek, parisDay, periods } from '../src/data/editorial-calendar.js'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
@@ -30,33 +31,9 @@ try {
   const snapshot = await checkCobaltHome(page)
   // Keep the explicit approved schedule as well as comparing all registry notes,
   // titles and exact hrefs in the shared check.
-  const { cycle, days } = editorialWeek(parisDay(new Date(await page.evaluate(() => Date.now()))))
-  const sunday = days[6]
-  const b = cycle === 'B'
-  const skipMidday = sunday.evening.some(e => e.path === '/il-y-a-x-ans' && e.planned)
-  assert.deepEqual(snapshot, [
-    [0,'morning',[]], [0,'midmorning',['/banque-tweets']],
-    [0,'midday',['/performance-depuis','/presentations','/france-100-menages','/idees-classements']],
-    [0,'afternoon',[b ? '/il-y-a-x-ans' : '/pouvoir-achat']], [0,'evening',['/tweets-factsheets','/generateur-portefeuilles']],
-    [1,'morning',[]], [1,'midmorning',[b ? '/pouvoir-achat' : '/il-y-a-x-ans']],
-    [1,'midday',['/classements-performances','/fiche-lexique','/idees-classements']],
-    [1,'afternoon',['/banque-tweets']], [1,'evening',['/le-dca-de','/le-budget-de']],
-    [2,'morning',[]], [2,'midmorning',b ? [] : ['/faits-marquants-marches']],
-    [2,'midday',['/idees-classements','/france-100-menages']],
-    [2,'afternoon',b ? ['/faits-marquants-marches'] : []], [2,'evening',['/comparatif-courtiers','/fiches-etf']],
-    [3,'morning',[]], [3,'midmorning',['/banque-tweets']],
-    [3,'midday',['/classements-performances','/calculateur-investissement','/performance-depuis','/idees-classements']],
-    [3,'afternoon',[b ? '/calculateur-investissement' : '/presentations']], [3,'evening',['/banque-tweets']],
-    [4,'morning',[]], [4,'midmorning',[b ? '/presentations' : '/pouvoir-achat']],
-    [4,'midday',['/fiches-etf','/classements-performances','/idees-classements']],
-    [4,'afternoon',['/banque-tweets']], [4,'evening',['Histoire personnelle inspirante','/le-budget-de']],
-    [5,'morning',[]], [5,'midmorning',['/fiches-pratiques']],
-    [5,'midday',['Bilan de la semaine','/idees-classements']],
-    [5,'afternoon',[]], [5,'evening',['Citation du bilan']],
-    [6,'morning',['/banque-tweets']], [6,'midmorning',[]],
-    [6,'midday',['/portefeuilles-investisseurs',...(skipMidday ? [] : ['/il-y-a-x-ans']),'/idees-classements']],
-    [6,'afternoon',[]], [6,'evening',['/fiches-pratiques','/faits-marquants-marches','/il-y-a-x-ans']],
-  ])
+  const { cycle } = editorialWeek(parisDay(new Date(await page.evaluate(() => Date.now()))))
+  assert.deepEqual(snapshot, reference(cycle).flatMap(({ slots }, i) =>
+    slots.map((slot, j) => [i, periods[j][0], slot ? [slot.path ?? slot.title] : []])))
   assert.equal(await page.getByRole('link', {name:/Vrai ou faux|Cas concrets|Dilemme/}).count(), 0)
   assert.equal(await page.locator('.workspace-tool-card[href$="/tweet-midi"]').count(), 0)
   assert.equal(await page.locator('a[href$="/analyse-entreprise"]').count(), 0)
@@ -82,10 +59,10 @@ try {
   await page.setViewportSize({width:1280,height:900})
   await page.goto(base+'/?vue=ensemble&groupe=tous', {waitUntil:'networkidle'})
   await page.locator('.library-nav a:visible').filter({hasText:'Planning'}).click()
+  if (cycle === 'B') await page.getByLabel('Semaine suivante').click()
   await page.getByRole('tab', {name:/^Mardi/}).click()
-  // Scheduled DCA links open the publication, including after reload. Switching
-  // modes updates the URL so browser back restores the selected tool.
-  await page.locator('[data-day="1"] [data-period="evening"] .workspace-tool-card[href$="?mode=dca"]').click()
+  await page.locator('[data-day="1"] [data-period="evening"] a[href$="/le-dca-de"]').click()
+  await page.getByRole('button', {name:'Le DCA d’un abonné',exact:true}).click()
   await page.getByRole('heading', {name:'Le DCA d’un abonné',exact:true,level:1}).waitFor()
   assert.equal(new URL(page.url()).searchParams.get('mode'), 'dca')
   await page.reload({waitUntil:'networkidle'})
@@ -94,11 +71,8 @@ try {
   await page.getByRole('heading', {name:'Actifs & expositions',exact:true,level:1}).waitFor()
   await page.goBack()
   await page.getByRole('heading', {name:'Le DCA d’un abonné',exact:true,level:1}).waitFor()
-  // The Sunday shortcut opens the real filtered bank, including after reload.
-  await page.goto(base+'/', {waitUntil:'networkidle'})
-  await page.locator('.library-nav a:visible').filter({hasText:'Planning'}).click()
-  await page.getByRole('tab', {name:/^Dimanche/}).click()
-  await page.locator('[data-day="6"] [data-period="morning"] .workspace-tool-card[href*="category=Question%20dimanche"]').click()
+  // The filtered bank remains available independently of the reminder.
+  await page.goto(base+'/banque-tweets?category=Question%20dimanche')
   assert.equal(new URL(page.url()).searchParams.get('category'), 'Question dimanche')
   for (const reload of [false, true]) {
     if (reload) await page.reload({waitUntil:'networkidle'})
