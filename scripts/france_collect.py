@@ -127,6 +127,22 @@ def national(blob, year):
     }
 
 
+def validate_dvf_archive(resource, final_url, blob):
+    # Compare compressed bytes against the independent catalogue before
+    # decoding. Never learn a replacement checksum from a failed response.
+    proof = resource["checksum"]
+    algorithm = proof["type"]
+    if final_url != resource["url"] or algorithm not in ("sha1", "sha256"):
+        raise ValueError("Provenance DVF non reconnue")
+    actual = hashlib.new(algorithm, blob).hexdigest()
+    if (len(blob) != resource["filesize"] or not blob.startswith(b"\x1f\x8b\x08")
+            or actual != proof["value"]):
+        raise ValueError(
+            f"Empreinte producteur DVF {final_url} {len(blob)}/{resource['filesize']} octets "
+            f"{algorithm} reçu {actual} attendu {proof['value']} signature {blob[:4].hex()}"
+        )
+
+
 def collect(year=None):
     observed, r = resource(
         "demandes-de-valeurs-foncieres-geolocalisees", r"/full-(\d{4})\.csv\.gz$"
@@ -138,13 +154,9 @@ def collect(year=None):
         "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/"
     ):
         raise ValueError("URL DVF")
-    blob = download(url, timeout=90, max_bytes=200_000_000, max_attempts=2)
-    checksum = r["checksum"]
-    if (
-        checksum["type"] not in ("sha1", "sha256")
-        or hashlib.new(checksum["type"], blob).hexdigest() != checksum["value"]
-    ):
-        raise ValueError("Empreinte producteur")
+    blob, final = download(url, timeout=90, max_bytes=200_000_000, max_attempts=2,
+                           return_source=True, url_validator=lambda target: target == url)
+    validate_dvf_archive(r, final, blob)
     return dict(
         year=observed,
         fetched=date.today().isoformat(),
@@ -431,6 +443,11 @@ def latest(source, prev=None):
 
     if source == "dvf":
         result = collect()
+        # The independent catalogue proof covers the bytes. A revision
+        # of an accepted edition must also advance its publication date.
+        if (prev and prev["year"] == result["year"] and prev["sha256"] != result["sha256"]
+                and result["published"] <= prev["published"]):
+            raise ValueError("Révision DVF sans nouvelle publication datée")
     elif source == "insee":
         result = population()
     elif source == "filosofi":

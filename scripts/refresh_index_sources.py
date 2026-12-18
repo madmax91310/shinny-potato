@@ -183,6 +183,24 @@ def collect_one(config, now, fetch=download, *, previous=None):
     return result
 
 
+def screen_logo_candidates(observations):
+    """Exclude only the failed candidate, before any history or clock update."""
+    import subprocess
+    result = subprocess.run(
+        ['node', 'scripts/check-index-logo-candidates.mjs', '--stdin'], cwd=ROOT,
+        text=True, input=json.dumps(observations), stdout=subprocess.PIPE,
+        timeout=60, check=True)
+    refused = json.loads(result.stdout)
+    for observation in observations:
+        for field, reason in refused.get(observation['id'], {}).items():
+            observation.setdefault('rejectedLogos', {})[field] = observation.pop(field)
+            observation.setdefault('errors', []).append({
+                'field': 'composition' if field == 'facts' else 'quarterly-composition',
+                'phase': 'validation', 'sourceAttempted': True, 'reason': reason,
+            })
+    return bool(refused)
+
+
 def merge_records(current, observations, *, now=None):
     now = now or dt.datetime.now(UTC)
     merged=copy.deepcopy(current)
@@ -266,6 +284,7 @@ def main():
     path=ROOT/'src/data/automated-indices.json'
     old=json.loads(path.read_text())if path.exists()else{}
     with ThreadPoolExecutor(max_workers=4)as pool:observations=list(pool.map(lambda c:collect_one(c,now,previous=old.get(c['id'])),active))
+    logo_failure = args.apply and not args.only_derived and screen_logo_candidates(observations)
     qualification_errors = []
     if args.require_complete:
         for observation in observations:
@@ -291,7 +310,7 @@ def main():
             h.write('Hors automatisation : '+', '.join(report['notQualified'])+'\n\n')
             for o in observations:h.write(f"| {o['name']} | {o.get('facts',{}).get('asOf','Conservée')} | {o.get('returns',{}).get('asOf','Conservées')} | {' ; '.join([e['reason'] for e in o['errors']] + o['unavailable'])} |\n")
     # Configured sources remain observable; only qualified sources run in production.
-    if any(e['field'] in next(c for c in config['indices'] if c['id']==o['id']).get('requiredFields', []) for o in observations for e in o['errors']):raise SystemExit(1)
+    if logo_failure or any(e['field'] in next(c for c in config['indices'] if c['id']==o['id']).get('requiredFields', []) for o in observations for e in o['errors']):raise SystemExit(1)
 
 
 if __name__=='__main__':__import__('producer_report_contract').run('refresh_index_sources', main)

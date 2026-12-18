@@ -421,5 +421,27 @@ class TestFrance(unittest.TestCase):
                     fc.national(gzip.compress(header + sale(1)), 2025)
 
 
+
+
+class ArchiveDvfTest(unittest.TestCase):
+    def test_unexplained_revision(self):
+        prior = dict(year=2025, published="2026-10-20", sha256="a"*64)
+        with patch.object(fc, "collect", return_value=dict(prior, sha256="b"*64)):
+            with self.assertRaisesRegex(ValueError, "Révision DVF"):
+                fc.latest("dvf", prior)
+
+    def test_exact_catalogue(self):
+        import gzip, hashlib
+        body = gzip.compress(b'fixture')
+        url = 'https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/edition/full-2025.csv.gz'
+        proof = dict(url=url, filesize=len(body), checksum=dict(type='sha1', value=hashlib.sha1(body).hexdigest()))
+        fc.validate_dvf_archive(proof, url, body)
+        for candidate in (body[:-1], body[:-1]+bytes([body[-1]^1]), b'<html>'):
+            with self.assertRaises(ValueError):
+                fc.validate_dvf_archive(proof, url, candidate)
+        with self.assertRaises(ValueError):
+            fc.validate_dvf_archive(proof, url+'?other', body)
+
+
 if __name__ == "__main__":
     unittest.main()

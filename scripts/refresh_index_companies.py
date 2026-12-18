@@ -5,12 +5,12 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from data_automation import UTC, write_json_atomic
-from refresh_index_sources import collect_one, merge_records
+from refresh_index_sources import collect_one, merge_records, screen_logo_candidates
 from observation_status import holdings_status
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def refresh(previous, configs, now, collect=collect_one):
+def refresh(previous, configs, now, collect=collect_one, *, check_logos=False):
     def one(config):
         result = collect(config, now)
         if config.get('physicalComposition'):
@@ -22,6 +22,8 @@ def refresh(previous, configs, now, collect=collect_one):
         return result
     with ThreadPoolExecutor(max_workers=4) as pool:
         observations = list(pool.map(one, configs))
+    if check_logos:
+        screen_logo_candidates(observations)
     merged = merge_records(previous, observations)
     for observation in observations:
         record = merged.setdefault(observation['id'], {})
@@ -73,7 +75,7 @@ def main():
     configs = json.loads((ROOT / 'scripts/index-company-sources.json').read_text())['additionalIndices']
     path = ROOT / 'src/data/index-company-observations.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
-    merged, observations = refresh(previous, configs, now)
+    merged, observations = refresh(previous, configs, now, check_logos=args.apply)
     if args.apply: write_json_atomic(path, merged)
     errors = [{'id': o['id'], 'field': e['field'], 'error': e['reason']} for o in observations for e in o['errors']]
     write_json_atomic(args.output, {'checkedAt': now.isoformat(), 'indices': observations, 'errors': errors, 'contractResults': report_results(observations)})
