@@ -2270,7 +2270,7 @@
     },
     "etfDE000A27Z304": {
       "status": "failed",
-      "checkedAt": "2026-12-17T23:15:24.741554+00:00",
+      "checkedAt": "2026-12-18T13:25:41.902239+00:00",
       "reason": "Incomplete/stale Yahoo history"
     },
     "etfGB00BLD4ZL17": {
@@ -4724,14 +4724,18 @@
       "responseSha256": "fe18617ccb754bf3e00b3517b91e2fe38f9e9251315b2a85547108e528280230"
     },
     "etfIE00BK5BCD43Nav": {
-      "status": "failed",
-      "checkedAt": "2026-12-17T23:15:24.741554+00:00",
-      "reason": "L&G embedded fund schema changed"
+      "status": "validated",
+      "checkedAt": "2026-12-18T13:25:41.902239+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2019-07",
+      "responseSha256": "da2968e096c53a53dfab4919a2166e02663f925170ed184fb4972320a6b3d3ad"
     },
     "etfIE00BK5BCH80Nav": {
-      "status": "failed",
-      "checkedAt": "2026-12-17T23:15:24.741554+00:00",
-      "reason": "L&G embedded fund schema changed"
+      "status": "validated",
+      "checkedAt": "2026-12-18T13:25:41.902239+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2020-11",
+      "responseSha256": "baa37d144fd340796f368aefe3ae57d2a41bf5ebadad6524468172a8bae8c519"
     },
     "etfFR0011550185Nav": {
       "status": "validated",
@@ -5015,8 +5019,8 @@
     },
     "etfIE00B4K6B022Nav": {
       "status": "failed",
-      "checkedAt": "2026-12-17T23:15:24.741554+00:00",
-      "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    48 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      "checkedAt": "2026-12-18T13:25:41.902239+00:00",
+      "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  47 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n"
     },
     "etfDE000A27Z304Paris": {
       "status": "validated",
