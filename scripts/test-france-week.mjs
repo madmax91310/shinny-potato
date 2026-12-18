@@ -11,7 +11,7 @@ const browser = await chromium.launch({
 try {
   for (const width of [390, 1366])
     for (const cycle of ['A', 'B'])
-      for (const day of [0, 2]) {
+      for (const code of ['P18', 'P69']) {
         const page = await browser.newPage({
           viewport: { width, height: 844 },
           permissions: ['clipboard-read', 'clipboard-write'],
@@ -29,39 +29,39 @@ try {
         await page.locator('.home-calendar').waitFor()
         if (cycle === 'B') await btn('Semaine suivante').click()
         assert((await page.locator('.home-week h2').innerText()).includes('Semaine ' + cycle))
-        await page.locator('#home-tab-' + day).click()
+        await page.locator('#home-tab-0').click()
         const link = page.locator(
-          '[data-day="' + day + '"] [data-period="midday"] a[href$="/france-100-menages"]',
+          '[data-day="0"] [data-period="midday"] a[href$="/france-100-menages"]',
         )
         assert.match(await link.innerText(), /La France en chiffres/i)
         const checkSlot = async () => {
           assert.equal(
             await link.locator('.workspace-publication-day').innerText(),
-            day === 0 ? '✓ Prévu' : 'Alternative',
+            '✓ Prévu',
           )
           assert.equal(
             await link.evaluate((a) => a.closest('.home-tool-entry').classList.contains('home-planned')),
-            day === 0,
+            true,
           )
         }
         await checkSlot()
+        assert.equal(await page.locator('[data-day="2"] a[href$="/france-100-menages"]').count(), 0)
         await link.click()
         await page.locator('.hh-scope').waitFor()
         assert.match(await page.locator('.hh-scope h1').innerText(), /La France en chiffres/i)
         await view('Réglages')
         assert.equal(await text.inputValue(), edition(catalog.find((x) => x.code === 'N01')).text)
-        const code = day === 0 ? 'P18' : 'P69'
         await choose(page.getByLabel('Sujet', { exact: true }), code)
-        if (day === 0) await choose(page.getByLabel('Indicateur', { exact: true }), 'Brut')
+        if (code === 'P18') await choose(page.getByLabel('Indicateur', { exact: true }), 'Brut')
         else {
           await page.getByText('Comparer deux années').click()
           await choose(page.getByRole('group', { name: 'Année de départ', exact: true }), '2022')
         }
         const expected = edition(
           catalog.find((x) => x.code === code),
-          day ? 2022 : undefined,
-          day ? 2023 : undefined,
-          day ? { history: true } : { mode: 'Brut' },
+          code === 'P69' ? 2022 : undefined,
+          code === 'P69' ? 2023 : undefined,
+          code === 'P69' ? { history: true } : { mode: 'Brut' },
         )
         await view('Aperçu')
         await page.getByRole('tab', { name: 'Texte', exact: true }).click()
@@ -111,11 +111,11 @@ try {
         await page.locator('.home-week').waitFor()
         if (cycle === 'B' && !(await page.locator('.home-week h2').innerText()).includes('Semaine B'))
           await btn('Semaine suivante').click()
-        await page.locator('#home-tab-' + day).click()
+        await page.locator('#home-tab-0').click()
         assert((await page.locator('.home-week h2').innerText()).includes('Semaine ' + cycle))
         await checkSlot()
         assert.deepEqual(errors, [])
-        console.log(width, cycle, day, code, 'OK')
+        console.log(width, cycle, code, 'OK')
         await page.close()
       }
 } finally {
