@@ -29,9 +29,11 @@
       "responseSha256": "0546d1feaf56a4ad6d7e40857893558399b8ce4128e2a2a38f1864710cfcbfbd"
     },
     "nasdaq100": {
-      "status": "failed",
-      "checkedAt": "2026-12-19T02:36:47.789154+00:00",
-      "reason": "HTTP Error 403: Forbidden"
+      "status": "validated",
+      "checkedAt": "2026-12-19T12:48:37.938853+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2016-08",
+      "responseSha256": "09af48ae8acafec7754cec781f1d33a5c4256f503caeae7429e8f97bf2ac6dc6"
     },
     "soxx": {
       "status": "validated",
@@ -2268,7 +2270,7 @@
     },
     "etfDE000A27Z304": {
       "status": "failed",
-      "checkedAt": "2026-12-19T02:36:47.789154+00:00",
+      "checkedAt": "2026-12-19T12:48:37.938853+00:00",
       "reason": "Incomplete/stale Yahoo history"
     },
     "etfGB00BLD4ZL17": {
@@ -5017,7 +5019,7 @@
     },
     "etfIE00B4K6B022Nav": {
       "status": "failed",
-      "checkedAt": "2026-12-19T02:36:47.789154+00:00",
+      "checkedAt": "2026-12-19T12:48:37.938853+00:00",
       "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  47 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n"
     },
     "etfDE000A27Z304Paris": {
