@@ -116,6 +116,28 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
     }
   } catch (error) { output[id] = missing(error.message) }
 }
+// The index producer promotes the three observations together. Fail before
+// writing the qualified file, including on revalidation after a rebase.
+if (process.argv.includes('--apply') || process.argv.includes('--check-logos')) {
+  const { SHEETS: catalogue } = await import('../src/pages/factsheet-tweets/data.js')
+  const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
+  const { companyLogoIdentity } = await import('../src/pages/factsheet-tweets/companyLogos.js')
+  for (const [id, candidate] of Object.entries(output)) {
+    const previous = qualified[id]?.companies
+    if (!candidate.available) continue
+    const ranks = rows => new Map((rows ?? []).map((r, i) => [r.id, i + 1]))
+    const before = ranks(previous?.top), after = ranks(candidate.top)
+    for (const issuer of new Set([...before.keys(), ...after.keys()])) {
+      if (before.get(issuer) !== after.get(issuer))
+        console.log(id, issuer, before.get(issuer) ?? 'entrée', '→', after.get(issuer) ?? 'sortie')
+    }
+    for (const [i, row] of candidate.top.entries()) {
+      if (!companyLogoIdentity({ id }, row.name, row.securities)?.file)
+        console.warn(id, candidate.asOf, 'composition', i + 1, row.name, row.securities, 'à vérifier')
+    }
+  }
+  checkFactsheetLogos(catalogue, 'public', console.warn)
+}
 const failures = []
 for (const [id, candidate] of Object.entries(output)) {
   const saved = qualified[id]?.companies

@@ -1,3 +1,4 @@
+import { holdingSecurities } from './holdingSecurities.js'
 import { imageDate } from '../../lib/imageDate.js'
 import { roundedComposition } from '../../data/index-concentration-core.js'
 import { INDEX_RIBBON_ART } from './visualIdentity.js'
@@ -212,7 +213,7 @@ export async function renderFactsheetImage(sheet) {
   const holdings = sortedRows(sheet.holdings).slice(0, 4)
   const [flags, logos] = await Promise.all([
     Promise.all(countries.map(([name]) => countryFlag(name))),
-    Promise.all(holdings.map(([name]) => companyLogo(sheet, name))),
+    Promise.all(holdings.map(row => companyLogo(sheet, row[0], holdingSecurities(sheet, row), 'mint'))),
     loadTypeface(),
   ])
   const bands = [

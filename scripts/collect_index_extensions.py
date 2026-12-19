@@ -90,6 +90,8 @@ def amundi_api_composition(config, now, api_fetch=None):
         if not allocation or field == 'holdings' and len(allocation['rows']) != 10:
             reject('Incomplete Amundi native index field: ' + key)
         rows[field] = [[r['name'], r['weightPct']] for r in allocation['rows']]
+        if field == 'holdings':
+            rows['holdingSecurities'] = allocation['rows']
     return {'index': config['name'], 'asOf': stamp, 'constituents': count, **rows,
         'source': {'url': API, 'checkedAt': now.date().isoformat(),
                    'sha256': proof(json.dumps(body, sort_keys=True).encode()),

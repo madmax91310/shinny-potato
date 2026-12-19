@@ -21,6 +21,8 @@ try {
       else symlinkSync(join(root, dir, name), join(sandbox, dir, name))
     }
   }
+  // Read-only inputs of the logo gate, separate from the sandbox registers.
+  for (const dir of ['src/pages', 'public']) symlinkSync(join(root, dir), join(sandbox, dir))
   const config = JSON.parse(readFileSync(join(root, 'scripts/index-company-sources.json'), 'utf8'))
   const run = labels => {
     write('scripts/index-company-sources.json', {...config, reviewedSecurityLabels:labels})

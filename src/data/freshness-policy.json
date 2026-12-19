@@ -20,6 +20,29 @@
         6,
         9,
         12
+      ],
+      "decile": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "loyer": [
+        1,
+        6,
+        9,
+        12
+      ],
+      "owners": [
+        1,
+        6,
+        9,
+        12
+      ],
+      "evolution": [
+        5,
+        7,
+        11
       ]
     },
     "checkDays": 190,
@@ -32,13 +55,21 @@
       "dvf": 1,
       "ircom": 2,
       "insee": 3,
-      "filosofi": 3
+      "filosofi": 3,
+      "decile": 3,
+      "loyer": 1,
+      "owners": 3,
+      "evolution": 1
     },
     "release": {
       "dvf": 5,
       "ircom": 6,
       "insee": 1,
-      "filosofi": 9
+      "filosofi": 9,
+      "decile": 9,
+      "loyer": 2,
+      "owners": 9,
+      "evolution": 5
     }
   },
   "schemaVersion": 1,

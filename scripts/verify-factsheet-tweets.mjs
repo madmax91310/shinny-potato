@@ -105,6 +105,7 @@ const { yearGrid } = await import('../src/pages/factsheet-tweets/canvasImage.js'
 const { angles } = await import('../src/pages/factsheet-tweets/angles.js')
 const { companyLogoIdentity } = await import('../src/pages/factsheet-tweets/companyLogos.js')
 const { sortedRows } = await import('../src/pages/factsheet-tweets/editorial.js')
+const { holdingSecurities } = await import('../src/pages/factsheet-tweets/holdingSecurities.js')
 const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
 console.log(SHEETS.length, 'fiches,', checkFactsheetLogos(SHEETS), 'positions vérifiées')
 const russell = { id: 'russell-2000' }
@@ -122,7 +123,8 @@ assert.throws(() => checkFactsheetLogos([{ ...russell, holdings: [[praxis, 2], [
   /russell-2000 · rang 1 · PRAXIS PRECISION MEDICINES I · ENOENT .*praxis.jpg\nrussell-2000 · rang 2 · PRAXIS OTHER · identité inconnue/)
 for (const sheet of SHEETS) {
   assert.ok(angles[sheet.id]?.closing, sheet.id)
-  for (const [name] of sortedRows(sheet.holdings).slice(0, 4)) assert.ok(companyLogoIdentity(sheet, name)?.file, name)
+  for (const row of sortedRows(sheet.holdings).slice(0, 4))
+    assert.ok(companyLogoIdentity(sheet, row[0], holdingSecurities(sheet, row), 'mint')?.file, row[0])
 }
 const sparse = [[2025, 0], [2021, 150.25], [2023, -9.1]]
 assert.deepEqual(yearGrid(sparse), [[[2021, 150.25], [2023, -9.1], [2025, 0]]])

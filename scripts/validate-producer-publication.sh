@@ -22,7 +22,7 @@ case "$1" in
     for pattern in test_complete_index_sheets.py test_world_sector_indices.py test_index_composition_gate.py test_index_companies.py test_korea_companies.py; do
       python3 -m unittest discover -s scripts -p "$pattern"
     done
-    node scripts/build-index-company-compositions.mjs
+    node scripts/build-index-company-compositions.mjs --check-logos
     node scripts/test-index-proxy-identity.mjs
     node scripts/test-index-concentration.mjs
     node scripts/test-automated-index-sheets.mjs

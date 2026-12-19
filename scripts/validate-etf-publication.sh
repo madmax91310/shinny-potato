@@ -31,6 +31,7 @@ node scripts/test-field-diagnostics.mjs
 node scripts/test-automation-gap-inventory.mjs
 node scripts/test-priority-issuer-consumers.mjs
 npm run audit:data-review
+node scripts/check-index-logo-candidates.mjs
 npm run audit:index-facts
 npm run audit:index-completeness
 node scripts/test-automated-indices.mjs

@@ -76,7 +76,9 @@ for (const budget of [10000, 200000, 250000, 800000]) {
   const sorted = rank(m.rows, -1)
   assert.equal(
     sorted[0].raw,
-    budget / dvf.data[sorted[0].code].Appartement.median,
+    budget /
+      sources.evolution.series[sources.evolution.year].data[sorted[0].code]
+        .median,
   )
   assert(
     m.tweet.includes(
@@ -91,12 +93,13 @@ assert.equal(
   0,
 )
 assert.equal(suggestions({}, now).length, 2)
-const partial = structuredClone(dvf.data)
+const partial = structuredClone(sources.evolution.data)
 try {
-  for (const code of Object.keys(dvf.data).slice(0, 20)) delete dvf.data[code]
+  for (const code of Object.keys(sources.evolution.data).slice(0, 20))
+    delete sources.evolution.data[code]
   assert(!generate('appartement', 200000, now).tweet)
 } finally {
-  dvf.data = partial
+  sources.evolution.data = partial
 }
 console.log(
   'France en cartes • calculs, géographie, rotation, fraîcheur et couverture vérifiés',
