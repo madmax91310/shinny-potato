@@ -1,0 +1,460 @@
+{
+  "JO-MACRON": {
+    "title": "Un prêt et une assurance-vie",
+    "label": "Baisse du solde du prêt",
+    "value": "{drop}",
+    "detail": "De {priorDebt} à {value}",
+    "second": "Assurance-vie • +{gain}",
+    "limit": "Deux postes du patrimoine déclaré",
+    "paragraphs": [
+      "🏠 Entre ses déclarations de 2017 et de 2022, la dette d’{name} sur un prêt travaux a baissé de {drop}. La valeur de rachat de son assurance-vie a augmenté de {gain}.",
+      "La maison mentionnée en 2022 peut prêter à confusion. La rubrique I précise qu’elle appartient en propre à son épouse. Je ne l’ai donc pas ajoutée à ses actifs.",
+      "Le {firstDate}, il restait {priorDebt} à rembourser sur le prêt. Le contrat d’assurance-vie valait {priorPolicy} au rachat.",
+      "Le {stamp}, je retrouve le même prêt, avec {value} encore dus, et le même contrat, valorisé à {policy}.",
+      "Pour vérifier l’immobilier, regardez aussi la rubrique II. Une SCI y figurerait pour la valeur des parts détenues. Les deux déclarations indiquent « Néant ».",
+      "Ces deux évolutions ne suffisent pas à mesurer son enrichissement. Il faudrait notamment pouvoir rapprocher les créances de droits d’auteur et les autres dettes sur la même période."
+    ]
+  },
+  "JO-HOLLANDE": {
+    "title": "Deux crédits immobiliers",
+    "label": "Total restant à rembourser",
+    "value": "{value}",
+    "detail": "Avril 2015 • {a}",
+    "second": "Janvier 2017 • {b}",
+    "limit": "Hors trésorerie et sommes liées au partage",
+    "paragraphs": [
+      "🏠 Pour retrouver les {value} de crédits immobiliers dans la déclaration de {name}, il faut descendre jusqu’à la rubrique XII.",
+      "Le {stamp}, il restait {a} sur le prêt d’avril 2015 et {b} sur celui de janvier 2017.",
+      "Si vous additionnez toute la rubrique, vous incluez aussi les prêts de trésorerie et les sommes liées au partage."
+    ]
+  },
+  "DSP29059": {
+    "title": "Un seul contrat d’assurance-vie",
+    "label": "Valeur de rachat déclarée",
+    "value": "{value}",
+    "detail": "Souscrit le {opened}",
+    "second": "Un contrat dans la rubrique",
+    "limit": "Versements et gains non ventilés",
+    "paragraphs": [
+      "Même en mettant 1 000 € de côté tous les mois pendant 100 ans, sans intérêts, il vous manquerait encore {gap} pour atteindre la valeur d’un seul contrat d’assurance-vie de {name}. 👀",
+      "Dans sa déclaration déposée le {stamp}, la rubrique assurance-vie ne comporte qu’un contrat, souscrit le {opened}. Sa valeur de rachat s’élève à {value}.",
+      "J’aurais bien aimé savoir quelle part venait de ses versements et quelle part venait des gains. La déclaration ne donne pas ce détail."
+    ]
+  },
+  "DSP22413": {
+    "title": "Trois lignes classées PEA",
+    "label": "Valeur déclarée cumulée",
+    "value": "{value}",
+    "detail": "{a} + {b} + {c}",
+    "second": "Dont {c} de parts sociales",
+    "limit": "Le nombre de plans reste inconnu",
+    "paragraphs": [
+      "Trois fois la mention « PEA » dans la déclaration d’{name}. En regardant de près, la plus petite ligne correspond à des parts sociales de {c}.",
+      "Avec les deux autres, de {a} et {b}, j’arrive à {value} dans le document déposé le {stamp}.",
+      "Ce que vous pouvez compter ici, ce sont les lignes du formulaire. Leur nombre ne vous dit pas combien de plans ont été ouverts."
+    ]
+  },
+  "DSP29150": {
+    "title": "Un PEA sous mandat de gestion",
+    "label": "Valeur déclarée du plan",
+    "value": "{value}",
+    "detail": "Mention du formulaire",
+    "second": "« Sous mandat de gestion »",
+    "limit": "Le rendement du mandat reste inconnu",
+    "paragraphs": [
+      "À côté des {value} du PEA de {name}, quatre mots ont retenu mon attention. « Sous mandat de gestion ».",
+      "Vous pouvez détenir un plan d’épargne en actions et confier les décisions d’investissement à un gestionnaire.",
+      "Dans la déclaration déposée le {stamp}, on trouve la valeur du plan. Pour juger la performance du mandat, il manquerait notamment les versements et leur calendrier."
+    ]
+  },
+  "DSP13114": {
+    "title": "Deux prêts datés du même jour",
+    "label": "Total restant dû",
+    "value": "{value}",
+    "detail": "{start} au départ • {a} dus",
+    "second": "{second} au départ • {b} dus",
+    "limit": "Deux prêts logement du {opened}",
+    "paragraphs": [
+      "Le {opened} apparaît deux fois dans la déclaration de {name}. Les deux prêts logement de cette date totalisaient initialement {borrowed}.",
+      "Dans la déclaration déposée le {stamp}, il reste {a} sur le prêt de {start}, contre {b} sur celui de {second}.",
+      "Sur les {value} encore dus, le second prêt représente donc à lui seul {share}."
+    ]
+  },
+  "DSP34792": {
+    "title": "Un crédit immobilier à taux fixe",
+    "label": "Reste à rembourser",
+    "value": "{value}",
+    "detail": "Montant initial • {start}",
+    "second": "Écart • {difference}",
+    "limit": "Un seul prêt du {opened}",
+    "paragraphs": [
+      "Sur les {start} du prêt immobilier à taux fixe déclaré par {name}, le solde n’est inférieur au montant initial que de {difference}.",
+      "Vous pouvez refaire la soustraction à la quatrième ligne du passif. Ce crédit du {opened} affiche encore {value} à rembourser dans la déclaration déposée le {stamp}.",
+      "L’écart entre les deux montants ne vous donne pas les intérêts payés."
+    ]
+  },
+  "DSP34805": {
+    "title": "Une assurance-vie ouverte en 2012",
+    "label": "Valeur de rachat déclarée",
+    "value": "{value}",
+    "detail": "Souscription le {opened}",
+    "second": "Plus de treize ans avant le dépôt",
+    "limit": "Versements et retraits inconnus",
+    "paragraphs": [
+      "Plus de treize ans séparent l’ouverture de l’assurance-vie de {name} et le dépôt de sa déclaration.",
+      "Le contrat remonte au {opened}. Dans le document déposé le {stamp}, sa valeur de rachat atteint {value}.",
+      "Si vous répartissez cette somme sur treize ans, vous n’obtiendrez pas son effort d’épargne mensuel. Il manque le détail des versements, des retraits et des gains."
+    ]
+  },
+  "DSP30757": {
+    "title": "Deux prêts de {start} chacun",
+    "label": "Total restant à rembourser",
+    "value": "{value}",
+    "detail": "Prêt de 2017 • {a}",
+    "second": "Prêt de 2021 • {b}",
+    "limit": "Deux crédits personnels déclarés",
+    "paragraphs": [
+      "{name} a déclaré deux prêts personnels du même montant, {start} chacun. Un peu plus de quatre ans séparent les deux emprunts.",
+      "Sur celui du {opened}, il restait {a} à rembourser. Sur celui du {later}, il restait {b}.",
+      "Les {value} que vous retrouvez en additionnant les deux soldes dans la déclaration déposée le {stamp} correspondent donc à un montant initial de {borrowed}."
+    ]
+  },
+  "DSP22467": {
+    "title": "Un prêt personnel de {start}",
+    "label": "Solde déclaré",
+    "value": "{value}",
+    "detail": "{ratio} du montant initial",
+    "second": "Emprunt du {opened}",
+    "limit": "Le solde exclut les autres postes",
+    "paragraphs": [
+      "Un peu plus de la moitié du prêt personnel d’{name} restait à rembourser dans la déclaration déposée le {stamp}.",
+      "Sur la même ligne, vous pouvez lire le montant d’origine, {start}, puis le solde, {value}.",
+      "Le rapport entre les deux donne {ratio} du montant emprunté. Pour connaître la part des mensualités restant à payer, il faudrait l’échéancier."
+    ]
+  },
+  "DSP25212": {
+    "title": "Deux contrats, deux dates",
+    "label": "Valeur de rachat du second",
+    "value": "{value}",
+    "detail": "Premier contrat au 30/06/2022",
+    "second": "Exclu de ce montant",
+    "limit": "Déclaration déposée le {filed}",
+    "paragraphs": [
+      "📅 J’ai laissé de côté la première assurance-vie de {name} en lisant sa déclaration déposée le {filed}. La raison tient à deux dates inscrites en commentaire.",
+      "Le premier contrat est évalué au 30/06/2022. Pour le second, la valeur de rachat de {value} est arrêtée au {stamp}.",
+      "En faisant la somme, vous auriez un chiffre précis à l’euro près, mais aucune date à laquelle il serait valable pour les deux contrats."
+    ]
+  },
+  "DSP22452": {
+    "title": "Le plan d’épargne en actions",
+    "label": "Valeur déclarée du PEA",
+    "value": "{value}",
+    "detail": "Titres et espèces",
+    "second": "Répartition non précisée ici",
+    "limit": "Les versements cumulés restent inconnus",
+    "paragraphs": [
+      "Les {value} inscrits sur le PEA de {name} ne vous disent pas combien il a investi en Bourse.",
+      "Ouvrez la rubrique des placements de sa déclaration déposée le {stamp}. La ligne du plan d’épargne en actions donne une valeur globale, sans séparer les titres des espèces disponibles.",
+      "Même en connaissant cette valeur, on ne peut donc pas reconstituer le montant de ses achats d’actions."
+    ]
+  },
+  "DSP30797": {
+    "title": "Deux assurances-vie",
+    "label": "Valeur de rachat cumulée",
+    "value": "{value}",
+    "detail": "Contrat de 1999 • {b}",
+    "second": "Contrat de 2020 • {a}",
+    "limit": "Le plus ancien représente {share}",
+    "paragraphs": [
+      "Environ trois quarts de l’assurance-vie déclarée par {name} se trouvent sur le plus ancien des deux contrats.",
+      "Celui du {later} affiche une valeur de rachat de {b}, contre {a} pour celui du {opened}.",
+      "Sur les {value} déclarés dans le document déposé le {stamp}, cela représente {share}. Les montants versés sur chacun restent inconnus."
+    ]
+  },
+  "DSP22432": {
+    "title": "Un contrat ouvert en 2010",
+    "label": "Valeur de rachat déclarée",
+    "value": "{value}",
+    "detail": "Souscription le {opened}",
+    "second": "Un seul contrat déclaré",
+    "limit": "Le gain dépend aussi des flux du contrat",
+    "paragraphs": [
+      "Douze ans après l’ouverture de son assurance-vie, {name} déclare {value}. Il manque pourtant deux informations pour calculer son gain.",
+      "Le contrat a été souscrit le {opened}. La déclaration déposée le {stamp} précise qu’il s’agit de la valeur de rachat.",
+      "Sur votre propre relevé, si vous cherchez à mesurer le gain en euros, ajoutez à cette valeur les retraits déjà effectués, puis retranchez vos versements. Ces flux manquent ici."
+    ]
+  },
+  "DSP22430": {
+    "title": "Six lignes d’assurance-vie",
+    "label": "Valeur de rachat totale",
+    "value": "{value}",
+    "detail": "Deux premières en valeur • {topTwo}",
+    "second": "Quatre autres • {others}",
+    "limit": "De {smallest} à {largest} par ligne",
+    "paragraphs": [
+      "De {smallest} à {largest}, les six lignes d’assurance-vie d’{name} sont loin de peser le même poids.",
+      "Dans sa déclaration déposée le {stamp}, les deux plus importantes affichent {largest} et {runnerUp} de valeur de rachat.",
+      "À elles seules, elles représentent {topTwo} sur {value}, soit {weight}. Pour savoir si les placements sont diversifiés, il faudrait regarder ce que contient chaque contrat."
+    ]
+  },
+  "SEC1443340": {
+    "title": "Un don de titres Moderna",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions données",
+    "second": "{company}",
+    "limit": "Hors sociétés interposées",
+    "paragraphs": [
+      "{name} a donné {a} actions Moderna le {stamp}. La colonne du prix affiche zéro dollar.",
+      "C’est la note 1 qui explique ce zéro. Il s’agit d’un don caritatif. Aucun produit de vente à convertir en euros, même si les actions ont une valeur en Bourse.",
+      "Après le don, il détenait encore {value} actions ordinaires en direct. Les deux lignes suivantes concernent des sociétés."
+    ]
+  },
+  "SEC1783990": {
+    "title": "Une vente pour régler l’impôt",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions A vendues",
+    "second": "{company}",
+    "limit": "Vente brute estimée à {amount}",
+    "paragraphs": [
+      "Une vente d’environ {amount} chez Datadog, imposée par l’entreprise elle-même. La première note du formulaire le précise pour {name}.",
+      "Le {stamp}, il a vendu {a} actions de classe A pour couvrir la retenue fiscale et les éventuels frais de courtage.",
+      "Le prix déclaré de {price} $ par action permet d’estimer le produit brut de la vente. Il lui restait {value} actions de cette classe en direct."
+    ]
+  },
+  "SEC1962727": {
+    "title": "Une vente prévue de longue date",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions vendues",
+    "second": "{company}",
+    "limit": "Vente brute estimée à {amount}",
+    "paragraphs": [
+      "Presque un an sépare le plan de vente de {name} et la cession de {a} actions Maplebear (Instacart).",
+      "Le plan remonte au 20 novembre 2024. La vente du {stamp} représente environ {amount} avant frais et impôts, au prix moyen de {price} $.",
+      "Ce prix regroupe plusieurs transactions. Il ne vous donne pas le cours de clôture des {value} actions ordinaires encore détenues en direct."
+    ]
+  },
+  "SEC1497824": {
+    "title": "Une vente de titres SLB",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions cédées sur {after}",
+    "second": "{company}",
+    "limit": "Vente brute estimée à {amount}",
+    "paragraphs": [
+      "Les {a} actions SLB vendues par {name} représentaient {sold} de ce qu’il détenait en direct juste avant l’opération.",
+      "Pour retrouver les {after} actions de départ, j’ai ajouté les titres vendus le {stamp} aux {value} actions ordinaires restantes.",
+      "La cession représente environ {amount} bruts. Elle s’inscrit dans un plan adopté le 27 mai 2026."
+    ]
+  },
+  "SEC1823432": {
+    "title": "Des droits convertis en actions",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "Dont {a} actions reçues",
+    "second": "{company}",
+    "limit": "Une unité donne une action de classe A",
+    "paragraphs": [
+      "Chez Coty, les {a} actions reçues par {name} se retrouvent dans deux tableaux du même formulaire.",
+      "Le {stamp}, chaque unité arrivée à échéance donne lieu à la remise d’une action de classe A. Vous voyez les droits sortir d’un tableau et les actions entrer dans l’autre.",
+      "Les {value} actions de classe A détenues en direct intègrent déjà cette attribution. La livraison de titres ne correspond à aucun encaissement en euros."
+    ]
+  },
+  "SEC1599373": {
+    "title": "Une vente automatique chez Criteo",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions vendues",
+    "second": "{company}",
+    "limit": "Vente brute estimée à {amount}",
+    "paragraphs": [
+      "Seulement {a} actions Criteo vendues sur plus d’un million. La note 2 du formulaire de {name} explique pourquoi la vente était automatique.",
+      "Le {stamp}, ces titres ont servi à financer une retenue fiscale. Au prix déclaré, la vente représente environ {amount} bruts.",
+      "Il restait {value} actions ordinaires en direct. Chaque titre américain appelé ADS représente ici une action Criteo. Les compter tous les deux doublerait la même participation."
+    ]
+  },
+  "SEC1193102": {
+    "title": "Microsoft et l’assurance-vie",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} titres remis séparément",
+    "second": "{company}",
+    "limit": "Hors assurance-vie et capitalisation",
+    "paragraphs": [
+      "Une assurance-vie et un contrat de capitalisation dans un formulaire boursier américain. C’est ce que j’ai retrouvé dans les notes de {name} chez Microsoft.",
+      "Le {stamp}, la ligne en direct affiche {value} actions ordinaires après la remise de {a} titres. Les actions logées dans les deux contrats figurent à part.",
+      "Au prix indiqué, les titres remis représentent environ {amount}. Cette estimation ne correspond pas à une vente en Bourse."
+    ]
+  },
+  "SEC1467638": {
+    "title": "Une fraction chez Best Buy",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} reçues, autant vendues",
+    "second": "{company}",
+    "limit": "La fraction figure dans le solde final",
+    "paragraphs": [
+      "🔎 Ce sont les trois chiffres après la virgule qui m’ont fait relire le formulaire d’{name}. Le {stamp}, il détenait en direct {value} actions ordinaires Best Buy.",
+      "Ce jour-là, il a obtenu {a} actions en exerçant des options, puis vendu {b} titres et encore {c}. Le nombre d’actions revient exactement à son point de départ.",
+      "Les ventes représentent pourtant environ {amount} bruts, avant le coût d’exercice, les frais et les impôts."
+    ]
+  },
+  "SEC1789597": {
+    "title": "Une hausse nette de {net} titres",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} reçues et {b} remises",
+    "second": "{company}",
+    "limit": "Titres remis estimés à {amount}",
+    "paragraphs": [
+      "{name} a reçu {a} actions Agilent le {stamp}. Sa participation directe n’a pourtant augmenté que de {net} titres ce jour-là.",
+      "Une deuxième ligne explique l’écart. Il a remis {b} actions à l’entreprise pour régler l’impôt, soit environ {amount} au prix indiqué dans le formulaire.",
+      "Avec les actions qu’il détenait déjà, le solde atteint {value} actions ordinaires en direct."
+    ]
+  },
+  "SEC1962747": {
+    "title": "Une déclaration rectifiée",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} titres retenus pour l’impôt",
+    "second": "{company}",
+    "limit": "Rectificatif du {published}",
+    "paragraphs": [
+      "Une lettre change le document à consulter pour {name}. Le « A » de Form 4/A signale que TE Connectivity a corrigé une erreur administrative.",
+      "La correction du {published} porte sur le nombre d’actions retenues pour l’impôt le {stamp}. Le formulaire rectifié en indique {a}, soit environ {amount} au prix déclaré.",
+      "Le solde après retenue est de {value} actions ordinaires en direct."
+    ]
+  },
+  "SEC1043298": {
+    "title": "Deux dons en deux jours",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{combined} actions données",
+    "second": "{company}",
+    "limit": "Hors trusts et société interposée",
+    "paragraphs": [
+      "En deux jours, {name} a donné {combined} actions Amazon à des organismes sans but lucratif.",
+      "La première ligne du formulaire indique {a} actions le {firstDay}. La suivante en ajoute {b} le {stamp}.",
+      "Après ces dons, il détenait encore {value} actions ordinaires en direct. Si vous cherchez le montant encaissé, la colonne des prix affiche zéro pour les deux dons."
+    ]
+  },
+  "SEC1197649": {
+    "title": "Une retenue en actions Nvidia",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} actions retenues",
+    "second": "{company}",
+    "limit": "Retenue estimée à {amount}",
+    "paragraphs": [
+      "Nvidia a retenu {a} actions pour régler l’impôt de {name} le {stamp}. À {price} $ par titre, cela représente environ {amount}.",
+      "Le détail à surveiller est en note 2. Les 46 501 actions issues de droits acquis figurent déjà dans le solde de {value} actions ordinaires détenues en direct.",
+      "En les ajoutant une seconde fois, vous gonfleriez sa participation. Les titres détenus via des trusts figurent à part."
+    ]
+  },
+  "SEC1033331": {
+    "title": "Trois mouvements chez Netflix",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} reçues, autant vendues",
+    "second": "{company}",
+    "limit": "Hors trust familial",
+    "paragraphs": [
+      "🎬 {name} a reçu {a} actions Netflix en exerçant des options le {stamp}. À la fin des opérations, il détenait autant de titres en direct qu’au départ.",
+      "Les deux ventes de {b} et {c} actions compensent exactement l’exercice. Le solde revient à {value} actions ordinaires en direct.",
+      "Les titres du trust familial sont déclarés séparément. La stabilité du nombre de titres ne renseigne pas sur le gain net des opérations."
+    ]
+  },
+  "SEC1494730": {
+    "title": "Des actions sous conditions",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{b} actions retenues",
+    "second": "{company}",
+    "limit": "Hors trust • Acquisition conditionnelle",
+    "paragraphs": [
+      "Les {value} actions Tesla déclarées en direct par {name} au {stamp} sont des actions sous conditions.",
+      "Parmi elles, 423 743 904 relèvent d’un plan de performance réparti en douze tranches.",
+      "La note 3 explique aussi pourquoi {b} titres ont été retenus. Ils servent à régler le prix d’exercice, sans vente sur le marché."
+    ]
+  },
+  "SEC315090": {
+    "title": "Une action A donne 1 500 B",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{converted} A converties en {a} B",
+    "second": "{company}",
+    "limit": "Solde A après conversion",
+    "paragraphs": [
+      "Chez Berkshire Hathaway, vous pouvez transformer une seule action de classe A en 1 500 actions de classe B.",
+      "Le {stamp}, {name} en a converti {converted}. Voilà comment {a} actions B apparaissent dans le premier tableau, sans qu’il s’agisse d’un achat en espèces.",
+      "Pour connaître le solde de la classe A, il faut passer au second tableau. Il restait {value} actions de classe A en direct."
+    ]
+  },
+  "SEC902012": {
+    "title": "Microsoft en mai 2017",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{combined} actions vendues",
+    "second": "{company}",
+    "limit": "Ventes brutes estimées à {amount}",
+    "paragraphs": [
+      "En deux jours de mai 2017, {name} a vendu pour environ {amount} d’actions Microsoft avant frais et impôts.",
+      "J’ai repris séparément les {a} titres vendus le 3 mai et les {b} du 4 mai. Les prix de vente et les taux de change diffèrent d’un jour à l’autre.",
+      "Au {stamp}, il lui restait {value} actions ordinaires en direct. Ce chiffre décrit sa participation de l’époque."
+    ]
+  },
+  "SEC901999": {
+    "title": "Deux exercices d’options",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{combined} actions reçues",
+    "second": "{company}",
+    "limit": "Prix d’exercice • {price} $ par titre",
+    "paragraphs": [
+      "Pour obtenir {combined} actions Oracle le {stamp}, {name} a exercé des options au prix de {price} $ par action.",
+      "Les deux lignes portent sur {a} et {b} titres. En multipliant ces quantités par le prix d’exercice, on obtient un coût théorique d’environ {amount}.",
+      "Ces actions sont déjà comprises dans les {value} actions ordinaires qu’il détenait alors en direct."
+    ]
+  },
+  "SEC908724": {
+    "title": "Une vente de titres de classe C",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} titres cédés",
+    "second": "{company}",
+    "limit": "Cession brute estimée à {amount}",
+    "paragraphs": [
+      "Dans le formulaire de {name}, la vente du {stamp} porte sur {sold} de ses actions Dell Technologies de classe C détenues en direct juste avant la cession.",
+      "Il en a vendu {a} et en a conservé {value}. Au prix déclaré, cela représente environ {amount} de ventes brutes.",
+      "Cette proportion concerne uniquement la classe C détenue en direct. Elle ne mesure pas la part du capital de Dell Technologies vendue ce jour-là."
+    ]
+  },
+  "SEC1295032": {
+    "title": "Deux dons de même taille",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{b} A et {c} C données",
+    "second": "{company}",
+    "limit": "Seule la classe C figure dans le solde",
+    "paragraphs": [
+      "Le nombre {a} revient trois fois dans le formulaire de {name} chez Alphabet. Pourtant, il n’y a que deux dons.",
+      "Le {stamp}, la première ligne retrace une conversion en actions A. Les deux suivantes enregistrent les dons de {b} actions A et de {c} actions C.",
+      "Après le second don, il reste {value} actions de classe C en direct. Aucun des deux dons n’a produit de recette de vente."
+    ]
+  },
+  "SEC1534753": {
+    "title": "Des actions et des droits distincts",
+    "label": "Actions {asset} en direct",
+    "value": "{value}",
+    "detail": "{a} unités liées à la classe C",
+    "second": "{company}",
+    "limit": "Droits futurs exclus du solde A",
+    "paragraphs": [
+      "Les {a} unités supplémentaires du formulaire de {name} chez Alphabet sont liées à un dividende. La note 2 explique pourquoi elles apparaissent parmi les droits à recevoir des actions de classe C.",
+      "Dans ce même rapport du {stamp}, les {value} actions de classe A sont déjà détenues en direct.",
+      "Si vous cherchez le montant versé en euros, cette ligne de droits ne constate aucun paiement en espèces."
+    ]
+  }
+}

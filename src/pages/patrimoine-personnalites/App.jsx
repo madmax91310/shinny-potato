@@ -4,8 +4,9 @@ import ChoicePicker from '../../design-system/ChoicePicker'
 import Button from '../../design-system/Button'
 import {copyPublicationText} from '../../design-system/publicationActions.js'
 import {downloadImage} from '../../design-system/downloadImage.js'
-import {categories,qualities,catalog,policy,groups,archives,openData} from './data'
+import {categories,qualities,rotation,policy,groups,archives,openData} from './data'
 import {angles,prepare,day} from './lib'
+import {ecb} from './stories.js'
 import {render} from './image'
 import './style.css'
 
@@ -35,6 +36,10 @@ function Preview({model,used,toggle}){
   },[model])
   return <section>
     <h2>Texte et visuel</h2>
+    {model.blocks?.length>1&&<details><summary>Post long ou fil de {model.blocks.length} messages</summary>
+      {model.blocks.map((part,i)=><div key={part}><p className="pp-part">{part}</p>
+        <Button disabled={!canvas} onClick={()=>copyPublicationText(part).catch(()=>setError('Copie indisponible'))}>Copier le message {i+1}</Button></div>)}
+    </details>}
     <p className="pp-tweet">{model.tweet}</p>
     <div className="pp-actions">
       <Button disabled={!canvas} onClick={()=>copyPublicationText(model.tweet).catch(()=>setError('Copie indisponible'))}>Copier le texte</Button>
@@ -54,18 +59,21 @@ function Proof({d,model}){
   const source=sec?policy:jo?'https://echanges.dila.gouv.fr/OPENDATA/JORF/':openData
   return <>
     <h2>{d.name} · {model.title}</h2>
-    {model.cards.map(([stamp,value,label])=><div key={stamp}>
-      <p>{stamp}</p><strong>{value} · {label}</strong>
+    {model.cards.map(([stamp,value,label,...details])=><div key={stamp}>
+      <p>{stamp}</p><strong>{value} · {label}</strong><p>{details.join(" · ")}</p>
     </div>)}
     <p>{d.detail}</p>
-    <p>{model.limit} {sec?'Quantité en direct, sans cours ni conversion.':'Les autres postes et le net restent hors périmètre.'}</p>
+    <p>{model.limit} {sec?'Seuls les titres en direct sont comptés.':'Le patrimoine net reste hors périmètre.'}</p>
+    {!!model.rates.length&&<div><a href={ecb}>Taux de référence BCE (ZIP)</a>
+      <p>Prix déclarés en dollars divisés par le nombre de dollars pour un euro. Arrondi à l’euro après addition des montants convertis. Aucun calcul de gain net.</p>
+      {model.rates.map(line=><p key={line}>{line}</p>)}</div>}
     <h3>Pièces consultées le {day(d.collected)}</h3>
     {sec?<p><a href={d.url}>SEC · Form {d.document} · {d.company}</a><br/>
       {d.owner} · Tableau {table}, {d.table==='nonDerivativeHolding'?'détention':'opération'} nº {d.row}, solde D.
       {' '}{d.security}. Dépôt public du {day(d.published)}.</p>:
       d.reports.map(r=><div key={r.ref}>
         <a href={r.url}>{jo?'Journal officiel via Pappers · JORFTEXT':'HATVP · Copie XML archivée · '}{r.ref}</a>
-        <p>Déclaration de situation patrimoniale · {jo?'Rubrique XII. Signature du '+day(r.date)+', publication du '+day(r.published)+'.':
+        <p>Déclaration de situation patrimoniale · {jo?(r.surrenderCents?'Rubriques I, II, V et XII. Signature du ':'Rubrique XII. Signature du ')+day(r.date)+', publication du '+day(r.published)+'.':
           r.section+' / '+r.field+', ligne(s) '+r.lines.join(', ')+'. Dépôt du '+day(r.filed)+', archive du '+day(r.captured)+'. Date de publication inconnue.'}</p>
         {!jo&&r.date===r.filed&&<p>Le dépôt date la déclaration. La date de valorisation précise reste inconnue.</p>}
         {r.values.length>1&&<p>{r.values.map(n=>(n/100).toLocaleString('fr-FR')+' €').join(' + ')}</p>}
@@ -76,7 +84,7 @@ function Proof({d,model}){
 
 export default function App(){
   const [archive,setArchive]=useState(false)
-  const entries=archive?archives:catalog
+  const entries=archive?archives:rotation
   const [cat,category]=useState('')
   const [quality,qualityFilter]=useState('')
   const [date,filterDate]=useState('')
@@ -115,7 +123,7 @@ export default function App(){
     <div className="pp-grid">
       <section>
         <h2>{archive?'Archives':'Catalogue'} · {list.length} sur {entries.length}</h2>
-        <p className="pp-note">{archive?'Anciens blocs américains, participations familiales et biens bruts déclarés au Brésil.':'Déclarations françaises et actions détenues en direct. Chaque fiche porte sur une partie du patrimoine à la date indiquée.'}</p>
+        <p className="pp-note">{archive?'Anciens blocs américains, participations familiales et biens bruts déclarés au Brésil.':'Déclarations françaises et actions en direct. Deux dossiers suspendus sont exclus des suggestions et des exports du catalogue.'}</p>
         <Button variant="secondary" onClick={()=>{
           setArchive(!archive)
           category('')

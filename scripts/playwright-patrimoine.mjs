@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-import {catalog,archives} from '../src/pages/patrimoine-personnalites/data.js'
+import {rotation as catalog,archives} from '../src/pages/patrimoine-personnalites/data.js'
 import {prepare,angles} from '../src/pages/patrimoine-personnalites/lib.js'
 import assert from 'node:assert/strict'
 import {mkdir, writeFile, readFile} from 'node:fs/promises'
@@ -39,18 +39,34 @@ try {
  assert.equal(await button('Suggérer').count(),0)
  await button('Retour au catalogue').click()
  await button('Dirigeants français').click()
- await root.getByText('Catalogue · 10 sur 35').waitFor()
+ await root.getByText('Catalogue · 10 sur 33').waitFor()
  await button('Toutes les catégories').click()
  await button('Marquer comme publié').click()
  await button('Retirer de l’historique').click()
- for(const d of catalog.slice(0,3)){
-   await root.getByText(prepare(d,angles(d)[0]).tweet,{exact:true}).waitFor()
+ const picker=root.getByRole('group',{name:'Personnalité'})
+ assert.deepEqual(await picker.locator('[data-option]').evaluateAll(ls=>ls.map(x=>x.dataset.value)),catalog.map(d=>d.id))
+ await picker.getByRole('searchbox').fill('Attal')
+ await picker.locator('[data-value="DSP29059"]').click()
+ await root.locator('img').waitFor()
+ await button('Copier le texte').click()
+ const attal=prepare(catalog[2],angles(catalog[2])[0])
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),attal.tweet)
+ await root.getByText(/^Post long/).click()
+ await button('Copier le message 1').click()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),attal.blocks[0])
+ const [exported]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
+ assert.equal((await readFile(await exported.path())).readUInt32BE(16),1080)
+ await page.getByRole('button',{name:'Fermer la confirmation'}).click()
+ await picker.getByRole('searchbox').fill('Macron')
+ await picker.locator('[data-value="JO-MACRON"]').click()
+ for(const d of catalog){
+   assert.equal(await root.locator('.pp-tweet').textContent(),prepare(d,angles(d)[0]).tweet)
    await button('Suggérer').click()
  }
  }
  await button('Déclaration').focus()
  await page.keyboard.press('Enter')
- await root.getByText('Catalogue · 15 sur 35').waitFor()
+ await root.getByText('Catalogue · 15 sur 33').waitFor()
  await button('Toutes les sources').focus()
  await page.keyboard.press('Enter')
  assert.equal(await page.locator('select').count(),0)
@@ -75,7 +91,7 @@ try {
    assert.equal(alt,expected.alt)
    assert((await root.locator('.pp-evidence').textContent()).includes(expected.value))
    const hrefs=await root.locator('.pp-evidence a').evaluateAll(nodes=>nodes.map(a=>a.href))
-   assert.equal(hrefs.length,entry.reports?.length===2?3:2)
+   assert.equal(hrefs.length,entry.reports?.length===2||expected.rates?.length?3:2)
    if(catalog.includes(entry))for(const r of entry.reports||[entry])assert(hrefs.includes(r.url))
    assert.equal(await root.locator('img').evaluate(i=>i.naturalWidth),1080)
    await button('Copier le texte').click()
@@ -93,7 +109,7 @@ try {
    for(const width of [320,360,390]){
      await page.setViewportSize({width,height:844})
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-     if(['JO-MACRON','DSP29150','SEC1443340','SEC1494730','FR-NIEL','BR280001607829','TSLA'].includes(id)){
+     if(['JO-MACRON','DSP29150','SEC1443340','SEC1467638','FR-NIEL','BR280001607829','TSLA'].includes(id)){
        await button('Copier le texte').click()
        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
        const [mobile]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
@@ -124,5 +140,5 @@ try {
  await page.reload()
  await root.getByText('Historique local (1)').waitFor()
  assert.deepEqual(errors,[])
- console.log('35 personnes et 20 archives, 55 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
+ console.log('33 personnes et 20 archives, 53 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
 }finally {await browser.close()}

@@ -25,6 +25,15 @@ def load(url):
 def check_director(d, raw):
     root = ET.fromstring(raw)
     item = root.findall('.//' + d['table'])[d['row'] - 1]
+    direct = [t for t in root.findall('.//nonDerivativeTransaction')
+              if t.findtext('.//directOrIndirectOwnership/value') == 'D']
+    for i, move in enumerate(d.get('moves', [])):
+        t = direct[i]
+        if (t.findtext('.//transactionCode') != move['code']
+                or t.findtext('.//transactionDate/value') != move.get('date', d['date'])
+                or Decimal(t.findtext('.//transactionShares/value')) != move['count']
+                or ('usd' in move and Decimal(t.findtext('.//transactionPricePerShare/value')) != Decimal(str(move['usd'])))):
+            return False
     return (root.findtext('documentType') == d['document']
             and root.findtext('.//rptOwnerName') == d['owner']
             and int(root.findtext('.//rptOwnerCik')) == int(d['id'][3:])
@@ -39,11 +48,20 @@ def check_report(d, r, raw):
         text = ' '.join(html.unescape(re.sub('<[^>]*>', ' ', raw.decode())).split())
         start = text.index('XII. - Le passif')
         debt = text[start:text.index('XIII.', start)].replace(' ', '').replace('.', '')
+        if 'surrenderCents' in r:
+            n = r['surrenderCents']
+            if f'{n//100},{n%100:02d}' not in text[:start].replace(' ', '').replace('.', ''):
+                return False
         return (d['name'].lower().split()[-1] in text.lower()
                 and all(f'{n//100},{n%100:02d}€' in debt for n in r['values'])
                 and (d['id'] != 'JO-MACRON' or 'Modulimmo23/11/2011' in debt))
     root = ET.fromstring(raw)
     items = root.findall(r['section'] + '/items/items')
+    selected = [items[i-1] for i in r['lines']]
+    if 'opened' in r and [t.findtext('dateSouscription') or t.findtext('datePassif') for t in selected] != r['opened']:
+        return False
+    if 'borrowed' in r and [Decimal(t.findtext('montant')) * 100 for t in selected] != r['borrowed']:
+        return False
     return (root.findtext('origine') == 'ADEL' and root.findtext('complete') == 'true'
             and root.findtext('general/typeDeclaration/label').startswith('Déclaration de situation patrimoniale')
             and root.findtext('dateDepot')[:10] == '/'.join(reversed(r['filed'].split('-')))

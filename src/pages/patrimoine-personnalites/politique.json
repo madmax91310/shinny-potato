@@ -3,7 +3,6 @@
     "id": "JO-MACRON",
     "name": "Emmanuel Macron",
     "title": "Prêt travaux",
-    "hook": "🏠 Un même prêt, à cinq ans d’intervalle.",
     "unit": "Reste à rembourser",
     "detail": "Rubrique XII, prêt Modulimmo du 23 novembre 2011. Même capital initial (350 000 €), durée et mensualité. Les créances de droits d’auteur de la rubrique X et la dette au Trésor de 2017 restent hors calcul. La déclaration de fin de mandat publiée le 09/12/2021 est distincte de celle de candidature.",
     "reports": [
@@ -14,7 +13,8 @@
         "values": [
           24683744
         ],
-        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000034674118"
+        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000034674118",
+        "surrenderCents": 9195482
       },
       {
         "date": "2022-03-01",
@@ -23,7 +23,8 @@
         "values": [
           12251534
         ],
-        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000045682754"
+        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000045682754",
+        "surrenderCents": 11347377
       }
     ]
   },
@@ -31,7 +32,6 @@
     "id": "JO-HOLLANDE",
     "name": "François Hollande",
     "title": "Deux prêts immobiliers",
-    "hook": "🏠 Que restait-il à payer sur deux crédits immobiliers ?",
     "unit": "Reste à rembourser",
     "detail": "Rubrique XII, prêts immobiliers d’avril 2015 et janvier 2017. Hors prêts de trésorerie et sommes liées au partage.",
     "reports": [
@@ -52,7 +52,6 @@
     "name": "Gabriel Attal",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "💶 Quelle somme indiquait le contrat en fin de mandat ?",
     "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
     "reports": [
       {
@@ -69,6 +68,9 @@
         ],
         "values": [
           151437700
+        ],
+        "opened": [
+          "28/04/2016"
         ]
       }
     ]
@@ -78,7 +80,6 @@
     "name": "Élisabeth Borne",
     "title": "Plan d’épargne en actions",
     "unit": "Valeur déclarée",
-    "hook": "📊 Trois lignes sont classées en PEA dans cette déclaration.",
     "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements. Trois lignes ne signifient pas trois plans distincts.",
     "reports": [
       {
@@ -108,7 +109,6 @@
     "name": "Rachida Dati",
     "title": "Plan d’épargne en actions",
     "unit": "Valeur déclarée",
-    "hook": "📈 Un PEA se lit séparément des comptes-titres.",
     "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements.",
     "reports": [
       {
@@ -134,7 +134,6 @@
     "name": "Jean Castex",
     "title": "Deux prêts logement",
     "unit": "Reste à rembourser",
-    "hook": "🏠 Deux prêts logement figurent au passif.",
     "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
     "reports": [
       {
@@ -153,6 +152,14 @@
         "values": [
           3311600,
           11580100
+        ],
+        "borrowed": [
+          10000000,
+          15000000
+        ],
+        "opened": [
+          "10/10/2013",
+          "10/10/2013"
         ]
       }
     ]
@@ -162,7 +169,6 @@
     "name": "Sébastien Lecornu",
     "title": "Prêt immobilier à taux fixe",
     "unit": "Reste à rembourser",
-    "hook": "🏠 Quel solde pour le prêt immobilier à taux fixe ?",
     "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
     "reports": [
       {
@@ -179,6 +185,12 @@
         ],
         "values": [
           10924600
+        ],
+        "borrowed": [
+          11330400
+        ],
+        "opened": [
+          "23/07/2024"
         ]
       }
     ]
@@ -188,7 +200,6 @@
     "name": "Gérald Darmanin",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "💶 Combien affichait le contrat en valeur de rachat ?",
     "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
     "reports": [
       {
@@ -205,6 +216,9 @@
         ],
         "values": [
           1159000
+        ],
+        "opened": [
+          "19/07/2012"
         ]
       }
     ]
@@ -214,7 +228,6 @@
     "name": "Manuel Valls",
     "title": "Deux prêts personnels",
     "unit": "Reste à rembourser",
-    "hook": "Deux prêts personnels, deux soldes à additionner.",
     "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
     "reports": [
       {
@@ -233,6 +246,14 @@
         "values": [
           518400,
           909300
+        ],
+        "borrowed": [
+          4000000,
+          4000000
+        ],
+        "opened": [
+          "08/02/2017",
+          "12/02/2021"
         ]
       }
     ]
@@ -242,7 +263,6 @@
     "name": "Olivier Véran",
     "title": "Prêt personnel",
     "unit": "Reste à rembourser",
-    "hook": "Quel montant restait à rembourser sur le prêt personnel ?",
     "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
     "reports": [
       {
@@ -259,6 +279,12 @@
         ],
         "values": [
           12000000
+        ],
+        "borrowed": [
+          21500000
+        ],
+        "opened": [
+          "01/01/2011"
         ]
       }
     ]
@@ -268,7 +294,6 @@
     "name": "Jean-Noël Barrot",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "📅 Un contrat peut avoir sa propre date de valorisation.",
     "detail": "Ligne 2 au 1er août 2022 selon le commentaire. La première ligne est datée du 30 juin et reste exclue.",
     "reports": [
       {
@@ -285,6 +310,9 @@
         ],
         "values": [
           157015600
+        ],
+        "opened": [
+          "07/03/2018"
         ]
       }
     ]
@@ -294,7 +322,6 @@
     "name": "Pap Ndiaye",
     "title": "Plan d’épargne en actions",
     "unit": "Valeur déclarée",
-    "hook": "📊 Quel montant figurait sur la ligne du PEA ?",
     "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements.",
     "reports": [
       {
@@ -320,7 +347,6 @@
     "name": "Éric Lombard",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "Deux contrats figurent dans la rubrique assurance vie.",
     "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
     "reports": [
       {
@@ -339,6 +365,10 @@
         "values": [
           42965800,
           130514800
+        ],
+        "opened": [
+          "23/12/2020",
+          "11/11/1999"
         ]
       }
     ]
@@ -348,7 +378,6 @@
     "name": "Olivier Dussopt",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "La valeur de rachat donne un repère sur l’épargne accumulée.",
     "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
     "reports": [
       {
@@ -365,6 +394,9 @@
         ],
         "values": [
           21002300
+        ],
+        "opened": [
+          "01/01/2010"
         ]
       }
     ]
@@ -374,7 +406,6 @@
     "name": "Éric Dupond-Moretti",
     "title": "Assurance vie",
     "unit": "Valeur de rachat",
-    "hook": "💶 Que représentent les six lignes d’assurance vie réunies ?",
     "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
     "reports": [
       {
@@ -401,6 +432,14 @@
           1918700,
           217200,
           6230000
+        ],
+        "opened": [
+          "03/12/1996",
+          "08/07/2019",
+          "20/03/2015",
+          "01/08/1996",
+          "13/02/2006",
+          "18/12/2007"
         ]
       }
     ]

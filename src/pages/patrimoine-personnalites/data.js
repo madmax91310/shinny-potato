@@ -41,3 +41,4 @@ export const managers=directors.map(x=>({
   version:x.sha256.slice(0,12),periods:[{date:x.date,scope:x.company}]
 }))
 export const catalog=[...politicians,...managers]
+export const rotation=catalog.filter(d=>!d.suspension)

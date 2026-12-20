@@ -13,11 +13,16 @@
     "row": 1,
     "quantity": 6290260,
     "asset": "ordinaires",
-    "hook": "Après un don, combien de titres restaient en direct ?",
     "detail": "Les participations via des sociétés sont exclues (notes 2 et 3).",
     "security": "Common Stock",
     "owner": "Bancel Stephane",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "G",
+        "count": 150000
+      }
+    ]
   },
   {
     "id": "SEC1783990",
@@ -33,11 +38,18 @@
     "row": 1,
     "quantity": 561051,
     "asset": "de classe A",
-    "hook": "Une vente pour régler l’impôt ne solde pas forcément une position.",
     "detail": "La note 1 explique la vente fiscale. Les autres classes sont exclues.",
     "security": "Class A Common Stock",
     "owner": "Pomel Olivier",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "S",
+        "count": 25365,
+        "usd": 182.7454,
+        "usdPerEuro": 1.0856
+      }
+    ]
   },
   {
     "id": "SEC1962727",
@@ -53,11 +65,18 @@
     "row": 1,
     "quantity": 565677,
     "asset": "ordinaires",
-    "hook": "Quel solde après une vente programmée ?",
     "detail": "Maplebear, maison mère de la marque Instacart. Le prix moyen de vente ne valorise pas le solde (notes 1 et 2).",
     "security": "Common Stock",
     "owner": "Simo Fidji",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "S",
+        "count": 4065,
+        "usd": 39.9148,
+        "usdPerEuro": 1.1576
+      }
+    ]
   },
   {
     "id": "SEC1497824",
@@ -73,11 +92,18 @@
     "row": 1,
     "quantity": 1221328,
     "asset": "ordinaires",
-    "hook": "Le nombre de titres vendus et le solde sont deux chiffres différents.",
     "detail": "La cession relève d’un plan programmé (note 1).",
     "security": "Common Stock, $0.01 Par Value Per Share",
     "owner": "Le Peuch Olivier",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "S",
+        "count": 25000,
+        "usd": 50.29,
+        "usdPerEuro": 1.0907
+      }
+    ]
   },
   {
     "id": "SEC1823432",
@@ -93,11 +119,16 @@
     "row": 1,
     "quantity": 33689786,
     "asset": "de classe A",
-    "hook": "Que reste-t-il après la livraison d’actions ?",
     "detail": "Les unités acquises sont converties en actions (note 1). Aucun ajout des unités du tableau II.",
     "security": "Class A common stock",
     "owner": "Nabi Sue",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "M",
+        "count": 1562500
+      }
+    ]
   },
   {
     "id": "SEC1599373",
@@ -113,11 +144,18 @@
     "row": 1,
     "quantity": 1512347,
     "asset": "ordinaires",
-    "hook": "Une action et son certificat américain ne s’additionnent pas.",
     "detail": "Une action par ADS (note 1). Vente fiscale en note 2.",
     "security": "Ordinary Shares",
     "owner": "Rudelle Jean-Baptiste",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "S",
+        "count": 222,
+        "usd": 13.4171,
+        "usdPerEuro": 1.1717
+      }
+    ]
   },
   {
     "id": "SEC1193102",
@@ -133,11 +171,18 @@
     "row": 1,
     "quantity": 587909,
     "asset": "ordinaires",
-    "hook": "Combien de titres apparaissent en détention directe ?",
     "detail": "Les lignes indirectes distinctes sont exclues.",
     "security": "Common Stock",
     "owner": "COURTOIS JEAN PHILIPPE",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "F",
+        "count": 6006,
+        "usd": 232.38,
+        "usdPerEuro": 1.2053
+      }
+    ]
   },
   {
     "id": "SEC1467638",
@@ -153,11 +198,28 @@
     "row": 3,
     "quantity": 464275.261,
     "asset": "ordinaires",
-    "hook": "Même une fraction d’action figure dans cette déclaration.",
     "detail": "Solde après exercice et ventes. Les prix moyens en notes 1 et 2 ne sont pas des clôtures.",
     "security": "Common Stock",
     "owner": "Joly Hubert",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "M",
+        "count": 150000
+      },
+      {
+        "code": "S",
+        "count": 2600,
+        "usd": 79.147,
+        "usdPerEuro": 1.1016
+      },
+      {
+        "code": "S",
+        "count": 147400,
+        "usd": 78.2685,
+        "usdPerEuro": 1.1016
+      }
+    ]
   },
   {
     "id": "SEC1789597",
@@ -173,11 +235,22 @@
     "row": 2,
     "quantity": 2683,
     "asset": "ordinaires",
-    "hook": "Une attribution peut être suivie d’une retenue fiscale.",
     "detail": "Attribution acquise puis remise de titres pour l’impôt (notes 1 et 2).",
     "security": "Common Stock",
     "owner": "Soriot Pascal",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "A",
+        "count": 2158
+      },
+      {
+        "code": "F",
+        "count": 648,
+        "usd": 111.75,
+        "usdPerEuro": 1.1489
+      }
+    ]
   },
   {
     "id": "SEC1962747",
@@ -193,11 +266,18 @@
     "row": 1,
     "quantity": 5085,
     "asset": "ordinaires",
-    "hook": "Une correction de déclaration peut changer la lecture d’une retenue.",
     "detail": "Le formulaire rectificatif corrige les titres retenus pour l’impôt (note 1).",
     "security": "Common Shares",
     "owner": "CLAMADIEU JEAN-PIERRE",
-    "country": "FR"
+    "country": "FR",
+    "moves": [
+      {
+        "code": "F",
+        "count": 447,
+        "usd": 219.41,
+        "usdPerEuro": 1.1127
+      }
+    ]
   },
   {
     "id": "SEC1043298",
@@ -213,11 +293,21 @@
     "row": 2,
     "quantity": 878551932,
     "asset": "ordinaires",
-    "hook": "Après deux dons, combien de titres restent en direct ?",
     "detail": "Dons aux organismes sans but lucratif (note 1). Trusts et société exclus (note 2).",
     "security": "Common Stock, par value $.01  per share",
     "owner": "BEZOS JEFFREY P",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "G",
+        "count": 674088,
+        "date": "2026-11-12"
+      },
+      {
+        "code": "G",
+        "count": 97404
+      }
+    ]
   },
   {
     "id": "SEC1197649",
@@ -233,11 +323,18 @@
     "row": 1,
     "quantity": 70100666,
     "asset": "ordinaires",
-    "hook": "Une ligne en direct se distingue des titres des trusts.",
     "detail": "Notes 1 et 2, retenue fiscale et titres déjà intégrés. Le don du trust du lendemain est exclu.",
     "security": "Common Stock",
     "owner": "HUANG JEN HSUN",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "F",
+        "count": 45728,
+        "usd": 212.17,
+        "usdPerEuro": 1.1537
+      }
+    ]
   },
   {
     "id": "SEC1033331",
@@ -253,11 +350,25 @@
     "row": 3,
     "quantity": 3940,
     "asset": "ordinaires",
-    "hook": "Exercer une option puis vendre change le solde deux fois.",
     "detail": "Les trois opérations se suivent. Le trust familial (note 4) est exclu. Quantité après le fractionnement de 2025.",
     "security": "Common Stock",
     "owner": "HASTINGS REED",
-    "country": "international"
+    "country": "international",
+    "suspension": "Trois mouvements et un trust familial à distinguer avant validation.",
+    "moves": [
+      {
+        "code": "M",
+        "count": 386700
+      },
+      {
+        "code": "S",
+        "count": 332917
+      },
+      {
+        "code": "S",
+        "count": 53783
+      }
+    ]
   },
   {
     "id": "SEC1494730",
@@ -273,11 +384,21 @@
     "row": 2,
     "quantity": 710172677,
     "asset": "sous conditions",
-    "hook": "Ces titres sont assortis de restrictions.",
-    "detail": "Les actions émises restent sous conditions, y compris les tranches de performance (notes 1 et 2). La retenue couvre le prix et les taxes (note 3). Trust exclu.",
+    "detail": "Actions sous conditions, notes 1 et 2. La retenue couvre le prix d’exercice, sans vente en marché selon la note 3. Trust exclu.",
     "security": "Common Stock",
     "owner": "Musk Elon",
-    "country": "international"
+    "country": "international",
+    "suspension": "La note 3 couvre le prix d’exercice. L’ancienne mention fiscale reste sans justificatif.",
+    "moves": [
+      {
+        "code": "M",
+        "count": 303960630
+      },
+      {
+        "code": "F",
+        "count": 17531857
+      }
+    ]
   },
   {
     "id": "SEC315090",
@@ -293,11 +414,16 @@
     "row": 1,
     "quantity": 182140,
     "asset": "de classe A",
-    "hook": "Pourquoi isoler les actions A des actions B ?",
     "detail": "Le tableau II retrace la conversion en classe B (note 2). Seul le solde A est retenu, sans ajouter les B ou les dons.",
     "security": "Class A Common Stock",
     "owner": "BUFFETT WARREN E",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "C",
+        "count": 9225000
+      }
+    ]
   },
   {
     "id": "SEC902012",
@@ -313,11 +439,25 @@
     "row": 2,
     "quantity": 166992934,
     "asset": "ordinaires",
-    "hook": "Un repère historique après deux ventes en mai 2017.",
     "detail": "Plan de cession (note 1). Titres du conjoint exclus (note 3). Aucun actif de fondation.",
     "security": "Common Stock",
     "owner": "GATES WILLIAM H III",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "S",
+        "count": 1650000,
+        "date": "2017-05-03",
+        "usd": 68.9313,
+        "usdPerEuro": 1.0919
+      },
+      {
+        "code": "S",
+        "count": 850000,
+        "usd": 68.8284,
+        "usdPerEuro": 1.0927
+      }
+    ]
   },
   {
     "id": "SEC901999",
@@ -333,11 +473,24 @@
     "row": 2,
     "quantity": 1158232353,
     "asset": "ordinaires",
-    "hook": "Un exercice d’options fait entrer des actions en portefeuille.",
     "detail": "Les options exercées ne sont pas comptées une seconde fois. Aucun ajout des attributions ultérieures.",
     "security": "Common Stock",
     "owner": "ELLISON LAWRENCE JOSEPH",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "M",
+        "count": 1500000,
+        "usd": 51.13,
+        "usdPerEuro": 1.1665
+      },
+      {
+        "code": "M",
+        "count": 5000000,
+        "usd": 51.13,
+        "usdPerEuro": 1.1665
+      }
+    ]
   },
   {
     "id": "SEC908724",
@@ -353,11 +506,18 @@
     "row": 1,
     "quantity": 16158273,
     "asset": "de classe C",
-    "hook": "Une seule classe d’actions raconte une partie de l’histoire.",
     "detail": "Le bloc indirect du trust et les autres classes sont exclus.",
     "security": "Class C Common Stock",
     "owner": "DELL MICHAEL S",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "S",
+        "count": 6253968,
+        "usd": 159.907,
+        "usdPerEuro": 1.1611
+      }
+    ]
   },
   {
     "id": "SEC1295032",
@@ -373,11 +533,24 @@
     "row": 3,
     "quantity": 359101692,
     "asset": "de classe C",
-    "hook": "Une donation réduit le nombre de titres détenus.",
     "detail": "Classe C après donation. Classes A et B et trusts distincts exclus.",
     "security": "Class C Capital Stock",
     "owner": "Sergey Brin",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "C",
+        "count": 58220
+      },
+      {
+        "code": "G",
+        "count": 58220
+      },
+      {
+        "code": "G",
+        "count": 58220
+      }
+    ]
   },
   {
     "id": "SEC1534753",
@@ -393,10 +566,15 @@
     "row": 3,
     "quantity": 227560,
     "asset": "de classe A",
-    "hook": "Quels titres distinguer des droits à recevoir des actions ?",
     "detail": "Ligne de détention directe A. Les unités de classe C et les trusts sont exclus.",
     "security": "Class A Common Stock",
     "owner": "Pichai Sundar",
-    "country": "international"
+    "country": "international",
+    "moves": [
+      {
+        "code": "A",
+        "count": 154
+      }
+    ]
   }
 ]
