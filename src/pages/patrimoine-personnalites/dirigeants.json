@@ -350,11 +350,10 @@
     "row": 3,
     "quantity": 3940,
     "asset": "ordinaires",
-    "detail": "Les trois opérations se suivent. Le trust familial (note 4) est exclu. Quantité après le fractionnement de 2025.",
+    "detail": "Au 1er juin, tableau I, lignes 1 à 3 en direct. Le trust familial figure en détention indirecte (note 4). Les options du tableau II restent à part. Les avis 144 ultérieurs ne donnent pas de nouveau solde direct.",
     "security": "Common Stock",
     "owner": "HASTINGS REED",
     "country": "international",
-    "suspension": "Trois mouvements et un trust familial à distinguer avant validation.",
     "moves": [
       {
         "code": "M",
@@ -384,11 +383,10 @@
     "row": 2,
     "quantity": 710172677,
     "asset": "sous conditions",
-    "detail": "Actions sous conditions, notes 1 et 2. La retenue couvre le prix d’exercice, sans vente en marché selon la note 3. Trust exclu.",
+    "detail": "Tableau I, lignes 1 et 2, notes 1 à 5. Le plan de 2025 et les titres issus de l’exercice restent soumis à conditions. Le trust est exclu. Le formulaire 13G/A applique des règles différentes pour les droits de vote et de disposition.",
     "security": "Common Stock",
     "owner": "Musk Elon",
     "country": "international",
-    "suspension": "La note 3 couvre le prix d’exercice. L’ancienne mention fiscale reste sans justificatif.",
     "moves": [
       {
         "code": "M",
@@ -398,7 +396,9 @@
         "code": "F",
         "count": 17531857
       }
-    ]
+    ],
+    "schedule": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926075203/primary_doc.xml",
+    "award": 423743904
   },
   {
     "id": "SEC315090",

@@ -1,18 +1,20 @@
 {
   "JO-MACRON": {
-    "title": "Un prêt et une assurance-vie",
-    "label": "Baisse du solde du prêt",
-    "value": "{drop}",
-    "detail": "De {priorDebt} à {value}",
-    "second": "Assurance-vie • +{gain}",
-    "limit": "Deux postes du patrimoine déclaré",
+    "title": "Une maison dans une SCI",
+    "label": "Valeur déclarée des parts",
+    "value": "{value}",
+    "detail": "{percent} du capital en pleine propriété",
+    "second": "Achat par la SCI • {purchase}",
+    "limit": "Prix hors frais • Maison détenue par la SCI",
     "paragraphs": [
-      "🏠 Entre ses déclarations de 2017 et de 2022, la dette d’{name} sur un prêt travaux a baissé de {drop}. La valeur de rachat de son assurance-vie a augmenté de {gain}.",
-      "La maison mentionnée en 2022 peut prêter à confusion. La rubrique I précise qu’elle appartient en propre à son épouse. Je ne l’ai donc pas ajoutée à ses actifs.",
-      "Le {firstDate}, il restait {priorDebt} à rembourser sur le prêt. Le contrat d’assurance-vie valait {priorPolicy} au rachat.",
-      "Le {stamp}, je retrouve le même prêt, avec {value} encore dus, et le même contrat, valorisé à {policy}.",
-      "Pour vérifier l’immobilier, regardez aussi la rubrique II. Une SCI y figurerait pour la valeur des parts détenues. Les deux déclarations indiquent « Néant ».",
-      "Ces deux évolutions ne suffisent pas à mesurer son enrichissement. Il faudrait notamment pouvoir rapprocher les créances de droits d’auteur et les autres dettes sur la même période."
+      "🏠 Dans la déclaration d’{name}, une maison achetée {purchase} côtoie une ligne de {value}. Pour comprendre l’écart, regardez qui possède quoi.",
+      "La SCI détient toute la maison. Les {purchase} correspondent au prix d’achat hors frais. La case prévue pour la valeur de marché est vide.",
+      "Au {stamp}, les parts déclarées représentent {percent} du capital en pleine propriété. Leur valeur vénale déclarée est de {value}. C’est aussi la somme qu’Emmanuel Macron a apportée à la création de la société.",
+      "Si vous multipliez le prix par {percent}, vous oubliez les {liabilities} de passif de la SCI. La note 9 mentionne un compte courant d’associé. Cette dette de la société ne se déduit pas une seconde fois de la valeur des parts.",
+      "Dans les candidatures signées le {firstDate} et le {secondDate}, la rubrique SCI indiquait « Néant ». La maison mentionnée en 2022 appartenait en propre à son épouse.",
+      "Le capital restant dû sur un même prêt travaux est passé de {priorDebt} à {debt} entre ces deux déclarations, soit {drop} de moins. En 2026, la rubrique du passif indique « Néant ».",
+      "Le contrat d’assurance-vie ouvert en 2011 passe de {priorPolicy} à {policy} entre 2017 et 2022, soit {gain} de plus. Fin novembre 2026, sa valeur de rachat atteint {latestPolicy}.",
+      "Les déclarations incluent des biens communs et certains titulaires sont masqués. Ces chiffres ne permettent donc pas de calculer l’évolution de son patrimoine net personnel."
     ]
   },
   "JO-HOLLANDE": {
@@ -354,29 +356,30 @@
     ]
   },
   "SEC1033331": {
-    "title": "Trois mouvements chez Netflix",
+    "title": "Trois opérations chez Netflix",
     "label": "Actions {asset} en direct",
     "value": "{value}",
     "detail": "{a} reçues, autant vendues",
     "second": "{company}",
-    "limit": "Hors trust familial",
+    "limit": "Hors trust familial et options restantes",
     "paragraphs": [
-      "🎬 {name} a reçu {a} actions Netflix en exerçant des options le {stamp}. À la fin des opérations, il détenait autant de titres en direct qu’au départ.",
-      "Les deux ventes de {b} et {c} actions compensent exactement l’exercice. Le solde revient à {value} actions ordinaires en direct.",
-      "Les titres du trust familial sont déclarés séparément. La stabilité du nombre de titres ne renseigne pas sur le gain net des opérations."
+      "🎬 {name} a vendu {a} actions Netflix le {stamp}. Pourtant, à la fin de la journée, il en détenait toujours {value} en direct.",
+      "En exerçant ses options, il a d’abord reçu {a} actions. Vous pouvez suivre le solde dans le premier tableau. Il monte à {after}, puis redescend à {intermediate} après la vente de {b} titres.",
+      "La seconde vente de {c} actions ramène le solde à {value} actions ordinaires. La note 4 isole les titres du trust familial. Les options encore en portefeuille figurent dans un autre tableau."
     ]
   },
   "SEC1494730": {
-    "title": "Des actions sous conditions",
+    "title": "Deux plans chez Tesla",
     "label": "Actions {asset} en direct",
     "value": "{value}",
-    "detail": "{b} actions retenues",
-    "second": "{company}",
-    "limit": "Hors trust • Acquisition conditionnelle",
+    "detail": "{net} après retenue",
+    "second": "{award} liées au plan de 2025",
+    "limit": "Hors trust • Titres soumis à conditions",
     "paragraphs": [
-      "Les {value} actions Tesla déclarées en direct par {name} au {stamp} sont des actions sous conditions.",
-      "Parmi elles, 423 743 904 relèvent d’un plan de performance réparti en douze tranches.",
-      "La note 3 explique aussi pourquoi {b} titres ont été retenus. Ils servent à régler le prix d’exercice, sans vente sur le marché."
+      "Tesla a retenu {b} actions le {stamp} pour qu’{name} règle le prix d’exercice de ses options. La note 3 précise qu’aucun de ces titres n’a été vendu sur le marché.",
+      "Sur les {a} actions issues de cet exercice, il en reste donc {net}. Leur acquisition définitive dépend notamment de sa présence dans l’entreprise.",
+      "Les {award} actions du plan de performance de 2025 sont aussi dans le tableau. En réunissant ces deux blocs, vous retrouvez les {value} actions sous conditions déclarées en direct.",
+      "Les titres du trust figurent à part. Les droits de vote sur le plan de 2025 sont encadrés par une procuration, ce qui explique pourquoi le total du formulaire 13G/A est différent."
     ]
   },
   "SEC315090": {

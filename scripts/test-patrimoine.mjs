@@ -118,16 +118,17 @@ assert.equal(new Set([...archives,...catalog].map(d=>d.id)).size,55)
 assert.equal(new Set(managers.map(d=>d.owner)).size,20)
 assert.equal(catalog[0].name,'Emmanuel Macron')
 assert.deepEqual(politicians.flatMap(d=>d.reports.map(r=>r.values.reduce((a,b)=>a+b))),
-  [24683744,12251534,7807364,151437700,1912200,11458700,14891700,10924600,1159000,1427700,
+  [24683744,12251534,3000,7807364,151437700,1912200,11458700,14891700,10924600,1159000,1427700,
     12000000,157015600,3084400,173480600,21002300,17272800])
 assert.deepEqual(managers.map(d=>d.quantity),[6290260,561051,565677,1221328,33689786,1512347,587909,
   464275.261,2683,5085,878551932,70100666,3940,710172677,182140,166992934,1158232353,16158273,359101692,227560])
-assert.equal(rotation.length,33)
-assert.deepEqual(catalog.filter(d=>!rotation.includes(d)).map(d=>d.name),['Reed Hastings','Elon Musk'])
+assert.equal(rotation.length,35)
+assert.deepEqual(catalog.filter(d=>!rotation.includes(d)).map(d=>d.name),[])
 assert.equal(new Set(catalog.map(d=>profile(d).tweet.split('\n')[0])).size,35)
 for(const d of catalog){
   const angle=angles(d)[0]
   const m=profile(d)
+  assert.equal(prepare({...d,suspension:'En attente'},angle),null)
   if(d.suspension)assert.equal(prepare(d,angle),null)
   else assert.deepEqual(prepare(d,angle),m)
   assert.equal(m.blocks.join('\n\n'),m.tweet)
@@ -150,4 +151,4 @@ for(const d of catalog){
   }
 }
 assert.equal(prepare({...catalog[0],reports:catalog[0].reports.slice(1)},angles(catalog[0])[0]),null)
-console.log('35 personnes, 36 pièces, 15 + 10 + 10, décimales, dates et périmètres vérifiés.')
+console.log('35 personnes, 37 pièces, 15 + 10 + 10, décimales, dates et périmètres vérifiés.')

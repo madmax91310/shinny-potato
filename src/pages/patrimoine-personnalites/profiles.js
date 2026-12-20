@@ -8,18 +8,21 @@ const sum=values=>values.reduce((a,b)=>a+b,0)
 function statement(d){
   const {reports,title,unit}=d
   const jo=d.id.startsWith('JO-')
-  const pair=d.id==='JO-MACRON'
-  if(d.currency!=='EUR'||!unit||!title||reports.length!==(pair?2:1)||reports.at(-1).date!==d.date||
+  const macron=d.id==='JO-MACRON'
+  if(d.currency!=='EUR'||!unit||!title||reports.length!==(macron?3:1)||reports.at(-1).date!==d.date||
     !reports.every(r=>valid(r.date)&&r.date<=d.collected&&r.values?.length&&
       (!r.borrowed||(r.borrowed.length===r.values.length&&r.borrowed.every(n=>Number.isSafeInteger(n)&&n>0)))&&
       r.values.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isSafeInteger(sum(r.values))&&
       (jo?valid(r.published)&&r.published>=r.date&&r.published<=d.collected&&
-        r.url?.startsWith('https://politique.pappers.fr/document/')&&r.url.endsWith('JORFTEXT'+r.ref):
+        (r.archive?macron&&r.archive==='https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261219-212351.tar.gz'&&r.ref==='000055295764'&&digest(r.sha256)&&valid(r.signed)&&r.date<=r.signed&&r.signed<=r.published&&
+          r.url==='https://www.legifrance.gouv.fr/jorf/id/JORFTEXT'+r.ref&&
+          [r.purchaseCents,r.liabilitiesCents,r.percent].every(n=>Number.isSafeInteger(n)&&n>0):
+          r.url?.startsWith('https://politique.pappers.fr/document/')&&r.url.endsWith('JORFTEXT'+r.ref)):
         valid(r.filed)&&valid(r.captured)&&r.date<=r.filed&&r.filed<=r.captured&&r.captured<=d.collected&&
         digest(r.sha256)&&r.url?.startsWith('https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/')&&
         r.lines?.length===r.values.length&&new Set(r.lines).size===r.lines.length&&
         r.lines.every(n=>Number.isInteger(n)&&n>0))))return null
-  if(pair&&(!reports.every(r=>Number.isSafeInteger(r.surrenderCents))||reports[0].ref!=='000034674118'||reports[1].ref!=='000045682754'||reports[0].date>=d.date))return null
+  if(macron&&(!reports.every(r=>Number.isSafeInteger(r.surrenderCents))||reports[0].ref!=='000034674118'||reports[1].ref!=='000045682754'||!reports[2].archive||reports[0].date>=reports[1].date||reports[1].date>=d.date))return null
   return true
 }
 
@@ -29,6 +32,8 @@ function shares(d){
     !Number.isSafeInteger(Math.round(quantity*1000))||Math.round(quantity*1000)/1000!==quantity||
     !Number.isInteger(d.row)||d.row<1||!digest(d.sha256)||!valid(published)||date>published||published>d.collected||
     !/^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/\d+\/\d{18}\/[\w.-]+\.xml$/.test(url))return null
+  if(d.id==='SEC1494730'&&(d.schedule!=='https://www.sec.gov/Archives/edgar/data/1318605/000110465926075203/primary_doc.xml'||d.award+d.moves?.[0]?.count-d.moves?.[1]?.count!==quantity))return null
+  if(d.id==='SEC1033331'&&d.moves?.[0]?.count!==d.moves?.[1]?.count+d.moves?.[2]?.count)return null
   return d.moves?.length&&d.moves.every(x=>Number.isSafeInteger(x.count)&&x.count>0&&
     (x.usd==null?x.usdPerEuro==null:Number.isFinite(x.usd)&&x.usd>0&&Number.isFinite(x.usdPerEuro)&&x.usdPerEuro>0))
 }
@@ -55,10 +60,10 @@ function thread(parts){
 export function profile(d){
   if(!d.name||!valid(d.collected)||!valid(d.date)||!d.detail||!(d.reports?statement(d):shares(d)))return null
   const jo=d.id.startsWith('JO-')
-  const pair=d.id==='JO-MACRON'
+  const macron=d.id==='JO-MACRON'
   const r=d.reports?.at(-1)
   const date=dateLabel(d.date)
-  const stamp=pair?dateLabel(d.reports[0].date)+' → '+date:
+  const stamp=macron?'Parts au '+date:
     (jo?'Déclaration du ':r?.filed===d.date?'Dépôt du ':d.table==='nonDerivativeHolding'?'Rapport au ':'Au ')+date
   const amount=r?money(sum(r.values)):d.quantity.toLocaleString('fr-FR',{maximumFractionDigits:3})
   const story=storyFor(d,date,amount)
@@ -69,6 +74,7 @@ export function profile(d){
   const references=(d.reports||[d]).map(x=>x.url)
   const rates=prices.map(x=>dateLabel(x.date||d.date)+' · '+x.count.toLocaleString('fr-FR')+' × '+x.usd.toLocaleString('fr-FR',{maximumFractionDigits:4})+' USD ÷ '+x.usdPerEuro.toLocaleString('fr-FR',{maximumFractionDigits:4}))
   const sources=[credit,...references]
+  if(d.schedule)sources.push(d.schedule)
   if(prices.length)sources.push('Conversion au taux BCE du jour de chaque opération, arrondie à l’euro.',ecb)
   const paragraphs=[...body.split('\n\n'),sources.join('\n')]
   const cards=[[stamp,value,label,one,two]]
