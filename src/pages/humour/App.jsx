@@ -23,16 +23,16 @@ function Editor({ idea, select }) {
     <div className="grid min-w-0 gap-4">
       <Card className="p-5 grid gap-4">
         <div className="flex items-end gap-3 flex-wrap">
-          <label className="grid gap-2 grow text-sm font-medium">Idée
-            <select className="border rounded-lg p-2" value={idea.id} onChange={event => select(event.target.value)}>
+          <label className="grid gap-2 min-w-0 grow text-sm font-medium">Idée
+            <select className="w-full min-w-0 border rounded-lg p-2" value={idea.id} onChange={event => select(event.target.value)}>
               {ideas.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
             </select>
           </label>
           <Button variant="secondary" onClick={() => select(ideas[(ideas.indexOf(idea) + 1) % ideas.length].id)}>Idée suivante</Button>
         </div>
-        {idea.fields.map(([key, label, , min, max]) => <label key={key} className="grid gap-2 text-sm">
+        {idea.fields.map(([key, label, , min, max, step = 1]) => <label key={key} className="grid gap-2 text-sm">
           <span className="flex justify-between">{label}<strong>{scene.values[key]}</strong></span>
-          <input type="range" min={min} max={max} value={scene.values[key]} className="w-full accent-[var(--ui-accent)]"
+          <input type="range" step={step} min={min} max={max} value={scene.values[key]} className="w-full accent-[var(--ui-accent)]"
             onChange={event => setInputs({ ...inputs, [key]: event.target.valueAsNumber })} />
         </label>)}
       </Card>
@@ -54,10 +54,10 @@ function Editor({ idea, select }) {
 }
 
 export default function App() {
-  const [id, select] = useState(ideas[0].id)
+  const [id, select] = useState('passif')
   return <>
     <PageHeader title="Humour boursier" />
-    <p className="mb-5">Les statistiques absurdes de la finance · Scènes fictives</p>
+    <p className="mb-5">Les statistiques absurdes de la finance · Toutes les histoires sont fictives, même à la première personne.</p>
     <Editor key={id} idea={ideas.find(item => item.id === id)} select={select} />
   </>
 }

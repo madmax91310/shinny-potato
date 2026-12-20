@@ -11,7 +11,7 @@ export async function checkCobaltHome(page) {
     assert.equal(await page.locator('.library-cards').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width > 900 ? 3 : 2)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
-  assert.deepEqual(LIBRARY.map(group => group.tools.length), [5,6,7,5,4,3])
+  assert.deepEqual(LIBRARY.map(group => group.tools.length), [5,6,7,5,4,4])
   assert.equal(LIBRARY.flatMap(group => group.tools).filter(tool => tool.to === "/patrimoine-personnalites").length, 1)
   assert.deepEqual(LIBRARY.find(group => group.id === 'budget').tools.map(tool => tool.to), ['/le-budget-de', '/pouvoir-achat', '/france-en-cartes', '/france-100-menages'])
   for (const group of LIBRARY) {
