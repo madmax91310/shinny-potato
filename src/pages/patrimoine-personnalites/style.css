@@ -14,3 +14,8 @@
 .pp-grid summary {cursor:pointer;font-weight:600}
 .pp-grid a {text-decoration:underline}
 @media(max-width:760px){.pp-grid{grid-template-columns:minmax(0,1fr)}.pp{padding:4px}}
+.pp-evidence {display:grid;gap:12px}
+.pp-evidence h3 {font-weight:700;margin-top:8px}
+.pp-evidence strong {font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums}
+.pp-evidence a {text-underline-offset:3px}
+.pp-tweet {overflow-wrap:anywhere}

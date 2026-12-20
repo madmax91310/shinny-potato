@@ -1,4 +1,6 @@
 import { chromium } from 'playwright'
+import {catalog} from '../src/pages/patrimoine-personnalites/data.js'
+import {position} from '../src/pages/patrimoine-personnalites/position.js'
 import assert from 'node:assert/strict'
 import {mkdir, writeFile, readFile} from 'node:fs/promises'
 const out=process.env.GALLERY || '/tmp/patrimoine'
@@ -11,21 +13,30 @@ try {
  await page.goto((process.env.BASE_URL||'http://localhost:5181/shinny-potato/')+'patrimoine-personnalites')
  const root=page.locator('.pp')
  const button=name=>root.getByRole('button',{name})
- await button('Publiables').click()
+ await button('Déclaration').focus()
+ await page.keyboard.press('Enter')
  assert.equal(await root.locator('img').count(),0)
- await button('Démonstrations').focus()
+ await button('Toutes les sources').focus()
  await page.keyboard.press('Enter')
  assert.equal(await page.locator('select').count(),0)
  await page.setViewportSize({width:320,height:844})
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
- let html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Patrimoine · Démonstrations</title><style>body{font:18px/1.5 system-ui;max-width:1080px;margin:auto;background:#faf9f5}img{max-width:100%;vertical-align:top}p{white-space:pre-line}</style><h1>Épargnant Libre · Démonstrations</h1>'
- for(const id of ['A','B','C']){
+ let html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Patrimoine · Participations historiques</title><style>body{font:18px/1.5 system-ui;max-width:1080px;margin:auto;background:#faf9f5}img{max-width:100%;vertical-align:top}p{white-space:pre-line;overflow-wrap:anywhere}</style><h1>Épargnant Libre · Participations historiques</h1>'
+ await page.setViewportSize({width:1280,height:960})
+ assert.equal(await root.getByText(/Démonstration|cas fictif/).count(),0)
+ for(const entry of catalog){
+   const {id}=entry
+   const expected=position(entry)
    await root.getByRole('group',{name:'Personnalité'}).locator('[data-option][data-value="'+id+'"]').click()
    const image=root.locator('img')
    await image.waitFor()
    const alt=await image.getAttribute('alt')
    const tweet=await root.locator('.pp-tweet').textContent()
-   assert(tweet.endsWith('cas fictif '+id))
+   assert.equal(tweet,expected.tweet)
+   assert.equal(alt,expected.alt)
+   assert((await root.locator('.pp-evidence').textContent()).includes(expected.value))
+   assert.equal(await root.locator('.pp-evidence a').count(),2)
+   assert.equal(await root.locator('img').evaluate(i=>i.naturalWidth),1080)
    await button('Copier le texte').click()
    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
    const [file]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
@@ -35,6 +46,7 @@ try {
    assert.equal(png.readUInt32BE(16),1080)
    assert.equal(png.readUInt32BE(20),1350)
    assert.equal(await image.getAttribute('src'),'data:image/png;base64,'+png.toString('base64'))
+   if(id==='TSLA')await root.screenshot({path:out+'/desktop.png'})
    await writeFile(out+'/'+id+'.txt',tweet+'\n\nTexte alternatif\n'+alt)
    html+='<h2>Cas '+id+'</h2><p>'+tweet+'</p><a href="'+id+'.png">PNG original</a><p>'+alt+'</p>'
    for(const width of [360,390]){
@@ -51,11 +63,15 @@ try {
  }
  await writeFile(out+'/index.html',html+'</html>')
  assert.equal(await page.evaluate(()=>localStorage.getItem('patrimoine-personnalites:v1')),null)
- await button('Marquer comme relu').click()
+ await button('Marquer comme publié').click()
+ const old=await root.locator('.pp-tweet').textContent()
  await button('Suggérer').click()
+ assert.notEqual(await root.locator('.pp-tweet').textContent(),old)
+ await button('15/08/2025').click()
+ assert.equal(await root.getByRole('group',{name:'Personnalité'}).locator('button').count(),2)
  await button('Sportifs').click()
- await root.getByText('Aucun résultat exportable').waitFor()
+ await root.getByText('Aucune fiche pour ces filtres').waitFor()
  await page.reload()
  await root.getByText('Historique local (1)').waitFor()
- console.log('3 PNG, presse-papiers, clavier, filtres, historique et largeurs 360/390 validés')
+ console.log('5 PNG, presse-papiers, clavier, filtres, historique et largeurs 360/390 validés')
 }finally {await browser.close()}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {samples} from '../src/pages/patrimoine-personnalites/data.js'
+import {samples} from './patrimoine-fixtures.mjs'
 import {balance,holding,sci,prepare} from '../src/pages/patrimoine-personnalites/lib.js'
 
 const [a,b,c]=samples
@@ -34,3 +34,33 @@ for(const change of [{scope:'Familial'},{method:'Cours'},{date:start.date}]){
   assert(!prepare({...a,periods:[start,{...end,...change}]},'Évolution').tweet)
 }
 console.log('Bilans, SCI, titres, périmètres, homonymes, conflits et retraits vérifiés.')
+
+import {catalog} from '../src/pages/patrimoine-personnalites/data.js'
+const control = {AMZN:20524020640923n,NVDA:1314546220125n,CRM:288784127324n,
+  NFLX:45648840n,TSLA:16366687019952n}
+assert.equal(new Set(catalog.map(x=>x.form.cik)).size,5)
+assert.equal(catalog.length,5)
+for (const d of catalog){
+  assert(!d.demo)
+  const result=prepare(d,'Participation')
+  assert.equal(BigInt(result.cents),control[d.id])
+  assert.equal(BigInt(d.quantity)*BigInt(d.priceCents),control[d.id])
+  for(const s of [result.value,result.price,result.count, d.date.split('-').reverse().join('/')]){
+    for (const text of [result.tweet,result.alt,result.cards.flat().join(' ')]) assert(text.includes(s))
+  }
+  assert(result.tweet.includes(d.form.url) && result.tweet.endsWith(d.quote.url))
+  assert(result.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=280)
+  for(const patch of [{date:'2027-01-01'},{quantity:0},{priceCents:null},{currency:'EUR'},
+    {quote:null},{form:{...d.form,cik:null}},{form:{...d.form,direction:'V'}}]){
+    assert.equal(prepare({...d,...patch},'Participation'),null)
+  }
+  if(d.id==='TSLA')assert.match(result.tweet,/via un trust/)
+}
+const parts={key:'SCI',type:'Parts de sociétés',amount:60000,fraction:0.2,
+  sci:{basis:'parts déclarées',valueOfRights:60000,provenFraction:0.2}}
+const paid={type:'Dettes',key:'Prêt',settled:true,amount:0,fraction:1}
+assert.equal(balance({...end,rows:[parts,paid]}).net,60000)
+assert.equal(balance({...end,rows:[{...parts,fraction:null},paid]}),null)
+assert.equal(balance({...end,rows:[{...parts,amount:500000},paid]}),null)
+assert.equal(balance({...end,rows:[parts,paid,{...parts,key:'Bien',exposure:'SCI'}]}),null)
+console.log('5 positions contrôlées au cent, SCI et dette soldée vérifiées.')

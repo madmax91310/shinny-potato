@@ -4,8 +4,8 @@ import ChoicePicker from '../../design-system/ChoicePicker'
 import Button from '../../design-system/Button'
 import {copyPublicationText} from '../../design-system/publicationActions.js'
 import {downloadImage} from '../../design-system/downloadImage.js'
-import {categories,qualities,samples} from './data'
-import {angles,prepare,day,euro} from './lib'
+import {categories,qualities,catalog,policy} from './data'
+import {angles,prepare,day} from './lib'
 import {render} from './image'
 import './style.css'
 
@@ -38,37 +38,33 @@ function Preview({model,used,toggle}){
     <p className="pp-tweet">{model.tweet}</p>
     <div className="pp-actions">
       <Button disabled={!canvas} onClick={()=>copyPublicationText(model.tweet).catch(()=>setError('Copie indisponible'))}>Copier le texte</Button>
-      <Button disabled={!canvas} onClick={()=>downloadImage(canvas,'patrimoine-'+(model.demo?'demo-':'')+model.key.split('|')[0]+'.png')}>Télécharger le PNG</Button>
+      <Button disabled={!canvas} onClick={()=>downloadImage(canvas,'patrimoine-'+model.key.split('|')[0]+'.png')}>Télécharger le PNG</Button>
     </div>
     {error && <p role="alert">{error}</p>}
     {canvas && <img src={canvas.toDataURL()} alt={model.alt}/>}
     <details><summary>Texte alternatif</summary>{model.alt}</details>
-    <Button variant="secondary" onClick={toggle}>{used?'Retirer de l’historique':model.demo?'Marquer comme relu':'Marquer comme publié'}</Button>
+    <Button variant="secondary" onClick={toggle}>{used?'Retirer de l’historique':'Marquer comme publié'}</Button>
   </section>
 }
 
 export default function App(){
-  const [demo,setDemo]=useState(true)
   const [cat,category]=useState('')
   const [quality,qualityFilter]=useState('')
   const [date,filterDate]=useState('')
   const [choice,choose]=useState({})
   const [past,save]=useState(read)
   const [notice,setNotice]=useState('')
-  const catalog=demo?samples:[]
   const list=catalog.filter(d=>(!cat||cat===d.category)&&(!quality||quality===d.quality)&&(!date||d.periods.some(p=>day(p.date)===date)))
   const d=list.find(s=>s.id===choice.id)||list[0]
   const options=d?angles(d):[]
-  const angle=d?.id===choice.id && options.includes(choice.angle)?choice.angle:options[0]
-  const index=Math.max(0,d?.periods.findIndex(p=>day(p.date)===(date||choice.period))??0)
-  const model=useMemo(()=>prepare(d,angle,index),[d,angle,index])
+  const angle=options[0]
+  const model=useMemo(()=>prepare(d,angle),[d,angle])
   const used=past.includes(model?.key)
   function suggest(){
-    for(const entry of list)for(const a of angles(entry))for(const [i,p] of entry.periods.entries()){
-      if(date && date!==day(p.date))continue
-      const next=prepare(entry,a,i)
+    for(const entry of list){
+      const next=prepare(entry,angles(entry)[0])
       if(next?.key && !past.includes(next.key) && next.key!==model?.key){
-        choose({id:entry.id,angle:a,period:day(p.date)})
+        choose({id:entry.id})
         setNotice('')
         return
       }
@@ -85,30 +81,35 @@ export default function App(){
     <PageHeader title="Le patrimoine des personnalités"/>
     <div className="pp-grid">
       <section>
-        <h2>Catalogue</h2>
-        <div className="pp-actions">{[false,true].map(v=><button key={String(v)} aria-pressed={demo===v} onClick={()=>{setDemo(v);setNotice('')}}>{v?'Démonstrations':'Publiables (0)'}</button>)}</div>
-        <p className="pp-note">{demo?'Cas entièrement fictifs. Ces exemples servent à la relecture.':'Aucune pièce individuelle validée pour la republication.'}</p>
+        <h2>Catalogue · {list.length} sur {catalog.length}</h2>
+        <p className="pp-note">Participations historiques en dollars américains. Ces montants ne représentent pas une fortune totale.</p>
         <Select label="Catégorie" values={categories} value={cat} onChange={category} all="Toutes les catégories"/>
         <Select label="Qualité documentaire" values={qualities} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
         <Select label="Date de valorisation" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
         {d && <>
           <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.id}</option>)}</ChoicePicker></div>
-          <Select label="Angle" values={options} value={angle} onChange={a=>choose({id:d.id,angle:a,period:day(d.periods[index].date)})}/>
           <Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>
-          <h2>{d.quality}</h2>
-          <p>{d.method} · {d.organization} · {d.id} v{d.version}</p>
-          {d.periods.map(p=><div key={p.date}><strong>{day(p.date)} · {p.scope}</strong>
-            {p.rows.map(r=><p key={r.key}>{r.key} · {r.fraction*100} % — {r.quantity?r.quantity.toLocaleString('fr-FR')+' × '+euro(r.price):r.low!=null?euro(r.low)+' à '+euro(r.high):euro(r.amount)}</p>)}</div>)}
-          <small>Publication fictive le {day(d.published)} · Collecte simulée le {day(d.collected)}</small>
+          {model?.key && <div className="pp-evidence">
+            <h2>{d.company} · {day(d.date)}</h2>
+            <p>{model.scope} · {model.count} actions × {model.price}</p>
+            <strong>{model.value}</strong>
+            <p>{model.limit} Aucun autre actif ou passif n’est évalué.</p>
+            <h3>Pièces consultées le {day(d.collected)}</h3>
+            <p><a href={d.form.url}>SEC · Form 4 du {day(d.form.published)}</a><br/>
+              Tableau I, opération {d.form.row}, colonnes 5 et 6. Solde après opération, hors options et autres lignes.
+              {d.form.direction==='I' && ' Note 2, trust révocable. Les droits économiques personnels ne sont pas chiffrés.'}</p>
+            <p><a href={d.quote.url}>Morgan Stanley · 424B2 du {day(d.quote.published)}</a><br/>
+              Historique {d.id}, clôture du {day(d.date)} en USD, sans conversion.</p>
+          </div>}
         </>}
         <p role="status">{notice}</p>
-        <details><summary>Historique local ({past.length})</summary>{past.map(k=><p key={k}>{k.split('|').join(' · ')}</p>)}</details>
+        <details><summary>Historique local ({past.length})</summary>{past.map(k=><p key={k}>{k.split('|').filter((_,i)=>i!==1).join(' · ')}</p>)}</details>
         <details><summary>Sources et exclusions</summary>
-          <p><a href="https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/">HATVP sur data.gouv.fr</a> · Métadonnées uniquement. Les déclarations à consultation restreinte sont exclues.</p>
-          <p>Entrepreneurs, sportifs, artistes et créateurs de contenu — aucun dossier aux droits vérifiés. Revenus et gains de carrière ne mesurent pas la fortune.</p>
+          <p><a href="https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/">HATVP sur data.gouv.fr</a> · Contrôle du 20/12/2026, index et XML indisponibles. Les déclarations à consultation restreinte sont exclues.</p>
+          <p><a href={policy}>Réutilisation des dépôts publics EDGAR</a>. Les déclarations politiques et estimations familiales restent en attente de preuves réutilisables.</p>
         </details>
       </section>
-      {model?.key?<Preview key={model.key} model={model} used={used} toggle={toggle}/>:<section><h2>{model?.warning||'Aucun résultat exportable'}</h2><p>Seuls les dossiers vérifiés pour ce périmètre peuvent être utilisés.</p></section>}
+      {model?.key?<Preview key={model.key} model={model} used={used} toggle={toggle}/>:<section><h2>{model?.warning||'Aucune fiche pour ces filtres'}</h2><p>Seuls les dossiers vérifiés pour ce périmètre peuvent être utilisés.</p></section>}
     </div>
   </div>
 }

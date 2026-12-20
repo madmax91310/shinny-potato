@@ -86,6 +86,15 @@ def update(directory, request=fetch, probe=probe_xml):
                 new['status'] = availability
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
             new = {**old, 'status': 'panne ou incohérence'}
+        # Indexer une pièce par version, même lorsqu’une panne masque la révision.
+        # L’état décrit le catalogue public, jamais la fraîcheur d’un bilan.
+        metadata = new.get('metadata')
+        if isinstance(metadata, dict) and 'sha256' in metadata:
+            new['a_verifier'] = {metadata['sha256']: {
+                'version': metadata.get('version'), 'motif': new.get('review','à qualifier'),
+                'disponibilite': new['status']}}
+        else:
+            new['a_verifier'] = {}
         new['export'] = False
         if new != old:
             with TemporaryDirectory(dir=directory) as tmp:

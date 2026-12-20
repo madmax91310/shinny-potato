@@ -1,3 +1,4 @@
+import { position } from './position.js'
 import { types, qualities } from './data.js'
 
 export const euro = n => Number.isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:2})+' €' : 'Inconnu'
@@ -19,7 +20,7 @@ export function holding(r,date) {
       r.quantity/r.totalShares !== r.fraction || !positive(r.price) || r.priceDate !== date ||
       !r.quoteCurrency || !positive(r.fx) ||
       (r.quoteCurrency==='EUR' ? r.fx!==1 : r.fxDate!==date)) return null
-  return Math.round(r.quantity*r.price*r.fx*100)/100
+  return r.quantity*r.price*r.fx
 }
 
 export function balance(period) {
@@ -29,9 +30,11 @@ export function balance(period) {
     const key=row.exposure || row.key
     if (!key || keys.has(key) || !types.includes(row.type) || !share(row.fraction) ||
       (row.date && row.date!==period.date) || (row.scope && row.scope!==period.scope) ||
-      row.settled || row.underlying || row.nominal!=null) return null
+      (row.settled && (row.type!=='Dettes'||row.amount!==0)) || row.underlying || row.nominal!=null) return null
     keys.add(key)
     // Montants déjà attribués, jamais une seconde multiplication.
+    if (row.sci && (row.type!=='Parts de sociétés' || row.sci.basis!=='parts déclarées' ||
+        row.sci.valueOfRights!==row.amount || row.sci.provenFraction!==row.fraction)) return null
     const value = row.type==='Titres' ? holding(row,period.date) : row.amount
     if (!money(value)) return null
     if (row.type==='Dettes') debts+=value
@@ -50,9 +53,9 @@ export function angles(d) {
 export function prepare(d,angle,index=0) {
   if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
   if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
+  if (!d.demo) return angle==='Participation' && index===0 ? position(d) : null
   const p=d.periods[index]
-  if (!p || d.currency!=='EUR' || !d.method || !d.limit || !d.organization ||
-    (!d.demo && (!d.authorized || !d.url || !d.hash || !d.published || !d.collected))) return null
+  if (!p || d.currency!=='EUR' || !d.method || !d.limit || !d.organization) return null
   const name=d.name, date=day(p.date), scope=p.scope
   const r=p.rows[0]
   let title,body,cards
@@ -85,7 +88,7 @@ export function prepare(d,angle,index=0) {
     cards=[[date,euro(v.net),...angle==='Portrait'?['Actifs · '+euro(v.assets),'Dettes · '+euro(v.debts)]:lines]]
     body=`${name} a déclaré un patrimoine net de ${euro(v.net)} au ${date}.\n\n${cards[0].slice(2).join('\n')}`
   }
-  const credit=d.demo?'cas fictif '+d.id:d.organization+' '+d.url
+  const credit='cas fictif '+d.id
   const tweet=(d.demo?'Démonstration · ':'')+body+'\n\n'+d.limit+'\n\nSource — '+credit
   return {title,name,scope,cards,tweet,credit,demo:d.demo,limit:d.limit,
     alt:[d.demo?'Démonstration':'',title,name,scope,...cards.flat(),d.limit].filter(Boolean).join('. '),
