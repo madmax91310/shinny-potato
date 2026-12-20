@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
-  "checkedAt": "2026-12-19",
+  "checkedAt": "2026-12-20",
   "convention": "Units of currency per EUR, final ECB reference observation in each completed month",
   "sha256": "35c1da51ac6950035a549d32d67aa7435b468905484274754dd4078388dfa7fc",
   "months": {
@@ -12775,7 +12775,7 @@
       "sourceUrl": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
       "series": "DEXTAUS",
       "secondarySourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sha256": "779c16bcb3f552ade3dee03e82209fba3d724d6d4ae320242ca9b4e2fb5f47e8",
       "secondarySha256": "35c1da51ac6950035a549d32d67aa7435b468905484274754dd4078388dfa7fc",
       "sourceSeries": "H10/H10/RXI_N.B.TA",
@@ -26222,7 +26222,7 @@
       },
       "sourceAttempts": [
         {
-          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-19",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=1999-01-01&coed=2026-12-20",
           "error": "The read operation timed out"
         },
         {
