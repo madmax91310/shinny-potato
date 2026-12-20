@@ -141,6 +141,13 @@ export function investmentBalance(result, currency) {
   return { sign, small, label: prefix + fmtEUR(small ? 1 : magnitude, currency) }
 }
 
+export function investmentVariation(rate, sign = Math.sign(rate)) {
+  if (sign === null || !Number.isFinite(rate)) return 'Variation indisponible'
+  if (!sign) return '0,0 %'
+  if (Math.abs(rate) < 0.05) return (sign < 0 ? 'Baisse' : 'Hausse') + ' < 0,1 %'
+  return fmtPct(rate)
+}
+
 export function balanceText(result, currency) {
   const { sign, small, label } = investmentBalance(result, currency)
   if (!sign || small) return label

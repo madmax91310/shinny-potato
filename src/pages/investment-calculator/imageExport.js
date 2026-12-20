@@ -36,7 +36,7 @@ export function annualInvestmentCapital(state, d) {
   }
   return [...selected.values()].sort((a, b) => a.date.localeCompare(b.date))
 }
-import { fmtPct, pct, ymIndex, investmentBalance } from './lib.js'
+import { investmentVariation, pct, ymIndex, investmentBalance } from './lib.js'
 import { date, gold, grey, red, mint, serif, sans, white, poster } from './poster.js'
 
 export async function renderInvestmentImage(state, d) {
@@ -123,11 +123,7 @@ export async function renderInvestmentImage(state, d) {
       text(rows.every(p => p.date.endsWith('-12')) ? 'Capital en fin d’année' : 'Capital aux dates observées', 60, 1118, 34)
     }
   }
-  const rate = pct(finalValue, totalInvested)
-  const variation = balance.sign === null || !Number.isFinite(rate) ? 'Variation indisponible'
-    : !balance.sign ? '0,0 %'
-    : Math.abs(rate) < 0.05 ? (balance.sign < 0 ? 'Baisse' : 'Hausse') + ' < 0,1 %'
-    : fmtPct(rate)
+  const variation = investmentVariation(pct(finalValue, totalInvested), balance.sign)
   const stat = savings ? 'Livret A ' + money(savings.finalValue) : variation
   text('Versé ' + money(totalInvested) + '    ·    ' + stat, 58, 1201, 39)
   return canvas

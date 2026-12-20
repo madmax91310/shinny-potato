@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { ASSETS, LIVRET_A } from '../src/data/calculator-history.js'
 import FX from '../src/data/monthly-fx.json' with { type: 'json' }
 import { INFLATION_MONTHLY } from '../src/data/inflation-monthly.js'
-import { derive, investmentBalance, buildTweetText, fmtEUR } from '../src/pages/investment-calculator/lib.js'
+import { derive, investmentBalance, investmentVariation, buildTweetText, fmtEUR } from '../src/pages/investment-calculator/lib.js'
 import { compareCrisis, buildCrisisTweet } from '../src/pages/investment-calculator/crisis.js'
 import { getComparativeAssetIssue } from '../src/pages/investment-calculator/videoExport.js'
 
@@ -168,3 +168,9 @@ assert.equal(investmentBalance({ finalValue: -0, totalInvested: 0 }, 'EUR').sign
 for (const finalValue of [null, undefined, NaN, Infinity]) {
   assert.equal(investmentBalance({ totalInvested: 1, finalValue }, 'EUR').sign, null)
 }
+
+assert.equal(investmentVariation(-0), '0,0 %')
+assert.equal(investmentVariation(-0.001), 'Baisse < 0,1 %')
+assert.equal(investmentVariation(0.001), 'Hausse < 0,1 %')
+assert.equal(investmentVariation(-0.1), '-0,1 %')
+assert.equal(investmentVariation(null), 'Variation indisponible')
