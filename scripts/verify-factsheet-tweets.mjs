@@ -108,6 +108,20 @@ const { sortedRows } = await import('../src/pages/factsheet-tweets/editorial.js'
 const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
 console.log(SHEETS.length, 'fiches,', checkFactsheetLogos(SHEETS), 'positions vérifiées')
 const russell = { id: 'russell-2000' }
+// Amundi LU1681038672, INDEX_TOP10 on 2026-12-16 (index, not swap basket).
+const alkermes = 'ALKERMES PLC'
+const rotated = { ...russell, holdings: [
+  [alkermes, 0.419832], ['CARETRUST REIT INC', 0.339051],
+  ['TG THERAPEUTICS INC', 0.337625], ['PRAXIS PRECISION MEDICINES I', 0.329263],
+] }
+const original = structuredClone(rotated.holdings)
+assert.equal(checkFactsheetLogos([rotated]), 4)
+assert.deepEqual(rotated.holdings, original)
+assert.equal(companyLogoIdentity(russell, alkermes)?.id, 'alkermes')
+assert.equal(companyLogoIdentity(russell, '', ['IE00B56GVS15'])?.id, 'alkermes')
+assert.equal(companyLogoIdentity(russell, alkermes, ['IE00B56GVS15', 'US74006W2070']), null)
+assert.equal(companyLogoIdentity(russell, 'ALKERMES PLC RIGHTS'), null)
+assert.equal(companyLogoIdentity(euro, alkermes), null)
 const praxis = 'PRAXIS PRECISION MEDICINES I'
 for (const name of [praxis, 'PRAXIS PRECISION MEDICINES INC', 'Praxis Precision Medicines Inc.', 'PRAXIS PRECISION MEDICINES ORD'])
   assert.equal(companyLogoIdentity(russell, name)?.id, 'praxis', name)
