@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 import Button from '../../../design-system/Button'
 import { copyPublicationText } from '../../../design-system/publicationActions.js'
@@ -15,7 +15,7 @@ function read() {
     return []
   }
 }
-function Results({ m }) {
+function Results({ m, onVariant }) {
   const { a, p, id, refs, variants } = m
   return (
     <>
@@ -46,7 +46,13 @@ function Results({ m }) {
       <h3>Seul ce facteur varie • {labels[m.key]}</h3>
       {variants.map((r) => (
         <div className="inc-row" key={r.label}>
-          <span>{r.label}</span>
+          <button
+            type="button"
+            onClick={() => onVariant(r.value)}
+            aria-label={'Appliquer la variante ' + r.label}
+          >
+            {r.label}
+          </button>
           <b>{r.income === null ? euro(r.effort) + ' à verser' : euro(r.income) + ' / mois'}</b>
         </div>
       ))}
@@ -113,12 +119,30 @@ export default function Income() {
   const result = useMemo(() => {
     try {
       const m = prepare(id, values)
-      return { m, url: render(m), valid: parseTweet(m.tweet).valid }
+      return { m, valid: parseTweet(m.tweet).valid }
     } catch (e) {
       return { error: e.message }
     }
   }, [id, values])
-  const { m, url, valid } = result
+  const { m, valid } = result
+  const [preview, setPreview] = useState(null)
+  useEffect(() => {
+    if (!m) return
+    let current = true
+    render(m).then(
+      (image) => {
+        if (current) setPreview({ m, ...image })
+      },
+      () => {
+        if (current) setPreview({ m, failed: true })
+      },
+    )
+    return () => {
+      current = false
+    }
+  }, [m])
+  const image = preview?.m === m ? preview : null
+  const url = image?.url
   const blocked = id === 'home' && m && referencesDue(m.refs)
   function choose(next) {
     setId(next)
@@ -223,16 +247,33 @@ export default function Income() {
         >
           Réinitialiser la fiche
         </Button>
-        {m ? <Results m={m} /> : <p role="alert">{result.error}</p>}
+        {m ? (
+          <Results
+            m={m}
+            onVariant={(value) => {
+              set({ ...drafts, [id]: { ...values, [m.key]: value } })
+              say('')
+            }}
+          />
+        ) : (
+          <p role="alert">{result.error}</p>
+        )}
       </section>
       {m && (
         <section>
-          <img src={url} alt={m.alt} />
+          {url ? (
+            <img src={url} alt={m.alt} />
+          ) : (
+            <p role="status">{image?.failed ? 'Image indisponible.' : 'Préparation du visuel…'}</p>
+          )}
+          {image?.degraded && (
+            <p role="alert">Photo ou police indisponible. Le visuel utilise un rendu de secours.</p>
+          )}
           <p className="inc-tweet">{m.tweet}</p>
           {blocked ? (
             <p role="alert">
-              Repères à actualiser ou contrôle en échec. Dernières données validées conservées, export immobilier
-              suspendu.
+              Repères à actualiser ou contrôle en échec. Dernières données validées conservées, export
+              immobilier suspendu.
             </p>
           ) : (
             <>
@@ -241,9 +282,11 @@ export default function Income() {
               ) : (
                 <p>Texte trop long pour X. Copie désactivée.</p>
               )}
-              <Button as="a" variant="secondary" href={url} download={'revenu-' + id + '.png'}>
-                Télécharger le PNG
-              </Button>
+              {url && (
+                <Button as="a" variant="secondary" href={url} download={'revenu-' + id + '.png'}>
+                  Télécharger le PNG
+                </Button>
+              )}
             </>
           )}
           <div role="status">{message}</div>
