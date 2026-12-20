@@ -13,9 +13,12 @@ function declaration(d,r){
   const total=r.values.reduce((x,y)=>x+y)
   const fields={a,b,c,start,second,opened,later,filed:r.filed&&date(r.filed)}
   if(d.id==='JO-MACRON'){
-    const first=d.reports[0]
+    const [first,second]=d.reports
     return {firstDate:date(first.date),priorDebt:euros(first.values[0]),priorPolicy:euros(first.surrenderCents),
-      policy:euros(r.surrenderCents),drop:euros(first.values[0]-total),gain:euros(r.surrenderCents-first.surrenderCents)}
+      secondDate:date(second.date),debt:euros(second.values[0]),policy:euros(second.surrenderCents),
+      drop:euros(first.values[0]-second.values[0]),gain:euros(second.surrenderCents-first.surrenderCents),
+      latestPolicy:euros(r.surrenderCents),purchase:euros(r.purchaseCents),percent:number(r.percent)+' %',
+      liabilities:euros(r.liabilitiesCents)}
   }
   if(d.id==='DSP22430'){
     const parts=[...r.values].sort((x,y)=>y-x)
@@ -34,12 +37,12 @@ function declaration(d,r){
 }
 
 // Seules les opérations chiffrées dans le récit sont converties, chacune au taux du jour.
-function shares({quantity,moves,asset,company,published}){
+function shares({quantity,moves,asset,company,published,award}){
   const [a,b,c]=moves.map(x=>number(x.count))
   const priced=moves.filter(x=>x.usd!=null)
   const first=moves[0].count
   const second=moves[1]?.count??0
-  return {a,b,c,company,asset,published:date(published),firstDay:moves[0].date&&date(moves[0].date),
+  return {award:award&&number(award),intermediate:number(quantity+first-second),a,b,c,company,asset,published:date(published),firstDay:moves[0].date&&date(moves[0].date),
     price:moves[0].usd&&number(moves[0].usd),after:number(quantity+first),sold:percent(first,quantity+first),
     combined:number(first+second),net:number(first-second),converted:number(first/1500),
     amount:priced.length?number(Math.round(priced.reduce((s,x)=>s+x.count*x.usd/x.usdPerEuro,0)))+' €':null}

@@ -68,13 +68,15 @@ function Proof({d,model}){
       <p>Prix déclarés en dollars divisés par le nombre de dollars pour un euro. Arrondi à l’euro après addition des montants convertis. Aucun calcul de gain net.</p>
       {model.rates.map(line=><p key={line}>{line}</p>)}</div>}
     <h3>Pièces consultées le {day(d.collected)}</h3>
+    {d.schedule&&<a href={d.schedule}>SEC · 13G/A du 17/06/2026 · rubrique 4</a>}
     {sec?<p><a href={d.url}>SEC · Form {d.document} · {d.company}</a><br/>
       {d.owner} · Tableau {table}, {d.table==='nonDerivativeHolding'?'détention':'opération'} nº {d.row}, solde D.
       {' '}{d.security}. Dépôt public du {day(d.published)}.</p>:
       d.reports.map(r=><div key={r.ref}>
-        <a href={r.url}>{jo?'Journal officiel via Pappers · JORFTEXT':'HATVP · Copie XML archivée · '}{r.ref}</a>
+        <a href={r.url}>{r.archive?'Journal officiel · JORFTEXT':jo?'Journal officiel via Pappers · JORFTEXT':'HATVP · Copie XML archivée · '}{r.ref}</a>
+        {r.archive?<p>Fin de mandat · II, V, XII et XIV. SCI et assurance-vie au {day(r.date)}, signature du {day(r.signed)}, publication du {day(r.published)}.</p>:
         <p>Déclaration de situation patrimoniale · {jo?(r.surrenderCents?'Rubriques I, II, V et XII. Signature du ':'Rubrique XII. Signature du ')+day(r.date)+', publication du '+day(r.published)+'.':
-          r.section+' / '+r.field+', ligne(s) '+r.lines.join(', ')+'. Dépôt du '+day(r.filed)+', archive du '+day(r.captured)+'. Date de publication inconnue.'}</p>
+          r.section+' / '+r.field+', ligne(s) '+r.lines.join(', ')+'. Dépôt du '+day(r.filed)+', archive du '+day(r.captured)+'. Date de publication inconnue.'}</p>}
         {!jo&&r.date===r.filed&&<p>Le dépôt date la déclaration. La date de valorisation précise reste inconnue.</p>}
         {r.values.length>1&&<p>{r.values.map(n=>(n/100).toLocaleString('fr-FR')+' €').join(' + ')}</p>}
       </div>)}
@@ -123,7 +125,7 @@ export default function App(){
     <div className="pp-grid">
       <section>
         <h2>{archive?'Archives':'Catalogue'} · {list.length} sur {entries.length}</h2>
-        <p className="pp-note">{archive?'Anciens blocs américains, participations familiales et biens bruts déclarés au Brésil.':'Déclarations françaises et actions en direct. Deux dossiers suspendus sont exclus des suggestions et des exports du catalogue.'}</p>
+        <p className="pp-note">{archive?'Anciens blocs américains, participations familiales et biens bruts déclarés au Brésil.':'Déclarations françaises et actions en direct. Chaque solde se lit à la date indiquée.'}</p>
         <Button variant="secondary" onClick={()=>{
           setArchive(!archive)
           category('')
