@@ -82,14 +82,13 @@ function Source({ data, old }) {
   )
 }
 export default function HouseholdApp() {
-  const [position, setPosition] = useState(false)
   const [params, setParams] = useSearchParams()
   const item =
     entries.find((x) => x.id === params.get('sujet') || x.code === params.get('sujet')) ??
     (HOUSEHOLD_DESIGNS.some((d) => d.id === params.get('design'))
       ? catalog[0]
       : catalog.find((x) => x.code === 'N01'))
-  const [income, setIncome] = useState(false)
+  const income = params.get('mode') === 'revenu'
   const [saved, setSaved] = useState(read)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('')
@@ -187,7 +186,7 @@ export default function HouseholdApp() {
             : saved?.[x.id]?.published)),
   )
   function select(value) {
-    navigate({ debut: null, fin: null, sujet: value })
+    navigate({ debut: null, fin: null, mode: null, sujet: value })
   }
   async function copy() {
     if (locked) return
@@ -269,11 +268,11 @@ export default function HouseholdApp() {
       setError('Import impossible. Vérifiez le sujet et le format du fichier JSON.')
     }
   }
-  if (position) {
+  if (params.get('mode') === 'position') {
     return (
       <div className="hh-scope">
         <PageHeader title="Où te situes-tu ?" subtitle="La France en chiffres" />
-        <Button variant="secondary" onClick={() => setPosition(false)}>Retour aux sujets</Button>
+        <Button variant="secondary" onClick={() => navigate({ mode: null })}>Retour aux sujets</Button>
         <Position />
       </div>
     )
@@ -285,11 +284,11 @@ export default function HouseholdApp() {
         title="La France en chiffres"
         subtitle="Choisissez un sujet pour préparer votre publication."
       />
-      <Button variant="secondary" onClick={() => setPosition(true)}>
+      <Button variant="secondary" onClick={() => navigate({ mode: 'position' })}>
         Où te situes-tu ?
       </Button>
       {code === 'P64' && (
-        <Button variant="secondary" onClick={() => setIncome(!income)}>
+        <Button variant="secondary" onClick={() => navigate({ mode: income ? null : 'revenu' })}>
           {income ? 'Revenir à la simulation classique' : 'Calculer par objectif'}
         </Button>
       )}
