@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "org": "HCSF",
+    "url": "https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers",
+    "period": "17/09/2026",
+    "published": "27/09/2024",
+    "scope": "Octroi de crédits immobiliers en France, plafonds généraux",
+    "value": "35 % • 25 ans",
+    "version": 1,
+    "method": "Extraction HTML, empreinte SHA-256 du passage normalisé",
+    "sha256": "f441e2841517bb18797b1e46bbff84ce1c0f32c5758c86dae0acc6384190af78",
+    "collected": "2026-12-20"
+  },
+  "rate": {
+    "org": "Banque de France",
+    "url": "https://www.banque-france.fr/fr/statistiques/credit/credits-aux-particuliers-2026-10",
+    "period": "2026-10",
+    "published": "7 Décembre 2026",
+    "scope": "Taux des crédits nouveaux à l’habitat hors renégociations, France, toutes durées, hors frais et assurance (provisoire)",
+    "value": "3,37 %",
+    "version": 1,
+    "method": "Extraction HTML, empreinte SHA-256 du passage normalisé",
+    "sha256": "b4b64556d516694ef607dc542c1e244c973f54bf8c9a494334c7d911680d6692",
+    "collected": "2026-12-20"
+  },
+  "warning": false
+}

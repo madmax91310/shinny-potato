@@ -1,0 +1,96 @@
+.inc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1160px;
+  margin: 18px auto;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.inc-grid section {
+  padding: clamp(14px, 2vw, 28px);
+  background: white;
+  color: #163b35;
+  border: 1px solid #d5e3dd;
+  border-radius: 20px;
+  min-width: 0;
+}
+.inc-grid h2 {
+  font-size: 1.5rem;
+  font-weight: 750;
+}
+.inc-grid h3,
+.inc-grid summary {
+  font-weight: 650;
+  margin-top: 16px;
+}
+.inc-grid summary {
+  cursor: pointer;
+}
+.inc-grid img {
+  width: 100%;
+  border-radius: 12px;
+}
+.inc-grid p,
+.inc-grid label {
+  display: block;
+  margin: 14px 0;
+}
+.inc-grid label {
+  font-size: 14px;
+  font-weight: 600;
+  align-content: end;
+}
+.inc-grid input,
+.inc-grid select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #96afa7;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 5px;
+  background: white;
+  color: #123e35;
+}
+.inc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 0 12px;
+}
+.inc-grid .workspace-button {
+  margin: 4px 6px 6px 0;
+}
+.inc-result {
+  background: #e2f5eb;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 14px;
+}
+.inc-result strong {
+  display: block;
+  font-size: 1.6rem;
+}
+.inc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #dae7df;
+}
+.inc-list {
+  max-height: 300px;
+  overflow: auto;
+}
+.inc-tweet {
+  white-space: pre-wrap;
+}
+.inc-grid p a {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .inc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
