@@ -1,7 +1,6 @@
 import {fingerprint,promote} from './lib/index-promotion.mjs'
 
 
-import {isDeepStrictEqual} from 'node:util'
 import {dwsEqualWeight} from './lib/dws-equal-weight.mjs'
 import {producerContract} from './producer-result-contract.mjs'
 // Compact derived data. Full portfolios stay in the canonical holdings register.
@@ -12,7 +11,7 @@ const inputs = readdirSync(data).filter(name => name.endsWith('.json') && name !
   .map(name => new URL(name,data))
 inputs.push(...['index-company-sources','dca-complete-holdings-sources','index-legacy-books'].map(name=>new URL(name+'.json',import.meta.url)))
 const initial = fingerprint(inputs)
-const {checkBook,selectBook,snapshotMethod} = await import('./lib/index-book.mjs')
+const {checkBook,selectBook,snapshotMethod,sameDateDecision} = await import('./lib/index-book.mjs')
 const {recoverBooks} = await import('./lib/recover-index-books.mjs')
 const { SHEETS } = await import('../src/data/index-factsheets.js')
 const { INSTRUMENT_FACTS_BY_ISIN } = await import('../src/data/instrument-facts.js')
@@ -161,11 +160,11 @@ for (const [id, candidate] of Object.entries(output)) {
   const previous = officialSpCompositions.has(id) && saved?.approximation ? undefined : saved
   if (candidate.retained && candidate.allocationProof?.matchedBookSha256) continue
   if (candidate.sourceIsin && previous?.sourceIsin === candidate.sourceIsin && candidate.asOf === previous.asOf) {
-    const economic = row => [row.top,row.identifiedWeight,row.visualFacts.countries,row.visualFacts.sectors]
-    if (!isDeepStrictEqual(economic(candidate),economic(previous))) {
+    const decision = sameDateDecision(candidate, previous)
+    if (decision === 'conflict') {
       candidate.available = false
       candidate.reason = 'Conflit de composition à date égale'
-    } else {
+    } else if (decision === 'retained') {
       output[id] = {...previous, retained:true}
       continue
     }

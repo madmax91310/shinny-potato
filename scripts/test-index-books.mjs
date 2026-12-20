@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {mkdtempSync,writeFileSync,readFileSync,rmSync,readdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {pathToFileURL} from 'node:url'
-import {checkBook,recoveryDates,selectBook,snapshotMethod,validDate} from './lib/index-book.mjs'
+import {checkBook,recoveryDates,selectBook,snapshotMethod,validDate,sameDateDecision} from './lib/index-book.mjs'
 import {promote,fingerprint} from './lib/index-promotion.mjs'
 import {retainQualifiedComposition} from '../src/data/index-concentration-core.js'
 import {indexQualificationReport} from './index-qualification-report.mjs'
@@ -87,3 +87,13 @@ for (const id of Object.keys(legacy)) {
   assert.throws(() => checkBook(altered,id,share))
   assert.throws(() => checkBook({...current,sha256:'0'.repeat(64)},id,share))
 }
+
+const checkedAt = '2026-12-19T13:42:26Z'
+const confirmed = {...previous, checkedAt, allocationSourceUrl:proof.sourceUrl, allocationSha256:proof.sha256,
+  refresh:{status:'validated',asOf:prior,checkedAt,lastSuccessAt:checkedAt}}
+assert.equal(sameDateDecision(confirmed, previous), 'confirmed')
+for (const change of [{status:'failed'}, {lastSuccessAt:prior}, {checkedAt:prior}, {asOf:d}])
+  assert.equal(sameDateDecision({...confirmed,refresh:{...confirmed.refresh,...change}},previous),'retained')
+assert.equal(sameDateDecision(confirmed,confirmed),'retained')
+assert.equal(sameDateDecision({...confirmed,allocationSha256:null},previous),'retained')
+assert.equal(sameDateDecision({...confirmed,visualFacts:{...confirmed.visualFacts,countries:[['Canada',10]]}},previous),'conflict')

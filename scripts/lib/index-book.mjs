@@ -80,3 +80,16 @@ export function selectBook(book,fund,previous,recovered) {
   }
   return book
 }
+
+// Called only for the same share and asOf. A new check of an unchanged
+// physical portfolio may renew its evidence, never its financial date.
+export function sameDateDecision(candidate, previous) {
+  const economic = row => [row.top, row.identifiedWeight, row.visualFacts.countries, row.visualFacts.sectors]
+  if (!isDeepStrictEqual(economic(candidate), economic(previous))) return 'conflict'
+  const {refresh, checkedAt, asOf} = candidate
+  if (refresh?.status === 'validated' && refresh.asOf === asOf &&
+      refresh.lastSuccessAt === checkedAt && refresh.checkedAt === checkedAt &&
+      Date.parse(checkedAt) > Date.parse(previous.checkedAt) &&
+      candidate.allocationSourceUrl && sha(candidate.allocationSha256)) return 'confirmed'
+  return 'retained'
+}
