@@ -1,3 +1,4 @@
+import { renderPresentationImage } from '../src/pages/presentation-shared/imageExport.js'
 import assert from 'node:assert/strict'
 import { HOME_TOOLS, WEEKLY_ORDER } from '../src/tools.js'
 import { CLOSED_INSURANCE, INSURANCE, ARCHIVED_INSURANCE } from '../src/data/insurance.js'
@@ -53,7 +54,7 @@ assert(!buildTweet(missingGuarantee).includes('à vérifier') && guaranteeLines(
 // Final tweets state established facts only: no 'à confirmer' / 'à vérifier' / 'non chiffré' reserve.
 for (const record of [...INSURANCE, ...ARCHIVED_INSURANCE]) assert(!/à confirmer|à vérifier|pas chiffrée|indisponible/.test(buildTweet(record)), `${record.id}: reserve wording in tweet`)
 const zen=CLOSED_INSURANCE.find(row => row.id === 'linxea-zen')
-const fixture = buildTweet({...zen, id:'test-operations'})
+const fixture = buildTweet({...INSURANCE.find(row => row.id === 'linxea-spirit-2'), euroFunds:zen.euroFunds})
 assert(fixture.includes('2 % de pénalité') && fixture.includes('rachat total'))
 assert(searchData(zen.name, 'insurance').some(row => row.id === 'insurance:linxea-zen' && row.name.includes('fermé')))
 
@@ -104,6 +105,15 @@ const rendement=ARCHIVED_INSURANCE.find(r=>r.id==='linxea-avenir-2').euroFunds.f
 assert(fundCeiling(rendement).includes('au moins 30 % en unités de compte'))
 
 assert(!INSURANCE.some(row => row.id === 'linxea-zen'))
-for (const render of [buildTweet, presentationImageModel, presentationCardModel, presentationReliefModel]) {
-  assert.throws(() => render({ ...zen }, 'insurance'), /souscription/)
+for (const record of [
+  {...zen},
+  {...zen, id:undefined, sourceUrl:undefined, name:' LINXEA  Zen '},
+  {...zen, id:'legacy', name:'Ancien libellé', sourceUrl:zen.sourceUrl+'?archive=1'},
+]) {
+  for (const kind of ['insurance', undefined]) {
+    for (const render of [buildTweet, presentationImageModel, presentationCardModel, presentationReliefModel]) {
+      assert.throws(() => render(record, kind), /souscription/)
+    }
+    await assert.rejects(renderPresentationImage(record, kind), /souscription/)
+  }
 }

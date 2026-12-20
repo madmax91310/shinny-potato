@@ -15,7 +15,7 @@ const split = (rows, limit = 3) => {
   return result
 }
 export function presentationImageModel(record, kind) {
-  if (kind === 'insurance') requireOpenSubscription(record)
+  requireOpenSubscription(record)
   if (kind === 'actor') return { title: record.name, subtitle: familyLabel(record.family), kind, sections: [],
     footer: 'Capital et revenus non garantis. Liquidité limitée.',
     sources: `Sources officielles : ${sourceHosts(record.sources.map(row => row.url))}. Vérifié manuellement le ${dateLabel(record.checkedAt)}.` }

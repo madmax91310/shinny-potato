@@ -124,8 +124,8 @@ function fittedText(ctx,value,x,y,width,size,min,color,weight=400,family=SANS,ma
   return text(ctx,value,x,y,width,size,color,weight,family)
 }
 export async function renderPresentationImage(record,kind) {
-  await document.fonts.ready
   const model=presentationReliefModel(record,kind),files=brandAssets[record.id]
+  await document.fonts.ready
   if(!files)throw new Error('Logo de ce placement non référencé.')
   if(kind === 'scpi') return renderScpiImage(model, files)
   const [logos,backdrop]=await Promise.all([Promise.all(files.map(loadLogo)),loadBackdrop(kind==='actor' ? (['immobilier','vignobles'].includes(record.family)?'scpi':'insurance') : kind)])
