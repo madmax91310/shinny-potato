@@ -1,0 +1,919 @@
+{
+  "run": "2026-12-15",
+  "guides": {
+    "premier-achat": {
+      "hash": "afada8b8436efd2a7bbddaf97d4eeedeeb105225055df4428c6a65ad2f8b33b2",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "11",
+        "20",
+        "30",
+        "60",
+        "62"
+      ],
+      "title": "Choisir son premier ETF, du projet au premier ordre"
+    },
+    "fiche": {
+      "hash": "c0721af607576253405400f26ec2bb34cecaf73ba6bb8a5439a4d5d8b90b0288",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "20",
+        "22",
+        "60",
+        "62"
+      ],
+      "title": "Lire la fiche d’un ETF en cinq minutes"
+    },
+    "fraction": {
+      "hash": "3228c22f61ab07cf2bff0283766db6b06c73be825510ab91e6c5351931daab8e",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "36",
+        "11"
+      ],
+      "title": "Que deviennent les euros non investis ?"
+    },
+    "replication": {
+      "hash": "aa32c6ccc940de66c2131590af4509e59b0a36f522f0aae19172262c121d96f0",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-03",
+      "terPct": 0.2,
+      "sources": [
+        "9",
+        "30",
+        "48",
+        "40",
+        "41",
+        "61"
+      ],
+      "title": "Réplication physique ou synthétique, que détient ton ETF ?"
+    },
+    "couts": {
+      "hash": "fc20ec715d01e76a0b788fcd150f22419b94b955e2e383f6c14463fed8d3fa08",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "22",
+        "9",
+        "11"
+      ],
+      "title": "Les frais d’un ETF au-delà du taux affiché"
+    },
+    "hors-usa": {
+      "hash": "fd4786906ae0c9e14a0e4f3e54e165137aff82244f4e3dc7a19513cc37aa0b79",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "31"
+      ],
+      "title": "Réduire le poids des États-Unis dans un portefeuille MSCI World"
+    },
+    "acc-dist": {
+      "hash": "52b98d8baa8ce660c9d1dbc48c84bdd7dbe42266a8473563c01c71a0d3585f25",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "17"
+      ],
+      "title": "ETF capitalisant ou distribuant, où vont les dividendes ?"
+    },
+    "limite": {
+      "hash": "26488781474ce790e43d48272f2a04d54f22b3145b6f29bb38df0a905145eb65",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "11",
+        "33"
+      ],
+      "title": "Quel prix maximum accepter ?"
+    },
+    "dic": {
+      "hash": "16f6f91f2ae436fcc8a66eaf07fade2814d0313063898f8eccff1004a1809994",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "20",
+        "9",
+        "60",
+        "62"
+      ],
+      "title": "Que signifie un risque de 4 sur 7 ?"
+    },
+    "completer-world": {
+      "hash": "0348f8e078a042df07f01a31646961c9ae34867a68539d77207865ea4dbeeadd",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "31",
+        "48",
+        "8"
+      ],
+      "title": "Diversifier un MSCI World selon ce qui manque au portefeuille"
+    },
+    "moyenne": {
+      "hash": "2b17f19118b8f826ac4c02904876007674d34404dc7cc64c2aa33165e028d001",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "36"
+      ],
+      "title": "Pourquoi ton prix moyen n’est-il pas 75 € ?"
+    },
+    "prime": {
+      "hash": "9fbc06d7b6dba1e40078a8870fca4e1965ddefb121e2c11ecb46a5a6cba4a087",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "22",
+        "9"
+      ],
+      "title": "Payer au-dessus de la valeur du fonds ?"
+    },
+    "obligations-duration": {
+      "hash": "da098560683a9d55a172157352b0d639e7d412b5f99eced86da9c00a1c2aa1a1",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "8",
+        "9"
+      ],
+      "title": "ETF obligataires et hausse des taux, comprendre la duration"
+    },
+    "file": {
+      "hash": "f6ed022cdbd0c9e065b6d825d379e371d33cdc26d68c6f3ec01d901f9fb93f34",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "11"
+      ],
+      "title": "Pourquoi mon ordre attend-il ?"
+    },
+    "facteurs": {
+      "hash": "ccf0c384a8c9f7b57716a17501c2dc7f07a2b4cd667cfa4a6d431b56bc992240",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "4"
+      ],
+      "title": "ETF factoriels, comprendre Value, Quality, Momentum et Minimum Volatility"
+    },
+    "revenus": {
+      "hash": "2b4202e2b384ff1409a960a83d9b7aff5654245383d4a508e88aaad52b980598",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "17",
+        "22"
+      ],
+      "title": "Combien de parts pour financer un retrait ?"
+    },
+    "change": {
+      "hash": "83dfeafbc6f7f1c1c2891b86fd7d4c3061b8fc66ee43fc992d28edf6a20b4d95",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "46",
+        "9"
+      ],
+      "title": "Que reste-t-il entre deux couvertures ?"
+    },
+    "validite": {
+      "hash": "5d409883e69b1919a5fa53e8b2a551ce69c224e4631097e19f8047606106f7b1",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "11",
+        "33"
+      ],
+      "title": "Quand mon ordre expire-t-il ?"
+    },
+    "creux": {
+      "hash": "5cff7b2a34c54debbabdadbbf7beb87dc686d8d585514f5223b6977030cc9295",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "9"
+      ],
+      "title": "Combien faut-il pour retrouver un sommet ?"
+    },
+    "pret": {
+      "hash": "4896313a30a96110b1855edaad51fcb16480e2e42d80ddfaccf96750194c7c5b",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "48"
+      ],
+      "title": "Qui paie pour emprunter les actions ?"
+    },
+    "comparer": {
+      "hash": "c5947dd582d5bb1c3dd3ad103b9c1d07c295567427ecb9c2ea1fb50b3e2a19e9",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "20",
+        "22",
+        "60",
+        "62"
+      ],
+      "title": "10 critères pour départager deux ETF sur le même indice"
+    },
+    "coupon": {
+      "hash": "da5afaa3a85a74f2ace9b203e2a83a03bfa4f38dc76871f234c062478f54b8d9",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "34",
+        "32"
+      ],
+      "title": "Un coupon de 5 % pour quel rendement ?"
+    },
+    "historique": {
+      "hash": "b77403acb1b8597822a4373e8476a0accbc0af3c13a7970b0cfc777d356e3c39",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "9"
+      ],
+      "title": "Quelle partie de la courbe était investissable ?"
+    },
+    "regularite": {
+      "hash": "8e6ca455db3194d919fb25a936a359069d7a553740f9655c53c5acc0c697493c",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "22"
+      ],
+      "title": "Le suivi est-il régulier ?"
+    },
+    "retraits": {
+      "hash": "6f3bf8a2eee090925d2d94e3ec479fe6512953015d1d4614a866a822c0c64361",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "37",
+        "47"
+      ],
+      "title": "Vendre des parts pendant une mauvaise année"
+    },
+    "equiponderation": {
+      "hash": "e3a397937d53a93c96ed70caaa8438983691ed8409620505ecee48b2d86293b9",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "3",
+        "63"
+      ],
+      "title": "S&P 500 classique ou équipondéré, le poids de chaque entreprise"
+    },
+    "seuil-frais": {
+      "hash": "59a660478e0410e1fbfe99e15f842ec2d9ba8ac1af4a82c98a0b1f2a4fcfb4d0",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "22"
+      ],
+      "title": "Regrouper deux ordres pour économiser 1 € ?"
+    },
+    "liquidation": {
+      "hash": "f39145884dc3b05b3110f4fb245fad2a1e6b6b12672994354b730758ff8d5a12",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "50",
+        "22"
+      ],
+      "title": "Attendre la liquidation ou vendre ?"
+    },
+    "levier": {
+      "hash": "ec97b5ffbcca996fac22fcb57a1091d57061db8221283bdcfa3fc9f74b0ed44b",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "26",
+        "9"
+      ],
+      "title": "Garder un levier pendant deux jours ?"
+    },
+    "monetaire": {
+      "hash": "06ebe50387fc7dff8f6e08caba338b80b4408bcdc41a237e19b17f413d4c33d1",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "5",
+        "18",
+        "22",
+        "9"
+      ],
+      "title": "ETF monétaires, de l’€STR au rendement de ton placement"
+    },
+    "collecte": {
+      "hash": "9fcb9fc9a53c2cca146ae765587dbd115b403c40c3a796e6bf9bb702563b67c1",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "54",
+        "22"
+      ],
+      "title": "L’encours a doublé, les épargnants aussi ?"
+    },
+    "defaut": {
+      "hash": "56200c4998c2b60cb39bf6b11471289329e0d6def5aae558fa21e8d5121df914",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "34",
+        "32"
+      ],
+      "title": "Combien coûte un défaut dans un indice ?"
+    },
+    "scenario": {
+      "hash": "325ae12a84c1fca32fc5c466a7f73a1917ba13dcbf43184b37e029d5d70b3b5d",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "20",
+        "18",
+        "60",
+        "62"
+      ],
+      "title": "Lire le scénario modéré du DIC"
+    },
+    "secteurs": {
+      "hash": "63fc4f7182665d87fa2cc2d433616616bfcb892a414911ee79d2c83739fce902",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "47"
+      ],
+      "title": "Un pari sectoriel caché dans ton salaire ?"
+    },
+    "reinvestir": {
+      "hash": "d87324d879ef6618c584475015085b6c20dc30177673cf942a8ca7091711a8d0",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "17",
+        "37"
+      ],
+      "title": "Que coûte un dividende oublié ?"
+    },
+    "creation": {
+      "hash": "c7eb49b84ef10c78e7f432f91d5d47e099898de10f8cb7229aa36a32a366c3dc",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "22"
+      ],
+      "title": "Qui fournit les parts supplémentaires ?"
+    },
+    "roulement": {
+      "hash": "7b00ac4de8f6589f08da1ec66cc75105acec5f900b62fe407c42260056733abe",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "32",
+        "34"
+      ],
+      "title": "Attendre cinq ans pour être remboursé ?"
+    },
+    "cumul": {
+      "hash": "bc83b0a29f6ed6a075145d2b8737ff2a87ae50535084a62b90e5452137c975c8",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "37"
+      ],
+      "title": "Additionner les retards annuels ?"
+    },
+    "vente": {
+      "hash": "82f0594b6935c406758d089bc19f8405cbe4454f48a817072d331a40b88afb97",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "22",
+        "11"
+      ],
+      "title": "Combien vendre pour récupérer une somme nette ?"
+    },
+    "flottant": {
+      "hash": "399e739ff3160ef17f5a89896c754406e9501f73a7ff71772fb2f4102d26a338",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "3",
+        "63"
+      ],
+      "title": "Pourquoi le géant pèse-t-il si peu ?"
+    },
+    "inverse": {
+      "hash": "ef42a370ef1228b4c02bca0edebdbe4e32f66f31414e339ffba9f817bda18c34",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "26"
+      ],
+      "title": "Combien de temps dure la protection ?"
+    },
+    "arbitrage": {
+      "hash": "1bf16344b3daa7c53249c8eb46336fd3a0992b23b128b5be26e672abaa277778",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "22"
+      ],
+      "title": "Changer de fonds pour économiser sur les frais ?"
+    },
+    "garantie": {
+      "hash": "3155e73fad58ec13d82eebf6ca088fff079754d6f564cb9ccad5f416fe4553c7",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "48"
+      ],
+      "title": "Une garantie de 105 % suffit-elle ?"
+    },
+    "poids": {
+      "hash": "bd72a40c2958bd38721136ba972dc9cf0d0d64bfae92f47f51b5530f0d03fb23",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "3",
+        "63"
+      ],
+      "title": "Une hausse de poids oblige-t-elle à acheter ?"
+    },
+    "rappel": {
+      "hash": "cd124b178e3aa1de8d2b349a4174eabe46b59adb31161f43895fbb9b62b20ae6",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "34"
+      ],
+      "title": "Et si l’emprunteur rembourse trop tôt ?"
+    },
+    "repartition": {
+      "hash": "1e801a9f9a3326cc235d9effae982d01f91ad6256d778bead356a3bad671e7e9",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "35",
+        "47"
+      ],
+      "title": "Rééquilibrer au moment d’un retrait"
+    },
+    "liquidative": {
+      "hash": "520276c1f3bc06248f2ae135c02cf57160f24f1525006de62bb29807cf46e247",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "54",
+        "22"
+      ],
+      "title": "Reconstituer la valeur d’une part"
+    },
+    "inflation": {
+      "hash": "6afb7925ab1ec4f0edb2cbf4b4e26e876e70fa143b2f6cb8d53935cf779097fb",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "34",
+        "37"
+      ],
+      "title": "Le gain permet-il encore le même achat ?"
+    },
+    "contribution": {
+      "hash": "96c2ad223323e2d983eed76db651f1044c80f084de4c56471392de52185fd918",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "30",
+        "3",
+        "63"
+      ],
+      "title": "Quelle action a vraiment porté la hausse ?"
+    },
+    "seuil": {
+      "hash": "306cf34ccff2313c6cfd5363a133bd87b11dcf560660adb19a5ebab762f9eddd",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "11",
+        "33"
+      ],
+      "title": "À quel prix sortir après une chute ?"
+    },
+    "zero": {
+      "hash": "05ffc4a6b3f4fd58180967e11ade0221186c3a0e14e00a2f6efa4263e11b4be0",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "34",
+        "8"
+      ],
+      "title": "Un fonds sans coupons peut-il rapporter ?"
+    },
+    "erreurs": {
+      "hash": "a38e853a5fa194776c88db2ae72fde56227151cd6bda9608c14e1180f86e95e7",
+      "checkedAt": "2026-12-15",
+      "expires": "2027-01-14",
+      "sources": [
+        "9",
+        "11",
+        "30",
+        "22",
+        "26",
+        "46"
+      ],
+      "title": "10 erreurs à éviter avec les ETF"
+    }
+  },
+  "proofs": {
+    "9": {
+      "url": "https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/placements-collectifs/trackers-etf",
+      "sha256": "c93e9cf0ee1b7e1a4350dc38a2e7c77fd068339f9786e8ee0c43d630695f840c",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Ce qu'il faut savoir sur les ETF",
+        "compte-titres ordinaire et/ou d'un PEA",
+        "réplication synthétique",
+        "contrat financier d'échange",
+        "frais de gestion qui sont déduits",
+        "risque de change : la variation",
+        "tracking error",
+        "frais de courtage"
+      ],
+      "passageHash": "671267fbf3b009299b219519ad1ec9e5d1e58289a893565147660bd77e0aad2e"
+    },
+    "11": {
+      "url": "https://www.amf-france.org/fr/espace-epargnants/comprendre-les-marches-financiers/les-ordres-de-bourse/choisir-et-passer-un-ordre-de-bourse-ce-quil-faut-savoir",
+      "sha256": "aa94009bc1cf64598e5ab4d0e3f0cb74be6f6700d7bc9978225736a49717c489",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Choisir et passer un ordre de bourse",
+        "priorité par le temps",
+        "priorité par le prix",
+        "L'ordre à cours limité",
+        "L'ordre à plage de déclenchement",
+        "Par défaut, la validité",
+        "ordre à seuil de déclenchement"
+      ],
+      "passageHash": "9387c9c58494f6d6ed5c5a313d42e2ac74db6d2a089e781f43fb3242b7a2f612"
+    },
+    "20": {
+      "url": "https://www.amf-france.org/fr/espace-epargnants/savoir-bien-investir/cadrer-son-projet/risques-et-rendements-des-placements/document-dinformations-cles-comprendre-linformation-sur-le-risque-du-placement",
+      "sha256": "8a3d15a9f5a93e811295ceb464946137ca86af80553590a5df7a9ce43574cab4",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Document d'informations clés",
+        "échelle allant de 1 à 7",
+        "le risque de marché et le risque de crédit",
+        "période de détention recommandée"
+      ],
+      "passageHash": "391512ea0ee4add54928483e64afed44e090cfc07e479eb5f0befce7a7e9a801",
+      "asOf": "2023-02-02",
+      "dateBasis": "Publication ou révision de la référence, hors date d’effet"
+    },
+    "30": {
+      "url": "https://www.msci.com/documents/10199/255599/msci-world-index.pdf",
+      "sha256": "6f05f2cdd5b5520c8564605fe50a308cbb057507a7154467c49615e98b0a5462",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "MSCI World Index captures large and mid-cap representation across",
+        "Developed Markets (DM) countries",
+        "free float-adjusted market capitalization",
+        "back-tested",
+        "MAXIMUM DRAWDOWN"
+      ],
+      "passageHash": "5b19ddf46795dd6d9b5b88667f72e9939cb1698dc26a50dd2710c6225202524b",
+      "asOf": "2026-11-30",
+      "dateBasis": "Méthode uniquement, aucun poids ou rendement repris"
+    },
+    "22": {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "sha256": "9b1cfaefc20ff02131217ce45f599e7989db5b278e70b4f744a9aef46dbbbaed",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Exchange-Traded Funds (ETFs)",
+        "Authorized Participants can arbitrage",
+        "Bid-ask spread. ETFs",
+        "creation units",
+        "premiums and discounts",
+        "fees and expenses"
+      ],
+      "passageHash": "5c2b1d6d796f76098ceae55f4b3871e368a16eac4bc225967b0ba7a61e31bfc2"
+    },
+    "60": {
+      "url": "https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/key-information-documents-packaged-retail-and-insurance-based-investment-products-priips_en",
+      "sha256": "b592f2e9529876dbd3c78b20568f320e9b3f20894d9be3b901bb4b6b160bc2f1",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "In order to tackle these shortcomings",
+        "KIDs should include the following information"
+      ],
+      "passageHash": "268dc69b5aae619566fa1a5afbd37ea7a6c4101eb6323a4762088ccb7417c845"
+    },
+    "62": {
+      "url": "https://finance.ec.europa.eu/regulation-and-supervision/financial-services-legislation/implementing-and-delegated-acts/packaged-retail-and-insurance-based-investment-products-regulation_en",
+      "sha256": "a6598c8005426f5650d0b7ac9b41ab9e8ce07c4a291f18b6b3890a7be54ef585",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Latest 24 June 2022 Publication in the Official Journal",
+        "2022/975",
+        "2017/653",
+        "2021/2268",
+        "date of application of that Regulation"
+      ],
+      "passageHash": "6141a77ca99486f41bdb331cfa4404329d5936788b68f3cb1b84fccb58bff0a7",
+      "asOf": "2022-06-24",
+      "dateBasis": "Publication ou révision de la référence, hors date d’effet"
+    },
+    "36": {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging",
+      "sha256": "f8053e36f78f45432893132b909917a80f1b706b2f5c4faba42f614054e566b5",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Dollar Cost Averaging",
+        "at regular intervals, regardless of the ups and downs"
+      ],
+      "passageHash": "d85b0166567047026d8dea76e0506041c8a93d67954863576d71500f458eef92"
+    },
+    "48": {
+      "url": "https://www.ishares.com/uk/individual/en/products/296576/ishares-msci-world-small-cap-ucits-etf",
+      "sha256": "28a892cb83454bab625f327a42e92e278d595002c8a3b3bb3db495012ebee202",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "iShares MSCI World Small Cap UCITS ETF",
+        "small capitalisation companies",
+        "value of collateral held has fallen",
+        "Borrower will give",
+        "fee provides additional income"
+      ],
+      "passageHash": "86de736a404394c058565494e8766563e9d9889142b5b9bba72f6ebe2c1017e2"
+    },
+    "40": {
+      "url": "https://www.blackrock.com/fr/particuliers/literature/fact-sheet/wpea-ishares-msci-world-swap-pea-ucits-etf-fund-fact-sheet-fr-fr.pdf",
+      "sha256": "4b71a26e3706140fe9ed508d011b10de58a681bc12110873957cff529d2ae487",
+      "checkedAt": "2026-12-15",
+      "isin": "IE0002XZSHO1",
+      "name": "iShares MSCI World Swap PEA UCITS ETF",
+      "currency": "EUR",
+      "income": "Acc",
+      "pea": true,
+      "replication": "Swap",
+      "terPct": 0.2,
+      "unit": "%",
+      "asOf": "2026-12-04",
+      "dateBasis": "statistiques de la part"
+    },
+    "41": {
+      "url": "https://www.blackrock.com/fr/particuliers/products/335178/ishares-msci-world-swap-pea-ucits-etf",
+      "sha256": "6ffd705c1bf82bef4a162ecede4e7c3acd89e7cb5dd5dc98d883d2a8e458cfea",
+      "checkedAt": "2026-12-15",
+      "isin": "IE0002XZSHO1",
+      "name": "iShares MSCI World Swap PEA UCITS ETF",
+      "currency": "EUR",
+      "income": "Acc",
+      "pea": true,
+      "replication": "Swap",
+      "terPct": 0.2,
+      "unit": "%",
+      "asOf": "2026-12-14",
+      "dateBasis": "VL de la page, hors date du TER"
+    },
+    "61": {
+      "url": "https://www.service-public.fr/particuliers/vosdroits/F2385",
+      "sha256": "99f74320e1fcb6da2d5c3d3896ed949665fdd30e9ffcfdc47dbe678812e4114e",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Plan d'épargne en actions (PEA)",
+        "Actions de fonds communs de placement",
+        "Parts ou actions d'organismes de placements collectifs"
+      ],
+      "passageHash": "a1fe00e309034efb320c623d2c66a11049107eec245e7f5254b7c1a53206ccbc",
+      "asOf": "2026-05-22",
+      "dateBasis": "Publication ou révision de la référence, hors date d’effet"
+    },
+    "31": {
+      "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-usd-net.pdf",
+      "sha256": "e8947542f18a2a6484df9c09bf69f5334fbf0b44175fb942bb4039fa87d9422f",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "MSCI Emerging Markets Index captures large and mid cap representation across",
+        "Emerging Markets (EM) countries"
+      ],
+      "passageHash": "c1078de815cddd6be4749b3e0840b1395493827e473b16a3346fe5df8c0b1a0c",
+      "asOf": "2026-11-30",
+      "dateBasis": "Méthode uniquement, aucun poids ou rendement repris"
+    },
+    "17": {
+      "url": "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/mutual-funds/year-end-distribution-Q-A.pdf#page=7",
+      "sha256": "fc601452dae95330625573c8a8b1a983737c81ddebf0b239605a02df117b567a",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "MUTUAL FUND DISTRIBUTIONS",
+        "reduce the fund's net asset value",
+        "amount of the distribution on the ex-dividend date"
+      ],
+      "passageHash": "3076b86d1e60fb4ec62f5ceabe72e96f6abd67917dc433d85a27082ffe61783c"
+    },
+    "33": {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14",
+      "sha256": "e6b2aa3a5698990f082f6831affdac20248e44290bbc1f2c7ae7069215e334b6",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Understanding Order Types",
+        "stop-limit order",
+        "buy limit order",
+        "market order"
+      ],
+      "passageHash": "011cb28e623850f487556a885cb02717ab8b6b1840661e6ac62edb67cf133e65"
+    },
+    "8": {
+      "url": "https://syndication.finra.org/content/duration-what-interest-rate-hike-could-do-your-bond-portfolio",
+      "sha256": "6d37f8155b2834de62a359883dc660cce5a5e38acb172b36958b36ec37746a0e",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Duration—What an Interest Rate Hike",
+        "one percent change in interest rates",
+        "higher a bond's duration"
+      ],
+      "passageHash": "b69f7373ec18e95f6c35749c67d3c6cdef3f2a93d6491106ad781c518617fc44"
+    },
+    "4": {
+      "url": "https://www.msci.com/documents/1296102/1336482/Foundations_of_Factor_Investing.pdf#page=5",
+      "sha256": "46c744a5e0817cbe33c9ec33778e1ce641387fc3dd481f85b36afdf11e20a5a5",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Foundations of Factor Investing",
+        "Value, Low Size, Low Volatility, High Yield, Quality and Momentum",
+        "MSCI Quality",
+        "MSCI Momentum",
+        "Minimum Volatility"
+      ],
+      "passageHash": "47ad077dd40fc2950ed3fb0fd3ca1565bd7a003812b78509d1c3fd7bfd0d3e90"
+    },
+    "46": {
+      "url": "https://www.ishares.com/uk/individual/en/products/251891/ishares-msci-world-eur-hedged-ucits-etf",
+      "sha256": "a139afc0df98a7418c86ee1c9bd63f8879ab35bc13f50f87d5cea8ccb89a909a",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "iShares MSCI World EUR Hedged UCITS ETF",
+        "to Euro on a monthly basis"
+      ],
+      "passageHash": "00d42499a106316164687b4eed7a185b06409aee969c0fb19ca5cf70a1347053"
+    },
+    "34": {
+      "url": "https://www.finra.org/investors/investing/investment-products/bonds",
+      "sha256": "c3100ae7da840a052c4e363b279333975e6939430fd809b34e585e12eacc34e3",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Bonds",
+        "Default Risk",
+        "Yield to Maturity (YTM)",
+        "Inflation Risk",
+        "Callable bonds",
+        "Zero-Coupon Bond",
+        "face value"
+      ],
+      "passageHash": "81688dd72ac92a1d5bf06e2f4b63cb6942650a60724722eccec6e3d113bf24e2"
+    },
+    "32": {
+      "url": "https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products",
+      "sha256": "cb1969f8b6d9818cac845796f53044bd47c0e1a70676002a8c06b43aa7bb8c03",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Exchange-Traded Funds and Products",
+        "continuous exposure to bond investments",
+        "Bond funds"
+      ],
+      "passageHash": "0fa0e276655ccf8cc5ae7a752094016caca9130042fa2fd55777ff052143aa8a"
+    },
+    "37": {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest",
+      "sha256": "06e6a9bcc658eaa7d50ba65ac30e9eba1e3b1669d06e6bbd9758a116da0c9e72",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Interest paid on principal and on accumulated interest"
+      ],
+      "passageHash": "e2ee837c0f67a74eb30fc90867f7523117e844e4f839c432d14c0ecf7daa0880"
+    },
+    "47": {
+      "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "sha256": "2d2a8aa45ead422e3c5f4cc2332ebca0cf1832b975413d59c83177368e135fed",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "spreading money among different investments to reduce risk"
+      ],
+      "passageHash": "57f1cb94b8679a15e196af70db0ec1c7e384743dea5ce9edc79e3c6a9b6ee07a"
+    },
+    "3": {
+      "url": "https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=RSP",
+      "sha256": "8f055d68bffb36e3715252d2478213c6cab202393bc714a06643b18f72617cf0",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "RSP tracks the S&P 500 Equal Weight Index, which consists of the same companies within the market cap-weighted S&P 500 Index but equally weights them (each company has the same weight of 0.20%). The underlying index and fund rebalance quarterly and reconstitute yearly."
+      ],
+      "passageHash": "806fdd02caa81ae4fb7b212ca0c4661cb4e2ce159d90ccca5acbebdf54187f1c",
+      "dateBasis": "Méthode indicielle, aucun poids courant ou rendement de la part",
+      "issuerProduct": "US46137V3574"
+    },
+    "50": {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-fund-liquidation",
+      "sha256": "b7c4d20b526193453de5a326fe2b7715b7e5e6b3f655274d8ae2c3ecce268f3e",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Fund Liquidation",
+        "before the fund stops trading",
+        "proceeds will be distributed",
+        "may differ from"
+      ],
+      "passageHash": "14cae8aa8ebf3641ad66be0b366bdbbe4e68458840df00d61cdd54513cd563ad"
+    },
+    "26": {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+      "sha256": "1c2f0278b8aecfd119a46316583d18799ada3e837a4f2bbdac53f638ed587570",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Leveraged and Inverse ETFs",
+        "objectives on a daily basis",
+        "inverse",
+        "longer periods of time"
+      ],
+      "passageHash": "e7281b053c04a62b00ba9fb110de4bece4d5ba5627391beb989562759b14dc9b"
+    },
+    "5": {
+      "url": "https://webstat.banque-france.fr/fr/catalogue/estr/",
+      "sha256": "62fa4f1de2c1f0fa95e8809689fefd9a489a3be37b47cf389d4a21f3181aabaa",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Taux à court terme de la zone euro (€STR)"
+      ],
+      "passageHash": "4d8e7c1fc12943e551225a21f813ce598ea07a08fd9f8e73622fe5add0942cfd"
+    },
+    "18": {
+      "url": "https://www.ishares.com/gls-download/literature/kiid/eu-priips-ishares-overnight-rate-swap-ucits-etf-eur-acc-ie0005rkxdo7-en.pdf#page=1",
+      "sha256": "fe9eef67b17523692732593a206399800682472c6cbb835d4241087a9992bb03",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Key Information Document",
+        "Solactive €STR",
+        "unsecured overnight borrowing costs of banks",
+        "scenarios shown are illustrations",
+        "There is no minimum guaranteed return"
+      ],
+      "passageHash": "43bf0392bffd36986d0632a488e0ee2c87fb22854ad44f3071e5099f2178fd3a",
+      "asOf": "2026-11-25",
+      "dateBasis": "Méthode uniquement, aucun poids ou rendement repris"
+    },
+    "54": {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/net-asset-value",
+      "sha256": "b0122778709d1a28f7555d721f6363f609dc13c2dfabb28f516f94340de88c17",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Net Asset Value",
+        "total assets minus its total liabilities",
+        "shares that are outstanding"
+      ],
+      "passageHash": "9b960da1dfaaa74359dfacb29b4c867ac5492308155769b94a996a78ae3aa320"
+    },
+    "35": {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing",
+      "sha256": "46b4f9766d04728041429b5264df5e6bf4660198768e81b51a225373d28b28b0",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "Rebalancing brings a portfolio back to its original asset allocation mix"
+      ],
+      "passageHash": "dd7dd7610286449f657e5089f08417807f9e1277bae85974752480f704837f53"
+    },
+    "63": {
+      "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy",
+      "sha256": "d71a6ccc0d6bd42efd3c999be16954051f691c40eeefe7c997b70c84c190bfc0",
+      "checkedAt": "2026-12-15",
+      "claims": [
+        "About this Benchmark The S&P 500 ® Index is designed to measure the performance of the large-cap segment of the US equity market. It is float-adjusted market capitalization weighted."
+      ],
+      "passageHash": "37a75383472beb4de00a779e2c12dffaee9a54f5581df72e2c27cc4d2dae673e",
+      "dateBasis": "Méthode indicielle, aucun poids courant ou rendement de la part",
+      "issuerProduct": "US78462F1030"
+    }
+  },
+  "issues": {}
+}

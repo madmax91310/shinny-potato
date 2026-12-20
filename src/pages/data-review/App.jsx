@@ -1,7 +1,7 @@
 import ReviewBoundary from './ReviewBoundary.jsx'
 import { groupReviews, reviewAction } from './groups.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import PageHeader from '../../design-system/PageHeader'
 import MaintenanceLinks from '../../design-system/MaintenanceLinks'
@@ -12,6 +12,7 @@ import { buildReview, parisToday, REVIEW_CADENCES, reviewCalendar, summarizeCade
 import { describeEvidenceDate } from '../data-search/lib.js'
 import './data-review.css'
 
+const GuideMonitor = lazy(()=>import('./GuideMonitor.jsx'))
 const LABELS = { expired: 'Offre expirée', 'future-date': 'Date à examiner', reserve: 'Réserve ouverte', stale: 'À revoir / en retard', current: 'Contrôle à jour', undated: 'Contrôle non daté', ending: 'Échéance proche', soon: 'Revue prochaine', scheduled: 'Échéance à venir' }
 const ACTIONABLE = ['expired', 'future-date', 'reserve', 'stale', 'undated']
 const VIEWS = { action: 'À traiter', calendar: 'Calendrier des vérifications', soon: 'Dans les 30 prochains jours', deadlines: 'Échéances des offres', reserve: 'Réserves', dates: 'Contrôles des sources', all: 'Tout afficher' }
@@ -57,6 +58,7 @@ export default function DataReview() {
   return <div className="data-review">
     <PageHeader title="Données à revoir" subtitle="Incidents, données manquantes, qualifications et échéances : leurs impacts et leurs preuves au même endroit." />
     <p className="dr-note">État au {dateLabel(today)} · Les échéances sont calculées par type de données. Les incidents, les contrats d’usage et les preuves historiques ont des compteurs distincts.</p>
+    <ReviewBoundary name="Guides ETF"><Suspense><GuideMonitor today={today}/></Suspense></ReviewBoundary>
     <ReviewBoundary name="Supervision"><AutomationFailures review={report} /></ReviewBoundary>
     <ReviewBoundary name="Inventaire"><DataAutomationInventory /></ReviewBoundary>
     <ReviewBoundary name="Rapprochements financiers"><FinancialReconciliation /></ReviewBoundary>

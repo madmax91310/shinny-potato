@@ -142,6 +142,22 @@ def validate_composition(facts, config, now):
 
 def collect_one(config, now, fetch=download, *, previous=None):
     result = _collect_one(config, now, fetch)
+    # A quarterly PDF can age before the following edition. Retain the failed
+    # primary control even if the exact Nasdaq series independently qualifies.
+    if config['id'] == 'nasdaq-pea' and fetch is download and previous:
+        for error in result['errors']:
+            if error['field'] == 'returns' and 'stale: asOf=' in error['reason']:
+                from guide_index_returns import xndx
+                try:
+                    candidate = xndx(config, now)
+                    old = previous['returns']
+                    if (old['currency'], old['variant']) != ('USD','TOTAL') or not old['values'] or any(
+                            dict(candidate['values']).get(year) != value for year,value in old['values']):
+                        raise ValueError('XNDX historical values disagree')
+                    result['returns'] = candidate
+                    error['qualifiedAlternativeAvailable'] = True
+                except Exception as cause:
+                    error['reason'] += '; XNDX FRED: ' + str(cause)
     if 'facts' in result:
         try:
             validate_composition(result['facts'], config, now)

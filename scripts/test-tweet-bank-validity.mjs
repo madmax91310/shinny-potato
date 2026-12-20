@@ -17,7 +17,14 @@ assert.ok(guides.length >= 3, 'des guides citent des parts du registre')
 for (const tweet of guides) {
   const policy = reviewPolicy(tweet)
   assert.ok(policy.checkedAt <= policy.reviewedAt && policy.checkedAt <= policy.evidence, `${tweet.id} : preuve et revue bornent toutes deux la validité`)
-  const fresh = contentValidity(tweet, undefined, policy.checkedAt)
+  const controlDay = tweet.id === 'etf-guide:replication'
+    ? [policy.checkedAt, ...tweet.dataContract.fields.map(f => f.checkedAt)].sort().at(-1)
+    : policy.checkedAt
+  const fresh = contentValidity(tweet, undefined, controlDay)
+  if (tweet.id === 'etf-guide:replication' && controlDay > policy.reviewedAt && (Date.parse(controlDay) - Date.parse(policy.reviewedAt)) / 86400000 > policy.maxAge) {
+    assert.equal(fresh.ready, false, 'une collecte tardive ne renouvelle pas la revue éditoriale')
+    continue
+  }
   assert.equal(fresh.ready, true, `${tweet.id} : prêt le jour du contrôle`)
   assert.match(fresh.label, /données contrôlées le/)
   const stale = new Date(Date.parse(policy.checkedAt) + (policy.maxAge + 1) * 86400000).toISOString().slice(0, 10)
@@ -52,6 +59,11 @@ console.log(`${guides.length} product guides bounded by registry control dates; 
 for (const tweet of TWEETS.filter(tweet => tweet.category === 'Guide ETF' && reviewPolicy(tweet).kind !== 'general')) {
   const today = '2030-01-10'
   const draft = { text: tweet.text, asOf: today, checkedAt: today, verifiedText: tweet.text, verifiedAsOf: today }
+  if (tweet.id === 'etf-guide:replication') {
+    assert.equal(contentValidity(tweet, draft, today).ready, false, 'une validation manuelle ne renouvelle pas la preuve émetteur')
+    assert.throws(() => renderBankCopy(tweet, draft, today))
+    continue
+  }
   if ([49, 50].includes(tweet.id)) {
     assert.equal(contentValidity(tweet, draft, today).ready, false)
     assert.throws(() => renderBankCopy(tweet, draft, today))

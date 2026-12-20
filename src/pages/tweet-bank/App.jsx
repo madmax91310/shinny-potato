@@ -2,7 +2,7 @@ import { publicationDates } from './x-history.js'
 
 import { enrichBank } from './history.js'
 import { contentValidity, bankToday } from './validity.js'
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { TWEETS as ARCHIVED_TWEETS, CATEGORIES, COOLDOWN_DAYS } from './data'
 import { selectBank, publicationBadge, todayStr, isInCooldown } from './lib'
@@ -21,7 +21,8 @@ const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
 const ARCHIVES = ARCHIVED_TWEETS.map(curateTweet)
 
-import Profile from './Profile.jsx'
+const Profile = lazy(() => import('./Profile.jsx'))
+const Thursday = lazy(() => import('./Thursday.jsx'))
 
 export default function App() {
   const [profile,change]=useState(null)
@@ -33,6 +34,14 @@ function Bank({profile,change}) {
   const requestedCategory = searchParams.get('category')
   const [today, setToday] = useState(bankToday)
   useEffect(() => { const timer = setInterval(() => setToday(bankToday()), 60_000); return () => clearInterval(timer) }, [])
+  const latest = useRef()
+  const [bank, setBank] = useState()
+  useEffect(() => {
+    let active = true
+    import('./guideChecks.js').then(({checkedBank}) => checkedBank(ARCHIVES,today,latest.current))
+      .then(result => {if (active) {latest.current = result; setBank(result)}})
+    return () => {active = false}
+  }, [today])
   const [overrides, setLastPub, datesError] = useBankRecord(LAST_PUBLICATION_KEY,profile?.value.dates)
   const [drafts, setDrafts, draftsError] = useBankRecord(DRAFTS_KEY,profile?.value.drafts)
   function changeDraft(id, value) { setDrafts(previous => { const next = { ...previous }; if (value) next[id] = value; else delete next[id]; return next }) }
@@ -52,7 +61,7 @@ function Bank({profile,change}) {
     return ()=>{active=false}
   },[profile,items,drafts,overrides,reserve])
   const [savedFilters,saveFilters] = useState(null)
-  const initial = useMemo(() => [...ARCHIVES, ...Object.values(drafts).filter(d => d.question).map(d => d.question)], [drafts])
+  const initial = useMemo(() => [...(bank?.rows ?? ARCHIVES), ...Object.values(drafts).filter(d => d.question).map(d => d.question)], [bank,drafts])
 
   const [randomId, setRandomId] = useState(null)
   const [filters, setFilters] = useState({
@@ -80,7 +89,7 @@ function Bank({profile,change}) {
   const groupDates = useMemo(() => Object.fromEntries(groups.map(t => [t.id,t.latestPublication])), [groups])
   const sunday = filters.category === 'Question dimanche'
   const list = useMemo(() => selectBank(groups, drafts, filters, today), [groups, drafts, filters, today])
-  const displayedList = randomId ? list.filter(t => t.id === randomId) : list
+  const displayedList = !bank ? list.filter(t=>!String(t.id).startsWith('etf-guide:')) : randomId ? list.filter(t => t.id === randomId) : list
   const available = groups.filter(g => !isInCooldown(g.latestPublication,today) && g.variants.some(v => v.copyReady)).length
 
   function markToday(id) {
@@ -108,7 +117,7 @@ function Bank({profile,change}) {
         subtitle={review ? "Archives privées · sur cet appareil uniquement" : `${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
       />
 
-      <Profile profile={profile} change={change} status={status}/>
+      <Suspense><Profile profile={profile} change={change} status={status}/></Suspense>
       {profile && <Suspense fallback={<p>Ouverture des archives…</p>}>
         <PrivateReview profile={profile} items={items} archives={initial} reserve={reserve} active={review} toggle={toggle}
           status={status} dates={{...overrides,...lastPub}} drafts={drafts} changeDraft={changeDraft}
@@ -125,6 +134,8 @@ function Bank({profile,change}) {
         <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
+      {filters.category === 'Guide ETF' && <Suspense><Thursday bank={bank} today={today} drafts={drafts} dates={lastPub}
+        choose={search=>set({search,view:'bank',origin:'initial',archiveView:'',age:'',subtopic:'',favorite:false,first:false,best:false,once:false,period:'',outside:false,month:null,format:null,state:'',topic:'',theme:null,unpublished:false,hideCooldown:false})}/></Suspense>}
       {!sunday && <section className="tb-cloud" aria-label="Mes tweets">
         <div>
           <h2>Mes tweets · espace privé</h2>

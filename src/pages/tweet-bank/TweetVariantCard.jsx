@@ -104,7 +104,20 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
   const updateDraft = patch => onDraftChange(tweet.id, { ...draft, first:false, text, ...patch, checkedAt: null, verifiedText: null, verifiedAsOf: null })
 
   async function handleCopy(publish = false, hook) {
-    const payload = copyPayload({tweet, version, familyDate, blocked}, publish)
+    let checked = tweet
+    if (publish && String(tweet.id).startsWith('etf-guide:')) {
+      try {
+        const {readChecks, attachCheck} = await import('./guideChecks.js')
+        const report = await readChecks()
+        if (tweet.guideCheck?.checkedAt > report.run) throw Error()
+        checked = await attachCheck(tweet, report, bankToday())
+        if (!contentValidity(checked, version).ready) throw Error()
+      } catch {
+        notifyPublication('Contrôle indisponible ou guide suspendu. Actualise la Banque avant de copier.', 'error')
+        return
+      }
+    }
+    const payload = copyPayload({tweet:checked, version, familyDate, blocked}, publish)
     if (!payload) return
     const copyText = hook ? copyPayload({tweet, version:{text:hook}}, false) : payload
     setManualCopy(null)
@@ -238,6 +251,7 @@ function TweetCard({ onLocalChange, tweet, draft, onDraftChange, familyDate, las
         <summary>Sources de ce texte</summary>
         <ul>{tweet.sources.map((source, index) => <li key={`${source.url}-${index}`}>
           <a href={source.url} target="_blank" rel="noreferrer">{source.id ? `${source.id} · ` : ''}{source.label} ↗</a>
+          {!source.note && source.checkedAt && <span> · consulté le {source.checkedAt}</span>}
           {source.note && <p>{source.note} Document : {source.publishedAt} · consulté le {source.checkedAt}.</p>}
         </li>)}</ul>
       </details>}
