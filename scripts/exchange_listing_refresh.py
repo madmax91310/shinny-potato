@@ -59,7 +59,8 @@ def refresh(document,now,fetch=download,browser_fetch=browser_identities,clock=N
         try:
             if url not in cache:
                 try:
-                    body=fetch(url,max_bytes=6_000_000,max_attempts=1);retrieved=captured_time();points,asof=observations(body,row['sourceId'],retrieved);cache[url]=(points,asof,hashlib.sha256(body).hexdigest(),retrieved)
+                    attempts = 2 if row['sourceId'] == 'nordic-main' else 1
+                    body=fetch(url,max_bytes=6_000_000,max_attempts=attempts);retrieved=captured_time();points,asof=observations(body,row['sourceId'],retrieved);cache[url]=(points,asof,hashlib.sha256(body).hexdigest(),retrieved)
                 except Exception as e:cache[url]=e
                 if row['sourceId']=='us-other':
                     failure=cache[url] if isinstance(cache[url],Exception) else ValueError('Official primary US-other directory unexpectedly empty') if not cache[url][0] else None
@@ -107,7 +108,8 @@ def refresh(document,now,fetch=download,browser_fetch=browser_identities,clock=N
             updates={}
             if row['sourceId']=='nordic-main':
                 detail_url='https://api.nasdaq.com/api/nordic/instruments/'+str(current['orderbook'])+'/info?assetClass=SHARES&lang=en'
-                raw=fetch(detail_url,max_bytes=1_000_000,max_attempts=1);checked_at=captured_time();header=json.loads(raw)['data']['qdHeader']
+                attempted_urls.append(detail_url)
+                raw=fetch(detail_url,max_bytes=1_000_000,max_attempts=2);checked_at=captured_time();header=json.loads(raw)['data']['qdHeader']
                 if (header['isin'],header['symbol'],header['currency'])!=(row['isin'],row['ticker'],row['currency']):raise ValueError('Nordic exact share identity changed')
                 current['mic']={'Nasdaq Stockholm':'XSTO','Nasdaq Helsinki':'XHEL','Nasdaq Copenhagen':'XCSE','Nasdaq Iceland':'XICE'}.get(header['exchange'])
                 updates.update(identityDetailSourceUrl=detail_url,identityDetailSha256=hashlib.sha256(raw).hexdigest())

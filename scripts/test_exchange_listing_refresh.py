@@ -39,4 +39,52 @@ class NordicDirectoryTimezone(unittest.TestCase):
   for stamp in ['2026-10-26T00:15:00+0100','2026-10-24T00:00:00']:
    with self.assertRaises(ValueError):observations(self.body(stamp),'nordic-main',NOW)
 
+class NordicRecovery(unittest.TestCase):
+    def setUp(self):
+        import json
+        self.row = dict(id='saab', name='SAAB B', ticker='SAAB B', currency='SEK',
+                        isin='SE0021921269', mic='XSTO', sourceId='nordic-main',
+                        sourceUrl='https://api.nasdaq.com/api/nordic/screener/shares')
+        self.old = {'listings':[self.row]}
+        item = dict(symbol='SAAB B', currency='SEK', fullName='SAAB B',
+                    isin=self.row['isin'], orderbookId='TX240')
+        self.directory = json.dumps(dict(status=dict(timestamp='2026-10-23T13:00:00+0200'),
+            data=dict(instrumentListing=dict(rows=[item]), pagination=dict(total=1)))).encode()
+        self.detail = json.dumps(dict(data=dict(qdHeader={**item,'exchange':'Nasdaq Stockholm'}))).encode()
+
+    def replay(self, events, old=None):
+        from unittest.mock import patch
+        from io import BytesIO
+        with patch('issuer_documents.urllib.request.build_opener') as opener, patch('issuer_documents.time.sleep') as sleep:
+            request = opener.return_value.open
+            request.side_effect = [BytesIO(x) if isinstance(x,bytes) else x for x in events]
+            result, report = refresh(old or self.old, NOW)
+            self.assertEqual(request.call_count, len(events))
+            for call in sleep.call_args_list:
+                self.assertGreater(call.args[0], 0)
+            return result, report, sleep.call_count
+
+    def test_recover_directory_and_detail_then_replay(self):
+        first, report, waits = self.replay([TimeoutError(), self.directory, TimeoutError(), self.detail])
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(waits, 2)
+        again, report, waits = self.replay([self.directory, self.detail], first)
+        self.assertEqual(again, first)
+        self.assertEqual(report['successes'][0]['status'], 'unchanged-verified')
+        self.assertEqual(waits, 0)
+
+    def test_stop_on_denial_invalid_response_identity_change_or_second_timeout(self):
+        from urllib.error import HTTPError
+        for events, waits in [
+            ([HTTPError(self.row['sourceUrl'],403,'Forbidden',{},None)],0),
+            ([b''],0), ([b'{}'],0), ([TimeoutError(),TimeoutError()],1),
+            ([self.directory,self.detail.replace(b'SEK',b'EUR')],0),
+            ([self.directory,TimeoutError(),TimeoutError()],1),
+        ]:
+            result, report, count = self.replay(events)
+            self.assertEqual(count, waits)
+            self.assertEqual(result, self.old)
+            self.assertEqual(len(report['errors']), 1)
+            self.assertFalse(report['successes'])
+
 if __name__=='__main__':unittest.main()
