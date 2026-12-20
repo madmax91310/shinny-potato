@@ -1,3 +1,4 @@
+import { requireOpenSubscription } from '../../data/insurance-subscriptions.js'
 import { format, annualPublicationNote } from '../presentation-shared/labels.js'
 export const fundReturn = row => row.return != null ? `${format(row.return)} %` : `${format(row.returnMin)} à ${format(row.returnMax)} % (${row.condition})`
 export const fundGuarantee = fund => fund.guarantee != null ? `Garantie annuelle : ${format(fund.guarantee)} % du capital, nette des frais de gestion.${fund.guaranteeBasis ? ` ${fund.guaranteeBasis}` : ''}` : 'La garantie nette annuelle n’est pas chiffrée dans les pages collectées ; voir les conditions du fonds.'
@@ -35,6 +36,7 @@ export const fundAllocation = (fund, today = todayIso()) => accessExpired(fund, 
     ? 'Au plus un tiers du versement sur ce fonds ; au moins deux fois ce montant en unités de compte non garanties.'
     : `Jusqu’à ${format(fund.maxAllocation)} % du versement${fund.ceiling ? `, dans la limite de ${format(fund.ceiling)} € par contrat` : ''}.`
 export function buildTweet(record) {
+  requireOpenSubscription(record)
   const { insurer, fees, access, supports, euroFunds } = record
   const fundLines = euroFunds.map(fund => {
     const latest = fund.years.at(-1)

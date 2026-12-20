@@ -19,6 +19,8 @@ try {
   await page.goto(`${base}/presentation-assurance-vie`,{waitUntil:'networkidle'})
   assert.equal(await page.getByRole('button', {name:'Linxea Avenir 2',exact:true}).count(), 0)
   await page.getByText('Linxea Avenir 2 : fiche archivée.', {exact:false}).waitFor()
+  assert.equal(await page.getByRole("button",{name:"Linxea Zen",exact:true}).count(),0)
+  await page.getByText(/Le contrat Linxea Zen n.est plus disponible à la souscription/).waitFor()
   const chooser=page.getByRole('group',{name:'Choisir une assurance-vie',exact:true})
   for(const record of INSURANCE) {
     await chooser.getByRole('button',{name:record.name,exact:true}).click()

@@ -7,7 +7,8 @@ import PageHeader from '../../design-system/PageHeader'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
 import Button from '../../design-system/Button'
-import { INSURANCE, ARCHIVED_INSURANCE } from '../../data/insurance.js'
+import { subscriptionClosure } from '../../data/insurance-subscriptions.js'
+import { INSURANCE, ARCHIVED_INSURANCE, CLOSED_INSURANCE } from '../../data/insurance.js'
 import { dateLabel, format, annualPublicationNote } from '../presentation-shared/labels.js'
 import { buildTweet, fundReturn, fundGuarantee, fundAllocation, fundOperations, fundCeiling } from './lib.js'
 import '../scpi-presentation/style.css'
@@ -44,6 +45,10 @@ export default function App({ embedded = false }) {
           {INSURANCE.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
         </ChoicePicker>
         <div className="scpi-evidence">
+          {CLOSED_INSURANCE.map(row => {
+            const notice = subscriptionClosure(row)
+            return <p key={row.id} role="status">{notice.statement} <a href={notice.sourceUrl} target="_blank" rel="noreferrer">Avis du distributeur vérifié le {dateLabel(notice.observedAt)}</a></p>
+          })}
           {ARCHIVED_INSURANCE.map(row => <p key={row.id} role="status">{row.name} : fiche archivée. La page officielle présente désormais {row.availability.successorName}. Ses nouvelles conditions ne sont pas attribuées à l’ancien contrat. <a href={row.availability.sourceUrl} target="_blank" rel="noreferrer">Voir le contrat présenté par Linxea</a></p>)}
           <h2>Les données utilisées</h2>
           <p>Sources officielles vérifiées le {dateLabel(record.checkedAt)}. Les frais et conditions sont ceux observés sur ces pages ; leur date d’effet n’y est pas toujours précisée.</p>

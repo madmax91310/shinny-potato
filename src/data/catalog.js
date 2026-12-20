@@ -40,7 +40,8 @@ import { ASSETS as HISTORY, SPARSE_MONTHLY_DATA_IDS } from './market-history.js'
 import { FAMILIES } from './index-comparisons.js';
 import { SHEETS } from './index-factsheets.js';
 import { HOUSEHOLD_STATISTICS } from './household-statistics.js';
-import { INSURANCE, ARCHIVED_INSURANCE } from './insurance.js';
+import { subscriptionClosure } from './insurance-subscriptions.js'
+import { CURRENT_INSURANCE_RECORDS as INSURANCE, ARCHIVED_INSURANCE } from './insurance.js';
 import { SCPI } from './scpi.js';
 import { PRESENTATION_ACTORS } from './presentation-actors.js';
 import { normalizeEvidence } from './evidence.js';
@@ -147,7 +148,7 @@ export const DATA_CATALOG = Object.freeze([
     consumers: [{tool:'Calculateur',path:'/calculateur-investissement'},{tool:'Performance depuis',path:'/performance-depuis'},{tool:'Fiches pratiques',path:'/fiches-pratiques'}],
     fields: Object.values(ECONOMIC_OBSERVATIONS.savings ?? {}).map(o => field(`Taux applicable · ${o.effectiveAt}`, 'economic-data', LIVRET_A[o.effectiveAt.slice(0,7)],
       {sourceUrl:o.sourceUrl,checkedAt:o.checkedAt,asOf:o.effectiveAt,scope:'Taux légal annuel du Livret A',currency:'EUR',method:'Taux réglementé publié par la Banque de France, date d’effet conservée ; historique antérieur documenté dans market-history.js'})) },
-  ...[...INSURANCE, ...ARCHIVED_INSURANCE].map(record => ({id: `insurance:${record.id}`, type: 'insurance', name: record.name + (record.availability ? ' · archive' : ''), aliases: [record.id, record.insurer, 'assurance-vie', 'fonds euros'],
+  ...[...INSURANCE, ...ARCHIVED_INSURANCE].map(record => ({id: `insurance:${record.id}`, type: 'insurance', name: record.name + (record.availability ? ' · archive' : subscriptionClosure(record) ? ' · fermé aux nouvelles souscriptions' : ''), aliases: [record.id, record.insurer, 'assurance-vie', 'fonds euros'],
     consumers: record.availability ? [] : [{tool: 'Présentation d’assurance-vie', path: '/presentations?famille=insurance'},{tool:'Fiches pratiques',path:'/fiches-pratiques'}],
     fields: [...(record.availability ? [field('Fiche archivée — successeur à qualifier', 'insurance', record.availability.statement, {sourceUrl:record.availability.sourceUrl,checkedAt:record.availability.checkedAt,scope:record.name,method:'Succession explicitement annoncée par le distributeur ; anciennes conditions conservées pour historique uniquement.'})] : []), ...['fees', 'access', 'supports', 'euroFunds'].map(key => field({fees:'Frais du contrat', access:'Versements minimums', supports:'Supports proposés', euroFunds:'Fonds euros, rendements et conditions'}[key], 'insurance', record[key],
       {sourceUrls: key === 'euroFunds' ? record.euroFunds.flatMap(fund => fund.sourceUrls ?? [fund.sourceUrl]) : (record[key].sourceUrls ?? [record[key].sourceUrl]), checkedAt: record.checkedAt, asOf: null, scope: `${record.name} · gestion libre`, currency: 'EUR', method: 'Publication officielle du distributeur ; rendements des fonds euros par année, nets de gestion et avant prélèvements sociaux et fiscaux ; collecte distincte de la date des données.'})), ...record.euroFunds.filter(fund=>fund.allocationEvidence?.status==='not-published').map(fund=>({

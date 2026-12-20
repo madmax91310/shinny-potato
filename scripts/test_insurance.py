@@ -238,4 +238,26 @@ class InsuranceTests(unittest.TestCase):
         bad=copy.deepcopy(previous['records'][0]);bad['euroFunds'][0]['managementFeeMax']=float('nan')
         with self.assertRaises(ValueError):validate(bad,TODAY)
 
+
+class SubscriptionTests(unittest.TestCase):
+    def test_zen_subscription_is_not_a_missing_etf_label(self):
+        day = dt.date(2026, 12, 20)
+        url = contract_url('linxea-zen')
+        page = f"""<link rel="canonical" href="{url}"><section><h1>Linxea Zen</h1>
+        <p>Le contrat Linxea Zen n'est plus disponible à la souscription.</p></section>"""
+        previous = json.loads((ROOT/'src/data/automated-insurance.json').read_text())
+        def check(html):
+            with patch('collect_insurance.fetch', return_value=html.encode()):
+                result, events = refresh(previous, {'linxea-zen':lambda d:collect('linxea-zen',d)}, day)
+            self.assertEqual(result, previous)
+            self.assertEqual(events[0]['status'], 'failure')
+            return events[0]['reason']
+        for html in [page, page.replace("'", "’")]:
+            self.assertIn('fermé aux nouvelles souscriptions', check(html))
+        for html in ['', page.replace(url, url+'autre/'), page.replace('plus', 'pas'),
+                     page.replace('<p>', '</section><footer>'), page.replace('<h1>Linxea Zen', '<h1>Linxea Vie')]:
+            self.assertNotIn('fermé aux nouvelles souscriptions', check(html))
+        self.assertIn('requalifier', check(page.replace("n'est plus", "est")))
+        self.assertIn('fermé aux nouvelles souscriptions', check(page))
+
 if __name__=='__main__':unittest.main()

@@ -1,4 +1,5 @@
 // Publication facts and approved visual summaries. No canvas, DOM or resource loading.
+import { requireOpenSubscription } from '../../data/insurance-subscriptions.js'
 import { familyLabel } from '../../data/presentation-actors.js'
 import { dateLabel, format, annualPublicationNote } from './labels.js'
 import { fundAllocation, fundGuarantee, fundOperations } from '../insurance-presentation/lib.js'
@@ -14,6 +15,7 @@ const split = (rows, limit = 3) => {
   return result
 }
 export function presentationImageModel(record, kind) {
+  if (kind === 'insurance') requireOpenSubscription(record)
   if (kind === 'actor') return { title: record.name, subtitle: familyLabel(record.family), kind, sections: [],
     footer: 'Capital et revenus non garantis. Liquidité limitée.',
     sources: `Sources officielles : ${sourceHosts(record.sources.map(row => row.url))}. Vérifié manuellement le ${dateLabel(record.checkedAt)}.` }

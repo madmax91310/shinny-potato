@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { HOME_TOOLS, WEEKLY_ORDER } from '../src/tools.js'
-import { INSURANCE, ARCHIVED_INSURANCE } from '../src/data/insurance.js'
+import { CLOSED_INSURANCE, INSURANCE, ARCHIVED_INSURANCE } from '../src/data/insurance.js'
 import { buildTweet } from '../src/pages/insurance-presentation/lib.js'
 import { presentationImageModel, presentationCardModel, presentationReliefModel } from '../src/pages/presentation-shared/image-model.js'
 import { searchData } from '../src/data/catalog.js'
-assert.equal(INSURANCE.length, 6)
+assert.equal(INSURANCE.length + CLOSED_INSURANCE.length, 6)
+assert.deepEqual(CLOSED_INSURANCE.map(row => row.id), ['linxea-zen'])
 assert.equal(ARCHIVED_INSURANCE.length, 1)
 assert(!INSURANCE.some(r => r.id === 'linxea-avenir-2'))
 assert(HOME_TOOLS.some(tool => tool.to === '/presentations'))
@@ -51,8 +52,10 @@ const guaranteeLines = text => text.split('\n').filter(line => line.startsWith('
 assert(!buildTweet(missingGuarantee).includes('à vérifier') && guaranteeLines(buildTweet(missingGuarantee)) === guaranteeLines(buildTweet(vie)) - 1)
 // Final tweets state established facts only: no 'à confirmer' / 'à vérifier' / 'non chiffré' reserve.
 for (const record of [...INSURANCE, ...ARCHIVED_INSURANCE]) assert(!/à confirmer|à vérifier|pas chiffrée|indisponible/.test(buildTweet(record)), `${record.id}: reserve wording in tweet`)
-const zen=INSURANCE.find(row => row.id === 'linxea-zen')
-assert(buildTweet(zen).includes('2 % de pénalité') && buildTweet(zen).includes('rachat total'))
+const zen=CLOSED_INSURANCE.find(row => row.id === 'linxea-zen')
+const fixture = buildTweet({...zen, id:'test-operations'})
+assert(fixture.includes('2 % de pénalité') && fixture.includes('rachat total'))
+assert(searchData(zen.name, 'insurance').some(row => row.id === 'insurance:linxea-zen' && row.name.includes('fermé')))
 
 const lucya=INSURANCE.find(row => row.id === 'lucya-cardif')
 assert(buildTweet(lucya).includes('Au plus un tiers'))
@@ -99,3 +102,8 @@ assert(!presentationCardModel(firstPublication,'insurance').cards[1].rows.some(r
 assert(!presentationReliefModel(firstPublication,'insurance').highlights.some(r=>r.label.includes('Vertessima')))
 const rendement=ARCHIVED_INSURANCE.find(r=>r.id==='linxea-avenir-2').euroFunds.find(f=>f.name==='Suravenir Rendement 2')
 assert(fundCeiling(rendement).includes('au moins 30 % en unités de compte'))
+
+assert(!INSURANCE.some(row => row.id === 'linxea-zen'))
+for (const render of [buildTweet, presentationImageModel, presentationCardModel, presentationReliefModel]) {
+  assert.throws(() => render({ ...zen }, 'insurance'), /souscription/)
+}

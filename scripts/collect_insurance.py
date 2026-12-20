@@ -13,6 +13,7 @@ from collect_scpi import fetch, pdf_text, number, required
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'src/data/automated-insurance.json'
+SUBSCRIPTION_CLOSURES = json.loads((ROOT / 'src/data/insurance-subscriptions.json').read_text())
 BASE = 'https://www.linxea.com/assurance-vie/'
 PRODUCTS = {
     'linxea-zen': {'name': 'Linxea Zen', 'insurer': 'Apicil', 'funds': [('Apicil Euroflex', 'Euroflex', 'fonds-euro/'), ('Apicil Euro Garanti', 'Apicil Euro Garanti', 'fonds-euro/')]},
@@ -101,6 +102,16 @@ def parse_contract(html, id_, today):
     config = PRODUCTS[id_]
     soup = BeautifulSoup(html, 'html.parser')
     check_contract_identity(soup, id_, today)
+    notice = SUBSCRIPTION_CLOSURES.get(id_)
+    if notice:
+        canonical = soup.select('link[rel="canonical"]')
+        heading = soup.select('h1')
+        hero = heading[0].find_parent('section') if len(heading) == 1 else None
+        if (hero and plain(str(heading[0])) == config['name']
+                and len(canonical) == 1 and canonical[0].get('href') == notice['sourceUrl'] == contract_url(id_)
+                and notice['statement'] in plain(str(hero)).replace("’", "'")):
+            raise ValueError(config['name'] + ' fermé aux nouvelles souscriptions. Conditions historiques conservées.')
+        raise ValueError('Avis de souscription absent ou modifié, requalifier avant toute reprise.')
     text = plain(html)
     if not any(config['insurer'].lower() in str(tag).lower() for tag in soup.select('img')):
         raise ValueError('Missing insurer identity')
