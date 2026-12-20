@@ -49,4 +49,4 @@ for (const id of ['oblig_etat_eur_short', 'oblig_etat_eur', 'oblig_corp_ig', 'ob
   assert.equal(CATALOG.find(item => item.id === id).basis, 'fund')
   assert.equal(CATALOG.find(item => item.id === id).currency, 'EUR')
 }
-console.log('Eight exact monthly histories, DCA, annual closes, index variants, three comparisons, two index sheets and four bond duels verified.')
+console.log('Eight exact monthly histories, DCA, annual closes, index variants, three comparisons, two index sheets verified.')

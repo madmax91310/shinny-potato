@@ -1,6 +1,6 @@
 # Inventaire de l’automatisation des données
 
-Généré le 2026-12-20T14:52:34.182Z.
+Généré le 2026-12-20T14:57:45.813Z.
 
 Inventaire du code et des observations enregistrées. Modes des fichiers déduits uniquement des chemins explicitement publiés par les workflows et de leurs imports. Les champs de catalogue restent à qualification individuelle : aucun workflow, nom de fichier, source accessible ou date de génération ne garantit une actualisation réussie. Les lignes de couverture conservent les dates et états propres des observations. Les modules non référencés au catalogue restent listés séparément.
 
@@ -36,7 +36,7 @@ PEA : 259/282 statuts avec preuve ; 23 non qualifiés.
 | src/data/anniversary-levels.js | mixed-or-derived | .github/workflows/update-publication-observations.yml, .github/workflows/update-non-bond-expansion.yml | 18 |
 | src/data/anniversary-levels.json | scheduled-output | .github/workflows/update-publication-observations.yml | 18 |
 | src/data/anniversary-price-quality.js | manual-or-editorial |  | 22 |
-| src/data/annual-fx.json | scheduled-output | .github/workflows/collect-etf-pilot.yml | 0 |
+| src/data/annual-fx.json | scheduled-output | .github/workflows/collect-etf-pilot.yml | 4 |
 | src/data/annual-ipc.json | scheduled-output | .github/workflows/update-publication-observations.yml | 15 |
 | src/data/annual-performance-currency.js | manual-or-editorial |  | 7 |
 | src/data/annual-portfolio-funds.js | mixed-or-derived | .github/workflows/update-instrument-metadata.yml, .github/workflows/update-exposure-expansion.yml, .github/workflows/update-non-bond-expansion.yml, .github/workflows/update-lifestrategy.yml, .github/workflows/collect-etf-pilot.yml, .github/workflows/update-qualified-exposures.yml, .github/workflows/refresh-automated-index-sheets.yml, .github/workflows/update-bitcoin-monthly.yml | 28 |

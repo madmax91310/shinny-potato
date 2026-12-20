@@ -54,6 +54,6 @@ try{
   }
   assert.deepEqual(errors,[]);await page.close()
  }
- console.log('Renewed exact listings and PEA statuses verified in real sheets and comparisons on desktop and mobile.')
+ console.log('Renewed exact listings and PEA statuses verified in real sheets on desktop and mobile.')
 }finally{await browser?.close();server.kill()}
 

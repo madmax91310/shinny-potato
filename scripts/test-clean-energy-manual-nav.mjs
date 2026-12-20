@@ -29,4 +29,4 @@ assert.deepEqual(computeYearlyPerf([{...asset, pct: 100}]), Object.fromEntries(O
 for (const patch of [{currency: 'EUR'}, {basis: 'market-price'}, {sourceUrls: ['https://example.invalid']}, {years: {2024: 1, 2025: 2}}, {checkedAt: '2000-01-01'}]) {
   assert.equal(qualifyPreferredManualNav({...source, ...patch}), null)
 }
-console.log('L&G Clean Energy: existing manual/Duel IDs, exact annual NAV, five full years, single EUR conversion, no automatic admission')
+console.log('L&G Clean Energy: existing annual identities, exact annual NAV, five full years, single EUR conversion, no automatic admission')

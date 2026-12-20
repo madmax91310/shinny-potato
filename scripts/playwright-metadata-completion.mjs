@@ -36,5 +36,5 @@ try {
   assert.deepEqual(errors,[])
   await page.close()
  }
- console.log('Observed metadata: exact sheets, current hedge wording and ETF comparison verified on mobile and desktop.')
+ console.log('Observed metadata: exact sheets, current hedge wording verified on mobile and desktop.')
 } finally {await browser?.close();server.kill()}

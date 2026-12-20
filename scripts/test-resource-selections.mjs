@@ -31,7 +31,7 @@ for(const [id,isin] of RESOURCE_DUEL_CHOICES) {
  assert.notEqual(euroReturn(item,2025),item.calendarReturns[2025],'USD must use verified FX')
 }
 for(const key of ['water','timber','agribusiness'])assert(PROFILES.some(p=>p.lines.some(l=>l.asset===key)))
-console.log('Resources: automatic ISIN fields, complete common years, 8 duels, verified FX, practical sheets and 100 DCA profiles checked.')
+console.log('Resources: automatic ISIN fields, complete common years, verified FX, practical sheets and 100 DCA profiles checked.')
 if(process.argv.includes('--browser')) {
  const {spawn}=await import('node:child_process'),{mkdir}=await import('node:fs/promises'),{chromium}=await import('playwright')
  const base='http://127.0.0.1:4397/shinny-potato/',dir='test-artifacts/resource-selections'
@@ -52,6 +52,6 @@ if(process.argv.includes('--browser')) {
    assert((await page.locator('#dca-draft').inputValue()).includes(PROFILES.find(p=>p.id===id).lines.find(l=>['timber','agribusiness'].includes(l.asset)).label))
   }
   assert.deepEqual(errors,[])
-  console.log('Browser: 3 comparisons and PNG exports, 3 practical sheets, 8 duels and 4 DCA profiles exercised.')
+  console.log('Browser: 3 practical sheets and 4 DCA profiles exercised.')
  }finally{await browser?.close();server.kill()}
 }

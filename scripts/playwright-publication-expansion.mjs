@@ -129,5 +129,5 @@ try {
   }
   assert.deepEqual(errors, [])
   await writeFile(`${dir}/report.json`, JSON.stringify(report, null, 2))
-  console.log('Chromium 1440/390/360 px: 8 models, 21 assets / 10 comparisons + practical sheets; 108 PNG downloads inspected and identical to previews, source JSON, searches, text/copy, absent calendars and layouts verified.')
+  console.log('Chromium 1440/390/360 px: 8 models, 21 assets / practical sheets; PNG downloads inspected and identical to previews, source JSON, searches, text/copy, absent calendars and layouts verified.')
 } finally { await browser?.close(); server.kill('SIGTERM') }

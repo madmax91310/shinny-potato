@@ -25,6 +25,13 @@
       "status": "scope-removed",
       "reason": "Périmètre supprimé : Portefeuilles IA retiré à la demande de l’utilisateur. Compétitions, cours quotidiens dédiés et écritures IA ne sont plus requis. Les données et collectes communes restent actives ; aucune donnée financière n’est déclarée réparée.",
       "toolName": "Portefeuilles IA"
+    },
+    "refresh-public-portfolios.yml": {
+      "tool": "/portefeuilles-publics",
+      "retiredAt": "2026-12-20",
+      "status": "scope-removed",
+      "reason": "Collecte des allocations publiques retirée avec son outil. Les relevés antérieurs restent archivés. Aucune réparation de donnée déduite.",
+      "toolName": "Portefeuilles publics"
     }
   }
 }

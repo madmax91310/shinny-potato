@@ -63,5 +63,5 @@ try{
   await page.goto(base+'bibliotheque-donnees?q=IE00BZ6V7883&id=IE00BZ6V7883',{waitUntil:'networkidle'});const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Exporter la fiche JSON',exact:true}).click()]);await download.saveAs(`${out}/MBS-${width}.json`);const record=JSON.parse(await readFile(`${out}/MBS-${width}.json`,'utf8'));assert.equal(record.id,'IE00BZ6V7883');assert(record.fields.find(f=>f.label==='Identité').metadata.sourceUrls.length);await layout(page,'library')
   await context.close()
  }
- assert.deepEqual(errors,[]);await writeFile(`${out}/results.json`,JSON.stringify({results,errors},null,2));console.log(`${IDENTITIES.length} new ISINs, desktop/mobile; ${results.length} real PNG downloads, text/copy, source JSON, search, 6 comparisons, monthly calculator and separately labelled NAV anniversary exports verified.`)
+ assert.deepEqual(errors,[]);await writeFile(`${out}/results.json`,JSON.stringify({results,errors},null,2));console.log(`${IDENTITIES.length} new ISINs, desktop/mobile; ${results.length} real PNG downloads, text/copy, source JSON, search, monthly calculator and separately labelled NAV anniversary exports verified.`)
 }finally{await browser?.close();server.kill('SIGTERM')}

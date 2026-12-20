@@ -157,6 +157,7 @@ try {
     const previous = AUTOMATED_INDICES[id].returns;
     AUTOMATED_INDICES[id].returns = { ...previous, asOf: '2026-12-31', values: [[2026, 12.34], ...previous.values.filter(([year]) => year < 2026)] };
   }
+  for (const row of getIndexComparisonPerformance(europe)) assert.equal(row.calendarReturns[2026], 12.34);
 } finally {
   globalThis.Date = NativeDate;
   AUTOMATED_PERFORMANCE[reviewedIsin] = reviewedDisplay;

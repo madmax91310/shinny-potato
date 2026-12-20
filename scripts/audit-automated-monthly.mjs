@@ -7,7 +7,7 @@ import { ASSETS } from '../src/data/market-history.js';
 import { ETF_MONTHLY_HISTORIES } from '../src/data/etf-monthly-history.js';
 import { INSTRUMENT_LISTINGS_BY_ISIN } from '../src/data/instrument-listings.js';
 import { MARKET_HISTORY_REVIEW } from '../src/data/market-history-review.js';
-import { HISTORY_FACTS, HISTORY_STATISTIC_IDS } from '../src/data/history-statistics.js';
+import { HISTORY_STATISTICS, HISTORY_STATISTIC_IDS } from '../src/data/history-statistics.js';
 import { derive } from '../src/pages/investment-calculator/lib.js';
 import { computeComparativeSeries } from '../src/pages/investment-calculator/videoExport.js';
 const read = path => JSON.parse(readFileSync(path));
@@ -88,12 +88,9 @@ for (const [id, record] of Object.entries(records)) {
     assert(Math.abs(computeComparativeSeries(id,startYm,record.periodEnd,100,mode).finalValue-expected)<1e-6);
   }
   if (HISTORY_STATISTIC_IDS.includes(id)) {
-      // La période reste vérifiée dans les précisions et dans le récit, sans imposer
-      // une date technique à l'accroche éditoriale.
-      const facts=HISTORY_FACTS.filter(f=>f.id.endsWith(`-${id}`));
-      const endLabel=new Date(`${record.periodEnd}-01T00:00:00Z`).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
-      assert.equal(facts.length,2);
-      assert(facts.every(f=>f.fact.includes(record.periodEnd) && f.context.includes(endLabel)));
+      const stats = HISTORY_STATISTICS[id];
+      assert.equal(stats.end, record.periodEnd);
+      assert(Number.isFinite(stats.dca) && Number.isFinite(stats.lump));
     }
 }
 assert(Object.keys(records).length >= 44, 'Coverage must not regress');

@@ -49,7 +49,7 @@ try {
   const { ASSETS }=await load('src/data/market-history.js');
   const { ETF_MONTHLY_HISTORIES }=await load('src/data/etf-monthly-history.js');
   const { MARKET_HISTORY_REVIEW }=await load('src/data/market-history-review.js');
-  const { HISTORY_FACTS,HISTORY_STATISTIC_IDS }=await load('src/data/history-statistics.js');
+  const { HISTORY_STATISTICS,HISTORY_STATISTIC_IDS }=await load('src/data/history-statistics.js');
   const { derive }=await load('src/pages/investment-calculator/lib.js');
   const { INFLATION_MONTHLY }=await load('src/data/inflation-monthly.js');
   const { qualifyHistoryWindow }=await load('src/data/history-window-quality.js');
@@ -81,12 +81,9 @@ try {
     assert(Math.abs(result.result.finalValue-expected)<1e-6);
     assert(Math.abs(computeComparativeSeries(id,startYm,record.periodEnd,100,'dca').finalValue-expected)<1e-6);
     if(HISTORY_STATISTIC_IDS.includes(id)){
-      // La période reste vérifiée dans les précisions et dans le récit, sans imposer
-      // une date technique à l'accroche éditoriale.
-      const facts=HISTORY_FACTS.filter(f=>f.id.endsWith(`-${id}`));
-      const endLabel=new Date(`${record.periodEnd}-01T00:00:00Z`).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
-      assert.equal(facts.length,2);
-      assert(facts.every(f=>f.fact.includes(record.periodEnd) && f.context.includes(endLabel)));
+      const stats = HISTORY_STATISTICS[id];
+      assert.equal(stats.end, record.periodEnd);
+      assert(Number.isFinite(stats.dca) && Number.isFinite(stats.lump));
     }
   }
   console.log(`${Object.keys(records).length} histories: next month propagates to simulations, video, raw anniversaries, statistics and provenance.`);

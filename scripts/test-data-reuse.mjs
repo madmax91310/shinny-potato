@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { monthlyDrawdown, HISTORY_FACTS, HISTORY_STATISTIC_IDS } from '../src/data/history-statistics.js'
+import { monthlyDrawdown, HISTORY_STATISTICS, HISTORY_STATISTIC_IDS } from '../src/data/history-statistics.js'
 import { DATA_CATALOG } from '../src/data/catalog.js'
 import { ALLOCATION_CASES, weightedExposure } from '../src/data/allocation-cases.js'
 import { PROFILES } from '../src/pages/portfolio-generator/theses.js'
@@ -14,13 +14,12 @@ assert.equal(drawdown.monthsToRecovery, 6)
 assert.equal(monthlyDrawdown(points.slice(0, 4)).recovery, null)
 assert.equal(monthlyDrawdown([{ date: '2020-01', price: 100 }, { date: '2020-02', price: 101 }]).drawdown, 0)
 assert.throws(() => monthlyDrawdown([{date: '2020-01', price: 0}]))
-for (const id of ['paypal', 'nvidia']) {
-  const fact = HISTORY_FACTS.find(item => item.id === `monthly-drawdown-${id}`)
-  assert.equal(fact.family, 'actions-historiques')
-  assert.match(fact.note, /dividendes réinvestis et divisions d’actions/)
-  assert(!/ETF|Frais du fonds|EQUITY/.test(`${fact.note} ${fact.hook}`))
+for (const id of HISTORY_STATISTIC_IDS) {
+  const stats = HISTORY_STATISTICS[id]
+  assert(stats.start <= stats.end && stats.currency)
+  assert(Number.isFinite(stats.drawdown.drawdown) && stats.drawdown.drawdown <= 0)
+  assert(Number.isFinite(stats.lump) && Number.isFinite(stats.dca))
 }
-assert.equal(HISTORY_FACTS.length, HISTORY_STATISTIC_IDS.length * 2)
 for (const item of ALLOCATION_CASES) {
   assert.equal(item.sources.length, 2)
   assert(item.sources.every(source => source.url.startsWith('https://')))

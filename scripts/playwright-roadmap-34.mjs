@@ -34,5 +34,5 @@ try{
   for(const [i,r]of images.entries()){assert(r.width>=1000&&r.height>=1000);await writeFile(`test-artifacts/roadmap-34/export-${i}-${width}.png`,Buffer.from(r.url.split(',')[1],'base64'))}
   assert.deepEqual(errors,[]);await page.close()
  }
- console.log('Roadmap 3–4: three historical tools at mobile/desktop widths, construction sheet and comparison PNG exports passed.')
+ console.log('Roadmap 3–4: three historical tools at mobile/desktop widths, construction sheet PNG exports passed.')
 }finally{await browser?.close();server.kill()}

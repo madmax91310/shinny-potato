@@ -81,5 +81,5 @@ assert.equal(fieldState(completeHoldingsEvidence(retained,{status:'failed',check
 assert.equal(completeHoldingsEvidence({...retained,checkedAt:'2026-10-15'},failed).checkedAt,'2026-10-15')
 const workflow=readFileSync('.github/workflows/validate-record-market-monthly.yml','utf8')
 assert(workflow.includes('export-equity-candidates.mjs')&&workflow.includes('build-equity-history-links.mjs'))
-console.log(`${count} manual choices: exact identities, common EUR results in duels/generator, automatic qualification and deferred-data parity verified.`)
+console.log(`${count} manual choices: exact identities, annual EUR conversions, automatic qualification and deferred-data parity verified.`)
 

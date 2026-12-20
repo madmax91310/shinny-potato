@@ -28,4 +28,4 @@ assert.equal(missing[2023],undefined)
 const lastMonth=sample.points.at(-1)[0]
 if (!lastMonth.endsWith('-12')) assert.equal(annualEquityReturns(sample)[Number(lastMonth.slice(0,4))],undefined)
 assert.equal(annualEquityReturns({...sample,points:sample.points.filter(([m])=>m<='2025-06')})[2025],undefined)
-console.log(`${items.length} equity duels: adjusted returns, FX, complete years, sources, art and copy verified.`)
+console.log(`${items.length} equity histories: adjusted returns, FX, complete years, sources and art verified.`)

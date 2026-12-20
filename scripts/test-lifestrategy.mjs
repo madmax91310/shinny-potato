@@ -44,4 +44,4 @@ for(const theme of DEFAULT_THEMES.filter(t=>t.id.startsWith('lifestrategy-'))) {
     assert(text.includes('Allocation du fonds au')); assert(!text.includes('Répartition sectorielle'))
   }
 }
-console.log('LifeStrategy: 4 shares, cross-tool histories, compositions, duels, DCA and anniversary exclusion verified.')
+console.log('LifeStrategy: 4 shares, cross-tool histories, compositions, DCA and anniversary exclusion verified.')

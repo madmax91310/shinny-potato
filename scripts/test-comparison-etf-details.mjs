@@ -207,7 +207,7 @@ assert.match(momentumTweet, /2025 : \+21,23 %/)
 assert.match(momentumTweet, /🇺🇸 États-Unis/)
 assert.equal((momentumTweet.match(/🌍 Principaux pays/g) ?? []).length, 2)
 assert.equal((momentumTweet.match(/🧩 Principaux secteurs/g) ?? []).length, 2)
-console.log('Squelette comparatif ETF : performances, pays puis secteurs cohérents avec les images.')
+console.log('Compositions ETF et performances vérifiées.')
 
 // Reviewed DWS publications must date both compositions and identify the country
 // classification. A registry country is not a revenue exposure or a transaction.
