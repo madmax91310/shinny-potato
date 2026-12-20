@@ -1,3 +1,4 @@
+import {profile} from './profiles.js'
 import { position } from './position.js'
 import { types, qualities } from './data.js'
 
@@ -106,6 +107,7 @@ Source · ${credit} ${url}`
 }
 
 export function angles(d) {
+  if(d.reports||d.security)return [d.reports?'Déclaration historique':'Titres détenus']
   if (!d.demo && d.id.startsWith('FR-')) return ['Actionnariat']
   if (!d.demo && d.quality===qualities[0]) return ['Biens déclarés']
   if (d.quality!==qualities[0]) return [d.quality===qualities[1]?'Participation':'Estimation']
@@ -115,6 +117,7 @@ export function angles(d) {
 export function prepare(d,angle,index=0) {
   if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
   if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
+  if(d.reports||d.security)return index===0?profile(d):null
   if (!d.demo && angle==='Actionnariat') return index===0 ? ownership(d) : null
   if (!d.demo && angle==='Biens déclarés') return index===0 ? declaration(d) : null
   if (!d.demo) return angle==='Participation' && index===0 ? position(d) : null
