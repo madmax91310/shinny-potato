@@ -42,7 +42,10 @@ function check(text,e,l,d,m) {
   if(basket) assert.equal(blocks.shift(),['🟡 Matières premières de l’indice suivi',
     ...d.commodityAllocation.rows.map(r=>r.label+' : '+percent(r.weightPct))].join('\n'))
   const what=blocks.shift()
-  assert.match(what,/^🔍 Ce que tu achètes\n[^\n]{20,}/)
+  const details=[]
+  while(blocks.length>5 && !blocks[0].startsWith('📈 Performances annuelles')) details.push(blocks.shift())
+  assert(details.every(part=>part.trim().length>0))
+  assert.match(what,/^[^\n]{20,}/)
   const rows=m.entries.filter(r=>/^\d{4}$/.test(r.label))
   if(rows.length){
     const series=d.performance
@@ -56,17 +59,17 @@ function check(text,e,l,d,m) {
   }
   const [why,risk,closing,question,notice]=blocks
   assert.equal(blocks.length,5)
-  assert.match(why,/^✅ Pourquoi s’y intéresser \?\n[^\n]{20,}$/)
-  assert.match(risk,/^⚠️ Le point de vigilance\n[^\n]{20,}$/)
+  assert.match(why,/^[^\n]{20,}$/)
+  assert.match(risk,/^⚠️ [^\n]{20,}$/)
   assert.match(closing,/^[^\n]{30,}\.$/)
   assert.match(question,/^💬 [^\n]{15,}\?$/)
   assert.equal(notice,'Pas un conseil financier.')
-  for(const [key,body] of [['why',why.split('\n')[1]],['what',what.split('\n')[1]],['risk',risk.split('\n')[1]],['closing',closing]]){
+  for(const [key,body] of [['why',why],['what',what],['risk',risk.slice('⚠️ '.length)],['closing',closing]]){
     const expected=item[key].replaceAll('{ticker}',l.ticker)
     if(!expected.includes('PEA') || (known && pea.eligible)) assert.equal(body,expected)
   }
-  if(!known || !pea.eligible) assert.doesNotMatch([hook,what,why,risk,closing,question].join(' '),/\bPEA\b/)
-  assert.doesNotMatch(text,/\b(vous|vos|votre|undefined|NaN)\b|\{ticker\}|📍|sur le visuel|📊 Performances|\r| +\n/iu)
+  if(!known || !pea.eligible) assert.doesNotMatch([hook,what,...details,why,risk,closing,question].join(' '),/\bPEA\b/)
+  assert.doesNotMatch(text,/(?<![\p{L}0-9])(tu|ton|ta|tes|toi|te|undefined|NaN)(?![\p{L}0-9])|\{ticker\}|📍|sur le visuel|📊 Performances|\r| +\n/iu)
 }
 assert.equal(new Set(ETFS.map(e=>e.isin)).size,282)
 assert.equal(new Set(Object.values(copy).map(v=>v.closing)).size,282)
@@ -83,7 +86,7 @@ for(const source of ETFS){
         const parts=m.long.split('\n\n')
         const moved=parts.slice()
         ;[moved[1],moved[2]]=[moved[2],moved[1]]
-        for(const bad of [m.long.replace('🔍 Ce que tu achètes\n',''),moved.join('\n\n'),
+        for(const bad of [m.long.replace(parts[3],''),moved.join('\n\n'),
           m.long.replace('🏦','Autre ligne\n🏦'),m.long.replace(copy[e.isin].closing,'')])
           assert.throws(()=>check(bad,e,l,d,m),assert.AssertionError)
       }

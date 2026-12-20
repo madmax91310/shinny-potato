@@ -45,7 +45,7 @@ for (const source of ETFS) {
       assert(m.note.includes(m.period.asOf.split('-').reverse().join('/')))
       assert(twitter.parseTweet(m.long).weightedLength > 280 && m.long.includes("💬"),m.long)
       assert(m.long.includes(source.isin)&&m.place.exchange===l.exchange&&m.long.includes('('+l.ticker+')'))
-      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(vous|votre|vos)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
+      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|ta|tes|toi|te)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
       if(performanceCurrency!=='native' && m.entries.length)assert(m.heading.includes(performanceCurrency))
       if (performanceCurrency==='native' && l===d.listings[0]) { intros.add(m.long.split('\n')[0]); ends.add(m.long.split('💬 ')[1]) }
       variants++

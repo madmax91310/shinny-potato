@@ -24,7 +24,7 @@ export function buildText(sourceEtf) {
 
 // Structure de 26ab487e. Le texte déjà choisi par publication ne repasse
 // jamais dans getPresentationCopy, même pour une cotation secondaire.
-export function formatSheetText(etf, annual, commodities, now = new Date()) {
+export function formatSheetText(etf, annual, commodities, now = new Date(), conversational = false) {
   const tickerStr = presentationTicker(etf)
   const dot = CATEGORY_EMOJI[etf.category] || '⚫'
   const percentSpacing = value => value.replace(/(\d)\s*%/g, '$1 %')
@@ -41,10 +41,10 @@ export function formatSheetText(etf, annual, commodities, now = new Date()) {
     `${dot} ${etf.name}${tickerStr ? ` (${tickerStr})` : ''}`,
     facts,
     commodities.join('\n'),
-    `🔍 Ce que tu achètes\n${etf.postWhatIs}`,
+    conversational ? etf.postWhatIs : `🔍 Ce que tu achètes\n${etf.postWhatIs}`,
     annual && formatTweetPerformance(annual, { annualOnly: true, now }),
-    `✅ Pourquoi s’y intéresser ?\n${etf.whyInteresting}`,
-    `⚠️ Le point de vigilance\n${etf.whatToKnow}`,
+    conversational ? etf.whyInteresting : `✅ Pourquoi s’y intéresser ?\n${etf.whyInteresting}`,
+    conversational ? `⚠️ ${etf.whatToKnow}` : `⚠️ Le point de vigilance\n${etf.whatToKnow}`,
     etf.closing,
     `💬 ${etf.question}`,
     'Pas un conseil financier.',

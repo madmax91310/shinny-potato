@@ -118,7 +118,10 @@ assert.match(story(110, 106), /4\s€ de plus .*Livret A/)
 assert.match(story(100.2, 100.1), /à l’unité près/)
 assert.match(story(100.51, 100.49), /moins de 1\s€ de plus/)
 assert.match(story(105.4, 101.6), /environ 4\s€ de plus/)
-assert.doesNotMatch(story(100.1, null, 'lump'), /gain|perdu|Livret A/)
+assert.match(story(100.1, null, 'lump'), /moins de 1\s€ de gain/)
+assert.match(story(99.9, null, 'lump'), /moins de 1\s€ de perte/)
+assert.match(story(100, null), /à l’équilibre/)
+assert.match(story(95, 110), /5\s€ de perte/)
 assert.match(story(101, null, 'lump'), /1\s€ de gain/)
 assert.doesNotMatch(story(50, null), /Livret A|Il vous restait/)
 for (const crisisId of ['covid', 'inflation']) {
@@ -140,4 +143,10 @@ for (const crisisId of ['covid', 'inflation']) {
   assert.doesNotMatch(loss, /écart de gain|meilleur rendement/)
   first.result.finalValue = 500 + extra
   assert.match(buildCrisisTweet(sample), /moins de 1\s\$ sépare/)
+}
+
+// Deux parts Vanguard portent le même nom et peuvent donner le même solde arrondi.
+for (const isin of ['IE00BK5BR626', 'IE00B8GKDB10']) {
+  const state = { ...base, assetId: 'etf' + isin, mode: 'lump', startYear: 2026, startMonth: 10 }
+  assert(buildTweetText(state, derive(state)).includes(isin))
 }
