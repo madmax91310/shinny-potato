@@ -17,7 +17,7 @@ SOURCE = Path(__file__).resolve().parents[1] / 'src/pages/patrimoine-personnalit
 
 
 def request(url):
-    if not re.fullmatch(r'https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[\w.-]+', url):
+    if not re.fullmatch(r'https://data\.sec\.gov/submissions/CIK\d{10}\.json', url) and not re.fullmatch(r'https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[\w.-]+', url):
         raise ValueError()
     time.sleep(0.6)
     result = subprocess.run([
@@ -45,14 +45,34 @@ def check_form(entry, raw):
         return False
     last = rows[-1]
     direct = last.findtext('.//directOrIndirectOwnership/value')
-    if direct == 'I':
-        note = root.findtext(".//footnote[@id='F2']", '')
-        if entry['id'] != 'TSLA' or 'Revocable Trust' not in note or 'trustee' not in note:
-            return False
-    return (direct in ('D','I') and direct == form['direction']
+    if not (direct in ('D','I') and direct == form['direction']
             and last.findtext('transactionDate/value') == entry['date']
             and last.findtext('securityTitle/value', '').startswith('Common Stock')
-            and last.findtext('.//sharesOwnedFollowingTransaction/value') == str(entry['quantity']))
+            and last.findtext('.//transactionShares/value') == str(form['volume'])
+            and last.findtext('.//sharesOwnedFollowingTransaction/value') == str(form['balance'])):
+        return False
+    # Le bloc choisi figure soit sur la dernière opération soit sur une ligne
+    # de détention distincte. Ne jamais additionner les deux.
+    target = last
+    if entry['id'] in ('NFLX', 'NVDA'):
+        holdings = root.findall('./nonDerivativeTable/nonDerivativeHolding')
+        if not holdings or form.get('holding') != 1:
+            return False
+        target = holdings[0]
+        if (target.findtext('securityTitle/value') != 'Common Stock'
+                or target.findtext('.//directOrIndirectOwnership/value') != 'I'):
+            return False
+    notes = {'NFLX': ('F22','family trust','trustee'), 'NVDA': ('F10','living trust','co-trustees'),
+             'CRM': ('F2','revocable trust','name or'), 'TSLA': ('F2','revocable trust','trustee')}
+    if entry['id'] in notes:
+        number, *words = notes[entry['id']]
+        note = root.findtext(f".//footnote[@id='{number}']", '').lower()
+        if (form.get('note') != number or not all(word in note for word in words)
+                or target.find(f".//footnoteId[@id='{number}']") is None):
+            return False
+    elif direct != 'D':
+        return False
+    return target.findtext('.//sharesOwnedFollowingTransaction/value') == str(entry['quantity'])
 
 
 def check_quote(entry, raw):
@@ -82,6 +102,26 @@ def review(entries, fetch=request):
     return issues
 
 
+def latest(entry, fetch=request):
+    """Dernier dépôt et dernière correction par déclarant, émetteur à confirmer."""
+    cik = entry['form']['cik']
+    mime, raw = fetch(f'https://data.sec.gov/submissions/CIK{cik}.json')
+    data = json.loads(raw)
+    if mime != b'application/json' or int(data['cik']) != int(cik):
+        raise ValueError()
+    recent = data['filings']['recent']
+    if not recent['form']:
+        raise ValueError()
+    found = {}
+    for kind, filed, number in zip(recent['form'], recent['filingDate'], recent['accessionNumber'], strict=True):
+        if kind not in ('4','4/A') or filed <= entry['form']['published']:
+            continue
+        if not re.fullmatch(r'\d{10}-\d{2}-\d{6}',number):
+            raise ValueError()
+        found[kind] = max(found.get(kind,''), date.fromisoformat(filed).isoformat()+' '+number)
+    return found
+
+
 def run(directory):
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     target = directory / 'revue-sec.json'
@@ -89,7 +129,21 @@ def run(directory):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         entries = json.loads(SOURCE.read_text())
         issues = review(entries)
-        payload = json.dumps({'consultation_initiale': {e['id']:e['collected'] for e in entries},
+        try:
+            previous = json.loads(target.read_text()).get('derniers_depots', {})
+        except (OSError, ValueError, AttributeError):
+            previous = {}
+        filings = {}
+        for entry in entries:
+            key = entry['id']
+            try:
+                filings[key] = latest(entry)
+            except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+                filings[key] = previous.get(key) if isinstance(previous, dict) else None
+                issues[key+'/index'] = 'index indisponible, dernière vérification conservée'
+        if filings != previous:
+            print('Dépôts à relire par déclarant, émetteur à confirmer dans revue-sec.json')
+        payload = json.dumps({'derniers_depots':filings, 'consultation_initiale': {e['id']:e['collected'] for e in entries},
                               'a_verifier': issues}, ensure_ascii=False, indent=2)+'\n'
         if not target.exists() or target.read_text() != payload:
             with TemporaryDirectory(dir=directory) as tmp:

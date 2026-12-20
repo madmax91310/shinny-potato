@@ -82,31 +82,42 @@ export default function App(){
     <div className="pp-grid">
       <section>
         <h2>Catalogue · {list.length} sur {catalog.length}</h2>
-        <p className="pp-note">Participations historiques en dollars américains. Ces montants ne représentent pas une fortune totale.</p>
+        <p className="pp-note">Les montants portent sur des biens déclarés au Brésil ou sur un bloc d’actions aux États-Unis.</p>
         <Select label="Catégorie" values={categories} value={cat} onChange={category} all="Toutes les catégories"/>
         <Select label="Qualité documentaire" values={qualities} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
-        <Select label="Date de valorisation" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
+        <Select label="Date du scrutin ou du cours" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
         {d && <>
-          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.id}</option>)}</ChoicePicker></div>
+          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.ballot?x.date.slice(0,4):x.id}</option>)}</ChoicePicker></div>
           <Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>
           {model?.key && <div className="pp-evidence">
-            <h2>{d.company} · {day(d.date)}</h2>
+            {d.ballot?<><h2>Présidentielle brésilienne de {d.date.slice(0,4)}</h2>
+            <p>{model.title} · {d.lineCount} lignes en réaux brésiliens</p>
+            <strong>{model.value}</strong>
+            <p>{model.limit} Le {day(d.date)} correspond au premier tour. La date de valorisation de chaque bien est inconnue.</p>
+            <h3>Pièces consultées le {day(d.collected)}</h3>
+            <p><a href={d.url}>Tribunal Superior Eleitoral · CC BY</a><br/>
+              Candidatos et Bens de candidatos, fichiers BR. Candidature {d.ballot} ({d.id.slice(2)}). Somme des valeurs déclarées, sans réévaluation.</p>
+            <p><a href={'https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_'+d.date.slice(0,4)+'.zip'}>Fichier des biens (ZIP)</a> · Extrait du {day(d.generated)}.</p>
+            </>:<><h2>{d.company} · {day(d.date)}</h2>
             <p>{model.scope} · {model.count} actions × {model.price}</p>
             <strong>{model.value}</strong>
             <p>{model.limit} Aucun autre actif ou passif n’est évalué.</p>
             <h3>Pièces consultées le {day(d.collected)}</h3>
             <p><a href={d.form.url}>SEC · Form 4 du {day(d.form.published)}</a><br/>
-              Tableau I, opération {d.form.row}, colonnes 5 et 6. Solde après opération, hors options et autres lignes.
-              {d.form.direction==='I' && ' Note 2, trust révocable. Les droits économiques personnels ne sont pas chiffrés.'}</p>
+              Tableau I, actions ordinaires. {d.form.holding?'Première ligne de détention indirecte après les opérations.':'Solde de l’opération '+d.form.row+', colonnes 5 et 6.'}
+              {d.form.note && ' Note '+d.form.note.slice(1)+'.'} {d.id==='CRM' && 'Le dépôt ne ventile pas les actions détenues en nom propre ou via le trust révocable.'}
+              {d.id==='NFLX' && ' Le trust est familial.'} {d.id==='NVDA' && ' Le trust est coadministré.'}
+              {d.form.holding && ' Le solde direct de '+d.form.balance.toLocaleString('fr-FR')+' actions est exclu.'}
+              {' '}Le volume de la dernière opération ({d.form.volume.toLocaleString('fr-FR')} actions) et les options ne sont pas ajoutés.</p>
             <p><a href={d.quote.url}>Morgan Stanley · 424B2 du {day(d.quote.published)}</a><br/>
-              Historique {d.id}, clôture du {day(d.date)} en USD, sans conversion.</p>
+              Historique {d.id}, clôture du {day(d.date)} en USD, sans conversion.</p></>}
           </div>}
         </>}
         <p role="status">{notice}</p>
         <details><summary>Historique local ({past.length})</summary>{past.map(k=><p key={k}>{k.split('|').filter((_,i)=>i!==1).join(' · ')}</p>)}</details>
         <details><summary>Sources et exclusions</summary>
           <p><a href="https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/">HATVP sur data.gouv.fr</a> · Contrôle du 20/12/2026, index et XML indisponibles. Les déclarations à consultation restreinte sont exclues.</p>
-          <p><a href={policy}>Réutilisation des dépôts publics EDGAR</a>. Les déclarations politiques et estimations familiales restent en attente de preuves réutilisables.</p>
+          <p><a href={policy}>Réutilisation des dépôts publics EDGAR</a>. Les estimations de fortune restent en attente de sources indépendantes réutilisables.</p>
         </details>
       </section>
       {model?.key?<Preview key={model.key} model={model} used={used} toggle={toggle}/>:<section><h2>{model?.warning||'Aucune fiche pour ces filtres'}</h2><p>Seuls les dossiers vérifiés pour ce périmètre peuvent être utilisés.</p></section>}

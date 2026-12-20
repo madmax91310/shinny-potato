@@ -1,7 +1,8 @@
 import hashlib
+import json
 import unittest
 
-from patrimoine_sec import check_form, check_quote, review
+from patrimoine_sec import check_form, check_quote, review, latest
 
 
 FORM = b'''<ownershipDocument><documentType>4</documentType>
@@ -10,17 +11,36 @@ FORM = b'''<ownershipDocument><documentType>4</documentType>
 <nonDerivativeTable><nonDerivativeTransaction>
 <securityTitle><value>Common Stock</value></securityTitle>
 <transactionDate><value>2025-08-01</value></transactionDate>
+<transactionShares><value>45</value></transactionShares>
 <sharesOwnedFollowingTransaction><value>3</value></sharesOwnedFollowingTransaction>
 <directOrIndirectOwnership><value>D</value></directOrIndirectOwnership>
 </nonDerivativeTransaction></nonDerivativeTable></ownershipDocument>'''
 QUOTE = b'<html>Morgan Stanley The closing level of the TEST Stock on August 1, 2025 was $1,158.60.</html>'
 ENTRY = dict(id='TEST', date='2025-08-01', quantity=3, priceCents=115860, currency='USD',
-             form=dict(url='form', owner='FICTIF', cik='1', row=1, direction='D',
+             form=dict(url='form', owner='FICTIF', cik='1', row=1, volume=45, balance=3, direction='D',
                        sha256=hashlib.sha256(FORM).hexdigest()),
              quote=dict(url='quote', sha256=hashlib.sha256(QUOTE).hexdigest()))
 
 
 class Sec(unittest.TestCase):
+    def test_transaction_not_balance(self):
+        self.assertTrue(check_form(ENTRY, FORM))
+        self.assertFalse(check_form({**ENTRY, 'quantity':45}, FORM))
+        self.assertFalse(check_form(ENTRY, FORM.replace(b'>45<', b'>3<')))
+
+    def test_index(self):
+        entry = {'form':{'cik':'0000000001','published':'2025-08-03'}}
+        row = dict(form=['4','4','4/A'],filingDate=['2025-09-10']*3,
+                   accessionNumber=['0000000001-25-000001']*3)
+        data = dict(cik=1,filings={'recent':row})
+        def fetch(_):
+            return b'application/json', json.dumps(data).encode()
+        self.assertEqual(latest(entry,fetch), latest(entry,fetch))
+        self.assertEqual(set(latest(entry,fetch)), {'4','4/A'})
+        data['cik'] = 2
+        with self.assertRaises(ValueError):
+            latest(entry,fetch)
+
     def test_scope(self):
         for old, new in [(b'>4<', b'>5<'), (b'TEST', b'OTHER'), (b'FICTIF', b'HOMONYME'),
                          (b'>1<', b'>2<'), (b'08-01', b'08-02'), (b'>D<', b'>I<'), (b'>3<', b'>4<')]:

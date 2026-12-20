@@ -20,7 +20,7 @@ export const samples = [
         price:49.38,priceDate:'2024-06-28',fx:1,quoteCurrency:'EUR',fraction:0.125}
     ]}]},
   {...source('C','Comparaison de ventes d’œuvres','La part individuelle est inconnue.'),
-    name:'Léonie des Brumes',category:categories[3],quality:qualities[2],
+    name:'Léonie des Brumes',category:categories[2],quality:qualities[2],
     periods:[{date:'2024-06-30',scope:'Familial',rows:[
       {type:'Autres biens',key:'Collection familiale',fraction:1,low:1200000,high:1800000}
     ]}]}

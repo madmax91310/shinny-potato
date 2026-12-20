@@ -17,7 +17,7 @@ export async function render(model){
   ctx.fillRect(0,0,1080,1350)
   ctx.fillStyle=mint
   ctx.fillRect(72,77,64,10)
-  line(model.demo?'DÉMONSTRATION':'ACTIONS · USD',160,96,540,36,mint)
+  line(model.demo?'DÉMONSTRATION':model.banner||'ACTIONS · USD',160,96,540,36,mint)
   line(model.scope.toUpperCase(),715,96,305,34,soft)
   line(model.name,72,223,936,76)
   line(model.title,72,314,936,54,mint,600)

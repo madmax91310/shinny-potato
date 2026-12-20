@@ -15,7 +15,9 @@
       "owner": "BEZOS JEFFREY P",
       "cik": "0001043298",
       "row": 6,
-      "direction": "D"
+      "direction": "D",
+      "volume": 145443,
+      "balance": 883779901
     },
     "quote": {
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988225040556/ms9478_424b2-22357.htm",
@@ -28,7 +30,7 @@
     "name": "Jensen Huang",
     "company": "Nvidia",
     "date": "2025-08-15",
-    "quantity": 72848225,
+    "quantity": 582503470,
     "priceCents": 18045,
     "currency": "USD",
     "collected": "2026-12-20",
@@ -39,7 +41,11 @@
       "owner": "HUANG JEN HSUN",
       "cik": "0001197649",
       "row": 8,
-      "direction": "D"
+      "direction": "D",
+      "volume": 1950,
+      "balance": 72848225,
+      "holding": 1,
+      "note": "F10"
     },
     "quote": {
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988225045602/ms9772_424b2-25233.htm",
@@ -63,7 +69,10 @@
       "owner": "Benioff Marc",
       "cik": "0001294693",
       "row": 8,
-      "direction": "D"
+      "direction": "D",
+      "volume": 81,
+      "balance": 11911571,
+      "note": "F2"
     },
     "quote": {
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988225045642/ms9807_424b2-25260.htm",
@@ -76,7 +85,7 @@
     "name": "Reed Hastings",
     "company": "Netflix",
     "date": "2025-08-01",
-    "quantity": 394,
+    "quantity": 2154241,
     "priceCents": 115860,
     "currency": "USD",
     "collected": "2026-12-20",
@@ -87,7 +96,11 @@
       "owner": "HASTINGS REED",
       "cik": "0001033331",
       "row": 23,
-      "direction": "D"
+      "direction": "D",
+      "volume": 100,
+      "balance": 394,
+      "holding": 1,
+      "note": "F22"
     },
     "quote": {
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988225043274/ms9706_424b2-23720.htm",
@@ -111,7 +124,10 @@
       "owner": "Musk Elon",
       "cik": "0001494730",
       "row": 25,
-      "direction": "I"
+      "direction": "I",
+      "volume": 17536,
+      "balance": 413362808,
+      "note": "F2"
     },
     "quote": {
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988225050945/ms10350_424b2-28582.htm",

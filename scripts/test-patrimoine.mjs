@@ -35,12 +35,12 @@ for(const change of [{scope:'Familial'},{method:'Cours'},{date:start.date}]){
 }
 console.log('Bilans, SCI, titres, périmètres, homonymes, conflits et retraits vérifiés.')
 
-import {catalog} from '../src/pages/patrimoine-personnalites/data.js'
-const control = {AMZN:20524020640923n,NVDA:1314546220125n,CRM:288784127324n,
-  NFLX:45648840n,TSLA:16366687019952n}
-assert.equal(new Set(catalog.map(x=>x.form.cik)).size,5)
-assert.equal(catalog.length,5)
-for (const d of catalog){
+import {catalog,securities,presidential} from '../src/pages/patrimoine-personnalites/data.js'
+const control = {AMZN:20524020640923n,NVDA:10511275116150n,CRM:288784127324n,
+  NFLX:249590362260n,TSLA:16366687019952n}
+assert.equal(new Set(securities.map(x=>x.form.cik)).size,5)
+assert.equal(securities.length,5)
+for (const d of securities){
   assert(!d.demo)
   const result=prepare(d,'Participation')
   assert.equal(BigInt(result.cents),control[d.id])
@@ -54,7 +54,13 @@ for (const d of catalog){
     {quote:null},{form:{...d.form,cik:null}},{form:{...d.form,direction:'V'}}]){
     assert.equal(prepare({...d,...patch},'Participation'),null)
   }
-  if(d.id==='TSLA')assert.match(result.tweet,/via un trust/)
+  assert.equal(prepare({...d,quantity:d.form.volume},'Participation'),null)
+  if(d.form.holding){
+    assert.equal(prepare({...d,quantity:d.form.balance},'Participation'),null)
+    assert.equal(prepare({...d,form:{...d.form,holding:undefined}},'Participation'),null)
+  }
+  if(['NFLX','NVDA','TSLA'].includes(d.id))assert.match(result.tweet,/^Le trust/)
+  if(d.id==='CRM')assert.match(result.tweet,/ou via son trust/)
 }
 const parts={key:'SCI',type:'Parts de sociétés',amount:60000,fraction:0.2,
   sci:{basis:'parts déclarées',valueOfRights:60000,provenFraction:0.2}}
@@ -64,3 +70,24 @@ assert.equal(balance({...end,rows:[{...parts,fraction:null},paid]}),null)
 assert.equal(balance({...end,rows:[{...parts,amount:500000},paid]}),null)
 assert.equal(balance({...end,rows:[parts,paid,{...parts,key:'Bien',exposure:'SCI'}]}),null)
 console.log('5 positions contrôlées au cent, SCI et dette soldée vérifiées.')
+
+// Totaux indépendants rapprochés des fichiers BR du TSE (centavos).
+const totals={'LULA':742372578,'JAIR BOLSONARO':231755473,'CIRO GOMES':303976197,
+  'SIMONE TEBET':232373538,'MARINA SILVA':11883513,'GERALDO ALCKMIN':137913170,
+  'FERNANDO HADDAD':42845109,'HENRIQUE MEIRELLES':37749670070,'DILMA':175069564,'AÉCIO NEVES':250352181}
+assert.equal(presidential.length,10)
+assert.equal(new Set(catalog.map(d=>d.name)).size,catalog.length)
+assert.equal(new Set(catalog.map(d=>d.id)).size,catalog.length)
+assert(!catalog.some(d=>d.demo))
+for(const d of presidential){
+  const m=prepare(d,'Biens déclarés')
+  assert.equal(m.cents,totals[d.ballot])
+  assert.equal(prepare({...d,values:d.values.slice(1)},'Biens déclarés'),null)
+  assert.equal(prepare({...d,values:d.values.map(()=>null)},'Biens déclarés'),null)
+  for(const s of [m.tweet,m.alt,m.cards.flat().join(' ')]){
+    assert(s.includes(m.value) && s.includes(d.date.slice(0,4)))
+  }
+  assert(m.tweet.includes(d.url) && m.tweet.includes('dettes ne sont pas déduites'))
+  assert(m.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=280)
+}
+console.log('10 déclarations de biens vérifiées. 15/20, estimations manquantes.')

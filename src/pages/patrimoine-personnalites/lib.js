@@ -45,7 +45,34 @@ export function balance(period) {
   return {assets,debts,net:assets-debts}
 }
 
+function declaration(d) {
+  const {name,date,values,lineCount,url}=d
+  if (!name || !d.ballot || !/^BR[0-9]{12}$/.test(d.id) || d.currency!=='BRL' ||
+      !['2014-10-05','2018-10-07','2022-10-02'].includes(date) ||
+      !d.generated || !d.collected || !d.updated || d.generated>d.collected ||
+      url!=='https://dadosabertos.tse.jus.br/dataset/candidatos-'+date.slice(0,4) ||
+      !Array.isArray(values) || !lineCount || lineCount!==values.length ||
+      !values.every(n=>Number.isSafeInteger(n)&&n>=0)) return null
+  const cents=values.reduce((sum,n)=>sum+n,0)
+  if (!Number.isSafeInteger(cents) || cents<=0) return null
+  const value=(cents/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' R$'
+  const scope='Brésil'
+  const title='Total brut des biens déclarés'
+  const limit='Les dettes ne sont pas déduites.'
+  const credit='TSE · CC BY'
+  const cards=[['Présidentielle du '+day(date),value,lineCount+' lignes déclarées','Montants en réaux brésiliens']]
+  const tweet=`Pour la présidentielle brésilienne de ${date.slice(0,4)}, ${name} a déclaré ${value} de biens.
+
+Ce total brut additionne ${lineCount} lignes en réaux brésiliens. ${limit}
+
+Source · ${credit} ${url}`
+  const alt=[name,title,scope,...cards.flat(),limit,credit].join(' · ')
+  return {name,title,scope,limit,cards,credit,alt,tweet,cents,value,banner:'DÉCLARATION · BRL',
+    key:[d.id,d.version,'Biens déclarés',date,scope].join('|')}
+}
+
 export function angles(d) {
+  if (!d.demo && d.quality===qualities[0]) return ['Biens déclarés']
   if (d.quality!==qualities[0]) return [d.quality===qualities[1]?'Participation':'Estimation']
   return [...(d.periods.length===2?['Évolution']:[]),'Portrait','Ventilation']
 }
@@ -53,6 +80,7 @@ export function angles(d) {
 export function prepare(d,angle,index=0) {
   if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
   if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
+  if (!d.demo && angle==='Biens déclarés') return index===0 ? declaration(d) : null
   if (!d.demo) return angle==='Participation' && index===0 ? position(d) : null
   const p=d.periods[index]
   if (!p || d.currency!=='EUR' || !d.method || !d.limit || !d.organization) return null
