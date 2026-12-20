@@ -9,8 +9,6 @@ import { getInstrumentPeaStatus, INSTRUMENTS_BY_ISIN } from '../src/data/instrum
 import { PEA_REVIEWS_BY_ISIN } from '../src/data/instrument-pea.js'
 import { getInstrumentFacts } from '../src/data/instrument-facts.js'
 import { getComparisonPerformance } from '../src/pages/tweet-midi/comparisonPerformance.js'
-import { buildDuel } from '../src/pages/portfolio-duels/lib.js'
-import { DUELS } from '../src/pages/portfolio-duels/data.js'
 import { CATALOG, euroReturn, EUR_USD } from '../src/data/duel-assets.js'
 import { INDEX_DECISION_CASES } from '../src/data/index-decision-cases.js'
 import { getCurrentIndexFacts as getIndexFacts } from '../src/data/index-facts.js'
@@ -42,13 +40,11 @@ for (const proof of capture.funds) {
  assert.ok(Math.abs(euroReturn(asset,2025)-expected)<1e-10, 'Une cotation EUR ne transforme pas les rendements NAV USD en rendements EUR')
  assert.equal(HISTORY[proof.id], undefined, 'Pas de série mensuelle inventée à partir des tableaux annuels')
  const record = DATA_CATALOG.find(x => x.type === 'instrument' && x.id === proof.isin)
- for (const path of ['/fiches-etf','/comparatif-etf','/generateur-portefeuilles','/duels-portefeuilles']) assert(record.consumers.some(c => c.path === path), `${proof.isin}: ${path}`)
+ for (const path of ['/fiches-etf','/generateur-portefeuilles']) assert(record.consumers.some(c => c.path === path), `${proof.isin}: ${path}`)
 }
 const undocumented=Object.keys(INSTRUMENTS_BY_ISIN).find(isin=>PEA_REVIEWS_BY_ISIN[isin]?.eligible==null)
 if(undocumented)assert.equal(getInstrumentPeaStatus(undocumented),null,'Un instrument enregistré sans preuve PEA reste inconnu')
 assert.throws(()=>getInstrumentPeaStatus('__missing_metadata_test__'),/Produit inconnu/,'Un identifiant invalide ne devient pas un instrument documenté')
-assert.equal(buildDuel(DUELS.find(x => x.id === 'emergents-chine')).years[0],2022, 'Ex-China : aucune année avant la première année complète du fonds')
-for (const id of ['world-jeux-video','world-innovation-medicale','sante-innovation-biotech','world-immo-infrastructure']) assert.equal(buildDuel(DUELS.find(x => x.id === id)).years[0],2020)
 for (const id of ['msci-world-sector-neutral-quality','msci-world-enhanced-value','msci-em-ex-china']) {
  const sheet = SHEETS.find(x => x.id === id)
  assert.deepEqual(sheet.countries,getIndexFacts(id,'2026-09-30').countries)

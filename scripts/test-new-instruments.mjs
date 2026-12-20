@@ -1,10 +1,8 @@
 import RAW_MONTHLY_QUOTES from '../src/data/automated-etf-monthly.json' with {type:'json'}
 import {manualPortfolioCategory,AUTOMATIC_RECIPE_ISINS} from '../src/data/automated-portfolio-funds.js'
-import {buildCustomDuel} from '../src/pages/portfolio-duels/lib.js'
 import ANNUAL_FX from '../src/data/annual-fx.json' with {type:'json'}
 import {getETFArt} from '../src/pages/etf-sheets/visualIdentity.js'
-import {getManualDuelArt} from '../src/pages/portfolio-duels/visualIdentity.js'
-import {CATALOG as DUEL_ASSETS} from '../src/data/duel-assets.js'
+import {CATALOG as DUEL_ASSETS,euroReturn} from '../src/data/duel-assets.js'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import IDENTITIES from '../src/data/new-instrument-identities.json' with {type:'json'}
@@ -28,7 +26,6 @@ import {ASSETS as PERFORMANCE,getAnnualReturns} from '../src/pages/tweet-midi/da
 import {ANNIVERSAIRE_ELIGIBLE_ASSETS} from '../src/pages/tweet-midi/data/marketHistory.js'
 import {DEFAULT_THEMES} from '../src/data/etf-themes.js'
 import {buildTweetText as compareText} from '../src/pages/etf-tweets/lib/tweetFormat.js'
-import {getComparisonPaperCards} from '../src/pages/tweet-midi/comparatifEtfImage.js'
 import {derive,buildTweetText} from '../src/pages/investment-calculator/lib.js'
 import {RANKING_ASSETS,ANNUAL_ASSETS} from '../src/pages/performance-rankings/data.js'
 import {periodReturn} from '../src/pages/performance-rankings/engine.js'
@@ -58,7 +55,6 @@ for(const identity of IDENTITIES){
  if(identity.portfolioCategory==='emergents'&&!/volatility/i.test(identity.name))assert.equal(exposureGroup(identity),'Émergents')
  for(const query of [isin,identity.name,listing.ticker])assert(filterAssetOptions([option],{query}).some(r=>r.id===id),query)
  const art=getETFArt(id);assert(fs.existsSync(`public/asset-art/${art.scene}`))
- assert.deepEqual(getManualDuelArt(identity),art)
  const text=buildText(etf)
  assert(text.includes(isin)&&text.includes(listing.ticker)&&text.includes(ETF_TER_BY_ISIN[isin].replace(/(\d)\s*%/g,'$1 %')))
  assert(text.includes('Ce que tu achètes')&&text.includes('Le point de vigilance'))
@@ -116,7 +112,6 @@ for(const source of NAV_SOURCES){
 for(const comparison of COMPARISONS){
  const theme=DEFAULT_THEMES.find(r=>r.id===comparison.id);assert(theme)
  const text=compareText(theme);assert(text.includes(comparison.cloture))
- assert(getComparisonPaperCards(theme).length===comparison.funds.length)
  for(const isin of comparison.funds)assert(text.includes(isin))
 }
 // A missing future year never becomes a zero, an index return or a synthetic quote.
@@ -140,9 +135,7 @@ for(const fund of IDENTITIES){
   assert(!calendar,`${fund.isin}: manual duel admission with fresh proof`)
   continue
  }
- const result=buildCustomDuel({left:[{id:asset.id,pct:100}],right:[{id:asset.id,pct:100}]})
- let capital=10000
- for(const year of result.years){
+ for(const year of Object.keys(asset.calendarReturns)){
   let raw,currency
   if(asset.basis==='market-price'){
    // A newly collected exchange quote is not the issuer's NAV in another currency.
@@ -161,14 +154,9 @@ for(const fund of IDENTITIES){
   assert(['EUR','USD'].includes(currency))
   const ratio=currency==='USD'?ANNUAL_FX.years[year-1].value/ANNUAL_FX.years[year].value:1
   const annual=((1+raw/100)*ratio-1)*100
-  assert(Math.abs(result.a.annual[year]-annual)<1e-9)
-  capital*=1+annual/100
+  assert(Math.abs(euroReturn(asset,year)-annual)<1e-9)
  }
- assert.equal(result.currency,'EUR')
- assert(Math.abs(result.a.final-capital)<1e-7)
- assert.equal(result.a.final,result.b.final)
 }
-console.log('Duels manuels : preuves NAV à jour ou cotations exactes sélectionnées, change historique de décembre et capitalisation rapprochés.')
 
 // A newly qualified exchange history must retain the exact identity's role.
 for(const identity of IDENTITIES){

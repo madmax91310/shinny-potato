@@ -37,12 +37,6 @@ try {
     await page.locator('.publication-image-stage img').waitFor({state:'visible'})
     await page.screenshot({path:`test-artifacts/global-equities/generator-${asset.id}.png`,fullPage:true})
 
-    await page.goto(`${base}/duels-portefeuilles?asset=equity-${asset.id}`,{waitUntil:'networkidle'})
-    assert((await page.locator('#pd-tweet').inputValue()).includes(asset.label))
-    assert.equal(await page.locator('.pd-table tbody tr').count()>=3,true)
-    const download=page.waitForEvent('download')
-    await page.getByRole('button',{name:'🖼️ Télécharger l’image PNG',exact:true}).click()
-    assert((await download).suggestedFilename().endsWith('.png'))
   }
   await page.goto(`${base}/classements-performances`,{waitUntil:'networkidle'})
   await page.getByRole('button',{name:'Personnaliser les actifs',exact:true}).click()
@@ -70,5 +64,5 @@ try {
   await page.getByRole('tab',{name:'Image',exact:true}).click()
   await page.locator('.publication-image-stage img').waitFor({state:'visible'})
   assert.deepEqual(errors,[])
-  console.log('Global equities browser: 50 searchable stocks, 5 exposure/DCA/generator/duel PNGs, Indian ranking, native currencies and mobile verified.')
+  console.log('Global equities browser: 50 searchable stocks, 5 exposure/DCA/generator PNGs, Indian ranking, native currencies and mobile verified.')
 } finally {await browser?.close();server?.kill()}

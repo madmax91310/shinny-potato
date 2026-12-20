@@ -12,15 +12,6 @@ try {
  for(const width of [390,1280]) {
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(`${base}/duels-portefeuilles`,{waitUntil:'networkidle'})
-  const preview=page.locator('.workspace-view-switch').getByRole('button',{name:'Aperçu',exact:true})
-  if(await preview.isVisible())await preview.click()
-  const comparison=page.getByText('Comparer les expositions actuelles de A et B',{exact:true})
-  await comparison.waitFor()
-  await comparison.click()
-  await page.getByText(/Ces compositions actuelles expliquent/).waitFor()
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false)
-  await page.screenshot({path:`test-artifacts/portfolio-roadmap/duel-${width}.png`,fullPage:true})
   await page.goto(`${base}/generateur-portefeuilles`,{waitUntil:'networkidle'})
   const generatorPreview=page.locator('.workspace-view-switch').getByRole('button',{name:'Réglages',exact:true})
   if(await generatorPreview.isVisible())await generatorPreview.click()

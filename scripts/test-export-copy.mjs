@@ -64,15 +64,6 @@ try {
     const { SHEETS } = await module('data/index-factsheets.js')
     const { renderFactsheetImage } = await module('pages/factsheet-tweets/canvasImage.js')
     for (const sheet of SHEETS) await check(`facts-${sheet.id}`, () => renderFactsheetImage(sheet))
-    const { FAMILIES } = await module('data/index-comparisons.js')
-    const { getIndexComparisonPairs } = await module('data/index-comparison-pairs.js')
-    const { renderIndexImage } = await module('pages/index-comparator/imageExport.js')
-    for (const family of FAMILIES.flatMap(getIndexComparisonPairs)) await check(`indices-${family.pairId}`, () => renderIndexImage(family), (words) => {
-      const dates = family.indices.map(index => index.indexFacts?.asOf)
-      return !dates.every(date => date && date === dates[0]) || words.some(word => word.includes(dates[0].split('-').reverse().join('/')))
-    })
-    const { DEFAULT_THEMES: THEMES } = await module('data/etf-themes.js')
-    const { renderComparatifEtfImage } = await module('pages/tweet-midi/comparatifEtfImage.js')
     const { notions: TERMES } = await module('pages/tweet-midi/data/ficheLexiqueCatalogue.js')
     const { renderFicheLexiqueImage, getLexiqueVisual, LEXIQUE_VISUALS } = await module('pages/tweet-midi/ficheLexiqueImage.js')
     if (Object.keys(LEXIQUE_VISUALS).length !== TERMES.length) throw new Error('Incomplete lexicon artwork')
@@ -81,11 +72,6 @@ try {
       await check(`lexique-${terme.id}`, () => renderFicheLexiqueImage({ termeId: terme.id }), (words, text) =>
         words.at(-1) === 'Épargnant Libre' && words.slice(0,-1).join(' ') === visual.title)
     }
-    for (const theme of THEMES) await check(`compare-${theme.id}`, () => renderComparatifEtfImage(theme), (words, text) => !text.includes('COMPARATIF') && !/, CTO/.test(text) )
-    const { DUELS } = await module('pages/portfolio-duels/data.js')
-    const { buildDuel } = await module('pages/portfolio-duels/lib.js')
-    const { renderDuelImage } = await module('pages/portfolio-duels/canvasImage.js')
-    for (const definition of DUELS) await check(`duel-${definition.id}`, () => renderDuelImage(buildDuel(definition)), (_, text) => !/DUEL DE PORTEFEUILLES|PIRE ANNÉE|ÉDITION LIBRE/.test(text))
     const { generatePortfolio } = await module('pages/portfolio-generator/engine.js')
     const { renderPortfolioImage } = await module('pages/portfolio-generator/canvasImage.js')
     await check('generator', () => renderPortfolioImage(generatePortfolio([], 'equilibre', 'generaliste')), (words, text) => !words.some(word => /100\s*%/.test(word)) && !/NON PRÉDICTIF|Répartition de|portefeuille|COMPOSITION|…/.test(text))

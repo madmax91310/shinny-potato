@@ -6,12 +6,9 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 
 | Outil | Route |
 |---|---|
-| Portefeuilles publics | /portefeuilles-publics |
 | Où va l’argent des ETF ? | /flux-etf |
 | Le patrimoine des personnalités | /patrimoine-personnalites |
-| Comparateur d’indices | /comparateur-indices |
 | Idées de publications | /idees-classements |
-| Hey @Grok | /hey-grok |
 | Qui a vraiment gagné ? | /classements-performances |
 | Portefeuille & DCA | /le-dca-de |
 | Le budget de… | /le-budget-de |
@@ -25,16 +22,13 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | Bibliothèque de données | /bibliotheque-donnees |
 | Et si tu avais investi ? | /calculateur-investissement |
 | Générateur de portefeuilles | /generateur-portefeuilles |
-| Duel de portefeuilles | /duels-portefeuilles |
 | Présentation d'ETF | /fiches-etf |
 | Comparatif courtiers | /comparatif-courtiers |
 | Fiche lexique | /fiche-lexique |
-| Comparatif ETF | /comparatif-etf |
 | Il y a X ans | /il-y-a-x-ans |
 | Performance depuis | /performance-depuis |
 | La France d’hier à aujourd’hui | /pouvoir-achat |
 | Dilemme | /dilemme |
-| Histoires de marchés | /faits-marquants-marches |
 | Humour boursier | /humour-boursier |
 | Banque de tweets | /banque-tweets |
 | Coulisses des indices | /tweets-factsheets |

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { editorialWeek, parisDay, periods } from '../src/data/editorial-calendar.js'
-import { HOME_TOOLS } from '../src/tools.js'
+import { HOME_TOOLS, TOOLS, WEEKLY_ORDER, TOOL_GROUPS, LIBRARY } from '../src/tools.js'
+import workflows from '../src/data/automation-workflows.json' with { type: 'json' }
+import summaries from '../src/data/tool-summaries.json' with { type: 'json' }
+import { tools as bankTools } from '../src/pages/tweet-bank/selection.js'
+import { FORMATS } from '../src/pages/tweet-midi/constants.js'
 import { reference, times } from './editorial-reference.mjs'
 
 const civil = iso => parisDay(new Date(iso))
@@ -35,11 +39,17 @@ for (let n = -3; n <= 6; n++) {
   }
 }
 assert.equal(paths.size, 16)
-for (const path of ['/pouvoir-achat', '/faits-marquants-marches', '/banque-tweets',
-  '/radar-editorial', '/comparatif-courtiers', '/comparatif-etf', '/comparateur-indices',
-  '/hey-grok', '/duels-portefeuilles', '/portefeuilles-publics']) {
+for (const path of ['/pouvoir-achat', '/banque-tweets',
+  '/radar-editorial', '/comparatif-courtiers']) {
   assert(!paths.has(path))
   assert(HOME_TOOLS.some(tool => tool.to === path), path)
+}
+const registries = JSON.stringify([TOOLS, HOME_TOOLS, WEEKLY_ORDER, TOOL_GROUPS, LIBRARY,
+  workflows, summaries, bankTools, FORMATS])
+for (const slug of ['comparatif-etf', 'comparateur-indices', 'duels-portefeuilles',
+  'faits-marquants-marches', 'portefeuilles-publics', 'hey-grok']) {
+  assert(!paths.has('/' + slug), slug)
+  assert(!registries.includes(slug), slug)
 }
 for (const instant of ['2026-12-13T23:00Z', '2026-12-20T23:00Z', '2026-12-27T23:00Z',
   '2027-01-03T23:00Z', '2027-03-28T22:00Z', '2027-10-31T23:00Z']) {

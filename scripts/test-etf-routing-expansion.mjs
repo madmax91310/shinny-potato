@@ -8,19 +8,13 @@ import { qualifyExposureClassification } from '../src/lib/exposure-classificatio
 import { PROFILES } from '../src/pages/portfolio-generator/theses.js';
 import { getRecipes } from '../src/pages/portfolio-generator/recipes.js';
 import { getAsset } from '../src/data/portfolio-assets.js';
-import { getDuelArt } from '../src/pages/portfolio-duels/visualIdentity.js';
-import { CATALOG } from '../src/data/duel-assets.js';
-import { existsSync } from 'node:fs';
 assert(Object.keys(PERFORMANCE_ART).every(id => ASSET_ORDER.includes(id)), 'No historical illustration before its monthly series is connected');
 const inventory=new Set(ETF_DEVELOPMENT_CATALOG.flatMap(lot=>lot.entries.map(([,isin])=>isin)));
 assert(ETFS.every(etf=>inventory.has(etf.isin)), 'Every published ETF appears in the routing inventory');
 for(const isin of ['IE00BSPLC413','IE00BG0SKF03','IE00BCRY6557']) {
  const entry=etfDevelopmentEntry(isin);
  assert(entry.collected && entry.sheet && entry.sixYears);
- for(const kind of ['sheet','comparison','duel']) assert(entry.tools.some(tool=>tool.kind===kind));
- const asset=CATALOG.find(asset=>asset.isin===isin);
- const art=getDuelArt(asset);
- assert(existsSync(`public/asset-art/${art.scene}`),art.scene);
+ for(const kind of ['sheet']) assert(entry.tools.some(tool=>tool.kind===kind));
 }
 const em=AUTOMATED_ETF.IE00BG0SKF03;
 assert(em.sectors.rows.some(row=>row.name==='Steel' && row.label==='Steel'));

@@ -19,8 +19,7 @@ import { convertCalendarReturn } from '../src/data/calendar-fx.js'
 import { qualifyHistoryWindow } from '../src/data/history-window-quality.js'
 import { ASSETS as portfolios } from '../src/data/portfolio-assets.js'
 import { CATALOG, euroReturn } from '../src/data/duel-assets.js'
-import { computeYearlyPerf, assetReturn } from '../src/pages/portfolio-generator/performance.js'
-import { buildCustomDuel } from '../src/pages/portfolio-duels/lib.js'
+import { assetReturn } from '../src/pages/portfolio-generator/performance.js'
 import { latestCommonYears } from '../src/data/annual-window.js'
 import { isNavTotalReturn, monthlyHistoryMethod } from '../src/lib/performance-conventions.js'
 import performanceEngine from '../src/pages/tweet-midi/engines/performance.js'
@@ -53,7 +52,7 @@ for(const [isin,reason] of selected){
    histories:history.map(([id,a])=>({id,currency:a.currency,basis:a.historyConvention??a.valuationBasis??a.priceMethod,start:a.points[0].date,end:a.points.at(-1).date,sourceUrls:a.sourceUrls,checkedAt:a.checkedAt,method:a.method,allowPriceOverride:a.allowPriceOverride??true}))})
  for(const currency of ['EUR','USD']){
   const presentation=getAnnualPerformance({...sheet,performanceCurrency:currency}),compare=getComparisonPerformance(isin,available.map(([y])=>Number(y)),currency)
-  for(const r of compare?.rows??[]){const value=mapOf(presentation)[r.year];if(!Number.isFinite(value))continue;close(value,r.pct,`${isin} presentation/comparison`);add('Présentation ETF / Comparatif ETF',isin,String(r.year),currency,value,r.pct,`Même calendrier de la part ; ${annual?.sourceKind??annual?.basis??'voir preuve'} ; conversion de décembre à décembre ; frais du fonds inclus`)}
+  for(const r of compare?.rows??[]){const value=mapOf(presentation)[r.year];if(!Number.isFinite(value))continue;close(value,r.pct,`${isin} presentation/comparison`);add('Présentation ETF / Contrôle des rendements ETF',isin,String(r.year),currency,value,r.pct,`Même calendrier de la part ; ${annual?.sourceKind??annual?.basis??'voir preuve'} ; conversion de décembre à décembre ; frais du fonds inclus`)}
  }
  for(const [id,a] of history){
   const start=a.points[0].date>'2023-12'?a.points[0].date:'2023-12',end=a.points.at(-1).date
@@ -87,14 +86,8 @@ for(const [isin,reason] of selected){
 let shared=0
 for(const a of portfolios.filter(a=>a.isin))for(const b of CATALOG.filter(b=>b.isin===a.isin)){
  const years=latestCommonYears([a.calendarReturns,b.calendarReturns],{minimum:3})
- for(const year of years){const x=assetReturn(a,year),y=euroReturn(b,year);close(x,y,`${a.id}/${b.id}/${year}`);shared++;add('Générateur / Duels — une ligne',a.isin,String(year),'EUR',x,y,`Même calendrier sélectionné, conversion historique aux deux bornes, 100 % de la ligne ; ${a.id}/${b.id}`)}
+ for(const year of years){const x=assetReturn(a,year),y=euroReturn(b,year);close(x,y,`${a.id}/${b.id}/${year}`);shared++;add('Générateur / calendrier EUR — une ligne',a.isin,String(year),'EUR',x,y,`Même calendrier sélectionné, conversion historique aux deux bornes, 100 % de la ligne ; ${a.id}/${b.id}`)}
 }
-const lines=[['msci_world_ishares',60],['sp500_ishares',40]],selection=lines.map(([id,pct])=>({...portfolios.find(a=>a.id===id),pct}))
-const perf=computeYearlyPerf(selection),duel=buildCustomDuel({left:lines.map(([id,pct])=>({id,pct})),right:[{id:'msci_world_ishares',pct:100}]})
-for(const y of duel.years){close(perf[y],duel.a.annual[y],'multi-line yearly');add('Générateur / Duels — plusieurs lignes','60 % World / 40 % S&P 500',String(y),'EUR',perf[y],duel.a.annual[y],'Poids rétablis au début de chaque année ; mêmes années communes ; hors courtage/fiscalité')}
-const decimalLines=[{id:'europe-retail',pct:25},{id:'europe-construction',pct:20},{id:'euro-ultrashort-ishares',pct:55}],decimalSelection=decimalLines.map(row=>({...portfolios.find(a=>a.id===row.id),pct:row.pct}))
-const decimalPerf=computeYearlyPerf(decimalSelection),decimalDuel=buildCustomDuel({left:decimalLines,right:[{id:'euro-ultrashort-ishares',pct:100}]})
-for(const year of decimalDuel.years){close(decimalPerf[year],decimalDuel.a.annual[year],'three-line decimal sum');add('Générateur / Duels — trois lignes EUR',decimalLines.map(l=>`${l.pct}% ${l.id}`).join(' / '),String(year),'EUR',decimalPerf[year],decimalDuel.a.annual[year],'Calendriers EUR identiques ; somme décimale exacte des rendements pondérés ; aucun arrondi intermédiaire')}
 add('Correction de sommation décimale','DE000A0H08P6 25 % / DE000A0H08F7 20 % / IE00BCRY6557 55 %','2024','EUR',1.4+2.2275+2.8225,6.45,'Capture immuable de master 414bd67 : 25 % × 11,29 % + 20 % × 7 % + 55 % × 4,05 % = 6,45 % ; affichage ancien +6,4 %, corrigé +6,5 % ; pas de valeur de source réécrite','erreur de calcul corrigée')
 // Indices retain their exact income variant and never acquire a fund ISIN.
 for(const id of ['msciWorld','msciAcwi'])for(const currency of ['USD','EUR']){
@@ -126,7 +119,7 @@ for(const currency of ['USD','EUR']){
  const after=computeComparison(settings,'bitcoin','bitcoin','lump','dca').sides[1].result.finalValue
  add('Correction prix final commun','bitcoin',`${settings.startYm}/${settings.endYm}`,currency,before,after,'Même actif : 61 versements de 100, valorisation des unités au prix saisi 100 000 USD converti au fixing final ; ancien côté B ignorait la saisie','erreur de calcul corrigée')
 }
-const inputs=['src/data/automated-etf.json','src/data/automated-etf-monthly.json','src/data/monthly-duel-returns.json','src/data/monthly-fx.json','src/data/financial-history-restrictions.json','src/data/history-window-restrictions.json','src/lib/weighted-annual-return.js','src/lib/investment-series.js','src/lib/performance-conventions.js','src/data/calendar-fx.js','src/pages/investment-calculator/comparison.js','src/pages/portfolio-generator/performance.js','src/pages/portfolio-duels/lib.js']
+const inputs=['src/data/automated-etf.json','src/data/automated-etf-monthly.json','src/data/monthly-duel-returns.json','src/data/monthly-fx.json','src/data/financial-history-restrictions.json','src/data/history-window-restrictions.json','src/lib/weighted-annual-return.js','src/lib/investment-series.js','src/lib/performance-conventions.js','src/data/calendar-fx.js','src/pages/investment-calculator/comparison.js','src/pages/portfolio-generator/performance.js']
 const result={schema:1,generatedAt:new Date().toISOString(),base:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),inputs:Object.fromEntries(inputs.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),coverage,sharedAnnualComparisons:shared,navMethodCount:Object.values(histories).filter(isNavTotalReturn).length,rows,
  limits:['Calculs depuis les registres courants : aucune recollecte ni certification indépendante des observations sources.','Une différence NAV/cotation ne prouve pas à elle seule la validité de son amplitude. Les fenêtres déjà refusées restent refusées.','Les calendriers annuels ne créent aucun historique mensuel ni niveau brut ; les proxies admis restent des simulations distinctes.']}
 if(process.argv.includes('--write')){

@@ -106,7 +106,6 @@ jobs:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.12'
-      # Reuse the existing X text counter for qualified Grok suggestions.
       - run: npm ci --omit=dev --ignore-scripts
       - run: python -m unittest discover -s scripts -p 'test_dws_reconciliation.py'
       - run: node scripts/test-dws-reconciliation.mjs
@@ -222,7 +221,6 @@ jobs:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.12'
-      # Reuse the existing X text counter for qualified Grok suggestions.
       - run: npm ci --omit=dev --ignore-scripts
       - run: python -m unittest discover -s scripts -p 'test_dws_reconciliation.py'
       - run: node scripts/test-dws-reconciliation.mjs

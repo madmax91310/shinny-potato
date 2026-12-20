@@ -181,7 +181,6 @@ class ObservationRebaseTests(unittest.TestCase):
                      'public/data/investors/ackman.json',
                      'public/data/investors/review-metadata.json',
                      'public/data/investors/other.json',
-                     'src/pages/hey-grok/App.css',
                      'src/pages/investment-calculator/lib.js', 'src/data/monthly-fx.json',
                      'scripts/source-snapshots/inflation-automated.json',
                      'scripts/collect_presentation_actors.py', 'src/data/inflation-monthly.js',
@@ -946,22 +945,22 @@ else:
     def test_reader_independence_is_not_assumed_for_other_collectors(self):
         self.assert_refused('scripts/lib/radar-consumer.mjs', 'publication')
 
-    def test_actual_13f_and_grok_race_revalidates_combined_tree(self):
-        for path in ['public/data/investors/ackman.json','public/data/investors/review-metadata.json','src/pages/hey-grok/App.css']:
+    def test_actual_13f_race_revalidates_combined_tree(self):
+        for path in ['public/data/investors/ackman.json','public/data/investors/review-metadata.json']:
             self.f.advance_remote(path)
         result=self.publish('market', "test -f validated.json")
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(self.f.git(self.f.remote,'show','master:validated.json'),'validated update')
-        for path in ['public/data/investors/ackman.json','public/data/investors/review-metadata.json','src/pages/hey-grok/App.css']:
+        for path in ['public/data/investors/ackman.json','public/data/investors/review-metadata.json']:
             self.assertNotEqual(self.f.git(self.f.remote,'show','master:'+path),'original')
 
-    def test_13f_and_grok_changes_never_bypass_failed_revalidation(self):
+    def test_13f_changes_never_bypass_failed_revalidation(self):
         self.f.advance_remote('public/data/investors/ackman.json')
-        self.assert_refused('src/pages/hey-grok/App.css','market','false')
+        self.assert_refused('public/data/investors/review-metadata.json','market','false')
 
-    def test_13f_and_grok_changes_do_not_hide_changed_fx(self):
+    def test_13f_changes_do_not_hide_changed_fx(self):
         self.f.advance_remote('public/data/investors/ackman.json')
-        self.f.advance_remote('src/pages/hey-grok/App.css')
+        self.f.advance_remote('public/data/investors/review-metadata.json')
         self.assert_refused('src/data/monthly-fx.json','market')
 
     def test_no_general_investor_or_other_producer_exception(self):

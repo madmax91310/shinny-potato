@@ -47,7 +47,7 @@ BUDGET_READERS = {
     'src/pages/budget-profiles/storage.js',
 }
 # Observed refusal43234485008: navigation/editorial/comparison publication
-# changed during acquisition. All nine paths are outside the real baseline
+# changed during acquisition. These paths are outside the real baseline
 # dependency graph on both snapshots; never grant them a shared-source exemption.
 PUBLICATION_READERS = {
     'scripts/build-app-inventory.mjs',
@@ -56,8 +56,6 @@ PUBLICATION_READERS = {
     'src/App.jsx',
     'src/data/editorial-calendar.js',
     'src/pages/Home.jsx',
-    'src/pages/index-comparator/App.jsx',
-    'src/pages/index-comparator/index-comparator.css',
     'src/tools.js',
 }
 # Monthly recording refusal 45052286207 when the annual ranking changed
@@ -154,30 +152,6 @@ BUDGET_ARTIFACT = '''      - uses: actions/upload-artifact@v7.0.1
           if-no-files-found: ignore
           retention-days: 14
 '''
-PUBLIC_PORTFOLIO_BROWSER_ANCHOR = '      - run: node scripts/run-browser-checks.mjs ${{ matrix.shard }} 6\n'
-PUBLIC_PORTFOLIO_ARTIFACT = '''      - uses: actions/upload-artifact@v7.0.1
-        if: always()
-        with:
-          name: public-portfolio-proof-${{ matrix.shard }}
-          path: test-artifacts/public-portfolios
-          if-no-files-found: ignore
-          retention-days: 7
-'''
-
-
-def public_portfolio_artifact_only(before, after):
-    """Exact #1354/#1358 support archive, in either direction; no gate edit."""
-    if not isinstance(before, str) or not isinstance(after, str):
-        return False
-    for plain, archived in [(before, after), (after, before)]:
-        if (plain.count(PUBLIC_PORTFOLIO_BROWSER_ANCHOR) == 1
-                and 'name: public-portfolio-proof-' not in plain
-                and archived == plain.replace(PUBLIC_PORTFOLIO_BROWSER_ANCHOR,
-                    PUBLIC_PORTFOLIO_BROWSER_ANCHOR + PUBLIC_PORTFOLIO_ARTIFACT, 1)):
-            return True
-    return False
-
-
 def budget_browser_addition_only(base, upstream, path):
     if path != BROWSER_LIST:
         return False
@@ -197,7 +171,7 @@ def budget_artifact_reader(base, upstream, paths, entries):
     budget_only = (before is not None and before.count(BROWSER_ANCHOR) == 1
                    and BUDGET_ARTIFACT not in before
                    and after == before.replace(BROWSER_ANCHOR, BROWSER_ANCHOR + BUDGET_ARTIFACT, 1))
-    if not (budget_only or public_portfolio_artifact_only(before, after)):
+    if not budget_only:
         raise ValueError('Protected publication workflow changed beyond the exact Budget artifact addition')
     for ref in (base, upstream):
         for entry in entries:

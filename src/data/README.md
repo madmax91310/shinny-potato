@@ -1,6 +1,6 @@
 # Bibliothèque commune des données
 
-Les effectifs et outils accessibles sont générés dans [l’inventaire automatique](../../docs/app-inventory.md). Le comparateur d’indices cité ci-dessous désigne un moteur interne sans route publique.
+Les effectifs et outils accessibles sont générés dans [l’inventaire automatique](../../docs/app-inventory.md).
 
 Les outils identifient une part par son ISIN et lisent ses données partagées ici.
 Les contenus des fiches et formats communs résident aussi dans cette bibliothèque ;
@@ -8,23 +8,23 @@ les pages gardent leur logique d’affichage. Les chiffres partagés sont servis
 
 | Donnée | Fichier commun | Outils consommateurs |
 | --- | --- | --- |
-| Identité et libellés | `instruments.js` | Fiches ETF, Comparatif ETF, Comparateur d’indices, Générateur |
-| Frais | `etf-ter.js` | Fiches ETF, Comparatif ETF, Comparateur d’indices |
-| Encours | `instrument-aum.js` | Fiches ETF, Comparateur d’indices |
-| Cotations, ticker, place et devise | `instrument-listings.js` | Fiches ETF, Comparatifs ETF, Comparateur d’indices |
+| Identité et libellés | `instruments.js` | Fiches ETF, Générateur |
+| Frais | `etf-ter.js` | Fiches ETF |
+| Encours | `instrument-aum.js` | Fiches ETF |
+| Cotations, ticker, place et devise | `instrument-listings.js` | Fiches ETF |
 | Recherche et export communs | `catalog.js` | Bibliothèque de données et commande `data:search` |
 | Métadonnées normalisées | `evidence.js`, `comparator-return-evidence.js`, `supporting-evidence.js` | Recherche, export JSON, audits |
 | Séries historiques d’indices | `index-returns.js` | Coulisses des indices, Bibliothèque de données |
-| Familles et variantes éditoriales | `index-comparisons.js`, `index-factsheets.js` | Comparateur, Coulisses, Bibliothèque de données |
-| Composition des indices par photographie | `index-facts.js` | Coulisses des indices, Comparateur d’indices |
-| Caractéristiques | `instrument-facts.js` | Fiches ETF, Comparateur d’indices |
-| Éligibilité PEA documentée | `instrument-pea.js` | Fiches ETF, Comparatif ETF, Comparateur d’indices |
-| Rendements 2020–2025 | `instrument-returns.js`, `verified-returns.js` | Générateur, Fiches ETF, Duels de portefeuilles, fiches de composition |
-| Historique 2023–2025 propre au comparateur | `instrument-comparator-returns.js` | Comparateur d’indices, fiches de composition |
-| Prix historiques, inflation et Livret A | `market-history.js` | Calculateur, Tweet Midi, pouvoir d’achat, Duels |
-| Catalogue des supports et catégories | `portfolio-assets.js` | Générateur de portefeuilles, Duels |
-| Fiches ETF et textes de présentation | `etf-cards.js` | Fiches ETF, Duels, audits |
-| Thèmes et textes des comparatifs ETF | `etf-themes.js` | Tweet Midi, audits |
+| Familles et variantes éditoriales | `index-comparisons.js`, `index-factsheets.js` | Audits, Coulisses, Bibliothèque de données |
+| Composition des indices par photographie | `index-facts.js` | Coulisses des indices |
+| Caractéristiques | `instrument-facts.js` | Fiches ETF |
+| Éligibilité PEA documentée | `instrument-pea.js` | Fiches ETF |
+| Rendements 2020–2025 | `instrument-returns.js`, `verified-returns.js` | Générateur, Fiches ETF, fiches de composition |
+| Historique 2023–2025 propre au comparateur | `instrument-comparator-returns.js` | Bibliothèque de données, fiches de composition |
+| Prix historiques, inflation et Livret A | `market-history.js` | Calculateur, Tweet Midi, pouvoir d’achat |
+| Catalogue des supports et catégories | `portfolio-assets.js` | Générateur de portefeuilles |
+| Fiches ETF et textes de présentation | `etf-cards.js` | Fiches ETF, audits |
+| Thèmes et textes des comparatifs ETF | `etf-themes.js` | audits de cohérence |
 | Définitions et catégories du lexique | `financial-lexicon.js` | Tweet Midi, audits |
 | Séries et postes du pouvoir d’achat | `purchasing-power.js` | Tweet Midi, simulateur |
 

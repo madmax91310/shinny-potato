@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {readFileSync,existsSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {monthlyCalendarReturns} from './monthly-return-projection.mjs'
 import {DISTINCT_ASSET_SELECTIONS} from '../src/data/distinct-asset-selections.js'
 import {DEFAULT_THEMES} from '../src/data/etf-themes.js'
@@ -8,14 +8,9 @@ import {buildSheet,buildTweet} from '../src/pages/practical-sheets/lib.js'
 import {ETFS} from '../src/data/etf-cards.js'
 import {references} from '../src/pages/dca-profiles/engine.js'
 import {CATALOG} from '../src/data/duel-assets.js'
-import {DUELS} from '../src/pages/portfolio-duels/data.js'
-import {buildDuel} from '../src/pages/portfolio-duels/lib.js'
-import {getDuelArt,DUEL_EXPOSURE_ART} from '../src/pages/portfolio-duels/visualIdentity.js'
 import {ASSETS} from '../src/data/portfolio-assets.js'
 import {computeYearlyPerf} from '../src/pages/portfolio-generator/performance.js'
 import {getComparisonYears} from '../src/pages/tweet-midi/comparisonPerformance.js'
-assert.deepEqual(Object.keys(DUEL_EXPOSURE_ART).sort(),[...new Set(CATALOG.map(a=>a.exposure))].sort())
-for(const asset of CATALOG)assert(existsSync('public/asset-art/'+getDuelArt(asset).scene),`Duel illustration missing: ${asset.id}`)
 const read=p=>JSON.parse(readFileSync(p))
 const sources=[...read('scripts/monthly-automation.json').series,...read('scripts/non-bond-monthly-sources.json').series]
 assert.deepEqual(getComparisonYears(['IE00BF4RFH31','UNKNOWN']),[],'A missing fund must not be dropped from the common period')
@@ -41,12 +36,6 @@ assert.deepEqual(monthlyCalendarReturns({currency:'EUR',field:'adjclose',points:
 const changed=points.map(([m,p])=>[m,m==='2024-12'?120:p])
 assert(Math.abs(monthlyCalendarReturns({currency:'EUR',field:'adjclose',points:changed},new Date('2025-01-01'))[2024]-20)<1e-9)
 
-for(const id of ['world-cloud-robotics','world-copper-miners']) {
- const d=buildDuel(DUELS.find(d=>d.id===id))
- assert(d.years.length>=3)
- assert(Number.isFinite(d.a.final)&&Number.isFinite(d.b.final))
- for(const a of [...d.a.assets,...d.b.assets])assert(existsSync('public/asset-art/'+getDuelArt(a).scene))
-}
 const miners=ASSETS.find(a=>a.isin==='IE0003Z9E2Y3')
 assert(miners)
 assert.equal(miners.manualOnly,Object.keys(miners.calendarReturns).filter(y=>Number(y)>=2020).length<6)

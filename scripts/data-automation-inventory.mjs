@@ -11,7 +11,7 @@ import {catalogCoverage} from './lib/catalog-coverage.mjs'
 import {assetAutomation,assetAutomationCsv} from './lib/asset-automation.mjs'
 import {consumerUsage} from './lib/consumer-usage.mjs'
 import {externalConsumerAssets} from './lib/external-consumer-assets.mjs'
-import {additionalToolConsumerAssets,indexComparatorFundConsumers} from './lib/new-tool-consumer-assets.mjs'
+import {additionalToolConsumerAssets} from './lib/new-tool-consumer-assets.mjs'
 import {connectConsumerFields} from './lib/consumer-field-evidence.mjs'
 import {collectObservationsSync} from './update-editorial-radar.mjs'
 import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
@@ -191,8 +191,8 @@ export function buildDataAutomationInventory(){
  revalidateCatalog(report,DATA_CATALOG,AUTOMATED_ETF)
  const certification=assetAutomation(report)
  report.summary.priorityMarkets=priorityMarkets
- report.assets=indexComparatorFundConsumers(certification.assets);report.summary.assetAutomation=certification.summary
- const externalAssets=connectConsumerFields([...externalConsumerAssets(workflows,report.generatedAt),...additionalToolConsumerAssets(workflows,report.generatedAt)],{observations:collectObservationsSync().observations,connections,etfs:AUTOMATED_ETF,metadata,
+ report.assets=certification.assets;report.summary.assetAutomation=certification.summary
+ const externalAssets=connectConsumerFields([...externalConsumerAssets(workflows,report.generatedAt),...additionalToolConsumerAssets(workflows)],{observations:collectObservationsSync().observations,connections,etfs:AUTOMATED_ETF,metadata,
   catalog:report.assets,records:{scpi:JSON.parse(read('src/data/automated-scpi.json')).records,insurance:JSON.parse(read('src/data/automated-insurance.json')).records}})
  const allConsumerAssets=[...report.assets,...externalAssets].map(asset=>({...asset,fields:asset.fields.map(field=>({...field,consumers:[...(field.consumers??[]),{path:'/bibliotheque-donnees'}]}))}))
  report.consumerUsage={...consumerUsage(allConsumerAssets),externalAssets}

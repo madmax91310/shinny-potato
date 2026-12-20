@@ -1,4 +1,3 @@
-import { getComparisonYears } from '../src/pages/tweet-midi/comparisonPerformance.js'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
@@ -7,7 +6,6 @@ import { INVESTOR_MODELS } from '../src/data/investor-models.js'
 import { modelPortfolio } from '../src/pages/investor-portfolio/models.js'
 import { buildTweet, percentage } from '../src/pages/investor-portfolio/data.js'
 import { PUBLICATION_SELECTIONS } from '../src/data/publication-selections.js'
-import { getPreferredInstrumentListing } from '../src/data/instrument-listings.js'
 import { choose } from './card-selection.mjs'
 
 const port = 4397, base = `http://127.0.0.1:${port}/shinny-potato/`, dir = 'test-artifacts/publication-expansion'
@@ -98,36 +96,6 @@ try {
       }
     }
     for (const selection of PUBLICATION_SELECTIONS) {
-      await page.goto(base + 'comparatif-etf', { waitUntil: 'networkidle' }); await part(page, 'Réglages')
-      const picker = page.locator('#subject-select')
-      for (const isin of selection.funds) {
-        await picker.getByRole('searchbox').fill(isin)
-        assert.equal(await picker.locator(`[data-option][data-value="${selection.id}"]`).count(), 1, 'ISIN search ' + isin)
-      }
-      const ticker = getPreferredInstrumentListing(selection.funds[0])?.ticker
-      if (ticker) {
-        await picker.getByRole('searchbox').fill(ticker)
-        assert.equal(await picker.locator(`[data-option][data-value="${selection.id}"]`).count(), 1, 'Ticker search ' + ticker)
-      }
-      await picker.getByRole('searchbox').fill(selection.nom)
-      await choose(picker, selection.id)
-      await page.getByRole('button', { name: '🔄 Générer', exact: true }).click()
-      await part(page, 'Aperçu'); await tab(page, 'Texte')
-      await page.waitForFunction(note => document.querySelector('pre')?.textContent.includes(note), selection.cloture.replace('chez toi','chez vous').replace('tes autres','vos autres'))
-      const tweet = await page.locator('pre').innerText()
-      for (const isin of selection.funds) assert(tweet.includes(isin))
-      assert(!/NaN|undefined|non renseign/.test(tweet))
-      if (!getComparisonYears(selection.funds).length) assert(!tweet.includes('📈 Performances annuelles'), 'No calendar is fabricated for a missing common period')
-      if (selection.id === 'silver-metal-miners') assert(tweet.includes('produits (ETF et ETC)'))
-      await page.getByRole('button', { name: 'Copier le texte', exact: true }).click()
-      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), tweet)
-      await tab(page, 'Image')
-      const img = page.locator('.publication-image-stage img').first(); await img.waitFor(); await img.evaluate(image => image.decode())
-      const png = await img.getAttribute('src')
-      await noOverflow(page, selection.id + ' comparison ' + width)
-      if (selection.funds.length === 3 || selection.id === 'silver-metal-miners') await page.screenshot({ path: `${dir}/${selection.id}-${width}-page.png`, fullPage: true })
-      await tab(page, 'Texte')
-      await downloaded(page, page.getByRole('button', { name: 'Télécharger l’image PNG', exact: true }), `${selection.id}-comparison-${width}`, png)
       await page.goto(base + 'fiches-pratiques?fiche=' + selection.id, { waitUntil: 'networkidle' }); await part(page, 'Réglages')
       const practicalPicker = page.getByRole('group', { name: 'Choisir une fiche', exact: true })
       await practicalPicker.getByRole('searchbox').fill(selection.funds[0])

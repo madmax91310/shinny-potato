@@ -2,7 +2,7 @@ import {TOOLS} from '../../src/tools.js'
 
 const ROUTES={
  'etf-sheets':'/fiches-etf','practical-sheets':'/fiches-pratiques','investment-calculator':'/calculateur-investissement',
- 'performance-rankings':'/classements-performances','portfolio-generator':'/generateur-portefeuilles','portfolio-duels':'/duels-portefeuilles',
+ 'performance-rankings':'/classements-performances','portfolio-generator':'/generateur-portefeuilles',
  'dca-profiles':'/le-dca-de',
 }
 const OPTIONAL=new Set(['excluded','reference','not-required'])

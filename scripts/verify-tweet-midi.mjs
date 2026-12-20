@@ -5,15 +5,12 @@
 //
 // Usage : node scripts/verify-tweet-midi.mjs   (ou npm run verify:tweet-midi)
 //
-// Ce que ça vérifie, sur toutes les entrées de ALL_ITEMS (6 formats confondus) :
+// Ce que ça vérifie, sur toutes les entrées de ALL_ITEMS (5 formats confondus) :
 //   1. buildTweetText() ne lève jamais d'exception et ne renvoie jamais une chaîne vide/trop
 //      courte pour être un vrai tweet.
 //   2. Aucun placeholder de gabarit non résolu ne fuit dans le texte final (ex. "{yearsPhrase}",
 //      "{pct}" laissés tels quels) — le bug exact corrigé lors de l'audit "pools de punchlines"
 //      du 29/08/2026, ici transformé en vérification permanente plutôt qu'en correctif ponctuel.
-//   3. Fiche lexique / Comparatif ETF (formats "façade", zéro donnée dupliquée) : le texte généré
-//      n'est jamais vide — verrait immédiatement si l'appel à getFicheLexiqueText/
-//      getComparatifEtfText casse silencieusement (ex. après un renommage d'id en amont).
 //
 // Sort avec le code 1 si un problème est trouvé (utilisable comme porte de CI) ; imprime un
 // rapport par format sinon.
@@ -29,51 +26,10 @@ import assert from 'node:assert/strict';
 import { shardIndices } from './tweet-midi-shards.mjs';
 import './test-anniversary-editorial.mjs';
 import './test-lexicon-editorial.mjs';
-import { getInstrumentFacts } from '../src/data/instrument-facts.js';
-import { DEFAULT_THEMES } from '../src/data/etf-themes.js';
-import { getComparatifEtfText } from '../src/pages/tweet-midi/data/comparatifEtf.js';
 import { buildTweetText as buildEtfTweet } from '../src/pages/etf-tweets/lib/tweetFormat.js';
 
-// Vérifie la sortie réellement copiée par Tweet Midi, y compris les cas où les
-// caractéristiques/PEA ne sont pas documentés et les produits qui ne sont pas des ETF.
-for (const theme of DEFAULT_THEMES) {
-  const text = getComparatifEtfText(theme.id);
-  assert.doesNotMatch(text, /^(?:⚖️ Comparatif|📋 Présentation) /u);
-  assert.match(text.split('\n')[0], /\?$/u);
-  assert.match(text, /Voici .* (?:ETF|ETC|ETP)/u);
-  if (theme.etfs.every(fund => getInstrumentFacts(fund.isin).instrumentType === 'ETP')) {
-    assert.match(text, /Voici .* ETP/u);
-    assert.doesNotMatch(text.split('\n')[0], /\bETF\b/u);
-  }
-  assert.equal((text.match(/^🆔 ISIN : /gmu) ?? []).length, theme.etfs.length);
-  for (const fund of theme.etfs) {
-    assert.ok(text.includes(`ISIN : ${fund.isin}`));
-    assert.ok(text.includes(`${fund.frais} %`));
-  }
-  assert.ok(text.endsWith(theme.ctaEngagement));
-  assert.ok(!text.includes(theme.ctaPartage));
-  assert.doesNotMatch(text, /🎯 À savoir|📌 Les différences/u);
-}
-assert.equal(new Set(DEFAULT_THEMES.map(theme => getComparatifEtfText(theme.id).split('\n')[0])).size, DEFAULT_THEMES.length);
 const unknown = buildEtfTweet({ nom: 'Test', etfs: [{ nom: 'Part sans fiche', isin: 'IE00BD4TXV59', frais: '0,20' }] });
 assert.doesNotMatch(unknown, /Éligible au PEA|Dividendes|Réplication|Création/u);
-const metals = getComparatifEtfText('etc-metaux');
-assert.match(metals, /Voici trois ETC à comparer/u);
-assert.doesNotMatch(metals, /🏦 PEA/u);
-assert.doesNotMatch(metals, /💶 Dividendes/u);
-assert.match(metals, /Frais de gestion : 0,49 %/u);
-assert.match(metals, /Taux de swap annuel : 0,45 %/u);
-const space = getComparatifEtfText('spatial');
-assert.match(space, /^🚀 Quelles entreprises détient VanEck Space Innovators/u);
-assert.ok(space.includes('Voici un ETF à découvrir'));
-assert.ok(!space.includes('📌 À retenir'));
-assert.ok(!space.includes('📌 Les différences'));
-assert.match(getComparatifEtfText('usa'), /Dow Jones/u);
-assert.match(getComparatifEtfText('usa'), /Nasdaq/u);
-const world = getComparatifEtfText('monde');
-assert.match(world, /Voici trois ETF à comparer/u);
-assert.doesNotMatch(world, /🏭|🏢|📊 Performances/u);
-assert.equal((world.match(/^🏦 PEA : ✅ \| CTO : ✅/gmu) ?? []).length, 2);
 const unknownStatus = buildEtfTweet({ nom: 'Test', etfs: [{ nom: 'Sans statut', isin: 'IE00BD4TXV59', frais: '0,20' }] });
 assert.doesNotMatch(unknownStatus, /🏦 PEA/u);
 assert.match(unknownStatus, /🏦 CTO/u);

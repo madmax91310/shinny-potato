@@ -8,7 +8,6 @@ import { getAnnualReturns, getAnnualReturnStartYears } from '../src/pages/tweet-
 import { ANNUAL_ASSETS } from '../src/pages/performance-rankings/data.js'
 import { choose as choosePicker } from './card-selection.mjs'
 import { CERTIFIED_INDEX_HISTORIES } from '../src/data/certified-monthly-indices.js'
-import { CATALOG } from '../src/data/duel-assets.js'
 const port=4376,base=process.env.TEST_BASE_URL??`http://127.0.0.1:${port}/shinny-potato`,out='test-artifacts/verified-connections'
 const server=process.env.TEST_BASE_URL?null:spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',String(port)],{stdio:'ignore'})
 let browser,page
@@ -52,11 +51,6 @@ try {
   await page.getByRole('button',{name:'Générer le tweet',exact:true}).click()
   const text=await page.locator('.pg-tweet-body').innerText();assert(text.includes('2025'));assert.doesNotMatch(text,/undefined|NaN/)
   await png(`manual-${a.isin}`,page.getByRole('link',{name:/Télécharger l’image PNG/}))
- }
- for(const a of CATALOG.filter(a=>a.annualManual)){
-  await page.goto(`${base}/duels-portefeuilles?asset=${a.id}`,{waitUntil:'networkidle'})
-  assert.equal(await page.getByRole('group',{name:'Actif 1 du portefeuille A',exact:true}).getAttribute('data-value'),a.id)
-  await png(`duel-${a.isin}`,page.getByRole('button',{name:/Télécharger l’image PNG/}))
  }
  await page.goto(`${base}/generateur-portefeuilles`,{waitUntil:'networkidle'})
  await page.getByRole('group',{name:"Choisir un profil d'investisseur",exact:true}).getByRole('button',{name:'Le Pro-Européen',exact:true}).click()

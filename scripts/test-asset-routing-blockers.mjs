@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { AUTOMATED_ETF } from '../src/data/automated-etf.js'
 import { INSTRUMENT_LISTINGS_BY_ISIN } from '../src/data/instrument-listings.js'
 
-// Every asset presented in a sheet, a comparison or a DCA profile without an automatic history
+// Every asset presented in a sheet or a DCA profile without an automatic history
 // must carry an explicit cause in the routing audit: the collectors regenerate the audit, so the
 // test checks the structure and the candidate declarations, never a frozen count.
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
@@ -29,9 +29,9 @@ for(const row of routing.rows.filter(r=>r.compositionOnly)){
  const refs=Object.values(exposureCatalog).filter(r=>r.isin===row.isin)
  assert(refs.length && refs.every(r=>r.compositionOnly===true))
  assert.equal(row.blocker,null,'Composition-only data does not require prices')
- assert(!row.sheet && !row.comparison && row.dca)
+ assert(!row.sheet && row.dca)
 }
-const presented = routing.rows.filter(r => !r.compositionOnly && r.generator === 'missing' && (r.sheet || r.comparison || r.dca))
+const presented = routing.rows.filter(r => !r.compositionOnly && r.generator === 'missing' && (r.sheet || r.dca))
 assert.ok(presented.length > 0, 'the audit lists presented assets without automatic history')
 for (const row of presented) {
   assert.ok(row.blocker, `${row.isin} : cause de blocage absente`)

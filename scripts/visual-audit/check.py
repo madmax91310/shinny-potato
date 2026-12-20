@@ -1,8 +1,8 @@
 from playwright.async_api import async_playwright
 import asyncio,sys,os,json,re
-routes='fiches-etf comparatif-etf comparateur-indices classements-performances performance-depuis il-y-a-x-ans le-budget-de le-dca-de pouvoir-achat fiche-lexique presentations presentations?famille=scpi tweets-factsheets calculateur-investissement generateur-portefeuilles duels-portefeuilles portefeuilles-investisseurs france-100-menages fiches-pratiques comparatif-courtiers flux-etf portefeuilles-publics dilemme banque-tweets radar-editorial hey-grok faits-marquants-marches idees-classements'.split()
+# Stable scenario IDs used by the screenshot matrix.
+routes={0: 'fiches-etf', 3: 'classements-performances', 4: 'performance-depuis', 5: 'il-y-a-x-ans', 6: 'le-budget-de', 7: 'le-dca-de', 8: 'pouvoir-achat', 9: 'fiche-lexique', 10: 'presentations', 11: 'presentations?famille=scpi', 12: 'tweets-factsheets', 13: 'calculateur-investissement', 14: 'generateur-portefeuilles', 16: 'portefeuilles-investisseurs', 17: 'france-100-menages', 18: 'fiches-pratiques', 19: 'comparatif-courtiers', 20: 'flux-etf', 22: 'dilemme', 23: 'banque-tweets', 24: 'radar-editorial', 27: 'idees-classements', 28: 'tweet-midi'}
 base=os.getenv('BASE','http://127.0.0.1:8765/shinny-potato/')
-routes.append('tweet-midi')
 async def freeze(p):
  await p.clock.set_fixed_time('2026-12-15T11:00:00Z')
  await p.add_init_script('let auditSeed=7351;Math.random=()=>window.fixedLexique?0.364:((auditSeed=Math.imul(1664525,auditSeed)+1013904223>>>0)/4294967296)')
@@ -24,5 +24,5 @@ async def main():
  sem=asyncio.Semaphore(5)
  async with async_playwright() as a:
   b=await a.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
-  await asyncio.gather(*(run(i,int(w),b) for w in sys.argv[1:] for i in range(len(routes))))
+  await asyncio.gather(*(run(i,int(w),b) for w in sys.argv[1:] for i in routes))
 if __name__=='__main__':asyncio.run(main())

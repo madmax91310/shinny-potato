@@ -6,7 +6,6 @@ import {chromium} from 'playwright'
 import {choose} from './card-selection.mjs'
 import IDENTITIES from '../src/data/new-instrument-identities.json' with {type:'json'}
 import SOURCES from './new-instrument-nav-sources.json' with {type:'json'}
-import COMPARISONS from '../src/data/new-instrument-comparisons.json' with {type:'json'}
 import {ASSETS as CALCULATOR_ASSETS} from '../src/data/calculator-history.js'
 import {ETFS} from '../src/data/etf-cards.js'
 import {getInstrumentListings} from '../src/data/instrument-listings.js'
@@ -42,10 +41,6 @@ try{
    const image=await preview(page);await tab(page,'Texte');await png(page,page.getByRole('button',{name:'Télécharger l’image',exact:true}),`${etf.isin}-sheet-${width}`,image)
    await layout(page,etf.isin+' sheet '+width)
    if(['IE00BSKRJX20','IE00BZ6V7883'].includes(etf.isin))await page.screenshot({path:`${out}/${etf.isin}-${width}-page.png`,fullPage:true})
-  }
-  for(const c of COMPARISONS){
-   await page.goto(base+'comparatif-etf',{waitUntil:'networkidle'});await part(page,'Réglages');const picker=page.locator('#subject-select');await search(picker,c.nom);await choose(picker,c.id);await page.getByRole('button',{name:'🔄 Générer',exact:true}).click();await part(page,'Aperçu');await tab(page,'Texte');await page.waitForFunction(note=>document.querySelector('pre')?.textContent.includes(note),c.cloture)
-   const text=await page.locator('pre').innerText();for(const isin of c.funds)assert(text.includes(isin));const image=await preview(page);await tab(page,'Texte');await png(page,page.getByRole('button',{name:'Télécharger l’image PNG',exact:true}),`${c.id}-${width}`,image);await layout(page,c.id)
   }
   for(const s of SOURCES){
    await page.goto(base+'calculateur-investissement?asset='+s.id,{waitUntil:'networkidle'});const picker=page.getByRole('group',{name:'Choisir un actif',exact:true});assert.equal(await picker.getAttribute('data-value'),s.id);

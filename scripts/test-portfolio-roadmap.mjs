@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict'
 import { ASSETS } from '../src/data/portfolio-assets.js'
 import { CATALOG, euroReturn } from '../src/data/duel-assets.js'
-import { DUELS } from '../src/pages/portfolio-duels/data.js'
-import { buildDuel } from '../src/pages/portfolio-duels/lib.js'
 import { computeYearlyPerf, assetReturn } from '../src/pages/portfolio-generator/performance.js'
 import { comparePortfolioExposure } from '../src/lib/portfolio-exposure.js'
 import { getPerformanceHref, getPerformanceAssetId } from '../src/data/performance-links.js'
@@ -16,7 +14,6 @@ const recentYears=latestCommonYears([recent.calendarReturns],{minimum:3})
 assert(recentYears[0]>=2023 && recentYears.length>=3)
 assert.deepEqual(Object.keys(recentPerf).map(Number), recentYears)
 assert(Object.values(recentPerf).every(Number.isFinite))
-assert.match(buildDuel(DUELS.find(d=>d.id==='sp500-equal-europe')).readings[1],/Europe ajoutent une autre zone/)
 let compared=0
 for(const asset of ASSETS) {
   const duel=asset.isin ? CATALOG.find(d=>d.isin===asset.isin) : null
@@ -27,14 +24,6 @@ for(const asset of ASSETS) {
     assert.ok(Math.abs(a-b)<1e-9,`${asset.id} / ${year}: ${a} != ${b}`)
     compared++
   }
-}
-for(const definition of DUELS) {
- const duel=buildDuel(definition)
- for(const portfolio of [duel.a,duel.b]) {
-  const selection=portfolio.assets.map(a=>({...a,r:a.values,returnCurrency:a.currency}))
-  const generated=computeYearlyPerf(selection)
-  for(const y of duel.years) if(Number.isFinite(generated[y]))assert.ok(Math.abs(generated[y]-portfolio.annual[y])<1e-9)
- }
 }
 const observation=(date,weight)=>({countries:{asOf:date,basis:'fund',method:'Country of risk, all holdings',sourceUrl:'https://example.org/source',rows:[{name:'France',weightPct:weight},{name:'Japan',weightPct:100-weight}]}})
 const records={a:observation('2026-09-30',70),b:observation('2026-09-30',40)}

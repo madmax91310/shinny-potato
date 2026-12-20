@@ -3,10 +3,9 @@ import { FAMILIES } from '../src/data/index-comparisons.js'
 import { getIndexComparisonPairs } from '../src/data/index-comparison-pairs.js'
 import { getIndexComparisonPerformance } from '../src/data/index-comparison-performance.js'
 import { completeIndexAllocation, getIndexComparisonComposition, summarizeIndexAllocation } from '../src/data/index-comparison-composition.js'
-import { buildTweetText } from '../src/pages/index-comparator/lib.js'
 const seen = new Set()
 for (const family of FAMILIES.flatMap(getIndexComparisonPairs)) {
-  const rows = getIndexComparisonPerformance(family), tweet = buildTweetText(family)
+  const rows = getIndexComparisonPerformance(family)
   for (const [i, index] of family.indices.entries()) {
     const perf = rows[i]
     assert.equal(perf.years.length, 3)
@@ -26,7 +25,6 @@ for (const family of FAMILIES.flatMap(getIndexComparisonPairs)) {
       const summarySum = composition[field].reduce((s, [, v]) => s + v, 0)
       assert(Math.abs(summarySum - 100) < 0.06)
     }
-    assert(tweet.includes(facts.asOf.split('-').reverse().join('/')))
   }
 }
 assert.deepEqual(summarizeIndexAllocation([['Autres', 40], ['France', 20], ['USA', 30], ['Japon', 10]]), [['USA', 30], ['France', 20], ['Japon', 10], ['Autres', 40]])

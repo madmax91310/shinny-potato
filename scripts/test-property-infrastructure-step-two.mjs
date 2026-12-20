@@ -6,7 +6,6 @@ import { FAMILIES } from '../src/data/index-comparisons.js'
 import { getIndexComparisonPerformance } from '../src/data/index-comparison-performance.js'
 import { SHEETS } from '../src/data/index-factsheets.js'
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js'
-import { buildTweetText } from '../src/pages/index-comparator/lib.js'
 import { getIndexArt } from '../src/pages/factsheet-tweets/visualIdentity.js'
 import { DATA_CATALOG } from '../src/data/catalog.js'
 import { ASSETS } from '../src/data/market-history.js'
@@ -52,12 +51,5 @@ const pea=groupPeaStatus(family.etfGroups[1].funds.map(fund=>getInstrumentPeaSta
 assert.equal(family.etfGroups[1].pea,pea,'Le groupe suit les statuts documentés de ses parts, sans transformer une absence en false')
 assert.equal(/statut PEA non documenté/i.test(family.etfGroups[1].choiceNote),pea===undefined)
 assert.equal(family.perfFunds.length,0)
-const tweet = buildTweetText(family)
-for (const index of family.indices) {
- const displayDate = index.indexFacts.asOf.split('-').reverse().join('/')
- assert(tweet.includes(displayDate),`Date courante absente du tweet : ${index.id}`)
-}
-assert.match(tweet,/classifications diffèrent|classifications/i)
-assert.equal(tweet,buildTweetText({...family,perfFunds:[{key:'fake',y2025:999}]}),'Rendements indépendants de ceux des ETF')
 console.log('Immobilier / infrastructures : indices exacts, dates propres, TR USD, relevés PDF, seuils de révision distincts, ETF existants et périmètre ciblé vérifiés.')
 

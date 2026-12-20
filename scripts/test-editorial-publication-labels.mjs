@@ -14,5 +14,5 @@ for(const day of EDITORIAL_WEEK)for(const [period] of periods){
   assert.equal(labels[slot.path],publicationLabel(slot.path),slot.path)
 }
 assert.equal(Object.keys(labels).length,seen.size)
-for(const path of ['/idees-classements','/portefeuilles-investisseurs','/portefeuilles-publics'])assert.equal(TOOLS.find(tool=>tool.to===path).publicationDay ?? '',publicationLabel(path))
+for(const path of ['/idees-classements','/portefeuilles-investisseurs'])assert.equal(TOOLS.find(tool=>tool.to===path).publicationDay ?? '',publicationLabel(path))
 console.log(`${seen.size} libellés dérivés du calendrier canonique, notes et créneaux conservés.`)

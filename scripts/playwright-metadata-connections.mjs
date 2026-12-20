@@ -6,7 +6,6 @@ import {chromium} from 'playwright'
 import {getPreferredInstrumentListing} from '../src/data/instrument-listings.js'
 import {ETFS,ETF_PUBLICATION_DATA} from '../src/pages/etf-sheets/records.js'
 import {DEFAULT_THEMES} from '../src/data/etf-themes.js'
-import {getPublicationText} from '../src/pages/tweet-midi/formats/comparatif/model.js'
 const records=JSON.parse(readFileSync('src/data/automated-instrument-metadata.json'))
 const connectedPea=Object.entries(records).filter(([isin,r])=>/^https:\/\/(?:www\.quantalys\.com\/Fonds\/[1-9]\d*|extraetf\.com\/fr\/etf-profile\/[A-Z0-9]+|etf\.dws\.com\/api\/pdp\/fr-fr\/etf\/[A-Z0-9]+\/pdpMetaTagsTealium)$/.test(r.pea?.sourceUrl??'')&&DEFAULT_THEMES.some(t=>t.etfs.some(f=>f.isin===isin))).map(([isin])=>isin).slice(0,3)
 const isins=[...new Set([...connectedPea,'IE00BP3QZ601','LU1681038672','LU1681040223','IE000DQLYVB9','IE000716YHJ7','IE0000QLH0G6','IE00B579F325','IE00BD6FTQ80','IE00B4K6B022','FR0011550185','FR0011550193','IE000L2SA8K5','IE00BK5BQT80','IE00BD4TXV59','IE000QDFFK00'])]
@@ -53,17 +52,6 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false)
    if(['IE000DQLYVB9','IE000716YHJ7','IE00B4K6B022','FR0011550185','IE00BK5BQT80','IE00BD4TXV59','IE000QDFFK00'].includes(isin))await page.screenshot({path:'test-artifacts/metadata-connections/'+isin+'-'+width+'.png',fullPage:true})
   }
-  const theme=DEFAULT_THEMES.find(t=>t.etfs.some(f=>connectedPea.includes(f.isin)))??DEFAULT_THEMES.find(t=>t.etfs.some(f=>f.isin==='IE00BK5BQT80'))
-  assert(theme,'A real comparison contains the newly documented PEA share')
-  await page.goto(base+'/comparatif-etf?subject='+encodeURIComponent(theme.id),{waitUntil:'networkidle'})
-  await page.locator('.workspace-view-switch').first().waitFor({state:'attached'})
-  if(await page.getByRole('button',{name:'Aperçu',exact:true}).isVisible())await page.getByRole('button',{name:'Aperçu',exact:true}).click()
-  await page.getByRole('tab',{name:'Texte',exact:true}).click()
-  await page.waitForFunction(isin=>document.querySelector('pre')?.textContent.includes(isin),theme.etfs[0].isin)
-  assert.equal((await page.locator('pre').innerText()).trim(),getPublicationText(theme.id).trim())
-  await page.screenshot({path:'test-artifacts/metadata-connections/comparison-'+width+'.png',fullPage:true})
-  await page.getByRole('tab',{name:'Image',exact:true}).click()
-  await page.waitForFunction(()=>document.querySelector('.publication-image-stage img')?.naturalWidth>=1000)
   assert.deepEqual(errors,[]);await page.close()
  }
  console.log('Renewed exact listings and PEA statuses verified in real sheets and comparisons on desktop and mobile.')

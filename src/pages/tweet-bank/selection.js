@@ -1,12 +1,11 @@
 export const tools = {
   brokers:['Comparatif courtiers','comparatif-courtiers'], fund:['Présentation ETF','fiches-etf'],
-  duel:['Comparatif ETF','comparatif-etf'], performance:['Qui a vraiment gagné ?', 'classements-performances'],
+  performance:['Qui a vraiment gagné ?', 'classements-performances'],
   simulation:['Et si tu avais investi ?', 'calculateur-investissement'], budget:['Le budget de…','le-budget-de'],
   dca:['Portefeuille & DCA','le-dca-de'], investor:['Investisseur connu','portefeuilles-investisseurs'],
   index:['Coulisses des indices','tweets-factsheets'], france:['La France en chiffres','france-100-menages'],
   sheet:['Fiches pratiques','fiches-pratiques'], insurance:['Présentations','presentations'],
-  flows:['Flux ETF','flux-etf'], comparison:['Comparateur d’indices','comparateur-indices'],
-  story:['Histoires de marchés','faits-marquants-marches'], grok:['Hey @Grok','hey-grok'],
+  flows:['Flux ETF','flux-etf'],
   buying:['Pouvoir d’achat','pouvoir-achat'], annual:['Performance depuis','performance-depuis'],
   lexicon:['Fiche lexique','fiche-lexique'], past:['Il y a X ans','il-y-a-x-ans']
 }
@@ -21,7 +20,7 @@ export function metric(post,key='score') {
 }
 // Coverage describes the output, not merely the instruments in a catalog.
 export function covered(post) {
-  return ['brokers','fund','duel'].includes(post.tool) || post.coverage==='full'
+  return ['brokers','fund'].includes(post.tool) || post.coverage==='full'
 }
 export function matchesView(post,view) {
   if(view==='winners') return post.winner===true

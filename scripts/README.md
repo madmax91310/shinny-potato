@@ -297,14 +297,6 @@ reçus et journaux Actions restent nécessaires pour observer la livraison réel
 
 ## `playwright-tools.mjs`
 
-Le duel de portefeuilles compare deux constructions indépendantes : une base ETF obligatoire,
-un complément facultatif et une thématique facultative, soit 1 à 3 ETF par côté. Les trois modes
-(préparé, généré et manuel) utilisent le même moteur en euros et uniquement les années communes.
-Le STOXX Europe 600 est limité aux rendements sourcés 2023–2025. `audit-portfolio-duels.mjs`
-contrôle les rôles, les poids, les sources, la conversion USD/EUR et les calculs, puis exerce
-500 générations. Le test navigateur couvre aussi le retrait du complément, l'ajout d'une
-thématique, les sommes invalides, le PNG à trois lignes et l'affichage mobile.
-
 Un test fonctionnel réel (Chromium) par outil, formalisant le "write→look once" fait à la main tout
 au long de la session en suite réutilisable :
 
@@ -317,9 +309,7 @@ Exerce une interaction réelle par outil (jamais juste "la page charge sans erre
 d'actif + badges de confiance au Calculateur, génération + somme à 100% au Générateur de
 portefeuilles, cycle des 36 fiches ETF, texte du duel par défaut au Comparatif courtiers (lu depuis
 la `value` du `<textarea>` — jamais capturé par `innerText()`, piège rencontré à l'écriture de ce
-script), cycle des 7 formats de Tweet Midi, cycle des 10 familles du Comparateur d'indices, tirage
-Aléatoire d'Impact des frais, cycle des faits de Faits marquants des marchés (ajouté le 22/09/2026 à
-la création de l'outil), marquage "publié aujourd'hui" + badge de repos de la Banque de tweets
+script), cycle des cinq formats de Tweet Midi et marquage des publications de la Banque de tweets
 (ajouté le 23/09/2026 à la création de l'outil). Sort en code 1 si un outil échoue.
 
 Playwright est une dépendance de développement du projet ; le workflow GitHub Actions installe
@@ -445,10 +435,10 @@ Les six expositions de `src/data/exposure-additions.js` alimentent les registres
 
 | Exposition | Outils alimentés |
 | --- | --- |
-| S&P 500 Equal Weight | Présentation ETF, Impact des frais, Comparateur, Coulisses, Générateur, Duels |
-| Russell 2000 | Présentation ETF, Impact des frais, Comparateur, Coulisses, Générateur, Duels |
-| Dette émergente USD | Présentation ETF, Impact des frais, Générateur rentier, Duels, Cas concrets |
-| État euro 15–30 ans | Présentation ETF, Impact des frais, Générateur rentier, Duels, Cas concrets |
+| S&P 500 Equal Weight | Présentation ETF, Impact des frais, Coulisses, Générateur |
+| Russell 2000 | Présentation ETF, Impact des frais, Coulisses, Générateur |
+| Dette émergente USD | Présentation ETF, Impact des frais, Générateur rentier, Cas concrets |
+| État euro 15–30 ans | Présentation ETF, Impact des frais, Générateur rentier, Cas concrets |
 | World hors USA | Présentation ETF, Impact des frais, Générateur, Duels ; comparateur et Coulisses déjà présents |
 | PEA Global ACWI | Présentation ETF, Impact des frais, Générateur, Duels ; comparateur déjà présent |
 

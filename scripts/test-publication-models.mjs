@@ -1,9 +1,6 @@
 import { TOPICS } from '../src/data/practical-sheet-topics.js'
 import { assertComparisonRequirements } from '../src/pages/etf-tweets/lib/comparisonPolicy.js'
-import { getComparisonPaperCards } from '../src/pages/tweet-midi/comparatifEtfImage.js'
 import { fieldQualification } from './lib/data-qualification.mjs'
-import { filterAssetOptions } from '../src/lib/asset-picker-preferences.js'
-import { COMPARATIF_ETF_SUBJECTS } from '../src/pages/tweet-midi/data/comparatifEtf.js'
 import assert from 'node:assert/strict'
 import { INVESTOR_MODELS, MODEL_ASSET_CLASSES, modelNatureLabel } from '../src/data/investor-models.js'
 import { modelPortfolio, normalizeModel } from '../src/pages/investor-portfolio/models.js'
@@ -65,7 +62,6 @@ for (const selection of PUBLICATION_SELECTIONS) {
   assert.equal(theme.etfs.length, selection.funds.length)
   for (const isin of selection.funds) {
     isins.add(isin)
-    assert(filterAssetOptions(COMPARATIF_ETF_SUBJECTS, { query: isin }).some(row => row.id === selection.id))
     assert(ETFS.some(row => row.isin === isin), `Existing presentation ${isin}`)
     assert(AUTOMATED_ETF[isin]?.characteristics, `Automated source ${isin}`)
     assert(tweet.includes(isin) && practical.includes(isin))
@@ -95,7 +91,6 @@ for (const isin of ['IE00BLCHJB90', 'IE000NDWFGA5', 'IE00BMH5Y871', 'IE000UL6CLP
 const blockedTheme = { ...DEFAULT_THEMES.find(t => t.id === 'cash-pea-cto'), peaRequired: ['UNKNOWN'] }
 assert.throws(() => assertComparisonRequirements(blockedTheme))
 assert.throws(() => buildTweetText(blockedTheme))
-assert.throws(() => getComparisonPaperCards(blockedTheme))
 assert.throws(() => assertComparisonRequirements({ peaRequired: ['IE00B4NCWG09'] }))
 
 const peaTopic = TOPICS.find(topic => topic.id === 'cash-pea-cto'), requiredPea = peaTopic.peaRequired

@@ -3,7 +3,6 @@ import fs from 'node:fs/promises'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {choose} from './card-selection.mjs'
-import {buildCustomDuel,buildTweet,formatCapital} from '../src/pages/portfolio-duels/lib.js'
 import {buildManualPortfolio,renderTweetText} from '../src/pages/portfolio-generator/engine.js'
 const id='manual-LU2196470426',port=Number(process.env.TEST_PORT??4408),external=process.env.TEST_BASE_URL
 const base=external??`http://127.0.0.1:${port}/shinny-potato`
@@ -43,18 +42,8 @@ try {
   assert(drawn.includes('2025')&&drawn.includes('13,6'),'Manual PNG uses the restored annual returns')
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
   results.push({tool:'manual',width,years:[2021,2022,2023,2024,2025],pngBytes:pg,text})
-  await page.goto(base+'/duels-portefeuilles?asset='+id,{waitUntil:'networkidle'})
-  const duel=buildCustomDuel({left:[{id,pct:100}],right:[{id:'msci_world_ishares',pct:100}]})
-  assert.equal(normal(await page.locator('#pd-tweet').inputValue()),normal(buildTweet(duel)))
-  assert.deepEqual(await page.locator('.pd-table tbody th').allTextContents(),['2021','2022','2023','2024','2025'])
-  await preview()
-  const pd=await savePng('duel',page.getByRole('button',{name:'🖼️ Télécharger l’image PNG',exact:true}))
-  const pdDrawn=normal(await page.evaluate(()=>window.__drawn.join('\n')))
-  assert(pdDrawn.includes(normal(formatCapital(duel.a.final))),'Duel PNG uses the qualified EUR final capital')
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
-  results.push({tool:'duel',width,years:duel.years,finalCapitalEUR:duel.a.final,pngBytes:pd})
   await context.close()
  }
  assert.deepEqual(errors,[]);await fs.writeFile(out+'/results.json',JSON.stringify({base,checkedAt:new Date().toISOString(),results,errors},null,2)+'\n')
- console.log(`Nikkei manual and Duels: actual selectors, five-year calculations, copy, image and ${results.length} PNGs verified.`)
+ console.log(`Nikkei manual: actual selectors, five-year calculations, copy, image and ${results.length} PNGs verified.`)
 } finally {await browser.close();server?.kill()}

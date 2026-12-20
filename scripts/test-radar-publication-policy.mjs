@@ -8,8 +8,6 @@ import {notifyRadar} from './fixtures/radar-legacy-issues.mjs'
 import {planNotifications,migrateNotificationPolicy,TRACKER_MARKER} from './lib/radar-notifications.mjs'
 import {relatePublications} from './lib/radar-relationships.mjs'
 import {radarToolActions} from './lib/radar-tool-actions.mjs'
-import {radarSuggestion} from '../src/pages/hey-grok/radar-suggestion.js'
-import {tweetStatus} from '../src/pages/hey-grok/lib.js'
 
 const captured=JSON.parse(await readFile(new URL('./fixtures/radar-publication/cases.json',import.meta.url),'utf8'))
 const cases=captured.events,now=+new Date('2026-10-26T16:00:00Z'),salary=cases.find(e=>e.entity==='salary-median')
@@ -109,9 +107,7 @@ const digest=await notifyRadar({events:two,ledger,api:server().api,repo:'madmax9
 assert.equal(planNotifications(two,digest.ledger,new Date(fresh),'digest').events.length,0)
 
 const actions=radarToolActions(salary,fresh)
-assert.ok(actions.length<=2);assert.ok(actions.some(a=>a.kind==='grok'))
-const grok=actions.find(a=>a.kind==='grok');assert.ok(tweetStatus(grok.state.radar.text).canCopy);assert.equal(radarSuggestion(grok.state).id,salary.id)
-assert.equal(radarSuggestion({radar:{...grok.state.radar,sourceUrl:'javascript:bad'}}),null)
+assert.deepEqual(actions,[])
 assert.deepEqual(radarToolActions(advice,now),[])
 const report={mode:'Frozen real documents and declared counterexamples; no discovery or planned-production claim',at:new Date(now).toISOString(),rows:cases.map(e=>{const a=assess(e,now);return {id:e.id,title:e.title,sourceUrl:e.sourceUrl,publishedAt:e.publishedAt,before:e.priorEditorial,after:{state:a.state,score:a.score,priority:a.priority,major:a.major,nature:a.material.nature,material:a.material.status,reasons:a.criteria.map(c=>c.reason)}}}),selected:overview.selection,simulatedNotifications:api.comments.map(c=>c.body),noRealSend:true}
 if(process.argv[2]){await mkdir(process.argv[2],{recursive:true});await writeFile(process.argv[2]+'/publication-policy.json',JSON.stringify(report,null,2));await writeFile(process.argv[2]+'/summary.json',JSON.stringify(overview,null,2))}

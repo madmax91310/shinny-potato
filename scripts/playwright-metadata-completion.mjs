@@ -3,12 +3,8 @@ import {readFileSync} from 'node:fs'
 import {mkdir} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
-import {DEFAULT_THEMES} from '../src/data/etf-themes.js'
-import {getPublicationText} from '../src/pages/tweet-midi/formats/comparatif/model.js'
 
 const metadata=JSON.parse(readFileSync('src/data/automated-instrument-metadata.json','utf8'))
-const comparison=DEFAULT_THEMES.find(theme=>theme.etfs.some(fund=>fund.isin==='IE00B4L5Y983'))
-assert(comparison,'A real comparison theme must contain the exact instrument under test')
 const base='http://127.0.0.1:4389/shinny-potato'
 const server=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4389'],{stdio:'ignore'})
 let browser
@@ -37,17 +33,6 @@ try {
    await page.getByRole('tab',{name:'Image',exact:true}).click()
    await page.waitForFunction(()=>document.querySelector('.publication-image-stage img')?.naturalWidth>=1000)
   }
-  await page.goto(`${base}/comparatif-etf?subject=${encodeURIComponent(comparison.id)}`,{waitUntil:'networkidle'})
-  await page.locator('.workspace-view-switch').first().waitFor({state:'attached'})
-  if(await page.getByRole('button',{name:'Aperçu',exact:true}).isVisible())await page.getByRole('button',{name:'Aperçu',exact:true}).click()
-  await page.getByRole('tab',{name:'Texte',exact:true}).click()
-  await page.waitForFunction(()=>document.querySelector('pre')?.textContent.includes('IE00B4L5Y983'))
-  assert.equal((await page.locator('pre').innerText()).trim(),getPublicationText(comparison.id).trim(),'The actual comparison follows its current source model and publication format')
-  assert(await page.getByRole('button',{name:'Copier le texte',exact:true}).isEnabled())
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false)
-  await page.screenshot({path:`test-artifacts/metadata/comparison-${width}.png`,fullPage:true})
-  await page.getByRole('tab',{name:'Image',exact:true}).click()
-  await page.waitForFunction(()=>document.querySelector('.publication-image-stage img')?.naturalWidth>=1000)
   assert.deepEqual(errors,[])
   await page.close()
  }

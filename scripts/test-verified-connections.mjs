@@ -1,5 +1,3 @@
-import {MANUAL_SOURCE_ROUTES} from '../src/data/portfolio-admissions.js'
-import {RESOURCE_DUEL_CHOICES} from '../src/data/resource-selections.js'
 import { isQualifiedAnnualPortfolioFund } from '../src/data/annual-portfolio-funds.js'
 import { INVESTMENT_ART } from '../src/pages/investment-calculator/emeraldArt.js'
 import assert from 'node:assert/strict'
@@ -18,8 +16,6 @@ import engine from '../src/pages/tweet-midi/engines/performance.js'
 import { projectLightRegistries } from './project-light-registries.mjs'
 import { annualProjection } from './project-selected-data.mjs'
 import { ASSETS as PORTFOLIO } from '../src/data/portfolio-assets.js'
-import { CATALOG, buildCustomDuel } from '../src/pages/portfolio-duels/lib.js'
-import { generateDuel } from '../src/pages/portfolio-duels/generate.js'
 import { buildManualPortfolio } from '../src/pages/portfolio-generator/engine.js'
 import { AUTOMATIC_FACTOR_ADMISSIONS } from '../src/data/portfolio-admissions.js'
 import { getRecipes } from '../src/pages/portfolio-generator/recipes.js'
@@ -97,18 +93,14 @@ for(const asset of PORTFOLIO.filter(a=>a.annualManual)) {
   assert(isQualifiedAnnualPortfolioFund(asset))
   assert(!isQualifiedAnnualPortfolioFund({...asset,returnCurrency:asset.returnCurrency==='EUR'?'USD':'EUR'}))
   assert(!isQualifiedAnnualPortfolioFund({...asset,calendarReturns:{...asset.calendarReturns,2025:999}}))
-  const duel=CATALOG.find(a=>a.isin===asset.isin);assert(duel,asset.isin)
   const manual=buildManualPortfolio([{id:asset.id,pct:100}],'generaliste',[])
-  const result=buildCustomDuel({left:[{id:'msci_world_ishares',pct:100}],right:[{id:duel.id,pct:100}]})
-  for(const year of result.years) assert(Math.abs(manual.perf[year]-result.b.annual[year])<1e-9,`${asset.isin}/${year}: same EUR results`)
+  assert(Object.values(manual.perf).every(Number.isFinite))
   assert.equal(asset.manualOnly,true)
 }
 const admissionCode=projectLightRegistries().transform('', '/app/src/data/portfolio-admissions.js').code
 const projectedAdmissions=await import('data:text/javascript;base64,'+Buffer.from(admissionCode).toString('base64'))
 assert.deepEqual(projectedAdmissions.AUTOMATIC_FACTOR_ADMISSIONS,AUTOMATIC_FACTOR_ADMISSIONS,'Build projections preserve role, profile and allocation permissions')
 assert(!admissionCode.includes('automated-etf'))
-let duelId=''
-for(let i=0;i<30;i++){const duel=generateDuel(duelId);duelId=duel.id;assert([...duel.a.assets,...duel.b.assets].every(a=>!a.annualManual || RESOURCE_DUEL_CHOICES.some(([id,isin,,,role])=>id===a.id && isin===a.isin && role===a.role) || (MANUAL_SOURCE_ROUTES[a.isin]?.id===a.id && MANUAL_SOURCE_ROUTES[a.isin]?.existingDuelRole===a.role)),'New annual admissions do not enter generated Duels; exact pre-existing resource roles remain available')}
 for(const admission of AUTOMATIC_FACTOR_ADMISSIONS) {
   assert.equal(PORTFOLIO.find(a=>a.id===admission.id).manualOnly,false)
   for(const profile of ['generaliste','rentier','bouclier','pro_europe'])for(const risk of ['prudent','defensif','equilibre','dynamique','offensif']) {
@@ -170,6 +162,6 @@ const pair=sharedPositions(lines,refs,now,{x:left,y:right}).pairs[0]
 assert.doesNotThrow(()=>sharedPositions(lines,refs,now,{x:obs([{isin:A,weightPct:100}]),y:right}),'Known identifiers remain usable when a display name is absent')
 assert.equal(pair.common.length,0);assert.equal(pair.companyCommon.length,1);assert.equal(pair.overlap,60)
 assert.equal(sharedPositions(lines,refs,now,{x:{...left,complete:false},y:right}).pairs[0].overlap,null)
-console.log(`${added.length} annual Performance choices; ${newIndex.length} index calendars; eight manual/six Duel shares; three factor roles; three composition choices; issuer overlap and evidence guards verified.`)
+console.log(`${added.length} annual Performance choices; ${newIndex.length} index calendars; manual portfolios; three factor roles; three composition choices; issuer overlap and evidence guards verified.`)
 
 for(const id of Object.keys(CERTIFIED_INDEX_HISTORIES)) assert(INVESTMENT_ART[id], `Investment PNG art required for ${id}`)

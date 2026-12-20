@@ -18,8 +18,6 @@ export function createFormatEngine({
   SITUATIONS = [],
   FICHE_LEXIQUE_SUBJECTS = [],
   getFicheLexiqueText = unavailable,
-  COMPARATIF_ETF_SUBJECTS = [],
-  getComparatifEtfText = unavailable,
   TERMES = [],
   MONTHS_FULL = [],
   MARKET_ASSETS = [],
@@ -39,17 +37,9 @@ const anniversaryYears = new Map(ANNIVERSAIRE_ELIGIBLE_ASSETS.map(asset => [asse
 const performanceYears = new Map(MARKET_ASSETS.map(asset => [asset.id, getAnnualReturnStartYears(asset.id)]));
 // ── Pools par format ──────────────────────────────────────────────────────────────────────
 // Chaque entrée porte son format d'origine pour permettre le filtrage par format ET
-// l'anti-répétition globale (même pool d'ids, cf. pickNext). Les formats "Fiche lexique" et
-// "Comparatif ETF" ne dupliquent aucune donnée : ce sont de simples enveloppes autour des ids
-// déjà définis dans le Lexique financier et le Générateur de tweets ETF, résolues à l'affichage
-// via getFicheLexiqueText / getComparatifEtfText.
+// l'anti-répétition globale (même pool d'ids, cf. pickNext).
 const POOL_DILEMME = DILEMMES.map((item) => ({ ...item, format: FORMATS.DILEMME }));
 const POOL_FICHE_LEXIQUE = TERMES.map((t) => ({ id: `fiche:${t.id}`, format: FORMATS.FICHE_LEXIQUE, termeId: t.id }));
-const POOL_COMPARATIF_ETF = COMPARATIF_ETF_SUBJECTS.map((t) => ({
-  id: `comparatif:${t.id}`,
-  format: FORMATS.COMPARATIF_ETF,
-  themeId: t.id,
-}));
 // Format A ("Il y a X ans"), mode Simple : une entrée par (actif, nombre d'années en arrière)
 // réellement valide pour CET actif à la date de chargement de la page (cf. TODAY ci-dessus et
 // getValidYearsBackOptions dans marketHistory.js — jamais 1..10 supposé pour tous, certains
@@ -93,7 +83,7 @@ const POOL_POUVOIR_ACHAT = annualPool
 let allItemsCache
 function allItems() {
   return allItemsCache ??= [
-    ...POOL_DILEMME, ...POOL_FICHE_LEXIQUE, ...POOL_COMPARATIF_ETF,
+    ...POOL_DILEMME, ...POOL_FICHE_LEXIQUE,
     ...POOL_ANNIVERSAIRE, ...POOL_PERFORMANCE_DEPUIS,
     ...anniversary.all(), ...performance.all(),
     ...POOL_POUVOIR_ACHAT,
@@ -103,7 +93,6 @@ function allItems() {
 function poolForFormat(format, mode = MODES.SIMPLE) {
   if (format === FORMATS.DILEMME) return POOL_DILEMME;
   if (format === FORMATS.FICHE_LEXIQUE) return POOL_FICHE_LEXIQUE;
-  if (format === FORMATS.COMPARATIF_ETF) return POOL_COMPARATIF_ETF;
   if (format === FORMATS.ANNIVERSAIRE) return mode === MODES.COMPARATIF ? anniversary.all() : POOL_ANNIVERSAIRE;
   if (format === FORMATS.PERFORMANCE_DEPUIS) return mode === MODES.COMPARATIF ? performance.all() : POOL_PERFORMANCE_DEPUIS;
   if (format === FORMATS.POUVOIR_ACHAT) return POOL_POUVOIR_ACHAT;
@@ -112,10 +101,9 @@ function poolForFormat(format, mode = MODES.SIMPLE) {
 
 // ── Sujets d'étape 2, par format ──────────────────────────────────────────────────────────
 // Toujours la même forme : un tableau de groupes {categorie, items:[{id,label}]}. `categorie`
-// vaut null pour les formats sans regroupement (Dilemme, Comparatif ETF) — l'UI affiche alors
+// vaut null pour les formats sans regroupement (Dilemme) — l'UI affiche alors
 // une liste plate plutôt que des <optgroup>.
 const DILEMME_SUBJECTS = [{ categorie: null, items: SITUATIONS.map((s) => ({ id: s.id, label: s.label })) }];
-const COMPARATIF_ETF_SUBJECTS_FLAT = [{ categorie: null, items: COMPARATIF_ETF_SUBJECTS }];
 // Anniversaire n'utilise que les actifs à prix réellement comparable à une source externe (cf.
 // ANNIVERSAIRE_ELIGIBLE_ASSETS/ANNIVERSAIRE_EXCLUDED_IDS dans marketHistory.js) ; Performance
 // depuis garde la liste complète, jamais restreinte (aucune comparaison externe demandée).
@@ -129,7 +117,6 @@ const PERFORMANCE_DEPUIS_SUBJECTS_FLAT = [
 function getSubjectsForFormat(format) {
   if (format === FORMATS.DILEMME) return DILEMME_SUBJECTS;
   if (format === FORMATS.FICHE_LEXIQUE) return FICHE_LEXIQUE_SUBJECTS;
-  if (format === FORMATS.COMPARATIF_ETF) return COMPARATIF_ETF_SUBJECTS_FLAT;
   if (format === FORMATS.ANNIVERSAIRE) return ANNIVERSAIRE_SUBJECTS_FLAT;
   if (format === FORMATS.PERFORMANCE_DEPUIS) return PERFORMANCE_DEPUIS_SUBJECTS_FLAT;
   return [];
@@ -157,7 +144,6 @@ function getSecondaryOptionsForFormat(format, mode, subjectId, subjectIdB) {
 function matchesSubject(item, subjectId) {
   if (item.format === FORMATS.DILEMME) return item.situationId === subjectId;
   if (item.format === FORMATS.FICHE_LEXIQUE) return item.termeId === subjectId;
-  if (item.format === FORMATS.COMPARATIF_ETF) return item.themeId === subjectId;
   if (item.format === FORMATS.ANNIVERSAIRE) return item.assetId === subjectId;
   if (item.format === FORMATS.PERFORMANCE_DEPUIS) return item.assetId === subjectId;
   return false;
@@ -199,7 +185,6 @@ function pickFromPoolWithHistory(pool, history) {
 const ALEATOIRE_BUCKETS = [
   () => POOL_DILEMME,
   () => POOL_FICHE_LEXIQUE,
-  () => POOL_COMPARATIF_ETF,
   () => POOL_ANNIVERSAIRE,
   () => anniversary,
   () => POOL_PERFORMANCE_DEPUIS,
@@ -403,7 +388,6 @@ function buildTweetText(item, extra = {}) {
   const { niveauActuel, niveauActuelB } = extra;
   if (item.format === FORMATS.DILEMME) return buildDilemmeText(item);
   if (item.format === FORMATS.FICHE_LEXIQUE) return getFicheLexiqueText(item.termeId);
-  if (item.format === FORMATS.COMPARATIF_ETF) return getComparatifEtfText(item.themeId, item.currency);
   if (item.format === FORMATS.ANNIVERSAIRE && item.mode === MODES.COMPARATIF) {
     return buildAnniversaireComparatifText(item, niveauActuel ?? "", niveauActuelB ?? "");
   }
