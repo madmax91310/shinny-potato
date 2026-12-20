@@ -1,4 +1,5 @@
 import data from './data.json' with { type: 'json' }
+import { publication } from './publication.js'
 
 export const euro = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €'
 export const label = (p) => (p === 50 ? 'D5' : p % 10 ? 'P' + p : 'D' + p / 10)
@@ -102,7 +103,7 @@ export function classify({ ranks, values, step }, amount) {
   }
 }
 export function calculate(series, form) {
-  const { id, group, period, values, ranks, source, table, title } = series
+  const { id, group, values, ranks } = series
   if (form.example) {
     const preset = examples[form.example]
     if (
@@ -142,42 +143,7 @@ export function calculate(series, form) {
     ? ''
     : group.replace('Profession · ', '').replace('Âge · ', '')
   const note = interval.near ? 'Seuil arrondi proche ou atteint. Rang individuel indéterminé.' : ''
-  const context = {
-    salary: 'Privé en France • EQTP avant impôt',
-    gross: 'Ménages • France hors Mayotte',
-    net: 'Ménages • France hors Mayotte',
-    living: 'Personnes • France métropolitaine',
-  }[id]
   const amountText = (living && amount !== Math.round(amount * 100) / 100 ? '≈ ' : '') + euro(amount)
-  const body = age
-    ? `🏠 À 35 ans, quel patrimoine brut médian ?\n\nDébut 2024, en France hors Mayotte, ${median} si le principal apporteur de revenus a 30 à 39 ans, contre ${euro(source.groups[ages[2]][1])} à 40–49 ans. Deux groupes, pas une trajectoire.`
-    : form.example === 'couple'
-      ? `🏠 Un couple fictif possède un logement de 250 000 € et 20 000 € d’épargne. Il reste 150 000 € de crédit. Rien d’autre.\n\n${amountText} nets. ${interval.text} (${interval.bounds}) parmi les ménages en France hors Mayotte début 2024.`
-      : form.example === 'salaire'
-        ? `🇫🇷 Avec ${amountText} nets par mois, où te situes-tu parmi les salariés du privé ?
-
-En ${period} en France, ce salaire en équivalent temps plein avant impôt se situe ${interval.text.replace(/^Entre/, 'entre')} (${interval.bounds}).
-
-La médiane était de ${median} par mois.`
-        : `${id === 'salary' ? '🇫🇷 ' + amountText + ' nets par mois, où te situes-tu ?' : title + ' • ' + amountText}\n\n${context}${population ? ' • ' + population : ''} • ${period}\n${interval.text} (${interval.bounds}). ${note || 'Médiane de ' + median + '.'}`
-  const tweet = body + '\n\nInsee ' + table + ' ' + source.url
-  return {
-    ...series,
-    interval,
-    median,
-    amountText,
-    calc,
-    population,
-    context,
-    tweet,
-    example: form.example,
-    note,
-    alt:
-      tweet +
-      ' ' +
-      series.scope +
-      ' ' +
-      calc +
-      (age ? ' ' + ages.map((k) => k + ' ' + euro(source.groups[k][1])).join(', ') : ''),
-  }
+  const result = { ...series, interval, median, amountText, calc, population, example: form.example, note }
+  return { ...result, ...publication(result, { raw, a, c, units }, euro) }
 }

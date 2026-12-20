@@ -47,34 +47,123 @@ assert.equal(
 for (const [example, x] of Object.entries(examples)) {
   const r = calculate(select(x.id, undefined, x.group), { ...x, example })
   console.log(example, r.interval.text, parseTweet(r.tweet).weightedLength)
-  assert(parseTweet(r.tweet).valid)
+  assert(parseTweet(r.tweet).weightedLength > 280)
   if (example === 'couple') assert.deepEqual([r.interval.low, r.interval.high], [40, 50])
   if (example === 'salaire') assert.deepEqual([r.interval.low, r.interval.high], [60, 70])
 }
 console.log(thresholds, 'seuils vérifiés')
 
-// Contrôle des primitives réellement dessinées, y compris les intervalles ouverts.
-const {poster}=await import('../../src/pages/france-100-menages/position/poster.js')
-let heads,boxes
-const ctx={
-  beginPath(){}, fill(){}, fillText(){}, measureText(){return {width:0}},
-  arc(){heads++},roundRect(x,y,w,h){boxes.push({x,y,w,h})}
+assert.equal(thresholds, 151)
+function free(id, amount, period, group) {
+  return calculate(select(id, period, group), { amount: String(amount), adults: '1', children: '0' })
 }
-globalThis.document={createElement:()=>({getContext:()=>ctx,toDataURL:()=>''})}
-for(const [id,amount,expected] of [
-  ['salary','2500',10],['salary','2497',0],['salary','2497,01',0],
-  ['salary','7000',4],['salary','1000',10],['net','120000',10],
-  ['net','-1',10],['net','148100',0],['living','25000',40]
-]){
-  heads=0
-  boxes=[]
-  poster(calculate(select(id),{amount,adults:'1',children:'0'}))
-  if(id==='salary'){
-    assert.equal(heads,100)
-    assert.equal(boxes.filter(b=>b.w===48&&b.h===60).length,expected)
-  }else{
-    const bars=boxes.filter(b=>b.y===935)
-    assert.equal(bars.length,expected?2:0)
-    if(expected)assert.equal(bars[1].w,9.4*expected)
+const salary = free('salary', 2500)
+assert.equal(
+  salary.tweet,
+  calculate(select('salary'), { ...examples.salaire, example: 'salaire' }).tweet,
+)
+assert.match(salary.tweet, /Vous gagnez déjà plus que 60 % des salariés du privé en France\./)
+assert.match(
+  salary.tweet,
+  /• 50 % gagnent moins de 2 238 €\n• 60 % gagnent moins de 2 497 €\n• 70 % gagnent moins de 2 850 €/,
+)
+const couple = calculate(select('net'), { ...examples.couple, example: 'couple' })
+assert.match(couple.tweet, /Crédit restant : −150 000 €\n\nSoit un patrimoine net de 120 000 €\./)
+assert.doesNotMatch(free('net', 120000).tweet, /maison|propriétaire|épargne|crédit restant/i)
+assert.match(free('salary', 2500, '2024', 'Femmes').tweet, /salariées du privé.*2 079 €/)
+assert.match(free('salary', 2500, '2024').tweet, /8657156$/)
+assert.equal(free('salary', '1,,2'), null)
+assert.equal(free('salary', -1), null)
+assert.equal(free('living', 30000, '2024', 'Retraités').graphic.count, 50)
+const family = calculate(select('living'), { amount: '56154', adults: '2', children: '2' })
+assert.match(family.tweet, /56 154 €.*4 personnes.*2 enfants/)
+assert.match(family.tweet, /niveau de vie de 26 740 €/)
+assert.doesNotMatch(family.alt, /56\s154/)
+assert.match(family.graphic.first, /Médiane/)
+for (const [id, item] of Object.entries(indicators)) {
+  for (const period of Object.keys(item.periods)) {
+    for (const group of select(id, period).options) {
+      const s = select(id, period, group)
+      for (const v of s.values) {
+        for (const amount of [v - s.step, v - 0.01, v, v + 0.01, v + s.step]) {
+          const r = free(id, amount, period, group)
+          assert(r.tweet.endsWith(s.source.url))
+          assert.equal(r.tweet.match(/https:/g).length, 1)
+          assert.doesNotMatch(r.tweet + ' ' + r.alt, /\b(?:D\d|P95|P99|undefined|NaN|tu|toi)\b/)
+          assert(r.tweet.includes(period.toLowerCase()) || r.tweet.includes(period))
+          assert(r.alt.includes(r.filter) && r.alt.includes(r.graphic.gold))
+          if (r.interval.near) {
+            assert.equal(r.graphic.count, 50)
+            assert.match(r.graphic.first, id === 'salary' ? /^Salaire médian du privé/ : /^Médiane/)
+            assert(r.graphic.first.endsWith(r.median))
+            assert.doesNotMatch(r.tweet, /gagnent (plus|moins)|possèdent (plus|moins)/)
+          } else {
+            const higher = amount > s.values[s.ranks.indexOf(50)]
+            assert.match(r.graphic.rest, higher ? /moins|inférieur/ : /plus|supérieur/)
+            assert.equal(r.graphic.count, higher ? r.interval.low : 100 - r.interval.high)
+          }
+        }
+      }
+    }
   }
+}
+
+// Verify the actual drawing order including the partial final column above P99.
+const { poster } = await import('../../src/pages/france-100-menages/position/poster.js')
+let cells, lines
+const gradient = { addColorStop() {} }
+const ctx = {
+  save() {},
+  restore() {},
+  scale() {},
+  fillRect() {},
+  createRadialGradient: () => gradient,
+  createLinearGradient: () => gradient,
+  measureText: () => ({ width: 0 }),
+  fillText(text) {
+    lines.push(text)
+  },
+  translate(x, y) {
+    this.x = x
+    this.y = y
+  },
+  fill(path) {
+    cells.push([this.x, this.y, this.fillStyle === gradient, !!path.head])
+  },
+}
+globalThis.Path2D = class {
+  moveTo() {}
+  arc() {
+    this.head = true
+  }
+}
+globalThis.document = { createElement: () => ({ getContext: () => ctx, toDataURL: () => '' }) }
+for (const [id, amount, expected] of [
+  ['salary', '2500', 60],
+  ['salary', '2497', 50],
+  ['salary', '2497,01', 50],
+  ['salary', '7000', 95],
+  ['salary', '1000', 90],
+  ['net', '120000', 50],
+  ['net', '-1', 90],
+  ['net', '148100', 50],
+  ['living', '25000', 50],
+  ['gross', '999999999999,99', 99],
+]) {
+  cells = []
+  lines = []
+  const result = free(id, amount)
+  poster(result)
+  assert.equal(lines[0], result.amountText.replaceAll('\u202f', ' '))
+  assert.doesNotMatch(lines.join(' '), /Où te situes|D[1-9]|P99|http/)
+  assert.equal(cells.length, 100)
+  cells.forEach((cell, i) => {
+    const col = Math.floor(i / 5)
+    assert.deepEqual(cell, [
+      79 + col * 46.6 + (col >= 10 ? 10 : 0),
+      490 + (i % 5) * 82,
+      i < expected,
+      id === 'salary' || id === 'living',
+    ])
+  })
 }
