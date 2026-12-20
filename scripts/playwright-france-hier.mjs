@@ -22,6 +22,9 @@ try {
   }
   const button = (name) => p.getByRole('button', { name, exact: true })
   await subject.waitFor()
+  // Keep the gallery on its reviewed historical period as new releases arrive.
+  await pick('2025', p.locator('[data-picker="Arrivée"]'))
+  await button('20 ans').click()
   await p.screenshot({ path: dir + '/desktop.png' })
   const cards = []
   for (const id of ['clock', 'auto', 'basket', 'summary', 'CP01', 'birth', 'bread', 'smic', 'mir']) {
@@ -54,7 +57,18 @@ try {
     await p.evaluate(() => localStorage.getItem('epargnant-publication:v1:france-hier-history')),
     null,
   )
+  await pick('birth')
+  for (const n of [5, 10, 15, 20, 25, 30]) {
+    await button(n + ' ans').click()
+    assert.equal(await p.locator('[data-picker="Départ"]').getAttribute('data-value'), String(2025 - n))
+  }
+  await button('5 ans').click()
   await pick('clock')
+  assert.equal(await p.locator('[data-picker="Départ"]').getAttribute('data-value'), '2020')
+  assert(await button('5 ans').isDisabled())
+  assert(await button('Télécharger le PNG').isDisabled())
+  assert.match(await p.locator('.tool-settings [role=alert]').innerText(), /2020/)
+  await button('20 ans').click()
   await pick('2025', p.locator('[data-picker="Départ"]'))
   assert(await button('Copier le texte').isDisabled())
   await button('20 ans').click()
@@ -73,9 +87,17 @@ try {
     await button('Réglages').click()
   }
   await button('Autre suggestion').press('Enter')
-  assert.notEqual(await subject.getAttribute('data-value'), 'clock')
+  const next = await subject.getAttribute('data-value')
+  assert.notEqual(next, 'clock')
+  await p.reload({ waitUntil: 'networkidle' })
+  assert.equal(await subject.getAttribute('data-value'), next)
+  await p.getByText('Historique local · 1', { exact: true }).click()
+  await p.locator('.tool-settings details[open] button').first().click()
   await button('Scénarios de pouvoir d’achat').click()
-  await button('Autre suggestion').waitFor()
+  await button('Budget alimentaire').click()
+  await button('Aperçu').click()
+  await p.locator('pre').waitFor()
+  assert.match(await p.locator('pre').innerText(), /INSEE/)
   await button('Comparer deux années').click()
   await subject.waitFor()
   assert.deepEqual(errors, [])

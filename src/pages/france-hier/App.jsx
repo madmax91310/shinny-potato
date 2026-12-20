@@ -234,8 +234,8 @@ export default function France(props) {
               })}
             </div>
             <p>
-              Écarts grisés si {b} ou l’année de départ manque. Les dates restent inchangées tant que vous ne
-              choisissez pas une autre période.
+              Écarts grisés si {b} ou l’année de départ manque.
+              {ids.includes('bread') && ' Prix du pain indisponible en 2020 • cinq mois manquent.'}
             </p>
             {error && <p role="alert">{error}</p>}
             {['bread', 'smic'].includes(mode) && observations.ipc.source.warning && (
