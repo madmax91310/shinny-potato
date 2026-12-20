@@ -52,7 +52,11 @@ const records = Object.fromEntries(Object.entries(allMapping).map(([asset,isin])
   // Use the shared qualified contract; issuer identity alone never proves GICS
   // or country-of-risk equivalence. Fund/index scopes remain separate.
   const compatibility=observation.compatibility||`${observation.classificationMetadata?.id || `${field}-support-${isin}`}:${observation.basis}`
-  record[field]={asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:Array.isArray(observation.rows)?observation.rows.map(r=>({name:r?.label||r?.name,weightPct:r?.weightPct})):[]}
+  const evidence=source?.signedProof?.[field]
+  // A later unsigned table or a revised same-day sleeve must not inherit stale evidence.
+  const proof=evidence?.asOf===observation.asOf&&Array.isArray(observation.rows)&&observation.rows.some(row=>row?.weightPct<0)&&
+    JSON.stringify(evidence?.rows)===JSON.stringify(observation.rows.map(row=>[row?.label||row?.name,row?.weightPct]))?evidence:null
+  record[field]={...(proof?{signedProof:proof}:{}),asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:Array.isArray(observation.rows)?observation.rows.map(r=>({name:r?.label||r?.name,weightPct:r?.weightPct})):[]}
  }
  const equityCharts=!synthetic&&equityChartObservations(complete)
  if(equityCharts&&!record.outsideClassification)Object.assign(record,equityCharts)

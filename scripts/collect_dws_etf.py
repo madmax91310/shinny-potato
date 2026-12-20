@@ -352,7 +352,7 @@ def parse_fund_aum(product, share, now, url, digest):
             'method': 'DWS explicitly published total fund AUM; issuer display currency and own valuation date; source rounding retained'}
 
 
-def collect_one(share, now, fetch=get_text, fetch_document=download):
+def collect_one(share, now, fetch=get_text, fetch_document=download, *, evidence=None):
     raw = fetch(share['sourceUrl'], ('application/json',), 3_000_000)
     body = json.loads(raw,
                       parse_constant=lambda _: reject('Non-finite issuer JSON'))
@@ -365,9 +365,12 @@ def collect_one(share, now, fetch=get_text, fetch_document=download):
     if result.get('replication') == 'Direct Replication (physically)':
         url = share['sourceUrl'].split('?', 1)[0].rsplit('/', 1)[0] + '/holdings'
         try:
-            holdings = json.loads(fetch(url, ('application/json',), 8_000_000),
+            document = fetch(url, ('application/json',), 8_000_000)
+            holdings = json.loads(document,
                                   parse_constant=lambda _: reject('Non-finite DWS holdings JSON'))
             result.update(parse_holdings(holdings, share, now, url))
+            if evidence is not None:
+                evidence[url] = document
             result['unavailable'] = [v for v in result['unavailable'] if not v.startswith('composition:')]
         except Exception as error:
             result['unavailable'].append('composition: ' + str(error))

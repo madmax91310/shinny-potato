@@ -47,10 +47,19 @@ try{
    for(const a of boxes)if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)throw Error('Overlap '+a.value+' / '+value)
    boxes.push(b);labels.push(String(value));return original.call(this,value,x,y,...rest)}
   try{
+   const {exposureRecords}=await import('/shinny-potato/src/pages/dca-profiles/records.js')
+   await exposureRecords.load('lifestrategy20')
    for(const lines of [ [['world',80],['gold',15],['btc',5]], [['gold',50],['btc',50]], [['world',60],['lifestrategy20',20],['gold',20]] ])
    for(const limit of [3,4,6])for(const field of ['countries','sectors','both','all']){
     boxes=[];labels=[];activeField=field
     const p={imageOnly:true,name:'',scope:'Portefeuille investi',exposureLimit:limit,lines:lines.map(([asset,weight])=>({asset,weight,label:references[asset]?.name||asset,isin:references[asset]?.isin||''}))}
+    if(lines[0][0]==='gold'||lines.some(([key])=>key==='lifestrategy20')&&!references.lifestrategy20.countries){
+     let reason=''
+     try{await renderDcaImage(p,field)}catch(error){reason=error.message}
+     if(!/Aucun support éligible|Ventilation absente|trop anciennes|trop ancienne|Dates trop éloignées/.test(reason)||labels.length)throw Error('Unsafe publication '+reason)
+     out.push({limit,field,reason})
+     continue
+    }
     await renderDcaImage(p,field)
     const scopes=labels.filter(t=>/^Actifs concernés · [0-9]+(?:,[0-9]+)? % du portefeuille|^Aucun support concerné$/.test(t))
     if(lines[0][0]==='world'&&lines[0][1]===80){
@@ -58,7 +67,6 @@ try{
      if(!scopes.every(t=>t.startsWith('Actifs concernés · '+expected+' % du portefeuille')))throw Error('Incorrect portfolio scope')
     }
     if(scopes.length!==(['all','both'].includes(field)?2:1))throw Error('Missing explicit analysis scope')
-    if(lines.every(([asset])=>['gold','btc'].includes(asset))&&!scopes.every(t=>t==='Aucun support concerné'))throw Error('Non-applicable assets included in analysis scope')
     if(labels.some(t=>/couverture|ventilés|Synthèse indicative|Pourcentages arrondis|\d{4}-\d{2}-\d{2}/i.test(t)))throw Error('Technical annotation restored in image')
     out.push({limit,field})
    }
@@ -70,7 +78,7 @@ try{
  assert(await page.locator('.dca-simple-card').first().evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Mobile composer overflow')
  await page.screenshot({path:'test-artifacts/exposure-scope/mobile.png',fullPage:true})
  assert.deepEqual(errors,[])
- console.log('Exposure UI: 80/15/5, complete detail, six categories, PNG, mobile and 36 canvas layouts verified.')
+ console.log('Exposure UI: 80/15/5, complete detail, six categories, PNG, mobile and 36 canvas and refusal cases verified.')
 }catch(error){await mkdir('test-artifacts/exposure-scope',{recursive:true});if(page&&!page.isClosed())await page.screenshot({path:'test-artifacts/exposure-scope/failure.png',fullPage:true});throw error}
 finally{await browser?.close();server.kill()}
 

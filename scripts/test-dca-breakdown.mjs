@@ -69,3 +69,10 @@ assert.deepEqual(reconcileDca(structuredClone(down),retained,new Date('2027-01-0
 const unassigned=chart([{France:98,Unassigned:2}])
 assert.equal(unassigned.rows.at(-1).components.unclassified,2)
 assert.equal(unassigned.rows.at(-1).name,'Non ventilé ici')
+
+// A thousand neutral positions sum to slightly less than 100 in binary64.
+// Reloading this portfolio must never feed an empty chart to the PNG renderer.
+const neutral=Array.from({length:1000},()=>({asset:'gold',weight:.1}))
+const empty=donutData({countries:publishedExposure(neutral,{},'countries',now)})
+assert.equal(empty.eligible,0)
+assert.deepEqual(empty.rows.map(r=>[r.name,r.weight]),[['Sans objet',100]])

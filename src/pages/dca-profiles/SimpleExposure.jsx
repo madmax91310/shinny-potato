@@ -49,7 +49,7 @@ export default function SimpleExposure({isin}){
     <ImageOptions multiImage={multiImage} onMultiImageChange={setMultiImage} field={field} onFieldChange={setField} limit={exposureLimit} onLimitChange={setExposureLimit} showCompanies={showCompanies} onCompaniesChange={setShowCompanies}/>
     <Portfolios profile={profile} field={field} onLoad={item=>{setMultiImage(item.profile.multiImage===true);setLines(confirmLines(item.profile.lines));setExposureLimit(item.profile.exposureLimit||4);setField(item.field);setShowCompanies(item.profile.showCompanies===true);setAnalysisView(item.profile.analysisView)}}/>
    </section>
-   <ImageExport image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
+   <ImageExport analysis={analysis} image={image} reason={reason} filename="epargnant-libre-expositions.png" alt="Répartition et expositions du portefeuille">
     {records.error&&<button className="dca-secondary" onClick={records.retry}>Réessayer les données</button>}
    </ImageExport>
   </div>
@@ -72,8 +72,8 @@ export default function SimpleExposure({isin}){
       {parts&&<p>Dans les autres expositions du graphique · catégories identifiées {pct(parts.identified)} · agrégats des sources {pct(parts.source)}{parts.missing+parts.unclassified>0&&` · non classés ${pct(parts.missing+parts.unclassified)}`}</p>}
       {v.eligible>0?<table><thead><tr><th>Exposition</th><th>Part du périmètre</th><th>Part du portefeuille</th></tr></thead><tbody>
        {v.rows.map(row=><tr key={row.name}><td>{row.name}</td><td>{pct(row.weight)}</td><td>{pct(row.portfolioWeight)}</td></tr>)}
-       {v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<tr><td>Non ventilé ici</td><td>{pct(v.missing)}</td><td>{pct(v.portfolioMissing)}</td></tr>}
       </tbody></table>:<p>La géographie et les secteurs ne s’appliquent pas à ces actifs.</p>}
+      {v.eligible>0&&v.missing>=MIN_VISIBLE_MISSING_EXPOSURE&&<p>Écart de couverture · {pct(v.missing)} du périmètre, soit {pct(v.portfolioMissing)} du portefeuille.</p>}
       {!!v.excludedAssets.length&&<p>Hors de ce donut : {v.excludedAssets.map(r=>`${r.name} (${pct(r.weight)} du portefeuille)`).join(', ')}.</p>}
      </section>})}
     </details>}

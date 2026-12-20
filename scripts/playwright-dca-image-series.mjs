@@ -25,7 +25,7 @@ try{
   CanvasRenderingContext2D.prototype.fillText=original
   const many={...profile,lines:Array.from({length:50},(_,i)=>newManualLine({label:`Placement ${i} · Épargne à très long libellé `+'personnalisé '.repeat(15),category:'Fonds en euros',weight:2,amount:0}))}
   const large=await renderImageSeries(many,'all')
-  if(large[1].canvas.height<=pages[1].canvas.height||!large[1].canvas.toDataURL().startsWith('data:image/png'))throw Error('Large allocation PNG invalid')
+  if(large.length!==1||large[0].id!=='allocation'||large[0].canvas.height<=pages[1].canvas.height||!large[0].canvas.toDataURL().startsWith('data:image/png'))throw Error('Large allocation PNG invalid')
   window.seriesProfile=profile
   return {pages:pages.map(p=>({id:p.id,width:p.canvas.width,height:p.canvas.height})),drawn,png:pages[1].canvas.toDataURL()}
  })

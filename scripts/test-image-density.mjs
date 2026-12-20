@@ -22,13 +22,14 @@ try{
    const assets=['Monétaire','Obligations','Actions'].map((label,i)=>({id:String(i),label,shortLabel:label}))
    const columns=[2024,2025].map(year=>({label:String(year),rows:assets.map((a,i)=>({id:a.id,value:[-.04,.004,0][i],rank:[3,1,2][i]}))}))
    for(const mode of ['current','annual']){boxes=[];const c=renderRankingImage({assets,columns,mode:'years',coverage:{currency:'EUR',basis:'adjusted'}},'',null,mode);records.push({name:'ranking-'+mode,png:c.toDataURL(),boxes})}
+   const eligible=['world','sp500','emerging','europe','small','nasdaq','quality','equalweight']
    for(const count of [1,4,8])for(const companies of [false,true])for(const exposureLimit of [3,4,6]){
     boxes=[]
-    const p={...prepareProfile(ALL_PROFILES[0]),showCompanies:companies,exposureLimit,lines:Object.keys(ASSETS).slice(0,count).map((asset,i)=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:100/count,amount:i?1000000:0,isin:''}))}
+    const p={...prepareProfile(ALL_PROFILES[0]),showCompanies:companies,exposureLimit,lines:eligible.slice(0,count).map((asset,i)=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:100/count,amount:i?1000000:0,isin:references[asset].isin}))}
     const c=await renderDcaImage(p,'all',8);records.push({name:`dca-${count}-${companies}-${exposureLimit}`,png:c.toDataURL(),boxes})
    }
    boxes=[]
-   const canonical={...prepareProfile(ALL_PROFILES[0]),lines:Object.entries(ASSETS).sort((a,b)=>b[1][1].length-a[1][1].length).slice(0,8).map(([asset,[emoji,label]])=>({asset,emoji,label,weight:12.5,amount:100,isin:''}))}
+   const canonical={...prepareProfile(ALL_PROFILES[0]),lines:eligible.map(asset=>[asset,ASSETS[asset]]).sort((a,b)=>b[1][1].length-a[1][1].length).slice(0,8).map(([asset,[emoji,label]])=>({asset,emoji,label,weight:12.5,amount:100,isin:references[asset].isin}))}
    const c=await renderDcaImage(canonical,'all',8);records.push({name:'dca-canonical-8',png:c.toDataURL(),boxes})
    boxes=[]
    const covered={...canonical,exposureLimit:6,lines:['world','europe','emerging','sp500','gold','btc','small','nasdaq'].map(asset=>({asset,label:ASSETS[asset][1]+' — allocation diversifiée de long terme',weight:12.5,amount:100,isin:references[asset].isin}))}

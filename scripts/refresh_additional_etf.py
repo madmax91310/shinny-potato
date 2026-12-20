@@ -77,7 +77,11 @@ def collect_one(share,now):
         from collect_ssga_etf import collect
         return collect({'instruments':[share]},now)['shares'][0]
     if share['parser']=='dws':
-        return dws(share, now)
+        evidence = {}
+        result = dws(share, now, evidence=evidence)
+        if evidence:
+            result['_dwsDocuments'] = evidence
+        return result
     return {'vanguard':vanguard,'vaneck':vaneck,'invesco':invesco,'amundi-index':amundi_index}[share['parser']](share,now)
 
 
@@ -99,12 +103,28 @@ def bnp_document_evidence(result, published):
     }
 
 
+def check_dws_revision(previous, incoming):
+    # A classification edit at a fixed valuation date requires review.
+    # Row order, translated labels and document formatting are immaterial.
+    for field in ('countries', 'sectors'):
+        old, new = previous.get(field, {}), incoming.get(field, {})
+        if not old.get('asOf') or old['asOf'] != new.get('asOf'):
+            continue
+        def weights(table):
+            return sorted((row['name'], row['weightPct']) for row in table['rows'])
+        if weights(old) != weights(new):
+            raise ValueError(f"DWS {field} revised on {old['asOf']}; review issuer classification before replacing the dated book")
+
+
 def refresh(config,current,baseline,now=None,collect=collect_one):
     now=now or dt.datetime.now(UTC)
     def one(share):
         result = None
         try:
             result=collect(share,now)
+            documents = result.pop('_dwsDocuments', None)
+            if documents and share['parser'] == 'dws':
+                check_dws_revision(current.get(share['isin'], {}), result)
             for field in share.get('requiredFields', []):
                 observation = result.get(field, {})
                 if not observation or (field in ('countries', 'sectors', 'holdings') and not observation.get('rows')):
@@ -122,6 +142,23 @@ def refresh(config,current,baseline,now=None,collect=collect_one):
                         'field': 'performance', 'reason': f'Older observation {stamp}, retained {previous}'})
             merged=merge_collection({'checkedAt':now.isoformat(),'shares':[result]},current,baseline)
             record = merged[share['isin']]
+            if documents and share['parser'] == 'dws':
+                # Prove only the exact tables accepted by the financial merge.
+                # A retained newer axis keeps its own dated evidence.
+                from verify_dca_signed import verify
+                isin = share['isin']
+                proofs = dict(record.get('signedProof', {}))
+                for axis in ('countries', 'sectors'):
+                    if record[axis]['sha256'] != result[axis]['sha256']:
+                        continue
+                    candidate = {'provider': 'DWS', axis: record[axis]}
+                    proof = verify({isin: candidate}, now, documents=documents)
+                    proofs.pop(axis, None)
+                    proofs.update(proof.get(isin, {}))
+                if proofs:
+                    record['signedProof'] = proofs
+                else:
+                    record.pop('signedProof', None)
             observation = {'isin':share['isin'],'provider':share['provider'],'status':'validated','record':record,
                            'unavailable':result.get('unavailable',[]),'sourceUrl':result.get('sourceUrl'),
                            'collectionErrors':result.get('collectionErrors',[]),
