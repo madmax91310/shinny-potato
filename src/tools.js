@@ -40,6 +40,9 @@ export const TOOLS = [
     description: `${INVESTORS.length} profils 13F : tweet, répartition et export PNG issus des déclarations SEC, via FolioFact et Tracefour.`, status: 'disponible',
   },
   {
+    to: '/france-en-cartes', title: 'La France en cartes', icon: '🗺️', accent: '#23664e', description: 'Comparer les départements et préparer une carte pour X.', status: 'disponible',
+  },
+  {
     to: '/france-100-menages', title: 'La France en chiffres',
     publicationDay: 'Publication ponctuelle',
     icon: '🇫🇷', accent: '#e7c97c', description: 'Salaires, patrimoine, placements et crédit. Repères documentés, tweets prêts à copier et export PNG.', status: 'disponible',
@@ -164,7 +167,7 @@ export const TOOLS = [
 export const TOOL_GROUPS = [
   { id: 'compare', title: 'Comparer et simuler', description: 'Mettre les placements et leurs résultats en perspective.', paths: ['/comparateur-indices', '/classements-performances', '/comparatif-courtiers', '/calculateur-investissement'] },
   { id: 'portfolio', title: 'Construire un portefeuille', description: 'Explorer des allocations et les choix des investisseurs.', paths: ['/le-dca-de', '/le-budget-de', '/portefeuilles-publics', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-investisseurs'] },
-  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-100-menages', '/banque-tweets'] },
+  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-en-cartes', '/france-100-menages', '/banque-tweets'] },
   { id: 'data', title: 'Gérer les données', description: 'Retrouver les sources et les prochaines mises à jour.', paths: ['/bibliotheque-donnees', '/donnees-a-revoir'] },
 ].map(group => ({ ...group, tools: group.paths.map(path => ({ ...TOOLS.find(tool => tool.to === path), summary: TOOL_SUMMARIES[path] })).filter(tool => !tool.hidden) }))
 
@@ -175,7 +178,7 @@ export const WEEKLY_ORDER = [
   '/idees-classements',
   '/radar-editorial', '/fiches-pratiques',
   '/comparatif-etf', '/fiche-lexique', '/tweets-factsheets',
-  '/france-100-menages', '/generateur-portefeuilles',
+  '/france-en-cartes', '/france-100-menages', '/generateur-portefeuilles',
   '/performance-depuis', '/calculateur-investissement',
   '/classements-performances',
   '/duels-portefeuilles', '/fiches-etf',
@@ -194,7 +197,7 @@ export const LIBRARY = [
   ['learn', 'Pédagogie', ['/fiches-etf', '/presentations', '/fiche-lexique', '/fiches-pratiques', '/tweets-factsheets']],
   ['chart', 'Comparaisons', ['/comparatif-etf', '/comparatif-courtiers', '/comparateur-indices', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
   ['case', 'Portefeuilles', ['/le-dca-de', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-publics', '/portefeuilles-investisseurs']],
-  ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-100-menages']],
+  ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-en-cartes', '/france-100-menages']],
   ['library', 'Bibliothèque et gestion', ['/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir']],
 ].map(([id, title, paths]) => ({
   id, title, tools: paths.map(path => HOME_TOOLS.find(tool => tool.to === path)).filter(Boolean),

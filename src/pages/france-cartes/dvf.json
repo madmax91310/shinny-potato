@@ -1,0 +1,1560 @@
+{
+  "year": 2025,
+  "fetched": "2026-12-16",
+  "published": "2026-10-20",
+  "url": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz",
+  "sha256": "85854e21f21151e94748e6bf11657f801951854179f381b7f6abfeb9d80040a9",
+  "data": {
+    "01": {
+      "excluded": {
+        "multiligne": 9626,
+        "horsChamp": 3024,
+        "lots": 135,
+        "invalide": 7
+      },
+      "Appartement": {
+        "n": 338,
+        "median": 2047.6310483870968
+      },
+      "Maison": {
+        "n": 1615,
+        "median": 2529.4117647058824
+      }
+    },
+    "02": {
+      "excluded": {
+        "horsChamp": 1757,
+        "multiligne": 6865,
+        "lots": 20,
+        "invalide": 10
+      },
+      "Appartement": {
+        "n": 117,
+        "median": 1296.2962962962963
+      },
+      "Maison": {
+        "n": 1431,
+        "median": 1281.8181818181818
+      }
+    },
+    "03": {
+      "excluded": {
+        "multiligne": 5539,
+        "horsChamp": 1249,
+        "lots": 23,
+        "invalide": 2
+      },
+      "Appartement": {
+        "n": 85,
+        "median": 1819.142857142857
+      },
+      "Maison": {
+        "n": 921,
+        "median": 1332.0422535211267
+      }
+    },
+    "04": {
+      "excluded": {
+        "multiligne": 2973,
+        "horsChamp": 841,
+        "lots": 64,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 376,
+        "median": 2165.3025793650795
+      },
+      "Maison": {
+        "n": 690,
+        "median": 2409.418213828425
+      }
+    },
+    "05": {
+      "excluded": {
+        "horsChamp": 1583,
+        "lots": 77,
+        "multiligne": 3351,
+        "invalide": 2
+      },
+      "Appartement": {
+        "n": 650,
+        "median": 2762.993762993763
+      },
+      "Maison": {
+        "n": 400,
+        "median": 2845.0479733369243
+      }
+    },
+    "06": {
+      "excluded": {
+        "multiligne": 22476,
+        "horsChamp": 6338,
+        "lots": 629,
+        "invalide": 9
+      },
+      "Appartement": {
+        "n": 4388,
+        "median": 5000.0
+      },
+      "Maison": {
+        "n": 875,
+        "median": 5130.434782608696
+      }
+    },
+    "07": {
+      "excluded": {
+        "horsChamp": 1699,
+        "multiligne": 5525,
+        "lots": 37,
+        "invalide": 3
+      },
+      "Appartement": {
+        "n": 178,
+        "median": 1356.7323481116584
+      },
+      "Maison": {
+        "n": 900,
+        "median": 1973.5626453971418
+      }
+    },
+    "08": {
+      "excluded": {
+        "horsChamp": 1921,
+        "lots": 17,
+        "multiligne": 3529,
+        "invalide": 27
+      },
+      "Appartement": {
+        "n": 82,
+        "median": 971.5909090909091
+      },
+      "Maison": {
+        "n": 824,
+        "median": 1360.0240216194575
+      }
+    },
+    "09": {
+      "excluded": {
+        "multiligne": 3117,
+        "horsChamp": 937,
+        "invalide": 5,
+        "lots": 4
+      },
+      "Appartement": {
+        "n": 83,
+        "median": 1400.0
+      },
+      "Maison": {
+        "n": 676,
+        "median": 1397.1153846153848
+      }
+    },
+    "10": {
+      "excluded": {
+        "horsChamp": 1392,
+        "multiligne": 4614,
+        "lots": 32,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 215,
+        "median": 1885.4166666666667
+      },
+      "Maison": {
+        "n": 804,
+        "median": 1714.2857142857142
+      }
+    },
+    "11": {
+      "excluded": {
+        "multiligne": 6613,
+        "horsChamp": 2430,
+        "invalide": 13,
+        "lots": 53
+      },
+      "Appartement": {
+        "n": 559,
+        "median": 2040.8163265306123
+      },
+      "Maison": {
+        "n": 2640,
+        "median": 1679.306742640076
+      }
+    },
+    "12": {
+      "excluded": {
+        "horsChamp": 2072,
+        "multiligne": 5224,
+        "lots": 14,
+        "invalide": 8
+      },
+      "Appartement": {
+        "n": 104,
+        "median": 1725.6076555023924
+      },
+      "Maison": {
+        "n": 815,
+        "median": 1545.4545454545455
+      }
+    },
+    "13": {
+      "excluded": {
+        "lots": 646,
+        "horsChamp": 6558,
+        "multiligne": 22607,
+        "invalide": 46
+      },
+      "Appartement": {
+        "n": 4390,
+        "median": 3285.714285714286
+      },
+      "Maison": {
+        "n": 3664,
+        "median": 3735.7754762818054
+      }
+    },
+    "14": {
+      "excluded": {
+        "multiligne": 11322,
+        "horsChamp": 3237,
+        "lots": 94,
+        "invalide": 59
+      },
+      "Appartement": {
+        "n": 687,
+        "median": 3696.4285714285716
+      },
+      "Maison": {
+        "n": 2484,
+        "median": 2658.270825108567
+      }
+    },
+    "15": {
+      "excluded": {
+        "multiligne": 2590,
+        "horsChamp": 896,
+        "lots": 9
+      },
+      "Appartement": {
+        "n": 97,
+        "median": 1428.5714285714287
+      },
+      "Maison": {
+        "n": 451,
+        "median": 1309.225
+      }
+    },
+    "16": {
+      "excluded": {
+        "multiligne": 6171,
+        "horsChamp": 2065,
+        "lots": 7,
+        "invalide": 5
+      },
+      "Appartement": {
+        "n": 56,
+        "median": 1780.885780885781
+      },
+      "Maison": {
+        "n": 1199,
+        "median": 1455.6962025316457
+      }
+    },
+    "17": {
+      "excluded": {
+        "multiligne": 11771,
+        "horsChamp": 5373,
+        "lots": 51,
+        "invalide": 39
+      },
+      "Appartement": {
+        "n": 605,
+        "median": 4158.85
+      },
+      "Maison": {
+        "n": 3380,
+        "median": 2786.6465064459653
+      }
+    },
+    "18": {
+      "excluded": {
+        "multiligne": 4802,
+        "horsChamp": 1340,
+        "lots": 18,
+        "invalide": 10
+      },
+      "Appartement": {
+        "n": 93,
+        "median": 1680.0
+      },
+      "Maison": {
+        "n": 895,
+        "median": 1298.4496124031007
+      }
+    },
+    "19": {
+      "excluded": {
+        "horsChamp": 1384,
+        "multiligne": 4533,
+        "lots": 82,
+        "invalide": 6
+      },
+      "Appartement": {
+        "n": 74,
+        "median": 1506.0
+      },
+      "Maison": {
+        "n": 768,
+        "median": 1466.0919540229884
+      }
+    },
+    "21": {
+      "excluded": {
+        "multiligne": 8508,
+        "horsChamp": 2754,
+        "lots": 103,
+        "invalide": 12
+      },
+      "Appartement": {
+        "n": 515,
+        "median": 2848.8372093023254
+      },
+      "Maison": {
+        "n": 1378,
+        "median": 2386.3636363636365
+      }
+    },
+    "22": {
+      "excluded": {
+        "multiligne": 10279,
+        "horsChamp": 4169,
+        "lots": 32,
+        "invalide": 78
+      },
+      "Appartement": {
+        "n": 262,
+        "median": 2539.3527204502816
+      },
+      "Maison": {
+        "n": 2324,
+        "median": 2096.2916139907293
+      }
+    },
+    "23": {
+      "excluded": {
+        "multiligne": 3176,
+        "horsChamp": 951,
+        "lots": 2,
+        "invalide": 9
+      },
+      "Appartement": {
+        "n": 6,
+        "median": null
+      },
+      "Maison": {
+        "n": 262,
+        "median": 863.0997001499251
+      }
+    },
+    "24": {
+      "excluded": {
+        "multiligne": 8667,
+        "horsChamp": 2410,
+        "lots": 13,
+        "invalide": 14
+      },
+      "Appartement": {
+        "n": 117,
+        "median": 1634.920634920635
+      },
+      "Maison": {
+        "n": 1101,
+        "median": 1500.0
+      }
+    },
+    "25": {
+      "excluded": {
+        "multiligne": 7977,
+        "horsChamp": 2306,
+        "lots": 115,
+        "invalide": 16
+      },
+      "Appartement": {
+        "n": 320,
+        "median": 2131.603427172583
+      },
+      "Maison": {
+        "n": 1179,
+        "median": 2102.3655913978496
+      }
+    },
+    "26": {
+      "excluded": {
+        "multiligne": 7258,
+        "horsChamp": 2142,
+        "lots": 52
+      },
+      "Appartement": {
+        "n": 391,
+        "median": 1779.5238095238096
+      },
+      "Maison": {
+        "n": 1574,
+        "median": 2340.1030927835054
+      }
+    },
+    "27": {
+      "excluded": {
+        "multiligne": 7713,
+        "horsChamp": 1684,
+        "lots": 16,
+        "invalide": 23
+      },
+      "Appartement": {
+        "n": 128,
+        "median": 1913.5154061624648
+      },
+      "Maison": {
+        "n": 1677,
+        "median": 1917.8082191780823
+      }
+    },
+    "28": {
+      "excluded": {
+        "multiligne": 5598,
+        "horsChamp": 1240,
+        "lots": 11,
+        "invalide": 12
+      },
+      "Appartement": {
+        "n": 146,
+        "median": 2151.3888888888887
+      },
+      "Maison": {
+        "n": 1347,
+        "median": 1946.6019417475727
+      }
+    },
+    "29": {
+      "excluded": {
+        "horsChamp": 4419,
+        "multiligne": 13476,
+        "lots": 120,
+        "invalide": 61
+      },
+      "Appartement": {
+        "n": 630,
+        "median": 2442.222222222222
+      },
+      "Maison": {
+        "n": 3680,
+        "median": 2261.904761904762
+      }
+    },
+    "30": {
+      "excluded": {
+        "multiligne": 10482,
+        "horsChamp": 3530,
+        "lots": 92,
+        "invalide": 5
+      },
+      "Appartement": {
+        "n": 674,
+        "median": 2198.529411764706
+      },
+      "Maison": {
+        "n": 2569,
+        "median": 2416.0
+      }
+    },
+    "31": {
+      "excluded": {
+        "multiligne": 18894,
+        "horsChamp": 4172,
+        "lots": 84,
+        "invalide": 20
+      },
+      "Appartement": {
+        "n": 1389,
+        "median": 3700.0
+      },
+      "Maison": {
+        "n": 3457,
+        "median": 2728.723404255319
+      }
+    },
+    "32": {
+      "excluded": {
+        "horsChamp": 781,
+        "multiligne": 3272,
+        "lots": 10,
+        "invalide": 2
+      },
+      "Appartement": {
+        "n": 81,
+        "median": 1806.9565217391305
+      },
+      "Maison": {
+        "n": 620,
+        "median": 1504.6125
+      }
+    },
+    "33": {
+      "excluded": {
+        "multiligne": 21786,
+        "horsChamp": 11729,
+        "lots": 143,
+        "invalide": 5783
+      },
+      "Appartement": {
+        "n": 1808,
+        "median": 4057.5
+      },
+      "Maison": {
+        "n": 4811,
+        "median": 3348.623853211009
+      }
+    },
+    "34": {
+      "excluded": {
+        "multiligne": 18493,
+        "horsChamp": 5669,
+        "lots": 243,
+        "invalide": 11
+      },
+      "Appartement": {
+        "n": 2327,
+        "median": 3257.2727272727275
+      },
+      "Maison": {
+        "n": 4727,
+        "median": 2725.3012048192772
+      }
+    },
+    "35": {
+      "excluded": {
+        "multiligne": 14503,
+        "horsChamp": 5247,
+        "lots": 121,
+        "invalide": 43
+      },
+      "Appartement": {
+        "n": 601,
+        "median": 4074.074074074074
+      },
+      "Maison": {
+        "n": 3646,
+        "median": 2643.059720680185
+      }
+    },
+    "36": {
+      "excluded": {
+        "multiligne": 4038,
+        "horsChamp": 1531,
+        "invalide": 21,
+        "lots": 3
+      },
+      "Appartement": {
+        "n": 17,
+        "median": null
+      },
+      "Maison": {
+        "n": 738,
+        "median": 1119.7326203208556
+      }
+    },
+    "37": {
+      "excluded": {
+        "multiligne": 8738,
+        "horsChamp": 2683,
+        "lots": 63,
+        "invalide": 23
+      },
+      "Appartement": {
+        "n": 487,
+        "median": 2756.7567567567567
+      },
+      "Maison": {
+        "n": 1652,
+        "median": 2382.8717010713353
+      }
+    },
+    "38": {
+      "excluded": {
+        "multiligne": 17183,
+        "horsChamp": 4989,
+        "lots": 138,
+        "invalide": 31
+      },
+      "Appartement": {
+        "n": 1384,
+        "median": 2640.873015873016
+      },
+      "Maison": {
+        "n": 2444,
+        "median": 2737.7976190476193
+      }
+    },
+    "39": {
+      "excluded": {
+        "multiligne": 4256,
+        "horsChamp": 1518,
+        "lots": 46,
+        "invalide": 33
+      },
+      "Appartement": {
+        "n": 155,
+        "median": 1800.0
+      },
+      "Maison": {
+        "n": 692,
+        "median": 1724.5689655172414
+      }
+    },
+    "40": {
+      "excluded": {
+        "multiligne": 7419,
+        "horsChamp": 2264,
+        "lots": 21,
+        "invalide": 3
+      },
+      "Appartement": {
+        "n": 391,
+        "median": 2685.714285714286
+      },
+      "Maison": {
+        "n": 1605,
+        "median": 2758.6206896551726
+      }
+    },
+    "41": {
+      "excluded": {
+        "multiligne": 5314,
+        "horsChamp": 1976,
+        "lots": 13,
+        "invalide": 6
+      },
+      "Appartement": {
+        "n": 63,
+        "median": 1843.3695652173913
+      },
+      "Maison": {
+        "n": 844,
+        "median": 1524.6951219512196
+      }
+    },
+    "42": {
+      "excluded": {
+        "multiligne": 11069,
+        "horsChamp": 3129,
+        "lots": 220,
+        "invalide": 9
+      },
+      "Appartement": {
+        "n": 524,
+        "median": 1371.2606837606836
+      },
+      "Maison": {
+        "n": 1428,
+        "median": 2029.5588705807072
+      }
+    },
+    "43": {
+      "excluded": {
+        "multiligne": 4347,
+        "horsChamp": 1875,
+        "lots": 15,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 94,
+        "median": 1376.0089186176142
+      },
+      "Maison": {
+        "n": 731,
+        "median": 1374.6666666666667
+      }
+    },
+    "44": {
+      "excluded": {
+        "multiligne": 19756,
+        "horsChamp": 6468,
+        "lots": 213,
+        "invalide": 12
+      },
+      "Appartement": {
+        "n": 1108,
+        "median": 3479.020979020979
+      },
+      "Maison": {
+        "n": 4748,
+        "median": 3030.776515151515
+      }
+    },
+    "45": {
+      "excluded": {
+        "multiligne": 8569,
+        "horsChamp": 1983,
+        "lots": 55,
+        "invalide": 13
+      },
+      "Appartement": {
+        "n": 319,
+        "median": 2714.285714285714
+      },
+      "Maison": {
+        "n": 1868,
+        "median": 1930.0119047619048
+      }
+    },
+    "46": {
+      "excluded": {
+        "multiligne": 3746,
+        "horsChamp": 1046,
+        "lots": 8,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 59,
+        "median": 1575.7575757575758
+      },
+      "Maison": {
+        "n": 484,
+        "median": 1393.691008445107
+      }
+    },
+    "47": {
+      "excluded": {
+        "multiligne": 4834,
+        "horsChamp": 1183,
+        "lots": 13,
+        "invalide": 4
+      },
+      "Appartement": {
+        "n": 137,
+        "median": 1585.3658536585365
+      },
+      "Maison": {
+        "n": 1310,
+        "median": 1389.8413197172035
+      }
+    },
+    "48": {
+      "excluded": {
+        "horsChamp": 642,
+        "multiligne": 1371,
+        "invalide": 23,
+        "lots": 1
+      },
+      "Appartement": {
+        "n": 28,
+        "median": null
+      },
+      "Maison": {
+        "n": 222,
+        "median": 1406.4217032967033
+      }
+    },
+    "49": {
+      "excluded": {
+        "multiligne": 10540,
+        "horsChamp": 3648,
+        "invalide": 7,
+        "lots": 51
+      },
+      "Appartement": {
+        "n": 367,
+        "median": 3469.387755102041
+      },
+      "Maison": {
+        "n": 2667,
+        "median": 2205.8823529411766
+      }
+    },
+    "50": {
+      "excluded": {
+        "multiligne": 8880,
+        "horsChamp": 7030,
+        "lots": 20,
+        "invalide": 384
+      },
+      "Appartement": {
+        "n": 238,
+        "median": 2685.8974358974356
+      },
+      "Maison": {
+        "n": 1597,
+        "median": 2142.8571428571427
+      }
+    },
+    "51": {
+      "excluded": {
+        "multiligne": 7156,
+        "horsChamp": 2470,
+        "lots": 34,
+        "invalide": 4
+      },
+      "Appartement": {
+        "n": 562,
+        "median": 2604.3557168784027
+      },
+      "Maison": {
+        "n": 1522,
+        "median": 2015.6594078786395
+      }
+    },
+    "52": {
+      "excluded": {
+        "multiligne": 2712,
+        "horsChamp": 1146,
+        "invalide": 8,
+        "lots": 6
+      },
+      "Appartement": {
+        "n": 14,
+        "median": null
+      },
+      "Maison": {
+        "n": 595,
+        "median": 1089.1089108910892
+      }
+    },
+    "53": {
+      "excluded": {
+        "multiligne": 4400,
+        "horsChamp": 1247,
+        "invalide": 27,
+        "lots": 12
+      },
+      "Appartement": {
+        "n": 99,
+        "median": 2027.027027027027
+      },
+      "Maison": {
+        "n": 1493,
+        "median": 1702.127659574468
+      }
+    },
+    "54": {
+      "excluded": {
+        "multiligne": 9457,
+        "horsChamp": 2673,
+        "lots": 80,
+        "invalide": 24
+      },
+      "Appartement": {
+        "n": 584,
+        "median": 2029.7619047619048
+      },
+      "Maison": {
+        "n": 2244,
+        "median": 1986.588184931507
+      }
+    },
+    "55": {
+      "excluded": {
+        "horsChamp": 1023,
+        "multiligne": 2869,
+        "lots": 10,
+        "invalide": 11
+      },
+      "Appartement": {
+        "n": 43,
+        "median": null
+      },
+      "Maison": {
+        "n": 695,
+        "median": 1040.0
+      }
+    },
+    "56": {
+      "excluded": {
+        "horsChamp": 4324,
+        "multiligne": 11548,
+        "lots": 52,
+        "invalide": 19
+      },
+      "Appartement": {
+        "n": 464,
+        "median": 3028.2738095238096
+      },
+      "Maison": {
+        "n": 3180,
+        "median": 2736.03216374269
+      }
+    },
+    "58": {
+      "excluded": {
+        "multiligne": 4076,
+        "horsChamp": 972,
+        "lots": 4,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 30,
+        "median": null
+      },
+      "Maison": {
+        "n": 604,
+        "median": 1024.7252747252746
+      }
+    },
+    "59": {
+      "excluded": {
+        "multiligne": 25015,
+        "horsChamp": 6461,
+        "lots": 126,
+        "invalide": 72
+      },
+      "Appartement": {
+        "n": 1532,
+        "median": 3110.833854818523
+      },
+      "Maison": {
+        "n": 10825,
+        "median": 2012.5
+      }
+    },
+    "60": {
+      "excluded": {
+        "multiligne": 8633,
+        "horsChamp": 2405,
+        "lots": 31,
+        "invalide": 14
+      },
+      "Appartement": {
+        "n": 305,
+        "median": 2241.3793103448274
+      },
+      "Maison": {
+        "n": 2594,
+        "median": 2286.535303776683
+      }
+    },
+    "61": {
+      "excluded": {
+        "horsChamp": 2185,
+        "multiligne": 4172,
+        "invalide": 167,
+        "lots": 4
+      },
+      "Appartement": {
+        "n": 35,
+        "median": null
+      },
+      "Maison": {
+        "n": 894,
+        "median": 1326.2020042787974
+      }
+    },
+    "62": {
+      "excluded": {
+        "multiligne": 14991,
+        "horsChamp": 4812,
+        "lots": 65,
+        "invalide": 38
+      },
+      "Appartement": {
+        "n": 552,
+        "median": 2257.865591397849
+      },
+      "Maison": {
+        "n": 5641,
+        "median": 1750.0
+      }
+    },
+    "63": {
+      "excluded": {
+        "horsChamp": 3990,
+        "multiligne": 10440,
+        "lots": 106,
+        "invalide": 10
+      },
+      "Appartement": {
+        "n": 422,
+        "median": 2168.333333333333
+      },
+      "Maison": {
+        "n": 2133,
+        "median": 1884.0579710144928
+      }
+    },
+    "64": {
+      "excluded": {
+        "multiligne": 10468,
+        "horsChamp": 3222,
+        "lots": 138,
+        "invalide": 17
+      },
+      "Appartement": {
+        "n": 952,
+        "median": 3325.9615384615386
+      },
+      "Maison": {
+        "n": 1253,
+        "median": 2574.08
+      }
+    },
+    "65": {
+      "excluded": {
+        "multiligne": 4279,
+        "horsChamp": 1239,
+        "lots": 43,
+        "invalide": 8
+      },
+      "Appartement": {
+        "n": 392,
+        "median": 1673.4726443768996
+      },
+      "Maison": {
+        "n": 626,
+        "median": 1759.1562018065652
+      }
+    },
+    "66": {
+      "excluded": {
+        "multiligne": 7968,
+        "horsChamp": 4111,
+        "lots": 99,
+        "invalide": 1305
+      },
+      "Appartement": {
+        "n": 961,
+        "median": 2471.4285714285716
+      },
+      "Maison": {
+        "n": 3504,
+        "median": 2351.1209179170346
+      }
+    },
+    "69": {
+      "excluded": {
+        "multiligne": 22451,
+        "horsChamp": 6133,
+        "invalide": 95,
+        "lots": 203
+      },
+      "Appartement": {
+        "n": 2337,
+        "median": 4074.074074074074
+      },
+      "Maison": {
+        "n": 2121,
+        "median": 3470.0
+      }
+    },
+    "70": {
+      "excluded": {
+        "horsChamp": 1333,
+        "multiligne": 4018,
+        "lots": 5,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 53,
+        "median": 965.925925925926
+      },
+      "Maison": {
+        "n": 555,
+        "median": 1176.4705882352941
+      }
+    },
+    "71": {
+      "excluded": {
+        "multiligne": 8848,
+        "horsChamp": 2438,
+        "lots": 42,
+        "invalide": 13
+      },
+      "Appartement": {
+        "n": 234,
+        "median": 1548.8095238095239
+      },
+      "Maison": {
+        "n": 1331,
+        "median": 1519.3333333333333
+      }
+    },
+    "72": {
+      "excluded": {
+        "multiligne": 7800,
+        "horsChamp": 2842,
+        "invalide": 41,
+        "lots": 12
+      },
+      "Appartement": {
+        "n": 181,
+        "median": 2346.153846153846
+      },
+      "Maison": {
+        "n": 2066,
+        "median": 1727.5252525252527
+      }
+    },
+    "73": {
+      "excluded": {
+        "multiligne": 9863,
+        "horsChamp": 4460,
+        "lots": 179,
+        "invalide": 3
+      },
+      "Appartement": {
+        "n": 1062,
+        "median": 4243.3682266009855
+      },
+      "Maison": {
+        "n": 706,
+        "median": 3313.092105263158
+      }
+    },
+    "74": {
+      "excluded": {
+        "multiligne": 17383,
+        "horsChamp": 4840,
+        "lots": 187,
+        "invalide": 26
+      },
+      "Appartement": {
+        "n": 900,
+        "median": 4463.879142300195
+      },
+      "Maison": {
+        "n": 1152,
+        "median": 4488.613613613614
+      }
+    },
+    "75": {
+      "excluded": {
+        "horsChamp": 8379,
+        "multiligne": 23186,
+        "lots": 2753,
+        "invalide": 513
+      },
+      "Appartement": {
+        "n": 7714,
+        "median": 9523.809523809523
+      },
+      "Maison": {
+        "n": 107,
+        "median": 13111.111111111111
+      }
+    },
+    "76": {
+      "excluded": {
+        "multiligne": 13821,
+        "invalide": 33,
+        "horsChamp": 3243,
+        "lots": 152
+      },
+      "Appartement": {
+        "n": 1363,
+        "median": 2558.139534883721
+      },
+      "Maison": {
+        "n": 4001,
+        "median": 2142.8571428571427
+      }
+    },
+    "77": {
+      "excluded": {
+        "multiligne": 15719,
+        "horsChamp": 3392,
+        "lots": 115,
+        "invalide": 28
+      },
+      "Appartement": {
+        "n": 593,
+        "median": 3108.695652173913
+      },
+      "Maison": {
+        "n": 3682,
+        "median": 3043.7171524128044
+      }
+    },
+    "78": {
+      "excluded": {
+        "horsChamp": 3045,
+        "multiligne": 14207,
+        "lots": 196,
+        "invalide": 9
+      },
+      "Appartement": {
+        "n": 652,
+        "median": 4547.60505050505
+      },
+      "Maison": {
+        "n": 3418,
+        "median": 3750.0
+      }
+    },
+    "79": {
+      "excluded": {
+        "multiligne": 6220,
+        "horsChamp": 2545,
+        "lots": 3,
+        "invalide": 126
+      },
+      "Appartement": {
+        "n": 96,
+        "median": 1323.7477477477478
+      },
+      "Maison": {
+        "n": 1556,
+        "median": 1558.881796169932
+      }
+    },
+    "80": {
+      "excluded": {
+        "multiligne": 7038,
+        "horsChamp": 1940,
+        "lots": 40,
+        "invalide": 8
+      },
+      "Appartement": {
+        "n": 239,
+        "median": 2797.6190476190477
+      },
+      "Maison": {
+        "n": 1889,
+        "median": 1852.9411764705883
+      }
+    },
+    "81": {
+      "excluded": {
+        "multiligne": 5169,
+        "horsChamp": 1462,
+        "lots": 17,
+        "invalide": 11
+      },
+      "Appartement": {
+        "n": 201,
+        "median": 1945.6521739130435
+      },
+      "Maison": {
+        "n": 1298,
+        "median": 1595.655845580171
+      }
+    },
+    "82": {
+      "excluded": {
+        "multiligne": 3849,
+        "horsChamp": 958,
+        "lots": 17,
+        "invalide": 2
+      },
+      "Appartement": {
+        "n": 142,
+        "median": 1861.5222876366695
+      },
+      "Maison": {
+        "n": 809,
+        "median": 1744.1860465116279
+      }
+    },
+    "83": {
+      "excluded": {
+        "multiligne": 19912,
+        "horsChamp": 5302,
+        "lots": 379,
+        "invalide": 139
+      },
+      "Appartement": {
+        "n": 2808,
+        "median": 3169.4366501187133
+      },
+      "Maison": {
+        "n": 2902,
+        "median": 3888.8888888888887
+      }
+    },
+    "84": {
+      "excluded": {
+        "multiligne": 7032,
+        "horsChamp": 2192,
+        "lots": 92,
+        "invalide": 12
+      },
+      "Appartement": {
+        "n": 734,
+        "median": 2324.3506493506493
+      },
+      "Maison": {
+        "n": 1689,
+        "median": 2577.439024390244
+      }
+    },
+    "85": {
+      "excluded": {
+        "horsChamp": 5916,
+        "multiligne": 11669,
+        "lots": 20,
+        "invalide": 42
+      },
+      "Appartement": {
+        "n": 302,
+        "median": 3214.629847238543
+      },
+      "Maison": {
+        "n": 3885,
+        "median": 2537.037037037037
+      }
+    },
+    "86": {
+      "excluded": {
+        "horsChamp": 2464,
+        "multiligne": 6884,
+        "invalide": 2,
+        "lots": 15
+      },
+      "Appartement": {
+        "n": 199,
+        "median": 2304.3478260869565
+      },
+      "Maison": {
+        "n": 1367,
+        "median": 1645.5696202531647
+      }
+    },
+    "87": {
+      "excluded": {
+        "multiligne": 6055,
+        "horsChamp": 1664,
+        "lots": 35,
+        "invalide": 19
+      },
+      "Appartement": {
+        "n": 152,
+        "median": 1473.611111111111
+      },
+      "Maison": {
+        "n": 1040,
+        "median": 1623.9223542415032
+      }
+    },
+    "88": {
+      "excluded": {
+        "multiligne": 6109,
+        "horsChamp": 2213,
+        "lots": 72,
+        "invalide": 11
+      },
+      "Appartement": {
+        "n": 125,
+        "median": 1414.8936170212767
+      },
+      "Maison": {
+        "n": 908,
+        "median": 1356.25
+      }
+    },
+    "89": {
+      "excluded": {
+        "multiligne": 5689,
+        "horsChamp": 1735,
+        "lots": 11,
+        "invalide": 19
+      },
+      "Appartement": {
+        "n": 78,
+        "median": 1454.2635658914728
+      },
+      "Maison": {
+        "n": 1034,
+        "median": 1466.0919540229884
+      }
+    },
+    "90": {
+      "excluded": {
+        "multiligne": 1749,
+        "horsChamp": 456,
+        "lots": 23,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 95,
+        "median": 1296.078431372549
+      },
+      "Maison": {
+        "n": 301,
+        "median": 1704.9019607843138
+      }
+    },
+    "91": {
+      "excluded": {
+        "multiligne": 11395,
+        "horsChamp": 2507,
+        "lots": 88,
+        "invalide": 39
+      },
+      "Appartement": {
+        "n": 514,
+        "median": 2871.164583333333
+      },
+      "Maison": {
+        "n": 3608,
+        "median": 3340.18505999662
+      }
+    },
+    "92": {
+      "excluded": {
+        "multiligne": 18302,
+        "lots": 752,
+        "horsChamp": 4157,
+        "invalide": 16
+      },
+      "Appartement": {
+        "n": 1836,
+        "median": 6712.698412698413
+      },
+      "Maison": {
+        "n": 1339,
+        "median": 7158.730158730159
+      }
+    },
+    "93": {
+      "excluded": {
+        "multiligne": 12132,
+        "lots": 337,
+        "horsChamp": 2605,
+        "invalide": 4
+      },
+      "Appartement": {
+        "n": 1207,
+        "median": 4737.704918032787
+      },
+      "Maison": {
+        "n": 2016,
+        "median": 3798.73417721519
+      }
+    },
+    "94": {
+      "excluded": {
+        "multiligne": 13690,
+        "lots": 294,
+        "horsChamp": 2692,
+        "invalide": 1
+      },
+      "Appartement": {
+        "n": 953,
+        "median": 5135.135135135135
+      },
+      "Maison": {
+        "n": 1766,
+        "median": 4673.913043478261
+      }
+    },
+    "95": {
+      "excluded": {
+        "horsChamp": 2044,
+        "multiligne": 10386,
+        "lots": 151,
+        "invalide": 21
+      },
+      "Appartement": {
+        "n": 460,
+        "median": 3412.2351059576167
+      },
+      "Maison": {
+        "n": 3090,
+        "median": 3454.67596390484
+      }
+    },
+    "2A": {
+      "excluded": {
+        "horsChamp": 971,
+        "invalide": 10,
+        "multiligne": 2033,
+        "lots": 63
+      },
+      "Appartement": {
+        "n": 494,
+        "median": 4117.948717948718
+      },
+      "Maison": {
+        "n": 230,
+        "median": 3931.878306878307
+      }
+    },
+    "2B": {
+      "excluded": {
+        "multiligne": 2309,
+        "horsChamp": 1265,
+        "lots": 92,
+        "invalide": 18
+      },
+      "Appartement": {
+        "n": 461,
+        "median": 3095.2380952380954
+      },
+      "Maison": {
+        "n": 316,
+        "median": 2969.6741854636593
+      }
+    },
+    "971": {
+      "excluded": {
+        "horsChamp": 1045,
+        "multiligne": 1388,
+        "lots": 12,
+        "invalide": 6
+      },
+      "Appartement": {
+        "n": 492,
+        "median": 3384.090909090909
+      },
+      "Maison": {
+        "n": 649,
+        "median": 1887.7551020408164
+      }
+    },
+    "972": {
+      "excluded": {
+        "multiligne": 1409,
+        "horsChamp": 625,
+        "lots": 2,
+        "invalide": 2
+      },
+      "Appartement": {
+        "n": 335,
+        "median": 3029.230769230769
+      },
+      "Maison": {
+        "n": 523,
+        "median": 2100.840336134454
+      }
+    },
+    "973": {
+      "excluded": {
+        "multiligne": 665,
+        "horsChamp": 804,
+        "invalide": 153,
+        "lots": 11
+      },
+      "Appartement": {
+        "n": 136,
+        "median": 2766.311300639659
+      },
+      "Maison": {
+        "n": 295,
+        "median": 2440.4761904761904
+      }
+    },
+    "974": {
+      "excluded": {
+        "multiligne": 4062,
+        "horsChamp": 1570,
+        "lots": 3,
+        "invalide": 15
+      },
+      "Appartement": {
+        "n": 240,
+        "median": 2847.6973684210525
+      },
+      "Maison": {
+        "n": 1691,
+        "median": 2566.6666666666665
+      }
+    }
+  },
+  "rules": "france-cartes-v2"
+}

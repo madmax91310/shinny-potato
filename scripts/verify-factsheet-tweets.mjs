@@ -105,6 +105,21 @@ const { yearGrid } = await import('../src/pages/factsheet-tweets/canvasImage.js'
 const { angles } = await import('../src/pages/factsheet-tweets/angles.js')
 const { companyLogoIdentity } = await import('../src/pages/factsheet-tweets/companyLogos.js')
 const { sortedRows } = await import('../src/pages/factsheet-tweets/editorial.js')
+const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
+console.log(SHEETS.length, 'fiches,', checkFactsheetLogos(SHEETS), 'positions vérifiées')
+const russell = { id: 'russell-2000' }
+const praxis = 'PRAXIS PRECISION MEDICINES I'
+for (const name of [praxis, 'PRAXIS PRECISION MEDICINES INC', 'Praxis Precision Medicines Inc.', 'PRAXIS PRECISION MEDICINES ORD'])
+  assert.equal(companyLogoIdentity(russell, name)?.id, 'praxis', name)
+assert.equal(companyLogoIdentity(euro, 'ALLIANZ SE-REG')?.file, 'official-logos/allianz.svg')
+assert.equal(companyLogoIdentity(euro, '', ['DE0008404005'])?.id, 'allianz')
+assert.equal(companyLogoIdentity(russell, '', ['US74006W2070'])?.id, 'praxis')
+assert.equal(companyLogoIdentity(russell, praxis, ['US74006W2070', 'DE0008404005']), null)
+assert.equal(companyLogoIdentity(russell, 'PRAXIS PRECISION MEDICINES II'), null)
+assert.equal(companyLogoIdentity(euro, 'ALLIANZ SE-REG RIGHTS'), null)
+assert.equal(companyLogoIdentity(euro, praxis), null)
+assert.throws(() => checkFactsheetLogos([{ ...russell, holdings: [[praxis, 2], ['PRAXIS OTHER', 1]] }], 'absent-fixture'),
+  /russell-2000 · rang 1 · PRAXIS PRECISION MEDICINES I · ENOENT .*praxis.jpg\nrussell-2000 · rang 2 · PRAXIS OTHER · identité inconnue/)
 for (const sheet of SHEETS) {
   assert.ok(angles[sheet.id]?.closing, sheet.id)
   for (const [name] of sortedRows(sheet.holdings).slice(0, 4)) assert.ok(companyLogoIdentity(sheet, name)?.file, name)
@@ -122,4 +137,20 @@ assert.match(example, /ETF TEST[\s\S]*2021 : \+150,25 %[\s\S]*2025 : 0,00 %[\s\S
 for (const id of ['msci-world-minimum-volatility-usd', 'stoxx600']) {
   const base = SHEETS.find(s => s.id === id)
   assert.ok(factsheetInCurrency(base, id === 'stoxx600' ? 'USD' : 'EUR').performance.detail.includes(base.index))
+}
+
+// Retain the reviewed Russell identities even when the four leading holdings rotate.
+const { readFileSync } = await import('node:fs')
+const { createHash } = await import('node:crypto')
+const indexSources = JSON.parse(readFileSync(new URL('../public/asset-art/index-logos/sources.json', import.meta.url)))
+for (const [name, id] of Object.entries({
+  'CARETRUST REIT INC': 'caretrust',
+  'TG THERAPEUTICS INC': 'tg-therapeutics',
+  'KRYSTAL BIOTECH INC': 'krystal-bio',
+  'RYMAN HOSPITALITY PROP': 'ryman',
+})) {
+  const logo = companyLogoIdentity({ id: 'russell-2000' }, name)
+  assert.equal(logo?.id, id, name)
+  const bytes = readFileSync(new URL('../public/asset-art/' + logo.file, import.meta.url))
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), logo.sha256 ?? indexSources[id].sha256, name)
 }

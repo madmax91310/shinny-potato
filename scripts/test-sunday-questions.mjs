@@ -7,11 +7,10 @@ import { contentValidity, renderBankCopy } from '../src/pages/tweet-bank/validit
 import { normalizeText, groupTweetVariants } from '../src/lib/tweet-discovery.js'
 import { readBankRecord, saveBankRecord, DRAFTS_KEY } from '../src/pages/tweet-bank/storage.js'
 assert.equal(SUNDAY_QUESTIONS.length,36)
-const sunday=EDITORIAL_WEEK.find(day=>day.day==='Dimanche')
-assert(!sunday.evening.some(entry=>entry.path==='/banque-tweets'))
-assert(sunday.morning.some(entry=>entry.href==='/banque-tweets?category=Question%20dimanche'))
-assert(publicationLabel('/banque-tweets').includes('Dimanche matin · Question du dimanche'))
-assert(!publicationLabel('/banque-tweets').includes('Dimanche soir'))
+for (const sunday of EDITORIAL_WEEK.filter(day => day.day === 'Dimanche')) {
+  assert.deepEqual(sunday.morning, { title: 'Question du dimanche' })
+}
+assert.equal(publicationLabel('/banque-tweets'), '')
 assert.equal(new Set(TWEETS.map(t=>String(t.id))).size,TWEETS.length)
 assert.equal(new Set(SUNDAY_QUESTIONS.map(t=>normalizeText(t.text))).size,36)
 for (const question of SUNDAY_QUESTIONS) {

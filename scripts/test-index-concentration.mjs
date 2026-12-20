@@ -312,3 +312,10 @@ for (const id of ['sp500-equal-weight', 'cac40']) {
   assert.equal(expired.top, undefined)
   assert.equal(expired.topWeight, undefined)
 }
+
+// DAX, Amundi LU0252633754, 2026-12-15. Identical name and ISIN in Amundi
+// FR0007054358 and IE0003XJA0J9 on 2026-12-14. https://www.boerse-frankfurt.de/equity/bayer-ag
+const bayer = name => aggregateCompanies([{name, weightPct:3.220145,
+  isin:companySources.reviewedSecurityLabels[name]}],identities)
+assert.deepEqual(bayer('BAYER AG-REG')[0].securities,['DE000BAY0017'])
+assert.throws(()=>bayer('BAYER AG-REG UNREVIEWED'), /Identifiant/)

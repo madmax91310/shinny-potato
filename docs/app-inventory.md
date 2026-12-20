@@ -18,6 +18,7 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | Radar éditorial | /radar-editorial |
 | Présentations | /presentations |
 | Présentation d’un investisseur connu | /portefeuilles-investisseurs |
+| La France en cartes | /france-en-cartes |
 | La France en chiffres | /france-100-menages |
 | Données à revoir | /donnees-a-revoir |
 | Bibliothèque de données | /bibliotheque-donnees |

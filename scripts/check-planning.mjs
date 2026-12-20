@@ -43,14 +43,14 @@ export async function checkPlanning(browser, base) {
       for (const [period] of periods) {
         const links = page.locator(`[data-day="${i}"] [data-period="${period}"] a`)
         const actual = await links.evaluateAll(items => items.map(item => item.getAttribute('href')))
-        const expected = day[period].filter(item => item.path).map(item => '/shinny-potato' + (item.href ?? item.path))
+        const expected = day[period]?.path ? ['/shinny-potato' + day[period].path] : []
         assert.deepEqual(actual.sort(), expected.sort())
       }
     }
   }
   const panel = page.getByRole('tabpanel')
-  await panel.locator('summary').first().click()
-  const link = panel.locator('details a').first()
+  await expect(panel.locator('details')).toHaveCount(0)
+  const link = panel.locator('a').first()
   await link.focus()
   await page.evaluate(() => scrollTo(0, 180))
   const y = await page.evaluate(() => scrollY)

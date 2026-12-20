@@ -1,331 +1,284 @@
 [
   {
+    "cycle": "A",
     "day": "Lundi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/performance-depuis",
-        "schedule": "alternative"
-      },
-      {
-        "path": "/presentations",
-        "schedule": "alternative"
-      },
-      {
-        "path": "/france-100-menages",
-        "schedule": "weekly"
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/tweets-factsheets",
-        "title": "Coulisses des indices",
-        "schedule": "A"
-      },
-      {
-        "path": "/generateur-portefeuilles",
-        "schedule": "B"
-      }
-    ],
-    "midmorning": [
-      {
-        "path": "/banque-tweets",
-        "schedule": "weekly",
-        "optional": true
-      }
-    ],
-    "afternoon": [
-      {
-        "path": "/pouvoir-achat",
-        "schedule": "A",
-        "optional": true
-      },
-      {
-        "path": "/il-y-a-x-ans",
-        "schedule": "B",
-        "optional": true
-      }
-    ]
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Performance depuis",
+      "path": "/performance-depuis"
+    },
+    "midday": {
+      "title": "La France en chiffres",
+      "path": "/france-100-menages"
+    },
+    "afternoon": {
+      "title": "Et si tu avais investi ?",
+      "path": "/calculateur-investissement"
+    },
+    "evening": {
+      "title": "Coulisses des indices",
+      "path": "/tweets-factsheets"
+    }
   },
   {
+    "cycle": "A",
     "day": "Mardi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/classements-performances",
-        "title": "Classements de performances",
-        "schedule": "alternative"
-      },
-      {
-        "path": "/fiche-lexique",
-        "schedule": "weekly"
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/le-dca-de",
-        "title": "Le DCA d’un abonné",
-        "href": "/le-dca-de?mode=dca",
-        "schedule": "A"
-      },
-      {
-        "path": "/le-budget-de",
-        "schedule": "B"
-      }
-    ],
-    "eveningNote": "DCA ou budget selon tes publications.",
-    "midmorning": [
-      {
-        "path": "/il-y-a-x-ans",
-        "schedule": "A",
-        "optional": true
-      },
-      {
-        "path": "/pouvoir-achat",
-        "schedule": "B",
-        "optional": true
-      }
-    ],
-    "afternoon": [
-      {
-        "path": "/banque-tweets",
-        "schedule": "weekly",
-        "optional": true
-      }
-    ]
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Il y a X ans",
+      "path": "/il-y-a-x-ans"
+    },
+    "midday": {
+      "title": "Fiche lexique",
+      "path": "/fiche-lexique"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Portefeuille & DCA",
+      "path": "/le-dca-de"
+    }
   },
   {
+    "cycle": "A",
     "day": "Mercredi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/idees-classements",
-        "title": "Classement grand public",
-        "schedule": "weekly"
-      },
-      {
-        "path": "/france-100-menages",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/comparatif-courtiers",
-        "schedule": "A"
-      },
-      {
-        "path": "/fiches-etf",
-        "title": "Présentation ETF",
-        "schedule": "B"
-      }
-    ],
-    "midmorning": [
-      {
-        "path": "/faits-marquants-marches",
-        "schedule": "A",
-        "optional": true
-      }
-    ],
-    "afternoon": [
-      {
-        "path": "/faits-marquants-marches",
-        "schedule": "B",
-        "optional": true
-      }
-    ]
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "La France en cartes",
+      "path": "/france-en-cartes"
+    },
+    "midday": {
+      "title": "Idées de classements",
+      "path": "/idees-classements"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Présentation ETF",
+      "path": "/fiches-etf"
+    }
   },
   {
+    "cycle": "A",
     "day": "Jeudi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/classements-performances",
-        "title": "Classements de performances",
-        "schedule": "A"
-      },
-      {
-        "path": "/calculateur-investissement",
-        "schedule": "alternative"
-      },
-      {
-        "path": "/performance-depuis",
-        "schedule": "B"
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/banque-tweets",
-        "title": "Guide",
-        "href": "/banque-tweets?category=Guide%20ETF",
-        "schedule": "weekly"
-      }
-    ],
-    "midmorning": [
-      {
-        "path": "/banque-tweets",
-        "schedule": "weekly",
-        "optional": true
-      }
-    ],
-    "afternoon": [
-      {
-        "path": "/presentations",
-        "schedule": "A",
-        "optional": true
-      },
-      {
-        "path": "/calculateur-investissement",
-        "schedule": "B",
-        "optional": true,
-        "title": "Et si tu avais investi ?"
-      }
-    ]
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Fiches pratiques",
+      "path": "/fiches-pratiques"
+    },
+    "midday": {
+      "title": "Classement de performances",
+      "path": "/classements-performances"
+    },
+    "afternoon": {
+      "title": "Présentations",
+      "path": "/presentations"
+    },
+    "evening": null
   },
   {
+    "cycle": "A",
     "day": "Vendredi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/fiches-etf",
-        "title": "Présentation ETF",
-        "schedule": "A"
-      },
-      {
-        "path": "/classements-performances",
-        "title": "Classements de performances",
-        "schedule": "B"
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/le-budget-de",
-        "schedule": "alternative",
-        "skipIfBudgetPublishedOn": "Mardi"
-      }
-    ],
-    "eveningNote": "Budget seulement si non publié mardi.",
-    "eveningReminder": {
-      "title": "Histoire personnelle inspirante",
-      "schedule": "weekly"
+    "morning": {
+      "title": "Récap marchés"
     },
-    "midmorning": [
-      {
-        "path": "/pouvoir-achat",
-        "schedule": "A",
-        "optional": true
-      },
-      {
-        "path": "/presentations",
-        "schedule": "B",
-        "optional": true
-      }
-    ],
-    "afternoon": [
-      {
-        "path": "/banque-tweets",
-        "schedule": "weekly",
-        "optional": true
-      }
-    ]
+    "midmorning": {
+      "title": "Il y a X ans",
+      "path": "/il-y-a-x-ans"
+    },
+    "midday": {
+      "title": "Présentation ETF",
+      "path": "/fiches-etf"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Tweet du vendredi soir"
+    }
   },
   {
+    "cycle": "A",
     "day": "Samedi",
-    "morning": [],
-    "morningNote": "Récap marché · hors application",
-    "midday": [
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [],
-    "middayReminder": {
-      "title": "Bilan de la semaine",
-      "schedule": "weekly"
+    "morning": {
+      "title": "Récap marchés"
     },
-    "eveningReminder": {
-      "title": "Citation du bilan",
-      "schedule": "weekly",
-      "optional": true
+    "midmorning": {
+      "title": "Et si tu avais investi ?",
+      "path": "/calculateur-investissement"
     },
-    "midmorning": [
-      {
-        "path": "/fiches-pratiques",
-        "schedule": "weekly",
-        "optional": true
-      }
-    ]
+    "midday": {
+      "title": "Bilan de la semaine"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Le budget de…",
+      "path": "/le-budget-de"
+    }
   },
   {
+    "cycle": "A",
     "day": "Dimanche",
-    "morning": [
-      {
-        "path": "/banque-tweets",
-        "title": "Question du dimanche",
-        "href": "/banque-tweets?category=Question%20dimanche",
-        "schedule": "weekly"
-      }
-    ],
-    "midday": [
-      {
-        "path": "/portefeuilles-investisseurs",
-        "title": "Investisseur connu",
-        "schedule": "weekly"
-      },
-      {
-        "path": "/il-y-a-x-ans",
-        "schedule": "alternative",
-        "skipIfPlannedEvening": true
-      },
-      {
-        "path": "/idees-classements",
-        "title": "Idées de classements",
-        "schedule": "alternative"
-      }
-    ],
-    "evening": [
-      {
-        "path": "/fiches-pratiques",
-        "schedule": "rotation",
-        "offset": 0
-      },
-      {
-        "path": "/faits-marquants-marches",
-        "title": "Faits marquants des marchés",
-        "schedule": "rotation",
-        "offset": 1
-      },
-      {
-        "path": "/il-y-a-x-ans",
-        "schedule": "rotation",
-        "offset": 2
-      }
-    ]
+    "morning": {
+      "title": "Question du dimanche"
+    },
+    "midmorning": {
+      "title": "La France en cartes",
+      "path": "/france-en-cartes"
+    },
+    "midday": {
+      "title": "Investisseur connu",
+      "path": "/portefeuilles-investisseurs"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Fiches pratiques",
+      "path": "/fiches-pratiques"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Lundi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Classement de performances",
+      "path": "/classements-performances"
+    },
+    "midday": {
+      "title": "La France en chiffres",
+      "path": "/france-100-menages"
+    },
+    "afternoon": {
+      "title": "Il y a X ans",
+      "path": "/il-y-a-x-ans"
+    },
+    "evening": {
+      "title": "Générateur de portefeuilles",
+      "path": "/generateur-portefeuilles"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Mardi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Et si tu avais investi ?",
+      "path": "/calculateur-investissement"
+    },
+    "midday": {
+      "title": "Fiche lexique",
+      "path": "/fiche-lexique"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Le budget de…",
+      "path": "/le-budget-de"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Mercredi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "La France en cartes",
+      "path": "/france-en-cartes"
+    },
+    "midday": {
+      "title": "Idées de classements",
+      "path": "/idees-classements"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Présentation ETF",
+      "path": "/fiches-etf"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Jeudi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Coulisses des indices",
+      "path": "/tweets-factsheets"
+    },
+    "midday": {
+      "title": "Performance depuis",
+      "path": "/performance-depuis"
+    },
+    "afternoon": {
+      "title": "Présentations",
+      "path": "/presentations"
+    },
+    "evening": null
+  },
+  {
+    "cycle": "B",
+    "day": "Vendredi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Fiches pratiques",
+      "path": "/fiches-pratiques"
+    },
+    "midday": {
+      "title": "Classement de performances",
+      "path": "/classements-performances"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Tweet du vendredi soir"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Samedi",
+    "morning": {
+      "title": "Récap marchés"
+    },
+    "midmorning": {
+      "title": "Et si tu avais investi ?",
+      "path": "/calculateur-investissement"
+    },
+    "midday": {
+      "title": "Bilan de la semaine"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Portefeuille & DCA",
+      "path": "/le-dca-de"
+    }
+  },
+  {
+    "cycle": "B",
+    "day": "Dimanche",
+    "morning": {
+      "title": "Question du dimanche"
+    },
+    "midmorning": {
+      "title": "La France en cartes",
+      "path": "/france-en-cartes"
+    },
+    "midday": {
+      "title": "Investisseur connu",
+      "path": "/portefeuilles-investisseurs"
+    },
+    "afternoon": null,
+    "evening": {
+      "title": "Il y a X ans",
+      "path": "/il-y-a-x-ans"
+    }
   }
 ]

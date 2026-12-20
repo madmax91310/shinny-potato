@@ -20,7 +20,15 @@
       "BRIGHTSPRING HEALTH SERVICES": "brightspring",
       "GLAUKOS CORP": "glaukos",
       "KYMERA THERAPEUTICS INC": "kymera",
-      "BRIGHT HORIZON ENERGY CORP": "bright-horizon"
+      "BRIGHT HORIZON ENERGY CORP": "bright-horizon",
+      "CARETRUST REIT INC": "caretrust",
+      "TG THERAPEUTICS INC": "tg-therapeutics",
+      "KRYSTAL BIOTECH INC": "krystal-bio",
+      "RYMAN HOSPITALITY PROP": "ryman",
+      "PRAXIS PRECISION MEDICINES I": "praxis",
+      "PRAXIS PRECISION MEDICINES INC": "praxis",
+      "Praxis Precision Medicines Inc.": "praxis",
+      "PRAXIS PRECISION MEDICINES ORD": "praxis"
     },
     "topix": {
       "MITSUBISHI UFJ FINANCIAL GROUP": "mitsubishi-ufj",
@@ -34,7 +42,8 @@
       "ASTRAZENECA GBP": "astrazeneca"
     },
     "eurostoxx50": {
-      "TOTALENERGIES SE PARIS": "totalenergies"
+      "TOTALENERGIES SE PARIS": "totalenergies",
+      "ALLIANZ SE-REG": "allianz"
     },
     "msci-world-energy": {
       "CONOCOPHILLIPS": "conocophillips"
@@ -141,9 +150,30 @@
       "support": "light",
       "source": "https://www.deutsche-boerse.com/resource/crblob/115604/77ffb464a75872f98166baddef9913d3/data/svg-logo.svg",
       "sha256": "91f03c75c4aa918195501d9d2fd8241deb35baaabe095a289eaef2c947cc3bbc"
+    },
+    "tg-therapeutics": {
+      "file": "coulisses/tg-therapeutics.svg",
+      "support": "light",
+      "source": "https://www.tgtherapeutics.com/wp-content/uploads/2025/02/TG_Icon_16.svg",
+      "sha256": "6fedc91b56b5f606e09406c15c7c0f20fad9dc6320863697e19c5da96aa396da"
+    },
+    "krystal-bio": {
+      "file": "coulisses/krystal-bio.png",
+      "support": "light",
+      "source": "https://www.krystalbio.com/wp-content/uploads/fbrfg/apple-touch-icon.png",
+      "sha256": "fb8d94bf353ae64c26bbc8b77fbaa5d548656cea3aa6179370f126a124f9f10c"
+    },
+    "praxis": {
+      "file": "coulisses/praxis.jpg",
+      "support": "light",
+      "source": "https://ml.globenewswire.com/Resource/Download/20eaf206-b0ac-4391-9a35-6e35f33c2ac3",
+      "release": "https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html",
+      "usage": "Logo fourni par Praxis Precision Medicines, Inc. avec son communiqué GlobeNewswire du 15 décembre 2026. Identification éditoriale uniquement, sans modification ni parrainage. Marque et droits réservés à l’émetteur. Aucune licence générale de redistribution.",
+      "sha256": "b49ef5ca744a1dbb530a25c5f6f6a921c051d8f7bcec502c7eed7fa7b0c63f41"
     }
   },
   "bySecurity": {
-    "DE0005810055": "deutsche-boerse"
+    "DE0005810055": "deutsche-boerse",
+    "US74006W2070": "praxis"
   }
 }

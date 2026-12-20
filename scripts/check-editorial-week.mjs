@@ -1,3 +1,4 @@
+import { reference, times } from './editorial-reference.mjs'
 import assert from 'node:assert/strict'
 import { expect } from 'playwright/test'
 
@@ -18,26 +19,30 @@ export async function checkEditorialWeek(browser, base) {
       await expect(heading).toContainText('Semaine ' + cycle)
       await expect(page.locator('.home-today')).toHaveCount(b ? 0 : 1)
       await expect(page.locator('.home-day:visible')).toHaveCount(width === 390 ? 1 : 7)
-      await expect(page.locator('.home-optional')).toHaveCount(11)
-      await expect(page.locator('.home-free')).toHaveCount(4)
-      await page.locator('#home-tab-3').click()
-      const extra = page.locator('[data-day="3"] [data-period="afternoon"] .home-optional')
-      await expect(extra).toHaveCSS('background-color', 'rgb(219, 234, 254)')
-      await expect(extra).toContainText('Facultatif')
-      await expect(extra.locator('a')).toHaveAttribute('href', b ? /\/calculateur-investissement$/ : /\/presentations$/)
-      for (const [i, period, paths] of [
-        [2, 'midday', ['idees-classements']],
-        [2, 'evening', b ? ['fiches-etf'] : ['comparatif-courtiers']],
-        [4, 'midday', b ? ['classements-performances'] : ['fiches-etf']],
-      ]) {
+      await expect(page.locator('.home-free')).toHaveCount(6)
+      await expect(page.locator('.home-reminder')).toHaveCount(9)
+      await expect(page.locator('.home-period a')).toHaveCount(20)
+      for (const [i, { day, slots }] of reference(cycle).entries()) {
         await page.locator('#home-tab-' + i).click()
-        const slot = page.locator(`[data-day="${i}"] [data-period="${period}"]`)
-        await expect(slot).toBeVisible()
-        const green = await slot.locator('a').evaluateAll(cards => cards
-          .filter(card => getComputedStyle(card.parentElement).backgroundColor === 'rgb(187, 247, 208)')
-          .map(card => card.href.split('/').pop()))
-        assert.deepEqual(green, paths)
-        await expect(slot.getByText('✓ Prévu', { exact: true })).toHaveCount(paths.length)
+        const panel = page.getByRole('tabpanel')
+        await expect(panel.locator('.home-day-band h2')).toContainText(day)
+        await expect(panel.locator('h3')).toHaveText(times)
+        const actual = await panel.locator('.home-period').evaluateAll(items => items.map(item => {
+          const link = item.querySelector('a')
+          const title = item.querySelector('h2')?.textContent
+          if (link) return { title, path: link.getAttribute('href').replace(/^\/shinny-potato/, '') }
+          return item.querySelector('.home-free')?.textContent === 'Libre' ? null : { title }
+        }))
+        assert.deepEqual(actual, slots)
+        await expect(panel.locator('button, details, [role=link]')).toHaveCount(0)
+        const planned = slots.filter(Boolean).length
+        await expect(panel.locator('.home-planned')).toHaveCount(planned)
+        await expect(panel.locator('a small')).toHaveText(slots.filter(s => s?.path).map(() => '✓ Prévu'))
+        await expect(panel.locator('.home-planned').first()).toHaveCSS('background-color', 'rgb(187, 247, 208)')
+        const clipped = await panel.locator('h2, h3, small, .home-free, .agenda-row').evaluateAll(nodes =>
+          nodes.filter(node => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1 ||
+            node.getBoundingClientRect().right > innerWidth).map(node => node.textContent))
+        assert.deepEqual(clipped, [], day)
         const minContrast = await page.locator('.home-day:visible .home-tool-entry').evaluateAll(cards => {
           function luminance(rgb) {
             const [r, g, b] = rgb.match(/\d+/g).map(Number).map(n => n / 255)
@@ -72,21 +77,25 @@ export async function checkEditorialWeek(browser, base) {
   await expect(heading).toContainText('14 au 20')
   await button('Aujourd’hui').click()
   await expect(heading).toContainText('28 décembre')
-  // A dated declaration, unlike a queue entry, rules out the Friday alternative.
-  const budget = page.locator('[data-day="4"] a[href$="/le-budget-de"]')
+  // Local history and drafts must survive navigation without changing either week.
+  const budget = page.locator('.home-period a[href$="/le-budget-de"]')
   await expect(budget).toHaveCount(1)
   const raw = await page.evaluate(() => {
     const data = JSON.stringify({
-      version: 5, drafts: [], activeId: null, used: [], queued: [], scheduledDates: {},
-      published: ['test'], publicationDates: { test: '2026-12-29' },
+      version: 5, drafts: [{ id: 'draft' }], activeId: 'draft', used: [], queued: [], scheduledDates: {},
+      published: ['test', 'other'], publicationDates: { test: '2026-12-22', other: '2027-01-02' },
     })
     localStorage.setItem('el-budget-workspace-v2', data)
     window.dispatchEvent(new StorageEvent('storage', { key: 'el-budget-workspace-v2' }))
     return data
   })
-  await expect(budget).toHaveCount(0)
-  await button('Semaine précédente').click()
-  await expect(budget).toHaveCount(1)
+  await page.reload()
+  for (const index of [5, 1]) {
+    if (index === 1) await button('Semaine précédente').click()
+    await expect(budget).toHaveCount(1)
+    await expect(page.locator(`[data-day="${index}"] [data-period="evening"] a`)).toHaveAttribute('href', /le-budget-de$/)
+    await expect(page.locator('.home-period a[href$="/le-dca-de"]')).toHaveCount(1)
+  }
   assert.equal(await page.evaluate(() => localStorage.getItem('el-budget-workspace-v2')), raw)
   await page.close()
 }
