@@ -11,7 +11,12 @@ const synthetic = facts => /swap|synthet|indirect|hybrid/i.test(facts.replicatio
 const clean = value => (value ?? '').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()
 const normalized = value => clean(value).toLocaleLowerCase('fr-FR').replace(/[^\p{L}\p{N}]/gu,'')
 const excluded = /cash|derivative|liquidit|^autres$|^others?$|unassigned/i
-const names = {'SAMSUNG ELECTRONIC CO LTD':'Samsung Electronics','DUPONT DE NEMOURS INC':'DuPont de Nemours','COINBASE GLOBAL CLASS A':'Coinbase (classe A)', 'CIRCLE INTERNET GROUP INC CLASS A':'Circle (classe A)', 'TAIWAN SEMICONDUCTOR MANUFACTURING':'TSMC', 'APPLE INC':'Apple', 'MICROSOFT CORP':'Microsoft', 'NVIDIA CORP':'Nvidia', 'AMAZON COM INC':'Amazon', 'AMAZON.COM INC':'Amazon', 'META PLATFORMS INC CLASS A':'Meta Platforms (classe A)', 'ALPHABET INC CLASS A':'Alphabet (classe A)', 'ALPHABET INC CLASS C':'Alphabet (classe C)'}
+const names = {
+  'TG THERAPEUTICS INC': 'TG Therapeutics Inc',
+  'TG Therapeutics Inc.': 'TG Therapeutics Inc.',
+  'CARETRUST REIT INC': 'CareTrust REIT Inc',
+  'CareTrust REIT Inc.': 'CareTrust REIT Inc.',
+  'SAMSUNG ELECTRONIC CO LTD':'Samsung Electronics','DUPONT DE NEMOURS INC':'DuPont de Nemours','COINBASE GLOBAL CLASS A':'Coinbase (classe A)', 'CIRCLE INTERNET GROUP INC CLASS A':'Circle (classe A)', 'TAIWAN SEMICONDUCTOR MANUFACTURING':'TSMC', 'APPLE INC':'Apple', 'MICROSOFT CORP':'Microsoft', 'NVIDIA CORP':'Nvidia', 'AMAZON COM INC':'Amazon', 'AMAZON.COM INC':'Amazon', 'META PLATFORMS INC CLASS A':'Meta Platforms (classe A)', 'ALPHABET INC CLASS A':'Alphabet (classe A)', 'ALPHABET INC CLASS C':'Alphabet (classe C)'}
 export const holdingName = name => {
   const value = clean(name)
   // Display only: retain legal suffixes and share classes for unmapped companies.

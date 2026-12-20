@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict'
 import './test-sheet-text.mjs'
 import twitter from 'twitter-text'
+import { holdingName } from '../src/pages/etf-sheets/presentationDetails.js'
 import { ETFS, ETF_PUBLICATION_DATA } from '../src/pages/etf-sheets/records.js'
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
 import { publication,ranking,recent } from '../src/pages/etf-sheets/publication.js'
 import { annualPerformanceCurrencies } from '../src/data/annual-performance-currency.js'
+
+assert.equal(holdingName('TG THERAPEUTICS INC'), 'TG Therapeutics Inc')
+assert.equal(holdingName('CareTrust REIT Inc.'), 'CareTrust REIT Inc.')
+assert.equal(holdingName('TG OTHER INC'), 'Tg Other Inc')
 
 const now=new Date('2026-12-13T23:59Z')
 const rows=[5.979033,3.756546,3.536549,2,1,.6,.4,.3].map((weightPct,i)=>({name:'Ligne '+i,weightPct,isin:'test'+i}))
