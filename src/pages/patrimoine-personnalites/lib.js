@@ -115,7 +115,7 @@ export function angles(d) {
 }
 
 export function prepare(d,angle,index=0) {
-  if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
+  if (!d || d.suspension || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
   if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
   if(d.reports||d.security)return index===0?profile(d):null
   if (!d.demo && angle==='Actionnariat') return index===0 ? ownership(d) : null

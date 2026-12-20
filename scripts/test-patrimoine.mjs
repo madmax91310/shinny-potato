@@ -35,7 +35,8 @@ for(const change of [{scope:'Familial'},{method:'Cours'},{date:start.date}]){
 }
 console.log('Bilans, SCI, titres, périmètres, homonymes, conflits et retraits vérifiés.')
 
-import {catalog,securities,presidential} from '../src/pages/patrimoine-personnalites/data.js'
+import {profile} from "../src/pages/patrimoine-personnalites/profiles.js"
+import {catalog,rotation,securities,presidential} from '../src/pages/patrimoine-personnalites/data.js'
 const control = {AMZN:20524020640923n,NVDA:10511275116150n,CRM:288784127324n,
   NFLX:249590362260n,TSLA:16366687019952n}
 assert.equal(new Set(securities.map(x=>x.form.cik)).size,5)
@@ -121,17 +122,27 @@ assert.deepEqual(politicians.flatMap(d=>d.reports.map(r=>r.values.reduce((a,b)=>
     12000000,157015600,3084400,173480600,21002300,17272800])
 assert.deepEqual(managers.map(d=>d.quantity),[6290260,561051,565677,1221328,33689786,1512347,587909,
   464275.261,2683,5085,878551932,70100666,3940,710172677,182140,166992934,1158232353,16158273,359101692,227560])
+assert.equal(rotation.length,33)
+assert.deepEqual(catalog.filter(d=>!rotation.includes(d)).map(d=>d.name),['Reed Hastings','Elon Musk'])
+assert.equal(new Set(catalog.map(d=>profile(d).tweet.split('\n')[0])).size,35)
 for(const d of catalog){
   const angle=angles(d)[0]
-  const m=prepare(d,angle)
-  assert(m,d.name)
+  const m=profile(d)
+  if(d.suspension)assert.equal(prepare(d,angle),null)
+  else assert.deepEqual(prepare(d,angle),m)
+  assert.equal(m.blocks.join('\n\n'),m.tweet)
+  for(const post of m.blocks)assert(post.replace(/https:\S+/g,'x'.repeat(23)).replace(/[\u1100-\u1fff\u200e-\u200f\u2020-\u2031\u2038-\u{10ffff}]/gu,'xx').length<=275)
   for(const s of [m.alt,m.tweet,[m.name,m.title,...m.cards.flat()].join(' ')]){
-    for(const card of m.cards)assert(s.includes(card[1])&&s.includes(card[0].slice(-10)),d.name)
-    assert(s.includes(d.name)&&s.includes(d.company||d.title))
-    if(d.company)assert(!/[€$]/.test(s)&&s.includes(d.asset))
+    assert(!/NaN|undefined|Infinity/.test(s))
+    assert(s.includes(d.name)&&s.includes(m.value)&&s.includes(d.date.split('-').reverse().join('/')),d.name)
+    if(d.company)assert(s.includes(d.company)&&s.includes(d.asset),d.name)
   }
   for(const r of d.reports||[d])assert(m.tweet.includes(r.url))
-  assert(m.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=275)
+  if(m.rates.length)assert(m.tweet.includes('eurofxref-hist.zip'))
+  if(d.id==='SEC1789597')assert(m.rates.length===1&&m.tweet.includes('63 029 €'))
+  if(m.rates.length)assert.equal(profile({...d,moves:d.moves.map(x=>({...x,usdPerEuro:0}))}),null)
+  if(d.id==='DSP29059')assert(m.tweet.includes('314 377 €'))
+  if(d.id==='JO-MACRON')assert(m.tweet.includes('124 322,10 €')&&m.tweet.includes('21 518,95 €'))
   for(const patch of [{date:'2027-01-01'},{withdrawn:true},...(d.reports?
     [{currency:'USD'},{reports:d.reports.map(r=>({...r,values:[null]}))}]:
     [{quantity:0},{quantity:null},{published:'1900-01-01'},{sha256:''}])]){
