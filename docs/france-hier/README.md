@@ -4,10 +4,12 @@ Ouvrir [la galerie locale](index.html) après téléchargement du dossier. Les b
 
 |2005 → 2025|Tweet|Export 1080 × 1350|
 |---|---|---|
-|A • Baguette|[texte](clock.txt)|[cadrans](clock.png)|
+|A • Baguette|[texte](clock.txt)|[temps de travail](clock.png)|
 |B • Automobile|[texte](auto.txt)|[barres](auto.png)|
-|C • Courses|[texte](basket.txt)|[tickets](basket.png)|
-|Synthèse|[texte](summary.txt)|[deux colonnes](summary.png)|
+|C • Courses|[texte](basket.txt)|[panier](basket.png)|
+|Synthèse|[texte](summary.txt)|[indices](summary.png)|
+
+Les textes automobile et courses sont prévus pour le format long. Pour le garage, le visuel part de 100 € et le texte de 500 €. Pour les courses, le bandeau compare les deux rapports d’indices avant arrondi, soit 11,91 € d’écart. Le supplément annuel de 2 902 € compare 52 paniers à leur coût en 2005.
 
 La route reste `/pouvoir-achat`. Le sélecteur « Scénarios de pouvoir d’achat » charge l’atelier existant. Ses clés, son moteur, le lien historique Tweet Midi, la suspension du calendrier et « Il y a X ans » restent inchangés. La nouvelle préférence et les 60 derniers choix mémorisés ou suggérés restent dans localStorage. Ni copie ni téléchargement ne créent de publication.
 
@@ -27,7 +29,7 @@ La route reste `/pouvoir-achat`. Le sélecteur « Scénarios de pouvoir d’acha
 |Crédit|Banque de France via BCE MIR.M.FR.B.A2C.AM.R.A.2250.EUR.N dès 2003. Coût composite des nouveaux emprunts logement en euros, ménages et ISBLSM, taux annuel de janvier, hors découverts.|
 |Démographie|Eurostat demo_gind LBIRTH, total annuel France dès 1994, géographie de la série publiée. Ne mesure pas la fécondité.|
 
-Les comparaisons portent sur deux points disponibles, sans interpolation. Aucun mélange de dates ponctuelles et de moyennes. Les synthèses utilisent seulement des indices annuels. Rapports calculés avant arrondi. Variation nominale = final / initial − 1. Montant ancien actualisé = initial × IPC final / IPC initial. Variation réelle = final / montant actualisé − 1. Durée en minutes = 60 × prix moyen / Smic horaire brut moyen. Les taux se soustraient en points. Les cadrans expriment un équivalent brut, sans estimation du net. Le panier est une hypothèse de 100 € indexée séparément sur deux IPCH.
+Les comparaisons portent sur deux points disponibles, sans interpolation. Aucun mélange de dates ponctuelles et de moyennes. Les synthèses utilisent seulement des indices annuels. Rapports calculés avant arrondi. Variation nominale = final / initial − 1. Montant ancien actualisé = initial × IPC final / IPC initial. Variation réelle = final / montant actualisé − 1. Durée en minutes = 60 × prix moyen / Smic horaire brut moyen. Les taux se soustraient en points. Les minutes expriment un équivalent brut, sans estimation du net. Le panier est une hypothèse de 100 € indexée séparément sur deux IPCH.
 
 ## Exploitation locale
 
@@ -49,7 +51,9 @@ npm run lint
 npm run build
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/test-weekly-publications.mjs
 # Avec npm run preview -- --host 127.0.0.1 --port 4545 dans un autre terminal
-PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/playwright-france-hier.mjs
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/playwright-france-hier.mjs docs/france-hier
+# Galerie complète hors dépôt, depuis l’accueil
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/playwright-france-hier.mjs /tmp/france-revue --full
 ```
 
 Cache du mois de collecte, forçage par --refresh. Une seule exécution par répertoire (flock), dix lectures HTTPS séquentielles, deux reprises, 35 s par tentative, plafond de 115 s par appel. Aucun envoi de paramètres utilisateur. Relecture de tout l’historique, signalement des révisions, vérification des retraits, unités, libellés, champs et bases. Un changement de méthode exige une revue humaine. Le programme conserve le tableau précédent et place warning sur la source concernée (sortie 1). Les autres tableaux restent utilisables. Rejouer après rétablissement. Une modification effective passe par un fichier temporaire relu puis os.replace. La sauvegarde snapshot.previous, locale uniquement, peut être renommée snapshot.json pour revenir à la dernière version saine. Les calculs sont refaits à l’ouverture après reconstruction. Ne pas publier sans revue du diff et des tests.
@@ -58,6 +62,8 @@ Cache du mois de collecte, forçage par --refresh. Une seule exécution par rép
 
 [Insee, Licence Ouverte 2.0](https://www.insee.fr/fr/information/2008466), [Eurostat, CC BY 4.0 et conditions](https://ec.europa.eu/eurostat/web/main/help/copyright-notice), [BCE, conditions de réutilisation](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Sources créditées, calculs de l’application. Filtrage France, requêtes unitaires de petite taille, sans compte ni clé. [FAQ des API Eurostat](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-faq). Aucun plafond uniforme garanti pour les trois diffuseurs. Ne pas paralléliser les appels.
 
-Dépôt GitHub public. Aucune nouvelle Action ni planification activée. Deux collectes locales isolées le 20 décembre 2026 en 29,866 s et 17,840 s. Même fichier de 22 327 octets, SHA-256 aaa92b979c5170910f5173d39fef710176fab93e647cfb544c141e926da6cf75. Douze passages annuels sur machine existante, un instantané suivi, une sauvegarde locale remplaçable, fichiers temporaires supprimés à la sortie, captures facultatives à conserver uniquement pour la recette. Galerie de 1,7 Mio dans Git. Aucun service payant ni stockage cloud ajouté. Électricité et coût effectif des CI existantes non mesurés. [Gratuité des runners standard GitHub hébergés pour les dépôts publics](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Aucune garantie pour un autre type de runner.
+Dépôt GitHub public. Aucune nouvelle Action ni planification activée. Deux collectes locales isolées le 20 décembre 2026 en 29,866 s et 17,840 s. Même fichier de 22 327 octets, SHA-256 aaa92b979c5170910f5173d39fef710176fab93e647cfb544c141e926da6cf75. Douze passages annuels sur machine existante, un instantané suivi, une sauvegarde locale remplaçable, fichiers temporaires supprimés à la sortie, captures facultatives à conserver uniquement pour la recette. Aucun service payant ni stockage cloud ajouté. Électricité et coût effectif des CI existantes non mesurés. [Gratuité des runners standard GitHub hébergés pour les dépôts publics](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Aucune garantie pour un autre type de runner.
 
-Recette locale sur base 0be69ac8a7de12f9eb537e7f92987ac7f73bf3e9. 8 163 comparaisons, contrôle indépendant de la variation réelle, hypothèse 100 → 150 et IPC 100 → 125 uniquement en test, panne, corruption, changement de champ, monnaie et base, reprise, clavier, presse-papiers, neuf téléchargements identiques aux aperçus. Les 38 avertissements du lint sont présents sur la base. Fichiers communs à surveiller en cas de conflit : src/tools.js, docs/app-inventory.md, scripts/test-weekly-publications.mjs et la façade du format pouvoir.
+## Recette V2
+
+Le test du modèle parcourt 8 163 couples sujet-période sur l’instantané actuel, puis les 582 choix de trois à cinq indices sur 2005–2025. La galerie complète comprend les 17 séries et les quatre modes combinés, ainsi qu’une synthèse à cinq lignes. L’épargne couvre 2014–2023. Ouvrir `index.html` dans le dossier produit pour lire les textes alternatifs. Pour comparer une autre instance aux téléchargements de référence, définir `BASE_URL` avec la racine de l’application et `REFERENCE=/tmp/france-revue`, puis relancer la commande complète dans un autre dossier.
