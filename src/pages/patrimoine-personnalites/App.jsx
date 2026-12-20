@@ -1,5 +1,6 @@
 import {useState,useEffect,useMemo} from 'react'
 import PageHeader from '../../design-system/PageHeader'
+import ChoicePicker from '../../design-system/ChoicePicker'
 import Button from '../../design-system/Button'
 import {copyPublicationText} from '../../design-system/publicationActions.js'
 import {downloadImage} from '../../design-system/downloadImage.js'
@@ -18,10 +19,10 @@ function read(){
 }
 
 function Select({label,values,value,onChange,all}){
-  return <label>{label}<select value={value} onChange={e=>onChange(e.target.value)}>
+  return <div className="pp-field">{label}<ChoicePicker aria-label={label} value={value} onChange={e=>onChange(e.target.value)}>
     {all && <option value="">{all}</option>}
-    {values.map(v=><option key={v}>{v}</option>)}
-  </select></label>
+    {values.map(v=><option key={v} value={v}>{v}</option>)}
+  </ChoicePicker></div>
 }
 
 function Preview({model,used,toggle}){
@@ -91,7 +92,7 @@ export default function App(){
         <Select label="Qualité documentaire" values={qualities} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
         <Select label="Date de valorisation" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
         {d && <>
-          <label>Personnalité<select value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.id}</option>)}</select></label>
+          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.id}</option>)}</ChoicePicker></div>
           <Select label="Angle" values={options} value={angle} onChange={a=>choose({id:d.id,angle:a,period:day(d.periods[index].date)})}/>
           <Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>
           <h2>{d.quality}</h2>

@@ -3,8 +3,8 @@
 .pp-grid section {display:grid;gap:16px;min-width:0;background:var(--ui-surface,#fff);padding:clamp(14px,2vw,26px);border:1px solid var(--ui-line,#ddd);border-radius:16px}
 .pp-grid section>* {min-width:0}
 .pp-grid h2 {font-size:1.24rem;font-weight:700}
-.pp-grid label {display:grid;gap:6px;font-weight:600}
-.pp-grid select,.pp-actions button[aria-pressed] {background:transparent;color:inherit;border:1px solid var(--ui-line,#ccc);padding:10px;border-radius:10px;min-width:0;width:100%;font-weight:500;cursor:pointer}
+.pp-grid .pp-field {display:grid;gap:6px;font-weight:600}
+.pp-actions button[aria-pressed] {background:transparent;color:inherit;border:1px solid var(--ui-line,#ccc);padding:10px;border-radius:10px;min-width:0;width:100%;font-weight:500;cursor:pointer}
 .pp-actions {display:flex;flex-wrap:wrap;gap:8px}
 .pp-actions button {flex:1 1 128px}
 .pp-actions button[aria-pressed=true] {background:#123d50;color:white}

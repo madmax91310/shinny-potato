@@ -15,9 +15,12 @@ try {
  assert.equal(await root.locator('img').count(),0)
  await button('Démonstrations').focus()
  await page.keyboard.press('Enter')
+ assert.equal(await page.locator('select').count(),0)
+ await page.setViewportSize({width:320,height:844})
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  let html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Patrimoine · Démonstrations</title><style>body{font:18px/1.5 system-ui;max-width:1080px;margin:auto;background:#faf9f5}img{max-width:100%;vertical-align:top}p{white-space:pre-line}</style><h1>Épargnant Libre · Démonstrations</h1>'
  for(const id of ['A','B','C']){
-   await root.getByLabel('Personnalité').selectOption(id)
+   await root.getByRole('group',{name:'Personnalité'}).locator('[data-option][data-value="'+id+'"]').click()
    const image=root.locator('img')
    await image.waitFor()
    const alt=await image.getAttribute('alt')
@@ -50,7 +53,7 @@ try {
  assert.equal(await page.evaluate(()=>localStorage.getItem('patrimoine-personnalites:v1')),null)
  await button('Marquer comme relu').click()
  await button('Suggérer').click()
- await root.getByLabel('Catégorie').selectOption({label:'Sportifs'})
+ await button('Sportifs').click()
  await root.getByText('Aucun résultat exportable').waitFor()
  await page.reload()
  await root.getByText('Historique local (1)').waitFor()
