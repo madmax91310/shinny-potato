@@ -77,7 +77,10 @@ export default function LocalHistory({profile,items, replace, archives}) {
       <p>{rows.length} résultats · {selected.size} retenus au total</p>
       {enabled && <label><input type="checkbox" checked={!!rows.length && rows.every(p=>selected.has(p.row.status))} onChange={e=>{
         const next=new Set(selected)
-        for(const {row} of rows) e.target.checked ? next.add(row.status) : next.delete(row.status)
+        for(const {row} of rows) {
+          if(e.target.checked) next.add(row.status)
+          else next.delete(row.status)
+        }
         select(next)
       }}/> Tout sélectionner dans cette section</label>}
       <div className="tb-plan">{rows.slice(0,limit).map(({row,kind},i)=><details key={row.status+i}>

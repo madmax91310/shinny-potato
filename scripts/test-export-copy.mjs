@@ -78,7 +78,7 @@ try {
     if (Object.keys(LEXIQUE_VISUALS).length !== TERMES.length) throw new Error('Incomplete lexicon artwork')
     for (const terme of TERMES) {
       const visual = getLexiqueVisual(terme.id)
-      await check(`lexique-${terme.id}`, () => renderFicheLexiqueImage({ termeId: terme.id }), (words, text) =>
+      await check(`lexique-${terme.id}`, () => renderFicheLexiqueImage({ termeId: terme.id }), words =>
         words.at(-1) === 'Épargnant Libre' && words.slice(0,-1).join(' ') === visual.title)
     }
     for (const theme of THEMES) await check(`compare-${theme.id}`, () => renderComparatifEtfImage(theme), (words, text) => !text.includes('COMPARATIF') && !/, CTO/.test(text) )

@@ -5,7 +5,12 @@ export function runBounded(command,{timeoutMs=900000,env=process.env,maxBytes=64
   return new Promise(resolve=>{
     const child=spawn(command,{shell:true,detached:process.platform!=='win32',env,stdio:['ignore','pipe','pipe']})
     let stdout='',stderr='',bytes=0,timedOut=false,overflow=false,finished=false
-    const kill=()=>{try{process.platform==='win32'?child.kill('SIGKILL'):process.kill(-child.pid,'SIGKILL')}catch{}}
+    const kill=()=>{
+      try {
+        if (process.platform==='win32') child.kill('SIGKILL')
+        else process.kill(-child.pid,'SIGKILL')
+      } catch {}
+    }
     const timer=setTimeout(()=>{timedOut=true;kill()},timeoutMs)
     const capture=key=>chunk=>{
       bytes+=chunk.length

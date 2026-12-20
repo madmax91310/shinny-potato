@@ -118,7 +118,7 @@ try {
       for (const b of meta.mosaic.slice(j + 1))
         assert(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2)
     }
-    const footer = strings.filter(([, x, y]) => y >= (model ? 1250 : 1210))
+    const footer = strings.filter(([,, y]) => y >= (model ? 1250 : 1210))
     const expected = ['Épargnant Libre']
     if (!model) {
       const value = p.total
@@ -188,7 +188,7 @@ try {
         await download(/Télécharger cette suite/, 'suite.png')
         const suite = await page.evaluate(() => window.posterText)
         assert.deepEqual(
-          suite.filter(([, x, y]) => y > 1255).map(([text]) => text),
+          suite.filter(([,, y]) => y > 1255).map(([text]) => text),
           ['Épargnant Libre'],
         )
         assert(suite.some(([text]) => /^1 \/ \d+$/.test(text)))

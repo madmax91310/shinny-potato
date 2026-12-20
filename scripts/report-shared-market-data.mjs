@@ -17,7 +17,7 @@ const holdings=Object.assign({},...[...new Set(Object.values(manifest))].map(n=>
 const holdingsSources={...read('scripts/dca-complete-holdings-sources.json'),...read('scripts/generated-holdings-sources.json')}
 const holdingsStatus=read('src/data/dca-holdings-status.json')
 const tools={calculator:new Set(ASSET_ORDER),performance:new Set(MARKET_ASSETS.map(r=>r.id)),anniversary:new Set(ANNIVERSAIRE_ELIGIBLE_ASSETS.map(r=>r.id))}
-const now=new Date(),today=now.toISOString().slice(0,10),errors=[]
+const now=new Date(),errors=[]
 const histories=Object.entries(ASSETS).filter(([id,a])=>a.instrumentType==='EQUITY'||records[id]?.consumerScope==='catalog').map(([id,a])=>{
  const record=records[id],source=configured.get(id),consumers=Object.entries(tools).filter(([,ids])=>ids.has(id)).map(([key])=>key)
  const status=monthlyStatus?.[id],checkedAt=record?.checkedAt??null

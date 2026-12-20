@@ -11,7 +11,6 @@ import {convertAsset} from '../src/pages/performance-rankings/series.js'
 import {buildRanking,periodReturn} from '../src/pages/performance-rankings/engine.js'
 import {annualRankingError} from '../src/pages/performance-rankings/annualRanking.js'
 import FX from '../src/data/monthly-fx.json' with {type:'json'}
-import GLOBAL from '../src/data/global-equities.json' with {type:'json'}
 execFileSync(process.execPath,['scripts/report-ai-tool-reuse.mjs'],{stdio:'inherit'})
 const report=JSON.parse(readFileSync('docs/ai-tools-matrix.json'))
 const proof=JSON.parse(readFileSync('scripts/source-snapshots/monthly-automated.json'))

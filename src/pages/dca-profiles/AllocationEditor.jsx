@@ -8,12 +8,7 @@ import catalog from './catalog.json' with { type: 'json' }
 import { MAX_EXPOSURE_POSITIONS, references, pct } from './engine.js'
 import { searchAssets } from './management.js'
 import { equalWeights, assignRemainder } from './allocation-actions.js'
-export function confirmLines(lines) {
-  return lines.map(line => ({...line, isin:line.isin || references[line.asset]?.isin || ''}))
-}
-export function newLine(asset, weight = 0) {
-  return {asset, label: catalog[asset]?.name || ASSETS[asset][1], emoji: ASSETS[asset][0], isin: references[asset]?.isin || '', weight, amount: 0}
-}
+import { newLine } from './allocation-lines.js'
 export default function AllocationEditor({lines, onChange, dca = false, ordered = false, maxPositions = MAX_EXPOSURE_POSITIONS}) {
   const [manualDraft, setManualDraft] = useState(null)
   const [manualTarget, setManualTarget] = useState(null)

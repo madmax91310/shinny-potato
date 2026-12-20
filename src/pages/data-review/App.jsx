@@ -1,3 +1,4 @@
+import PagedList from './PagedList.jsx'
 import ReviewBoundary from './ReviewBoundary.jsx'
 import { groupReviews, reviewAction } from './groups.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
@@ -52,6 +53,10 @@ export default function DataReview() {
     const visible = view === 'calendar' || (view === 'soon' && ['soon', 'ending'].includes(item.category)) || view === 'all' || (view === 'action' && ACTIONABLE.includes(item.category)) || (view === 'deadlines' && item.until) || (view === 'reserve' && item.category === 'reserve') || (view === 'dates' && !item.until && item.category !== 'reserve')
     return visible && (!cadence || item.cadence === cadence) && matches(item)
   })
+  // A new data release can put thousands of checks ahead of the device clock.
+  // Limit only the DOM, keeping the complete filtered set for totals and grouping.
+  const largeQueue = view === 'action' && items.length > 400
+  const [groupsRequested, setGroupsRequested] = useState(false)
   const groups = groupReviews(items)
   const count = categories => report.items.filter(item => categories.includes(item.category)).length
   return <div className="data-review">
@@ -86,10 +91,19 @@ export default function DataReview() {
       <label>Outil<ChoicePicker aria-label="Outil" value={tool} onChange={event => update('tool', event.target.value)}><option value="">Tous les outils</option>{tools.map(name => <option key={name} value={name}>{name}</option>)}</ChoicePicker></label>
     </div>
     <p role="status" className="dr-note">{items.length} élément{items.length > 1 ? 's' : ''} affiché{items.length > 1 ? 's' : ''}</p>
-    <details className="dr-reminders" aria-label="Vérifications regroupées par source"><summary>Regrouper les {items.length} champs en {groups.length} vérifications</summary><p>Les champs d’un même sujet, d’un même statut et des mêmes sources sont réunis. Les priorités tiennent compte du statut et du nombre d’outils touchés.</p>
-      {groups.map(group=><details key={group.id} className="dr-item"><summary>{group.name} · {group.items.length} champ(s) · {LABELS[group.category]}</summary><p>{reviewAction(group.category)}</p><p>Publications concernées : {group.tools.join(' · ')}</p><ul>{group.items.map(item=><li key={item.id}>{item.field} : {item.reason}</li>)}</ul><Link to={group.items[0].to}>Ouvrir les données concernées</Link></details>)}
+    <details className="dr-reminders" onToggle={event => { if (event.currentTarget.open) setGroupsRequested(true) }} aria-label="Vérifications regroupées par source"><summary>Regrouper les {items.length} champs en {groups.length} vérifications</summary><p>Les champs d’un même sujet, d’un même statut et des mêmes sources sont réunis. Les priorités tiennent compte du statut et du nombre d’outils touchés.</p>
+      {(!largeQueue || groupsRequested) && groups.map(group=><details key={group.id} className="dr-item"><summary>{group.name} · {group.items.length} champ(s) · {LABELS[group.category]}</summary><p>{reviewAction(group.category)}</p><p>Publications concernées : {group.tools.join(' · ')}</p><ul>{group.items.map(item=><li key={item.id}>{item.field} : {item.reason}</li>)}</ul><Link to={group.items[0].to}>Ouvrir les données concernées</Link></details>)}
     </details>
-    <div className="dr-list">{items.map(item => <article className="dr-item" key={item.id}>
+    {largeQueue
+      ? <PagedList key={JSON.stringify([today, query, tool, cadence])} items={items} renderItem={reviewCard} label="À traiter" />
+      : <div className="dr-list">{items.map(reviewCard)}</div>}
+    {!items.length && <p className="dr-empty">Aucun élément pour cette sélection.</p>}
+    <p className="dr-note dr-footnote">Une date ancienne appelle une revue, elle ne prouve pas qu’une valeur est fausse. Les dates de photographie et les dates de contrôle restent distinctes. Les {report.archives} archives non recertifiables sont accessibles dans la catégorie Archives du centre de suivi ; elles restent séparées du calendrier actuel. Les échéances affichées sont celles enregistrées ; leur éventuelle prolongation doit être vérifiée auprès de la source.</p>
+  </div>
+}
+
+function reviewCard(item) {
+  return <article className="dr-item" key={item.id}>
       <span className={`dr-badge dr-${item.category}`}>{LABELS[item.category]}</span>
       <h2>{item.name} · {item.field}</h2>
       <p>{item.reason}</p>
@@ -97,8 +111,5 @@ export default function DataReview() {
       {item.detail && <details><summary>Lire la réserve</summary><p>{item.detail}</p></details>}
       {item.maintenanceRecord && <MaintenanceLinks record={item.maintenanceRecord} field={item.maintenanceField} />}
       <div className="dr-links"><Link to={item.to}>Ouvrir {item.to.startsWith('/bibliotheque') ? 'la fiche de données' : item.to === '/comparatif-courtiers' ? 'le comparatif courtiers' : 'le portefeuille investisseur'}</Link>{item.urls.map((url, index) => <a href={url} key={url} target="_blank" rel="noreferrer">Source{item.urls.length > 1 ? ` ${index + 1}` : ''} ↗</a>)}</div>
-    </article>)}</div>
-    {!items.length && <p className="dr-empty">Aucun élément pour cette sélection.</p>}
-    <p className="dr-note dr-footnote">Une date ancienne appelle une revue, elle ne prouve pas qu’une valeur est fausse. Les dates de photographie et les dates de contrôle restent distinctes. Les {report.archives} archives non recertifiables sont accessibles dans la catégorie Archives du centre de suivi ; elles restent séparées du calendrier actuel. Les échéances affichées sont celles enregistrées ; leur éventuelle prolongation doit être vérifiée auprès de la source.</p>
-  </div>
+    </article>
 }
