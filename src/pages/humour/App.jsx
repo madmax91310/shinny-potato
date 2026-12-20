@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Button from '../../design-system/Button'
+import ChoicePicker from '../../design-system/ChoicePicker'
 import Card from '../../design-system/Card'
 import PageHeader from '../../design-system/PageHeader'
 import { copyPublicationText } from '../../design-system/publicationActions.js'
@@ -23,11 +24,14 @@ function Editor({ idea, select }) {
     <div className="grid min-w-0 gap-4">
       <Card className="p-5 grid gap-4">
         <div className="flex items-end gap-3 flex-wrap">
-          <label className="grid gap-2 min-w-0 grow text-sm font-medium">Idée
-            <select className="w-full min-w-0 border rounded-lg p-2" value={idea.id} onChange={event => select(event.target.value)}>
+          <details className="min-w-0 grow basis-56">
+            <summary className="cursor-pointer rounded-lg border border-[var(--ui-line)] p-3 text-sm font-medium">
+              {idea.title}
+            </summary>
+            <ChoicePicker aria-label="Choisir une idée" value={idea.id} onChange={event => select(event.target.value)}>
               {ideas.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-            </select>
-          </label>
+            </ChoicePicker>
+          </details>
           <Button variant="secondary" onClick={() => select(ideas[(ideas.indexOf(idea) + 1) % ideas.length].id)}>Idée suivante</Button>
         </div>
         {idea.fields.map(([key, label, , min, max, step = 1]) => <label key={key} className="grid gap-2 text-sm">
