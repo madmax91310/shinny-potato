@@ -13,7 +13,7 @@
 // "Missing equity artwork: brookfield"), so the whole fallback build failed and
 // nothing was published. A data file that names an identifier the published tree
 // never mentions keeps its published version (or stays absent):
-//   - a valid ISIN anywhere in the file;
+//   - a valid ISIN outside known ETF position rows (see catalogueText);
 //   - a JSON object key that does not start with a digit (dates and years are
 //     ordinary refreshes), such as a new equity id or a new status field.
 // The old code keeps serving what it knows with fresh data; the new assets wait for
@@ -89,8 +89,39 @@ export function identifiersIn(file, text) {
   return ids
 }
 
+// Positions rotate without adding products to the catalogue. Ignore only
+// the identifier of a regular fund holding in an already supported schema.
+// This projection is for identifier discovery only, never for publication.
+function catalogueText(text, published) {
+  const registry = JSON.parse(text)
+  const position = row => row && Object.keys(row).sort().join(',') === 'isin,name,weightPct' &&
+    typeof row.isin === 'string' && isIsin(row.isin) && typeof row.name === 'string' &&
+    Number.isFinite(row.weightPct) && row.weightPct > 0 && row.weightPct <= 100
+  for (const [fund, record] of Object.entries(registry)) {
+    const old = published[fund]?.holdings
+    const current = record?.holdings
+    if (!isIsin(fund) || old?.basis !== 'fund' || current?.basis !== 'fund' ||
+        !Array.isArray(old.rows) || !old.rows.some(position) || !Array.isArray(current.rows)) continue
+    for (const row of current.rows) {
+      if (!position(row)) continue
+      const suffix = ' · ' + row.isin
+      if (row.name.endsWith(suffix)) row.name = row.name.slice(0, -suffix.length)
+      row.isin = ''
+    }
+  }
+  return JSON.stringify(registry)
+}
+
 // Identifiers the new version of a file adds to its published version.
 export function introducedIdentifiers(file, text, publishedText = '') {
+  if (file === 'src/data/automated-etf.json' && publishedText) {
+    try {
+      const published = JSON.parse(publishedText)
+      const current = catalogueText(text, published)
+      publishedText = catalogueText(publishedText, published)
+      text = current
+    } catch { /* retain full identifier scan for unexpected documents */ }
+  }
   const before = identifiersIn(file, publishedText)
   return [...identifiersIn(file, text)].filter(id => !before.has(id)).sort()
 }
