@@ -88,15 +88,15 @@
       "otherWeight": 38.582820000000005,
       "identifiedWeight": 61.417179999999995,
       "asOf": "2026-12-16",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
       "refresh": {
-        "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-        "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
+        "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+        "lastSuccessAt": "2026-12-20T12:50:33.782188+00:00",
         "status": "validated",
         "asOf": "2026-12-16"
       },
@@ -200,7 +200,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "sha256": "dab1668a2a50e889f89591c286e486bf0960a7c1ac6f66323ab307d773fe3001",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0013380607",
@@ -2033,15 +2033,15 @@
       "otherWeight": 46.083839000000005,
       "identifiedWeight": 53.916160999999995,
       "asOf": "2026-12-16",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
       "refresh": {
-        "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-        "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
+        "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+        "lastSuccessAt": "2026-12-20T12:50:33.782188+00:00",
         "status": "validated",
         "asOf": "2026-12-16"
       },
@@ -2137,7 +2137,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "sha256": "8d24b67e911366b0c1427bdf9df370c15310d01347f552279035a75e296dfde0",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0007056841",
@@ -3894,15 +3894,15 @@
       "otherWeight": 35.92344700000001,
       "identifiedWeight": 64.07655299999999,
       "asOf": "2026-12-16",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
       "refresh": {
-        "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-        "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
+        "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+        "lastSuccessAt": "2026-12-20T12:50:33.782188+00:00",
         "status": "validated",
         "asOf": "2026-12-16"
       },
@@ -4002,7 +4002,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "sha256": "06870f65c9c9f4b9bf8ae081ac9b29fba009e58b0dd25243fd05a4771c115c38",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "LU0252633754",
@@ -5792,21 +5792,21 @@
       "identifiedWeight": 99.88425000000001,
       "sourceRowCount": 168,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI India UCITS ETF USD (Acc)",
       "sourceIsin": "IE00BZCQB185",
       "identitySourceUrl": "https://www.ishares.com/uk/individual/en/products/297617/ishares-msci-india-ucits-etf",
       "identityCheckedAt": "2026-10-01",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI India Index (Net). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -5908,7 +5908,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -11919,21 +11919,21 @@
       "identifiedWeight": 99.41822999999984,
       "sourceRowCount": 270,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Global Infrastructure UCITS ETF USD (Dist)",
       "sourceIsin": "IE00B1FZS467",
       "identitySourceUrl": "https://www.ishares.com/uk/individual/en/products/251809/ishares-global-infrastructure-ucits-etf",
       "identityCheckedAt": "2026-10-01",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE Global Core Infrastructure Index (USD). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -12143,7 +12143,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251809&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -21028,21 +21028,21 @@
       "identifiedWeight": 99.72063,
       "sourceRowCount": 350,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Momentum Factor UCITS ETF (Acc)",
       "sourceIsin": "IE00BP3QZ825",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BP3QZ825",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Momentum. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -21232,7 +21232,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270051&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -29676,21 +29676,21 @@
       "identifiedWeight": 99.64095000000005,
       "sourceRowCount": 295,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251382&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Minimum Volatility UCITS ETF",
       "sourceIsin": "IE00B8FHGS14",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B8FHGS14",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251382&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Minimum Volatility. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -29876,7 +29876,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251382&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -38268,21 +38268,21 @@
       "identifiedWeight": 99.7233,
       "sourceRowCount": 299,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
       "sourceIsin": "IE00BP3QZ601",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BP3QZ601",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Sector Neutral Quality. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -38464,7 +38464,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270054&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -46961,21 +46961,21 @@
       "identifiedWeight": 99.5967,
       "sourceRowCount": 398,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Edge MSCI World Value Factor UCITS ETF",
       "sourceIsin": "IE00BP3QZB59",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BP3QZB59",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Enhanced Value. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -47161,7 +47161,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=270048&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -55475,23 +55475,23 @@
       "identifiedWeight": 99.99923300000007,
       "sourceRowCount": 5013,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx",
       "sourceLabel": "State Street SPDR MSCI All Country World Investable Market UCITS ETF (Acc)",
       "sourceIsin": "IE00B3YLTY66",
       "identitySourceUrl": "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy",
       "identityCheckedAt": "2026-10-05",
       "observedIdentitySourceUrl": "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physique",
       "replicationMethodology": "Physique",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI ACWI IMI Index (Net Total Return). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays et secteurs publiés par State Street à la date du fichier de positions.",
       "allocationSourceUrl": "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy",
-      "allocationSha256": "3739a659b36aad004b3ebbbc13f57aabde6eddaab30e7f447cec1af9cbd25a06",
+      "allocationSha256": "006d8a2b4d53eabeabafd2196ac019a859b6c7ce9168b70c419324fba93cf7c5",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -55769,7 +55769,7 @@
         ],
         "source": {
           "url": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -65114,7 +65114,7 @@
       "top": [
         {
           "id": "US60770K1079",
-          "name": "MODERNA INC",
+          "name": "MODERNA",
           "weightPct": 0.36030674,
           "securities": [
             "US60770K1079"
@@ -65122,7 +65122,7 @@
         },
         {
           "id": "US69370C1009",
-          "name": "PTC INC",
+          "name": "PTC",
           "weightPct": 0.30796009,
           "securities": [
             "US69370C1009"
@@ -65130,7 +65130,7 @@
         },
         {
           "id": "US03831W1080",
-          "name": "APPLOVIN CORP CLASS A",
+          "name": "APPLOVIN CLASS A",
           "weightPct": 0.29821092,
           "securities": [
             "US03831W1080"
@@ -65138,7 +65138,7 @@
         },
         {
           "id": "US09062X1037",
-          "name": "BIOGEN INC",
+          "name": "BIOGEN",
           "weightPct": 0.28294987,
           "securities": [
             "US09062X1037"
@@ -65146,7 +65146,7 @@
         },
         {
           "id": "US6974351057",
-          "name": "PALO ALTO NETWORKS INC",
+          "name": "PALO ALTO NETWORKS",
           "weightPct": 0.28043375,
           "securities": [
             "US6974351057"
@@ -65154,7 +65154,7 @@
         },
         {
           "id": "US45168D1046",
-          "name": "IDEXX LABORATORIES INC",
+          "name": "IDEXX LABORATORIES",
           "weightPct": 0.27604347,
           "securities": [
             "US45168D1046"
@@ -65162,7 +65162,7 @@
         },
         {
           "id": "US74624M1027",
-          "name": "EVERPURE INC A",
+          "name": "EVERPURE INC CLASS A",
           "weightPct": 0.26506359,
           "securities": [
             "US74624M1027"
@@ -65170,7 +65170,7 @@
         },
         {
           "id": "US16119P1084",
-          "name": "CHARTER COMMUNICATIONS INC A",
+          "name": "CHARTER COMMUNICATIONS CLASS A",
           "weightPct": 0.26172098,
           "securities": [
             "US16119P1084"
@@ -65186,7 +65186,7 @@
         },
         {
           "id": "US4180561072",
-          "name": "HASBRO INC",
+          "name": "HASBRO",
           "weightPct": 0.26050585,
           "securities": [
             "US4180561072"
@@ -65198,23 +65198,23 @@
       "identifiedWeight": 99.81256261999988,
       "sourceRowCount": 504,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
       "sourceLabel": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
       "sourceIsin": "IE00BLNMYC90",
       "identitySourceUrl": "https://etf.dws.com/en-ch/IE00BLNMYC90-s-p-500-equal-weight-ucits-etf-1c/",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement S&P 500 Equal Weight Index (Net Total Return). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-      "allocationSha256": "7440f6e3a899c80f39e727b32d57bd0d0e7fd3bd574680af3d65fae79c41f16c",
+      "allocationSha256": "642fbfbab4c056a8629e9474fb73c095d086853b685fc067cb23fb86476c5474",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -65223,31 +65223,19 @@
         "countries": [
           [
             "United States",
-            96.11569
+            98.394347
           ],
           [
             "Ireland",
-            1.652034
-          ],
-          [
-            "United Kingdom",
-            0.658704
-          ],
-          [
-            "Switzerland",
-            0.602335
-          ],
-          [
-            "Bermuda",
-            0.422221
+            1.030505
           ],
           [
             "Netherlands",
             0.247449
           ],
           [
-            "Canada",
-            0.186435
+            "Hong Kong",
+            0.212567
           ],
           [
             "Cash and/or Derivatives",
@@ -65310,35 +65298,35 @@
         ],
         "holdings": [
           [
-            "MODERNA INC",
+            "MODERNA",
             0.36030674
           ],
           [
-            "PTC INC",
+            "PTC",
             0.30796009
           ],
           [
-            "APPLOVIN CORP CLASS A",
+            "APPLOVIN CLASS A",
             0.29821092
           ],
           [
-            "BIOGEN INC",
+            "BIOGEN",
             0.28294987
           ],
           [
-            "PALO ALTO NETWORKS INC",
+            "PALO ALTO NETWORKS",
             0.28043375
           ],
           [
-            "IDEXX LABORATORIES INC",
+            "IDEXX LABORATORIES",
             0.27604347
           ],
           [
-            "EVERPURE INC A",
+            "EVERPURE INC CLASS A",
             0.26506359
           ],
           [
-            "CHARTER COMMUNICATIONS INC A",
+            "CHARTER COMMUNICATIONS CLASS A",
             0.26172098
           ],
           [
@@ -65346,13 +65334,13 @@
             0.26097647
           ],
           [
-            "HASBRO INC",
+            "HASBRO",
             0.26050585
           ]
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -72117,7 +72105,7 @@
       "otherWeight": 96.6298,
       "identifiedWeight": 100.00080000000004,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX402/holdings/index?idType=isin&loadType=initial",
       "sha256": "dbc490af2bd7b3fbf48d62cf737f668733ac0711217669273c2f1cca26f38cd5",
       "sourceBasis": "qualified-native-index",
@@ -72142,7 +72130,7 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-russell-2000-ucits-etf-acc.html",
-        "publisherPageSha256": "16e56bd269d49f76d48dd5bb58edd1212d1e858d15d2a8126d0d0293d44b382e",
+        "publisherPageSha256": "63de0536fb4c9dd92243595bc6339d194d43d13961eaddcac0f3bc32c6a87445",
         "tableTextSha256": "bf2c1d7944d55542b22392140e64e2a32262d0618e9a420f640d14354947044c",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true,
@@ -72159,7 +72147,7 @@
               "version": "v1.2, September2026"
             }
           ],
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00",
           "rule": "Equity-member weights use the same closing float-adjusted market values across the standard Russell2000 price/gross/net return series. Withholding tax changes the dividend return calculation, not these market values. Only equity weights are referenced; RU20INTR returns never replace RU20N30U returns. Hedged, capped, style and leveraged variants are excluded.",
           "originalWeightsUnchanged": true,
           "targetReturnSeriesUnchanged": true
@@ -72167,10 +72155,10 @@
         "targetBenchmark": "Russell2000 Net30% Total Return USD (RU20N30U)"
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX402/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -76077,7 +76065,7 @@
       "otherWeight": 62.1563,
       "identifiedWeight": 100.0007,
       "asOf": "2026-11-03",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B3DWVS88/holdings/index?idType=isin&loadType=initial",
       "sha256": "d1675c3bc1384bd4b79040835906abbcfcaa7e8cc1ef9ee4fccd3a39d9913bb3",
       "sourceBasis": "qualified-native-index",
@@ -76102,16 +76090,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-msci-emerging-markets-ucits-etf-acc.html",
-        "publisherPageSha256": "99f6a809fe63fd55d3d2e2d931bc82fb78d9fe183b64fe16a33ff4d46b24757c",
+        "publisherPageSha256": "5021c60f79c4ef9d81c6ed93f6113c52ff356bca8a8bdc1fb25b50dfa40e1b00",
         "tableTextSha256": "a9ca38c441088d87d0a96d6ad47d257200d178958c0cc2633d352b14dcb93dac",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B3DWVS88/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-03"
       },
@@ -80517,23 +80505,23 @@
       "identifiedWeight": 99.99992499999993,
       "sourceRowCount": 2185,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyy-gy.xlsx",
       "sourceLabel": "SPDR MSCI ACWI UCITS ETF",
       "sourceIsin": "IE00B44Z5B48",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B44Z5B48",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://www.ssga.com/ie/en_gb/intermediary/etfs/state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Physical",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI All Country World (ACWI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays et secteurs publiés par State Street à la date du fichier de positions.",
       "allocationSourceUrl": "https://www.ssga.com/ie/en_gb/intermediary/etfs/state-street-spdr-msci-all-country-world-ucits-etf-acc-spyy-gy",
-      "allocationSha256": "eef34d607f3afb302bd372df433b2c1643b548c1238dde6d210d0c92aade8249",
+      "allocationSha256": "7510a3e1592f0d6abc0d3b23eae1c9191260c23cb45841ddc6aab769eb6e921d",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -80819,7 +80807,7 @@
         ],
         "source": {
           "url": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyy-gy.xlsx",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -90775,21 +90763,21 @@
       "identifiedWeight": 99.12641000000012,
       "sourceRowCount": 3554,
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating",
       "sourceIsin": "IE00BK5BQT80",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_EU_INT_UK_EN.pdf",
-      "observedIdentityCheckedAt": "2026-12-17",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Physical",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE All-World. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-30"
       },
@@ -91091,7 +91079,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -92338,7 +92326,7 @@
       "top": [
         {
           "id": "NL0010273215",
-          "name": "ASML HOLDING NV",
+          "name": "ASML HOLDING",
           "weightPct": 2.3758838,
           "securities": [
             "NL0010273215"
@@ -92355,7 +92343,7 @@
         },
         {
           "id": "CH0012005267",
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "weightPct": 1.19890941,
           "securities": [
             "CH0012005267"
@@ -92371,7 +92359,7 @@
         },
         {
           "id": "GB00BP6MXD84",
-          "name": "SHELL PLC",
+          "name": "SHELL",
           "weightPct": 1.14857498,
           "securities": [
             "GB00BP6MXD84"
@@ -92387,7 +92375,7 @@
         },
         {
           "id": "CH0038863350",
-          "name": "NESTLE SA REG",
+          "name": "NESTLE SA",
           "weightPct": 1.10214798,
           "securities": [
             "CH0038863350"
@@ -92403,7 +92391,7 @@
         },
         {
           "id": "CA82509L1076",
-          "name": "SHOPIFY INC   CLASS A",
+          "name": "SHOPIFY SUBORDINATE VOTING CLASS A",
           "weightPct": 0.88415775,
           "securities": [
             "CA82509L1076"
@@ -92411,7 +92399,7 @@
         },
         {
           "id": "JP3902900004",
-          "name": "MITSUBISHI UFJ FINANCIAL GRO",
+          "name": "MITSUBISHI UFJ FINANCIAL GROUP",
           "weightPct": 0.87081423,
           "securities": [
             "JP3902900004"
@@ -92423,23 +92411,23 @@
       "identifiedWeight": 99.82194996000005,
       "sourceRowCount": 720,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
       "sourceLabel": "Xtrackers MSCI World ex USA UCITS ETF 1C",
       "sourceIsin": "IE0006WW1TQ4",
       "identitySourceUrl": "https://etf.dws.com/fr-fr/AssetDownload/Index/410e8206-23cd-463b-b2a5-6018bfc1fd32/Factsheet.pdf",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World ex USA Index (Net Total Return). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-      "allocationSha256": "9a82f860e8b5a794ecee97d84e30504cc1e08c579a9e76db53770f87f794d144",
+      "allocationSha256": "094c477a01efe0079e87a340bf2debd2b70d23fbc323f90b57678c93900c417a",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -92452,59 +92440,55 @@
           ],
           [
             "Canada",
-            12.441161
+            12.264295
           ],
           [
             "United Kingdom",
-            12.412686
+            10.962712
           ],
           [
             "Switzerland",
-            9.120619
+            8.875649
           ],
           [
             "France",
-            7.582798
+            8.13399
           ],
           [
             "Germany",
-            7.563559
-          ],
-          [
-            "Australia",
-            5.519632
+            7.562886
           ],
           [
             "Netherlands",
-            5.1932
+            5.922917
+          ],
+          [
+            "Australia",
+            5.778628
           ],
           [
             "Spain",
             3.239982
           ],
           [
-            "Sweden",
-            3.049278
-          ],
-          [
             "Italy",
-            2.736082
+            2.787242
           ],
           [
-            "Hong Kong",
-            1.742348
+            "Sweden",
+            2.672223
           ],
           [
             "Denmark",
             1.523938
           ],
           [
-            "Singapore",
-            1.323829
+            "Hong Kong",
+            1.496976
           ],
           [
-            "Belgium",
-            1.110524
+            "Singapore",
+            1.436329
           ],
           [
             "Israel",
@@ -92515,24 +92499,36 @@
             0.959278
           ],
           [
-            "Ireland",
-            0.639496
+            "Belgium",
+            0.795364
+          ],
+          [
+            "Luxembourg",
+            0.570723
           ],
           [
             "Norway",
-            0.568473
+            0.541668
+          ],
+          [
+            "Ireland",
+            0.486388
+          ],
+          [
+            "United States",
+            0.41217
+          ],
+          [
+            "China",
+            0.356026
           ],
           [
             "Austria",
             0.302326
           ],
           [
-            "United States",
-            0.276626
-          ],
-          [
-            "Luxembourg",
-            0.207829
+            "Brazil",
+            0.295674
           ],
           [
             "Cash and/or Derivatives",
@@ -92548,15 +92544,23 @@
           ],
           [
             "Chile",
-            0.055988
+            0.10988
           ],
           [
-            "China",
-            0.038169
+            "Zambia",
+            0.057697
           ],
           [
-            "Mexico",
-            0.023124
+            "Jersey",
+            0.051933
+          ],
+          [
+            "Macao",
+            0.03338
+          ],
+          [
+            "Korea, Republic of",
+            0.000672
           ]
         ],
         "sectors": [
@@ -92611,7 +92615,7 @@
         ],
         "holdings": [
           [
-            "ASML HOLDING NV",
+            "ASML HOLDING",
             2.3758838
           ],
           [
@@ -92619,7 +92623,7 @@
             1.46474871
           ],
           [
-            "NOVARTIS AG REG",
+            "NOVARTIS AG",
             1.19890941
           ],
           [
@@ -92627,7 +92631,7 @@
             1.16454779
           ],
           [
-            "SHELL PLC",
+            "SHELL",
             1.14857498
           ],
           [
@@ -92635,7 +92639,7 @@
             1.13040852
           ],
           [
-            "NESTLE SA REG",
+            "NESTLE SA",
             1.10214798
           ],
           [
@@ -92643,17 +92647,17 @@
             1.08833347
           ],
           [
-            "SHOPIFY INC   CLASS A",
+            "SHOPIFY SUBORDINATE VOTING CLASS A",
             0.88415775
           ],
           [
-            "MITSUBISHI UFJ FINANCIAL GRO",
+            "MITSUBISHI UFJ FINANCIAL GROUP",
             0.87081423
           ]
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE0006WW1TQ4/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -102902,7 +102906,7 @@
       "otherWeight": 72.28229999999999,
       "identifiedWeight": 100.00070000000015,
       "asOf": "2026-11-03",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX394/holdings/index?idType=isin&loadType=initial",
       "sha256": "a1d4b22e97c60a68b19893af2cc88ea9ef4a885299198a784694d5c6b0247af4",
       "sourceBasis": "qualified-native-index",
@@ -102927,7 +102931,7 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-msci-world-ucits-etf-acc.html",
-        "publisherPageSha256": "fce7e55142cbb5c350f43fc210c7ff6831c1db286e9c28a7d9eef2db16ebb077",
+        "publisherPageSha256": "81465921c5474f3e45c259881ffa98e41becb3f5fbd8ba204939c88bcce232fe",
         "tableTextSha256": "4d597fdabb4cbc8c7af63dad91a9bf249c819de9078497579496949780038975",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true,
@@ -102935,16 +102939,16 @@
           "sourceUrl": "https://www.msci.com/eqb/methodology/meth_docs/MSCI_Index_Calculation_Methodology_May2026.pdf",
           "sha256": "d7066c5f47cbeb96445cdba9289ce3a82fdcaabe9972677d81923aa9b8d1806f",
           "version": "2026-05",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00",
           "rule": "Unhedged reporting-currency conversion multiplies the whole index by one FX scalar; constituent proportions are invariant. No return, price or fund-currency conversion is performed; currency hedges, ESG and leveraged variants are excluded.",
           "originalWeightsUnchanged": true
         }
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SX394/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-03"
       },
@@ -107965,21 +107969,21 @@
       "identifiedWeight": 99.34940999999995,
       "sourceRowCount": 50,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core EURO STOXX 50 UCITS ETF",
       "sourceIsin": "IE00B53L3W79",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B53L3W79",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement EURO STOXX® 50. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -108101,7 +108105,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253712&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -114899,7 +114903,7 @@
       "otherWeight": 78.003,
       "identifiedWeight": 99.99969999999999,
       "asOf": "2026-11-03",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWY32/holdings/index?idType=isin&loadType=initial",
       "sha256": "f97bf6969d23968e0259d934e8a7311dbc79b50c4ecee6bb44802760fb64bdcd",
       "sourceBasis": "qualified-native-index",
@@ -114924,16 +114928,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-msci-europe-ucits-etf-acc.html",
-        "publisherPageSha256": "4221cadfdbbcb69f31b16f89167729dd2270d8a8d2cec10ccf1a6a11556ae348",
+        "publisherPageSha256": "a6a6ec9be6503a8af26a310823bda3990b36754d430091a93c71705949e95d51",
         "tableTextSha256": "150e9478c941e35be9d5e7fd0f10ba2c5e711af8d46c22bbfbd07c2ceb984aa3",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWY32/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-03"
       },
@@ -119579,21 +119583,21 @@
       "identifiedWeight": 99.78808,
       "sourceRowCount": 503,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253743&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core S&P 500 UCITS ETF",
       "sourceIsin": "IE00B5BMR087",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B5BMR087",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=253743&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Physical Replication",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement S&P 500®. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -119695,7 +119699,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253743&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -126192,7 +126196,7 @@
       "otherWeight": 52.404500000000006,
       "identifiedWeight": 100.00019999999996,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00BNRQM384/holdings/index?idType=isin&loadType=initial",
       "sha256": "0f2441047d25d264b58aed26c8aca44af76db0e75fe2ff2a0a70940f1010c3ed",
       "sourceBasis": "qualified-native-index",
@@ -126217,16 +126221,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-nasdaq-100-swap-ucits-etf-acc.html",
-        "publisherPageSha256": "eaaf5b97ec5478a219ec80e25ac7023ce41a2c5589fc7df7b979b14001809fed",
+        "publisherPageSha256": "27cc1cb07c5c1bea3a4625abe2fcebaf2879b0f15083e2ff2cfa358cf7b55a4a",
         "tableTextSha256": "8b41cab42c9fc9a075d7e9ffacffc6c8507794ab85573b749373972428f0ae41",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00BNRQM384/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -131018,7 +131022,7 @@
       "top": [
         {
           "id": "US5324571083",
-          "name": "ELI LILLY + CO",
+          "name": "ELI LILLY",
           "weightPct": 11.99205001,
           "securities": [
             "US5324571083"
@@ -131026,7 +131030,7 @@
         },
         {
           "id": "US4781601046",
-          "name": "JOHNSON + JOHNSON",
+          "name": "JOHNSON & JOHNSON",
           "weightPct": 6.89424646,
           "securities": [
             "US4781601046"
@@ -131034,7 +131038,7 @@
         },
         {
           "id": "US00287Y1091",
-          "name": "ABBVIE INC",
+          "name": "ABBVIE",
           "weightPct": 5.69429634,
           "securities": [
             "US00287Y1091"
@@ -131042,7 +131046,7 @@
         },
         {
           "id": "US58933Y1055",
-          "name": "MERCK + CO. INC.",
+          "name": "MERCK & CO",
           "weightPct": 3.8480157,
           "securities": [
             "US58933Y1055"
@@ -131059,7 +131063,7 @@
         },
         {
           "id": "US91324P1021",
-          "name": "UNITEDHEALTH GROUP INC",
+          "name": "UNITEDHEALTH GROUP",
           "weightPct": 3.54494241,
           "securities": [
             "US91324P1021"
@@ -131067,7 +131071,7 @@
         },
         {
           "id": "CH0012005267",
-          "name": "NOVARTIS AG REG",
+          "name": "NOVARTIS AG",
           "weightPct": 3.08137181,
           "securities": [
             "CH0012005267"
@@ -131083,7 +131087,7 @@
         },
         {
           "id": "US8835561023",
-          "name": "THERMO FISHER SCIENTIFIC INC",
+          "name": "THERMO FISHER SCIENTIFIC",
           "weightPct": 2.9779726,
           "securities": [
             "US8835561023"
@@ -131091,7 +131095,7 @@
         },
         {
           "id": "US0311621009",
-          "name": "AMGEN INC",
+          "name": "AMGEN",
           "weightPct": 2.88539849,
           "securities": [
             "US0311621009"
@@ -131103,23 +131107,23 @@
       "identifiedWeight": 99.75284812999999,
       "sourceRowCount": 111,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
       "sourceLabel": "Xtrackers MSCI World Health Care UCITS ETF",
       "sourceIsin": "IE00BM67HK77",
       "identitySourceUrl": "https://etf.dws.com/download/asset/0ebe43bb-3463-46d7-85e1-01ef46ee2f67",
       "identityCheckedAt": "2026-10-15",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Health Care Index (NTR, USD). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-      "allocationSha256": "2c73da54cfbfa882b5bc564741fccdc3a82e7ee70a09ffa6c14f116fb10faf96",
+      "allocationSha256": "1a4554f8e72bb24fecb8604d116c16a87bf00848ab2cfd23baebf94dc6be0b11",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -131128,15 +131132,15 @@
         "countries": [
           [
             "United States",
-            72.111636
+            74.146069
           ],
           [
             "Switzerland",
-            9.130335
+            9.583476
           ],
           [
             "United Kingdom",
-            4.667024
+            4.213884
           ],
           [
             "Japan",
@@ -131155,24 +131159,20 @@
             1.507064
           ],
           [
-            "Ireland",
-            1.440087
-          ],
-          [
-            "Belgium",
-            1.293809
-          ],
-          [
-            "Australia",
-            0.87055
+            "Netherlands",
+            1.174154
           ],
           [
             "Israel",
             0.511816
           ],
           [
-            "Netherlands",
-            0.364043
+            "Belgium",
+            0.483698
+          ],
+          [
+            "Australia",
+            0.187055
           ],
           [
             "New Zealand",
@@ -131195,6 +131195,10 @@
             0.102697
           ],
           [
+            "Ireland",
+            0.089149
+          ],
+          [
             "United Arab Emirates",
             0
           ]
@@ -131215,19 +131219,19 @@
         ],
         "holdings": [
           [
-            "ELI LILLY + CO",
+            "ELI LILLY",
             11.99205001
           ],
           [
-            "JOHNSON + JOHNSON",
+            "JOHNSON & JOHNSON",
             6.89424646
           ],
           [
-            "ABBVIE INC",
+            "ABBVIE",
             5.69429634
           ],
           [
-            "MERCK + CO. INC.",
+            "MERCK & CO",
             3.8480157
           ],
           [
@@ -131235,11 +131239,11 @@
             3.76536965
           ],
           [
-            "UNITEDHEALTH GROUP INC",
+            "UNITEDHEALTH GROUP",
             3.54494241
           ],
           [
-            "NOVARTIS AG REG",
+            "NOVARTIS AG",
             3.08137181
           ],
           [
@@ -131247,17 +131251,17 @@
             2.99031284
           ],
           [
-            "THERMO FISHER SCIENTIFIC INC",
+            "THERMO FISHER SCIENTIFIC",
             2.9779726
           ],
           [
-            "AMGEN INC",
+            "AMGEN",
             2.88539849
           ]
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HK77/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -138835,7 +138839,7 @@
         },
         {
           "id": "US6516391066",
-          "name": "NEWMONT CORP",
+          "name": "NEWMONT",
           "weightPct": 4.13768063,
           "securities": [
             "US6516391066"
@@ -138843,7 +138847,7 @@
         },
         {
           "id": "CA0084741085",
-          "name": "AGNICO EAGLE MINES LTD",
+          "name": "AGNICO EAGLE MINES",
           "weightPct": 3.23042664,
           "securities": [
             "CA0084741085"
@@ -138851,7 +138855,7 @@
         },
         {
           "id": "US8243481061",
-          "name": "SHERWIN WILLIAMS CO/THE",
+          "name": "SHERWIN WILLIAMS",
           "weightPct": 2.86577556,
           "securities": [
             "US8243481061"
@@ -138859,7 +138863,7 @@
         },
         {
           "id": "US2788651006",
-          "name": "ECOLAB INC",
+          "name": "ECOLAB",
           "weightPct": 2.85911459,
           "securities": [
             "US2788651006"
@@ -138875,7 +138879,7 @@
         },
         {
           "id": "US0091581068",
-          "name": "AIR PRODUCTS + CHEMICALS INC",
+          "name": "AIR PRODUCTS AND CHEMICALS",
           "weightPct": 2.37837708,
           "securities": [
             "US0091581068"
@@ -138887,23 +138891,23 @@
       "identifiedWeight": 99.81447570999998,
       "sourceRowCount": 87,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
       "sourceLabel": "Xtrackers MSCI World Materials UCITS ETF",
       "sourceIsin": "IE00BM67HS53",
       "identitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
       "identityCheckedAt": "2026-12-17",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI WORLD MATERIALS TRN INDEX. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-      "allocationSha256": "40eebc23708f50cbb64b5c72e5dfe871cf6c566080ba8a98b748f6c230787d78",
+      "allocationSha256": "b35fe0feafd090eaf5246be10ba8bf56da6d2da1c068f87099608bec229b260b",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -138912,27 +138916,27 @@
         "countries": [
           [
             "United States",
-            38.17595
-          ],
-          [
-            "Canada",
-            15.533434
+            28.903227
           ],
           [
             "Australia",
-            11.457942
+            16.61254
           ],
           [
-            "Switzerland",
-            9.096463
+            "Canada",
+            12.251805
+          ],
+          [
+            "Ireland",
+            11.546847
           ],
           [
             "Japan",
             6.557402
           ],
           [
-            "United Kingdom",
-            5.153723
+            "Switzerland",
+            5.521589
           ],
           [
             "France",
@@ -138943,16 +138947,24 @@
             3.313907
           ],
           [
+            "Brazil",
+            2.54781
+          ],
+          [
+            "United Kingdom",
+            2.292132
+          ],
+          [
+            "Chile",
+            0.945752
+          ],
+          [
             "Luxembourg",
             0.918513
           ],
           [
             "Denmark",
             0.875856
-          ],
-          [
-            "Ireland",
-            0.78955
           ],
           [
             "Sweden",
@@ -138963,24 +138975,20 @@
             0.625829
           ],
           [
-            "Norway",
-            0.546693
-          ],
-          [
-            "Chile",
-            0.481621
+            "Zambia",
+            0.50041
           ],
           [
             "Netherlands",
             0.408757
           ],
           [
-            "Belgium",
-            0.222981
+            "Norway",
+            0.31597
           ],
           [
-            "Mexico",
-            0.202705
+            "Belgium",
+            0.222981
           ],
           [
             "Cash and/or Derivatives",
@@ -139027,19 +139035,19 @@
             4.3870188
           ],
           [
-            "NEWMONT CORP",
+            "NEWMONT",
             4.13768063
           ],
           [
-            "AGNICO EAGLE MINES LTD",
+            "AGNICO EAGLE MINES",
             3.23042664
           ],
           [
-            "SHERWIN WILLIAMS CO/THE",
+            "SHERWIN WILLIAMS",
             2.86577556
           ],
           [
-            "ECOLAB INC",
+            "ECOLAB",
             2.85911459
           ],
           [
@@ -139047,13 +139055,13 @@
             2.74984114
           ],
           [
-            "AIR PRODUCTS + CHEMICALS INC",
+            "AIR PRODUCTS AND CHEMICALS",
             2.37837708
           ]
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HS53/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -146918,7 +146926,7 @@
       "top": [
         {
           "id": "US65339F1012",
-          "name": "NEXTERA ENERGY INC",
+          "name": "NEXTERA ENERGY",
           "weightPct": 7.60177056,
           "securities": [
             "US65339F1012"
@@ -146926,7 +146934,7 @@
         },
         {
           "id": "ES0144580Y14",
-          "name": "IBERDROLA SA",
+          "name": "IBERDROLA",
           "weightPct": 6.89550311,
           "securities": [
             "ES0144580Y14"
@@ -146934,7 +146942,7 @@
         },
         {
           "id": "US8425871071",
-          "name": "SOUTHERN CO/THE",
+          "name": "SOUTHERN",
           "weightPct": 4.72671458,
           "securities": [
             "US8425871071"
@@ -146950,7 +146958,7 @@
         },
         {
           "id": "US21037T1097",
-          "name": "CONSTELLATION ENERGY",
+          "name": "CONSTELLATION ENERGY CORP",
           "weightPct": 3.72360481,
           "securities": [
             "US21037T1097"
@@ -146958,7 +146966,7 @@
         },
         {
           "id": "IT0003128367",
-          "name": "ENEL SPA",
+          "name": "ENEL",
           "weightPct": 3.57015783,
           "securities": [
             "IT0003128367"
@@ -146974,7 +146982,7 @@
         },
         {
           "id": "US0255371017",
-          "name": "AMERICAN ELECTRIC POWER",
+          "name": "AMERICAN ELECTRIC POWER INC",
           "weightPct": 3.01443018,
           "securities": [
             "US0255371017"
@@ -146982,7 +146990,7 @@
         },
         {
           "id": "US25746U1097",
-          "name": "DOMINION ENERGY INC",
+          "name": "DOMINION ENERGY",
           "weightPct": 2.54567333,
           "securities": [
             "US25746U1097"
@@ -147002,23 +147010,23 @@
       "identifiedWeight": 99.77637191000002,
       "sourceRowCount": 74,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
       "sourceLabel": "Xtrackers MSCI World Utilities UCITS ETF",
       "sourceIsin": "IE00BM67HQ30",
       "identitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
       "identityCheckedAt": "2026-12-17",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI WORLD UTILITIES TRN INDEX. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-      "allocationSha256": "59546d4e3354ceb021475fef641cf435494eb173dc53c7cba54362dcc1f81d29",
+      "allocationSha256": "f7876e99a4bed2746deef50147b217030bdb7758b9ef206f90b3a6fcc417bec7",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -147027,7 +147035,7 @@
         "countries": [
           [
             "United States",
-            58.848018
+            58.624757
           ],
           [
             "Spain",
@@ -147043,7 +147051,7 @@
           ],
           [
             "Canada",
-            4.589489
+            4.81275
           ],
           [
             "Germany",
@@ -147118,15 +147126,15 @@
         ],
         "holdings": [
           [
-            "NEXTERA ENERGY INC",
+            "NEXTERA ENERGY",
             7.60177056
           ],
           [
-            "IBERDROLA SA",
+            "IBERDROLA",
             6.89550311
           ],
           [
-            "SOUTHERN CO/THE",
+            "SOUTHERN",
             4.72671458
           ],
           [
@@ -147134,11 +147142,11 @@
             4.37491054
           ],
           [
-            "CONSTELLATION ENERGY",
+            "CONSTELLATION ENERGY CORP",
             3.72360481
           ],
           [
-            "ENEL SPA",
+            "ENEL",
             3.57015783
           ],
           [
@@ -147146,11 +147154,11 @@
             3.55434929
           ],
           [
-            "AMERICAN ELECTRIC POWER",
+            "AMERICAN ELECTRIC POWER INC",
             3.01443018
           ],
           [
-            "DOMINION ENERGY INC",
+            "DOMINION ENERGY",
             2.54567333
           ],
           [
@@ -147160,7 +147168,7 @@
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -154478,7 +154486,7 @@
       "top": [
         {
           "id": "US3696043013",
-          "name": "GENERAL ELECTRIC",
+          "name": "GE AEROSPACE",
           "weightPct": 3.69533484,
           "securities": [
             "US3696043013"
@@ -154486,7 +154494,7 @@
         },
         {
           "id": "US75513E1010",
-          "name": "RTX CORP",
+          "name": "RTX",
           "weightPct": 2.85643126,
           "securities": [
             "US75513E1010"
@@ -154502,7 +154510,7 @@
         },
         {
           "id": "US36828A1016",
-          "name": "GE VERNOVA INC",
+          "name": "GE VERNOVA",
           "weightPct": 2.30913292,
           "securities": [
             "US36828A1016"
@@ -154510,7 +154518,7 @@
         },
         {
           "id": "DE0007236101",
-          "name": "SIEMENS AG REG",
+          "name": "SIEMENS N AG",
           "weightPct": 2.12475371,
           "securities": [
             "DE0007236101"
@@ -154518,7 +154526,7 @@
         },
         {
           "id": "US9078181081",
-          "name": "UNION PACIFIC CORP",
+          "name": "UNION PACIFIC",
           "weightPct": 1.78324842,
           "securities": [
             "US9078181081"
@@ -154526,7 +154534,7 @@
         },
         {
           "id": "JP3788600009",
-          "name": "HITACHI LTD",
+          "name": "HITACHI",
           "weightPct": 1.65059741,
           "securities": [
             "JP3788600009"
@@ -154534,7 +154542,7 @@
         },
         {
           "id": "GB00B63H8491",
-          "name": "ROLLS ROYCE HOLDINGS PLC",
+          "name": "ROLLS-ROYCE HOLDINGS PLC",
           "weightPct": 1.61117494,
           "securities": [
             "GB00B63H8491"
@@ -154542,7 +154550,7 @@
         },
         {
           "id": "US2441991054",
-          "name": "DEERE + CO",
+          "name": "DEERE",
           "weightPct": 1.6030132,
           "securities": [
             "US2441991054"
@@ -154550,7 +154558,7 @@
         },
         {
           "id": "JP3970300004",
-          "name": "RECRUIT HOLDINGS CO LTD",
+          "name": "RECRUIT HOLDINGS",
           "weightPct": 1.50301555,
           "securities": [
             "JP3970300004"
@@ -154562,23 +154570,23 @@
       "identifiedWeight": 99.85104119999991,
       "sourceRowCount": 243,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
       "sourceLabel": "Xtrackers MSCI World Industrials UCITS ETF 1C",
       "sourceIsin": "IE00BM67HV82",
       "identitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/pdpMetaTagsTealium",
       "identityCheckedAt": "2026-10-12",
       "observedIdentitySourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/pdpMetaTagsTealium",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Direct Replication (physically)",
       "replicationMethodology": "Direct Replication (physically)",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Industrials Index (Net Total Return). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays d’enregistrement et secteurs dérivés de la même réponse DWS que les positions, avec la ventilation nette publiée.",
       "allocationSourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-      "allocationSha256": "9ebf83c854c15c27a3d672dd7cc677f035ee63812273f3eca98c2ba5f397bfd6",
+      "allocationSha256": "b54781682228300da58dc6661c4ad6b3cc08572cf22ebb55c881b777b64abce3",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -154587,43 +154595,35 @@
         "countries": [
           [
             "United States",
-            53.97071
+            56.919145
           ],
           [
             "Japan",
             12.487406
           ],
           [
+            "France",
+            6.345323
+          ],
+          [
             "Germany",
             5.214708
           ],
           [
-            "France",
-            4.996037
-          ],
-          [
             "United Kingdom",
-            4.293056
+            4.89278
           ],
           [
             "Sweden",
             3.340168
           ],
           [
-            "Ireland",
-            3.273171
-          ],
-          [
             "Canada",
-            3.137899
+            2.678177
           ],
           [
             "Switzerland",
             2.361703
-          ],
-          [
-            "Netherlands",
-            1.888617
           ],
           [
             "Denmark",
@@ -154631,15 +154631,23 @@
           ],
           [
             "Australia",
-            0.824632
-          ],
-          [
-            "Hong Kong",
-            0.772025
+            0.646474
           ],
           [
             "Italy",
             0.603108
+          ],
+          [
+            "Ireland",
+            0.58931
+          ],
+          [
+            "Netherlands",
+            0.53933
+          ],
+          [
+            "Hong Kong",
+            0.467735
           ],
           [
             "Finland",
@@ -154658,16 +154666,16 @@
             0.251683
           ],
           [
+            "China",
+            0.170885
+          ],
+          [
             "Norway",
             0.170601
           ],
           [
             "Cash and/or Derivatives",
             0.12373
-          ],
-          [
-            "China",
-            0.093014
           ],
           [
             "New Zealand",
@@ -154694,11 +154702,11 @@
         ],
         "holdings": [
           [
-            "GENERAL ELECTRIC",
+            "GE AEROSPACE",
             3.69533484
           ],
           [
-            "RTX CORP",
+            "RTX",
             2.85643126
           ],
           [
@@ -154706,37 +154714,37 @@
             2.81933203
           ],
           [
-            "GE VERNOVA INC",
+            "GE VERNOVA",
             2.30913292
           ],
           [
-            "SIEMENS AG REG",
+            "SIEMENS N AG",
             2.12475371
           ],
           [
-            "UNION PACIFIC CORP",
+            "UNION PACIFIC",
             1.78324842
           ],
           [
-            "HITACHI LTD",
+            "HITACHI",
             1.65059741
           ],
           [
-            "ROLLS ROYCE HOLDINGS PLC",
+            "ROLLS-ROYCE HOLDINGS PLC",
             1.61117494
           ],
           [
-            "DEERE + CO",
+            "DEERE",
             1.6030132
           ],
           [
-            "RECRUIT HOLDINGS CO LTD",
+            "RECRUIT HOLDINGS",
             1.50301555
           ]
         ],
         "source": {
           "url": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HV82/holdings",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -162684,21 +162692,21 @@
       "identifiedWeight": 98.89510000000013,
       "sourceRowCount": 2425,
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE All-World High Dividend Yield UCITS ETF",
       "sourceIsin": "IE00B8GKDB10",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B8GKDB10",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://fund-docs.vanguard.com/FTSE_All-World_High_Dividend_Yield_UCITS_ETF_USD_Distributing_9506_EU_INT_UK_EN.pdf",
-      "observedIdentityCheckedAt": "2026-12-17",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Physical",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE All-World High Dividend Yield. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-30"
       },
@@ -163000,7 +163008,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -164333,21 +164341,21 @@
       "identifiedWeight": 98.8724299999998,
       "sourceRowCount": 2297,
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sourceLabel": "Vanguard FTSE Emerging Markets UCITS ETF (Acc)",
       "sourceIsin": "IE00BK5BR733",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BR733",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://fund-docs.vanguard.com/FTSE_Emerging_Markets_UCITS_ETF_USD_Accumulating_9678_EU_INT_UK_EN.pdf",
-      "observedIdentityCheckedAt": "2026-12-17",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Physical",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE Emerging. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-11-30"
       },
@@ -164553,7 +164561,7 @@
         ],
         "source": {
           "url": "https://www.vanguard.co.uk/gpx/graphql",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -165600,21 +165608,21 @@
       "identifiedWeight": 99.64998999999996,
       "sourceRowCount": 937,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core MSCI Japan IMI UCITS ETF (Acc)",
       "sourceIsin": "IE00B4L5YX21",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B4L5YX21",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Japan IMI. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -165716,7 +165724,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -171739,21 +171747,21 @@
       "identifiedWeight": 99.62919000000002,
       "sourceRowCount": 185,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=313867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Quality Dividend Advanced UCITS ETF",
       "sourceIsin": "IE00BKPSFC54",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKPSFC54",
       "identityCheckedAt": "2026-10-03",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=313867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World High Dividend Yield Advanced Select. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -171939,7 +171947,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=313867&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -184555,7 +184563,7 @@
       "otherWeight": 80.4899,
       "identifiedWeight": 99.99799999999998,
       "asOf": "2026-12-08",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWW18/holdings/index?idType=isin&loadType=initial",
       "sha256": "2686443ea84693b5d739c1055a0c66f2d49c32199a13bb17d04d74750d641b0b",
       "sourceBasis": "qualified-native-index",
@@ -184580,16 +184588,16 @@
         "originalPublishedWeights": true,
         "normalizationApplied": false,
         "publisherPageUrl": "https://www.invesco.com/uk/en/financial-products/etfs/invesco-stoxx-europe-600-ucits-etf-acc.html",
-        "publisherPageSha256": "61f5ebbf0a84acd81a2a661c5e46009a8d5133b1d8a57ef14f65c79e58b0db03",
+        "publisherPageSha256": "6e58375a0048134fe0baa30544f76bbe5f92da2b5c93064c6b55c4a62a4141ae",
         "tableTextSha256": "badf383ae8547261c46cb62b762cb6fb78e821d4aec52811ebec3bd65655a5d3",
         "economicExposurePublished": true,
         "separateSubstituteBasketPublished": true
       },
       "identitySourceUrl": "https://dng-api.invesco.com/cache/v1/accounts/en_GB/shareclasses/IE00B60SWW18/holdings/index?idType=isin&loadType=initial",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-08"
       },
@@ -188454,21 +188462,21 @@
       "identifiedWeight": 99.74404000000008,
       "sourceRowCount": 375,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Islamic UCITS ETF",
       "sourceIsin": "IE00B27YCN58",
       "identitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "identityCheckedAt": "2026-12-18",
+      "identityCheckedAt": "2026-12-19",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Developed World Islamic Index (NET) (USD). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -188654,7 +188662,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -196818,7 +196826,7 @@
         {
           "id": "KR7005930003",
           "name": "Samsung Electronics",
-          "weightPct": 37.099999999999994,
+          "weightPct": 36.93000000000001,
           "securities": [
             "KR7005930003",
             "KR7005931001"
@@ -196827,7 +196835,7 @@
         {
           "id": "KR7000660001",
           "name": "SK HYNIX",
-          "weightPct": 26.81,
+          "weightPct": 26.83,
           "securities": [
             "KR7000660001"
           ]
@@ -196835,7 +196843,7 @@
         {
           "id": "KR7402340004",
           "name": "SK SQUARE",
-          "weightPct": 2.57,
+          "weightPct": 2.53,
           "securities": [
             "KR7402340004"
           ]
@@ -196859,7 +196867,7 @@
         {
           "id": "KR7005380001",
           "name": "Hyundai Motor",
-          "weightPct": 1.6500000000000001,
+          "weightPct": 1.69,
           "securities": [
             "KR7005380001",
             "KR7005382007",
@@ -196869,7 +196877,7 @@
         {
           "id": "KR7055550008",
           "name": "SHINHAN FINANCIAL GROUP",
-          "weightPct": 1.3,
+          "weightPct": 1.31,
           "securities": [
             "KR7055550008"
           ]
@@ -196877,91 +196885,91 @@
         {
           "id": "KR7068270008",
           "name": "CELLTRION",
-          "weightPct": 1.25,
+          "weightPct": 1.24,
           "securities": [
             "KR7068270008"
           ]
         },
         {
-          "id": "KR7006400006",
-          "name": "SAMSUNG SDI LTD",
-          "weightPct": 1.11,
-          "securities": [
-            "KR7006400006"
-          ]
-        },
-        {
           "id": "KR7086790003",
           "name": "HANA FINANCIAL GROUP",
-          "weightPct": 1.09,
+          "weightPct": 1.12,
           "securities": [
             "KR7086790003"
           ]
+        },
+        {
+          "id": "KR7006400006",
+          "name": "SAMSUNG SDI LTD",
+          "weightPct": 1.1,
+          "securities": [
+            "KR7006400006"
+          ]
         }
       ],
-      "topWeight": 76.79,
-      "otherWeight": 23.209999999999994,
-      "identifiedWeight": 99.82999999999998,
-      "asOf": "2026-12-17",
-      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-      "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.17",
+      "topWeight": 76.66000000000001,
+      "otherWeight": 23.33999999999999,
+      "identifiedWeight": 99.82000000000006,
+      "asOf": "2026-12-18",
+      "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+      "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
       "sourceBasis": "physical-creation-basket",
-      "sha256": "ae3b0172c9cf59248d62cbefb4ba9ef6e8c16cd13732635b2b7a93b287676092",
+      "sha256": "9f34327c58a53f0beec16203c70dbcb7f5f3a707b605df6f1f6edecacecb230f",
       "approximation": true,
       "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
       "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
-      "identityCheckedAt": "2026-12-19",
+      "identityCheckedAt": "2026-12-20",
       "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "classificationAsOf": "2026-12-17",
+      "classificationAsOf": "2026-12-18",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "refresh": {
-        "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-        "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
+        "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+        "lastSuccessAt": "2026-12-20T12:50:33.782188+00:00",
         "status": "validated",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-18"
       },
       "visualFacts": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "countries": [
           [
             "Corée du Sud",
-            99.82999999999997
+            99.82000000000006
           ]
         ],
         "sectors": [
           [
             "💻 Technologie",
-            68.03
+            67.86000000000001
           ],
           [
             "🏭 Industrie",
-            12.300000000000002
+            12.34
           ],
           [
             "🏦 Finance",
-            7.759999999999999
+            7.829999999999999
           ],
           [
             "🛍️ Consommation cyclique",
-            4.220000000000001
+            4.32
           ],
           [
             "🏥 Santé",
-            2.38
+            2.37
           ],
           [
             "📡 Communication",
-            1.85
+            1.8499999999999999
           ],
           [
             "🪨 Matériaux",
-            1.22
+            1.23
           ],
           [
             "🛒 Consommation de base",
-            1.19
+            1.15
           ],
           [
             "⚡ Énergie",
@@ -196969,21 +196977,21 @@
           ],
           [
             "💡 Services publics",
-            0.27
+            0.26
           ]
         ],
         "holdings": [
           [
             "Samsung Electronics",
-            37.099999999999994
+            36.93000000000001
           ],
           [
             "SK HYNIX",
-            26.81
+            26.83
           ],
           [
             "SK SQUARE",
-            2.57
+            2.53
           ],
           [
             "SAMSUNG ELECTRO MECHANICS",
@@ -196995,29 +197003,29 @@
           ],
           [
             "Hyundai Motor",
-            1.6500000000000001
+            1.69
           ],
           [
             "SHINHAN FINANCIAL GROUP",
-            1.3
+            1.31
           ],
           [
             "CELLTRION",
-            1.25
-          ],
-          [
-            "SAMSUNG SDI LTD",
-            1.11
+            1.24
           ],
           [
             "HANA FINANCIAL GROUP",
-            1.09
+            1.12
+          ],
+          [
+            "SAMSUNG SDI LTD",
+            1.1
           ]
         ],
         "source": {
-          "url": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.17",
-          "checkedAt": "2026-12-19T12:44:44.611483+00:00",
-          "sha256": "ae3b0172c9cf59248d62cbefb4ba9ef6e8c16cd13732635b2b7a93b287676092"
+          "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+          "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+          "sha256": "9f34327c58a53f0beec16203c70dbcb7f5f3a707b605df6f1f6edecacecb230f"
         },
         "constituents": null,
         "targetConstituents": null
@@ -205040,6 +205048,217 @@
           "constituents": null,
           "targetConstituents": null
         }
+      },
+      "2026-12-18": {
+        "available": true,
+        "top": [
+          {
+            "id": "KR7005930003",
+            "name": "Samsung Electronics",
+            "weightPct": 36.93000000000001,
+            "securities": [
+              "KR7005930003",
+              "KR7005931001"
+            ]
+          },
+          {
+            "id": "KR7000660001",
+            "name": "SK HYNIX",
+            "weightPct": 26.83,
+            "securities": [
+              "KR7000660001"
+            ]
+          },
+          {
+            "id": "KR7402340004",
+            "name": "SK SQUARE",
+            "weightPct": 2.53,
+            "securities": [
+              "KR7402340004"
+            ]
+          },
+          {
+            "id": "KR7009150004",
+            "name": "SAMSUNG ELECTRO MECHANICS",
+            "weightPct": 2.12,
+            "securities": [
+              "KR7009150004"
+            ]
+          },
+          {
+            "id": "KR7105560007",
+            "name": "KB FINANCIAL GROUP",
+            "weightPct": 1.79,
+            "securities": [
+              "KR7105560007"
+            ]
+          },
+          {
+            "id": "KR7005380001",
+            "name": "Hyundai Motor",
+            "weightPct": 1.69,
+            "securities": [
+              "KR7005380001",
+              "KR7005382007",
+              "KR7005381009"
+            ]
+          },
+          {
+            "id": "KR7055550008",
+            "name": "SHINHAN FINANCIAL GROUP",
+            "weightPct": 1.31,
+            "securities": [
+              "KR7055550008"
+            ]
+          },
+          {
+            "id": "KR7068270008",
+            "name": "CELLTRION",
+            "weightPct": 1.24,
+            "securities": [
+              "KR7068270008"
+            ]
+          },
+          {
+            "id": "KR7086790003",
+            "name": "HANA FINANCIAL GROUP",
+            "weightPct": 1.12,
+            "securities": [
+              "KR7086790003"
+            ]
+          },
+          {
+            "id": "KR7006400006",
+            "name": "SAMSUNG SDI LTD",
+            "weightPct": 1.1,
+            "securities": [
+              "KR7006400006"
+            ]
+          }
+        ],
+        "topWeight": 76.66000000000001,
+        "otherWeight": 23.33999999999999,
+        "identifiedWeight": 99.82000000000006,
+        "asOf": "2026-12-18",
+        "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+        "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+        "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
+        "sourceProductCode": "KRX 332940",
+        "sourceBasis": "physical-creation-basket",
+        "sha256": "9f34327c58a53f0beec16203c70dbcb7f5f3a707b605df6f1f6edecacecb230f",
+        "approximation": true,
+        "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
+        "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
+        "identityCheckedAt": "2026-12-20",
+        "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "classificationAsOf": "2026-12-18",
+        "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
+        "refresh": {
+          "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+          "lastSuccessAt": "2026-12-20T12:50:33.782188+00:00",
+          "status": "validated",
+          "asOf": "2026-12-18"
+        },
+        "visualFacts": {
+          "asOf": "2026-12-18",
+          "countries": [
+            [
+              "Corée du Sud",
+              99.82000000000006
+            ]
+          ],
+          "sectors": [
+            [
+              "💻 Technologie",
+              67.86000000000001
+            ],
+            [
+              "🏭 Industrie",
+              12.34
+            ],
+            [
+              "🏦 Finance",
+              7.829999999999999
+            ],
+            [
+              "🛍️ Consommation cyclique",
+              4.32
+            ],
+            [
+              "🏥 Santé",
+              2.37
+            ],
+            [
+              "📡 Communication",
+              1.8499999999999999
+            ],
+            [
+              "🪨 Matériaux",
+              1.23
+            ],
+            [
+              "🛒 Consommation de base",
+              1.15
+            ],
+            [
+              "⚡ Énergie",
+              0.61
+            ],
+            [
+              "💡 Services publics",
+              0.26
+            ]
+          ],
+          "holdings": [
+            [
+              "Samsung Electronics",
+              36.93000000000001
+            ],
+            [
+              "SK HYNIX",
+              26.83
+            ],
+            [
+              "SK SQUARE",
+              2.53
+            ],
+            [
+              "SAMSUNG ELECTRO MECHANICS",
+              2.12
+            ],
+            [
+              "KB FINANCIAL GROUP",
+              1.79
+            ],
+            [
+              "Hyundai Motor",
+              1.69
+            ],
+            [
+              "SHINHAN FINANCIAL GROUP",
+              1.31
+            ],
+            [
+              "CELLTRION",
+              1.24
+            ],
+            [
+              "HANA FINANCIAL GROUP",
+              1.12
+            ],
+            [
+              "SAMSUNG SDI LTD",
+              1.1
+            ]
+          ],
+          "source": {
+            "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+            "checkedAt": "2026-12-20T12:50:33.782188+00:00",
+            "sha256": "9f34327c58a53f0beec16203c70dbcb7f5f3a707b605df6f1f6edecacecb230f"
+          },
+          "constituents": null,
+          "targetConstituents": null
+        }
       }
     }
   },
@@ -205133,21 +205352,21 @@
       "identifiedWeight": 99.40097,
       "sourceRowCount": 318,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251801&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Developed Markets Property Yield UCITS ETF USD (Dist)",
       "sourceIsin": "IE00B1FZS350",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00B1FZS350",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=251801&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement FTSE EPRA/NAREIT Developed Dividend+. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -205305,7 +205524,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=251801&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -216764,7 +216983,7 @@
       "otherWeight": 76.7642,
       "identifiedWeight": 100.00190000000005,
       "asOf": "2026-10-30",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.jpx.co.jp/automation/markets/indices/topix/files/topixweight_j.csv",
       "sha256": "fc5e422edde6959582a3f6b4aa93f12ca15d179d6d212a2624b75d61ecc9b8e2",
       "sourceBasis": "qualified-native-index",
@@ -216790,10 +217009,10 @@
         "endMarkerPresent": true
       },
       "identitySourceUrl": "https://www.blackrock.com/jp/individual-en/en/products/279438/fund/1480664184455.ajax?tab=all&fileType=json&asOfDate=20261030",
-      "identityCheckedAt": "2026-12-18T14:49:01.901602+00:00",
+      "identityCheckedAt": "2026-12-19T13:42:26.362148+00:00",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-10-30"
       },
@@ -217177,27 +217396,27 @@
         "weightPct": 0.00137,
         "asOf": "2026-12-17",
         "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-        "sha256": "b3185a77c2f1ff7e0806b6213a15dfb8a2605b74423d762e32220f53baf737e5",
+        "sha256": "51d36ce5942d01ea28e39dfc436889035ee919285a2723efc5205f81df3d34b8",
         "tenthWeightPct": 0.66744,
         "eleventhWeightPct": 0.63102
       },
       "sourceRowCount": 2746,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares Core MSCI EM IMI UCITS ETF",
       "sourceIsin": "IE00BKM4GZ66",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKM4GZ66",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Replicated",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI Emerging Markets Investable Market (IMI). Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés. Le poids des lignes non cotées sans ISIN reste dans le solde. Il est inférieur à l’écart entre les 10e et 11e émetteurs identifiés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -217411,7 +217630,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=264659&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
@@ -221921,21 +222140,21 @@
       "identifiedWeight": 99.44350000000017,
       "sourceRowCount": 3550,
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T14:49:01.901602+00:00",
+      "checkedAt": "2026-12-19T13:42:26.362148+00:00",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
       "sourceLabel": "iShares MSCI World Small Cap UCITS ETF",
       "sourceIsin": "IE00BF4RFH31",
       "identitySourceUrl": "https://www.justetf.com/en/etf-profile.html?isin=IE00BF4RFH31",
       "identityCheckedAt": "2026-09-29",
       "observedIdentitySourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "observedIdentityCheckedAt": "2026-12-19",
+      "observedIdentityCheckedAt": "2026-12-20",
       "productStructure": "Physical",
       "replicationMethodology": "Optimised",
       "approximation": true,
       "method": "Positions d’un ETF physique suivant exactement MSCI World Small Cap. Poids publiés rapportés à l’actif total, sans renormalisation. Liquidités et écarts de réplication inclus dans le reste. Pays de risque et secteurs agrégés avec les poids du même portefeuille daté ; les montants hors actions ne sont pas renormalisés.",
       "refresh": {
-        "checkedAt": "2026-12-18T14:49:01.901602+00:00",
-        "lastSuccessAt": "2026-12-18T14:49:01.901602+00:00",
+        "checkedAt": "2026-12-19T13:42:26.362148+00:00",
+        "lastSuccessAt": "2026-12-19T13:42:26.362148+00:00",
         "status": "validated",
         "asOf": "2026-12-17"
       },
@@ -222133,7 +222352,7 @@
         ],
         "source": {
           "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-18T14:49:01.901602+00:00"
+          "checkedAt": "2026-12-19T13:42:26.362148+00:00"
         },
         "constituents": null,
         "targetConstituents": null
