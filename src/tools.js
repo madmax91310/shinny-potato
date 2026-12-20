@@ -145,6 +145,10 @@ export const TOOLS = [
     status: 'disponible',
   },
   {
+    to: '/humour-boursier', title: 'Humour boursier', icon: '🎭', accent: '#e7c97c',
+    description: 'Les statistiques absurdes de la finance. Des scènes fictives en un tweet et une image.', status: 'disponible',
+  },
+  {
     to: '/banque-tweets',
     title: 'Banque de tweets',
     icon: '🗄️',
@@ -167,7 +171,7 @@ export const TOOLS = [
 export const TOOL_GROUPS = [
   { id: 'compare', title: 'Comparer et simuler', description: 'Mettre les placements et leurs résultats en perspective.', paths: ['/comparateur-indices', '/classements-performances', '/comparatif-courtiers', '/calculateur-investissement'] },
   { id: 'portfolio', title: 'Construire un portefeuille', description: 'Explorer des allocations et les choix des investisseurs.', paths: ['/le-dca-de', '/le-budget-de', '/portefeuilles-publics', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-investisseurs'] },
-  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-en-cartes', '/france-100-menages', '/banque-tweets'] },
+  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-en-cartes', '/france-100-menages', '/humour-boursier', '/banque-tweets'] },
   { id: 'data', title: 'Gérer les données', description: 'Retrouver les sources et les prochaines mises à jour.', paths: ['/bibliotheque-donnees', '/donnees-a-revoir'] },
 ].map(group => ({ ...group, tools: group.paths.map(path => ({ ...TOOLS.find(tool => tool.to === path), summary: TOOL_SUMMARIES[path] })).filter(tool => !tool.hidden) }))
 
@@ -186,7 +190,7 @@ export const WEEKLY_ORDER = [
   '/portefeuilles-investisseurs', '/portefeuilles-publics', '/faits-marquants-marches',
   '/il-y-a-x-ans', '/pouvoir-achat',
   '/le-dca-de', '/le-budget-de', '/comparatif-courtiers',
-  '/hey-grok', '/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir',
+  '/hey-grok', '/humour-boursier', '/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir',
 ]
 export const HOME_TOOLS = TOOL_GROUPS.flatMap(group => group.tools.map(tool => ({ ...tool, group: group.id })))
   .sort((a, b) => WEEKLY_ORDER.indexOf(a.to) - WEEKLY_ORDER.indexOf(b.to))
@@ -198,7 +202,7 @@ export const LIBRARY = [
   ['chart', 'Comparaisons', ['/comparatif-etf', '/comparatif-courtiers', '/comparateur-indices', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
   ['case', 'Portefeuilles', ['/le-dca-de', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-publics', '/portefeuilles-investisseurs']],
   ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-en-cartes', '/france-100-menages']],
-  ['library', 'Bibliothèque et gestion', ['/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir']],
+  ['library', 'Bibliothèque et gestion', ['/humour-boursier', '/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir']],
 ].map(([id, title, paths]) => ({
   id, title, tools: paths.map(path => HOME_TOOLS.find(tool => tool.to === path)).filter(Boolean),
 }))
