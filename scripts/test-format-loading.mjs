@@ -6,7 +6,7 @@ import { searchCatalog } from '../src/data/catalog-search.js'
 import { projectReviewCatalog } from '../src/data/review-projection.js'
 import { scheduledReview } from '../src/pages/data-review/lib.js'
 import { maintenanceLinks } from '../src/data/maintenance-links.js'
-const formats = { dilemme: 'dilemme', lexique: 'fiche-lexique', comparatif: 'comparatif-etf', anniversaire: 'anniversaire', performance: 'performance-depuis', pouvoir: 'pouvoir-achat' }
+const formats = { dilemme: 'dilemme', lexique: 'fiche-lexique', anniversaire: 'anniversaire', performance: 'performance-depuis', pouvoir: 'pouvoir-achat' }
 for (const [name, format] of Object.entries(formats)) {
   const engine = await import(`../src/pages/tweet-midi/engines/${name}.js`)
   assert(engine.ALL_ITEMS.every(item => item.format === format), `${name} loads another format's pool`)

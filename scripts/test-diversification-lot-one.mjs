@@ -16,13 +16,11 @@ import { SHEETS } from '../src/data/index-factsheets.js';
 import { getCurrentIndexFacts } from '../src/data/index-facts.js';
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js';
 import { getIndexComparisonPerformance } from '../src/data/index-comparison-performance.js';
-import { HISTORY_FACTS } from '../src/data/history-statistics.js';
+import { HISTORY_STATISTICS } from '../src/data/history-statistics.js';
 import { ALLOCATION_CASES } from '../src/data/allocation-cases.js';
 import { DEFAULT_THEMES } from '../src/data/etf-themes.js';
 import { getRecipes } from '../src/pages/portfolio-generator/recipes.js';
 import { assetEditorial } from '../src/pages/portfolio-generator/asset-editorial.js';
-import { CATALOG as DUEL_ASSETS } from '../src/data/duel-assets.js';
-import { getDuelArt } from '../src/pages/portfolio-duels/visualIdentity.js';
 import { allocationAngle } from '../src/pages/portfolio-generator/allocationEditorial.js';
 const snapshot = JSON.parse(readFileSync(new URL('./source-snapshots/diversification-history-2026-10-05.json', import.meta.url)));
 const expectedAnnual = {
@@ -59,13 +57,12 @@ for (const [id, asset] of Object.entries(DIVERSIFICATION_HISTORY)) {
  }
  const annual=getAnnualReturns(id,2020);assert.equal(annual.length,ASSETS[id].points.filter(p=>p.date>='2020-01'&&p.date.endsWith('-12')).length);
  assert(ANNIVERSAIRE_ELIGIBLE_ASSETS.find(a=>a.id===id)?.anniversaryVariant.includes('Net Return'));
- assert.equal(HISTORY_FACTS.filter(f=>f.id.endsWith(`-${id}`)).length,2);
+ assert(Number.isFinite(HISTORY_STATISTICS[id].dca) && Number.isFinite(HISTORY_STATISTICS[id].lump));
  const record=DATA_CATALOG.find(r=>r.id===`history:${id}`);assert(record.fields[0].metadata.sourceUrls.some(url=>new URL(url).searchParams.get('index_codes')===capture.indexCode));
  assert.equal(record.fields[0].metadata.checkedAt,MARKET_HISTORY_REVIEW[`history:${id}`].checkedAt);
 }
 // Le rendement du fonds ne doit jamais être remplacé par celui de l’indice.
 const card=ETFS.find(e=>e.isin==='IE00B3YLTY66');assert(card&&ETF_ART[card.id]);
-assert.equal(getDuelArt(DUEL_ASSETS.find(a=>a.id==='acwi_imi_spdr')).scene,ETF_ART[card.id].scene);
 assert.equal(card.listing.ticker,'IMIE');assert.equal(card.listing.currency,'EUR');assert.equal(getInstrumentPeaStatus(card.isin),false);
 assert.deepEqual(getAnnualPerformance(card).values,[15.35,18.25,-17.52,21.10,16.13,22.20]);
 assert.deepEqual(getInstrumentReturnValues(card.isin),getAnnualPerformance(card).values);

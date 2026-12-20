@@ -3,7 +3,7 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 const base=process.env.IMAGE_AUDIT_BASE||'http://127.0.0.1:4173/shinny-potato/'
 const out=process.env.IMAGE_AUDIT_OUT||'test-artifacts/image-audit/before'
-const routes=process.env.IMAGE_AUDIT_ROUTES?JSON.parse(process.env.IMAGE_AUDIT_ROUTES):['performance-depuis','classements-performances','tweets-factsheets','generateur-portefeuilles','le-dca-de?mode=dca','le-budget-de','calculateur-investissement','comparatif-courtiers','fiches-etf','comparatif-etf','portefeuilles-investisseurs','fiches-pratiques','il-y-a-x-ans','presentations','france-100-menages','fiche-lexique','pouvoir-achat','duels-portefeuilles']
+const routes=process.env.IMAGE_AUDIT_ROUTES?JSON.parse(process.env.IMAGE_AUDIT_ROUTES):['performance-depuis','classements-performances','tweets-factsheets','generateur-portefeuilles','le-dca-de?mode=dca','le-budget-de','calculateur-investissement','comparatif-courtiers','fiches-etf','portefeuilles-investisseurs','fiches-pratiques','il-y-a-x-ans','presentations','france-100-menages','fiche-lexique','pouvoir-achat']
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox'],...(process.env.IMAGE_AUDIT_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})})
 const reports=[]

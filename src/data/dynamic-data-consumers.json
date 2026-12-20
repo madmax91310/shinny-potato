@@ -150,6 +150,18 @@
       "stage": "build",
       "mechanism": "Preuves de cotation partagées transférées sans modifier identités, dates ou sources ; aucun historique IA utilisé",
       "producer": "scripts/refresh_qualified_listings.py"
+    },
+    {
+      "pattern": "src/data/annual-fx.json",
+      "consumers": [
+        "scripts/test-fx-consistency.mjs",
+        "scripts/test-performance-currency.mjs",
+        "scripts/test-new-instruments.mjs",
+        "scripts/test-publication-reliability.mjs"
+      ],
+      "stage": "build",
+      "mechanism": "Contrôles des taux et dates de clôture BCE par rapport aux observations mensuelles et aux rendements convertis.",
+      "producer": "scripts/collect_annual_fx.py"
     }
   ]
 }

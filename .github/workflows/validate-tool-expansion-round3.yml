@@ -37,7 +37,6 @@ jobs:
       - run: node scripts/test-monthly-consumers.mjs
       - run: node scripts/test-etf-tool-connections.mjs
       - run: node scripts/test-portfolio-recipes.mjs
-      - run: npm run audit:portfolio-duels
       - run: npm run audit:instrument-catalog
       - run: npm run audit:data-catalog
       - run: npm run audit:data-provenance

@@ -4,7 +4,6 @@ import { HISTORICAL_AUTOMATED_PERFORMANCE } from '../src/data/automated-etf.js'
 // et empêche le retour de deux erreurs factuelles corrigées ; il ne remplace jamais la
 // confrontation des chiffres aux documents de l'émetteur.
 import { auditInstrumentListings } from './audit-instrument-listings.mjs'
-import { FACTS } from '../src/pages/market-facts/data.js'
 import { DEFAULT_THEMES } from '../src/data/etf-themes.js'
 import { ETFS } from '../src/data/etf-cards.js'
 import { EDITORIAL_CASES as CASES } from '../src/data/editorial-cases.js'
@@ -27,39 +26,11 @@ function uniqueIds(label, entries) {
   }
 }
 
-uniqueIds('Faits', FACTS)
 uniqueIds('Thèmes ETF', DEFAULT_THEMES)
 uniqueIds('Fiches ETF', ETFS)
 uniqueIds('Cas concrets', CASES)
 // Les récits fixes ont leur propre dossier de preuves ; l'ancien format reste contrôlé.
 // Une question finale n'est une condition de publication dans aucun des deux formats.
-for (const fact of FACTS) {
-  const label = `Fait ${fact.id}`
-  if (!Object.hasOwn(fact, 'text')) {
-    requireFields(label, fact, ['hook', 'context', 'source'])
-    continue
-  }
-  requireFields(label, fact, ['text', 'category', 'period', 'reviewedAt'])
-  if (!fact.text?.endsWith('Pas un conseil financier.')) failures.push(`${label} : mention financière absente`)
-  if (!Array.isArray(fact.sources) || fact.sources.length < (fact.kind === 'measured-reference' ? 1 : 2)) failures.push(`${label} : dossier de sources incomplet`)
-  const sources = Array.isArray(fact.sources) ? fact.sources : []
-  if (new Set(sources.map(source => source.url)).size !== sources.length) failures.push(`${label} : source dupliquée`)
-  for (const source of sources) {
-    requireFields(`${label}, source`, source, ['url', 'title', 'organization', 'checkedAt'])
-    try {
-      if (new URL(source.url).protocol !== 'https:') throw new Error('protocole')
-    } catch { failures.push(`${label} : URL de source invalide ou non sécurisée`) }
-    if (!Array.isArray(source.facts) || !source.facts.length || source.facts.some(proof => typeof proof !== 'string' || !proof.trim())) {
-      failures.push(`${label} : faits vérifiables absents de la source`)
-    }
-    if (!Object.hasOwn(source, 'publishedAt') || (source.publishedAt !== null && (typeof source.publishedAt !== 'string' || !source.publishedAt.trim()))) {
-      failures.push(`${label} : date de source ni renseignée ni explicitement inconnue`)
-    }
-  }
-  if (!Array.isArray(fact.reserves) || !fact.reserves.length || fact.reserves.some(reserve => typeof reserve !== 'string' || !reserve.trim())) {
-    failures.push(`${label} : conventions et réserves absentes`)
-  }
-}
 for (const etf of ETFS) requireFields(`Fiche ETF ${etf.id}`, etf, ['isin', 'ter', 'hook', 'whatIs', 'whyInteresting', 'whatToKnow', 'verdict', 'question'])
 if (new Set(ETFS.map(etf => etf.hook)).size !== ETFS.length) {
   failures.push('Fiches ETF : chaque produit doit avoir une accroche propre à son exposition')
@@ -122,11 +93,7 @@ for (const id of ['bitcoin','ethereum']) {
       failures.push(`${id} CoinShares : calendrier exact, convention, années complètes ou provenance divergents`)
   }
 }
-const bearMarkets = FACTS.find(fact => fact.id === 'corrections-27-bear-markets')
-if (!bearMarkets || /56 mois|5,1 ans/.test([bearMarkets.fact, bearMarkets.context].join(' '))) {
-  failures.push('Bear markets : moyenne non attribuable réintroduite')
-}
 
 for (const failure of failures) console.error('ÉCHEC ' + failure)
-console.log(`${FACTS.length} faits, ${DEFAULT_THEMES.length} thèmes ETF, ${ETFS.length} fiches ETF et ${CASES.length} cas vérifiés ; ${failures.length} erreur(s).`)
+console.log(`${DEFAULT_THEMES.length} thèmes ETF, ${ETFS.length} fiches ETF et ${CASES.length} cas vérifiés ; ${failures.length} erreur(s).`)
 if (failures.length) process.exitCode = 1

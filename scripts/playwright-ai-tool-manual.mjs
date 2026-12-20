@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import {spawn} from 'node:child_process'
-import {CATALOG as DUELS} from '../src/data/duel-assets.js'
 import {ASSETS as PORTFOLIOS} from '../src/data/portfolio-assets.js'
 const report=JSON.parse(readFileSync('docs/ai-tools-matrix.json'))
 const base=process.env.TEST_BASE_URL??'http://127.0.0.1:4396/shinny-potato'
@@ -37,13 +36,6 @@ try{
    await page.locator('.pg-alloc-list').waitFor()
    const selected=PORTFOLIOS.find(a=>a.id===choice)
    assert((await page.locator('body').innerText()).includes(selected.name),isin)
-   const duel=DUELS.find(r=>r.isin===isin)
-   await page.goto(`${base}/duels-portefeuilles?asset=${duel.id}`,{waitUntil:'networkidle'})
-   const settings=page.getByRole('button',{name:'Réglages',exact:true})
-   if(await settings.isVisible())await settings.click()
-   assert.equal(await page.getByRole('group',{name:'Actif 1 du portefeuille A',exact:true}).getAttribute('data-value'),duel.id)
-   assert((await page.locator('#pd-tweet').inputValue()).trim().length>100)
-   assert(await page.locator('.pd-table tbody tr').count()>=3)
    manual++
   }
   if(row.identity.instrumentType!=='EQUITY'){
@@ -53,5 +45,5 @@ try{
   }
  }
  assert.deepEqual(errors,[])
- console.log(`Browser: all 29 exposure selections, ${manual} manual portfolio/duel selections and ${sheets} existing ETF/ETC sheets verified; recent equities stay outside unqualified manual portfolios.`)
+ console.log(`Browser: all 29 exposure selections, ${manual} manual portfolio selections and ${sheets} existing ETF/ETC sheets verified; recent equities stay outside unqualified manual portfolios.`)
 }finally{await browser?.close();server?.kill()}

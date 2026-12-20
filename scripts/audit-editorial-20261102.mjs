@@ -11,8 +11,6 @@ import { ALL_PROFILES } from '../src/pages/dca-profiles/data.js'
 import { buildTweetText as dca } from '../src/pages/dca-profiles/lib.js'
 import { BUDGET_PROFILES } from '../src/pages/budget-profiles/data.js'
 import { buildBudgetText } from '../src/pages/budget-profiles/lib.js'
-import { FACTS } from '../src/pages/market-facts/data.js'
-import { buildTweetText as fact } from '../src/pages/market-facts/lib.js'
 import { TOPICS } from '../src/pages/practical-sheets/data.js'
 import { buildSheet, buildTweet as practical } from '../src/pages/practical-sheets/lib.js'
 import { buildManualPortfolio, renderTweetText } from '../src/pages/portfolio-generator/engine.js'
@@ -20,7 +18,6 @@ import { buildRanking, buildTweet as ranking } from '../src/pages/performance-ra
 import { derive, buildTweetText as calculator } from '../src/pages/investment-calculator/lib.js'
 import { buildPerformanceDepuisText, buildPerformanceDepuisComparatifText } from '../src/pages/tweet-midi/engines/performance.js'
 import { buildAnniversaireText } from '../src/pages/tweet-midi/engines/anniversaire.js'
-import { QUESTIONS } from '../src/pages/hey-grok/data.js'
 import { TWEETS } from '../src/pages/tweet-bank/data.js'
 import { readFileSync, readdirSync } from 'node:fs'
 import { normalizePortfolio, buildTweet as investor } from '../src/pages/investor-portfolio/data.js'
@@ -37,9 +34,7 @@ for (const e of ETFS) add('fiches-etf', e.id, () => buildText(e))
 for (const t of DEFAULT_THEMES) add('comparatif', t.id, () => comparison(t))
 for (const p of ALL_PROFILES) add('dca', p.id, () => dca(p))
 for (const p of BUDGET_PROFILES) add('budget', p.id, () => buildBudgetText(p))
-for (const f of FACTS) add('faits', f.id, () => fact(f))
 for (const t of TOPICS) add('pratique', t.id, () => practical(buildSheet(t.id)))
-for (const q of QUESTIONS) add('grok', q.id, () => q.text)
 for (const t of TWEETS) add('banque', t.id, () => t.text)
 for (const name of readdirSync(new URL('../public/data/investors/',import.meta.url)).filter(n=>n.endsWith('.json') && !['manifest.json','review-metadata.json'].includes(n))) add('investisseur',name,()=>investor(normalizePortfolio(JSON.parse(readFileSync(new URL('../public/data/investors/'+name,import.meta.url))))))
 for (const model of INVESTOR_MODELS) add('investisseur',model.id,()=>investor(modelPortfolio(model.id)))

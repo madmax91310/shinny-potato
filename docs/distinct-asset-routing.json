@@ -11,10 +11,8 @@
         "copper-metal-miners-selection",
         "copper-platinum-palladium"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "manual",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -61,17 +59,14 @@
       "practical": [
         "small-value-global-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -82,7 +77,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-20T00:22:17.253775+00:00"
+        "checkedAt": "2026-12-20T10:52:53.930483+00:00"
       },
       "dca": true,
       "countries": {
@@ -127,19 +122,16 @@
       "practical": [
         "copper-metal-miners-selection"
       ],
-      "duel": true,
       "qualification": {
         "completeYears": [
           2023,
           2024,
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
         "reason": "Historique utilisable en manuel ; six années communes requises en génération automatique"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "manual",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -187,15 +179,12 @@
       "practical": [
         "defence-nuclear-quantum-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": false,
       "compositionOnly": false,
@@ -254,18 +243,15 @@
       "practical": [
         "ibonds-2028-2029-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [
           2024,
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -276,7 +262,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-20T00:22:17.253775+00:00"
+        "checkedAt": "2026-12-20T10:52:53.930483+00:00"
       },
       "dca": true,
       "countries": {
@@ -288,9 +274,9 @@
         "reason": "Hors classification"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": false,
-        "identifiedCoverage": 6.00334,
+        "identifiedCoverage": 6.00323,
         "automatic": false
       },
       "monthly": [
@@ -315,18 +301,15 @@
       "practical": [
         "nasdaq-equal-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [
           2024,
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -337,7 +320,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-20T00:22:17.253775+00:00"
+        "checkedAt": "2026-12-20T10:52:53.930483+00:00"
       },
       "dca": true,
       "countries": {
@@ -383,15 +366,12 @@
         "defence-nuclear-quantum-selection",
         "uranium-nuclear-chain"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -447,17 +427,14 @@
       "practical": [
         "ibonds-2028-2029-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -468,7 +445,7 @@
         "tools": [
           "portfolio-generator"
         ],
-        "checkedAt": "2026-12-20T00:22:17.253775+00:00"
+        "checkedAt": "2026-12-20T10:52:53.930483+00:00"
       },
       "dca": true,
       "countries": {
@@ -480,9 +457,9 @@
         "reason": "Hors classification"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": false,
-        "identifiedCoverage": 5.255769999999999,
+        "identifiedCoverage": 5.25606,
         "automatic": false
       },
       "monthly": [
@@ -507,17 +484,14 @@
       "practical": [
         "defence-nuclear-quantum-selection"
       ],
-      "duel": false,
       "qualification": {
         "completeYears": [
           2025
         ],
-        "minimumDuel": 3,
         "minimumGenerator": 6,
-        "reason": "Historique de la part trop court pour les duels et le générateur"
+        "reason": "Historique de la part trop court pour le générateur"
       },
       "sheet": true,
-      "comparison": true,
       "generator": "missing",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -573,10 +547,8 @@
       "practical": [
         "property-world-europe-selection"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -584,22 +556,22 @@
       "dca": true,
       "countries": {
         "status": "incomplete",
-        "coverage": 99.00296999999996,
-        "outside": 0.9970300000000378,
+        "coverage": 99.09362999999999,
+        "outside": 0.9063700000000097,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "sectors": {
         "status": "incomplete",
-        "coverage": 99.00296999999996,
-        "outside": 0.9970300000000378,
+        "coverage": 99.09362999999999,
+        "outside": 0.9063700000000097,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": true,
-        "identifiedCoverage": 99.00296999999996,
+        "identifiedCoverage": 99.09362999999999,
         "automatic": true
       },
       "monthly": [
@@ -624,10 +596,8 @@
       "practical": [
         "property-world-europe-selection"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -635,22 +605,22 @@
       "dca": true,
       "countries": {
         "status": "incomplete",
-        "coverage": 99.40097,
-        "outside": 0.5990299999999991,
+        "coverage": 99.14985999999999,
+        "outside": 0.8501399999999819,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "sectors": {
         "status": "incomplete",
-        "coverage": 99.40097,
-        "outside": 0.5990299999999991,
+        "coverage": 99.14986000000003,
+        "outside": 0.8501399999999819,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": true,
-        "identifiedCoverage": 99.40097,
+        "identifiedCoverage": 99.14986000000002,
         "automatic": true
       },
       "monthly": [
@@ -675,10 +645,8 @@
       "practical": [
         "nasdaq-equal-selection"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -686,22 +654,22 @@
       "dca": true,
       "countries": {
         "status": "available",
-        "coverage": 99.83923999999998,
-        "outside": 0.16076000000002466,
+        "coverage": 99.98937,
+        "outside": 0.010630000000006135,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "sectors": {
         "status": "available",
-        "coverage": 99.83923999999998,
-        "outside": 0.16076000000002466,
+        "coverage": 99.98937,
+        "outside": 0.010630000000006135,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": true,
-        "identifiedCoverage": 99.83923999999998,
+        "identifiedCoverage": 99.98937,
         "automatic": true
       },
       "monthly": [
@@ -726,10 +694,8 @@
       "practical": [
         "cloud-robotics-batteries-selection"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -778,10 +744,8 @@
         "small-value-global-selection",
         "small-europe-world"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -789,22 +753,22 @@
       "dca": true,
       "countries": {
         "status": "incomplete",
-        "coverage": 99.44349999999991,
-        "outside": 0.5564999999998292,
+        "coverage": 99.41283,
+        "outside": 0.5871699999999436,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "sectors": {
         "status": "incomplete",
-        "coverage": 99.44350000000003,
-        "outside": 0.5564999999998292,
+        "coverage": 99.41283,
+        "outside": 0.5871699999999436,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": true,
-        "identifiedCoverage": 99.44350000000017,
+        "identifiedCoverage": 99.41283000000006,
         "automatic": true
       },
       "monthly": [
@@ -829,10 +793,8 @@
       "practical": [
         "cloud-robotics-batteries-selection"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -891,10 +853,8 @@
         "cloud-robotics-batteries-selection",
         "robotics-methods"
       ],
-      "duel": true,
       "qualification": null,
       "sheet": true,
-      "comparison": true,
       "generator": "automatic",
       "annualPerformance": true,
       "compositionOnly": false,
@@ -902,22 +862,22 @@
       "dca": true,
       "countries": {
         "status": "available",
-        "coverage": 99.85431000000003,
-        "outside": 0.14568999999993082,
+        "coverage": 99.78282999999999,
+        "outside": 0.2171699999999248,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "sectors": {
         "status": "available",
-        "coverage": 99.85431000000005,
-        "outside": 0.14568999999993082,
+        "coverage": 99.78283000000005,
+        "outside": 0.2171699999999248,
         "reason": "Hors classification",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       },
       "holdings": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-18",
         "complete": true,
-        "identifiedCoverage": 99.85431000000007,
+        "identifiedCoverage": 99.78283000000008,
         "automatic": true
       },
       "monthly": [

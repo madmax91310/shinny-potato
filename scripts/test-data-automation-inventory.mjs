@@ -50,6 +50,9 @@ const gold=JSON.parse((await import('node:fs')).readFileSync('src/data/worldbank
 assert.equal(sourceConditions(gold.url).license,gold.license)
 assert.equal(sourceConditions('https://thedocs.worldbank.org/another-dataset').license,null,'A dataset licence cannot be generalized to a whole domain')
 
+const annualFx=report.registries.find(r=>r.path==='src/data/annual-fx.json')
+assert(annualFx.buildConsumers.includes('scripts/test-fx-consistency.mjs'))
+assert(annualFx.buildConsumers.includes('scripts/test-performance-currency.mjs'))
 const buildOnly=report.registries.find(r=>r.path==='src/data/dca-security-classifications.json')
 assert(buildOnly.buildConsumers.includes('scripts/build-equity-history-links.mjs'))
 assert.equal(buildOnly.runtimeConsumers.length,0,'Build dependencies are not runtime imports')

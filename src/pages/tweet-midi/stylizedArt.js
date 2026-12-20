@@ -4,23 +4,6 @@ import { loadArtImage } from '../../lib/art-resources.js'
 import { MARKET_ART_MARKS } from '../../lib/market-art-marks.js'
 import { ETF_HISTORY_IDENTITIES } from '../../data/etf-history-identities.js'
 
-const paperGroups = {
-  world: ['world-islamic','small-value-selection','world-listed-private-equity','world-midcap-equal-duel','world-consumption-duel','world-acwi-cto','world-quality','world-value','quality-momentum','world-momentum','world-minvol','monde','monde-toutes-tailles','world-avec-sans-usa','grandes-petites-monde','world-pea', 'world-meme-indice-pea'], america: ['nasdaq-equal-weight','sp500-equal-weight','nasdaq-sp500','usa','usa-pea','sp500-meme-indice-pea'], europe: ['europe','europe-pea'], emerging: ['emergents','emergents-avec-sans-chine','emergents-pea'], property: ['immobilier-infrastructures'],
-  gaming: ['jeux-video'], luxury: ['luxe'], robotics: ['ia-robotique'], health: ['sante','innovation-medicale'], renewables: ['energy-or-clean-energy','renouvelables'],
-  dividends: ['dividendes'], japan: ['japon'], defense: ['defense'], quantum: ['quantique'],
-  space: ['spatial'], resources: ['brent-wti','agricultural-futures','energy-futures','gold-or-miners','ressources-naturelles'], finance: ['europe-banks-insurance','financieres', 'monetaire-obligations-courtes'],
-  chip: ['tech-europe', 'semiconducteurs-tech'], blockchain: ['blockchain'], gold: ['etc-metaux'],
-}
-export const PAPER_THEME_ART = Object.freeze(Object.fromEntries(Object.entries(paperGroups).flatMap(([scene, ids]) => ids.map(id => [id, scene]))))
-export function getPaperArt(themeId, isin) {
-  // L'illustration asiatique ne représente pas l'Amérique latine ou l'EMEA.
-  if (themeId === 'emergents-pea') return isin === 'FR0013412012' ? 'emerging' : 'world'
-  if (themeId === 'etc-metaux') return isin === 'IE00B4NCWG09' ? 'silver' : isin === 'GB00B15KXQ89' ? 'copper' : 'gold'
-  const scene = PAPER_THEME_ART[themeId]
-  if (!scene) throw new Error(`Illustration de comparatif absente : ${themeId}`)
-  return scene
-}
-
 const neonGroups = {
   world: ['world-net','acwi-gross','ftseAllWorld','msciWorld', 'msciWorldSmallCap', 'msciAcwi','msciAcwiImi','msciWorldExUsa', 'msciWorldMomentum', 'msciWorldQuality', 'msciWorldValue'], america: ['sp500', 'nasdaq100', 'msciUsa', 'russell2000'], france: ['cac40'], europe: ['stoxx600', 'msciEurope'], emerging: ['emerging-net','msciEmerging', 'msciIndia', 'msciEmergingExChina'],
   chip: ['soxx', 'apple', 'microsoft', 'broadcom', 'nvidia', 'google', 'meta', 'adobe','sap', 'asml', 'intel'],

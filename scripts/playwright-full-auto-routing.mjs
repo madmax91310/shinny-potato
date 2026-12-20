@@ -33,8 +33,6 @@ try {
   await page.screenshot({path:`test-artifacts/full-auto/${id}.png`,fullPage:true})
   await page.setViewportSize({width:1440,height:1000})
  }
- await page.goto(`${base}/duels-portefeuilles?asset=equity-apple`,{waitUntil:'networkidle'})
- assert((await page.locator('#pd-tweet').inputValue()).includes('Apple'))
  await page.goto(`${base}/le-dca-de?isin=US0378331005`,{waitUntil:'networkidle'})
  await page.locator('.dca-simple-preview img').waitFor()
  await page.getByAltText('Répartition et expositions du portefeuille').waitFor()
@@ -42,5 +40,5 @@ try {
  await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
  await page.waitForFunction(()=>/Apple/.test(document.querySelector('pre')?.textContent??''))
  assert.deepEqual(errors,[])
- console.log('Manual stock/ETF calendars: lazy requests, retry, correct allocation, PNG, mobile, duels, exposures and performance verified.')
+ console.log('Manual stock/ETF calendars: lazy requests, retry, correct allocation, PNG, mobile, exposures and performance verified.')
 } finally {await browser?.close();server?.kill()}

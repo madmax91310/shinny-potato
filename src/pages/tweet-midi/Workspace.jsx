@@ -1,7 +1,6 @@
 import { useSelectedRecords } from '../../lib/use-selected-records.js'
 import { lazy, Suspense } from 'react'
 const LexiqueSources = lazy(() => import('./LexiqueSources.jsx'))
-const ComparisonStudio = lazy(() => import('./formats/comparatif/App.jsx'))
 const HistoricalContext = lazy(() => import('../../design-system/HistoricalContext.jsx'))
 import { notifyPublication, copyPublicationText } from '../../design-system/publicationActions.js'
 import ChoicePicker from '../../design-system/ChoicePicker.jsx'
@@ -9,7 +8,7 @@ import WorkspaceActions from '../../design-system/WorkspaceActions'
 import AssetPicker from '../../design-system/AssetPicker'
 import { exposureGroup } from '../../data/asset-labels.js'
 import ToolWorkspace from '../../design-system/ToolWorkspace'
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { readPreference, writePreference } from "../../lib/publication-preferences.js";
 import { Link, useLocation } from 'react-router-dom';
 import { getPerformanceAssetId } from '../../data/performance-links.js';
@@ -25,7 +24,6 @@ const BADGE_CLASS = "rounded-full border px-2.5 py-0.5 text-[11px] font-medium";
 const FORMAT_BADGE_STYLES = {
   [FORMATS.DILEMME]: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   [FORMATS.FICHE_LEXIQUE]: "border-violet-500/30 bg-violet-500/10 text-violet-300",
-  [FORMATS.COMPARATIF_ETF]: "border-sky-500/30 bg-sky-500/10 text-sky-300",
   [FORMATS.ANNIVERSAIRE]: "border-rose-500/30 bg-rose-500/10 text-rose-300",
   [FORMATS.PERFORMANCE_DEPUIS]: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   [FORMATS.POUVOIR_ACHAT]: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
@@ -38,7 +36,7 @@ const LENGTH_STATUS_STYLES = {
 };
 
 const SELECTOR_OPTIONS = [
-  FORMATS.DILEMME, FORMATS.FICHE_LEXIQUE, FORMATS.COMPARATIF_ETF,
+  FORMATS.DILEMME, FORMATS.FICHE_LEXIQUE,
   FORMATS.ANNIVERSAIRE, FORMATS.PERFORMANCE_DEPUIS, FORMATS.POUVOIR_ACHAT, FORMATS.ALEATOIRE,
 ];
 
@@ -63,7 +61,6 @@ export default function App({ initialFormat = FORMATS.ALEATOIRE, title, descript
 }
 
 function TweetMidiWorkspace({ search, initialFormat, title, description, runtime }) {
-  const [studio, setStudio] = useState(false)
   const { pickForSelection, pickNext, getSubjectsForFormat, getSecondaryOptionsForFormat, buildTweetText, getMarketAsset } = runtime.engine;
   const { ANNIVERSAIRE_ELIGIBLE_ASSETS = [], LevelDetails, useLevelClock = () => Infinity, resolveAnniversaryLevel = () => null,
     AnnualControls } = runtime.ui ?? {};
@@ -73,15 +70,11 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
       : (getSimulationAssetId(params.get('asset')) ?? params.get('asset'))) : initialFormat === FORMATS.ANNIVERSAIRE && ANNIVERSAIRE_ELIGIBLE_ASSETS.some(asset => asset.id === params.get('asset')) ? params.get('asset') : null;
   // Recheck against the actual pool: a removed/unusable history cannot trigger
   // pickForSelection's fallback to an unrelated asset.
-  const hasComparisonSubject = useCallback(id => id === SUBJECT_ALEATOIRE || getSubjectsForFormat(initialFormat).some(group => group.items.some(item => item.id === id)), [getSubjectsForFormat, initialFormat]);
   const initialSubject = requestedAsset && getSecondaryOptionsForFormat(initialFormat, MODES.SIMPLE, requestedAsset).length
-    ? requestedAsset : initialFormat === FORMATS.COMPARATIF_ETF
-      ? (hasComparisonSubject(params.get('subject')) ? params.get('subject') : readPreference('comparison-subject', SUBJECT_ALEATOIRE, hasComparisonSubject))
-      : SUBJECT_ALEATOIRE;
+    ? requestedAsset : SUBJECT_ALEATOIRE;
   const [format, setFormat] = useState(initialFormat);
   const [mode, setMode] = useState(MODES.SIMPLE);
   const [subject, setSubject] = useState(initialSubject);
-  useEffect(() => { if (format === FORMATS.COMPARATIF_ETF) writePreference('comparison-subject', subject, hasComparisonSubject) }, [format, subject, hasComparisonSubject]);
   const [subjectB, setSubjectB] = useState(SUBJECT_ALEATOIRE);
   const [secondary, setSecondary] = useState(SUBJECT_ALEATOIRE);
   const [current, setCurrent] = useState(() => pickForSelection({
@@ -89,7 +82,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   }).item);
   const [history, setHistory] = useState(() => [current.id]);
   const [performanceCurrency, setPerformanceCurrency] = useState(() => readPreference('performance-currency', 'native', value => ['native', 'EUR', 'USD'].includes(value)));
-  const supportsCurrency = [FORMATS.PERFORMANCE_DEPUIS, FORMATS.COMPARATIF_ETF].includes(current.format);
+  const supportsCurrency = current.format === FORMATS.PERFORMANCE_DEPUIS;
   const availableCurrencies = supportsCurrency
     ? (runtime.engine.getPerformanceCurrencies?.(current) ?? []) : [];
   const effectiveCurrency = availableCurrencies.includes(performanceCurrency) ? performanceCurrency : 'native';
@@ -193,28 +186,6 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
     : renderFormatImage(publicationItem, niveauActuel, niveauActuelB), [runtime, publicationItem, niveauActuel, niveauActuelB]);
   // Conserver le sélecteur de formats, même si le tirage initial propose un ETF.
   // Aucun rendu papier historique ne doit pouvoir sortir de cet atelier.
-  if (studio || current.format === FORMATS.COMPARATIF_ETF) {
-    const search = !studio && current.themeId ? '?subject=' + encodeURIComponent(current.themeId) : ''
-    return <>
-      <PageHeader title={title ?? "Tweet Midi"} subtitle={description} />
-      <p className="mb-2 text-xs font-semibold tracking-widest text-slate-500 uppercase">Étape 1 — Format</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Format">
-        {SELECTOR_OPTIONS.map(opt => <Button key={opt}
-          variant={opt === FORMATS.COMPARATIF_ETF ? 'primary' : 'secondary'}
-          aria-pressed={opt === FORMATS.COMPARATIF_ETF}
-          onClick={() => {
-            if (opt === FORMATS.COMPARATIF_ETF) return
-            setStudio(false)
-            handleSelectFormat(opt)
-            if (opt !== FORMATS.POUVOIR_ACHAT) setCurrent(pickForSelection({ format: opt, history }).item)
-            setCopied(false)
-          }}>{FORMAT_LABELS[opt]}</Button>)}
-      </div>
-      <Suspense fallback={<p role="status">Chargement du comparatif…</p>}>
-        <ComparisonStudio search={search} embedded />
-      </Suspense>
-    </>
-  }
   const text = !records.ready ? '' : invalidAnniversary
     ? "Observation automatique indisponible ou trop ancienne."
     : buildTweetText(publicationItem, { niveauActuel, niveauActuelB });
@@ -223,8 +194,8 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
   const copyDisabled = !records.ready || unavailable || invalidAnniversary;
 
   const status = getLengthStatus(text.length);
-  const isLongFormat = current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF;
-  // Les fiches lexique et comparatifs ETF dépassent 280 caractères par nature : le palier
+  const isLongFormat = current.format === FORMATS.FICHE_LEXIQUE;
+  // Les fiches lexique dépassent 280 caractères par nature : le palier
   // "warn" de getLengthStatus dit déjà "nécessite une note longue ou un thread" plutôt que
   // l'alerte rouge "danger" — on ne déclenche jamais le rouge pour un dépassement normal de ces
   // deux formats, seulement s'ils dépassaient vraiment le seuil "danger" (25000 caractères).
@@ -232,7 +203,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
     isLongFormat && status.level === "danger"
       ? status
       : isLongFormat && status.level !== "ok"
-        ? { level: "warn", label: `${text.length} caractères — format long par nature (fiche/comparatif), pas un tweet simple` }
+        ? { level: "warn", label: `${text.length} caractères — format long par nature (fiche), pas un tweet simple` }
         : status;
 
   const subjectGroups = getSubjectsForFormat(format);
@@ -288,7 +259,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
     <div>
       <PageHeader
         title={title ?? "Tweet Midi"}
-        subtitle={description ?? "Dilemmes, Fiches lexique, Comparatifs ETF, Anniversaires de prix, Performances historiques et Pouvoir d'achat, prêts à publier pour le créneau midi — sans dépendre de l'actualité du jour."}
+        subtitle={description ?? "Dilemmes, Fiches lexique, Anniversaires de prix, Performances historiques et Pouvoir d'achat, prêts à publier pour le créneau midi — sans dépendre de l'actualité du jour."}
       />
 
       <ToolWorkspace validUntil={validUntil} view={isPouvoirAchat ? annualView : undefined}
@@ -316,7 +287,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
                     key={opt}
                     type="button"
                     variant={format === opt ? "primary" : "secondary"}
-                    onClick={() => opt === FORMATS.COMPARATIF_ETF ? setStudio(true) : handleSelectFormat(opt)}
+                    onClick={() => handleSelectFormat(opt)}
                     aria-pressed={format === opt}
                   >
                     {FORMAT_LABELS[opt]}
@@ -550,7 +521,7 @@ function TweetMidiWorkspace({ search, initialFormat, title, description, runtime
             <Button type="button" onClick={handleCopy} disabled={copyDisabled} className="self-start">
               {copied ? "Copié ✓" : !records.ready ? "Chargement de l’historique…" : unavailable ? "Copie indisponible" : copyDisabled ? "Renseigne le(s) niveau(x) actuel(s) pour copier" : "Copier le texte"}
             </Button>
-            {(current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.COMPARATIF_ETF || current.format === FORMATS.PERFORMANCE_DEPUIS || isAnniversaire || current.format === FORMATS.POUVOIR_ACHAT) && (
+            {(current.format === FORMATS.FICHE_LEXIQUE || current.format === FORMATS.PERFORMANCE_DEPUIS || isAnniversaire || current.format === FORMATS.POUVOIR_ACHAT) && (
               <Button type="button" variant="secondary" onClick={handleImageDownload} disabled={imageState === 'loading' || copyDisabled} className="self-start">
                 {!records.ready ? 'Chargement de l’historique…' : unavailable ? 'PNG indisponible' : copyDisabled ? 'Renseigne le(s) niveau(x) actuel(s) pour télécharger' : imageState === 'loading' ? 'Création du PNG…' : imageState === 'error' ? 'Réessayer le PNG' : 'Télécharger l’image PNG'}
               </Button>

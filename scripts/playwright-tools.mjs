@@ -11,8 +11,6 @@ import { choose } from './card-selection.mjs'
 import { monthlyHistoryMethod } from '../src/lib/performance-conventions.js'
 import { TOPICS as PRACTICAL_TOPICS } from '../src/data/practical-sheet-topics.js'
 import { buildSheet as buildPracticalSheet, buildTweet as buildPracticalTweet } from '../src/pages/practical-sheets/lib.js'
-import { FACTS as MARKET_FACTS } from '../src/pages/market-facts/data.js';
-import { buildTweetText as buildMarketStory } from '../src/pages/market-facts/lib.js';
 import {publication} from '../src/pages/etf-sheets/publication.js'
 
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js';
@@ -53,9 +51,7 @@ import { stat, readFile, mkdir, writeFile } from "node:fs/promises";
 import { DATA_CATALOG } from '../src/data/catalog.js';
 import { describeDataField } from '../src/pages/data-search/lib.js';
 import { maintenanceLinks } from '../src/data/maintenance-links.js';
-import { buildCustomDuel, buildDuel, buildTweet } from '../src/pages/portfolio-duels/lib.js';
 import { getRecipes } from '../src/pages/portfolio-generator/recipes.js';
-import { DUELS } from "../src/pages/portfolio-duels/data.js";
 import { SHEETS } from "../src/pages/factsheet-tweets/data.js";
 import { ASSETS as HISTORY } from '../src/data/market-history.js';
 import { getAnnualReturnStartYears, getAnnualReturns } from '../src/pages/tweet-midi/data/marketHistory.js';
@@ -483,67 +479,6 @@ async function testPortfolioGenerator(page) {
   record("Générateur de portefeuilles", sumOk && hasContent && categoriesOk && imageOk && autoEditorialOk && manualEditorialOk && recipesOk, `somme des lignes: ${sum.toFixed(1)}%, catégories: ${categorySum.toFixed(1)}%, image actualisée et téléchargée: ${imageOk}, constructions disponibles et mobile: ${recipesOk}, accroches auto: ${autoEditorialOk} (performances: ${autoPerformanceOk}, sources: ${dataLabelsOk}, accroche: ${performanceOrderOk(autoTweet)}), intitulés manuels et rotation: ${manualEditorialOk}, étapes: ${JSON.stringify(manualStages)}`);
 }
 
-async function testPortfolioDuels(page) {
-  await page.goto(`${BASE}/duels-portefeuilles`, { waitUntil: 'networkidle' });
-  const select = page.locator('#pd-select');
-  let valid = (await select.locator('[data-option]').count()) === DUELS.length;
-  for (let index = 0; index < DUELS.length; index++) {
-    await choose(select, String(index));
-    const text = await page.locator('#pd-tweet').inputValue();
-    const expected = buildDuel(DUELS[index]);
-    valid &&= text === buildTweet(expected) && /10\s000 €/.test(text) && !/\bNaN\b|\bundefined\b/.test(text);
-    valid &&= (await page.locator('.pd-table tbody tr').count()) === expected.years.length;
-  }
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: /Télécharger l’image PNG/i }).click(),
-  ]);
-  valid &&= download.suggestedFilename().endsWith('.png');
-  await page.getByRole('button', { name: 'Générer un duel' }).click();
-  valid &&= (await page.locator('.pd-card').count()) === 2;
-  valid &&= /202[0-5] :/.test(await page.locator('#pd-tweet').inputValue());
-  await page.getByRole('button', { name: '🎲 Générer un autre duel' }).click();
-  valid &&= (await page.locator('.pd-card').count()) === 2;
-  await page.getByRole('button', { name: 'Composer A et B' }).click();
-  await page.locator('.pd-editor-side').nth(1).waitFor();
-  valid &&= (await page.locator('.pd-editor-side').count()) === 2;
-  valid &&= /10\s000 €/.test(await page.locator('#pd-tweet').inputValue());
-  await page.getByRole('spinbutton', { name: 'Poids actif 1 du portefeuille A' }).fill('65');
-  valid &&= await page.getByRole('alert').isVisible();
-  valid &&= (await page.locator('.pd-card').count()) === 0;
-  await page.getByRole('spinbutton', { name: 'Poids actif 1 du portefeuille A' }).fill('80');
-  valid &&= (await page.locator('.pd-card').count()) === 2;
-  await page.getByRole('button', { name: 'Retirer actif 2 du portefeuille A', exact: true }).click();
-  await page.getByRole('spinbutton', { name: 'Poids actif 1 du portefeuille A' }).fill('100');
-  valid &&= (await page.locator('.pd-card').count()) === 2;
-  await page.getByRole('button', { name: 'Ajouter un actif à A', exact: true }).click();
-  await choose(page.getByRole('group', { name: 'Actif 2 du portefeuille A', exact: true }), 'sect_cyber_lg');
-  await page.getByRole('spinbutton', { name: 'Poids actif 2 du portefeuille A' }).fill('10');
-  await page.getByRole('spinbutton', { name: 'Poids actif 1 du portefeuille A' }).fill('90');
-  valid &&= /cybersécurité/i.test(await page.locator('#pd-tweet').inputValue());
-  await page.getByRole('button', { name: 'Ajouter un actif à A', exact: true }).click();
-  await choose(page.getByRole('group', { name: 'Actif 3 du portefeuille A', exact: true }), 'stoxx600_bnp');
-  await page.getByRole('spinbutton', { name: 'Poids actif 3 du portefeuille A' }).fill('10');
-  await page.getByRole('spinbutton', { name: 'Poids actif 1 du portefeuille A' }).fill('80');
-  const customExpected = buildCustomDuel({
-    left: [{ id: 'msci_world_ishares', pct: 80 }, { id: 'stoxx600_bnp', pct: 10 }, { id: 'sect_cyber_lg', pct: 10 }],
-    right: [{ id: 'msci_acwi_ishares', pct: 80 }, { id: 'smallcap_monde', pct: 20 }],
-  });
-  valid &&= (await page.locator('.pd-table tbody tr').count()) === customExpected.years.length;
-  valid &&= (await page.locator('#pd-tweet').inputValue()) === buildTweet(customExpected);
-  const [manualImage] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: /Télécharger l’image PNG/i }).click(),
-  ]);
-  valid &&= (await stat(await manualImage.path())).size > 10000;
-  await page.setViewportSize({ width: 390, height: 844 });
-  valid &&= await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-  if (process.env.DUEL_SCREENSHOT) await page.screenshot({ path: process.env.DUEL_SCREENSHOT, fullPage: true });
-  if (process.env.DUEL_IMAGE) await manualImage.saveAs(process.env.DUEL_IMAGE);
-  await page.setViewportSize({ width: 1280, height: 720 });
-  record('Duel de portefeuilles', valid, `${DUELS.length} duels, génération, composition, total 100 % et image PNG`);
-}
-
 async function testEtfSheets(page) {
   await page.goto(`${BASE}/fiches-etf`, { waitUntil: "networkidle" });
   // This scenario checks a first visit; continuity has its own browser test.
@@ -671,13 +606,11 @@ async function testLexicon(page) {
 
 async function testTweetMidi(page) {
   await page.goto(`${BASE}/tweet-midi`, { waitUntil: "networkidle" });
-  const formats = ["Dilemme", "Fiche lexique", "Comparatif ETF", "Il y a X ans", "Performance depuis", "Pouvoir d'achat"];
+  const formats = ["Dilemme", "Fiche lexique", "Il y a X ans", "Performance depuis", "Pouvoir d'achat"];
   let failed = [];
   for (const label of formats) {
     await page.getByRole("button", { name: label, exact: true }).click();
-    // The embedded comparison is lazy. Its loading message is not a publication.
-    if (label === 'Comparatif ETF') await page.locator('.ce .tool-preview pre').waitFor({ state: 'attached' });
-    else await page.waitForTimeout(150);
+    await page.waitForTimeout(150);
     const text = await page.locator("body").innerText();
     if (text.length < 500) failed.push(label);
   }
@@ -777,51 +710,6 @@ async function testTweetMidi(page) {
     if (!(await download.path())) failed.push(`Pouvoir d’achat ${poste ?? 'général'} : PNG`);
   }
   record("Tweet Midi", failed.length === 0, failed.length ? `formats sans contenu suffisant: ${failed.join(", ")}` : `${formats.length} formats cyclés`);
-}
-
-async function testMarketFacts(page) {
-  await page.goto(`${BASE}/faits-marquants-marches`, { waitUntil: "networkidle" });
-  const select = page.locator("[data-selector]").first();
-  const count = await select.locator("[data-option]").count();
-  let badCount = 0;
-  if (count !== MARKET_FACTS.length || count === 0) badCount++;
-  // La source est repliée dans un <details> ("Voir le fait complet et ses précisions") depuis la
-  // réécriture du 23/09/2026 — innerText() ne voit pas le contenu d'un <details> fermé (masqué au
-  // rendu), donc il faut l'ouvrir avant de vérifier, sous peine de faux échec sur les 21 faits.
-  // Ouvert UNE SEULE fois ici : FactCard n'a pas de `key`, React réutilise le même nœud <details>
-  // à chaque changement de fait (seul son contenu change), donc son état `open` survit au cycle —
-  // le rouvrir à chaque itération le referme un coup sur deux (bug constaté à l'écriture de ce
-  // correctif : 21 faits cyclés donnaient ~10 "échecs" en alternance, pas 0 ni 21).
-  await page.locator(".mf-details summary").click();
-  await page.waitForTimeout(20);
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
-    configurable: true, value: { writeText: async text => { window.__marketFactsCopied = text; } },
-  }));
-  for (let i = 0; i < count; i++) {
-    await choose(select, { index: i });
-    await page.waitForTimeout(40);
-    const text = await page.locator("body").innerText();
-    const tweet = await page.locator('.mf-fact-text').innerText();
-    const evidence = await page.locator('.mf-details').innerText();
-    await page.getByRole('button', { name: /Copier le texte|Copié/ }).click();
-    const copied = await page.evaluate(() => window.__marketFactsCopied);
-    const id = await select.locator('[data-option]').nth(i).getAttribute('data-value');
-    const expected = buildMarketStory(MARKET_FACTS.find(fact => fact.id === id));
-    if (/undefined|NaN/.test(text) || !/Source :|Conventions et réserves/.test(evidence)
-      || /Source\s*:|https?:\/\//i.test(tweet) || copied !== tweet
-      || tweet !== expected || /^💬/m.test(tweet)) badCount++;
-  }
-  // Un cycle aléatoire complet ne doit proposer ni fiche retirée ni répétition.
-  await page.reload({ waitUntil: 'networkidle' });
-  const narratives = MARKET_FACTS.filter(fact => fact.kind !== 'measured-reference');
-  const seen = new Set([await select.getAttribute('data-value')]);
-  for (let i = 0; i < narratives.length - 1; i++) {
-    await page.getByRole('button', { name: '🔄 Histoire aléatoire' }).click();
-    const id = await select.getAttribute('data-value');
-    if (seen.has(id) || !narratives.some(fact => fact.id === id)) badCount++;
-    seen.add(id);
-  }
-  record("Histoires de marchés", badCount === 0, `${count} contenus : sélection, cycle de ${narratives.length} récits, textes, copie et sources ; ${badCount} échec(s)`);
 }
 
 async function testTweetBank(page) {
@@ -1162,30 +1050,12 @@ async function testInvestorIntroductions(page) {
 
 async function testDataReuse(page) {
   const checks = {};
-  await page.goto(`${BASE}/duels-portefeuilles`, { waitUntil: 'networkidle' });
-  // Reuse the saved three-line allocation and replace its complement with XEON.
-  await page.getByRole('button', { name: 'Composer A et B', exact: true }).click();
-  await choose(page.getByRole('group', { name: 'Actif 3 du portefeuille A', exact: true }), 'monetaire_xeon');
-  checks.manualReuse = (await page.locator('#pd-tweet').inputValue()).includes('XEON');
-  await page.getByRole('button', { name: 'Duels préparés', exact: true }).click();
-  const blockchainDuel = DUELS.findIndex(duel => duel.id === 'semiconducteurs_monde-contre-blockchain_ishares');
-  if (blockchainDuel < 0) throw new Error('Missing prepared blockchain allocation');
-  await choose(page.locator('#pd-select'), String(blockchainDuel));
-  checks.commonYears = (await page.locator('.pd-table tbody th').allTextContents()).join(',') === buildDuel(DUELS[blockchainDuel]).years.join(',');
-  await page.goto(`${BASE}/faits-marquants-marches`, { waitUntil: 'networkidle' });
-  await choose(page.getByLabel('Choisir un fait'), 'monthly-drawdown-paypal');
-  checks.monthlyStory = (await page.locator('.mf-fact-text').innerText()) === buildMarketStory(MARKET_FACTS.find(fact=>fact.id==='monthly-drawdown-paypal'));
-  await page.locator('.mf-details summary').click();
-  checks.monthlyMethod = (await page.locator('.mf-details').innerText()).includes(MARKET_FACTS.find(fact => fact.id === 'monthly-drawdown-paypal').note);
-  checks.excludedFact = (await page.getByLabel('Choisir un fait').locator('[data-option][data-value="monthly-dca-costco"]').count()) === 0;
-  await choose(page.getByLabel('Choisir un fait'), 'monthly-drawdown-nvidia');
-  checks.secondMonthlyStory = (await page.locator('.mf-fact-text').innerText()) === buildMarketStory(MARKET_FACTS.find(fact => fact.id === 'monthly-drawdown-nvidia'));
   await page.goto(`${BASE}/bibliotheque-donnees?id=IE00B4JNQZ49&q=IE00B4JNQZ49`, { waitUntil: 'networkidle' });
-  checks.catalogConsumers = (await page.locator('.ds-detail').innerText()).includes('Duels de portefeuilles');
+  checks.catalogConsumers = (await page.locator('.ds-detail').innerText()).includes('Présentation');
   await page.goto(`${BASE}/banque-tweets`, { waitUntil: 'networkidle' });
   await page.getByRole('button', {name:'Pédagogie',exact:true}).click();
   checks.editorialCase = (await page.locator('.tb-tweet-text').allTextContents()).includes(CASES.find(item => item.id === 'world-europe-chiffre').text);
-  record('Réutilisation des données', Object.values(checks).every(Boolean), JSON.stringify(checks) + ' · ' + 'Nouvelles périodes des duels, faits mensuels, banque et cas chiffré');
+  record('Réutilisation des données', Object.values(checks).every(Boolean), JSON.stringify(checks) + ' · ' + 'Catalogue, banque et cas chiffré');
 }
 
 async function testAssetSelection(page) {
@@ -1281,7 +1151,6 @@ try {
   if (process.argv.includes('--calculator')) {
     await testCalculateur(page);
   } else if (process.argv.includes('--data-reuse')) {
-    await testPortfolioDuels(page);
     await testDataReuse(page);
   } else if (process.argv.includes('--navigation')) {
     await testWorkspaceNavigation(page);
@@ -1291,8 +1160,6 @@ try {
     await testInvestorIntroductions(page);
   } else if (process.argv.includes('--tweet-bank')) {
     await testTweetBank(page);
-  } else if (process.argv.includes('--market-facts')) {
-    await testMarketFacts(page);
   } else if (process.argv.includes('--etfs')) {
     await testEtfSheets(page);
   } else if (process.argv.includes('--data-search')) {
@@ -1305,8 +1172,6 @@ try {
     await testHouseholds(page);
   } else if (process.argv.includes('--portfolios')) {
     await testPortfolioGenerator(page);
-  } else if (process.argv.includes('--duels')) {
-    await testPortfolioDuels(page);
   } else if (process.argv.includes('--broker')) {
     await testBrokerComparator(page);
   } else {
@@ -1315,13 +1180,11 @@ try {
   await testWorkspaceNavigation(page);
   await testCalculateur(page);
   await testPortfolioGenerator(page);
-  await testPortfolioDuels(page);
   await testEtfSheets(page);
   await testBrokerComparator(page);
   await testTweetMidi(page);
   await testLexicon(page);
   await testDataReuse(page);
-  await testMarketFacts(page);
   await testTweetBank(page);
   await testFactsheetTweets(page);
   await testDataSearch(page);

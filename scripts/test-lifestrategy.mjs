@@ -1,5 +1,3 @@
-import { CATALOG } from '../src/data/duel-assets.js'
-import { getDuelArt } from '../src/pages/portfolio-duels/visualIdentity.js'
 import assert from 'node:assert/strict'
 import { LIFESTRATEGY_RECORDS, LIFESTRATEGY_SHEETS } from '../src/data/lifestrategy.js'
 import { ETFS } from '../src/data/etf-cards.js'
@@ -9,8 +7,6 @@ import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
 import { getETFArt } from '../src/pages/etf-sheets/visualIdentity.js'
 import { ASSETS } from '../src/data/market-history.js'
 import { ANNIVERSAIRE_ELIGIBLE_ASSETS, MARKET_ASSETS } from '../src/pages/tweet-midi/data/marketHistory.js'
-import { buildCustomDuel } from '../src/pages/portfolio-duels/lib.js'
-import { DUELS } from '../src/pages/portfolio-duels/data.js'
 import { ASSETS as PORTFOLIO_ASSETS } from '../src/data/portfolio-assets.js'
 import { ASSETS as DCA_ASSETS } from '../src/pages/dca-profiles/data.js'
 import { buildComparisonEtfDetails } from '../src/pages/etf-tweets/lib/comparisonDetails.js'
@@ -38,7 +34,6 @@ for (const sheet of LIFESTRATEGY_SHEETS) {
   assert(MARKET_ASSETS.some(x=>x.id===history.id))
   assert(!ANNIVERSAIRE_ELIGIBLE_ASSETS.some(x=>x.id===history.id))
   assert(PORTFOLIO_ASSETS.some(x=>x.id===sheet.id))
-  assert(getDuelArt(CATALOG.find(x=>x.id===sheet.id)).scene)
   // Prepared profiles now require a broad equity core; balanced funds remain selectable.
   assert(DCA_ASSETS[sheet.id])
 }
@@ -49,8 +44,4 @@ for(const theme of DEFAULT_THEMES.filter(t=>t.id.startsWith('lifestrategy-'))) {
     assert(text.includes('Allocation du fonds au')); assert(!text.includes('Répartition sectorielle'))
   }
 }
-for(const definition of DUELS.filter(x=>x.id.startsWith('lifestrategy'))) {
-  const duel=buildCustomDuel(definition)
-  assert(duel.years.every(y=>y>=2021)); assert(Number.isFinite(duel.a.final)&&Number.isFinite(duel.b.final))
-}
-console.log('LifeStrategy: 4 shares, cross-tool histories, compositions, duels, DCA and anniversary exclusion verified.')
+console.log('LifeStrategy: 4 shares, cross-tool histories, compositions, DCA and anniversary exclusion verified.')

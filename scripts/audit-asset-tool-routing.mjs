@@ -1,7 +1,6 @@
 // Audit the consumers, not just the presence of a source or an ETF factsheet.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { ETFS } from '../src/data/etf-cards.js'
-import { DEFAULT_THEMES } from '../src/data/etf-themes.js'
 import { ASSETS as PORTFOLIO } from '../src/data/portfolio-assets.js'
 import { PROFILES } from '../src/pages/portfolio-generator/theses.js'
 import { getRecipes } from '../src/pages/portfolio-generator/recipes.js'
@@ -14,7 +13,6 @@ import { catalogCoverage } from '../src/pages/dca-profiles/verification.js'
 import { INSTRUMENT_LISTINGS_BY_ISIN } from '../src/data/instrument-listings.js'
 import { ETF_MONTHLY_HISTORIES } from '../src/data/etf-monthly-history.js'
 import { TOPICS } from '../src/data/practical-sheet-topics.js'
-import { CATALOG as DUEL_CATALOG } from '../src/data/duel-assets.js'
 import { DISTINCT_ASSET_ISINS } from '../src/data/distinct-asset-selections.js'
 import { DISTINCT_PORTFOLIO_CANDIDATES } from '../src/data/distinct-portfolio-assets.js'
 import { latestCommonYears } from '../src/data/annual-window.js'
@@ -28,7 +26,7 @@ const levels = {...read('src/data/anniversary-levels.json'), ...read('src/data/n
 const simulations = new Set(read('src/data/simulation-links.json'))
 const catalog = read('src/pages/dca-profiles/catalog.json')
 const fullSources = {...read('scripts/dca-complete-holdings-sources.json'), ...read('scripts/generated-holdings-sources.json')}
-// Why an asset shown in a sheet, a comparison or a DCA profile still has no automatic history.
+// Why an asset shown in a sheet or a DCA profile still has no automatic history.
 const qualification = read('scripts/source-snapshots/monthly-qualification-status.json')
 const metadataStatus = read('src/data/instrument-metadata-status.json')
 const listingCandidates = new Set(read('scripts/listing-candidates.json').candidates.map(c => c.isin))
@@ -79,18 +77,18 @@ const rows = [...instruments.values()].map(e => {
   const generator = portfolio.some(a => used.has(a.id) && !a.manualOnly) ? 'automatic' : portfolio.length ? 'manual' : 'missing'
   // A composition-only consumer does not require monthly prices or portfolio admission.
   const compositionOnly = refs.length>0 && refs.every(([,ref])=>ref.compositionOnly===true)
-  const blocker = !compositionOnly && generator === 'missing' && (ETFS.some(a => a.isin === e.isin) || DEFAULT_THEMES.some(t => t.etfs.some(a => a.isin === e.isin)) || refs.length) ? historyBlocker(e.isin, h, completeYears) : null
-  return {...e, practical:TOPICS.filter(t=>t.products?.includes(e.isin)).map(t=>t.id), duel:DUEL_CATALOG.some(a=>a.isin===e.isin),
-    qualification:candidate ? {completeYears:qualifiedYears,minimumDuel:3,minimumGenerator:6,reason:qualifiedYears.length<3?'Historique de la part trop court pour les duels et le générateur':qualifiedYears.length<6?'Historique utilisable en manuel ; six années communes requises en génération automatique':'Historique suffisamment long ; contrôles de construction et de risque maintenus'} : null,
-    sheet:ETFS.some(a => a.isin === e.isin), comparison:DEFAULT_THEMES.some(t => t.etfs.some(a => a.isin === e.isin)),
+  const blocker = !compositionOnly && generator === 'missing' && (ETFS.some(a => a.isin === e.isin) || refs.length) ? historyBlocker(e.isin, h, completeYears) : null
+  return {...e, practical:TOPICS.filter(t=>t.products?.includes(e.isin)).map(t=>t.id),
+    qualification:candidate ? {completeYears:qualifiedYears,minimumGenerator:6,reason:qualifiedYears.length<3?'Historique de la part trop court pour le générateur':qualifiedYears.length<6?'Historique utilisable en manuel ; six années communes requises en génération automatique':'Historique suffisamment long ; contrôles de construction et de risque maintenus'} : null,
+    sheet:ETFS.some(a => a.isin === e.isin),
     generator, annualPerformance, compositionOnly, blocker: blocker ? {...blocker, field:'monthly', tools:['portfolio-generator', ...(!monthly.some(h=>h.performance)?['performance-rankings',...(!annualPerformance?['tweet-midi']:[])]:[]), ...(!monthly.some(h=>h.simulation)?['investment-calculator']:[])], checkedAt:qualification[e.isin]?.checkedAt ?? metadataStatus[e.isin]?.checkedAt ?? null} : null,
     dca:refs.length > 0, countries:exposure('countries'), sectors:exposure('sectors'),
     holdings:holdings ? {...holdings, automatic:Boolean(fullSources[e.isin])} : null, monthly,
     historyCandidate:!h.length && (INSTRUMENT_LISTINGS_BY_ISIN[e.isin] ?? []).some(l => COLLECTABLE[l.mic] && ['EUR','USD'].includes(l.currency) && l.evidenceId),
     decision:refs.length || h.length || ETFS.some(a => a.isin === e.isin) || portfolio.length ? 'keep-used' : 'review-unused'}
 }).sort((a,b) => a.isin.localeCompare(b.isin))
-const summary = {instruments:rows.length, sheets:rows.filter(r=>r.sheet).length, comparisons:rows.filter(r=>r.comparison).length,
-  practical:rows.filter(r=>r.practical.length).length, duels:rows.filter(r=>r.duel).length,
+const summary = {instruments:rows.length, sheets:rows.filter(r=>r.sheet).length,
+  practical:rows.filter(r=>r.practical.length).length,
   generatorAutomatic:rows.filter(r=>r.generator==='automatic').length, dca:rows.filter(r=>r.dca).length,
   fullExposure:rows.filter(r=>r.countries.status==='available' && r.sectors.status==='available').length,
   outsideExposure:rows.filter(r=>r.countries.status==='not-applicable' && r.sectors.status==='not-applicable').length,
@@ -106,8 +104,8 @@ if (process.argv.includes('--write')) {
   const BLOCKER_LABELS = {'no-listing':'Sans cotation', 'listing-not-collectable':'Cotation non collectable', 'qualification-failed':'Qualification échouée', 'qualification-pending':'Qualification en attente', 'collection-pending':'Collecte en attente', 'history-short':'Historique court'}
   const blocked = Object.entries(summary.blockers).filter(([,n]) => n).map(([code,n]) => `${BLOCKER_LABELS[code]} : ${n}`).join(' · ') || 'aucun'
   const exposureLabel = v => ({available:'Oui', 'not-applicable':'Sans objet', incomplete:'Partiel', missing:'Absent'}[v.status])
-  const table = rows.map(r => `| ${r.name.replaceAll('|','/')} | ${r.isin} | ${mark(r.sheet)} | ${mark(r.comparison)} | ${r.generator} | ${exposureLabel(r.countries)} / ${exposureLabel(r.sectors)} | ${r.holdings?.complete ? 'Complète' : r.holdings ? 'Partielle' : '—'} | ${mark(r.annualPerformance || r.monthly.some(h=>h.performance))} / ${mark(r.monthly.some(h=>h.simulation))} / ${mark(r.monthly.some(h=>h.anniversary))} | ${r.blocker ? `${BLOCKER_LABELS[r.blocker.code]} — ${r.blocker.detail.replaceAll('|','/')}` : '—'} |`).join('\n')
-  writeFileSync('docs/asset-tool-routing.md', `# Raccordements par actif et par outil\n\nGénéré le ${now.toISOString().slice(0,10)} par \`node scripts/audit-asset-tool-routing.mjs --write\`. Le JSON associé contient les sources automatiques, dates, devises et motifs détaillés.\n\n« Sans objet » ne signifie pas donnée manquante. « Complète » décrit la table collectée, pas la possibilité de calculer un recouvrement intégral : identification, fraîcheur et compatibilité restent contrôlées par le moteur. Un candidat historique possède une cotation documentée, mais sa série doit encore passer la collecte et les contrôles. Les actifs utilisés sont conservés.\n\nActifs présentés sans historique automatique (${blocked}) : la colonne « Blocage » donne la cause relevée et ce qui est attendu.\n\n| Actif | ISIN | Fiche | Comparatif | Générateur | Pays / secteurs | Positions | Performance / Simulation / Anniversaire | Blocage |\n|---|---|---|---|---|---|---|---|---|\n${table}\n`)
+  const table = rows.map(r => `| ${r.name.replaceAll('|','/')} | ${r.isin} | ${mark(r.sheet)} | ${r.generator} | ${exposureLabel(r.countries)} / ${exposureLabel(r.sectors)} | ${r.holdings?.complete ? 'Complète' : r.holdings ? 'Partielle' : '—'} | ${mark(r.annualPerformance || r.monthly.some(h=>h.performance))} / ${mark(r.monthly.some(h=>h.simulation))} / ${mark(r.monthly.some(h=>h.anniversary))} | ${r.blocker ? `${BLOCKER_LABELS[r.blocker.code]} — ${r.blocker.detail.replaceAll('|','/')}` : '—'} |`).join('\n')
+  writeFileSync('docs/asset-tool-routing.md', `# Raccordements par actif et par outil\n\nGénéré le ${now.toISOString().slice(0,10)} par \`node scripts/audit-asset-tool-routing.mjs --write\`. Le JSON associé contient les sources automatiques, dates, devises et motifs détaillés.\n\n« Sans objet » ne signifie pas donnée manquante. « Complète » décrit la table collectée, pas la possibilité de calculer un recouvrement intégral : identification, fraîcheur et compatibilité restent contrôlées par le moteur. Un candidat historique possède une cotation documentée, mais sa série doit encore passer la collecte et les contrôles. Les actifs utilisés sont conservés.\n\nActifs présentés sans historique automatique (${blocked}) : la colonne « Blocage » donne la cause relevée et ce qui est attendu.\n\n| Actif | ISIN | Fiche | Générateur | Pays / secteurs | Positions | Performance / Simulation / Anniversaire | Blocage |\n|---|---|---|---|---|---|---|---|\n${table}\n`)
 }
 console.log(JSON.stringify({summary,errors}))
 if(errors.length)process.exitCode=1

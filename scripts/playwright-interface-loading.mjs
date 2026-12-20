@@ -7,11 +7,6 @@ for(const width of [390,1440]){
  const {browser,page,context}=await staticBrowser(width),errors=[],requests=[]
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()))
  try{
-  await page.goto(base+'duels-portefeuilles');await page.getByRole('button',{name:'Composer A et B',exact:true}).click()
-  const left=page.getByRole('group',{name:'Actif 1 du portefeuille A',exact:true})
-  await choose(left,'equity-apple');assert.equal(await left.getAttribute('data-value'),'equity-apple')
-  assert.equal(await page.locator('.pd-editor-side').first().getByRole('searchbox').count(),0) // mounted, folded panel
-  assert(await page.locator('.pd-editor-side').first().getByRole('button',{name:'Modifier',exact:true}).first().isVisible())
   await page.goto(base+'le-dca-de');const add=page.locator('.dca-simple .asset-picker')
   await add.getByRole('searchbox').fill('FR001400U5Q4');await add.locator('[data-option]').first().click()
   await page.locator('.dca-simple-line input').fill('100');await page.reload();assert.equal(await page.locator('.dca-simple-line input').inputValue(),'100')
@@ -24,9 +19,6 @@ for(const width of [390,1440]){
   assert(await page.locator('.pg-manual-selection-row').count()>0)
   await page.goto(base+'generateur-portefeuilles?asset=msci_world_ishares')
   assert.equal(await page.locator('.pg-manual-pct-input').inputValue(),'100')
-  await page.goto(base+'duels-portefeuilles?asset=equity-apple')
-  await page.getByRole('group',{name:'Actif 1 du portefeuille A',exact:true}).waitFor()
-  assert.equal(await page.getByRole('group',{name:'Actif 1 du portefeuille A',exact:true}).getAttribute('data-value'),'equity-apple')
   await page.goto(base+'le-dca-de?isin=FR001400U5Q4')
   assert.equal(await page.locator('.dca-simple-line input').inputValue(),'100')
   requests.length=0

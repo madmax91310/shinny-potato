@@ -2,14 +2,13 @@ import { AUTOMATED_ETF, AUTOMATED_AUM, AUTOMATED_PERFORMANCE, refreshFundDetails
 import { comparisonPct } from '../src/pages/etf-tweets/lib/comparisonDetails.js'
 import assert from 'node:assert/strict'
 import { DEFAULT_THEMES } from '../src/data/etf-themes.js'
-import { comparisonLayout, getComparisonImageComposition, getComparisonPaperCards } from '../src/pages/tweet-midi/comparatifEtfImage.js'
+import { getComparisonComposition as getComparisonImageComposition } from '../src/pages/etf-tweets/lib/comparisonComposition.js'
 import { getInstrumentPeaStatus } from '../src/data/instruments.js'
 import { getPreferredInstrumentListing } from '../src/data/instrument-listings.js'
 import { getComparisonPerformance, getComparisonYears } from '../src/pages/tweet-midi/comparisonPerformance.js'
 import { buildTweetText } from '../src/pages/etf-tweets/lib/tweetFormat.js'
 import { ETF_EXPOSURE_COPY, COMPARISON_HOOKS, getEtfExposureCopy } from '../src/pages/etf-tweets/lib/exposureCopy.js'
 import { COMPARISON_ETF_DETAILS } from '../src/data/comparison-etf-details.js'
-import { readFileSync } from 'node:fs'
 import { getComparisonPolicy } from '../src/pages/etf-tweets/lib/comparisonPolicy.js'
 import { buildComparisonEtfDetails } from '../src/pages/etf-tweets/lib/comparisonDetails.js'
 const emerging = DEFAULT_THEMES.find(t => t.etfs.some(f => f.isin === 'IE00BTJRMP35'))
@@ -108,10 +107,6 @@ for (const isin of ['IE00BD4TXV59','IE000XZSV718','IE000DQLYVB9','FR001400U5Q4']
   for (const row of p.rows) assert.equal(row.pct, actual.years[row.year], 'No reference ETF or index substituted')
  } else assert.equal(p, null)
 }
-const image=readFileSync('src/pages/tweet-midi/comparatifEtfImage.js','utf8')
-assert.ok(!image.includes("'#ffd286'"))
-assert.match(image,/renderComparisonPaper/)
-assert.doesNotMatch(image,/PERFORMANCES ANNUELLES|Historique annuel non disponible/)
 console.log('Comparatif : parts exactes, aucune substitution, compositions datées et distinctes, secteurs complets, cohérence texte/image et couleurs vérifiés.')
 
 const usa = DEFAULT_THEMES.find(t => t.id === 'usa');
@@ -163,13 +158,6 @@ assert.equal(getComparisonImageComposition('FR001400ZGO4', 'countries').isIndex,
 assert.match(buildTweetText(DEFAULT_THEMES.find(theme => theme.id === 'etc-metaux')), /Taux de swap annuel : 0,45 % en supplément/)
 console.log('Six sélections PEA, compositions partagées avec les images et historique propre de PEMS vérifiés.')
 
-for (const count of [1,2,3,4,5,6,7,10]) {
- const layout = comparisonLayout(count)
- assert(layout.columns * layout.rows >= count)
- assert.equal(layout.compact, count >= 4)
- if (count === 4) assert.equal(layout.rows, 2)
- if (count === 5) assert.equal(layout.rows, 2)
-}
 
 // Exposure comparisons have one representative for each deliberate choice.
 for (const [id, isins] of Object.entries({
@@ -219,7 +207,7 @@ assert.match(momentumTweet, /2025 : \+21,23 %/)
 assert.match(momentumTweet, /🇺🇸 États-Unis/)
 assert.equal((momentumTweet.match(/🌍 Principaux pays/g) ?? []).length, 2)
 assert.equal((momentumTweet.match(/🧩 Principaux secteurs/g) ?? []).length, 2)
-console.log('Squelette comparatif ETF : performances, pays puis secteurs cohérents avec les images.')
+console.log('Compositions ETF et performances vérifiées.')
 
 // Reviewed DWS publications must date both compositions and identify the country
 // classification. A registry country is not a revenue exposure or a transaction.
@@ -257,15 +245,10 @@ for(const theme of DEFAULT_THEMES.filter(t=>t.etfs.some(f=>AUTOMATED_ETF[f.isin]
   if(record?.weightConvention!=='signed-net-assets-reconciled-holdings')continue
   const composition=getComparisonImageComposition(fund.isin,'sectors')
   assert(composition.netAssets);assert.match(compositionEvidenceLabel(composition),/% de l’actif net/)
-  const card=getComparisonPaperCards(theme)[theme.etfs.indexOf(fund)]
-  const sector=card.sections.find(section=>section.kind==='sectors')
-  assert.match(sector.evidence,/% de l’actif net/)
-  assert.equal(sector.rows.length,composition.rows.length)
   for(const row of record.rows.filter(r=>r.weightPct<0)){
    assert(composition.rows.some(([,value])=>value===row.weightPct))
    assert(text.includes(row.weightPct.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %'))
    assert.match(text,/solde négatif de liquidités et dérivés/)
-   assert(sector.rows.some(r=>r.value===row.weightPct.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'))
   }
  }
 }

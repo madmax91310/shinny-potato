@@ -9,9 +9,7 @@ les effectifs du catalogue et la couverture des champs. `npm run inventory` le
 régénère depuis les registres ; chaque build vérifie les correspondances entre
 navigation, routes et modules. La collecte ETF quotidienne versionne son actualisation.
 
-Le comparateur d’indices reste un moteur interne sans route publique. Les moteurs
-conservés et les liens de compatibilité sont distingués des outils accessibles.
-
+Les cinq formats de Tweet midi restent accessibles par leur route dédiée et par `/tweet-midi`. Les anciens liens sans destination ouvrent l’accueil.
 
 ## Où va l’argent des ETF ?
 
@@ -38,18 +36,6 @@ si le presse-papiers est indisponible. C’est un pense-bête éditorial : les r
 les classements et la rédaction restent manuels. La liste est indépendante des
 registres financiers, des collecteurs et de la banque de tweets. L’année 2025 du
 sujet sur les fonds euros fait partie du titre fourni et n’est pas actualisée.
-
-## Hey @Grok
-
-`/hey-grok` prépare uniquement un tweet pour interpeller @grok, sans connexion à une IA, réponse fabriquée ni publication automatique. Explorer présente six cartes intégrales, avec thème, recherche, Nouvelle sélection, Ça va débattre et Non utilisés. Les anciennes catégories et mécaniques restent dans Plus de filtres. Le renouvellement respecte les filtres, préfère les questions non utilisées et signale l’épuisement sans recommencer automatiquement.
-
-La collection **Nouvelle sélection** reprend les 80 questions fournies le 26 octobre. La banque compte 348 questions actives et 11 archives : les 280 anciens identifiants sont conservés, un est réutilisé et 79 sont ajoutés. La [revue éditoriale et de migration](docs/hey-grok-explorer-2026-10-26.md) donne les rapprochements, les archives, le mapping des thèmes et l’unique changement substantiel d’un texte fourni (conditionnel Nvidia, référence 61).
-
-Favoris, Historique et Mes questions donnent accès aux données locales. Modifier une question de la banque crée une variante personnelle ; l’original reste intact. Les modèles de création sont facultatifs. Brouillons et paramètres restent disponibles après navigation/rechargement jusqu’à Enregistrer ou Annuler. Le compteur pondéré `twitter-text` compte mention, espaces, emojis, liens et retours à la ligne ; au-delà de 280, copie désactivée, sauvegarde de brouillon permise. Copier ne marque jamais Utilisé.
-
-La clé historique reste `el-hey-grok-v1`, avec une migration explicite vers un schéma v2. Les anciens usages n’ont pas de date connue ; les nouveaux enregistrent un instantané du texte et la date du marquage manuel, sans preuve de publication sur X. Le stockage validé commun est réutilisé ; corruption, refus, quota et conflits observés conservent les données existantes et signalent les limites de sauvegarde. Aucun calendrier ni tableau de performances n’est ajouté.
-
-`npm run test:hey-grok` contrôle les 80 références, tous les IDs/thèmes/longueurs, la rétention des anciens contenus, les cycles de suggestions et la migration. Après compilation, `CHROMIUM_PATH=/usr/bin/chromium npm run test:hey-grok:browser` exerce l’explorateur et l’éditeur à 1280, 390 et 320 px ; sans cette variable, le Chromium installé par Playwright est utilisé. Ce parcours fait déjà partie de la CI.
 
 ## Démarrer
 
@@ -91,7 +77,7 @@ donne les constats, contrats, consommateurs et validations des lots.
 - Les séries de placement communes entrent par `src/lib/investment-series.js` ;
   conventions et qualification restent explicites chez l'appelant. Les modèles de
   présentation sont dans `presentation-shared/image-model.js`, le dessin dans `imageExport.js`.
-- Les règles de dates, d'inflation annuelle et de conversion des duels sont dans
+- Les règles de dates, d'inflation annuelle et de conversion des rendements annuels sont dans
   `src/lib/history-dates.js`, `annual-inflation.js` et `duel-returns.js`. Les façades
   existantes restent publiques ; les projections Vite importent ces règles explicitement.
 - Un outil garde sa sélection et sa rédaction spécifiques dans son dossier. Avant de
@@ -165,11 +151,11 @@ Les séries raccordées sont renouvelées par les collecteurs mensuels ; la pér
 
 Les portraits des investisseurs sont stockés localement avec leurs sources et crédits dans `public/asset-art/investors/sources.json`.
 
-Le vendredi midi est consacré aux présentations de placements, en alternance SCPI et assurance-vie. Le comparatif ETF conserve son créneau du lundi midi en alternance avec le lexique.
+Le calendrier A/B et ses créneaux manuels sont définis dans `src/data/editorial-calendar.js` et vérifiés par `node scripts/test-editorial-week.mjs`.
 
 ### Chargement des outils et des formats
 
-Les six formats de publication ont chacun une entrée différée dans
+Les cinq formats de publication ont chacun une entrée différée dans
 `src/pages/tweet-midi/formats/` et un moteur dans `engines/`. Ils partagent les
 contrôles de `Workspace.jsx` et les fonctions pures de `engine.js`, avec uniquement
 les sources du format sélectionné. `/tweet-midi` conserve son fonctionnement mixte

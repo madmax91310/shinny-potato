@@ -47,7 +47,7 @@ résiduel n'y pointait).
 Les produits identifiés par ISIN sont référencés dans `src/data/instruments.js` :
 nom commun, variantes de libellé par outil et éligibilité PEA lorsqu'elle est documentée
 dans les Fiches ETF. Les frais sont dans `src/data/etf-ter.js`. Ajouter un produit à ces
-répertoires avant de l'utiliser dans Fiches ETF, Comparatif ETF, Comparateur d'indices ou
+répertoires avant de l'utiliser dans Fiches ETF ou
 Générateur de portefeuilles ; `npm run audit:instrument-catalog` vérifie les références.
 Une absence de statut PEA signifie « non documenté », jamais « non éligible ».
 Les caractéristiques statiques des 41 parts des Fiches ETF sont dans

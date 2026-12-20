@@ -76,17 +76,6 @@ try{
   assert.equal(await other.evaluate(()=>navigator.clipboard.readText()),'Mon texte personnalisé')
   await salaryCard.getByRole('button',{name:'Rétablir le texte',exact:true}).click()
   assert.match(await draft.inputValue(),/2\s*238|2 238/)
-  const grok=salaryCard.getByRole('link',{name:/Préparer une question Hey/})
-  if(await grok.count()){
-   await grok.click();await other.getByLabel('Suggestion du Radar',{exact:true}).waitFor()
-   await other.getByRole('button',{name:'Ouvrir la question dans l’éditeur',exact:true}).click()
-   await other.getByRole('textbox').first().waitFor()
-   assert.match(await other.getByRole('textbox').first().inputValue(),/Hey @grok/)
-   await other.goBack();await other.locator(`#subject-${salaryGroup.event.id}`).waitFor()
-   await other.locator(`#subject-${salaryGroup.event.id} > .radar-draft > summary`).click()
-   await other.getByRole('link',{name:/Préparer une question Hey/}).click()
-   assert.ok(await other.getByRole('button',{name:'Ouvrir la question dans l’éditeur',exact:true}).isDisabled(),'Incoming context cannot overwrite the current Grok draft')
-  }
   // Same shared policy orders the Radar and home, with all weaker topics accessible.
   await other.goto(url+'radar-editorial')
   await other.locator('.radar-list > .radar-card').first().waitFor()
@@ -157,5 +146,5 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  await page.screenshot({path:`output/housing-mobile.png`.replace('output',output),fullPage:true});await context.close()
  await writeFile(output+'/browser-report.json',JSON.stringify(reports,null,2))
- console.log('Radar browser: real publication replay, desktop/mobile home, live badge, cross-tab reads, same selection, exclusions, source proofs, copy/editor, Grok contract, outage/zero and housing conventions passed. No notification sent.')
+ console.log('Radar browser: real publication replay, desktop/mobile home, live badge, cross-tab reads, same selection, exclusions, source proofs, copy/editor, outage/zero and housing conventions passed. No notification sent.')
 }finally{hold=false;await browser?.close();server.kill()}

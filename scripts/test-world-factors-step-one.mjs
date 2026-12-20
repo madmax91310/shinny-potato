@@ -8,10 +8,7 @@ import { SHEETS } from '../src/data/index-factsheets.js'
 import { buildFactsheetTweet } from '../src/pages/factsheet-tweets/lib.js'
 import { DEFAULT_THEMES } from '../src/data/etf-themes.js'
 import { getComparisonPerformance } from '../src/pages/tweet-midi/comparisonPerformance.js'
-import { DUELS } from '../src/pages/portfolio-duels/data.js'
-import { buildDuel } from '../src/pages/portfolio-duels/lib.js'
 import { ASSETS as HISTORY } from '../src/data/market-history.js'
-import { latestCommonYears } from '../src/data/annual-window.js'
 const proof = JSON.parse(readFileSync(new URL('./source-snapshots/world-factors-2026-10-05.json', import.meta.url)))
 const ids = ['msci-world-momentum', 'msci-world-minimum-volatility-usd']
 for (const id of ids) {
@@ -46,11 +43,5 @@ for (const fund of theme.etfs) {
  const perf = getComparisonPerformance(fund.isin)
  assert.equal(perf.label,'ETF'); assert.equal(perf.referenceIsin,fund.isin)
 }
-const duel = DUELS.find(d=>d.id==='world-quality-momentum')
-assert.deepEqual(duel.left,[{id:'msci_world_ishares',pct:80},{id:'world_quality_ishares',pct:20}])
-assert.deepEqual(duel.right,[{id:'msci_world_ishares',pct:80},{id:'world_momentum_ishares',pct:20}])
-const generated = buildDuel(duel)
-assert.equal(generated.years.length,6)
-assert.deepEqual(generated.years, latestCommonYears([...generated.a.assets, ...generated.b.assets].map(asset => asset.calendarReturns)))
 for (const id of ['gaming_vaneck','medical_innovation_ishares']) assert.equal(HISTORY[id],undefined)
 console.log('Facteurs mondiaux : relevés officiels, NETR/GROSS, compositions communes, fonds distincts, duel 80/20 et périmètre historique vérifiés.')

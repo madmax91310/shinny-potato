@@ -1,7 +1,6 @@
 import * as tweetBank from '../src/pages/tweet-bank/data.js'
 import { compactHistory } from './compact-history.mjs'
 import { createHash } from 'node:crypto'
-import * as marketFacts from '../src/pages/market-facts/data.js'
 import * as duel from '../src/data/duel-assets.js'
 import * as history from '../src/data/market-history.js'
 import { DATA_CATALOG } from '../src/data/catalog.js'
@@ -73,8 +72,7 @@ export function projectToolData() {
   // monthly histories and issuer parsers used to derive them at build time.
   const bankId = 'virtual:tool-data:tweet-bank'
   modules.set(bankId, compactLiteral(Object.fromEntries(Object.entries(tweetBank).filter(([,value]) => typeof value !== 'function'))))
-  const factsId = 'virtual:tool-data:market-facts'
-  modules.set(factsId, compactLiteral(marketFacts))
+  // The financial audits need the full annual flags and returns before portfolio assets are compacted.
   const duelId = 'virtual:tool-data:duel-catalog'
   modules.set(duelId, compactLiteral({ CATALOG:duel.CATALOG, EUR_USD:duel.EUR_USD, FX_SOURCE:duel.FX_SOURCE, ROLES:duel.ROLES }))
   const reviewId = 'virtual:tool-data:review'
@@ -103,7 +101,6 @@ export function projectToolData() {
     transform(code, id) {
       const path = id.replaceAll('\\', '/').split('?')[0]
       if (path.endsWith('/src/pages/tweet-bank/data.js')) return { code: `import data from '${bankId}'; export const {TWEETS,MONTHS,CATEGORIES,FORMATS,GOLD_CATEGORIES,COOLDOWN_DAYS}=data; export function getTweet(id) { return TWEETS.find(t => t.id === id); }`, map:null }
-      if (path.endsWith('/src/pages/market-facts/data.js')) return { code: `import data from '${factsId}'; export const {FACTS,FAMILIES}=data;`, map:null }
       if (path.endsWith('/src/data/duel-assets.js')) return { code: `export {euroReturn} from '../lib/duel-returns.js'; import data from '${duelId}'; export const {CATALOG,EUR_USD,FX_SOURCE,ROLES}=data; export const ITEM_BY_ID=new Map(CATALOG.map(item=>[item.id,item]));`, map:null }
       if (path.endsWith('/src/data/market-history.js')) return { code: historyCode, map: null }
       if (path.endsWith('/src/data/review-catalog.js')) return { code: `export { default as REVIEW_CATALOG } from '${reviewId}';`, map: null }

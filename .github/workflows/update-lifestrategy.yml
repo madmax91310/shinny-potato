@@ -99,12 +99,6 @@ jobs:
         run: npm run build
       - if: github.event_name == 'pull_request'
         run: npx playwright install --with-deps chromium
-      - name: "Validate observations: node scripts playwright-lifestrategy.mjs"
-        if: github.event_name == 'pull_request'
-        run: node scripts/playwright-lifestrategy.mjs
-      - name: "Validate observations: node scripts test-duel-titanium.mjs"
-        if: github.event_name == 'pull_request'
-        run: node scripts/test-duel-titanium.mjs
       - name: "Validate observations: node scripts test-portfolio-metallic.mjs"
         if: github.event_name == 'pull_request'
         run: node scripts/test-portfolio-metallic.mjs

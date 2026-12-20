@@ -17,7 +17,7 @@ try {
   const errors = []
   let selectedETF
   page.on('pageerror', error => errors.push(error.message))
-  for (const [route, selector] of [['fiches-etf', '#es-etf-select'], ['tweets-factsheets', '#factsheet-subject'], ['duels-portefeuilles', '#pd-select'], ['comparatif-etf', '#subject-select']]) {
+  for (const [route, selector] of [['fiches-etf', '#es-etf-select'], ['tweets-factsheets', '#factsheet-subject']]) {
     await page.goto(`${base}/${route}`, { waitUntil: 'networkidle' })
     const picker = page.locator(selector)
     const second = await picker.locator('[data-option]').nth(1).getAttribute('data-value')

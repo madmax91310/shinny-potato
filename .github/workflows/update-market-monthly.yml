@@ -26,7 +26,6 @@ on:
     branches: [master]
     paths:
       - 'scripts/ensure-ci-runtime.sh'
-      - 'src/pages/portfolio-duels/visualIdentity.js'
       - '.github/workflows/update-market-monthly.yml'
       - '.github/workflows/validate-record-market-monthly.yml'
       - '.github/workflows/monthly-market-publication-paths.json'

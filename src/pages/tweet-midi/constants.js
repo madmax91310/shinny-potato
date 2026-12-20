@@ -1,7 +1,6 @@
 export const FORMATS = {
   DILEMME: "dilemme",
   FICHE_LEXIQUE: "fiche-lexique",
-  COMPARATIF_ETF: "comparatif-etf",
   ANNIVERSAIRE: "anniversaire",
   PERFORMANCE_DEPUIS: "performance-depuis",
   POUVOIR_ACHAT: "pouvoir-achat",
@@ -20,7 +19,6 @@ export const MODES = {
 export const FORMAT_LABELS = {
   [FORMATS.DILEMME]: "Dilemme",
   [FORMATS.FICHE_LEXIQUE]: "Fiche lexique",
-  [FORMATS.COMPARATIF_ETF]: "Comparatif ETF",
   [FORMATS.ANNIVERSAIRE]: "Il y a X ans",
   [FORMATS.PERFORMANCE_DEPUIS]: "Performance depuis",
   [FORMATS.POUVOIR_ACHAT]: "Pouvoir d'achat",

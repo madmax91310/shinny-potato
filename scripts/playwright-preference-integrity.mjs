@@ -19,7 +19,7 @@ for(const width of [1440,390]){
  try{
   await page.goto(base)
   await page.evaluate(records=>{for(const [key,raw]of Object.entries(records))localStorage.setItem(key,raw)},records)
-  for(const [path,ready]of [['','.workspace-home'],['le-dca-de','.dca-simple'],['calculateur-investissement?asset=apple','.ic-select-wrap .asset-picker'],['comparatif-etf','.tool-preview']]){
+  for(const [path,ready]of [['','.workspace-home'],['le-dca-de','.dca-simple'],['calculateur-investissement?asset=apple','.ic-select-wrap .asset-picker']]){
    await page.goto(base+path);await page.locator(ready).first().waitFor({state:'attached'})
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
    assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)])),Object.keys(records)),records,path+' preserves every unreadable record')
@@ -56,6 +56,6 @@ for(const width of [1440,390]){
    assert.equal(await favorite.getAttribute('aria-pressed'),String(!active))
   }
   assert.deepEqual(errors,[])
-  console.log(`Preference integrity ${width}px: Home, exposure draft, calculator, comparison, favorites/recents and interrupted migration preserve raw data; selection and unknown Home favorites retained.`)
+  console.log(`Preference integrity ${width}px: Home, exposure draft, calculator, favorites/recents and interrupted migration preserve raw data; selection and unknown Home favorites retained.`)
  }finally{await browser.close()}
 }

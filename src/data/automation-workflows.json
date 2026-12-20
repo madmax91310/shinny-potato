@@ -171,7 +171,6 @@
     "artifact": "active-etf-observation",
     "tools": [
       "Présentation ETF",
-      "Comparatif ETF",
       "Coulisses des indices"
     ],
     "collectionSteps": [
@@ -194,10 +193,8 @@
     ],
     "paths": [
       "/fiches-etf",
-      "/comparatif-etf",
       "/tweets-factsheets",
       "/classements-performances",
-      "/duels-portefeuilles",
       "/generateur-portefeuilles",
       "/bibliotheque-donnees"
     ]
@@ -210,7 +207,6 @@
     "tools": [
       "Et si tu avais investi",
       "Performance depuis",
-      "Duel",
       "Générateur"
     ],
     "collectionSteps": [
@@ -237,10 +233,8 @@
       "/calculateur-investissement",
       "/performance-depuis",
       "/il-y-a-x-ans",
-      "/duels-portefeuilles",
       "/generateur-portefeuilles",
-      "/classements-performances",
-      "/faits-marquants-marches"
+      "/classements-performances"
     ],
     "artifact": "monthly-market-observation"
   },
@@ -251,8 +245,7 @@
     "maxAgeHours": 768,
     "tools": [
       "Et si tu avais investi",
-      "Performance depuis",
-      "Duel"
+      "Performance depuis"
     ],
     "collectionSteps": [
       "Collect observations: python scripts update_bitcoin_monthly.py --output RUNNER_TEMP observation.json --apply",
@@ -274,9 +267,7 @@
       "/calculateur-investissement",
       "/performance-depuis",
       "/il-y-a-x-ans",
-      "/duels-portefeuilles",
-      "/classements-performances",
-      "/faits-marquants-marches"
+      "/classements-performances"
     ],
     "reportCoverage": "individual",
     "artifact": "active-bitcoin-observation",
@@ -293,8 +284,7 @@
     "maxAgeHours": 768,
     "tools": [
       "Et si tu avais investi",
-      "Performance depuis",
-      "Duel"
+      "Performance depuis"
     ],
     "collectionSteps": [
       "Collect official monthly workbook"
@@ -308,9 +298,7 @@
       "/calculateur-investissement",
       "/performance-depuis",
       "/il-y-a-x-ans",
-      "/duels-portefeuilles",
-      "/classements-performances",
-      "/faits-marquants-marches"
+      "/classements-performances"
     ],
     "artifact": "gold-observations"
   },
@@ -395,8 +383,6 @@
     "artifact": "lifestrategy-issuer-observation",
     "tools": [
       "Présentation ETF",
-      "Comparatif ETF",
-      "Duel",
       "Générateur",
       "DCA",
       "Actifs et exposition"
@@ -411,15 +397,11 @@
       "Validate observations: node scripts test-lifestrategy.mjs",
       "Validate observations: npm run audit:instrument-catalog",
       "Validate observations: npm run build",
-      "Validate observations: node scripts playwright-lifestrategy.mjs",
-      "Validate observations: node scripts test-duel-titanium.mjs",
       "Validate observations: node scripts test-portfolio-metallic.mjs",
       "Validate collected observations"
     ],
     "paths": [
       "/fiches-etf",
-      "/comparatif-etf",
-      "/duels-portefeuilles",
       "/generateur-portefeuilles",
       "/le-dca-de"
     ]
@@ -432,7 +414,6 @@
     "artifact": "non-bond-source-observation",
     "tools": [
       "Présentation ETF",
-      "Comparatif ETF",
       "Et si tu avais investi",
       "Il y a X ans"
     ],
@@ -450,7 +431,6 @@
     ],
     "paths": [
       "/fiches-etf",
-      "/comparatif-etf",
       "/calculateur-investissement",
       "/il-y-a-x-ans",
       "/performance-depuis",
@@ -465,8 +445,6 @@
     "artifact": "qualified-exposures-observation",
     "tools": [
       "Présentation ETF",
-      "Comparatif ETF",
-      "Duel",
       "Générateur",
       "Portefeuille / DCA"
     ],
@@ -486,8 +464,6 @@
     ],
     "paths": [
       "/fiches-etf",
-      "/comparatif-etf",
-      "/duels-portefeuilles",
       "/generateur-portefeuilles",
       "/le-dca-de"
     ]
@@ -543,7 +519,6 @@
     "artifact": "instrument-metadata-observations",
     "tools": [
       "Présentation ETF",
-      "Comparatif ETF",
       "Générateur",
       "Portefeuille / DCA"
     ],
@@ -558,7 +533,6 @@
     ],
     "paths": [
       "/fiches-etf",
-      "/comparatif-etf",
       "/generateur-portefeuilles",
       "/le-dca-de",
       "/bibliotheque-donnees"
@@ -576,7 +550,6 @@
       "Performance depuis",
       "Il y a X ans",
       "Qui a vraiment gagné ?",
-      "Duel",
       "Générateur",
       "Portefeuille / DCA",
       "Présentation ETF"
@@ -597,7 +570,6 @@
       "/performance-depuis",
       "/il-y-a-x-ans",
       "/classements-performances",
-      "/duels-portefeuilles",
       "/generateur-portefeuilles",
       "/le-dca-de",
       "/fiches-etf"
@@ -686,28 +658,6 @@
     ],
     "validationSteps": [
       "Validate collected observations"
-    ]
-  },
-  "refresh-public-portfolios.yml": {
-    "name": "Allocations de portefeuilles publics · Getquin",
-    "workflowName": "Refresh public portfolio allocations",
-    "collectionJob": "collect",
-    "maxAgeHours": 192,
-    "publishes": true,
-    "publicationBranch": "public-portfolio-data",
-    "publicationPath": "public/data/public-portfolios-feed.json",
-    "tools": [
-      "Portefeuilles publics"
-    ],
-    "paths": [
-      "/portefeuilles-publics"
-    ],
-    "collectionSteps": [
-      "Read public allocations and publish isolated feed"
-    ],
-    "validationSteps": [
-      "Test public portfolio collector",
-      "Test public portfolio feed contracts"
     ]
   }
 }

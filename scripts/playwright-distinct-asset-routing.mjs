@@ -17,11 +17,8 @@ try {
   const images=await page.evaluate(async id=>{
    const {buildSheet}=await import('/shinny-potato/src/pages/practical-sheets/lib.js')
    const {drawSheet}=await import('/shinny-potato/src/pages/practical-sheets/image.js')
-   const {DEFAULT_THEMES}=await import('/shinny-potato/src/data/etf-themes.js')
-   const {renderComparatifEtfImage}=await import('/shinny-potato/src/pages/tweet-midi/comparatifEtfImage.js')
    const canvas=document.createElement('canvas');drawSheet(canvas,buildSheet(id))
-   const comparison=await renderComparatifEtfImage(DEFAULT_THEMES.find(t=>t.id===id))
-   return [canvas.toDataURL('image/png'),comparison.toDataURL('image/png')]
+   return [canvas.toDataURL('image/png')]
   },s.id)
   for(const [i,url] of images.entries()) {assert(url.startsWith('data:image/png;base64,'));await writeFile(`${dir}/${s.id}-${i}.png`,Buffer.from(url.split(',')[1],'base64'))}
   await page.setViewportSize({width:390,height:844})
@@ -29,16 +26,6 @@ try {
   await page.screenshot({path:`${dir}/${s.id}-mobile.png`,fullPage:true})
   await page.setViewportSize({width:1440,height:1000})
  }
- await page.goto(base+'duels-portefeuilles',{waitUntil:'networkidle'})
- for(const id of ['world-cloud-robotics','world-copper-miners']) {
-  const png=await page.evaluate(async id=>{
-   const {DUELS}=await import('/shinny-potato/src/pages/portfolio-duels/data.js')
-   const {buildDuel}=await import('/shinny-potato/src/pages/portfolio-duels/lib.js')
-   const {renderDuelImage}=await import('/shinny-potato/src/pages/portfolio-duels/canvasImage.js')
-   return await renderDuelImage(buildDuel(DUELS.find(d=>d.id===id)))
-  },id)
-  await writeFile(`${dir}/${id}.png`,Buffer.from(png.split(',')[1],'base64'))
- }
  assert.deepEqual(errors,[])
- console.log('7 practical sheets, 7 comparison PNGs, 2 duel PNGs and mobile layouts verified.')
+ console.log('7 practical sheets, 7 practical PNGs and mobile layouts verified.')
 }finally{await browser?.close();server.kill()}

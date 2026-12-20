@@ -14,5 +14,5 @@ export function fieldDiagnostic({field, present, status, gap, configured, state}
 export const FIELD_TOOLS = {
   completeHoldings:['dca-profiles'], holdings:['dca-profiles','etf-sheets'], countries:['dca-profiles','etf-sheets'], sectors:['dca-profiles','etf-sheets'],
   listings:['etf-sheets','practical-sheets','investment-calculator'], pea:['etf-sheets','practical-sheets'], currencyHedge:['etf-sheets','practical-sheets'],
-  monthly:['investment-calculator','performance-rankings','portfolio-generator','portfolio-duels'],
+  monthly:['investment-calculator','performance-rankings','portfolio-generator'],
 }

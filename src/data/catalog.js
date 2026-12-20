@@ -12,8 +12,6 @@ import { REVIEWED_PERFORMANCE_META } from './instrument-performance-review.js';
 import { AUTOMATED_ETF, HISTORICAL_AUTOMATED_PERFORMANCE as AUTOMATED_PERFORMANCE, AUTOMATED_PERFORMANCE as LIVE_PERFORMANCE } from './automated-etf.js';
 import { VERIFIED_RETURNS } from './verified-returns.js';
 import { SIMULATION_PROXIES } from './simulation-proxies.js';
-import { CATALOG as DUEL_ASSETS } from './duel-assets.js';
-import { MONTHLY_MARKET_STORY_IDS } from './market-story-selection.js';
 import { ALLOCATION_CASE_DEFINITIONS } from './allocation-cases.js';
 import { INSTRUMENTS_BY_ISIN } from './instruments.js';
 import { ETF_TER_BY_ISIN } from './etf-ter.js';
@@ -32,12 +30,10 @@ import { INDEX_FACTS, CURRENT_INDEX_SNAPSHOTS } from './index-facts.js';
 import { AUTOMATED_INDICES } from './automated-indices.js';
 import { ASSETS } from './portfolio-assets.js';
 import { ETFS } from './etf-cards.js';
-import { DEFAULT_THEMES } from './etf-themes.js';
 import { SUPPORTING_EVIDENCE } from './supporting-evidence.js';
 import { OFFICIAL_AUM_OBSERVATIONS } from './instrument-aum-observations.js';
 import { TERMES } from './financial-lexicon.js';
 import { ASSETS as HISTORY, SPARSE_MONTHLY_DATA_IDS } from './market-history.js';
-import { FAMILIES } from './index-comparisons.js';
 import { SHEETS } from './index-factsheets.js';
 import { HOUSEHOLD_STATISTICS } from './household-statistics.js';
 import { INSURANCE, ARCHIVED_INSURANCE } from './insurance.js';
@@ -61,8 +57,6 @@ ASSETS.forEach((x) => {
   use(x.isin, 'Générateur de portefeuilles', '/generateur-portefeuilles');
 
 });
-DUEL_ASSETS.forEach(x => use(x.isin, 'Duels de portefeuilles', '/duels-portefeuilles'));
-DEFAULT_THEMES.forEach((t) => t.etfs.forEach((x) => use(x.isin, 'Comparatif ETF', '/comparatif-etf')));
 SHEETS.forEach((x) => use(x.isin, 'Coulisses des indices', '/tweets-factsheets'));
 ['IE00B1FZS913','IE00B2NPKV68'].forEach(isin => use(isin, 'Banque de tweets', '/banque-tweets'));
 function field(label, registry, value, evidence) {
@@ -130,7 +124,7 @@ function index(id, history) {
   if (SHEETS.some((s) => s.id === id || values.includes(s.indexFacts)) || COMPANY_INDEX_IDS.includes(id)) consumers.push({ tool: 'Coulisses des indices', path: '/tweets-factsheets' });
   if ([...ALLOCATION_CASE_DEFINITIONS, ...INDEX_DECISION_CASE_DEFINITIONS].some(x => x.left === id || x.right === id)) consumers.push({ tool: 'Banque de tweets', path: '/banque-tweets' });
   return { id, type: 'index', name: values[0].index,
-    aliases: [id, ...FAMILIES.flatMap((f) => f.indices.filter((x) => values.includes(x.indexFacts)).map((x) => x.name))], consumers,
+    aliases: [id], consumers,
     fields: [...quarterlyFields, ...(current ? [field(`Composition courante · ${current.snapshot}`, 'index-facts', current, current.metadata)] : []), ...Object.entries(history).sort(([a], [b]) => /^\d{4}/.test(a) !== /^\d{4}/.test(b) ? (/^\d{4}/.test(a) ? -1 : 1) : b.localeCompare(a)).map(([key, facts]) => field(`Photographie · ${facts.snapshot ?? facts.metadata?.asOf ?? key}`, 'index-facts', facts, { ...facts.metadata, note: `${facts.provenance} Clé : ${key}` })), ...Object.entries(INDEX_RETURNS[id] ?? {}).map(([date, series]) => field(`Rendements d’indice · ${date}`, 'index-returns', series, series.metadata))] };
 }
 export const DATA_CATALOG = Object.freeze([
@@ -184,7 +178,7 @@ export const DATA_CATALOG = Object.freeze([
     consumers: [],
     fields: Object.entries(history).map(([date, series]) => field(`Rendements · ${date}`, 'index-returns', series, series.metadata)),
   })),
-  ...Object.entries(HISTORY).map(([id, value]) => ({ id: `history:${id}`, type: 'series', name: value.name ?? value.label ?? id, aliases: [id], consumers: [{ tool: 'Calculateur', path: '/calculateur-investissement' }, { tool: 'Performance depuis', path: '/performance-depuis' }, ...(value.valuationBasis === 'fund-nav-total-return' && value.points?.length ? [{ tool: 'Qui a vraiment gagné', path: '/classements-performances' }] : []), ...(!SPARSE_MONTHLY_DATA_IDS.has(id) && (value.priceMethod !== 'adjusted' || value.anniversaryPoints) && value.priceUnit !== 'points' ? [{ tool: 'Il y a X ans', path: '/il-y-a-x-ans' }] : []), ...(MONTHLY_MARKET_STORY_IDS.includes(id) ? [{ tool: 'Faits marquants', path: '/faits-marquants-marches' }] : [])], fields: [field('Série historique', 'market-history', value, { ...SUPPORTING_EVIDENCE[`history:${id}`], scope: id, currency: value.currency })] })),
+  ...Object.entries(HISTORY).map(([id, value]) => ({ id: `history:${id}`, type: 'series', name: value.name ?? value.label ?? id, aliases: [id], consumers: [{ tool: 'Calculateur', path: '/calculateur-investissement' }, { tool: 'Performance depuis', path: '/performance-depuis' }, ...(value.valuationBasis === 'fund-nav-total-return' && value.points?.length ? [{ tool: 'Qui a vraiment gagné', path: '/classements-performances' }] : []), ...(!SPARSE_MONTHLY_DATA_IDS.has(id) && (value.priceMethod !== 'adjusted' || value.anniversaryPoints) && value.priceUnit !== 'points' ? [{ tool: 'Il y a X ans', path: '/il-y-a-x-ans' }] : [])], fields: [field('Série historique', 'market-history', value, { ...SUPPORTING_EVIDENCE[`history:${id}`], scope: id, currency: value.currency })] })),
   ...Object.entries(BROKER_TARIFFS).map(([id, observation]) => ({
     id: `broker:${id}`, type: 'broker', name: {bourso:'BoursoBank · Découverte',fortuneo:'Fortuneo · Starter',xtb:'XTB',saxo:'Saxo · Classic',caidf:'Crédit Agricole Île-de-France',ibkr:'Interactive Brokers · France',tr:'Trade Republic',bd:'Bourse Direct'}[id], aliases: [id, 'courtage', 'tarifs'],
     consumers: [{tool: 'Comparateur de courtiers', path: '/comparatif-courtiers'}],

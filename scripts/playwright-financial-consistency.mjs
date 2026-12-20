@@ -7,7 +7,6 @@ import { derive, fmtEUR, buildTweetText } from '../src/pages/investment-calculat
 import { computeComparison, buildComparisonTweet } from '../src/pages/investment-calculator/comparison.js'
 import { ASSETS as portfolioAssets } from '../src/data/portfolio-assets.js'
 import { computeYearlyPerf, formatPerformance, performanceYears } from '../src/pages/portfolio-generator/performance.js'
-import { buildCustomDuel, buildTweet as buildDuelTweet } from '../src/pages/portfolio-duels/lib.js'
 const base=process.env.FINANCE_PUBLIC_BASE??staticBase,out=process.env.FINANCE_BROWSER_OUTPUT??'test-artifacts/financial-consistency'
 await mkdir(out,{recursive:true})
 const proof=[]
@@ -98,19 +97,6 @@ for(const width of [1440,390]){
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),generatorText)
   await page.waitForFunction(n=>window.__paint.some(t=>t.endsWith(n)),number)
   await download(page.getByRole('link',{name:'⬇️ Télécharger l’image PNG',exact:true}),`weighted-generator-${width}.png`)
-  assert((await page.evaluate(()=>window.__paint)).some(t=>t.endsWith(number)))
-  await page.goto(base+'duels-portefeuilles?asset=euro-ultrashort-ishares');await part('Réglages')
-  for(let i=1;i<lines.length;i++)await page.getByRole('button',{name:'Ajouter un actif à A',exact:true}).click()
-  for(const [i,row] of lines.entries()){
-   await choose(page.getByRole('group',{name:`Actif ${i+1} du portefeuille A`,exact:true}),row.id)
-   await page.getByRole('spinbutton',{name:`Poids actif ${i+1} du portefeuille A`,exact:true}).fill(String(row.pct))
-  }
-  await part('Aperçu')
-  const expectedDuel=buildCustomDuel({left:lines,right:[{id:'msci_world_ishares',pct:100}]})
-  assert.equal(await page.locator('#pd-tweet').inputValue(),buildDuelTweet(expectedDuel))
-  await page.getByRole('button',{name:'📋 Copier le texte',exact:true}).click()
-  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),buildDuelTweet(expectedDuel))
-  await download(page.getByRole('button',{name:'🖼️ Télécharger l’image PNG',exact:true}),`weighted-duel-${width}.png`)
   assert((await page.evaluate(()=>window.__paint)).some(t=>t.endsWith(number)))
   assert.deepEqual(errors,[])
   proof.push({width,base,start:d.startYm,end:d.endYm,final:d.result.finalValue,comparison:comparison.sides.map(s=>({mode:s.mode,final:s.result.finalValue,override:s.override})),weighted:{year,return:perf[year],display:number},pngPreviewMatches:true,errors})

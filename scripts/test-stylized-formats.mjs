@@ -3,7 +3,6 @@ import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { ASSET_ORDER } from '../src/data/market-history.js'
-import { DEFAULT_THEMES } from '../src/data/etf-themes.js'
 import { performanceLayout, cumulativePerformance } from '../src/pages/tweet-midi/performanceImage.js'
 import { getComparisonPerformance } from '../src/pages/tweet-midi/comparisonPerformance.js'
 import performanceEngine from '../src/pages/tweet-midi/engines/performance.js'
@@ -41,13 +40,9 @@ try {
   const page = await browser.newPage(); await page.goto(base)
   page.on('console', message => { if (message.text().startsWith('Checked exports:')) console.log(message.text()) })
   const result = await page.evaluate(async () => {
-    const { DEFAULT_THEMES } = await import('/shinny-potato/src/data/etf-themes.js')
-    const { getInstrumentPeaStatus } = await import('/shinny-potato/src/data/instruments.js')
     const { MARKET_ASSETS } = await import('/shinny-potato/src/pages/tweet-midi/data/performanceHistory.js')
     const ASSET_ORDER=MARKET_ASSETS.map(a=>a.id)
     const { getAnnualReturnStartYears, getAnnualReturns } = await import('/shinny-potato/src/pages/tweet-midi/data/performanceHistory.js')
-    const { getComparisonComposition, compositionEvidenceLabel } = await import('/shinny-potato/src/pages/etf-tweets/lib/comparisonComposition.js')
-    const { renderComparatifEtfImage, getComparisonPaperCards } = await import('/shinny-potato/src/pages/tweet-midi/comparatifEtfImage.js')
     const { renderPerformanceImage, cumulativePerformance } = await import('/shinny-potato/src/pages/tweet-midi/performanceImage.js')
     const original = CanvasRenderingContext2D.prototype.fillText
     let boxes = [], labels = [], current
@@ -73,22 +68,6 @@ try {
       return labels
     }
     try {
-      for (const theme of DEFAULT_THEMES) {
-        const words = await check(`compare-${theme.id}`, () => renderComparatifEtfImage(theme), ['ia-robotique', 'sante', 'ressources-naturelles', 'materials-classic-advanced', 'industrie-infrastructures', 'sp500-equal-weight', 'monde', 'usa', 'etc-metaux', 'semiconducteurs-tech', 'quantique', 'emergents-pea', 'world-pea', 'monetaire-obligations-courtes', 'world-meme-indice-pea', 'sp500-meme-indice-pea'].includes(theme.id))
-        const all=words.join(' ').replace(/\s+/g,'')
-        const cards=getComparisonPaperCards(theme)
-        for (const [i,fund] of theme.etfs.entries()) {
-          if (!all.includes(cards[i].name.replace(/\s+/g,'')) || !words.includes(`${fund.frais.replace(/\s*%$/, '')} %`)) throw new Error('Lost fund fact')
-          const status=getInstrumentPeaStatus(fund.isin)
-          if(cards[i].badge!==(status===null?null:status?'PEA':'CTO'))throw new Error('Incorrect qualified PEA badge')
-          if(cards[i].badge&&!words.includes(cards[i].badge))throw new Error('Missing envelope')
-        }
-        for (const fund of theme.etfs) {
-          const composition = getComparisonComposition(fund.isin, 'countries')
-          if (composition.classification && !all.includes(compositionEvidenceLabel(composition).replace(/\s+/g,''))) throw new Error(`Missing dated DWS classification: ${fund.isin}`)
-        }
-        if(words.some(word=>/Historique annuel non disponible|PERFORMANCES ANNUELLES/.test(word)))throw new Error('Unapproved history panel')
-      }
       for (const id of ASSET_ORDER) {
         const years = getAnnualReturnStartYears(id), year = years[0]
         if (!years.length) {
@@ -160,5 +139,5 @@ try {
     await writeFile(`test-artifacts/stylized-formats/${sample.name}.png`, Buffer.from(sample.png.split(',')[1], 'base64'))
     await writeFile(`test-artifacts/stylized-formats/${sample.name}.txt`, sample.labels.join('\n'))
   }
-  console.log(`${DEFAULT_THEMES.length} comparatifs et ${ASSET_ORDER.length} actifs : visuels explicites, chiffres inchangés, devises, références, signature, aucun chevauchement.`)
+  console.log(`${ASSET_ORDER.length} actifs : visuels explicites, chiffres inchangés, devises, références, signature, aucun chevauchement.`)
 } finally { await browser?.close(); server.kill('SIGTERM') }

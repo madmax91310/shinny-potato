@@ -64,10 +64,6 @@ try {
  await page.locator('.es-details summary').click()
  assert.match(await page.locator('.es-details').innerText(),/Part · revenus réinvestis · EUR · conversion BCE/)
  await download(page.getByRole('button',{name:'Télécharger l’image',exact:true}))
- await go('comparatif-etf?subject=usa')
- const euro=page.getByRole('button',{name:'Euros (EUR)',exact:true})
- await euro.click()
- assert.match(await page.locator('.tool-preview').innerText(),/Performances annuelles en euros/)
  await go('calculateur-investissement?asset=apple')
  await choose(page.getByRole('group',{name:'Devise de l’investissement',exact:true}),'EUR')
  await page.locator('.ic-hero-number').waitFor()
@@ -85,15 +81,6 @@ try {
  await page.screenshot({path:'/tmp/currency-calculator.png',fullPage:true})
  await go('classements-performances')
  await page.locator('main').waitFor()
- await go('duels-portefeuilles?asset=equity-rolls-royce')
- assert.match(await page.locator('#pd-tweet').inputValue(),/Rolls-Royce/)
- assert.doesNotMatch(await page.locator('#pd-tweet').inputValue(),/NaN|undefined/)
- await go('tweet-midi')
- await page.getByRole('button',{name:'Comparatif ETF',exact:true}).click()
- await choose(page.getByLabel(/Sujet/),'usa')
- await page.getByRole('button',{name:'🔄 Générer',exact:true}).click()
- await page.getByRole('button',{name:'Euros (EUR)',exact:true}).click()
- assert.match(await page.locator('.tool-preview').innerText(),/Performances annuelles en euros/)
  assert.deepEqual(errors,[])
  await page.setViewportSize({width:320,height:844})
  for(const route of ['tweets-factsheets','fiches-etf','calculateur-investissement']){
@@ -101,5 +88,5 @@ try {
   assert.equal(await page.locator('select').count(),0,`${route}: use existing selection buttons`)
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${route}: mobile overflow`)
  }
- console.log('Browser: EUR ACWI, explicit net/gross, ETF/comparison EUR, calculator EUR, compiled duel and three PNG downloads passed.')
+ console.log('Browser: EUR ACWI, explicit net/gross, calculator EUR and three PNG downloads passed.')
 } finally {await browser?.close();server.kill()}

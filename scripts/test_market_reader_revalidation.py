@@ -133,23 +133,6 @@ class ReaderRevalidation(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'Protected publication workflow'):
                     operation(self.base,end)
 
-    def test_actual_public_portfolio_proof_step_can_be_added_or_removed(self):
-        fixture = json.loads((ROOT/'scripts/fixtures/public-portfolio-artifact-recording-race-20261116.json').read_text())
-        initial = self.base
-        for before, after in [('before', 'after'), ('after', 'before')]:
-            self.git('reset', '--hard', initial)
-            base = self.commit({reader.DEPLOY_WORKFLOW: fixture[before]})
-            end = self.commit({reader.DEPLOY_WORKFLOW: fixture[after]})
-            for kind, operation in [('market', reader.check), ('etf', reader.check_etf)]:
-                allowed = set(shared.ALLOWED[kind])
-                with self.assertRaises(ValueError):
-                    shared.check(kind, base, end)
-                proof = operation(base, end)
-                self.assertEqual(proof['qualifiedPublicationReaders'], [reader.DEPLOY_WORKFLOW])
-                self.assertTrue(proof['financialRevalidationRequired'])
-                self.assertFalse(proof['sourceControlsRenewedByThisAdapter'])
-                self.assertEqual(shared.ALLOWED[kind], allowed)
-
     def test_public_portfolio_proof_is_not_a_general_workflow_exemption(self):
         fixture = json.loads((ROOT/'scripts/fixtures/public-portfolio-artifact-recording-race-20261116.json').read_text())
         base = self.commit({reader.DEPLOY_WORKFLOW: fixture['after']})
@@ -164,15 +147,6 @@ class ReaderRevalidation(unittest.TestCase):
             for operation in [reader.check, reader.check_etf]:
                 with self.assertRaisesRegex(ValueError, 'Protected publication workflow'):
                     operation(base, end)
-
-    def test_public_proof_step_stays_guarded_if_acquisition_reads_workflow(self):
-        fixture = json.loads((ROOT/'scripts/fixtures/public-portfolio-artifact-recording-race-20261116.json').read_text())
-        for entry, operation in [(reader.BASELINE, reader.check), (reader.ETF_BASELINE, reader.check_etf)]:
-            base = self.commit({reader.DEPLOY_WORKFLOW: fixture['after'],
-                                entry: "import '../.github/workflows/deploy-pages.yml';\n"})
-            end = self.commit({reader.DEPLOY_WORKFLOW: fixture['before']})
-            with self.assertRaisesRegex(ValueError, 'acquisition dependency'):
-                operation(base, end)
 
     def test_new_budget_reader_is_rejected_if_acquisition_imports_it(self):
         path='src/pages/budget-profiles/editorial-profiles-2026-11-15.json'
@@ -318,7 +292,7 @@ class ReaderRevalidation(unittest.TestCase):
 
     def test_new_publication_reads_cannot_skip_consumer_validation(self):
         text=(ROOT/'scripts/validate-market-publication.sh').read_text()
-        for command in ['test-index-comparison-copy.mjs','test-asset-selection.mjs','npm run build','audit:data-provenance','git diff --exit-code HEAD']:
+        for command in ['test-asset-selection.mjs','npm run build','audit:data-provenance','git diff --exit-code HEAD']:
             self.assertIn(command,text)
 
     def test_unresolved_dynamic_baseline_fails_closed(self):

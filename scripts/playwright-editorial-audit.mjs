@@ -13,7 +13,7 @@ try {
   for(const [route,selector] of [
    ['/le-dca-de?mode=dca','#dca-draft'],['/tweets-factsheets','#factsheet-draft'],
    ['/classements-performances','textarea[aria-label="Texte à publier"]'],
-   ['/portefeuilles-investisseurs','#ip-draft'],['/comparatif-etf','pre'],
+   ['/portefeuilles-investisseurs','#ip-draft'],
    ['/generateur-portefeuilles','.pg-tweet-body'],['/calculateur-investissement',null],
   ]) {
    await page.goto(base+route,{waitUntil:'networkidle'})

@@ -14,7 +14,7 @@ import {getInstrumentAnnualPerformance} from '../src/data/instrument-returns.js'
 import {getInstrumentComparatorReturns} from '../src/data/instrument-comparator-returns.js'
 import {ASSETS as PORTFOLIO_ASSETS} from '../src/data/portfolio-assets.js'
 import {buildManualPortfolio,renderTweetText,generatePortfolio} from '../src/pages/portfolio-generator/engine.js'
-import {CATALOG,buildCustomDuel,buildTweet as buildDuelTweet} from '../src/pages/portfolio-duels/lib.js'
+import { CATALOG } from '../src/data/duel-assets.js'
 import FX from '../src/data/monthly-fx.json' with {type:'json'}
 
 const id='etfLU2196470426Nav',a=ASSETS[id],start='2024-12',end='2025-12'
@@ -74,14 +74,6 @@ const portfolio=buildManualPortfolio([{id:manualId,pct:100}],'generaliste',[])
 assert.deepEqual(portfolio.perf,manual.calendarReturns)
 assert.match(renderTweetText(portfolio),/2021.*2025/)
 assert(!/NaN|undefined/.test(renderTweetText(portfolio)))
-const euro=CATALOG.find(row=>row.isin==='FR0007054358')
-assert(euro)
-const duel=buildCustomDuel({left:[{id:manualId,pct:100}],right:[{id:euro.id,pct:100}]})
-assert.deepEqual(duel.years,[2021,2022,2023,2024,2025])
-assert.deepEqual(duel.a.annual,manual.calendarReturns,'EUR route cannot receive a second JPY conversion')
-const final=Object.values(expectedYears).reduce((capital,pct)=>capital*(1+pct/100),10000)
-assert(Math.abs(duel.a.final-final)<1e-7)
-assert(!/NaN|undefined/.test(buildDuelTweet(duel)))
 assert.equal(qualifyManualCurrencyCalendar({...native,isin:'LU0000000000'}),null)
 assert.equal(qualifyManualCurrencyCalendar({...native,currency:'USD'}),null)
 assert.equal(qualifyManualCurrencyCalendar({...native,basis:'market-price'}),null)

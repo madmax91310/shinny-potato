@@ -9,7 +9,7 @@ import { getAnnualReturns, MARKET_ASSETS, ANNIVERSAIRE_ELIGIBLE_ASSETS } from '.
 // The parent calculator audit runs active proof checks in its own process.
 // Do not compare live observations to its deliberately archived consumer graph.
 if (process.env.MONTHLY_ARCHIVE_AUDIT !== '1') await import('./audit-automated-monthly.mjs');
-import { HISTORY_FACTS } from '../src/data/history-statistics.js';
+import { HISTORY_STATISTICS } from '../src/data/history-statistics.js';
 const capture = JSON.parse(readFileSync(new URL('./source-snapshots/monthly-history-additions-2026-10-03.json', import.meta.url)));
 const localDate = (t, timeZone) => new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t * 1000));
 assert.deepEqual(Object.keys(capture.records).sort(), Object.keys(MONTHLY_HISTORY_ADDITIONS).sort());
@@ -56,6 +56,6 @@ for (const [id, asset] of Object.entries(MONTHLY_HISTORY_ADDITIONS)) {
     assert(tweet.includes(monthlyHistoryMethod(ASSETS[id])));
   }
   assert.equal(getAnnualReturns(id, 2020).length, Number(ASSETS[id].points.at(-1).date.slice(0, 4)) - 2020);
-  assert.equal(HISTORY_FACTS.filter(f => f.id.endsWith(`-${id}`)).length, 2);
+  assert(Number.isFinite(HISTORY_STATISTICS[id].dca) && Number.isFinite(HISTORY_STATISTICS[id].lump));
 }
 console.log('18 séries : 2 436 observations, recoupement quotidien/mensuel, DCA, vidéo, Tweet Midi et faits historiques contrôlés.');

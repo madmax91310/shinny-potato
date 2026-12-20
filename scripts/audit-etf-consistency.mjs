@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 // Audit croisé ISIN/TER entre les 3 bibliothèques ETF de l'app : Fiches ETF, Générateur de tweets
-// ETF (qui alimente le format Comparatif ETF de Tweet Midi — zéro donnée dupliquée, cf.
-// tweet-midi/data/comparatifEtf.js) et Comparateur d'indices. Committé le 14/09/2026 (audit
-// "outils", documenté comme "à committer" dans scripts/README.md) — reproduit la méthode d'un
+// ETF et registres de contrôle des indices.
 // audit ad hoc du 13/09/2026 qui avait trouvé et corrigé une vraie erreur de TER (Quality Factor,
 // 0,30% publié à tort au lieu de 0,25%, détectée par exactement cette comparaison).
 //

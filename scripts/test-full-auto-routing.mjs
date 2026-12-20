@@ -4,7 +4,7 @@ import {ASSETS as HISTORY} from '../src/data/market-history.js'
 import {ASSETS as PORTFOLIO} from '../src/data/portfolio-assets.js'
 import LINKS from '../src/data/equity-history-links.json' with {type:'json'}
 import MONTHLY from '../src/data/monthly-duel-returns.json' with {type:'json'}
-import {CATALOG,buildCustomDuel} from '../src/pages/portfolio-duels/lib.js'
+import { CATALOG } from '../src/data/duel-assets.js'
 import {buildManualPortfolio} from '../src/pages/portfolio-generator/engine.js'
 import {isQualifiedAnnualPortfolioFund} from '../src/data/annual-portfolio-funds.js'
 import {latestCommonYears} from '../src/data/annual-window.js'
@@ -32,15 +32,13 @@ for(const asset of PORTFOLIO.filter(a=>a.id.startsWith('equity-')||a.id.startsWi
  const duelAsset=CATALOG.find(a=>a.isin===asset.isin)
  assert(duelAsset,`${asset.id}: duel destination`)
  const manual=buildManualPortfolio([{id:asset.id,pct:100}],'generaliste',[])
- const duel=buildCustomDuel({left:[{id:'msci_world_ishares',pct:100}],right:[{id:duelAsset.id,pct:100}]})
- for(const year of duel.years)assert(Math.abs(manual.perf[year]-duel.b.annual[year])<1e-9,`${asset.id}/${year}: shared EUR returns`)
  if(asset.id.startsWith('manual-')) {
   if(asset.annualManual) {
    assert(isQualifiedAnnualPortfolioFund(asset),`${asset.id}: exact official annual NAV contract`)
    assert.notEqual(asset.automatedManual,true,`${asset.id}: annual consumer is not admitted through market prices`)
    assert(isQualifiedAnnualPortfolioFund(duelAsset),`${asset.id}: Duel retains the exact same qualified annual NAV`)
    assert.equal(duelAsset.currency,asset.returnCurrency,`${asset.id}: annual NAV currency remains explicit`)
-   for(const year of duel.years){
+   for(const year of Object.keys(manual.perf).map(Number)){
     const expected=convertCalendarReturn(asset.calendarReturns[year],year,asset.returnCurrency,'EUR')
     assert(Math.abs(manual.perf[year]-expected)<1e-9,`${asset.id}/${year}: annual NAV, not the separate quote, feeds the calculation`)
    }
@@ -83,5 +81,5 @@ assert.equal(fieldState(completeHoldingsEvidence(retained,{status:'failed',check
 assert.equal(completeHoldingsEvidence({...retained,checkedAt:'2026-10-15'},failed).checkedAt,'2026-10-15')
 const workflow=readFileSync('.github/workflows/validate-record-market-monthly.yml','utf8')
 assert(workflow.includes('export-equity-candidates.mjs')&&workflow.includes('build-equity-history-links.mjs'))
-console.log(`${count} manual choices: exact identities, common EUR results in duels/generator, automatic qualification and deferred-data parity verified.`)
+console.log(`${count} manual choices: exact identities, annual EUR conversions, automatic qualification and deferred-data parity verified.`)
 

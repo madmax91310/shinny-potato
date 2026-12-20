@@ -58,7 +58,7 @@ function consumerRows(isin,period) {
  const available=Number.isFinite(map(annual)[year]);let sheetValue=null,comparisonValue=null
  if(sheet&&available){sheetValue=map(getAnnualPerformance({...sheet,performanceCurrency:'EUR'}))[year];comparisonValue=getComparisonPerformance(isin,[year],'EUR')?.rows?.find(r=>r.year===year)?.pct}
  add('Présentation ETF','calendrier annuel de part',Number.isFinite(sheetValue),{value:sheetValue,currency:'EUR',incomePolicy:facts.incomePolicy})
- add('Comparatif ETF','calendrier annuel de part',Number.isFinite(comparisonValue),{value:comparisonValue,currency:'EUR'})
+ add('Contrôle des rendements ETF','calendrier annuel de part',Number.isFinite(comparisonValue),{value:comparisonValue,currency:'EUR'})
  if(Number.isFinite(sheetValue)&&Number.isFinite(comparisonValue))assert(near(sheetValue,comparisonValue,1e-8),isin+' presentation/comparison')
  if(!assets.length){add('Performance depuis','mensuel',false,{reason:'Pas de série mensuelle identifiée dans ce canal ; ne pas en inventer depuis le calendrier annuel'});add('Calculateur','mensuel',false,{reason:'Pas de série mensuelle identifiée dans ce canal'})}
  for(const [id,a]of assets){
@@ -70,7 +70,7 @@ function consumerRows(isin,period) {
  if(!assets.length)add('Il y a X ans','niveau',false,{reason:'Aucun canal brut/NAV identifié'})
  const g=p?assetReturn(p,year):null,d=duel?euroReturn(duel,year):null
  add('Générateur',p?.id??'aucun',Number.isFinite(g),{value:g,currency:'EUR',admissionScope:'Catalogue existant ; aucune admission automatique ajoutée',source:p?.calendarSource??null})
- add('Duels',duel?.id??'aucun',Number.isFinite(d),{value:d,currency:'EUR'})
+ add('Calendrier annuel EUR',duel?.id??'aucun',Number.isFinite(d),{value:d,currency:'EUR'})
  if(Number.isFinite(g)&&Number.isFinite(d))assert(near(g,d,1e-8),isin+' generator/duel')
  return rows
 }

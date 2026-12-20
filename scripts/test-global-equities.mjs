@@ -13,7 +13,6 @@ import { references } from '../src/pages/dca-profiles/engine.js'
 import { catalogCoverage, sharedPositions } from '../src/pages/dca-profiles/verification.js'
 import { RANKING_ASSETS, CATEGORIES } from '../src/pages/performance-rankings/data.js'
 import { convertAsset } from '../src/pages/performance-rankings/series.js'
-import { buildCustomDuel } from '../src/pages/portfolio-duels/lib.js'
 import { buildManualPortfolio, renderTweetText } from '../src/pages/portfolio-generator/engine.js'
 import { isStock } from '../src/lib/is-stock.js'
 import { fxRate } from '../src/lib/fx-rate.js'
@@ -74,11 +73,9 @@ for (const identity of GLOBAL) {
   const admitted=Object.keys(calendar).map(Number).some(y=>[y-2,y-1,y].every(year=>Number.isFinite(calendar[year])))
   assert.equal(PORTFOLIO_EQUITIES.some(a=>a.isin===isin),admitted,`${id}: three full consecutive years required for manual portfolios`)
   if(!admitted)continue
-  const duel=buildCustomDuel({left:[{id:'msci_world_ishares',pct:100}],right:[{id:`equity-${id}`,pct:100}]})
   const manual=buildManualPortfolio([{id:`equity-${id}`,pct:100}],'generaliste',[])
   assert(PORTFOLIO_EQUITIES.some(a=>a.isin===isin))
   assert.doesNotMatch(renderTweetText(manual),/undefined|NaN/)
-  for (const year of duel.years) assert(Math.abs(duel.b.annual[year]-manual.perf[year])<1e-9)
 }
 const stock=GLOBAL.find(a=>a.id==='csco'), r=references.csco
 const overlap=sharedPositions([{asset:'world',isin:references.world.isin,label:'World',weight:80},{asset:'csco',isin:stock.isin,label:'Cisco',weight:20}], references,new Date(),{world:COMPLETE[references.world.isin]})

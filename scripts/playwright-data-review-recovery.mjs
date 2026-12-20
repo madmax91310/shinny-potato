@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
-import {getPublicationText} from '../src/pages/tweet-midi/formats/comparatif/model.js'
 import {buildTweet as buildBrokerPost} from '../src/pages/broker-comparator/data.js'
 import {choose}from './card-selection.mjs'
 const out='test-artifacts/data-review-recovery';fs.mkdirSync(out,{recursive:true})
@@ -93,18 +92,6 @@ try{
  }
  const sectors=JSON.parse(fs.readFileSync('src/data/automated-etf.json'))['IE00B5BMR087'].sectors
  assert.equal(sectors.basis??'fund','fund')
- const comparison=getPublicationText('sp500-equal-weight')
- const weight=Math.max(...sectors.rows.map(r=>r.weightPct)).toLocaleString('fr-FR',{maximumFractionDigits:2})
- const sectorDate=sectors.asOf.split('-').reverse().join('/')
- assert(comparison.includes(weight)&&comparison.includes(sectorDate))
- for(const width of [1280,390]){
-  await page.setViewportSize({width,height:900})
-  await page.goto(base+'/comparatif-etf?subject=sp500-equal-weight',{waitUntil:'networkidle'})
-  await page.waitForFunction(({weight,date})=>{const text=document.querySelector('.tool-preview')?.innerText;return text?.includes(weight)&&text.includes(date)},{weight,date:sectorDate})
-  const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Télécharger l’image PNG',exact:true}).click()
-  await(await pending).saveAs(`${out}/sp500-sectors-${width}.png`);pngCount++
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
- }
  await page.setViewportSize({width:1280,height:900})
  await page.goto(base+'/calculateur-investissement?asset=etfGB00B15KXQ89',{waitUntil:'networkidle'})
  const editor=page.getByRole('button',{name:'Éditeur',exact:true});if(await editor.isVisible())await editor.click()

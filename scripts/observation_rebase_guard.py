@@ -91,7 +91,6 @@ MARKET_READER_ONLY_CHANGES = {
     # Rebase still rebuilds projections and reruns the full financial controls.
     'public/data/investors/ackman.json',
     'public/data/investors/review-metadata.json',
-    'src/pages/hey-grok/App.css',
 }
 # The ETF acquisition chain and its baseline do not read these exact producer
 # outputs (SCPI race40834040536; publication race40849049401).

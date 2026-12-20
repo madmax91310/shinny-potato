@@ -12,7 +12,7 @@ try {
  const page=await browser.newPage({viewport:{width:390,height:844}})
  const errors=[];page.on('pageerror', e=>errors.push(e.message))
  await mkdir('test-artifacts/studio',{recursive:true})
- for(const route of ['fiches-etf','generateur-portefeuilles','duels-portefeuilles','portefeuilles-investisseurs','france-100-menages','calculateur-investissement','tweets-factsheets','comparatif-courtiers']) {
+ for(const route of ['fiches-etf','generateur-portefeuilles','portefeuilles-investisseurs','france-100-menages','calculateur-investissement','tweets-factsheets','comparatif-courtiers']) {
   await page.goto(`${base}/${route}`,{waitUntil:'networkidle'})
   await page.getByRole('button',{name:'Aperçu',exact:true}).click()
   await page.getByRole('tab',{name:'Image',exact:true}).click()
@@ -45,7 +45,7 @@ try {
   await page.getByRole('tab',{name:'Texte',exact:true}).click()
   assert(await page.getByRole('tabpanel',{name:'Texte',exact:true}).isVisible())
  }
- for (const format of ['Fiche lexique','Comparatif ETF','Il y a X ans','Performance depuis',"Pouvoir d'achat"]) {
+ for (const format of ['Fiche lexique','Il y a X ans','Performance depuis',"Pouvoir d'achat"]) {
   await page.goto(`${base}/tweet-midi`,{waitUntil:'networkidle'})
   await page.getByRole('button',{name:format,exact:true}).click()
   await page.getByRole('button',{name:/Générer/,exact:false}).click()

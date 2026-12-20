@@ -111,15 +111,6 @@ try {
   CALENDAR_FX_YEARS[2026].asOf = '2026-12-30';
   assert.equal(euroReturn(world, 2026), null, 'A recent December fixing cannot certify the annual conversion');
   CALENDAR_FX_YEARS[2026].asOf = '2026-12-31';
-  const { buildCustomDuel, buildTweet } = await import('../src/pages/portfolio-duels/lib.js');
-  const complement = CATALOG.find(item => item.id === 'msci_em');
-  const savedCalendar = complement.calendarReturns;
-  complement.calendarReturns = {...world.calendarReturns};
-  let duel;
-  try { duel = buildCustomDuel({ left: [{ id: world.id, pct: 80 }, {id:complement.id,pct:20}], right: [{ id: world.id, pct: 80 }, {id:complement.id,pct:20}] }); }
-  finally { complement.calendarReturns = savedCalendar; }
-  assert.deepEqual(duel.years, [2021, 2022, 2023, 2024, 2025, 2026]);
-  assert.match(buildTweet(duel), /début 2021.*fin 2026/);
   console.log('Annual rollover: aligned returns, geometric results, ETF labels, common periods, missing FX and immutable archives verified.');
 } finally {
   if (oldFx2026) CALENDAR_FX_YEARS[2026] = oldFx2026;
@@ -155,9 +146,7 @@ try {
   const usa = DEFAULT_THEMES.find(theme => theme.id === 'usa');
   const theme = { ...usa, etfs: usa.etfs.filter(etf => etf.isin === reviewedIsin) };
   const { buildTweetText } = await import('../src/pages/etf-tweets/lib/tweetFormat.js');
-  const { getComparisonPaperCards } = await import('../src/pages/tweet-midi/comparatifEtfImage.js');
   assert.match(buildTweetText(theme), /2026 : \+12,34 %/);
-  assert(getComparisonPaperCards(theme)[0].sections.some(section => section.rows.some(row => row.label === '2026' && row.value === '+12,34 %')));
 
   const { FAMILIES } = await import('../src/data/index-comparisons.js');
   const { getIndexComparisonPairs } = await import('../src/data/index-comparison-pairs.js');
@@ -168,10 +157,7 @@ try {
     const previous = AUTOMATED_INDICES[id].returns;
     AUTOMATED_INDICES[id].returns = { ...previous, asOf: '2026-12-31', values: [[2026, 12.34], ...previous.values.filter(([year]) => year < 2026)] };
   }
-  const { buildTweetText: buildIndexText } = await import('../src/pages/index-comparator/lib.js');
-  const { getIndexPaperCards } = await import('../src/pages/index-comparator/imageExport.js');
-  assert.match(buildIndexText(europe), /2026 : \+12,34 %/);
-  assert(getIndexPaperCards(europe).every(card => card.sections.some(section => section.rows.some(row => row.label.startsWith('2026') && row.value === '+12,34 %'))));
+  for (const row of getIndexComparisonPerformance(europe)) assert.equal(row.calendarReturns[2026], 12.34);
 } finally {
   globalThis.Date = NativeDate;
   AUTOMATED_PERFORMANCE[reviewedIsin] = reviewedDisplay;

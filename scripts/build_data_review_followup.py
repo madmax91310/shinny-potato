@@ -113,7 +113,7 @@ def main():
         add('incident révélé par la CI',proof['isin']+':sectors-primary','répartition sectorielle primaire invalide : douze zéros',
             'secteurs du 22/10 qualifiés depuis les positions intégrales ; panne primaire conservée',
             '504/504 positions et compteur officiel à même date ; somme 99.99996 %, avec liquidités et dérivés signés. Contrôle de couverture et arrondis à cinq décimales ; aucune renormalisation.',
-            'preuves/sector-fallback/qualification.json ; network-executions.json',proof['isin'],'sectors','/comparatif-etf | /le-dca-de',action='Conserver le signal de la table primaire invalide, même lorsque la voie intégrale qualifiée rend la donnée utilisable.')
+            'preuves/sector-fallback/qualification.json ; network-executions.json',proof['isin'],'sectors','/le-dca-de',action='Conserver le signal de la table primaire invalide, même lorsque la voie intégrale qualifiée rend la donnée utilisable.')
     add('validation CI','projections-dca','catalogue de test antérieur au snapshot compilé','projections DCA exactes du build transférées aux jobs navigateur',
         'Le contrôle strict des dates HSBC a révélé une projection source non transférée, sans erreur du site compilé. Nouveau transport validated-dca-projections ; aucune assertion de date assouplie.',
         'preuves/ci-browser-projection-mismatch.log.gz ; .github/workflows/deploy-pages.yml',field='artefacts de validation',action='Vérifier le nouveau run de CI de la tête finale de la PR.')
