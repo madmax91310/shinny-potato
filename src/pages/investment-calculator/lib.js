@@ -152,9 +152,12 @@ export function buildTweetText(state, d) {
       v < r.invested[i] * 0.95 && money(v) !== money(r.invested[i]) &&
       (low < 0 || v / r.invested[i] < series[low] / r.invested[low]) ? i : low, -1) : -1
   const deposit = `Un seul versement de ${amount} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
-  const payments = !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
+  const payments = count === 1 && startYm === endYm
+    ? `Avec ${amount} par mois, cela fait 1 versement${average ? ' au cours moyen du mois' : ' en fin de mois'} en ${start}.`
+    : !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
     : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} pour un total de ${total}.`
   const loss = gain < 0 && final !== total
+  const balance = balanceText(r, currency)
   const gap = difference(r.finalValue, r.totalInvested, currency)
   const endLabel = (average ? 'En ' : 'Fin ') + end
   const when = (average ? 'en ' : 'fin ') + end
@@ -175,7 +178,8 @@ export function buildTweetText(state, d) {
       lines.push(`${endLabel}, vous auriez eu ${final} sur ${name}${final === total ? ', soit votre mise à l’unité près' : ''}.`, payments)
     }
     if (livretA) {
-      lines.push(`${loss ? '📉' : '📈'} ${label} → ${final}\n🏦 Livret A → ${savings}`)
+      const trend = balance === 'à l’équilibre' ? '⚖️' : gain < 0 ? '📉' : '📈'
+      lines.push(`${trend} ${label} → ${final}\n🏦 Livret A → ${savings}`)
       if (early >= 0 && final !== savings) {
         const winner = r.finalValue > livretA.finalValue ? name : 'le Livret A'
         lines.push(`Soit ${difference(r.finalValue, livretA.finalValue, currency)} de plus sur ${winner} pour les mêmes versements.`)
@@ -200,7 +204,6 @@ export function buildTweetText(state, d) {
     }
   }
   if (monthly || state.overridePriceRaw || !loss) {
-    const balance = balanceText(r, currency)
     if (balance === 'à l’équilibre') {
       if (monthly || state.overridePriceRaw) lines.push('Vous seriez à l’équilibre.')
     } else {

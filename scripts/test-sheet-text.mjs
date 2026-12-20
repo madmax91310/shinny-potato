@@ -35,7 +35,9 @@ function check(text,e,l,d,m) {
     fresh(extra.checkedAt,93) && fresh(extra.asOf,93) && Number.isFinite(extra.annualPct) && percent(extra.annualPct)+' par an')
   const facts=['🆔 ISIN : '+e.isin,'💸 '+e.feeLabel+' : '+spacing(e.ter)]
   if(swap) facts.push('💸 Frais de swap : '+spacing(swap))
-  if(!basket && e.distribution && e.distribution!=='Capitalisation et/ou distribution') facts.push('🔄 '+e.distribution)
+  const noIncome=d.incomePolicy==='No Income' || (e.category.includes('premières') && !e.name.includes('ETF'))
+  const income=e.distribution==='Capitalisation et/ou distribution'?'Distribution possible, sans garantie':e.distribution
+  if(!basket) facts.push('🔄 '+(noIncome?'Aucun revenu distribué':income))
   facts.push('🏦 '+(known?'PEA : '+verdict(pea.eligible)+' | ':'')+'CTO : '+verdict(e.cto))
   if(e.currencyHedge==='Couverture de change' || (e.currencyHedge==null && d.currencyHedge===true)) facts.push('💱 Couverture de change')
   assert.equal(blocks.shift(),facts.join('\n'))

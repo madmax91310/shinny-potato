@@ -186,7 +186,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     observations:[],
   } : null
   const long=formatSheetText({
-    ...e,listing:place,currencyHedge:hedge,
+    ...e,listing:place,currencyHedge:hedge,distribution,
     pea:pea==='PEA à vérifier' ? null : pea==='PEA éligible',
     swapFee:e.swapFee || (swapDetail ? pct(review.annualPct)+' par an' : null),
     hook,postWhatIs:description,whyInteresting:adapt(item.why),
