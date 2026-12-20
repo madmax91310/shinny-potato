@@ -124,10 +124,10 @@ export const TOOLS = [
     description: 'Les performances annuelles d’un actif sur la période choisie.', status: 'disponible',
   },
   {
-    to: '/pouvoir-achat', title: 'Pouvoir d’achat',
+    to: '/pouvoir-achat', title: 'La France d’hier à aujourd’hui',
     format: 'pouvoir-achat', bundle: '/tweet-midi/formats/pouvoir', publicationDay: 'Publication ponctuelle',
     icon: '🕐', accent: '#a78bfa',
-    description: 'Mesure l’évolution du pouvoir d’achat sur la période choisie.', status: 'disponible',
+    description: 'Compare deux années de prix, de salaires et de vie quotidienne en France.', status: 'disponible',
   },
   {
     to: '/dilemme', title: 'Dilemme',

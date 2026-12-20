@@ -31,7 +31,7 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | Comparatif ETF | /comparatif-etf |
 | Il y a X ans | /il-y-a-x-ans |
 | Performance depuis | /performance-depuis |
-| Pouvoir d’achat | /pouvoir-achat |
+| La France d’hier à aujourd’hui | /pouvoir-achat |
 | Dilemme | /dilemme |
 | Histoires de marchés | /faits-marquants-marches |
 | Banque de tweets | /banque-tweets |
