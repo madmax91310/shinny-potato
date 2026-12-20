@@ -1,3 +1,4 @@
+import { convertCalendarReturn } from '../../data/calendar-fx.js'
 import { commonCoverage, monthAt, monthIndex, portfolioReturn, validateSeries } from './engine.js'
 import { monthlyCurrencyFactor, monthlyFxEvidence } from '../../data/history-currency.js'
 
@@ -14,7 +15,7 @@ export function convertAsset(asset, currency, fx) {
   const common = { ...asset, currency, originalCurrency: asset.currency, qualityPoints: asset.points, fxConverted: true, fxSourceUrl:evidence.sourceUrls[0],fxSourceUrls:evidence.sourceUrls }
   if (asset.frequency === 'annual') {
     const years = Object.fromEntries(Object.entries(asset.years).filter(([year]) => covered(`${Number(year)-1}-12`) && covered(`${year}-12`)).map(([year, value]) => [year,
-      ((1 + value / 100) * factor(`${year}-12`) / factor(`${Number(year) - 1}-12`) - 1) * 100]))
+      convertCalendarReturn(value, Number(year), asset.currency, currency, fx)]).filter(([,value])=>Number.isFinite(value)))
     return { ...common, years }
   }
   if (asset.portfolio) throw new Error('Convertis les lignes du portefeuille avant de le calculer.')

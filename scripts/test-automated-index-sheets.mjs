@@ -28,9 +28,14 @@ for (const definition of AUTOMATED_SHEET_DEFINITIONS) {
     countries: [['🇫🇷 France', 70], ['🇯🇵 Japon', 30]],
     sectors: [['🏭 Industrie', 80], ['🏦 Finance', 20]],
     holdings: [['Nouvelle entreprise', 12], ['Autre entreprise', 8]], topWeight: 20 })
+  updated.facts.source.checkedAt = '2027-02-01'
+  updated.returns.values = updated.returns.values.filter(([year])=>year<2026)
   updated.returns.values.push([2026, 42.12])
   updated.returns.asOf = '2027-01-31'
   updated.returns.performance.date = '2027-01-31'
+  updated.returns.source.checkedAt = '2026-12-16'
+  assert.throws(()=>buildAutomatedIndexSheets(future, new Date('2027-02-01')), /Cinq années complètes/)
+  updated.returns.source.checkedAt = '2027-02-01'
   const current = buildAutomatedIndexSheets(future, new Date('2027-02-01')) .find(row => row.id === id)
   assert.deepEqual(current.returns.map(([year]) => year), [2026, 2025, 2024, 2023, 2022])
   assert.equal(current.snapshot, '31 janvier 2027')
@@ -70,6 +75,9 @@ console.log(`${AUTOMATED_SHEET_DEFINITIONS.length} fully automated index sheets:
   const observations = structuredClone(records), id = 'russell-1000', now = new Date('2026-11-07T12:00:00Z')
   const originalMonthly = structuredClone(observations[id].facts)
   const quarterly = JSON.parse(readFileSync('scripts/fixtures/russell-composition/coherent-quarter-2026-06-30.json'))
+  // The November test clock must use the return document available then.
+  // Source: src/data/automated-indices.json at cc67c854941fec31d968fd3f287bb4fe98e755a5.
+  observations[id].returns = JSON.parse(readFileSync('scripts/fixtures/russell-composition/returns-2026-10-30.json'))
   observations[id].quarterlyFacts = quarterly
   const definitions = derivedSheetDefinitions([], observations, now)
   const definition = definitions.find(r => r.id === id)

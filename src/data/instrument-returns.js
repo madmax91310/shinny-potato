@@ -4,7 +4,7 @@ import { SIMULATION_PROXIES } from './simulation-proxies.js';
 // Rendements 2020–2025 par part (ISIN), repris sans modification du générateur.
 // Les commentaires de provenance historiques restent dans src/data/portfolio-assets.js.
 // Ce déplacement ne constitue pas une nouvelle vérification des cours.
-import { calendarMap, latestCommonYears, HISTORICAL_YEARS } from './annual-window.js';
+import { observedYears, calendarMap, latestCommonYears, HISTORICAL_YEARS } from './annual-window.js';
 import { VERIFIED_RETURNS } from './verified-returns.js';
 import { marketCalendarPerformance } from './market-calendar-performance.js';
 
@@ -163,7 +163,7 @@ export function getInstrumentCalendarReturns(isin, fallbackValues, { allowProxy 
   const proxy = SIMULATION_PROXIES[isin];
   let archive;
   try { archive = fallbackValues ?? getInstrumentReturnValues(isin); } catch { archive = legacy?.values; }
-  const actual = performance?.years ?? {};
+  const actual = observedYears(performance);
   const hasFullActualWindow = latestCommonYears([actual]).length > 0;
   const proxyHistory = proxy || (REVIEWED_PERFORMANCE_META[isin]?.portfolioHistoryBasis === 'proxy' && !Object.values(actual).some(Number.isFinite));
   if (proxyHistory && !hasFullActualWindow) {
@@ -173,7 +173,7 @@ export function getInstrumentCalendarReturns(isin, fallbackValues, { allowProxy 
   const hasExactCalendar = performance?.basis === 'fund' && performance.currency === (legacy?.currency ?? record.currency) && Object.values(actual).some(Number.isFinite);
   const result = proxyHistory || hasExactCalendar ? {} : calendarMap(archive);
   if (performance?.basis === 'fund' && performance.currency === (legacy?.currency ?? record.currency)) {
-    for (const [year, value] of Object.entries(performance.years)) {
+    for (const [year, value] of Object.entries(actual)) {
       if (/^20\d{2}$/.test(year) && Number.isFinite(value) && value > -100 && Number(year) < new Date().getUTCFullYear()) result[year] = value;
     }
   }

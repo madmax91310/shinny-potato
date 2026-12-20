@@ -64,6 +64,8 @@ for (const id of ['sp500-pea','nasdaq-pea','sp500-equal-weight','topix','nikkei2
     mock.timers.enable({ apis: ['Date'], now: new Date('2027-02-01T00:00:00Z') });
     AUTOMATED_INDICES[id].returns = { ...original, asOf: '2027-01-31',
       values: [[2026, 7.12], ...original.values.filter(([year]) => year < 2026)], performance: { ...original.performance, date: '2027-01-31' } };
+    assert.deepEqual(refreshIndexSheet(previous).returns, baseline.values, 'A January document cannot be verified in December');
+    AUTOMATED_INDICES[id].returns.source = { ...original.source, checkedAt:'2027-02-01' };
     const next = refreshIndexSheet(previous);
     assert.equal(next.performance.date, '2027-01-31');
     assert.deepEqual(next.returns.map(([year]) => year), [2026,2025,2024,2023,2022]);
