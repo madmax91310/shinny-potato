@@ -28,7 +28,8 @@ try{
   const images=await page.evaluate(async()=>{
    const {ETFS}=await import('/shinny-potato/src/data/etf-cards.js')
    const {renderETFImage}=await import('/shinny-potato/src/pages/etf-sheets/canvasImage.js')
-   const sheet=await renderETFImage(ETFS.find(r=>r.id==='europe-construction'))
+   const {publication}=await import('/shinny-potato/src/pages/etf-sheets/publication.js')
+   const sheet=await renderETFImage(publication(ETFS.find(r=>r.id==='europe-construction')))
    return await Promise.all([sheet].map(async c=>{const url=typeof c==='string'?c:c.toDataURL('image/png');const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight,url}}))
   })
   for(const [i,r]of images.entries()){assert(r.width>=1000&&r.height>=1000);await writeFile(`test-artifacts/roadmap-34/export-${i}-${width}.png`,Buffer.from(r.url.split(',')[1],'base64'))}
