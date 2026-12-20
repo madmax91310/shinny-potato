@@ -1,3 +1,8 @@
+@font-face {
+  font-family: PositionInter;
+  src: url("/asset-art/investor-type/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+}
 .el-position {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -47,6 +52,7 @@
   color: #173c35;
 }
 .el-position textarea {
+  field-sizing: content;
   font-weight: 400;
 }
 .pos-pair {

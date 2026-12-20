@@ -1,125 +1,99 @@
-import { ages, euro, label } from './model.js'
+const person =
+  'M3 29Q3 18 14 18H22Q33 18 33 29V40A3 3 0 0 1 27 40V30H25.8V59A3.6 3.6 0 0 1 18.6 59V44H17.4V59A3.6 3.6 0 0 1 10.2 59V30H9V40A3 3 0 0 1 3 40Z'
+const house = 'M1 27L16 13Q18 11 20 13L35 27V45Q35 48 32 48H22V35H14V48H4Q1 48 1 45Z'
+const white = '#faf8f1'
+const gold = '#ffda8d'
+
+function icons(ctx, homes, count) {
+  const shape = new Path2D(homes ? house : person)
+  if (!homes) {
+    shape.moveTo(25.5, 8)
+    shape.arc(18, 8, 7.5, 0, Math.PI * 2)
+  }
+  for (let col = 0; col < 20; col++) {
+    for (let row = 0; row < 5; row++) {
+      ctx.save()
+      ctx.translate(79 + col * 46.6 + (col >= 10 ? 10 : 0), 490 + row * 82)
+      if (col * 5 + row < count) {
+        const fill = ctx.createLinearGradient(0, 0, 13, homes ? 48 : 63)
+        fill.addColorStop(0, '#ffe4a0')
+        fill.addColorStop(1, '#edb65a')
+        ctx.fillStyle = fill
+      } else ctx.fillStyle = '#3e536e'
+      ctx.fill(shape)
+      ctx.restore()
+    }
+  }
+}
 
 export function poster(r) {
   const canvas = document.createElement('canvas')
   canvas.width = 1080
   canvas.height = 1350
   const ctx = canvas.getContext('2d')
-  const ink = '#073d35',
-    paper = '#faf6eb',
-    lime = '#ccf373',
-    muted = '#58736b'
-  function box(x, y, w, h, color, radius = 0) {
+  ctx.save()
+  ctx.scale(1, 1.25)
+  const bg = ctx.createRadialGradient(410, 389, 0, 410, 389, 960)
+  bg.addColorStop(0, '#152e4c')
+  bg.addColorStop(0.48, '#091a32')
+  bg.addColorStop(0.93, '#051020')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, 1080, 1080)
+  ctx.restore()
+  ctx.textAlign = 'center'
+  function font(size, weight) {
+    ctx.font = weight + ' ' + size + 'px PositionInter, Arial, sans-serif'
+    ctx.letterSpacing = -(size * (size > 70 ? 0.012 : 0.018)) + 'px'
+  }
+  function line(text, y, size, weight, color = white, width = 930) {
+    font(size, weight)
+    while (ctx.measureText(text).width > width && size > 30) font(--size, weight)
     ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.roundRect(x, y, w, h, radius)
-    ctx.fill()
+    ctx.fillText(text, 540, y, width)
   }
-  function line(text, x, y, size, color = ink, width = 940, weight = 700, align = 'left') {
-    ctx.fillStyle = color
-    ctx.textAlign = align
-    do {
-      ctx.font = weight + ' ' + size-- + 'px Arial, sans-serif'
-    } while (ctx.measureText(text).width > width && size > 24)
-    ctx.fillText(text, x, y)
+  const { amountText, subtitle, filter, graphic, area, period } = r
+  const homes = r.id === 'gross' || r.id === 'net'
+  ctx.textBaseline = 'middle'
+  line(amountText.replaceAll('\u202f', ' '), filter ? 186 : 222, homes ? 185 : 222, 800)
+  line(subtitle, filter ? 318 : 376, 50, 500)
+  if (filter) {
+    font(36, 600)
+    if (ctx.measureText(filter).width > 930) {
+      const [role, group] = filter.split(' : ')
+      line(role + ' :', 389, 36, 600, '#c6d6e8')
+      line(group, 433, 36, 600, '#c6d6e8')
+    } else line(filter, 403, 38, 600, '#c6d6e8')
   }
-  const { example, id, interval: t, amountText, population, period, median } = r
-  const age = example === 'age',
-    couple = example === 'couple',
-    salary = id === 'salary'
-  box(0, 0, 1080, 1350, paper)
-  box(0, 0, 1080, 390, ink)
-  line('LA FRANCE EN CHIFFRES', 70, 84, 34, lime)
-  line(period, 1010, 84, 36, paper, 340, 700, 'right')
-  line(
-    age ? 'Patrimoine brut médian' : couple ? 'Patrimoine net du couple' : r.title,
-    70,
-    169,
-    56,
-    paper,
-  )
-  line(age ? 'Selon l’âge' : couple ? amountText + ' nets' : amountText, 65, 320, 135, lime)
-  if (age) {
-    line('Âge du principal apporteur de revenus', 70, 475, 44)
-    ages.forEach((key, i) => {
-      const y = 520 + 85 * i
-      if (i === 1) box(49, y, 982, 80, lime, 14)
-      line(key.split(' · ')[1], 70, y + 56, 41, ink, 490, i === 1 ? 700 : 400)
-      line(euro(r.source.groups[key][1]), 1010, y + 56, 45, ink, 410, 700, 'right')
-    })
-    line('Groupes distincts, sans suivi individuel.', 70, 1110, 39, muted)
-  } else if (salary) {
-    for (let i = 0; i < 100; i++) {
-      const x = 89 + (i % 10) * 48,
-        y = 460 + Math.floor(i / 10) * 60
-      const active = !t.near && i >= t.low && i < t.high
-      const color = active ? ink : '#94aba2'
-      if (active) box(x - 24, y - 25, 48, 60, lime)
-      ctx.fillStyle = color
-      ctx.beginPath()
-      ctx.arc(x, y - 10, 9, 0, 2 * Math.PI)
-      ctx.fill()
-      box(x - 14, y + 2, 28, 26, color, [12, 12, 4, 4])
-      if (active) box(x - 10, y + 14, 20, 4, lime)
-    }
-    line('NETS PAR MOIS', 600, 492, 35, muted, 410)
-    line(t.text, 600, 598, 61, ink, 410)
-    line(t.bounds, 600, 665, 42, ink, 410)
-    line(t.near ? 'Seuil arrondi' : 'Tranche publiée', 600, 727, 36, muted, 410)
-    line('Médiane', 600, 897, 40, muted)
-    line(median, 600, 977, 66)
-    line('Alternants, stagiaires et contrats aidés inclus.', 70, 1102, 35)
-    line('Hors agriculture et particuliers employeurs.', 70, 1150, 35)
-  } else {
-    if (couple) {
-      line('270 000 € de biens et d’épargne', 70, 490, 53)
-      line('− 150 000 € de dette', 70, 563, 53)
-      line('Cas fictif, sans autre actif ni dette', 70, 627, 36, muted)
-    } else {
-      line(
-        id === 'living'
-          ? 'Par unité de consommation'
-          : id === 'net'
-            ? 'Dettes déduites'
-            : 'Avant déduction des dettes',
-        70,
-        490,
-        50,
-      )
-      line('Médiane du groupe • ' + median, 70, 587, 45, muted)
-    }
-    line(t.text, 70, 760, 78)
-    line(t.bounds, 70, 850, 60)
-    if (t.near) line('Seuil arrondi • rang individuel incertain', 70, 982, 42)
-    else if (r.values.length > 1) {
-      box(70, 935, 940, 60, '#d7e2da')
-      box(70 + t.low * 9.4, 935, (t.high - t.low) * 9.4, 60, ink)
-      for (const p of r.ranks) {
-        box(69 + p * 9.4, 925, 3, 80, muted)
-        if (p === t.low || p === t.high) line(label(p), 70 + p * 9.4, 1050, 32, ink, 75, 700, 'center')
-      }
-    }
-    if (population) {
-      const words = population.split(' ')
-      const lines = ['']
-      ctx.font = '700 36px Arial'
-      for (const word of words) {
-        if (ctx.measureText(lines.at(-1) + ' ' + word).width > 920) lines.push('')
-        lines[lines.length - 1] = (lines.at(-1) + ' ' + word).trim()
-      }
-      lines.forEach((value, i) => line(value, 70, 1102 + i * 46, 36))
-    } else
-      line(
-        id === 'living' ? 'Revenu disponible annuel du ménage ÷ UC' : 'Ménages en logement ordinaire',
-        70,
-        1140,
-        39,
-        muted,
-      )
+  icons(ctx, homes, graphic.count)
+  line(graphic.first, 993, 53, 600)
+  const prefix = graphic.gold
+  const suffix = ' ' + graphic.rest
+  function measure(size) {
+    font(size, 800)
+    const left = ctx.measureText(prefix).width
+    font(size, 600)
+    return { left, total: left + ctx.measureText(suffix).width }
   }
-  line(r.context + (population && salary ? ' • ' + population : ''), 70, 1210, 38)
-  box(70, 1243, 940, 3, ink)
-  line('Épargnant Libre', 70, 1310, 42)
-  line('Insee • ' + r.table, 1010, 1310, 32, muted, 545, 700, 'right')
+  let size = 53
+  let widths = measure(size)
+  while (widths.total > 930) widths = measure(--size)
+  const x = 540 - widths.total / 2
+  ctx.textAlign = 'left'
+  font(size, 800)
+  ctx.fillStyle = gold
+  ctx.fillText(prefix, x, 1058)
+  font(size, 600)
+  ctx.fillStyle = white
+  ctx.fillText(suffix, x + widths.left, 1058)
+  ctx.fillStyle = 'rgba(233,195,128,0.5)'
+  ctx.fillRect(78, 1207, 924, 2)
+  ctx.fillStyle = gold
+  ctx.font = 'italic 700 42px Georgia, "Times New Roman", serif'
+  ctx.letterSpacing = '-1px'
+  ctx.fillText('Épargnant Libre', 77, 1272, 332)
+  font(28, 500)
+  ctx.fillStyle = '#adc0d6'
+  ctx.textAlign = 'right'
+  ctx.fillText('Insee · ' + area + ' · ' + period, 1003, 1272, 570)
   return canvas.toDataURL('image/png')
 }
