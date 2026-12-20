@@ -101,6 +101,18 @@ class FinalGate(unittest.TestCase):
             self.assertIn(key, verify())
         self.assertIn('::warning::Automatic anniversaries suspended:', output.getvalue())
         self.assertIn(key, output.getvalue())
+        # The complete registry remains sealed, including unrelated ETFs.
+        clock = json.loads(files['anniversary-clock.json'])
+        registry = 'src/data/automated-etf.json'
+        original = Path(registry).read_bytes()
+        clock['annual'] = {'registry': hashlib.sha256(original).hexdigest()}
+        files['anniversary-clock.json'] = encode(clock)
+        for isin in (gate.FLOT, 'LU2970735911'):
+            altered = json.loads(original)
+            altered[isin]['holdings']['rows'][0]['isin'] = 'altered'
+            src[registry] = encode(altered)
+            with self.assertRaisesRegex(ValueError, 'FLOT registry changed'):
+                verify()
         bundle['assets/code.js'] = 'c'*64
         with self.assertRaisesRegex(ValueError, 'runtime seal'):
             verify()
