@@ -3,7 +3,7 @@ import argparse, datetime as dt, json, re, hashlib, copy, time
 import http.client
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, urlencode, parse_qsl
 from data_automation import get_json, get_text, UTC, write_json_atomic, reject
 from observation_status import holdings_status
 from holding_fingerprint import economic_sha
@@ -13,7 +13,7 @@ from holdings_reconciliation import reconcile_positions, HoldingsPerimeterError,
 from qualified_cash_rights import cash_right_for_company_perimeter as qualified_cash_right
 from qualified_corporate_identities import qualified_corporate_identity
 ROOT=Path(__file__).resolve().parents[1]
-EXPLICIT_OTHER_SECTOR_SHARES = {'IE00BF4RFH31', 'IE00BKM4GZ66'}
+EXPLICIT_OTHER_SECTOR_SHARES = {'IE00BF4RFH31', 'IE00BKM4GZ66', 'IE00BMG6Z448'}
 def ranking_nav_downgrade(isin, previous, candidate, now):
     """Preserve a dated native book; a newer ranking cannot prove its NAV basis.
 
@@ -39,21 +39,36 @@ def ranking_nav_downgrade(isin, previous, candidate, now):
         'reason':'Native book unavailable; Fund ranking has no qualified NAV denominator. Original dated native book retained; no source-success date renewed. '+next((str(a.get('error',''))[:800] for a in candidate.get('accessAttempts',[]) if a.get('status')=='unavailable' and a.get('sourceUrl')==previous.get('sourceUrl')),'')}
 
 
-def collect_blackrock_complete(config,now,fetch=get_text,sleep=time.sleep):
-    """Retry only an absent/entirely-null book on an exact product response."""
+def collect_blackrock_complete(config,now,fetch=get_text,sleep=time.sleep, *, snapshot=None):
+    """Collect the exact share, optionally replaying an issuer-published date for indices."""
     product=parse_qs(urlsplit(config['url']).query).get('portfolioId',[])
     if len(product)!=1:raise ValueError('Missing exact BlackRock product identifier')
     share={'isin':config['isin'],'productId':product[0],'currency':config.get('currency'),'collectHoldings':True}
     body,raw,attempts,url=read_blackrock_response(config['url'],share,fetch,sleep,25_000_000)
+    if config.get('currency') and body.get('currencyCode') != config['currency']:
+        raise ValueError('Wrong BlackRock currency')
     digest=hashlib.sha256(raw.encode()).hexdigest()
     partial=partial_holdings_response(body,config['isin'],product[0],config.get('currency'))
     identity_proof={}
-    if partial:
-        dated_url,requested=published_holdings_retry_url(body,url)
+    if snapshot and partial:
+        raise ValueError('Incomplete identity response during index recovery')
+    if partial or snapshot:
+        if snapshot:
+            requested=dt.date.fromisoformat(snapshot).strftime('%Y%m%d')
+            route=urlsplit(url)
+            query=dict(parse_qsl(route.query),component='holdings.all',asOfDate=requested)
+            dated_url=route._replace(query=urlencode(query)).geturl()
+        else:
+            dated_url,requested=published_holdings_retry_url(body,url)
         if requested and dated_url!=url:
             # Only identity/classification references are reused. Every position,
             # weight, price, currency and exposure comes from ONE dated book.
             facts=body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
+            if snapshot and (facts['indexSeriesName']['value'] != config['benchmark']
+                             or facts['isin']['value'] != config['isin']
+                             or str(body['productId']) != product[0]
+                             or body['currencyCode'] != config['currency']):
+                raise ValueError('Dated index recovery identity mismatch')
             identity_proof={'identitySourceUrl':url,'identitySha256':digest,
                 'identityMethod':'Exact share ISIN, physical structure and asset class from separate issuer product facts; dated holdings product and currency independently matched; no NAV or exposure table borrowed'}
             try:
@@ -87,11 +102,24 @@ def collect_blackrock_complete(config,now,fetch=get_text,sleep=time.sleep):
         error.diagnostic.update(subjectIsin=config['isin'],sourceUrl=url,sha256=digest,checkedAt=now.isoformat())
         raise
     record['sha256']=digest
+    # The digest belongs to the actual holdings response, which may be
+    # different from the identity response. Bind only after the final fetch.
+    if config.get('bindIndexBook', True):
+        bind_index_book(record,share['isin'],product[0],body['currencyCode'])
     if identity_proof:
         record.update(identity_proof)
         attempts[-1]['status']='validated'
     if attempts:record['sourceAttempts']=attempts
     return record,securities
+
+
+def bind_index_book(record,isin,product,currency):
+    record.update(subjectIsin=isin,productId=product,currency=currency)
+    if 'compositionFacts' in record:
+        composition=record['compositionFacts']
+        for field in ('countries','sectors'):
+            composition[field].update({k:record[k] for k in
+                ('subjectIsin','productId','currency','basis','sourceUrl','sha256')})
 
 def physical_ssga_page(page):
     from bs4 import BeautifulSoup
@@ -155,7 +183,7 @@ def parse_complete(body,isin,url,now,fund_asset_class="Equity"):
         # sector bucket. Keep their weights unclassified in the fund breakdown;
         # this does not assign the securities a sector or admit a missing label.
         sector_bucket = 'Non classé' if isin in EXPLICIT_OTHER_SECTOR_SHARES and not localized and sector == 'Other' else sector
-        if (localized and not translated_allocations) or not all(isinstance(v,str) and v.strip() and v not in ('-', 'Unknown', 'Other') for v in (country,sector_bucket)):
+        if (localized and not translated_allocations) or not all(isinstance(v,str) and v.strip() and v.strip().casefold() not in ('-', 'unknown', 'other') for v in (country,sector_bucket)):
             classified=False
         else:
             for field,label in [('countries',country),('sectors',sector_bucket)]:
@@ -316,7 +344,7 @@ def main():
                 if isin in proxy_isins:
                     attach_composition(h, result, 'same-dws-holdings-payload-allocations', url, h['sha256'])
                 return isin, (h, []), None
-            return isin,collect_blackrock_complete({**c,'isin':isin},now),None
+            return isin,collect_blackrock_complete({**c,'isin':isin,'bindIndexBook':isin in proxy_isins},now),None
         except Exception as e:return isin,None,e
     direct={isin:c for isin,c in config.items() if c.get('parser')!='lifestrategy-lookthrough'}
     with ThreadPoolExecutor(max_workers=6) as pool:
