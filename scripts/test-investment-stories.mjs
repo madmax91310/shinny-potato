@@ -141,6 +141,8 @@ for (const crisisId of ['covid', 'inflation']) {
   assert.match(loss, /100\s\$ de moins/)
   assert(loss.includes(fmtEUR(extra + 100, 'USD')))
   assert.doesNotMatch(loss, /écart de gain|meilleur rendement/)
+  first.result.finalValue = 500 + extra - 0.5
+  assert.match(buildCrisisTweet(sample), /l’écart de résultat est d’environ 1\s\$/)
   first.result.finalValue = 500 + extra
   assert.match(buildCrisisTweet(sample), /moins de 1\s\$ sépare/)
 }

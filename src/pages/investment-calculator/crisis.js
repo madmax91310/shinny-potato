@@ -102,7 +102,9 @@ export function buildCrisisTweet(comparison) {
     } else {
       const winner = net > 0 ? first : middle
       const narrows = net > 0 && Math.round(gap) > Math.round(net)
-      lines.push(`Une fois les versements déduits, l’écart de ${bothGain ? 'gain' : 'résultat'} ${narrows ? 'tombe à' : 'est de'} ${delta(gap, extra)} en faveur du départ en ${date(winner)}.`)
+      const amountLabel = delta(gap, extra)
+      const comparison = narrows ? 'tombe à ' : amountLabel.startsWith('environ ') ? 'est d’' : 'est de '
+      lines.push(`Une fois les versements déduits, l’écart de ${bothGain ? 'gain' : 'résultat'} ${comparison}${amountLabel} en faveur du départ en ${date(winner)}.`)
     }
   } else {
     const at = e => a.series[a.months.indexOf(e.startYm)]
