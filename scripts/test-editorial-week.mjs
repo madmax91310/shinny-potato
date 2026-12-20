@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { editorialWeek, parisDay, periods } from '../src/data/editorial-calendar.js'
+import { editorialWeek, parisDay, periods, toolPath, EDITORIAL_WEEK } from '../src/data/editorial-calendar.js'
 import { HOME_TOOLS } from '../src/tools.js'
 import { reference, times } from './editorial-reference.mjs'
 
 const civil = iso => parisDay(new Date(iso))
 const start = civil('2026-12-14')
+assert.equal(EDITORIAL_WEEK.length, 14)
 const paths = new Set()
 assert.deepEqual(periods.map(([, time]) => time), times)
 for (let n = -3; n <= 6; n++) {
@@ -23,10 +24,17 @@ for (let n = -3; n <= 6; n++) {
   const slots = editorialWeek(monday).days.flatMap(day => periods.map(([key]) => day[key]))
   const tools = slots.filter(slot => slot?.path)
   assert.equal(slots.length, 35)
-  assert.equal(tools.length, 20)
-  assert.equal(slots.filter(slot => slot && !slot.path).length, 9)
-  assert.equal(slots.filter(slot => slot === null).length, 6)
-  for (const { path } of tools) {
+  assert.equal(tools.length, 23)
+  assert.equal(slots.filter(slot => slot && !slot.path).length, 12)
+  assert.equal(slots.filter(slot => slot === null).length, 0)
+  for (const [title, count] of Object.entries({
+    'Récap marchés': 6, 'Actus finance': 3, 'La France en cartes': 2,
+    'Où te situes-tu ?': 1, 'Combien faut-il gagner ?': 1, 'La France d’hier à aujourd’hui': 1,
+    'Humour boursier': 1, 'Patrimoine des personnalités': 1, 'Question du dimanche': 1,
+    'Tweet du vendredi soir': 1, 'Bilan de la semaine': 1, 'Idées de classements': 1,
+  })) assert.equal(slots.filter(slot => slot.title === title).length, count, title)
+  for (const slot of tools) {
+    const path = toolPath(slot.path)
     assert(HOME_TOOLS.some(tool => tool.to === path), path)
     paths.add(path)
   }
@@ -34,8 +42,8 @@ for (let n = -3; n <= 6; n++) {
     assert.equal(tools.filter(slot => slot.path === path).length, 1)
   }
 }
-assert.equal(paths.size, 16)
-for (const path of ['/pouvoir-achat', '/faits-marquants-marches', '/banque-tweets',
+assert.equal(paths.size, 19)
+for (const path of ['/faits-marquants-marches', '/banque-tweets',
   '/radar-editorial', '/comparatif-courtiers', '/comparatif-etf', '/comparateur-indices',
   '/hey-grok', '/duels-portefeuilles', '/portefeuilles-publics']) {
   assert(!paths.has(path))
@@ -51,4 +59,4 @@ for (const instant of ['2026-12-13T23:00Z', '2026-12-20T23:00Z', '2026-12-27T23:
 }
 assert.equal(civil('2027-03-28T22:00Z') - civil('2027-03-21T23:00Z'), 7)
 assert.equal(civil('2027-10-31T23:00Z') - civil('2027-10-24T22:00Z'), 7)
-console.log('Grille A/B, 70 cases, 16 outils, 10 semaines, minuit à Paris, nouvel an et changements d’heure vérifiés.')
+console.log('Grille A/B, 70 cases, 19 outils, 10 semaines, minuit à Paris, nouvel an et changements d’heure vérifiés.')

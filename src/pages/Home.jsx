@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import ToolIcon from '../design-system/ToolIcon'
 import { HOME_TOOLS, LIBRARY } from '../tools'
-import { editorialWeek, parisDay, periods } from '../data/editorial-calendar'
+import { editorialWeek, parisDay, periods, toolPath } from '../data/editorial-calendar'
 import { readLocalPreference, writeLocalPreference } from '../lib/publication-preferences.js'
 import './home.css'
 import Illustration from './Illustration'
@@ -19,7 +19,7 @@ function Slot({ entry }) {
   const content = <div><h2>{title}</h2><small className="workspace-publication-day">✓ Prévu{!path && ' · Rappel'}</small></div>
   return <div className="home-tool-entry home-planned">
     {path ? <Link state={{ fromLibrary: true }} className="agenda-row workspace-tool-card" to={path}>
-      <ToolIcon to={path}/>{content}<b aria-hidden="true">›</b>
+      <ToolIcon to={toolPath(path)}/>{content}<b aria-hidden="true">›</b>
     </Link> : <div className="agenda-row home-reminder">{content}</div>}
   </div>
 }

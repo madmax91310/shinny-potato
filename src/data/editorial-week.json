@@ -10,8 +10,8 @@
       "path": "/performance-depuis"
     },
     "midday": {
-      "title": "La France en chiffres",
-      "path": "/france-100-menages"
+      "title": "Où te situes-tu ?",
+      "path": "/france-100-menages?mode=position"
     },
     "afternoon": {
       "title": "Et si tu avais investi ?",
@@ -36,7 +36,9 @@
       "title": "Fiche lexique",
       "path": "/fiche-lexique"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Portefeuille & DCA",
       "path": "/le-dca-de"
@@ -56,7 +58,9 @@
       "title": "Idées de classements",
       "path": "/idees-classements"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Présentation ETF",
       "path": "/fiches-etf"
@@ -80,7 +84,10 @@
       "title": "Présentations",
       "path": "/presentations"
     },
-    "evening": null
+    "evening": {
+      "title": "Patrimoine des personnalités",
+      "path": "/patrimoine-personnalites"
+    }
   },
   {
     "cycle": "A",
@@ -89,14 +96,16 @@
       "title": "Récap marchés"
     },
     "midmorning": {
-      "title": "Il y a X ans",
-      "path": "/il-y-a-x-ans"
+      "title": "La France d’hier à aujourd’hui",
+      "path": "/pouvoir-achat"
     },
     "midday": {
       "title": "Présentation ETF",
       "path": "/fiches-etf"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Tweet du vendredi soir"
     }
@@ -114,7 +123,10 @@
     "midday": {
       "title": "Bilan de la semaine"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Humour boursier",
+      "path": "/humour-boursier"
+    },
     "evening": {
       "title": "Le budget de…",
       "path": "/le-budget-de"
@@ -134,7 +146,10 @@
       "title": "Investisseur connu",
       "path": "/portefeuilles-investisseurs"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Combien faut-il gagner ?",
+      "path": "/france-100-menages?sujet=P64&mode=revenu"
+    },
     "evening": {
       "title": "Fiches pratiques",
       "path": "/fiches-pratiques"
@@ -151,8 +166,8 @@
       "path": "/classements-performances"
     },
     "midday": {
-      "title": "La France en chiffres",
-      "path": "/france-100-menages"
+      "title": "Combien faut-il gagner ?",
+      "path": "/france-100-menages?sujet=P64&mode=revenu"
     },
     "afternoon": {
       "title": "Il y a X ans",
@@ -177,7 +192,9 @@
       "title": "Fiche lexique",
       "path": "/fiche-lexique"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Le budget de…",
       "path": "/le-budget-de"
@@ -197,7 +214,9 @@
       "title": "Idées de classements",
       "path": "/idees-classements"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Présentation ETF",
       "path": "/fiches-etf"
@@ -221,7 +240,10 @@
       "title": "Présentations",
       "path": "/presentations"
     },
-    "evening": null
+    "evening": {
+      "title": "Patrimoine des personnalités",
+      "path": "/patrimoine-personnalites"
+    }
   },
   {
     "cycle": "B",
@@ -237,7 +259,9 @@
       "title": "Classement de performances",
       "path": "/classements-performances"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Actus finance"
+    },
     "evening": {
       "title": "Tweet du vendredi soir"
     }
@@ -249,13 +273,16 @@
       "title": "Récap marchés"
     },
     "midmorning": {
-      "title": "Et si tu avais investi ?",
-      "path": "/calculateur-investissement"
+      "title": "La France d’hier à aujourd’hui",
+      "path": "/pouvoir-achat"
     },
     "midday": {
       "title": "Bilan de la semaine"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Humour boursier",
+      "path": "/humour-boursier"
+    },
     "evening": {
       "title": "Portefeuille & DCA",
       "path": "/le-dca-de"
@@ -275,7 +302,10 @@
       "title": "Investisseur connu",
       "path": "/portefeuilles-investisseurs"
     },
-    "afternoon": null,
+    "afternoon": {
+      "title": "Où te situes-tu ?",
+      "path": "/france-100-menages?mode=position"
+    },
     "evening": {
       "title": "Il y a X ans",
       "path": "/il-y-a-x-ans"

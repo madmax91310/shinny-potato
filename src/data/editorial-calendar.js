@@ -22,12 +22,18 @@ export function editorialWeek(day) {
   return { monday, cycle, days }
 }
 
+export function toolPath(path) {
+  return path.split('?')[0]
+}
+
 export function publicationLabel(path) {
   const slots = new Map()
   for (const day of week) {
     for (const [period, time] of periods) {
-      if (day[period]?.path !== path) continue
-      const label = day.day + ' à ' + time
+      const slot = day[period]
+      if (!slot?.path || toolPath(slot.path) !== path) continue
+      const format = slot.path === path ? '' : slot.title + ' · '
+      const label = format + day.day + ' à ' + time
       slots.set(label, slots.has(label) ? '' : ' · Semaine ' + day.cycle)
     }
   }

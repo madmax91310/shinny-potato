@@ -4,6 +4,9 @@ import { expect } from 'playwright/test'
 
 export async function checkEditorialWeek(browser, base) {
   const page = await browser.newPage({ timezoneId: 'America/New_York' })
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   await page.clock.install({ time: new Date('2026-12-20T22:59:00Z') })
   await page.goto(base + '/')
   const button = name => page.getByRole('button', { name, exact: true })
@@ -11,17 +14,17 @@ export async function checkEditorialWeek(browser, base) {
   const heading = page.locator('.home-week h2')
   const selected = page.getByRole('tab', { selected: true })
   await expect(selected).toHaveAttribute('id', 'home-tab-6')
-  for (const width of [390, 1366]) {
+  for (const width of [360, 390, 1366]) {
     await page.setViewportSize({ width, height: 844 })
     for (const cycle of ['A', 'B']) {
       const b = cycle === 'B'
       if (b) await button('Semaine suivante').click()
       await expect(heading).toContainText('Semaine ' + cycle)
       await expect(page.locator('.home-today')).toHaveCount(b ? 0 : 1)
-      await expect(page.locator('.home-day:visible')).toHaveCount(width === 390 ? 1 : 7)
-      await expect(page.locator('.home-free')).toHaveCount(6)
-      await expect(page.locator('.home-reminder')).toHaveCount(9)
-      await expect(page.locator('.home-period a')).toHaveCount(20)
+      await expect(page.locator('.home-day:visible')).toHaveCount(width <= 390 ? 1 : 7)
+      await expect(page.locator('.home-free')).toHaveCount(0)
+      await expect(page.locator('.home-reminder')).toHaveCount(12)
+      await expect(page.locator('.home-period a')).toHaveCount(23)
       for (const [i, { day, slots }] of reference(cycle).entries()) {
         await page.locator('#home-tab-' + i).click()
         const panel = page.getByRole('tabpanel')
@@ -60,7 +63,7 @@ export async function checkEditorialWeek(browser, base) {
         assert(minContrast >= 4.5, 'Contraste des cartes : ' + minContrast)
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
         await page.evaluate(() => scrollTo(0, 0))
-        if (width === 390 || i === 2) await page.screenshot({path:`test-artifacts/week/${cycle}-${width}-${i}.png`,fullPage:true})
+        if (width <= 390 || i === 2) await page.screenshot({path:`test-artifacts/week/${cycle}-${width}-${i}.png`,fullPage:true})
       }
     }
     await button('Semaine précédente').click()
@@ -97,5 +100,18 @@ export async function checkEditorialWeek(browser, base) {
     await expect(page.locator('.home-period a[href$="/le-dca-de"]')).toHaveCount(1)
   }
   assert.equal(await page.evaluate(() => localStorage.getItem('el-budget-workspace-v2')), raw)
+  for (const i of [0, 6, 0]) {
+    await page.locator('#home-tab-' + i).click()
+    await page.getByRole('tabpanel').locator('a[href*="france-100-menages"]').click()
+    if (i === 0) {
+      await expect(page.getByRole('heading', { name: 'Combien faut-il gagner ?' })).toBeVisible()
+      await expect(page.locator('.el-position')).toHaveCount(0)
+    } else {
+      await expect(page.locator('.el-position')).toBeVisible()
+    }
+    await page.goBack()
+    await expect(heading).toContainText('Semaine B')
+  }
+  assert.deepEqual(errors, [])
   await page.close()
 }
