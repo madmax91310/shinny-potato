@@ -20,6 +20,56 @@ EXTRA = json.loads((ROOT/'scripts/additional-etf-sources.json').read_text())['in
 
 
 class FourIssuerRecovery(unittest.TestCase):
+    def test_dws_europe_explicit_header_when_index_section_absent(self):
+        from collect_dws_etf import parse_product
+        share = {'isin': 'LU0274209237', 'currency': 'USD'}
+        benchmark = 'MSCI Total Return Net Europe Index'
+        identity = {'key': 'ISIN', 'value': share['isin']}
+        header = {'identifier': [identity.copy()], 'texts': {'descriptionArea': {
+            'title': 'Index key features',
+            'text': f'The {benchmark} aims to reflect the performance of the following market:<ul>'}}}
+        sections = {'keyFacts': [identity, {'key': 'Share class currency', 'value': 'USD'},
+                                 {'key': 'Fund all-in fee (TER)', 'value': '0.12%'},
+                                 {'key': 'Income treatment', 'value': 'Capitalizing'}]}
+        product = {'pdpResult': {'pageFrame': {'productHeader': header}, 'pageSections': sections}}
+        self.assertEqual(parse_product(product, share, NOW)['characteristics']['index'], benchmark)
+        for defect in ('identity', 'label', 'description', 'empty', 'duplicate', 'conflict'):
+            bad = copy.deepcopy(product)
+            h = bad['pdpResult']['pageFrame']['productHeader']
+            s = bad['pdpResult']['pageSections']
+            if defect == 'identity': h['identifier'][0]['value'] = 'LU0000000000'
+            if defect == 'label': h['texts']['descriptionArea']['title'] = 'Fund name'
+            if defect == 'description': h['texts']['descriptionArea']['text'] = 'The MSCI Europe Index'
+            if defect == 'empty': s['indexKeyFacts'] = {}
+            if defect == 'duplicate': h['identifier'].append(identity)
+            if defect == 'conflict': s['indexKeyFacts'] = [{'key': 'Index name', 'value': 'Other Index'}]
+            with self.subTest(defect=defect), self.assertRaises(ValueError):
+                parse_product(bad, share, NOW)
+
+    def test_dws_blank_industries_cannot_replace_sector_breakdown(self):
+        from collect_dws_etf import parse_holdings
+        body = json.loads((FIX/'dws-industrials.json').read_text())
+        for row in body['tables'][0]['values']:
+            row['column_4']['value'] = 'Unknown'
+        with self.assertRaisesRegex(ValueError, 'No classified DWS equity industry'):
+            parse_holdings(body, {'isin': 'LU0274209237'}, NOW, 'https://etf.dws.com/')
+
+    def test_dws_other_specialty_retail_keeps_issuer_weight(self):
+        from collect_dws_etf import parse_holdings
+        from apply_etf_collection import issuer_sector_names
+        body = json.loads((FIX/'dws-industrials.json').read_text())
+        share = next(s for s in EXTRA if s['isin'] == 'IE00BM67HV82')
+        row = next(r for r in body['tables'][0]['values'] if r['column_5']['value'] == 'Equities')
+        row['column_4']['value'] = 'Other Specialty Retail'
+        def weights():
+            data = parse_holdings(body, share, NOW, share['sourceUrl'])
+            return {r['name']: r['weightPct'] for r in data['sectors']['rows']}
+        self.assertAlmostEqual(weights()['Consumer Discretionary'], row['column_1']['sortValue'], places=5)
+        self.assertAlmostEqual(sum(weights().values()), 100, delta=.001)
+        row['column_4']['value'] = 'Other Specialty Retail ?'
+        self.assertIn('Other Specialty Retail ?', weights())
+        self.assertNotIn('Other Specialty Retail ?', issuer_sector_names(share))
+
     def test_dws_live_portfolio_fund_share_is_not_inferred_equity_or_cash(self):
         from collect_dws_etf import parse_holdings
         body=json.loads((FIX/'dws-industrials.json').read_text())
