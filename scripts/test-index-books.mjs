@@ -71,3 +71,19 @@ try {
   assert.equal(readFileSync(path,'utf8'),'converged')
   assert.deepEqual(readdirSync(dir),['registry'])
 } finally {rmSync(dir,{recursive:true})}
+
+// The transition registry must match each still-unmigrated book byte for byte.
+// The producer may replace it with a fully bound book at any subsequent refresh.
+import legacy from './index-legacy-books.json' with {type:'json'}
+import holdings from '../src/data/dca-complete-holdings.json' with {type:'json'}
+import {AUTOMATED_ETF} from '../src/data/automated-etf.js'
+for (const id of Object.keys(legacy)) {
+  const current = holdings[id]
+  if (current?.subjectIsin) continue
+  const share = AUTOMATED_ETF[id]
+  assert.doesNotThrow(() => checkBook(current,id,share), id)
+  const altered = structuredClone(current)
+  altered.rows[0].name = 'Invalid issuer'
+  assert.throws(() => checkBook(altered,id,share))
+  assert.throws(() => checkBook({...current,sha256:'0'.repeat(64)},id,share))
+}
