@@ -76,8 +76,8 @@ jobs:
           mkdir france-cache
           if [[ -n "$previous" ]]; then
             git fetch --depth=1 origin "$ref"
-            for f in status dvf insee ircom filosofi decile loyer owners evolution; do
-              if [[ "$f" =~ ^(decile|loyer|owners|evolution)$ ]] && ! git cat-file -e "FETCH_HEAD:$f.json"; then continue; fi
+            for f in status dvf insee ircom filosofi decile loyer owners evolution chomage; do
+              if [[ "$f" =~ ^(decile|loyer|owners|evolution|chomage)$ ]] && ! git cat-file -e "FETCH_HEAD:$f.json"; then continue; fi
               git show "FETCH_HEAD:$f.json" > "france-cache/$f.json"
             done
           else

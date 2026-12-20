@@ -355,10 +355,10 @@ export default function App() {
             {!locked && (
               <div className="fc-stat">
                 <b>
-                  {row.value}
+                  {String(row.value).replace('.', ',')}
                   {row.raw != null ? ' ' + model.unit : ''}
                 </b>
-                {row.info
+                {row.info != null
                   ? model.detail
                     ? model.detail(row.info)
                     : model.tax
@@ -421,12 +421,12 @@ export default function App() {
                 Source datée du {model.published} • données récupérées le{' '}
                 {model.fetched}
               </p>
-              <a href={model.url}>
-                {model.producer} • {model.year}
+              <a href={model.url.replace('?geo=DEP-75', '?geo=DEP-' + dept)}>
+                {model.producer} • {model.period}
               </a>
-              <p>
+              {model.sourceKey === 'livret' ? <p>Banque de France • Épargne réglementée 2025, annexe 2, carte CA3.</p> : <p>
                 Statistiques sous Licence Ouverte {model.tax ? '1.0' : '2.0'}.
-              </p>
+              </p>}
               {model.secondary && (
                 <p>
                   <a href={model.secondary.url}>
@@ -454,7 +454,7 @@ export default function App() {
               </p>
             </details>
             <p>
-              Dernière vérification réussie le{' '}
+              {model.snapshot ? 'Instantané vérifié le ' : 'Dernière vérification réussie le '}{' '}
               {new Date(model.checked).toLocaleDateString('fr-FR', {
                 timeZone: 'UTC',
               })}

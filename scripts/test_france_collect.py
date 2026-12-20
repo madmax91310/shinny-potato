@@ -9,11 +9,26 @@ def bundle_date():
     # Simulate collection only after all the embedded releases were available.
     return max(
         date.fromisoformat(json.loads((fc.ROOT / (key + ".json")).read_text())["fetched"])
-        for key in ("dvf", "ircom", "filosofi", "insee", "decile", "owners", "loyer", "evolution")
+        for key in ("dvf", "ircom", "filosofi", "insee", "decile", "owners", "loyer", "evolution", "chomage")
     )
 
 
 class TestFrance(unittest.TestCase):
+    def test_quarterly_revision(self):
+        old = json.loads((fc.ROOT / "chomage.json").read_text())
+        self.assertEqual(fc.check(old, old), "Identique")
+        revision = dict(old, sha256="d" * 64)
+        self.assertEqual(fc.check(old, revision), "Révision")
+        for bad in (
+            dict(revision, quarter=2, url=old["url"].replace("T3", "T2")),
+            dict(revision, data={**old["data"], "91": {"rate": 101}}),
+            dict(revision, data={**old["data"], "91": {"other": 7.8}}),
+            dict(revision, url=old["url"].replace("T3", "T4")),
+        ):
+            with self.assertRaises(ValueError):
+                fc.check(old, bad)
+
+
     def test_shared_insee_outage_and_recovery(self):
         import france_extra as extra
 
