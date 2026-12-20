@@ -1,6 +1,9 @@
 import { chromium } from 'playwright'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { topics, compare, groups } from '../src/pages/france-hier/model.js'
+const full = process.argv.includes('--full')
+const base = (process.env.BASE_URL ?? 'http://127.0.0.1:4545/shinny-potato').replace(/\/$/, '')
 const dir = process.argv[2] ?? 'test-artifacts/france-hier'
 await mkdir(dir, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
@@ -12,7 +15,33 @@ try {
   p.setDefaultTimeout(12000)
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
-  await p.goto((process.env.BASE_URL ?? 'http://127.0.0.1:4545/shinny-potato') + '/pouvoir-achat')
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 250))
+  })
+  p.on('response', (r) => {
+    if (r.status() >= 400) errors.push([r.status(), r.url().split('?')[0]])
+  })
+  p.on('requestfailed', (r) => errors.push([r.failure().errorText, r.url().split('?')[0]]))
+  async function visit() {
+    if (!full) return p.goto(base + '/pouvoir-achat')
+    await p.goto(base + '/', { waitUntil: 'networkidle' })
+    await p.locator('.home-calendar').waitFor()
+    const days = p.getByRole('tab')
+    assert.equal(await days.count(), 7)
+    for (let i = 0; i < 7; i++) {
+      await days.nth(i).click()
+      assert.equal(await p.locator('.home-calendar a[href$="/pouvoir-achat"]').count(), 0)
+    }
+    await p.locator('.library-nav a:visible').filter({ hasText: 'Outils' }).click()
+    await p.locator('.library-cards a').filter({ hasText: 'Budget et économie' }).click()
+    const link = p.locator('.library-list a[href$="/pouvoir-achat"]')
+    await link.waitFor()
+    assert.equal(await link.count(), 1)
+    await link.click()
+    await p.getByRole('heading', { name: 'La France d’hier à aujourd’hui', exact: true }).waitFor()
+    assert(p.url().endsWith('/pouvoir-achat'))
+  }
+  await visit()
   const subject = p.locator('[data-picker="Sujet"]')
   async function pick(id, field = subject) {
     await field.locator('summary').press('Enter')
@@ -27,9 +56,29 @@ try {
   await button('20 ans').click()
   await p.screenshot({ path: dir + '/desktop.png' })
   const cards = []
-  for (const id of ['clock', 'auto', 'basket', 'summary', 'CP01', 'birth', 'bread', 'smic', 'mir']) {
-    await pick(id)
+  const examples = ['clock', 'auto', 'basket', 'summary', 'CP01', 'birth', 'bread', 'smic', 'mir']
+  if (full)
+    examples.push(
+      ...Object.keys(topics).filter((id) => !examples.includes(id) && id !== 'saving'),
+      'summary5',
+      'saving',
+    )
+  for (const id of examples) {
+    const mode = id === 'summary5' ? 'summary' : id
+    await pick(mode)
+    if (id === 'summary5') await p.getByRole('checkbox', { name: 'Restaurants et hébergement' }).check()
+    if (id === 'saving') {
+      await pick('2023', p.locator('[data-picker="Arrivée"]'))
+      await pick('2014', p.locator('[data-picker="Départ"]'))
+    }
+    const expected = compare({
+      mode,
+      a: id === 'saving' ? 2014 : 2005,
+      b: id === 'saving' ? 2023 : 2025,
+      selection: id === 'summary5' ? [...groups.summary, 'CP11'] : undefined,
+    })
     const text = await p.locator('[data-tweet]').innerText()
+    assert.equal(text, expected.text)
     await button('Copier le texte').click()
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), text)
     const pending = p.waitForEvent('download')
@@ -44,6 +93,10 @@ try {
     await img.waitFor()
     assert.equal((await img.getAttribute('src')).split(',')[1], png.toString('base64'))
     const alt = await img.getAttribute('alt')
+    assert.equal(alt, expected.alt)
+    assert.equal(await p.locator('.tool-preview details').evaluate((el) => el.lastChild.textContent), alt)
+    if (process.env.REFERENCE)
+      assert.deepEqual(png, await readFile(process.env.REFERENCE + '/' + id + '.png'))
     cards.push(
       `<article><img src="${id}.png" alt="${alt}"><section><p>${text}</p><a href="${id}.png" download>PNG</a> · <a href="${id}.txt">Texte</a><details><summary>Alternative</summary>${alt}</details></section></article>`,
     )
@@ -58,6 +111,7 @@ try {
     null,
   )
   await pick('birth')
+  if (full) await pick('2025', p.locator('[data-picker="Arrivée"]'))
   for (const n of [5, 10, 15, 20, 25, 30]) {
     await button(n + ' ans').click()
     assert.equal(await p.locator('[data-picker="Départ"]').getAttribute('data-value'), String(2025 - n))
@@ -72,9 +126,35 @@ try {
   await pick('2025', p.locator('[data-picker="Départ"]'))
   assert(await button('Copier le texte').isDisabled())
   await button('20 ans').click()
-  await p.reload({ waitUntil: 'networkidle' })
+  if (full) await visit()
+  else await p.reload({ waitUntil: 'networkidle' })
   for (const width of [360, 390]) {
     await p.setViewportSize({ width, height: 844 })
+    if (full) {
+      await visit()
+      for (const id of ['auto', 'basket']) {
+        await pick(id)
+        await button('Aperçu').click()
+        const expected = compare({ mode: id, a: 2005, b: 2025 })
+        assert.equal(await p.locator('[data-tweet]').innerText(), expected.text)
+        await button('Copier le texte').click()
+        assert.equal(await p.evaluate(() => navigator.clipboard.readText()), expected.text)
+        await p.getByRole('tab', { name: 'Image', exact: true }).click()
+        const img = p.locator('.publication-image-stage img')
+        await img.waitFor()
+        assert.equal(await img.getAttribute('alt'), expected.alt)
+        await img.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+        await p.screenshot({ path: dir + '/' + id + '-' + width + '.png' })
+        const pending = p.waitForEvent('download')
+        await button('Télécharger le PNG').click()
+        const dl = await pending
+        assert.deepEqual(await readFile(await dl.path()), await readFile(dir + '/' + id + '.png'))
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        await p.getByRole('tab', { name: 'Texte', exact: true }).click()
+        await button('Réglages').click()
+      }
+      await pick('clock')
+    }
     await p.evaluate(() => scrollTo(0, 0))
     assert((await p.locator('h1').boundingBox()).height < 110)
     await p.screenshot({ path: dir + '/mobile-' + width + '.png' })
@@ -89,7 +169,8 @@ try {
   await button('Autre suggestion').press('Enter')
   const next = await subject.getAttribute('data-value')
   assert.notEqual(next, 'clock')
-  await p.reload({ waitUntil: 'networkidle' })
+  if (full) await visit()
+  else await p.reload({ waitUntil: 'networkidle' })
   assert.equal(await subject.getAttribute('data-value'), next)
   await p.getByText('Historique local · 1', { exact: true }).click()
   await p.locator('.tool-settings details[open] button').first().click()

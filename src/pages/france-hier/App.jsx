@@ -104,8 +104,7 @@ export default function France(props) {
   }, [state])
   const render = useCallback(() => {
     const canvas = document.createElement('canvas')
-    draw(canvas, result)
-    return canvas
+    return draw(canvas, result)
   }, [result])
   const filename = 'france-' + mode + '-' + a + '-' + b + '.png'
   function update(changes) {
@@ -148,9 +147,10 @@ export default function France(props) {
       update(next)
     }
   }
-  function download() {
+  async function download() {
     try {
-      render().toBlob((blob) =>
+      const canvas = await render()
+      canvas.toBlob((blob) =>
         blob ? downloadPublicationBlob(blob, filename) : notifyPublication('PNG indisponible', 'error'),
       )
     } catch {
