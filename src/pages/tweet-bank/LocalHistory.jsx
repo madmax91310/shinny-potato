@@ -47,7 +47,7 @@ export default function LocalHistory({profile,items, replace, archives}) {
   }
   function apply() {
     download(items,profile)
-    setPrevious(items)
+    setPrevious({items,nextIds:new Set(selected)})
     const next = applyHistory(items,preview,selected)
     replace(next)
     setMessage((next.length-items.length)+' événements chargés. La banque initiale reste intacte.')
@@ -55,11 +55,16 @@ export default function LocalHistory({profile,items, replace, archives}) {
   }
   return <details className="tb-history">
     <summary>Historique X local · {items.length} événements chargés</summary>
-    <p>{profile ? 'Profil local actif. Attendez la confirmation de sauvegarde avant de quitter.' : 'Sans profil, lecture en mémoire dans cet onglet. Pour conserver le lot, créez un profil avant de charger.'} Aucun envoi. « Enregistrer le lot » exporte les événements en clair. Gardez ce fichier privé. Pour restaurer un lot, prévisualisez sa sauvegarde dans une sélection vide et validez les sections voulues. Avant import, une sauvegarde est proposée au téléchargement (dernier profil chiffré enregistré ou lot précédent en clair sans profil).</p>
+    <p>{profile ? 'Profil local actif. Attendez la confirmation de sauvegarde avant de quitter.' : 'Sans profil, lecture en mémoire dans cet onglet. Pour conserver le lot, créez un profil avant de charger.'} En mode synchronisé, les changements sont transmis chiffrés. « Enregistrer le lot » exporte les événements en clair. Gardez ce fichier privé. Pour restaurer un lot, prévisualisez sa sauvegarde dans une sélection vide et validez les sections voulues. Avant import, une sauvegarde est proposée au téléchargement (dernier profil chiffré enregistré ou lot précédent en clair sans profil).</p>
     <label>Prévisualiser un lot JSON <input type="file" accept=".json" onChange={inspect} disabled={busy}/></label>
     <div className="tb-flags">
       <button type="button" className="tb-chip" onClick={()=>download(items)}>Enregistrer le lot</button>
-      {previous && <button className="tb-chip" disabled={busy} onClick={()=>{replace(previous,true);setPrevious(null);reset();setMessage('Historique précédent restauré.')}}>Annuler le dernier chargement</button>}
+      {previous && <button className="tb-chip" disabled={busy} onClick={()=>{
+        const old=new Set(previous.items.map(r=>r.status))
+        const keep=items.filter(r=>old.has(r.status) || !previous.nextIds.has(r.status))
+        if (profile?.privateSite && !window.confirm('Retirer les '+(items.length-keep.length)+' événements du dernier chargement sur ce profil et ses appareils ?')) return
+        replace(keep,true);setPrevious(null);reset();setMessage('Historique précédent restauré.')
+      }}>Annuler le dernier chargement</button>}
       {!!items.length && !profile && <button className="tb-chip" disabled={busy} onClick={()=>{replace([]);setPrevious(null);reset();setMessage('Historique fermé.')}}>Fermer le lot</button>}
     </div>
     <p role="status">{message}</p>

@@ -2,7 +2,7 @@ import { publicationDates } from './x-history.js'
 
 import { enrichBank } from './history.js'
 import { contentValidity, bankToday } from './validity.js'
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, useRef, useLayoutEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { TWEETS as ARCHIVED_TWEETS, CATEGORIES, COOLDOWN_DAYS } from './data'
 import { selectBank, publicationBadge, todayStr, isInCooldown } from './lib'
@@ -21,14 +21,16 @@ const BankFilters = lazy(() => import('./BankFilters.jsx'))
 const TweetVariantCard = lazy(() => import('./TweetVariantCard.jsx'))
 const ARCHIVES = ARCHIVED_TWEETS.map(curateTweet)
 
-import Profile from './Profile.jsx'
+import Profile,{BankEntrance} from './Profile.jsx'
 
-export default function App() {
+export default function App({PrivateAccess}={}) {
   const [profile,change]=useState(null)
-  return <Bank key={profile?.id || 'guest'} profile={profile} change={change}/>
+  if (PrivateAccess && !profile) return <PrivateAccess change={change}/>
+  const bank=<Bank PrivateAccess={PrivateAccess} key={profile?.id || 'guest'} profile={profile} change={change}/>
+  return PrivateAccess ? bank : <BankEntrance>{bank}</BankEntrance>
 }
 
-function Bank({profile,change}) {
+function Bank({profile,change,PrivateAccess}) {
   const [searchParams] = useSearchParams()
   const requestedCategory = searchParams.get('category')
   const [today, setToday] = useState(bankToday)
@@ -40,11 +42,29 @@ function Bank({profile,change}) {
   const [reserve,setReserve]=useState(profile?.value.reserve || [])
   const [review,toggle]=useState(Boolean(profile?.value.reserve?.length || profile?.value.items.some(r=>r.review)))
   const [status,report]=useState('Profil local ouvert')
-  useEffect(()=>{
-    if (!profile || (items===profile.value.items && drafts===profile.value.drafts && overrides===profile.value.dates && (!profile.value.reserve || reserve===profile.value.reserve))) return
+  const shown=useRef(profile?.value)
+  useLayoutEffect(()=>{
+    if (!profile?.privateSite) return
+    profile.onValue=value=>{
+      shown.current=value
+      setItems(value.items)
+      setReserve(value.reserve)
+      setDrafts(value.drafts)
+      setLastPub(value.dates)
+    }
+    profile.onRecovered=()=>report('Profil enregistré sur cet appareil')
+    profile.onExpired=()=>change(null)
+    profile.start()
+    return ()=>profile.close()
+  },[profile,change,setDrafts,setLastPub])
+  useLayoutEffect(()=>{
+    const previous=shown.current
+    if (!profile || (items===previous.items && drafts===previous.drafts && overrides===previous.dates && (!previous.reserve || reserve===previous.reserve))) return
+    const next={...previous,items,drafts,dates:overrides,reserve}
+    shown.current=next
     let active=true
     report('Enregistrement…')
-    profile.save({...profile.value,items,drafts,dates:overrides,reserve}).then(()=>{
+    profile.save(next,previous).then(()=>{
       if(active) report('Profil enregistré sur cet appareil')
     },error=>{
       if(active) report(error.name==='Error' ? error.message : 'Échec de sauvegarde. Exportez avant de quitter.')
@@ -105,9 +125,10 @@ function Bank({profile,change}) {
     <div className={`tb-scope${sunday ? ' is-sunday' : ''}`}>
       <PageHeader
         title="Banque de tweets à recycler"
-        subtitle={review ? "Archives privées · sur cet appareil uniquement" : `${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
+        subtitle={review ? "Archives privées" : `${TWEETS.length} textes archivés — la fraîcheur du contenu et le repos de ${COOLDOWN_DAYS} jours sont contrôlés séparément.`}
       />
 
+      {PrivateAccess && <PrivateAccess profile={profile} change={change} status={status}/>}
       <Profile profile={profile} change={change} status={status}/>
       {profile && <Suspense fallback={<p>Ouverture des archives…</p>}>
         <PrivateReview profile={profile} items={items} archives={initial} reserve={reserve} active={review} toggle={toggle}
@@ -125,7 +146,7 @@ function Bank({profile,change}) {
         <Button type="button" variant={sunday ? 'primary' : 'secondary'} onClick={() => set({ view:'bank', origin:'initial', best:false, once:false, period:'', age:'', subtopic:'', state:'', outside:false, topic:'', favorite:false, first:false, unpublished:false, archiveView: '', category: 'Question dimanche', month: null, format: null, search: '', hideCooldown: false })}>☀️ Question dimanche</Button>
       </nav>
       {sunday && <Suspense fallback={<p>Chargement des questions…</p>}><SundayPanel tweets={TWEETS} drafts={drafts} setDrafts={setDrafts} resetFilters={set} list={list} groupDates={groupDates} randomId={randomId} setRandomId={setRandomId} /></Suspense>}
-      {!sunday && <section className="tb-cloud" aria-label="Mes tweets">
+      {!PrivateAccess && !sunday && <section className="tb-cloud" aria-label="Mes tweets">
         <div>
           <h2>Mes tweets · espace privé</h2>
           <p>Ici, les brouillons, les favoris et les corrections restent dans ce navigateur. Connectez-vous à Mes tweets pour consulter vos textes privés.</p>

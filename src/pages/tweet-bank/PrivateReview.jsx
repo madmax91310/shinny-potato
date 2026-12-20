@@ -77,7 +77,14 @@ export default function PrivateReview({profile,status,items,reserve,archives,rep
     finally {wait(false)}
   }
   function apply() {
-    const next=importReview(plan,items,reserve)
+    // The other device may have finished importing while this preview was open.
+    const current=planReview({schema:'private-review-1',items:plan.map(p=>p.row)},items,reserve,archives)
+    if(current.some((p,i)=>p.kind!==plan[i].kind)){
+      show(current)
+      report('Profil modifié depuis l’aperçu. Vérifiez les nouveaux compteurs avant de confirmer.')
+      return
+    }
+    const next=importReview(current,items,reserve)
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([profile.exportRaw()],{type:'application/json'}))
     a.download='avant-import-'+Date.now()+'.json'
@@ -94,7 +101,7 @@ export default function PrivateReview({profile,status,items,reserve,archives,rep
     {active && <>
       <details className="tb-history" open={!rows.length && !reserve.length}>
         <summary>Importer une sélection privée</summary>
-        <p>Le fichier reste sur cet appareil. Vérifiez les compteurs avant de charger. Une sauvegarde chiffrée du profil sera proposée au téléchargement.</p>
+        <p>Le fichier est lu localement. En mode synchronisé, les ajouts sont transmis chiffrés. Vérifiez les compteurs avant de charger. Une sauvegarde chiffrée du profil sera proposée au téléchargement.</p>
         <label>Aperçu du fichier privé <input type="file" accept=".json,application/json" disabled={blocked} onChange={inspect}/></label>
         {!!plan.length && <>
           <p>{Object.entries(kinds).map(([k,label])=>label+' '+plan.filter(p=>p.kind===k).length).join(' · ')}</p>
@@ -107,7 +114,9 @@ export default function PrivateReview({profile,status,items,reserve,archives,rep
         </>}
       </details>
       {undo && <button className="tb-chip" disabled={blocked} onClick={()=>{
-        replace(undo(items,reserve));remember(null);show([]);reset();report('Dernier import annulé. Variantes conservées.')
+        const next=undo(items,reserve)
+        if (profile.privateSite && !window.confirm('Annuler le dernier import sur ce profil et ses appareils ? Il restera '+next.items.length+' publications et '+next.reserve.length+' idées.')) return
+        replace(next);remember(null);show([]);reset();report('Dernier import annulé. Variantes conservées.')
       }}>Annuler cet import</button>}
       <p role="status">{message}</p>
       <nav aria-label="Mes sélections" className="tb-review-tabs">
