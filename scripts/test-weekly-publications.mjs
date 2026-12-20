@@ -14,7 +14,7 @@ const formats = [
   ['/comparatif-etf', 'Comparatif ETF', 'Comparatif ETF'],
   ['/il-y-a-x-ans', 'Il y a X ans', 'Il y a X ans'],
   ['/performance-depuis', 'Performance depuis', 'Performance depuis'],
-  ['/pouvoir-achat', 'Pouvoir d’achat', "Pouvoir d'achat"],
+  ['/pouvoir-achat', 'La France d’hier à aujourd’hui', 'Comparaison historique'],
 ]
 let browser
 try {
