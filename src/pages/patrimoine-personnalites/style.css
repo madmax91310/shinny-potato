@@ -1,0 +1,21 @@
+.pp {max-width:1120px;margin:auto;padding:16px;overflow-wrap:anywhere}
+.pp-grid {display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);gap:20px;margin-top:20px;align-items:start}
+.pp-grid section {display:grid;gap:16px;min-width:0;background:var(--ui-surface,#fff);padding:clamp(14px,2vw,26px);border:1px solid var(--ui-line,#ddd);border-radius:16px}
+.pp-grid section>* {min-width:0}
+.pp-grid h2 {font-size:1.24rem;font-weight:700}
+.pp-grid .pp-field {display:grid;gap:6px;font-weight:600}
+.pp-actions button[aria-pressed] {background:transparent;color:inherit;border:1px solid var(--ui-line,#ccc);padding:10px;border-radius:10px;min-width:0;width:100%;font-weight:500;cursor:pointer}
+.pp-actions {display:flex;flex-wrap:wrap;gap:8px}
+.pp-actions button {flex:1 1 128px}
+.pp-actions button[aria-pressed=true] {background:#123d50;color:white}
+.pp-note {background:#fff2da;border-radius:10px;padding:12px;color:#764710}
+.pp-tweet {white-space:pre-line;line-height:1.48}
+.pp-grid img {width:100%;max-width:470px;justify-self:center;border-radius:12px}
+.pp-grid summary {cursor:pointer;font-weight:600}
+.pp-grid a {text-decoration:underline}
+@media(max-width:760px){.pp-grid{grid-template-columns:minmax(0,1fr)}.pp{padding:4px}}
+.pp-evidence {display:grid;gap:12px}
+.pp-evidence h3 {font-weight:700;margin-top:8px}
+.pp-evidence strong {font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums}
+.pp-evidence a {text-underline-offset:3px}
+.pp-tweet {overflow-wrap:anywhere}
