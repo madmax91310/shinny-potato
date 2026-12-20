@@ -106,7 +106,11 @@ export function publicationLabel(asset) {
 }
 
 export function subject(asset) {
-  return publicationLabel(asset).replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
+  return publicationLabel(asset)
+    .replace(/^(?=CAC 40$|S&P 500$|MSCI |FTSE All-World |Russell 2000$|Nasdaq-100$)/, 'le ')
+    .replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
+    .replace(/^ETF /, 'l’ETF ').replace(/^Monétaire euro /, 'le fonds monétaire en euros ')
+    .replace(/^Argent \(/, 'l’argent (')
     .replace(/^Or \(once, moyenne mensuelle\)$/, 'l’or')
 }
 

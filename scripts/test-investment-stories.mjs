@@ -150,3 +150,8 @@ for (const isin of ['IE00BK5BR626', 'IE00B8GKDB10']) {
   const state = { ...base, assetId: 'etf' + isin, mode: 'lump', startYear: 2026, startMonth: 10 }
   assert(buildTweetText(state, derive(state)).includes(isin))
 }
+
+for (const [assetId, name] of [['cac40','le CAC 40'],['sp500','le S&P 500'],['soxx','l’ETF'],['silver','l’argent'],['sp-global','S&P Global']]) {
+  const state = {...base, assetId, startYear:2026, startMonth:4, mode:'lump',currency:'native'}
+  assert(buildTweetText(state,derive(state)).includes('sur '+name))
+}
