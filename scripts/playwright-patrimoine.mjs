@@ -1,0 +1,58 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdir, writeFile, readFile} from 'node:fs/promises'
+const out=process.env.GALLERY || '/tmp/patrimoine'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
+try {
+ const page=await browser.newPage({permissions:['clipboard-read','clipboard-write']})
+ page.on('pageerror',err=>console.error(err.message))
+ page.setDefaultTimeout(12000)
+ await page.goto((process.env.BASE_URL||'http://localhost:5181/shinny-potato/')+'patrimoine-personnalites')
+ const root=page.locator('.pp')
+ const button=name=>root.getByRole('button',{name})
+ await button('Publiables').click()
+ assert.equal(await root.locator('img').count(),0)
+ await button('Démonstrations').focus()
+ await page.keyboard.press('Enter')
+ let html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Patrimoine · Démonstrations</title><style>body{font:18px/1.5 system-ui;max-width:1080px;margin:auto;background:#faf9f5}img{max-width:100%;vertical-align:top}p{white-space:pre-line}</style><h1>Épargnant Libre · Démonstrations</h1>'
+ for(const id of ['A','B','C']){
+   await root.getByLabel('Personnalité').selectOption(id)
+   const image=root.locator('img')
+   await image.waitFor()
+   const alt=await image.getAttribute('alt')
+   const tweet=await root.locator('.pp-tweet').textContent()
+   assert(tweet.endsWith('cas fictif '+id))
+   await button('Copier le texte').click()
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
+   const [file]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
+   await file.saveAs(out+'/'+id+'.png')
+   await page.getByRole("button",{name:"Fermer la confirmation"}).click()
+   const png=await readFile(out+'/'+id+'.png')
+   assert.equal(png.readUInt32BE(16),1080)
+   assert.equal(png.readUInt32BE(20),1350)
+   assert.equal(await image.getAttribute('src'),'data:image/png;base64,'+png.toString('base64'))
+   await writeFile(out+'/'+id+'.txt',tweet+'\n\nTexte alternatif\n'+alt)
+   html+='<h2>Cas '+id+'</h2><p>'+tweet+'</p><a href="'+id+'.png">PNG original</a><p>'+alt+'</p>'
+   for(const width of [360,390]){
+     await page.setViewportSize({width,height:844})
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+     await root.screenshot({path:out+'/'+id+'-ui-'+width+'.png'})
+     await page.evaluate(w=>{const img=document.querySelector('.pp img').cloneNode(); img.id='proof'; img.style='display:block;width:'+w+'px;position:absolute;top:0;left:0;z-index:99999;max-width:none';document.body.append(img)},width)
+     const name=id+'-'+width+'.png'
+     await page.locator('#proof').screenshot({path:out+'/'+name})
+     await page.locator('#proof').evaluate(e=>e.remove())
+     html+='<a href="'+id+'-ui-'+width+'.png"><img src="'+name+'" alt="'+alt+'"></a> '
+   }
+   await page.setViewportSize({width:1280,height:960})
+ }
+ await writeFile(out+'/index.html',html+'</html>')
+ assert.equal(await page.evaluate(()=>localStorage.getItem('patrimoine-personnalites:v1')),null)
+ await button('Marquer comme relu').click()
+ await button('Suggérer').click()
+ await root.getByLabel('Catégorie').selectOption({label:'Sportifs'})
+ await root.getByText('Aucun résultat exportable').waitFor()
+ await page.reload()
+ await root.getByText('Historique local (1)').waitFor()
+ console.log('3 PNG, presse-papiers, clavier, filtres, historique et largeurs 360/390 validés')
+}finally {await browser.close()}

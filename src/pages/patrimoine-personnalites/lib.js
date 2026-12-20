@@ -1,0 +1,93 @@
+import { types, qualities } from './data.js'
+
+export const euro = n => Number.isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:2})+' €' : 'Inconnu'
+export const day = date => date.split('-').reverse().join('/')
+const positive = n => Number.isFinite(n) && n > 0
+const money = n => Number.isFinite(n) && n >= 0
+const share = n => positive(n) && n <= 1
+
+// Seuls les droits économiques proportionnels permettent cette approximation.
+export function sci({assets,debt,rights,proportional}) {
+  if (!proportional || !money(assets) || !money(debt) || debt>assets ||
+      !rights?.length || !rights.every(share)) return null
+  return rights.reduce((net,right)=>net*right,assets-debt)
+}
+
+export function holding(r,date) {
+  if (!Number.isSafeInteger(r.quantity) || !positive(r.quantity) ||
+      !Number.isSafeInteger(r.totalShares) || !share(r.fraction) ||
+      r.quantity/r.totalShares !== r.fraction || !positive(r.price) || r.priceDate !== date ||
+      !r.quoteCurrency || !positive(r.fx) ||
+      (r.quoteCurrency==='EUR' ? r.fx!==1 : r.fxDate!==date)) return null
+  return Math.round(r.quantity*r.price*r.fx*100)/100
+}
+
+export function balance(period) {
+  const keys = new Set()
+  let assets=0, debts=0
+  for (const row of period.rows) {
+    const key=row.exposure || row.key
+    if (!key || keys.has(key) || !types.includes(row.type) || !share(row.fraction) ||
+      (row.date && row.date!==period.date) || (row.scope && row.scope!==period.scope) ||
+      row.settled || row.underlying || row.nominal!=null) return null
+    keys.add(key)
+    // Montants déjà attribués, jamais une seconde multiplication.
+    const value = row.type==='Titres' ? holding(row,period.date) : row.amount
+    if (!money(value)) return null
+    if (row.type==='Dettes') debts+=value
+    else assets+=value
+  }
+  if (!period.assetsComplete || !period.debtsComplete || !period.rows.length ||
+      (!period.rows.some(r=>r.type==='Dettes') && !period.noDebtConfirmed)) return null
+  return {assets,debts,net:assets-debts}
+}
+
+export function angles(d) {
+  if (d.quality!==qualities[0]) return [d.quality===qualities[1]?'Participation':'Estimation']
+  return [...(d.periods.length===2?['Évolution']:[]),'Portrait','Ventilation']
+}
+
+export function prepare(d,angle,index=0) {
+  if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
+  if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
+  const p=d.periods[index]
+  if (!p || d.currency!=='EUR' || !d.method || !d.limit || !d.organization ||
+    (!d.demo && (!d.authorized || !d.url || !d.hash || !d.published || !d.collected))) return null
+  const name=d.name, date=day(p.date), scope=p.scope
+  const r=p.rows[0]
+  let title,body,cards
+  if(angle==='Évolution'){
+    const [a,b]=d.periods
+    const basis=x=>JSON.stringify([x.scope,x.method||d.method,x.rows.map(y=>[y.key,y.type,y.fraction]).sort()])
+    if(a.date>=b.date || basis(a)!==basis(b)) return {warning:'Dates, méthode ou périmètre différents. Comparaison suspendue.'}
+    const totals=d.periods.map(balance)
+    if(totals.includes(null)) return null
+    title='Patrimoine déclaré'
+    cards=totals.map((v,i)=>[day(d.periods[i].date),euro(v.net),'Actifs · '+euro(v.assets),'Dettes · '+euro(v.debts)])
+    body=`🇫🇷 Quel patrimoine net ${name} a-t-elle déclaré en début et en fin de mandat ?\n\n${cards.map(c=>c[0]+' → '+c[1]).join('\n')}`
+  } else if(angle==='Participation'){
+    const value=holding(r,p.date)
+    if(value===null || r.type!=='Titres' || p.rows.length!==1) return null
+    const part=r.fraction.toLocaleString('fr-FR',{style:'percent',maximumFractionDigits:6})
+    title='Valeur de sa participation'
+    cards=[['Cours du '+date,euro(value),part+' · '+r.key,r.quantity.toLocaleString('fr-FR')+' titres à '+euro(r.price*r.fx)]]
+    body=`${name} détient ${part} du capital de la société ${r.key}.\n\nAu cours du ${date}, cette participation valait ${euro(value)}.`
+  } else if(angle==='Estimation'){
+    if(!money(r.low)||!money(r.high)||r.low>r.high||p.rows.length!==1) return null
+    title='Estimation de '+d.organization
+    cards=[[date,euro(r.low)+' à '+euro(r.high),r.key,d.method]]
+    body=`Que vaut la collection de la famille de ${name} ?\n\nEn ${p.date.slice(0,4)}, ${d.organization} l’a estimée entre ${euro(r.low)} et ${euro(r.high)}. Méthode retenue · ${d.method}.`
+  } else {
+    const v=balance(p)
+    if(!v) return null
+    title=angle==='Portrait'?'Patrimoine net déclaré':'Ventilation du patrimoine'
+    const lines=p.rows.map(x=>x.type+' · '+euro(x.amount))
+    cards=[[date,euro(v.net),...angle==='Portrait'?['Actifs · '+euro(v.assets),'Dettes · '+euro(v.debts)]:lines]]
+    body=`${name} a déclaré un patrimoine net de ${euro(v.net)} au ${date}.\n\n${cards[0].slice(2).join('\n')}`
+  }
+  const credit=d.demo?'cas fictif '+d.id:d.organization+' '+d.url
+  const tweet=(d.demo?'Démonstration · ':'')+body+'\n\n'+d.limit+'\n\nSource — '+credit
+  return {title,name,scope,cards,tweet,credit,demo:d.demo,limit:d.limit,
+    alt:[d.demo?'Démonstration':'',title,name,scope,...cards.flat(),d.limit].filter(Boolean).join('. '),
+    key:[d.id,d.version,angle,angle==='Évolution'?d.periods.map(x=>x.date).join('/'):p.date,scope].join('|')}
+}

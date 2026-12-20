@@ -9,6 +9,8 @@ import { INVESTORS } from './data/investor-roster.js'
 export const TOOLS = [
   { to: '/portefeuilles-publics', title: 'Portefeuilles publics', icon: '🔎', accent: '#65d5b0', description: 'Réserve de portefeuilles publics, relevés vérifiés, tweets et images du portefeuille de la semaine.', status: 'disponible' },
   ETF_FLOW_TOOL,
+  { to: '/patrimoine-personnalites', title: 'Le patrimoine des personnalités', icon: '🏛️', accent: '#65d5b0',
+    publicationDay: 'Publication ponctuelle', description: 'Comparer des déclarations et distinguer participation et patrimoine personnel.', status: 'disponible' },
   { to: '/comparateur-indices', title: 'Comparateur d’indices',
     icon: '📐', accent: '#38bdf8',
     description: 'Compare deux indices : expositions, règles de sélection, performances et ETF associés.', status: 'disponible' },
@@ -167,7 +169,7 @@ export const TOOLS = [
 export const TOOL_GROUPS = [
   { id: 'compare', title: 'Comparer et simuler', description: 'Mettre les placements et leurs résultats en perspective.', paths: ['/comparateur-indices', '/classements-performances', '/comparatif-courtiers', '/calculateur-investissement'] },
   { id: 'portfolio', title: 'Construire un portefeuille', description: 'Explorer des allocations et les choix des investisseurs.', paths: ['/le-dca-de', '/le-budget-de', '/portefeuilles-publics', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-investisseurs'] },
-  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-en-cartes', '/france-100-menages', '/banque-tweets'] },
+  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/hey-grok', '/fiches-pratiques', '/radar-editorial', '/presentations', '/patrimoine-personnalites', '/fiche-lexique', '/comparatif-etf', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/faits-marquants-marches', '/france-en-cartes', '/france-100-menages', '/banque-tweets'] },
   { id: 'data', title: 'Gérer les données', description: 'Retrouver les sources et les prochaines mises à jour.', paths: ['/bibliotheque-donnees', '/donnees-a-revoir'] },
 ].map(group => ({ ...group, tools: group.paths.map(path => ({ ...TOOLS.find(tool => tool.to === path), summary: TOOL_SUMMARIES[path] })).filter(tool => !tool.hidden) }))
 
@@ -182,7 +184,7 @@ export const WEEKLY_ORDER = [
   '/performance-depuis', '/calculateur-investissement',
   '/classements-performances',
   '/duels-portefeuilles', '/fiches-etf',
-  '/presentations',
+  '/presentations', '/patrimoine-personnalites',
   '/portefeuilles-investisseurs', '/portefeuilles-publics', '/faits-marquants-marches',
   '/il-y-a-x-ans', '/pouvoir-achat',
   '/le-dca-de', '/le-budget-de', '/comparatif-courtiers',
@@ -194,7 +196,7 @@ export const HOME_TOOLS = TOOL_GROUPS.flatMap(group => group.tools.map(tool => (
 // Navigation éditoriale. Les familles techniques ci-dessus restent celles des exports.
 export const LIBRARY = [
   ['news', 'Actualité', ['/radar-editorial', '/flux-etf', '/idees-classements', '/hey-grok', '/faits-marquants-marches']],
-  ['learn', 'Pédagogie', ['/fiches-etf', '/presentations', '/fiche-lexique', '/fiches-pratiques', '/tweets-factsheets']],
+  ['learn', 'Pédagogie', ['/fiches-etf', '/presentations', '/patrimoine-personnalites', '/fiche-lexique', '/fiches-pratiques', '/tweets-factsheets']],
   ['chart', 'Comparaisons', ['/comparatif-etf', '/comparatif-courtiers', '/comparateur-indices', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
   ['case', 'Portefeuilles', ['/le-dca-de', '/generateur-portefeuilles', '/duels-portefeuilles', '/portefeuilles-publics', '/portefeuilles-investisseurs']],
   ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-en-cartes', '/france-100-menages']],

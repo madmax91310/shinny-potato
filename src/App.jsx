@@ -32,6 +32,7 @@ const FranceCartes = lazy(() => import('./pages/france-cartes/App'))
 const HouseholdApp = lazy(() => import('./pages/france-100-menages/App'))
 const DataReview = lazy(() => import('./pages/data-review/App'))
 const Presentations = lazy(() => import('./pages/presentations/App'))
+const PersonalWealth = lazy(() => import('./pages/patrimoine-personnalites/App'))
 const InvestorPortfolio = lazy(() => import('./pages/investor-portfolio/App'))
 
 const FORMAT_COMPONENTS = {
@@ -69,6 +70,7 @@ const TOOL_ELEMENTS = {
   '/faits-marquants-marches': <MarketFacts />,
   '/banque-tweets': <TweetBank />,
   '/tweets-factsheets': <FactsheetTweets />,
+  '/patrimoine-personnalites': <PersonalWealth />,
   '/portefeuilles-investisseurs': <InvestorPortfolio />,
 }
 
