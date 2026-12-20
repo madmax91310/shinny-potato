@@ -19,12 +19,12 @@ function statement(d){
         r.lines.every(n=>Number.isInteger(n)&&n>0))))return null
   if(pair&&(reports[0].ref!=='000034674118'||reports[1].ref!=='000045682754'||reports[0].date>=d.date))return null
   const cards=reports.map(r=>[
-    (jo?'Signé le ':r.date===r.filed?'Dépôt du ':'Valeur au ')+dateLabel(r.date),
+    (jo?'Décl. du ':r.date===r.filed?'Dépôt du ':'Valeur au ')+dateLabel(r.date),
     money(sum(r.values)),unit,...(pair?[]:[r.values.length===1?'Une ligne déclarée':r.values.length+' lignes additionnées'])
   ])
   const credit=jo?'Journal officiel':'HATVP · ADEL'
-  const limit=pair?'Seul le solde de ce prêt est comparé.':'Ce poste ne donne pas le patrimoine net.'
-  const body=cards.map(([stamp,value])=>stamp+' · '+value).join('\n')
+  const limit=pair?'Comparaison limitée à ce prêt.':'Ce poste ne donne pas le patrimoine net.'
+  const body=cards.map(([stamp,value])=>stamp.replace('Décl. du','Déclaration du')+' · '+value).join('\n')
   const tweet=hook+'\n\n'+name+' · '+title+'\n'+unit+'\n'+body+'\n'+limit+'\n\n'+credit+'\n'+reports.map(r=>r.url).join('\n')
   return {cards,title,credit,limit,tweet,banner:'DÉCLARATION · EUR',scope:'France',value:cards.at(-1)[1]}
 }
@@ -41,7 +41,7 @@ function shares(d){
   const cards=[['Au '+stamp,value,'Actions '+asset,'Détention directe']]
   const credit='SEC · Form '+d.document
   const limit='Ce bloc ne mesure pas la fortune totale.'
-  const tweet='📊 '+company+' · Participation directe de '+name+'\n\n'+hook+'\nLe '+stamp+', le solde déclaré était de '+value+' actions '+asset+'.\n\n'+credit+' '+url
+  const tweet='📊 '+name+' · Participation directe dans '+company+'\n\n'+hook+'\nLe '+stamp+', le solde déclaré était de '+value+' actions '+asset+'.\n\n'+credit+' '+url
   return {cards,title,credit,limit,tweet,value,banner:'ACTIONS EN DIRECT',scope:'Titres'}
 }
 
