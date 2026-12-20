@@ -100,7 +100,7 @@
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "sha256": "dab1668a2a50e889f89591c286e486bf0960a7c1ac6f66323ab307d773fe3001",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "FR0013380607",
@@ -1035,8 +1035,8 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
-      "lastSuccessAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
+      "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
       "status": "validated",
       "asOf": "2026-12-16"
     }
@@ -1134,7 +1134,7 @@
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "sha256": "8d24b67e911366b0c1427bdf9df370c15310d01347f552279035a75e296dfde0",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "FR0007056841",
@@ -1993,8 +1993,8 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
-      "lastSuccessAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
+      "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
       "status": "validated",
       "asOf": "2026-12-16"
     }
@@ -2096,7 +2096,7 @@
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "sha256": "06870f65c9c9f4b9bf8ae081ac9b29fba009e58b0dd25243fd05a4771c115c38",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "LU0252633754",
@@ -2987,8 +2987,8 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
-      "lastSuccessAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
+      "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
       "status": "validated",
       "asOf": "2026-12-16"
     }
@@ -3090,7 +3090,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-korea-index.pdf",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "label": "Composition officielle automatisée · MSCI Korea",
         "sha256": "14fd46400f6ee73b605ee2f59d3782f6f17b6e673151659b2a06c1b66ada65d7"
       },
@@ -3405,14 +3405,14 @@
       }
     },
     "status": {
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
-      "lastSuccessAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
+      "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
       "status": "validated",
       "asOf": "2026-11-30"
     },
     "companyFund": {
       "asOf": "2026-12-17",
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
       "basis": "physical-creation-basket",
       "complete": true,
       "rows": [
@@ -3909,17 +3909,27 @@
           0.27
         ]
       ],
-      "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
-      "sha256": "49895a5329822400d9eb05b23f76b2256a92af705e0c317f49e25b1830f8009e",
+      "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.17",
+      "sha256": "ae3b0172c9cf59248d62cbefb4ba9ef6e8c16cd13732635b2b7a93b287676092",
+      "datedBasketProof": {
+        "requestedAsOf": "2026-12-17",
+        "serverFileName": "HANARO MSCI KOREA TR_PDF_2026.12.17.xlsx",
+        "fragmentUrl": "https://www.hanaroetf.com/api/v1/fund/CEBA1E927AC1478B/get-fund-holdings-list?baseDate=2026.12.17",
+        "fragmentSha256": "989937596331819caa2c527f5eba26124b1a44ce2bc4567a459d2a40c0c01aab",
+        "latestPublisherAsOf": "2026-12-18",
+        "publicationPageUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+        "method": "Same-date physical basket explicitly confirmed by issuer download filename and every HTML/Excel position; latest mismatched basket excluded"
+      },
+      "cashWeightPct": 0.14,
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
       "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
-      "identityCheckedAt": "2026-12-18",
+      "identityCheckedAt": "2026-12-19",
       "identitySha256": "4838bb201f9e4d201ddcddfbff97958f0171bc39bf8686a69ad08cd82ca1d0b7",
       "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "classificationSha256": "e0a7435b598c6946d7cc2d9a8fa38f6240b8ff0dc49110a961f7464582f2f0c1",
+      "classificationSha256": "75fffd289e38750edb3826ca89f6e214b2f3000de8b5dc1e5b9f7cef1c166d79",
       "classificationAsOf": "2026-12-17",
-      "classificationCheckedAt": "2026-12-18T13:19:57.198156+00:00",
+      "classificationCheckedAt": "2026-12-19T12:44:44.611483+00:00",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé."
     },
@@ -23490,8 +23500,8 @@
       }
     },
     "companyStatus": {
-      "checkedAt": "2026-12-18T13:19:57.198156+00:00",
-      "lastSuccessAt": "2026-12-18T13:19:57.198156+00:00",
+      "checkedAt": "2026-12-19T12:44:44.611483+00:00",
+      "lastSuccessAt": "2026-12-19T12:44:44.611483+00:00",
       "status": "validated",
       "asOf": "2026-12-17"
     }
