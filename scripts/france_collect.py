@@ -330,6 +330,13 @@ def check(old, new):
         )
     ):
         raise ValueError("Régression de millésime ou empreinte recyclée")
+    if "quarter" in old:
+        q = new["quarter"]
+        if (q not in (1, 2, 3, 4)
+                or (new["year"], q) < (old["year"], old["quarter"])
+                or (q != old["quarter"] and new["sha256"] == old["sha256"])
+                or new["url"] != f"https://www.insee.fr/fr/statistiques/fichier/2012804/sl_etc_{new['year']}T{q}.xls"):
+            raise ValueError("Édition trimestrielle incohérente")
     # Insee went directly from PMUN 2023 to 2025 on 18 December 2026.
     # Only this reviewed archive may bridge the missing release in old caches.
     population_bridge = (
@@ -345,6 +352,10 @@ def check(old, new):
         raise ValueError("Périmètre modifié")
     for code, ref in old["data"].items():
         row = new["data"][code]
+        if "rate" in ref:
+            if set(row) != {"rate"} or not 0 <= row["rate"] <= 100:
+                raise ValueError("Taux invalide " + code)
+            continue
         if "_T" in ref:
             from france_owners import valid_status
 
@@ -423,6 +434,10 @@ def check(old, new):
 
 
 def latest(source, prev=None):
+    if source == "chomage":
+        from france_chomage import PAGE, read_release
+
+        return read_release(download(PAGE).decode("utf8"), download, date.today(), RULES)
     if source == "owners":
         from france_extra import product, RP
         from france_owners import owners

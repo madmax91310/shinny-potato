@@ -72,7 +72,7 @@ try {
   await page.keyboard.press('End')
   assert.equal(await page.getByRole('tab',{selected:true}).getAttribute('id'),'home-tab-6')
   await page.getByRole('tab',{name:/^Jeudi/}).click()
-  await expect(page.getByRole('tabpanel').locator('[data-period="evening"] .home-free')).toHaveText('Libre')
+  await expect(page.getByRole('tabpanel').locator('[data-period="evening"] a')).toHaveAttribute('href', /patrimoine-personnalites$/)
   await page.goto(base + '/banque-tweets?category=Guide%20ETF')
   const categories = page.locator('.tb-chiprow').filter({has:page.getByRole('button',{name:'Toutes catégories',exact:true})})
   await categories.getByRole('button',{name:'Guides pratiques',exact:true}).waitFor()

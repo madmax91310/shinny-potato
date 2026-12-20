@@ -9,7 +9,7 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
 })
 try {
-  for (const width of [390, 1366])
+  for (const width of [360, 390, 1366])
     for (const cycle of ['A', 'B'])
       for (const code of ['P18', 'P69']) {
         const page = await browser.newPage({
@@ -31,9 +31,9 @@ try {
         assert((await page.locator('.home-week h2').innerText()).includes('Semaine ' + cycle))
         await page.locator('#home-tab-0').click()
         const link = page.locator(
-          '[data-day="0"] [data-period="midday"] a[href$="/france-100-menages"]',
+          '[data-day="0"] [data-period="midday"] a[href*="/france-100-menages"]',
         )
-        assert.match(await link.innerText(), /La France en chiffres/i)
+        assert.match(await link.innerText(), cycle === 'A' ? /Où te situes-tu/ : /Combien faut-il gagner/)
         const checkSlot = async () => {
           assert.equal(
             await link.locator('.workspace-publication-day').innerText(),
@@ -45,10 +45,19 @@ try {
           )
         }
         await checkSlot()
-        assert.equal(await page.locator('[data-day="2"] a[href$="/france-100-menages"]').count(), 0)
+        assert.equal(await page.locator('[data-day="2"] a[href*="/france-100-menages"]').count(), 0)
         await link.click()
         await page.locator('.hh-scope').waitFor()
         assert.match(await page.locator('.hh-scope h1').innerText(), /La France en chiffres/i)
+        if (cycle === 'A') {
+          await page.locator('.el-position').waitFor()
+          await btn('Retour aux sujets').click()
+        } else {
+          await page.getByRole('heading', { name: 'Combien faut-il gagner ?' }).waitFor()
+          await btn('Revenir à la simulation classique').click()
+        }
+        await page.goto(base + '/france-100-menages')
+        await page.locator('.hh-scope').waitFor()
         await view('Réglages')
         assert.equal(await text.inputValue(), edition(catalog.find((x) => x.code === 'N01')).text)
         await choose(page.getByLabel('Sujet', { exact: true }), code)
@@ -105,7 +114,7 @@ try {
         assert(await text.isEditable())
         assert.equal(await page.locator('.hh-scope a[download]').count(), 0)
         // Chaque changement de sujet ou de période ajoute une entrée dans l’historique.
-        for (let step = 0; step < 5 && new URL(page.url()).pathname.endsWith('/france-100-menages'); step++) {
+        for (let step = 0; step < 7 && new URL(page.url()).pathname.endsWith('/france-100-menages'); step++) {
           await page.goBack()
         }
         await page.locator('.home-week').waitFor()

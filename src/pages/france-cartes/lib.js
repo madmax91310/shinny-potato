@@ -1,3 +1,5 @@
+import { indicator, newTopics, snapshots } from './indicateurs.js'
+import chomage from './chomage.json' with { type: 'json' }
 import owners from './owners.json' with { type: 'json' }
 import decile from './decile.json' with { type: 'json' }
 import loyer from './loyer.json' with { type: 'json' }
@@ -22,6 +24,7 @@ export const topics = {
   impot: 'Foyers imposés',
   communes: 'Habitants des petites communes',
   ...extraTopics,
+  ...newTopics,
 }
 // Agrégat publié par l’Insee, jamais calculé sur les médianes départementales.
 const national = {
@@ -118,6 +121,7 @@ export const sources = {
   loyer,
   evolution,
   owners,
+  chomage,
 }
 export function generate(
   id,
@@ -128,7 +132,8 @@ export function generate(
   datasets = sources,
   params = defaults,
 ) {
-  const extra = extraTheme(id, datasets[keys[id]] ?? {}, now, params)
+  const metric = indicator(id, snapshots[id] ?? datasets.chomage ?? {})
+  const extra = metric ?? extraTheme(id, datasets[keys[id]] ?? {}, now, params)
   const theme = extra ?? themes[id],
     social = family(id) === 'revenus',
     price = id === 'prix',
@@ -136,12 +141,14 @@ export function generate(
     house = id === 'maison'
   const kind = house ? 'Maison' : 'Appartement',
     sourceKey =
-      keys[id] ??
+      (metric ? id : keys[id]) ??
       (theme?.tax ? 'ircom' : social ? 'filosofi' : theme ? 'insee' : 'dvf'),
-    source = datasets[sourceKey] ?? { data: {} }
+    source = snapshots[id] ?? datasets[sourceKey] ?? { data: {} }
   const apartment = id === 'appartement' || price
   const { year, fetched } = source
-  const expires = Math.min(
+  const period = metric?.period ?? year
+  const expires = snapshots[id] ? Date.parse(source.reviewBy) : Math.min(
+    id === 'chomage' ? Date.UTC(year, source.quarter * 3, 1 + 190) : Infinity,
     Date.parse(source.checked ?? fetched) + rules.checkDays * 86400000,
     Date.UTC(
       year +
@@ -167,7 +174,7 @@ export function generate(
           ? 's • annexes éventuelles incluses • prix médian au m²'
           : 's • ventes simples • prix médian au m²')) +
     ' • ' +
-    year
+    period
   const rows = Object.entries(geo)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([code, g]) => {
@@ -180,7 +187,7 @@ export function generate(
               median: record.n1 >= 50 && record.after > 0 ? record.after : null,
             }
           : record?.[kind]
-      const raw = !info
+      const raw = info == null
         ? null
         : theme
           ? id === 'niveau' &&
@@ -194,7 +201,7 @@ export function generate(
         code,
         ...g,
         info,
-        reason: !info
+        reason: info == null
           ? Object.hasOwn((sources[sourceKey] ?? source).data, code)
             ? 'Données absentes'
             : 'Hors source'
@@ -204,7 +211,7 @@ export function generate(
               : 'Données absentes'
             : '',
         raw,
-        value: raw == null ? 'ND' : Math.round(raw) + 0, // Normaliser −0 après arrondi.
+        value: raw == null ? 'ND' : metric && unit === '%' ? raw : Math.round(raw) + 0, // Normaliser −0 après arrondi.
       }
     })
   const high = rank(rows, -1),
@@ -223,12 +230,12 @@ export function generate(
   const short = rows.filter((r) => r.info && r.raw === null).map((r) => r.code)
   const coverage = extra
     ? count +
-      ' départements sur 101. Hors classement (ND) • ' +
+      ' départements sur 101' + (count === 101 ? '.' : '. Hors classement (ND) • ' +
       rows
         .filter((r) => r.raw == null)
         .map((r) => r.code)
         .join(', ') +
-      '.'
+      '.')
     : theme?.tax
       ? count + ' départements sur 101.'
       : `${count} départements sur 101. ` +
@@ -246,10 +253,10 @@ export function generate(
     title +
     ' ' +
     subtitle +
-    '. Par code départemental en ' +
+    (metric ? '. Codes en ' : '. Par code départemental en ') +
     unit +
     ' (ND = indisponible). ' +
-    rows.map((r) => r.code + ' ' + r.value).join(extra ? ',' : ', ')
+    rows.map((r) => r.code + ' ' + String(r.value).replace('.', ',')).join(extra ? ',' : ', ')
   const cuts =
     theme?.cuts ??
     (price
@@ -263,7 +270,11 @@ export function generate(
       : undefined
   const credits = attribution(sourceKey, source, reference, id)
   const base = {
-    signed: id === 'evolution',
+    signed: id === 'evolution' || id === 'ecart',
+    decimal: !!metric && unit === '%',
+    caption: metric ? subtitle : '',
+    snapshot: !!snapshots[id],
+    period,
     reference,
     detail: apartment
       ? (r) =>
@@ -314,10 +325,10 @@ export function generate(
   }
   if (base.error) return { ...base, tweet: '' }
   // La carte conserve ses unités compactes. Le texte utilise les euros de Filosofi.
-  const value = (r) => (id === 'niveau' ? r.info.MED_SL : r.value)
+  const value = (r) => (id === 'niveau' ? r.info.MED_SL : id === 'fonciere' ? r.raw : r.value)
   const textUnit = id === 'niveau' ? '€' : unit
   const quantity = (r) =>
-    (id === 'evolution' && value(r) > 0 ? '+' : '') +
+    (base.signed && value(r) > 0 ? '+' : '') +
     fmt(value(r)) +
     ' ' +
     textUnit
@@ -333,7 +344,7 @@ export function generate(
 
   const gap = value(high[0]) - value(low[0])
   const gapLabel =
-    fmt(gap) +
+    fmt(Number(gap.toFixed(2))) +
     ' ' +
     (unit === '%' ? 'point' + (gap > 1 ? 's' : '') : textUnit) +
     ' de différence'
@@ -427,7 +438,7 @@ export function generate(
       ? 'Près de ' + fmt(rounded) + ' € de différence'
       : gapLabel
   const difference = id === 'niveau' ? annualGap + ' par an !' : gapLabel + ' !'
-  const period =
+  const prefix =
     angle !== 'classement' || !theme || reference
       ? ''
       : theme.tax
@@ -460,7 +471,7 @@ export function generate(
       .slice(0, 2)
     const neighbors = near.map((r) => r.name + ' — ' + quantity(r)).join('\n')
     paragraphs.push(
-      `📍 ${subject} ${place(selected)} en ${year} • ${quantity(selected)}`,
+      `📍 ${subject} ${place(selected)} en ${period} • ${quantity(selected)}`,
       `Rang ${selected.place}${selected.tie ? ' ex æquo' : ''} parmi les départements étudiés, ${price ? 'du moins cher au plus cher' : 'de la valeur la plus élevée à la plus faible'}.`,
       theme ? '' : sample(selected),
       'Les deux valeurs les plus proches\n\n' + neighbors,
@@ -468,13 +479,13 @@ export function generate(
     )
   } else if (angle === 'duel') {
     paragraphs.push(
-      `${subject} en ${year} • ${gapLabel} entre ${article(a)} et ${article(b)}.`,
+      `${subject} en ${period} • ${gapLabel} entre ${article(a)} et ${article(b)}.`,
       range,
       context,
     )
   } else {
     if (extra) {
-      const intro = {
+      const intro = metric ? `${id === "chomage" ? "Au" : "En"} ${period}, ${here(a)} contre ${here(b)}.` : {
         decile: `En ${year}, pour entrer dans les 10 % les plus aisés, une personne seule devait disposer de ${quantity(a)} par mois ${place(a)}. Le seuil était de ${quantity(b)} ${place(b)}.`,
         loyer: `Au 3ᵉ trimestre ${year}, le loyer mensuel estimé atteignait ${here(a)}, contre ${here(b)}. Charges comprises.`,
         credit: `À mensualité égale, vous pourriez acheter ${here(a)}, contre ${here(b)}, aux prix de ${year}.`,
@@ -496,7 +507,7 @@ export function generate(
             : difference
       paragraphs.push('🇫🇷 ' + question, intro, delta, context)
     } else
-      paragraphs.push('🇫🇷 ' + question, period + range, difference, context)
+      paragraphs.push('🇫🇷 ' + question, prefix + range, difference, context)
     const numbers = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
     for (const [i, side] of extremes.entries()) {
       const first = side.filter((r) => r.place <= 5)
@@ -511,6 +522,17 @@ export function generate(
           .join('\n'),
       )
     }
+  }
+  if (id === 'prive' || id === 'retraites') {
+    const salary = id === 'prive'
+    const above = high.filter(r => r.raw > (salary ? 3000 : 100 / 3))
+    const statement = salary
+      ? 'le salaire net mensuel moyen dépasse 3 000 € en équivalent temps plein'
+      : 'les retraités représentent plus du tiers des personnes de 15 ans ou plus'
+    paragraphs.push(above.length
+      ? `Dans ${above.length} départements sur ${count}, ${statement}.` +
+        (above.length <= 6 ? ' ' + above.map(r => r.name).join(', ') + '.' : '')
+      : 'Aucun département étudié ne dépasse ce seuil.')
   }
   if (extra && angle === 'local') paragraphs.push(context)
   paragraphs.push(comparison, '💡 ' + explanation, ending)
@@ -609,9 +631,9 @@ export function weekOf(now) {
   return +date
 }
 const groups = [
-  ['appartement', 'maison', 'prix', 'credit', 'evolution', 'loyer'],
-  ['salaires', 'pensions', 'niveau', 'decile'],
-  ['impot', 'pauvrete', 'communes', 'owners'],
+  ['appartement', 'maison', 'prix', 'credit', 'evolution', 'loyer', 'secondaires', 'vacants'],
+  ['salaires', 'pensions', 'niveau', 'decile', 'prive', 'ecart', 'patrimoine', 'livret'],
+  ['impot', 'pauvrete', 'communes', 'owners', 'voitures', 'retraites', 'chomage', 'fonciere'],
 ]
 export function suggestions(
   history,

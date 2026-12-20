@@ -3,6 +3,7 @@ import { sources } from './lib.js'
 import policy from '../../data/freshness-policy.json' with { type: 'json' }
 const rules = policy.franceCartes
 export function late(key, checked, now) {
+  if (!rules.months[key]) return false
   const d = new Date(now)
   return rules.months[key].some((m) => {
     const t = Date.UTC(d.getUTCFullYear(), m - 1, rules.day)
@@ -17,9 +18,13 @@ export function validate(key, source, record, now) {
     !attribution(key, source) ||
     source.rules !== base.rules ||
     source.year < base.year ||
+    (key === 'chomage' && (
+      source.year * 4 + source.quarter < base.year * 4 + base.quarter ||
+      Date.UTC(source.year, source.quarter * 3, 1) > Date.parse(source.published)
+    )) ||
     !Number.isInteger(source.year) ||
     source.year >=
-      new Date(now).getUTCFullYear() +
+      new Date(now).getUTCFullYear() + (key === 'chomage' ? 1 : 0) +
         (key === 'loyer' && new Date(now).getUTCMonth() >= 9 ? 1 : 0) ||
     !/^[a-f0-9]{64}$/.test(source.sha256) ||
     record.sha256 !== source.sha256 ||
@@ -64,6 +69,7 @@ export function validate(key, source, record, now) {
         if (!Number.isFinite(r[k]) || r[k] < 0)
           throw Error('Indicateur invalide')
       if (
+        (key === 'chomage' && (r.rate > 100 || Object.keys(r).length !== 1)) ||
         (key === 'owners' &&
           (!(r._T > r['100'] && r['100'] > 0) ||
             Math.abs(
@@ -139,6 +145,7 @@ export async function refresh(now) {
           const source = best.sha256 === record.sha256 ? best : await get(key)
           if (
             source.year < best.year ||
+            (key === 'chomage' && source.year === best.year && source.quarter < best.quarter) ||
             source.published < best.published ||
             source.weight?.year < best.weight?.year ||
             source.weight?.published < best.weight?.published

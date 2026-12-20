@@ -21,7 +21,7 @@ for (let n = 0; n < 300; n++)
   balance = balance * (1 + 0.035 / 12) - (700 - (loan.capital * 0.002) / 12)
 assert(Math.abs(balance) < 1e-6)
 const cards = ['decile', 'loyer', 'credit', 'evolution', 'owners']
-assert.deepEqual(Object.keys(topics).slice(-5), cards)
+assert.deepEqual(Object.keys(topics).slice(9,14), cards)
 for (const id of cards) {
   const card = make(id)
   const expected = []
@@ -208,3 +208,61 @@ for (const r of make('appartement').rows) {
     )
   }
 }
+
+// Dossiers départementaux, CA3, DGFiP et Insee T3. Inclure les extrêmes, pas seulement la métropole.
+const checks = {
+  // année, couverture, Ain, Paris, Essonne, minimum, maximum
+  livret: [2025,96,8270,8223,7102,4448,9535],
+  fonciere: [2025,101,1485.32,2490.25,2807.84,1067.76,3674.5],
+  patrimoine: [2023,97,10.4,23.2,9.1,7.3,23.2],
+  prive: [2024,101,2484,3836,2888,2142,4217],
+  ecart: [2024,101,-15,-17.8,-11.9,-20.2,-5.1],
+  retraites: [2023,100,26.1,18.8,21.2,8.4,40.6],
+  chomage: [2026,100,6,6.5,7.8,4.6,27.1],
+  secondaires: [2023,100,5.4,9.9,1.9,1.4,45.2],
+  vacants: [2023,100,7.7,9.9,6.6,3.1,15.3],
+  voitures: [2023,100,47.5,3.8,34.1,3.8,47.5],
+}
+assert.deepEqual(Object.keys(topics).slice(14), Object.keys(checks))
+const stamp = Date.parse(sources.chomage.fetched)
+for (const [id, expected] of Object.entries(checks)) {
+  const m = generate(id, 200000, stamp)
+  const sorted = rank(m.rows,1)
+  assert.deepEqual([m.year,m.count,...['01','75','91'].map(code=>m.rows.find(r=>r.code===code).raw),
+    sorted[0].raw, sorted.at(-1).raw],expected,id)
+  assert(m.tweet.includes(String(m.period)) && m.caption.includes(String(m.period)))
+  for (const r of m.rows.filter(r=>r.raw===null))
+    assert(!generate(id,200000,stamp,'local',r.code).tweet)
+}
+assert.deepEqual(['2A','2B','42','69'].map(c=>make('livret').rows.find(r=>r.code===c).raw),[7198,6510,8204,8016])
+assert.match(make('retraites').tweet,/42 départements sur 100/)
+assert.match(make('prive').tweet,/5 départements sur 101/)
+assert.match(make('chomage').tweet,/T3 2026/)
+assert.match(make('ecart').tweet,/-20,2 %/)
+store.clear()
+const fetchFixture = globalThis.fetch
+globalThis.fetch = async () => ({ok:false,status:404})
+const unavailable = await refresh(stamp)
+assert(!unavailable.chomage.checked)
+assert.equal(unavailable.chomage.fetched,sources.chomage.fetched)
+globalThis.fetch = fetchFixture
+remote = structuredClone(sources)
+delete remote.chomage
+const legacy = await refresh(stamp)
+for (const id of Object.keys(topics)) {
+  assert.equal(generate(id,200000,stamp,'classement','75',legacy).tweet,generate(id,200000,stamp).tweet)
+}
+const revised = structuredClone(sources.chomage)
+revised.sha256 = 'a'.repeat(64)
+revised.data['91'].rate = 0
+remote.chomage = revised
+const saved = await refresh(stamp)
+assert.equal(make('chomage',saved).rows.find(r=>r.code==='91').raw,0)
+remote.chomage = {...revised,sha256:'c'.repeat(64),fetched:'2026-12-21',data:{...revised.data,'91':{percent:5}}}
+const broken = await refresh(stamp+86400000)
+assert(broken.chomage.warning)
+assert.equal(broken.chomage.checked,revised.fetched)
+assert.equal(broken.chomage.data['91'].rate,0)
+assert(!broken.insee.warning)
+assert.throws(()=>validate('chomage',{...revised,quarter:1},{checked:revised.fetched,sha256:revised.sha256},stamp))
+console.log('24 sujets • données départementales, seuils, 404, ancien cache et révision partielle OK')
