@@ -7,6 +7,50 @@ from collect_presentation_actors import parse,refresh,SOURCES,platform_activity
 ROOT=pathlib.Path(__file__).parent
 TODAY=dt.date(2026,10,9)
 class ActorTermsTests(unittest.TestCase):
+ def test_valley_exact_product_isin_and_pdf(self):
+  from collect_presentation_actors import collect
+  from unittest.mock import patch
+  docs=self.fixtures()['france-valley']
+  day=dt.date(2026,12,15)
+  original=docs[3]
+  for bad in [original.replace('FR001400NIQ1','FR001400NIQ2'),original.replace('GFI FRANCE VALLEY PATRIMOINE','GFI FRANCE VALLEY PATRIMOINE PART B'),original+' Code ISIN : FR0000000000',original.replace('20/04/2026','20/04/2027'),original+' Date de production du document d’informations clés : 21/04/2026']:
+   with self.subTest(case=bad[-42:]),self.assertRaises(ValueError):
+    parse('france-valley',docs[:3]+[bad],day)
+  for raw in [b'<html>not found</html>',b'%PDF-1.6 truncated',b'%PDF-1.7\n<html>error</html>\n%%EOF']:
+   with patch('collect_presentation_actors.fetch',side_effect=[b'a',b'b',b'c',raw]),self.assertRaises(ValueError):
+    collect('france-valley',day)
+
+ def test_hectarea_two_commission_bases_and_withdrawal(self):
+  day=dt.date(2026,12,15)
+  docs=self.fixtures()['hectarea']
+  docs[0]=("""Hectarea. Nous touchons une commission de 8 % à 10 % au moment de l'investissement.
+   Elle est payée par le projet et comprise dans le montant collecté. sur certains projets, nous prenons une commission de 5 % à 12 % sur les fermages.
+   Les loyers annoncés en sont déjà nets. À la revente du terrain, notre commission est de 10 % de la plus-value , seulement s'il y en a une.
+   Nous ne prenons aucun frais sur les montants sous gestion. Mis à jour le 15 décembre 2026.
+   Le taux de commission est de 8 % à 10 %. sur certains projets seulement, 5 % à 12 % des fermages.
+   Lors de la revente du terrain, Hectarea perçoit 10 % de la plus-value, seulement s'il y en a une. Mis à jour le 22 juillet 2026.""")
+  docs[1]=("Retrait à partir de 10€ (offert dès 50 €, 1.2 € TTC de frais en de-çà). "
+           "Retrait de votre Portefeuille d'un montant inférieur à 50€ (1.2 € TTC de frais). Fermages versés systématiquement et mensuellement.")
+  offer=parse('hectarea',docs,day)['offers'][0]
+  fees=offer['fields']['fees']['value']
+  self.assertIn('5 à 12 % sur les fermages',fees)
+  self.assertIn('10 % de la plus-value',fees)
+  self.assertIn('1,20 € TTC',fees)
+  self.assertIn('Retrait dès 10 €',fees)
+  self.assertNotIn('effectiveAt',offer['fields']['fees'])
+  self.assertEqual(offer['highlights'][1],['Sur gain à la revente','10 %'])
+  self.assertFalse(offer['missing'])
+  previous={'hectarea':parse('hectarea',docs,day)}
+  retained,report=refresh(previous,{'hectarea':lambda date:parse('hectarea',self.fixtures()['hectarea'],date)},day)
+  self.assertEqual(previous,retained)
+  self.assertEqual(report['observations'][0]['status'],'failure')
+  for index,old,new in [(0,'5 % à 12 % des','6 % à 12 % des'),(0,'perçoit 10 %','perçoit 9 %'),
+                        (0,'sur certains projets seulement','sur tous les projets'),(0,'seulement s\'il y en a une','sans condition'),
+                        (1,'1.2 € TTC de frais en','2 € TTC de frais en'),(1,'offert dès 50','offert dès 60'),(1,'à partir de 10€','à partir de 80€')]:
+   bad=docs.copy()
+   bad[index]=bad[index].replace(old,new)
+   self.assertNotEqual(bad,docs)
+   with self.assertRaises(ValueError):parse('hectarea',bad,day)
  def fixtures(self):return json.loads((ROOT/'fixtures/presentation-actors/public-terms.json').read_text())
  def test_enerfip_effective_version(self):
   old=self.fixtures()['enerfip'][0]
