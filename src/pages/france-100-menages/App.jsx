@@ -17,6 +17,7 @@ import { comparisons, metrics } from './comparisons.js'
 import { filename, archive, catalog, edition, needsReview } from './edition.js'
 import { containsSource } from './publication.js'
 import { renderPortrait } from './portrait.js'
+import Position from './position/Position.jsx'
 import './style.css'
 
 const designs = [{ id: 'edition', label: 'A · Crème et vert' }, ...HOUSEHOLD_DESIGNS]
@@ -81,6 +82,7 @@ function Source({ data, old }) {
   )
 }
 export default function HouseholdApp() {
+  const [position, setPosition] = useState(false)
   const [params, setParams] = useSearchParams()
   const item =
     entries.find((x) => x.id === params.get('sujet') || x.code === params.get('sujet')) ??
@@ -267,6 +269,15 @@ export default function HouseholdApp() {
       setError('Import impossible. Vérifiez le sujet et le format du fichier JSON.')
     }
   }
+  if (position) {
+    return (
+      <div className="hh-scope">
+        <PageHeader title="Où te situes-tu ?" subtitle="La France en chiffres" />
+        <Button variant="secondary" onClick={() => setPosition(false)}>Retour aux sujets</Button>
+        <Position />
+      </div>
+    )
+  }
   const pool = options.filter((x) => x !== item && x !== archiveEntry)
   return (
     <div className="hh-scope">
@@ -274,8 +285,15 @@ export default function HouseholdApp() {
         title="La France en chiffres"
         subtitle="Choisissez un sujet pour préparer votre publication."
       />
-      {code === "P64" && <Button variant="secondary" onClick={() => setIncome(!income)}>{income ? "Revenir à la simulation classique" : "Calculer par objectif"}</Button>}
-      {code === "P64" && income ? <Income /> : (
+      <Button variant="secondary" onClick={() => setPosition(true)}>
+        Où te situes-tu ?
+      </Button>
+      {code === 'P64' && (
+        <Button variant="secondary" onClick={() => setIncome(!income)}>
+          {income ? 'Revenir à la simulation classique' : 'Calculer par objectif'}
+        </Button>
+      )}
+      {code === 'P64' && income ? <Income /> : (
       <ToolWorkspace
         imageContent={
           image.url ? (
