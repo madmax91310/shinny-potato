@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { calculate, loan } from '../src/pages/france-100-menages/revenu/engine.js'
-import { prepare, topics } from '../src/pages/france-100-menages/revenu/model.js'
+import { referencesDue, prepare, topics } from '../src/pages/france-100-menages/revenu/model.js'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 for (const [id, [, p]] of Object.entries(topics)) {
   const m = prepare(id, p)
@@ -44,3 +44,41 @@ const rent = calculate('rent', { ...topics.rent[1], annual: 1200, other: 200, ma
 assert.equal(rent.income, 1900)
 assert.equal(rent.dossier, 2700)
 console.log('7 scénarios, échéanciers, capitalisation et retraits vérifiés')
+
+const fixture = { rules: {}, rate: { period: '2026-10' } }
+assert.equal(referencesDue(fixture, new Date(2027, 0, 14)), false)
+assert.equal(referencesDue(fixture, new Date(2027, 0, 15)), true)
+assert.equal(referencesDue({ ...fixture, warning: true }, new Date(2026, 11, 20)), true)
+
+// Contrôle indépendant des 28 résultats par actualisation et accumulation mois par mois.
+for (const [id, [, p, key]] of Object.entries(topics)) {
+  const { a, variants } = prepare(id, p)
+  for (const result of [a, ...variants]) {
+    const value = result.label ? Number.parseInt(result.label.replace(/\s/g, ''), 10) : p[key]
+    const q = { ...p, [key]: value }
+    let required
+    if (id === 'home' || id === 'car') {
+      let discounted = 0
+      for (let i = 1; i <= 12 * q.years; i++) discounted += (1 + q.rate / 1200) ** -i
+      const principal = q.price - q.deposit + (q.fees ?? 0)
+      const charge = principal / discounted + principal * (q.insurance ?? 0) / 1200
+      assert.equal(result.profile.length, q.years * 12)
+      for (const x of result.profile) assert(Math.abs(x - charge) < 1e-7)
+      required = (charge + (q.debt ?? q.policy + q.service + q.fuel)) / (q.ratio / 100)
+    } else if (['capital', 'retire'].includes(id)) {
+      const ending = (payment) => {
+        let balance = q.initial
+        for (let i = 0; i < q.years * 12; i++) balance = balance * (1 + q.growth / 100) ** (1 / 12) + payment
+        if (id === 'capital') return balance - q.target
+        for (let i = 0; i < q.duration * 12; i++) balance = balance * (1 + q.draw / 100) ** (1 / 12) - q.pension
+        return balance
+      }
+      assert(ending(result.effort) >= 0 && ending(result.effort - 1) < 0)
+      required = result.effort / (q.ratio / 100)
+    } else {
+      const annual = 12 * (q.expenses + q.margin + q.saving + (q.rent ?? 0) + (q.charges ?? 0) - q.other) + q.annual
+      required = annual / 12
+    }
+    assert.equal(result.income, Math.ceil(required), id + ' ' + value)
+  }
+}

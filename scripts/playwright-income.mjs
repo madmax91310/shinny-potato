@@ -24,6 +24,7 @@ try {
   for (const [id, [title, p]] of Object.entries(topics)) {
     await choice.selectOption(id)
     const m = prepare(id, p)
+    assert.equal(await root.locator('section:first-child > .inc-row').count(), 3)
     assert.equal(await root.locator('.inc-tweet').textContent(), m.tweet)
     await root.getByText('Copier le tweet', { exact: true }).click()
     await root.getByText('Tweet copié.').waitFor()
@@ -37,7 +38,7 @@ try {
       assert.equal(bytes.readUInt32BE(20), 1350)
       assert.equal((await root.locator('img').getAttribute('src')).split(',')[1], bytes.toString('base64'))
     }
-    await page.getByText('Téléchargement lancé.', { exact: true }).waitFor({ state: 'hidden' })
+    await page.locator('.publication-feedback').waitFor({ state: 'hidden' })
     await writeFile(out + '/' + id + '.txt', m.tweet)
     for (const width of [360, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 })

@@ -33,24 +33,33 @@ def record(org, url, period, published, scope, value, evidence):
                 sha256=hashlib.sha256(evidence.encode()).hexdigest())
 
 
-def parse_rules(raw):
-    passage = re.search(r'le taux d’effort des emprunteurs.{1,190}?35 %.{1,110}?ne doit pas excéder 25 ans.{1,220}?crédit\)\.', plain(raw))[0]
+def parse_rules(raw, today):
+    modified = re.search(r'"dateModified": "\w+ ([\d/]+)', raw)[1]
+    published = re.search(r'"datePublished": "\w+ ([\d/]+)', raw)[1]
+    if not (dt.datetime.strptime(published, '%d/%m/%Y').date()
+            <= dt.datetime.strptime(modified, '%d/%m/%Y').date() <= today):
+        raise ValueError('Dates HCSF incohérentes')
+    passage = re.search(r'le taux d’effort des emprunteurs.{1,190}?(?<![\d,])35 %.{1,110}?ne doit pas excéder 25 ans.{1,220}?crédit\)\.', plain(raw))[0]
     if '2 ans de différé' not in passage:
         raise ValueError()
-    return record('HCSF', HCSF, re.search(r'"dateModified": "\w+ ([\d/]+)', raw)[1],
-                  re.search(r'"datePublished": "\w+ ([\d/]+)', raw)[1],
+    return record('HCSF', HCSF, modified, published,
                   'Octroi de crédits immobiliers en France, plafonds généraux',
                   '35 % • 25 ans', passage)
 
 
-def parse_rate(raw, period):
+def parse_rate(raw, period, today):
     body = plain(raw)
     if 'Crédits aux particuliers - ' + period not in body:
         raise ValueError()
     publication = re.search(r'Mise en ligne le (\d+ \w+ \d{4})', body)[1]
+    day, name, year = publication.lower().split()
+    names = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+    published = dt.date(int(year), names.index(name) + 1, int(day))
+    if published > today or published.strftime('%Y-%m') <= period:
+        raise ValueError('Date de publication incohérente')
     row = re.search(r'Taux des crédits nouveaux \(taux effectif au sens étroit.{1,220}?dont crédits à l.habitat hors renégociations(?: \d+,\d\d){3} (\d+,\d\d)', body)
     month = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'][int(period[-2:]) - 1]
-    if not re.search(month + r'[a-zéû.]*-? ?' + period[:4] + r' \(p\)', row[0], re.I):
+    if not re.search(month + r'[a-zéû.]*-? ?' + period[:4] + r' \(p\) Crédits à l.habitat', row[0], re.I):
         raise ValueError()
     if not 0 < float(row[1].replace(',', '.')) < 20:
         raise ValueError()
@@ -86,14 +95,15 @@ def locked_collect(fd, path, get, today, force, period):
     if not force and old.get('rate', {}).get('period') == period and not old.get('warning'):
         return True
     try:
-        rules = parse_rules(get(HCSF))
-        rate = parse_rate(get(BDF + period), period)
+        rules = parse_rules(get(HCSF), today)
+        rate = parse_rate(get(BDF + period), period, today)
         if period < old.get('rate', {}).get('period', ''):
             raise ValueError()
         data = dict(rules=rules, rate=rate, warning=False)
         for k in ('rate', 'rules'):
             previous = old.get(k, {})
-            data[k]['collected'] = previous.get('collected') if previous.get('sha256') == data[k]['sha256'] and previous.get('period') == data[k]['period'] else today.isoformat()
+            unchanged = all(previous.get(field) == value for field, value in data[k].items())
+            data[k]['collected'] = (previous.get('collected') if unchanged else None) or today.isoformat()
     except (ValueError, TypeError, OSError, HTTPException):
         data = dict(old, warning=True)
     if data != old:

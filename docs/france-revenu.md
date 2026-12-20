@@ -14,11 +14,14 @@ Dans La France en chiffres, sélectionner P64 puis « Calculer par objectif ». 
 
 Les liens, identifiants, dates et empreintes des passages figurent dans [references.json](../src/pages/france-100-menages/revenu/references.json). [HCSF](https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers), [licence ouverte Etalab 2.0 sauf tiers](https://www.economie.gouv.fr/mentions-legales). [Banque de France](https://www.banque-france.fr/fr/statistiques/credit/credits-aux-particuliers-2026-10), tableau Taux des crédits nouveaux, TESE habitat hors renégociations. [Réutilisation des seules données BdF avec attribution](https://www.banque-france.fr/fr/infos-legales). Aucun logo repris. Aucun quota garanti. Deux pages HTML publiques, deux tentatives maximum par page, délai réseau 20 s, 5 Mo par réponse, verrou exclusif Linux, sans clé.
 
-Commande manuelle `python3 scripts/collect_income.py --force`. Entrée cron locale proposée, non installée, à adapter au chemin du dépôt sur la machine existante.
+### Mise à jour manuelle du 15
 
-```cron
-15 9 15 * * cd /chemin/shinny-potato && timeout 120 python3 scripts/collect_income.py
-```
+Aucune tâche installée. Le workflow économique valide et publie deux fichiers spécifiques. Ajouter ce flux distinct imposerait de modifier son périmètre et sa validation. Le contrôle utilise deux pages gratuites, sans secret ni service supplémentaire.
+
+1. Partir de master à jour sur une branche dédiée et lancer `python3 scripts/collect_income.py --force`.
+2. Examiner `git diff -- src/pages/france-100-menages/revenu/references.json`. Vérifier sur les liens officiels le mois M−2, le dernier taux provisoire hors renégociations, les plafonds HCSF et les dates. Les dates de collecte restent celles de la première observation de chaque version identique.
+3. En cas de succès, lancer la recette ci-dessous, y compris le contrôle en ligne. Sans différence, aucune publication. Sinon, proposer uniquement le JSON par PR et suivre les validations habituelles puis Pages après fusion. Vérifier le taux et les dates dans P64 sur le site publié. La commande seule ne modifie pas le site.
+4. Si la collecte échoue, ne pas présenter les données comme actualisées. Vérifier les sources et réessayer. En cas de panne persistante, transmettre le seul changement de warning par le même circuit après contrôle hors ligne. Le test en ligne reste alors en échec tant que la source est indisponible. Dès le 15, si la période attendue manque, le site signale les repères historiques et suspend les exports logement même sans nouvelle publication.
 
 Le 15 du mois M, contrôler la publication M−2 et les critères HCSF. Cache mensuel, empreintes des extraits normalisés, écriture temporaire relue puis remplacement atomique. Si le format ou les seuils changent, l’ancienne paire reste datée avec warning et code de sortie 1. Le prochain build suspend les exports du nouveau mode logement. Vérifier les pages, adapter les tests si besoin et relancer avec --force. Pour restaurer un cache local endommagé, sauvegarder le fichier puis utiliser `git restore --source=<commit-validé> -- src/pages/france-100-menages/revenu/references.json`. Aucun commit ni déploiement automatique.
 

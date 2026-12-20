@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
 import Button from '../../../design-system/Button'
 import { copyPublicationText } from '../../../design-system/publicationActions.js'
-import { topics, labels, prepare, euro } from './model.js'
+import { referencesDue, topics, labels, prepare, euro } from './model.js'
 import { render } from './image.js'
 import './income.css'
 
@@ -78,6 +78,7 @@ function Results({ m }) {
             Aucun accord garanti.
           </p>
           <h3>Repères publics • hors simulation</h3>
+          {referencesDue(refs) && <p role="alert">Repères historiques en attente de vérification.</p>}
           {[refs.rules, refs.rate].filter(Boolean).map((r) => (
             <p key={r.org}>
               <a href={r.url} target="_blank" rel="noreferrer">
@@ -118,7 +119,7 @@ export default function Income() {
     }
   }, [id, values])
   const { m, url, valid } = result
-  const blocked = id === 'home' && m?.refs.warning
+  const blocked = id === 'home' && m && referencesDue(m.refs)
   function choose(next) {
     setId(next)
     say('')
@@ -130,7 +131,7 @@ export default function Income() {
     for (const [key, [, defaults, angle]] of Object.entries(topics)) {
       try {
         const item = prepare(key, drafts[key] ?? defaults)
-        if (!parseTweet(item.tweet).valid || (key === 'home' && item.refs.warning)) continue
+        if (!parseTweet(item.tweet).valid || (key === 'home' && referencesDue(item.refs))) continue
         const stamp = JSON.stringify([key, month, angle, item.p])
         candidates.push({ key, stamp, last: history.indexOf(stamp) })
       } catch {
@@ -230,7 +231,7 @@ export default function Income() {
           <p className="inc-tweet">{m.tweet}</p>
           {blocked ? (
             <p role="alert">
-              Contrôle des repères en échec. Dernières données validées conservées, export immobilier
+              Repères à actualiser ou contrôle en échec. Dernières données validées conservées, export immobilier
               suspendu.
             </p>
           ) : (

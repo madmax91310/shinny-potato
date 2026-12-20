@@ -68,6 +68,13 @@ export const topics = {
 }
 export const euro = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €'
 const pct = (n) => n.toLocaleString('fr-FR') + ' %'
+// Le contrôle du 15 porte sur M−2. Avant le 15, le dernier contrôle exigible est celui du mois précédent.
+export function referencesDue(data, now = new Date()) {
+  const offset = now.getDate() >= 15 ? 2 : 3
+  const expected = new Date(Date.UTC(now.getFullYear(), now.getMonth() - offset, 1))
+  return data.warning || !data.rules || !data.rate || data.rate.period < expected.toISOString().slice(0, 7)
+}
+
 export function prepare(id, values) {
   const [title, defaults, key] = topics[id]
   const p = {}
