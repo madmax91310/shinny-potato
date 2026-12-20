@@ -11,6 +11,9 @@ on:
       - 'scripts/regulatory_extensions.py'
       - 'scripts/pel_generations.py'
       - 'scripts/collect_broker_tariffs.py'
+      - 'scripts/broker_tariff_facts.py'
+      - 'scripts/broker_tariff_duels.py'
+      - 'scripts/broker-matrix.mjs'
       - 'scripts/broker_tariff_extensions.py'
       - 'scripts/broker_bourso_tariff_rows.py'
       - 'scripts/fortuneo_amundi_offer.py'
@@ -40,7 +43,9 @@ on:
       - 'src/data/broker-tariffs.js'
       - 'src/data/automated-broker-tariffs.json'
       - 'scripts/audit-broker-tweet-data.mjs'
+      - 'scripts/broker-matrix.mjs'
       - 'scripts/test-broker-tweet-data.mjs'
+      - 'scripts/test-broker-pipeline.mjs'
       - 'src/pages/broker-comparator/**'
 permissions:
   contents: read
@@ -98,6 +103,9 @@ jobs:
           if [ "$COLLECTION_FAILED" = 'true' ]; then
             echo 'Collecte partielle : les dernières observations qualifiées sont conservées. Voir les sources en échec dans regulatory-observations.' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - run: node scripts/test-broker-pipeline.mjs
+      - name: Audit the 88 X sections and both orders of each duel
+        run: node scripts/broker-matrix.mjs "$RUNNER_TEMP/broker-observation.json" "$RUNNER_TEMP/broker-matrix.json"
       - name: Audit the data used by the 28 broker tweets
         run: |
           node scripts/test-broker-tweet-data.mjs
@@ -126,6 +134,7 @@ jobs:
           name: regulatory-observations
           path: |
             ${{ runner.temp }}/*-observation.json
+            ${{ runner.temp }}/broker-matrix.json
             ${{ runner.temp }}/**/*.contract-plan.json
           retention-days: 35
       - name: Validate collected observations

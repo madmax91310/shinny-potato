@@ -44,12 +44,12 @@ for (const id of Object.keys(BROKER_TARIFFS)) {
  assert.equal(broker.frais.resume,copy.resume);assert.equal(broker.post.frais[0],copy.full)
  assert.equal(BROKER_EVIDENCE[id].frais.summary,copy.full)
  const post=buildBrokerTweet([broker,BROKERS.find(b=>b.id===(id==='tr'?'xtb':'tr'))])
- const first=post.split('🇫🇷 ')[1].split('\n')[1]
+ const first=post.split('🇫🇷 ')[1].split('\n\n')[2]
  const key={tr:'minimum',xtb:'threshold',fortuneo:'threshold',saxo:'minimum',caidf:'small',bd:'fee0',ibkr:'fixedMinimum',bourso:'minimum'}[id]
  assert(first.includes(BROKER_TARIFFS[id].values[key].toLocaleString('fr-FR').replaceAll('\u202f',' ')))
  if(id==='fortuneo') {
   const values=BROKER_TARIFFS[id].values;
-  assert(post.includes(`ne dépasse pas ${values.threshold} €`));
+  assert(post.includes(`jusqu’à ${values.threshold} € inclus`));
   assert(post.includes(`${String(values.rate).replace('.',',')} %`));
  }
  if(id==='tr') assert(post.includes(`${BROKER_TARIFFS[id].fields.directPrice.values.fee} € avec Direct Price`));
