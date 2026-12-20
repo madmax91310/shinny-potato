@@ -35,6 +35,7 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | La France d’hier à aujourd’hui | /pouvoir-achat |
 | Dilemme | /dilemme |
 | Histoires de marchés | /faits-marquants-marches |
+| Humour boursier | /humour-boursier |
 | Banque de tweets | /banque-tweets |
 | Coulisses des indices | /tweets-factsheets |
 

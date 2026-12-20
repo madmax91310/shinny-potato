@@ -25,6 +25,7 @@ const InvestmentCalculator = lazy(() => import('./pages/investment-calculator/Ap
 const EtfSheets = lazy(() => import('./pages/etf-sheets/App'))
 const TweetMidi = lazy(() => import('./pages/tweet-midi/App'))
 const MarketFacts = lazy(() => import('./pages/market-facts/App'))
+const Humour = lazy(() => import('./pages/humour/App'))
 const TweetBank = lazy(() => import('./pages/tweet-bank/App'))
 const FactsheetTweets = lazy(() => import('./pages/factsheet-tweets/App'))
 const DataSearch = lazy(() => import('./pages/data-search/App'))
@@ -68,6 +69,7 @@ const TOOL_ELEMENTS = {
   '/calculateur-investissement': <InvestmentCalculator />,
   '/fiches-etf': <EtfSheets />,
   '/faits-marquants-marches': <MarketFacts />,
+  '/humour-boursier': <Humour />,
   '/banque-tweets': <TweetBank />,
   '/tweets-factsheets': <FactsheetTweets />,
   '/patrimoine-personnalites': <PersonalWealth />,
