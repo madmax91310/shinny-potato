@@ -92,8 +92,8 @@ for(const d of presidential){
 }
 console.log('10 déclarations de biens vérifiées.')
 
-import {families} from '../src/pages/patrimoine-personnalites/data.js'
-assert.deepEqual(catalog,[...families,...securities,...presidential])
+import {families,archives,groups,politicians,managers} from '../src/pages/patrimoine-personnalites/data.js'
+assert.deepEqual(archives,[...families,...securities,...presidential])
 assert.deepEqual(families.map(x=>x.bps),[4170,772,4781,2746,4410])
 assert.equal(new Set(families.map(x=>x.company)).size,5)
 for(const d of families){
@@ -108,4 +108,35 @@ for(const d of families){
     assert.equal(prepare({...d,...patch},'Actionnariat'),null)
   }
 }
-console.log('5 participations françaises vérifiées, 20 fiches uniques.')
+console.log('5 participations françaises vérifiées, 20 archives uniques.')
+
+import {angles} from '../src/pages/patrimoine-personnalites/lib.js'
+assert.deepEqual(groups.map(g=>catalog.filter(d=>d.category===g).length),[15,10,10])
+assert.deepEqual(catalog,[...politicians,...managers])
+assert.equal(new Set([...archives,...catalog].map(d=>d.id)).size,55)
+assert.equal(new Set(managers.map(d=>d.owner)).size,20)
+assert.equal(catalog[0].name,'Emmanuel Macron')
+assert.deepEqual(politicians.flatMap(d=>d.reports.map(r=>r.values.reduce((a,b)=>a+b))),
+  [24683744,12251534,7807364,151437700,1912200,11458700,14891700,10924600,1159000,1427700,
+    12000000,157015600,3084400,173480600,21002300,17272800])
+assert.deepEqual(managers.map(d=>d.quantity),[6290260,561051,565677,1221328,33689786,1512347,587909,
+  464275.261,2683,5085,878551932,70100666,3940,710172677,182140,166992934,1158232353,16158273,359101692,227560])
+for(const d of catalog){
+  const angle=angles(d)[0]
+  const m=prepare(d,angle)
+  assert(m,d.name)
+  for(const s of [m.alt,m.tweet,[m.name,m.title,...m.cards.flat()].join(' ')]){
+    for(const card of m.cards)assert(s.includes(card[1])&&s.includes(card[0].slice(-10)),d.name)
+    assert(s.includes(d.name)&&s.includes(d.company||d.title))
+    if(d.company)assert(!/[€$]/.test(s)&&s.includes(d.asset))
+  }
+  for(const r of d.reports||[d])assert(m.tweet.includes(r.url))
+  assert(m.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=275)
+  for(const patch of [{date:'2027-01-01'},{withdrawn:true},...(d.reports?
+    [{currency:'USD'},{reports:d.reports.map(r=>({...r,values:[null]}))}]:
+    [{quantity:0},{quantity:null},{published:'1900-01-01'},{sha256:''}])]){
+    assert.equal(prepare({...d,...patch},angle),null)
+  }
+}
+assert.equal(prepare({...catalog[0],reports:catalog[0].reports.slice(1)},angles(catalog[0])[0]),null)
+console.log('35 personnes, 36 pièces, 15 + 10 + 10, décimales, dates et périmètres vérifiés.')

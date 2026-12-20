@@ -1,3 +1,5 @@
+import political from './politique.json' with {type:'json'}
+import directors from './dirigeants.json' with {type:'json'}
 import france from './france.json' with {type:'json'}
 import positions from './positions.json' with {type:'json'}
 import declarations from './declarations.json' with {type:'json'}
@@ -25,4 +27,17 @@ export const families=france.map(x=>({
   ...x, category:categories[2], quality:qualities[1], version:x.sha256.slice(0,12),
   periods:[{date:x.date,scope:'Actions ordinaires'}]
 }))
-export const catalog=[...families,...securities,...presidential]
+export const archives=[...families,...securities,...presidential]
+
+export const groups=['Politique française','Dirigeants français','Dirigeants internationaux']
+export const openData='https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/'
+export const politicians=political.map(x=>({
+  ...x,category:groups[0],quality:qualities[0],collected:'2026-12-20',currency:'EUR',
+  date:x.reports.at(-1).date,version:x.reports.map(r=>r.ref).join('-'),
+  periods:x.reports.map(r=>({date:r.date,scope:x.title}))
+}))
+export const managers=directors.map(x=>({
+  ...x,category:x.country==='FR'?groups[1]:groups[2],quality:qualities[1],
+  version:x.sha256.slice(0,12),periods:[{date:x.date,scope:x.company}]
+}))
+export const catalog=[...politicians,...managers]

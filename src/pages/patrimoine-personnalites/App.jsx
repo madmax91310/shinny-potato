@@ -4,7 +4,7 @@ import ChoicePicker from '../../design-system/ChoicePicker'
 import Button from '../../design-system/Button'
 import {copyPublicationText} from '../../design-system/publicationActions.js'
 import {downloadImage} from '../../design-system/downloadImage.js'
-import {categories,qualities,catalog,policy} from './data'
+import {categories,qualities,catalog,policy,groups,archives,openData} from './data'
 import {angles,prepare,day} from './lib'
 import {render} from './image'
 import './style.css'
@@ -47,14 +47,46 @@ function Preview({model,used,toggle}){
   </section>
 }
 
+function Proof({d,model}){
+  const sec=d.security
+  const jo=d.id.startsWith('JO-')
+  const table=d.table==='derivativeTransaction'?'II':'I'
+  const source=sec?policy:jo?'https://echanges.dila.gouv.fr/OPENDATA/JORF/':openData
+  return <>
+    <h2>{d.name} · {model.title}</h2>
+    {model.cards.map(([stamp,value,label])=><div key={stamp}>
+      <p>{stamp}</p><strong>{value} · {label}</strong>
+    </div>)}
+    <p>{d.detail}</p>
+    <p>{model.limit} {sec?'Quantité en direct, sans cours ni conversion.':'Les autres postes et le net restent hors périmètre.'}</p>
+    <h3>Pièces consultées le {day(d.collected)}</h3>
+    {sec?<p><a href={d.url}>SEC · Form {d.document} · {d.company}</a><br/>
+      {d.owner} · Tableau {table}, {d.table==='nonDerivativeHolding'?'détention':'opération'} nº {d.row}, solde D.
+      {' '}{d.security}. Dépôt public du {day(d.published)}.</p>:
+      d.reports.map(r=><div key={r.ref}>
+        <a href={r.url}>{jo?'Journal officiel via Pappers · JORFTEXT':'HATVP · Copie XML archivée · '}{r.ref}</a>
+        <p>Déclaration de situation patrimoniale · {jo?'Rubrique XII. Signature du '+day(r.date)+', publication du '+day(r.published)+'.':
+          r.section+' / '+r.field+', ligne(s) '+r.lines.join(', ')+'. Dépôt du '+day(r.filed)+', archive du '+day(r.captured)+'. Date de publication inconnue.'}</p>
+        {!jo&&r.date===r.filed&&<p>Le dépôt date la déclaration. La date de valorisation précise reste inconnue.</p>}
+        {r.values.length>1&&<p>{r.values.map(n=>(n/100).toLocaleString('fr-FR')+' €').join(' + ')}</p>}
+      </div>)}
+    <a href={source}>{sec?'Réutilisation des dépôts SEC':jo?'Fonds du Journal officiel':'Données ouvertes HATVP'}</a>
+  </>
+}
+
 export default function App(){
+  const [archive,setArchive]=useState(false)
+  const entries=archive?archives:catalog
   const [cat,category]=useState('')
   const [quality,qualityFilter]=useState('')
   const [date,filterDate]=useState('')
   const [choice,choose]=useState({})
   const [past,save]=useState(read)
   const [notice,setNotice]=useState('')
-  const list=catalog.filter(d=>(!cat||cat===d.category)&&(!quality||quality===d.quality)&&(!date||d.periods.some(p=>day(p.date)===date)))
+  function filter(set){
+    return value=>{ set(value); choose({}); setNotice('') }
+  }
+  const list=entries.filter(d=>(!cat||cat===d.category)&&(!quality||quality===d.quality)&&(!date||d.periods.some(p=>day(p.date)===date)))
   const d=list.find(s=>s.id===choice.id)||list[0]
   const options=d?angles(d):[]
   const angle=options[0]
@@ -82,16 +114,24 @@ export default function App(){
     <PageHeader title="Le patrimoine des personnalités"/>
     <div className="pp-grid">
       <section>
-        <h2>Catalogue · {list.length} sur {catalog.length}</h2>
-        <p className="pp-note">France · Parts des familles et holdings dans les sociétés cotées. Retrouvez aussi les blocs d’actions américains et les biens bruts déclarés au Brésil.</p>
-        <Select label="Catégorie" values={categories} value={cat} onChange={category} all="Toutes les catégories"/>
-        <Select label="Qualité documentaire" values={qualities.filter(q=>catalog.some(x=>x.quality===q))} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
-        <Select label="Date de référence" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
+        <h2>{archive?'Archives':'Catalogue'} · {list.length} sur {entries.length}</h2>
+        <p className="pp-note">{archive?'Anciens blocs américains, participations familiales et biens bruts déclarés au Brésil.':'Déclarations françaises et actions détenues en direct. Chaque fiche porte sur une partie du patrimoine à la date indiquée.'}</p>
+        <Button variant="secondary" onClick={()=>{
+          setArchive(!archive)
+          category('')
+          qualityFilter('')
+          filterDate('')
+          choose({})
+          setNotice('')
+        }}>{archive?'Retour au catalogue':'Voir les archives'}</Button>
+        <Select label="Catégorie" values={archive?categories:groups} value={cat} onChange={filter(category)} all="Toutes les catégories"/>
+        <Select label="Qualité documentaire" values={qualities.filter(q=>entries.some(x=>x.quality===q))} value={quality} onChange={filter(qualityFilter)} all="Toutes les sources"/>
+        <Select label="Date de référence" values={[...new Set(entries.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filter(filterDate)} all="Toutes les dates"/>
         {d && <>
-          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.ballot?x.date.slice(0,4):x.company}</option>)}</ChoicePicker></div>
-          <Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>
+          <div className="pp-field">Personnalité<ChoicePicker key={String(archive)} aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.company||x.date.slice(0,4)}</option>)}</ChoicePicker></div>
+          {!archive&&<Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>}
           {model?.key && <div className="pp-evidence">
-            {angle==='Actionnariat'?<>
+            {!archive?<Proof d={d} model={model}/>:angle==='Actionnariat'?<>
             <h2>{d.name} · {d.company}</h2>
             <strong>{model.value} des actions ordinaires</strong>
             <p>{model.cards[0][0]} · {model.count} actions sur {model.total}. Pourcentage arrondi au centième.</p>
@@ -126,7 +166,7 @@ export default function App(){
         <p role="status">{notice}</p>
         <details><summary>Historique local ({past.length})</summary>{past.map(k=><p key={k}>{k.split('|').filter((_,i)=>i!==1).join(' · ')}</p>)}</details>
         <details><summary>Sources et exclusions</summary>
-          <p><a href="https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/">HATVP sur data.gouv.fr</a> · Contrôle du 20/12/2026, index et XML indisponibles. Les déclarations à consultation restreinte sont exclues.</p>
+          <p><a href="https://www.data.gouv.fr/api/1/datasets/5979b06088ee380e9896013c/">HATVP sur data.gouv.fr</a> · Flux indisponible le 20/12/2026. Les copies historiques sont datées et vérifiées séparément. Les déclarations à consultation restreinte sont exclues.</p>
           <p><a href={policy}>Réutilisation des dépôts publics EDGAR</a>. Les estimations de fortune restent en attente de sources indépendantes réutilisables.</p>
         </details>
       </section>

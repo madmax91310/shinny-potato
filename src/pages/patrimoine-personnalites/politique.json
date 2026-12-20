@@ -1,0 +1,408 @@
+[
+  {
+    "id": "JO-MACRON",
+    "name": "Emmanuel Macron",
+    "title": "Prêt travaux",
+    "hook": "🏠 Un même prêt, à cinq ans d’intervalle.",
+    "unit": "Reste à rembourser",
+    "detail": "Rubrique XII, prêt Modulimmo du 23 novembre 2011. Même capital initial (350 000 €), durée et mensualité. Les créances de droits d’auteur de la rubrique X et la dette au Trésor de 2017 restent hors calcul. La déclaration de fin de mandat publiée le 09/12/2021 est distincte de celle de candidature.",
+    "reports": [
+      {
+        "date": "2017-03-16",
+        "published": "2017-05-11",
+        "ref": "000034674118",
+        "values": [
+          24683744
+        ],
+        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000034674118"
+      },
+      {
+        "date": "2022-03-01",
+        "published": "2022-04-28",
+        "ref": "000045682754",
+        "values": [
+          12251534
+        ],
+        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-emmanuel-macron-JORFTEXT000045682754"
+      }
+    ]
+  },
+  {
+    "id": "JO-HOLLANDE",
+    "name": "François Hollande",
+    "title": "Deux prêts immobiliers",
+    "hook": "🏠 Que restait-il à payer sur deux crédits immobiliers ?",
+    "unit": "Reste à rembourser",
+    "detail": "Rubrique XII, prêts immobiliers d’avril 2015 et janvier 2017. Hors prêts de trésorerie et sommes liées au partage.",
+    "reports": [
+      {
+        "date": "2017-06-14",
+        "published": "2017-06-16",
+        "ref": "000034944642",
+        "values": [
+          4950351,
+          2857013
+        ],
+        "url": "https://politique.pappers.fr/document/declaration-situation-patrimoniale-m-francois-hollande-JORFTEXT000034944642"
+      }
+    ]
+  },
+  {
+    "id": "DSP29059",
+    "name": "Gabriel Attal",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "💶 Quelle somme indiquait le contrat en fin de mandat ?",
+    "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
+    "reports": [
+      {
+        "date": "2024-03-08",
+        "filed": "2024-03-08",
+        "ref": "DSPFM29059",
+        "captured": "2024-07-08",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/attal-gabriel-dspfm29059-gouvernement.xml",
+        "sha256": "7e1a0977941cf18c0dec13c0fd392f9d9914d150584e313528c859a127a88d9b",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          1
+        ],
+        "values": [
+          151437700
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP22413",
+    "name": "Élisabeth Borne",
+    "title": "Plan d’épargne en actions",
+    "unit": "Valeur déclarée",
+    "hook": "📊 Trois lignes sont classées en PEA dans cette déclaration.",
+    "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements. Trois lignes ne signifient pas trois plans distincts.",
+    "reports": [
+      {
+        "date": "2022-07-15",
+        "filed": "2022-07-15",
+        "ref": "DSP22413",
+        "captured": "2023-05-09",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/borne-elisabeth-dsp22413-gouvernement.xml",
+        "sha256": "b9e15dde27024d05a7d3e7eaa4bea7dbc07a2960341daf726f8b47a32d4842f8",
+        "section": "valeursEnBourseDto",
+        "field": "valeur",
+        "lines": [
+          1,
+          2,
+          3
+        ],
+        "values": [
+          1702400,
+          184800,
+          25000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP29150",
+    "name": "Rachida Dati",
+    "title": "Plan d’épargne en actions",
+    "unit": "Valeur déclarée",
+    "hook": "📈 Un PEA se lit séparément des comptes-titres.",
+    "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements.",
+    "reports": [
+      {
+        "date": "2024-06-17",
+        "filed": "2024-06-17",
+        "ref": "DSPM29150",
+        "captured": "2024-08-26",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/dati-rachida-dspm29150-gouvernement.xml",
+        "sha256": "eaa16fb551b7243a387cd08c3ccfb1f7666457a8382e19b6f14551589cb316dc",
+        "section": "valeursEnBourseDto",
+        "field": "valeur",
+        "lines": [
+          2
+        ],
+        "values": [
+          11458700
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP13114",
+    "name": "Jean Castex",
+    "title": "Deux prêts logement",
+    "unit": "Reste à rembourser",
+    "hook": "🏠 Deux prêts logement figurent au passif.",
+    "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
+    "reports": [
+      {
+        "date": "2021-05-05",
+        "filed": "2021-05-05",
+        "ref": "DSPM13114",
+        "captured": "2022-04-24",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/castex-jean-dspm13114-gouvernement.xml",
+        "sha256": "62c1475dd49b55dfaba99f1a63f4f923669278216f4ea7d7c8638f0a403cfae6",
+        "section": "passifDto",
+        "field": "restantDu",
+        "lines": [
+          1,
+          2
+        ],
+        "values": [
+          3311600,
+          11580100
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP34792",
+    "name": "Sébastien Lecornu",
+    "title": "Prêt immobilier à taux fixe",
+    "unit": "Reste à rembourser",
+    "hook": "🏠 Quel solde pour le prêt immobilier à taux fixe ?",
+    "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
+    "reports": [
+      {
+        "date": "2026-02-27",
+        "filed": "2026-02-27",
+        "ref": "DSPM34792",
+        "captured": "2026-05-13",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/lecornu-sebastien-dspm34792-gouvernement.xml",
+        "sha256": "864a05a8fd3dab8aac99026adfba61d16488cec83b6b56ec37cc9cea4924a94a",
+        "section": "passifDto",
+        "field": "restantDu",
+        "lines": [
+          4
+        ],
+        "values": [
+          10924600
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP34805",
+    "name": "Gérald Darmanin",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "💶 Combien affichait le contrat en valeur de rachat ?",
+    "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
+    "reports": [
+      {
+        "date": "2025-12-05",
+        "filed": "2025-12-05",
+        "ref": "DSP34805",
+        "captured": "2026-05-10",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/darmanin-gerald-dsp34805-gouvernement.xml",
+        "sha256": "a6349e57704578b39ff96ce15573cf7b172c5d406ac489cdd9405addd2cd47ad",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          1
+        ],
+        "values": [
+          1159000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP30757",
+    "name": "Manuel Valls",
+    "title": "Deux prêts personnels",
+    "unit": "Reste à rembourser",
+    "hook": "Deux prêts personnels, deux soldes à additionner.",
+    "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
+    "reports": [
+      {
+        "date": "2025-04-03",
+        "filed": "2025-04-03",
+        "ref": "DSPM30757",
+        "captured": "2025-06-11",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/valls-manuel-dspm30757-gouvernement.xml",
+        "sha256": "9dce3405fbf23b00c94c05c5a9a25b16d6abbdcc55ccd8da68a7a0c7e7d296f1",
+        "section": "passifDto",
+        "field": "restantDu",
+        "lines": [
+          1,
+          2
+        ],
+        "values": [
+          518400,
+          909300
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP22467",
+    "name": "Olivier Véran",
+    "title": "Prêt personnel",
+    "unit": "Reste à rembourser",
+    "hook": "Quel montant restait à rembourser sur le prêt personnel ?",
+    "detail": "Soldes inscrits au passif, sans attribution de la dette à un seul emprunteur.",
+    "reports": [
+      {
+        "date": "2022-10-25",
+        "filed": "2022-10-25",
+        "ref": "DSPM22467",
+        "captured": "2023-11-30",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/veran-olivier-dspm22467-gouvernement.xml",
+        "sha256": "f6f823cbd479b19653efe4f63044b6bca07056eb33d8ce13757b3ad577ed4f36",
+        "section": "passifDto",
+        "field": "restantDu",
+        "lines": [
+          1
+        ],
+        "values": [
+          12000000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP25212",
+    "name": "Jean-Noël Barrot",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "📅 Un contrat peut avoir sa propre date de valorisation.",
+    "detail": "Ligne 2 au 1er août 2022 selon le commentaire. La première ligne est datée du 30 juin et reste exclue.",
+    "reports": [
+      {
+        "date": "2022-08-01",
+        "filed": "2023-01-11",
+        "ref": "DSPM25212",
+        "captured": "2023-11-30",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/barrot-jean-noel-dspm25212-gouvernement.xml",
+        "sha256": "1d2537f80628a0f0e5f4b33015d48f6c94959a1c0d68736b7fcd514cd11f745a",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          2
+        ],
+        "values": [
+          157015600
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP22452",
+    "name": "Pap Ndiaye",
+    "title": "Plan d’épargne en actions",
+    "unit": "Valeur déclarée",
+    "hook": "📊 Quel montant figurait sur la ligne du PEA ?",
+    "detail": "Valeur des lignes classées PEA par le déclarant, hors autres placements.",
+    "reports": [
+      {
+        "date": "2022-11-23",
+        "filed": "2022-11-23",
+        "ref": "DSPM22452",
+        "captured": "2022-12-07",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/ndiaye-pap-dspm22452-gouvernement.xml",
+        "sha256": "1ac969b683080e24ecff8a689444f6f21013a92287aca96329c996b4084d69ef",
+        "section": "valeursEnBourseDto",
+        "field": "valeur",
+        "lines": [
+          1
+        ],
+        "values": [
+          3084400
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP30797",
+    "name": "Éric Lombard",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "Deux contrats figurent dans la rubrique assurance vie.",
+    "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
+    "reports": [
+      {
+        "date": "2025-04-26",
+        "filed": "2025-04-26",
+        "ref": "DSPM30797",
+        "captured": "2025-08-11",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/lombard-eric-dspm30797-gouvernement.xml",
+        "sha256": "f72d5724eecf205ae96b741ded106f68033376837f52982f5d14fe7bdcc22ceb",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          1,
+          2
+        ],
+        "values": [
+          42965800,
+          130514800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP22432",
+    "name": "Olivier Dussopt",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "La valeur de rachat donne un repère sur l’épargne accumulée.",
+    "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
+    "reports": [
+      {
+        "date": "2022-06-21",
+        "filed": "2022-06-21",
+        "ref": "DSP22432",
+        "captured": "2023-01-15",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/dussopt-olivier-dsp22432-gouvernement.xml",
+        "sha256": "9dcc3c76e6af0cf23f50663d4e3f9c7c6f5b5f5f61abdf68b7fd459c97d024d7",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          1
+        ],
+        "values": [
+          21002300
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSP22430",
+    "name": "Éric Dupond-Moretti",
+    "title": "Assurance vie",
+    "unit": "Valeur de rachat",
+    "hook": "💶 Que représentent les six lignes d’assurance vie réunies ?",
+    "detail": "Valeur de rachat des contrats retenus, hors autres placements.",
+    "reports": [
+      {
+        "date": "2022-07-15",
+        "filed": "2022-07-15",
+        "ref": "DSP22430",
+        "captured": "2023-06-02",
+        "url": "https://raw.githubusercontent.com/louispaulet/hatvp-archive-wayback-machine/2209966e29d11ae08612558be24a7aa5dbfd3806/xml-archive/downloads/dupond-moretti-eric-dsp22430-gouvernement.xml",
+        "sha256": "6c5049ee126936896f7fa21dda9c86b1407c00d322a88e9269534c293f9d86bf",
+        "section": "assuranceVieDto",
+        "field": "valeurRachat",
+        "lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "values": [
+          5909300,
+          2973300,
+          24300,
+          1918700,
+          217200,
+          6230000
+        ]
+      }
+    ]
+  }
+]
