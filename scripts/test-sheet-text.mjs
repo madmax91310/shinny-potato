@@ -71,7 +71,7 @@ function check(text,e,l,d,m) {
     if(!expected.includes('PEA') || (known && pea.eligible)) assert.equal(body,expected)
   }
   if(!known || !pea.eligible) assert.doesNotMatch([hook,what,...details,why,risk,closing,question].join(' '),/\bPEA\b/)
-  assert.doesNotMatch(text,/(?<![\p{L}0-9])(tu|ton|ta|tes|toi|te|undefined|NaN)(?![\p{L}0-9])|\{ticker\}|📍|sur le visuel|📊 Performances|\r| +\n/iu)
+  assert.doesNotMatch(text,/(?<![\p{L}0-9])(tu|ton|ta|tes|toi|te|ramène|undefined|NaN)(?![\p{L}0-9])|\{ticker\}|📍|sur le visuel|📊 Performances|\r| +\n/iu)
 }
 assert.equal(new Set(ETFS.map(e=>e.isin)).size,282)
 assert.equal(new Set(Object.values(copy).map(v=>v.closing)).size,282)
