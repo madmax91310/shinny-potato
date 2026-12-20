@@ -41,6 +41,7 @@ jobs:
       - name: Première collecte isolée
         run: |
           python scripts/check_france_cartes.py --all
+          PYTHONPATH=scripts python -c 'from check_france_cartes import Path, verify_bundle; verify_bundle(Path("france-cache"))'
           sha256sum france-cache/*.json > empreintes
       - name: Seconde collecte avec le même cache
         if: always() && !cancelled()
@@ -75,7 +76,8 @@ jobs:
           mkdir france-cache
           if [[ -n "$previous" ]]; then
             git fetch --depth=1 origin "$ref"
-            for f in status dvf insee ircom filosofi; do
+            for f in status dvf insee ircom filosofi decile loyer owners evolution; do
+              if [[ "$f" =~ ^(decile|loyer|owners|evolution)$ ]] && ! git cat-file -e "FETCH_HEAD:$f.json"; then continue; fi
               git show "FETCH_HEAD:$f.json" > "france-cache/$f.json"
             done
           else

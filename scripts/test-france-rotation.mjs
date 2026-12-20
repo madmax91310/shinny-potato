@@ -9,7 +9,7 @@ import {
 } from '../src/pages/france-cartes/lib.js'
 import { late, validate } from '../src/pages/france-cartes/cache.js'
 import { labelColor, palettes } from '../src/pages/france-cartes/image.js'
-const start = Date.parse(sources.dvf.fetched)
+const start = Math.max(...Object.values(sources).map(s=>Date.parse(s.fetched)))
 const day = 86400000
 function simulate(datasets) {
   const history = {},
@@ -105,10 +105,11 @@ globalThis.localStorage = {
   getItem: (k) => store.get(k) ?? null,
   setItem: (k, v) => store.set(k, v),
 }
-const sample = structuredClone(sources.dvf)
+const sample = structuredClone(sources.evolution)
 sample.sha256 = 'f'.repeat(64)
-sample.data['75'].Appartement.median *= 1.02
-const status = { dvf: { checked: sample.fetched, sha256: sample.sha256 } }
+sample.data['75'].after *= 1.02
+sample.series[sample.year].data['75'].median = sample.data['75'].after
+const status = { evolution: { checked: sample.fetched, sha256: sample.sha256 } }
 globalThis.fetch = async (url) => ({
   ok: true,
   json: async () => (url.endsWith('status.json') ? status : sample),
@@ -118,14 +119,14 @@ assert.equal(
   generate('appartement', 200000, start, 'local', '75', live).rows.find(
     (r) => r.code === '75',
   ).raw,
-  200000 / sample.data['75'].Appartement.median,
+  200000 / sample.data['75'].after,
 )
 globalThis.fetch = async () => {
   throw Error('panne simulée')
 }
 const fallback = await refresh(start + day)
-assert.equal(fallback.dvf.sha256, sample.sha256)
-assert(fallback.dvf.warning)
+assert.equal(fallback.evolution.sha256, sample.sha256)
+assert(fallback.evolution.warning)
 assert(
   !generate(
     'appartement',
@@ -159,4 +160,4 @@ for (const id of Object.keys(topics)) {
     openings.add(first)
   }
 }
-assert.equal(openings.size, 27)
+assert.equal(openings.size, Object.keys(topics).length * 3)

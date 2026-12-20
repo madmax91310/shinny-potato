@@ -1,3 +1,4 @@
+import { defaults, inputs } from './extra.js'
 import { mapSource, composeTweet } from './credits.js'
 import ChoicePicker from '../../design-system/ChoicePicker'
 import parseTweet from 'twitter-text/dist/parseTweet.js'
@@ -84,9 +85,10 @@ export default function App() {
     const timer = setInterval(() => tick(Date.now()), 60000)
     return () => clearInterval(timer)
   }, [])
+  const [scenario, setScenario] = useState(defaults)
   const model = useMemo(
-    () => generate(id, Number(budget), now, angle, dept, datasets),
-    [id, budget, now, angle, dept, datasets],
+    () => generate(id, Number(budget), now, angle, dept, datasets, scenario),
+    [id, budget, now, angle, dept, datasets, scenario],
   )
   const code = id + (model.area ? budget : '')
   const draftKey = [
@@ -94,6 +96,7 @@ export default function App() {
     angle,
     angle === 'local' ? dept : '',
     model.revision,
+    id === 'credit' ? JSON.stringify(scenario) : '',
   ].join('/')
   const edit = (value) => setDrafts({ ...drafts, [draftKey]: value })
   const tweet = composeTweet(drafts[draftKey] ?? model.body, model.credits)
@@ -246,6 +249,40 @@ export default function App() {
                 ))}
               </ChoicePicker>
             </div>
+            {id === 'credit' && (
+              <fieldset className="fc-loan">
+                <legend>Personne seule • Taux de simulation</legend>
+                {Object.entries(inputs).map(([k, [label, min, max, step]]) => (
+                  <label key={k}>
+                    {label}
+                    <input
+                      type="number"
+                      min={min}
+                      max={max}
+                      step={step}
+                      value={scenario[k]}
+                      onChange={(e) =>
+                        setScenario({
+                          ...scenario,
+                          [k]:
+                            e.target.value === '' ? '' : Number(e.target.value),
+                        })
+                      }
+                    />
+                  </label>
+                ))}
+                <p>
+                  Aucun apport sur le prix. Frais d’acquisition et de garantie
+                  payés séparément. La banque reste libre de sa décision.
+                </p>
+                <Button
+                  variant="secondary"
+                  onClick={() => setScenario(defaults)}
+                >
+                  Réinitialiser la simulation
+                </Button>
+              </fieldset>
+            )}
             {model.area && (
               <label>
                 Budget du bien (€)
@@ -322,32 +359,34 @@ export default function App() {
                   {row.raw != null ? ' ' + model.unit : ''}
                 </b>
                 {row.info
-                  ? model.tax
-                    ? fmt(
-                        id === 'impot'
-                          ? row.info.homes
-                          : id === 'pensions'
-                            ? row.info.retired
-                            : row.info.employees,
-                      ) +
-                      ' foyers • ' +
-                      fmt(row.raw) +
-                      ' ' +
-                      model.unit
-                    : model.method
-                      ? row.info.total
-                        ? fmt(row.info.small) +
-                          ' sur ' +
-                          fmt(row.info.total) +
-                          ' habitants'
-                        : id === 'niveau'
-                          ? fmt(row.info.MED_SL) + ' €/an'
-                          : fmt(row.info.PR_MD60) + ' %'
-                      : fmt(row.info.n) +
-                        ' ventes' +
-                        (row.info.median
-                          ? ' • ' + fmt(row.info.median) + ' €/m²'
-                          : ' • ' + row.reason)
+                  ? model.detail
+                    ? model.detail(row.info)
+                    : model.tax
+                      ? fmt(
+                          id === 'impot'
+                            ? row.info.homes
+                            : id === 'pensions'
+                              ? row.info.retired
+                              : row.info.employees,
+                        ) +
+                        ' foyers • ' +
+                        fmt(row.raw) +
+                        ' ' +
+                        model.unit
+                      : model.method
+                        ? row.info.total
+                          ? fmt(row.info.small) +
+                            ' sur ' +
+                            fmt(row.info.total) +
+                            ' habitants'
+                          : id === 'niveau'
+                            ? fmt(row.info.MED_SL) + ' €/an'
+                            : fmt(row.info.PR_MD60) + ' %'
+                        : fmt(row.info.n) +
+                          ' ventes' +
+                          (row.info.median
+                            ? ' • ' + fmt(row.info.median) + ' €/m²'
+                            : ' • ' + row.reason)
                   : row.reason}
               </div>
             )}
@@ -388,6 +427,16 @@ export default function App() {
               <p>
                 Statistiques sous Licence Ouverte {model.tax ? '1.0' : '2.0'}.
               </p>
+              {model.secondary && (
+                <p>
+                  <a href={model.secondary.url}>
+                    {id === 'loyer'
+                      ? 'Insee • Pondération du parc locatif'
+                      : 'DGFiP • Ventes de référence'}{' '}
+                    {model.secondary.year} • {model.secondary.published}
+                  </a>
+                </p>
+              )}
               {model.reference && (
                 <p>
                   <a href={model.reference.url}>

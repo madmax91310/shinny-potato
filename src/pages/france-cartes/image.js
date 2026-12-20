@@ -115,7 +115,15 @@ export function draw(model, palette) {
     const width = dom ? 76 : small ? 37 : 49
     box(x - width / 2, y - size * 0.85, width, size * 1.67, bg, 9)
     text(r.code, x, y - size * 0.46, dom ? 25 : small ? 17 : 20, color, 600)
-    text(r.value, x, y + size * 0.33, size, color, 800, width - 2)
+    text(
+      model.signed && r.value > 0 ? '+' + r.value : r.value,
+      x,
+      y + size * 0.33,
+      size,
+      color,
+      800,
+      width - 2,
+    )
   }
   box(36, 1038, 1008, 2, '#d9ddd7')
   const labels = [
