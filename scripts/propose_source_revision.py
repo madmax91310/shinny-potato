@@ -85,6 +85,18 @@ def run(state, api, today):
     return opened
 
 
+def read_status(api):
+    from automation_status_git import read_segments
+    from automation_status_segments import FORMAT, restore_manifest
+    status = api('/contents/automation-status.json?ref=automation-status')
+    state = json.loads(base64.b64decode(status['content'])) if status.get('content') else json.loads(base64.b64decode(api(f"/git/blobs/{status['sha']}")['content']))
+    from automation_status_storage import decode_status
+    if state.get('monitorStorage') == FORMAT:
+        with read_segments('automation-status', 'automation-status.json', status['sha']) as (load, _):
+            state, _ = restore_manifest(state, load)
+    return decode_status(state)
+
+
 def main():
     import datetime as dt
     import pathlib
@@ -95,10 +107,7 @@ def main():
             headers={'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'EpargnantLibre-Automation', 'Content-Type': 'application/json'})
         with urllib.request.urlopen(request, timeout=25) as response:
             return json.load(response)
-    status = api('/contents/automation-status.json?ref=automation-status')
-    state = json.loads(base64.b64decode(status['content'])) if status.get('content') else json.loads(base64.b64decode(api(f"/git/blobs/{status['sha']}")['content']))
-    from automation_status_storage import decode_status
-    opened = run(decode_status(state), api, dt.date.today().isoformat())
+    opened = run(read_status(api), api, dt.date.today().isoformat())
     print(f'Propositions de texte officiel : {len(opened)}', *opened, sep='\n')
 
 

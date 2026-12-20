@@ -72,4 +72,27 @@ class SourceRevisionTests(unittest.TestCase):
             accepted_wording.ACCEPTED = original
         self.assertEqual(literal_pattern('a.b  c'), r'a\.b\s+c')
 
+class MonitorRead(unittest.TestCase):
+    def test_exact_segmented_snapshot_and_legacy(self):
+        from contextlib import nullcontext
+        from unittest.mock import patch
+        from automation_status_segments import build_manifest
+        from automation_status_storage import encode_status
+        from propose_source_revision import read_status
+        state = {'schemaVersion':1, 'workflows':{}, 'monitoring':{'active':{TITLE['id']:TITLE}}}
+        manifest, files, _ = build_manifest(state)
+        def read(payload):
+            entry = {'sha':'snapshot', 'content':base64.b64encode(json.dumps(payload).encode()).decode()}
+            return read_status(lambda path: entry)
+        with patch('automation_status_git.read_segments') as segments:
+            for legacy in (state, json.loads(base64.b64decode(encode_status(state, compressed=True)))):
+                self.assertEqual(read(legacy)['monitoring']['active'], state['monitoring']['active'])
+            segments.assert_not_called()
+            segments.return_value = nullcontext((files.__getitem__, 'revision'))
+            self.assertEqual(read(manifest)['monitoring']['active'], state['monitoring']['active'])
+            segments.assert_called_once_with('automation-status','automation-status.json','snapshot')
+            segments.return_value = nullcontext((lambda path:b'{}', 'revision'))
+            with self.assertRaises(ValueError):
+                read(manifest)
+
 if __name__ == '__main__': unittest.main()
