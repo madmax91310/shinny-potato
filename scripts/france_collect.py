@@ -127,6 +127,22 @@ def national(blob, year):
     }
 
 
+def validate_dvf_archive(resource, final_url, blob):
+    # Compare compressed bytes against the independent catalogue before
+    # decoding. Never learn a replacement checksum from a failed response.
+    proof = resource["checksum"]
+    algorithm = proof["type"]
+    if final_url != resource["url"] or algorithm not in ("sha1", "sha256"):
+        raise ValueError("Provenance DVF non reconnue")
+    actual = hashlib.new(algorithm, blob).hexdigest()
+    if (len(blob) != resource["filesize"] or not blob.startswith(b"\x1f\x8b\x08")
+            or actual != proof["value"]):
+        raise ValueError(
+            f"Empreinte producteur DVF {final_url} {len(blob)}/{resource['filesize']} octets "
+            f"{algorithm} reçu {actual} attendu {proof['value']} signature {blob[:4].hex()}"
+        )
+
+
 def collect(year=None):
     observed, r = resource(
         "demandes-de-valeurs-foncieres-geolocalisees", r"/full-(\d{4})\.csv\.gz$"
@@ -138,13 +154,9 @@ def collect(year=None):
         "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/"
     ):
         raise ValueError("URL DVF")
-    blob = download(url, timeout=90, max_bytes=200_000_000, max_attempts=2)
-    checksum = r["checksum"]
-    if (
-        checksum["type"] not in ("sha1", "sha256")
-        or hashlib.new(checksum["type"], blob).hexdigest() != checksum["value"]
-    ):
-        raise ValueError("Empreinte producteur")
+    blob, final = download(url, timeout=90, max_bytes=200_000_000, max_attempts=2,
+                           return_source=True, url_validator=lambda target: target == url)
+    validate_dvf_archive(r, final, blob)
     return dict(
         year=observed,
         fetched=date.today().isoformat(),
@@ -318,13 +330,63 @@ def check(old, new):
         )
     ):
         raise ValueError("Régression de millésime ou empreinte recyclée")
-    if set(new["data"]) != set(old["data"]) or new["year"] not in (
-        old["year"],
-        old["year"] + 1,
+    # Insee went directly from PMUN 2023 to 2025 on 18 December 2026.
+    # Only this reviewed archive may bridge the missing release in old caches.
+    population_bridge = (
+        old["year"] == 2023
+        and new["year"] == 2025
+        and new.get("url") == "https://api.insee.fr/melodi/file/DS_POPULATIONS_REFERENCE/DS_POPULATIONS_REFERENCE_2025_CSV_FR"
+        and new.get("sha256") == "432150e3124615268821e627de6a51ec9ae3dd6bf51e1da72c22350cc09accf5"
+        and all(set(row) == {"small", "total"} for row in old["data"].values())
+    )
+    if set(new["data"]) != set(old["data"]) or (
+        new["year"] not in (old["year"], old["year"] + 1) and not population_bridge
     ):
         raise ValueError("Périmètre modifié")
     for code, ref in old["data"].items():
         row = new["data"][code]
+        if "_T" in ref:
+            from france_owners import valid_status
+
+            if (
+                not valid_status(row)
+                or abs(row["_T"] / ref["_T"] - 1) > 0.1
+                or abs(row["100"] / ref["100"] - 1) > 0.15
+            ):
+                raise ValueError("Statuts RP " + code)
+            continue
+        if "annual" in ref:
+            if (
+                not 0 < row["median"] <= row["annual"]
+                or abs(row["annual"] / ref["annual"] - 1) > 0.25
+            ):
+                raise ValueError("D9 " + code)
+            continue
+        if "pooled" in ref:
+            if new.get("surface") != 52 or not 0 <= row["fragile"] <= row["used"]:
+                raise ValueError("Référence ANIL")
+            if (
+                not 0 < 0.9 * row["total"] <= row["used"] <= row["total"] + 0.001
+                or abs(row["amount"] / row["used"] / (ref["amount"] / ref["used"]) - 1)
+                > 0.3
+            ):
+                raise ValueError("Loyer " + code)
+            continue
+        if "before" in ref:
+            from france_history import METHOD
+
+            if new.get("method") != METHOD:
+                raise ValueError("Méthode DVF")
+            for field, n in [("before", "n0"), ("after", "n1")]:
+                if (
+                    (row[n] >= 50) != (row[field] is not None)
+                    or row[n] < 0.7 * ref[n]
+                    or row[field]
+                    and ref[field]
+                    and abs(row[field] / ref[field] - 1) > 0.4
+                ):
+                    raise ValueError("DVF " + code)
+            continue
         if "MED_SL" in ref or "homes" in ref:
             if any(abs(row[k] / ref[k] - 1) > 0.25 for k in ref):
                 raise ValueError(code)
@@ -360,9 +422,32 @@ def check(old, new):
     )
 
 
-def latest(source):
+def latest(source, prev=None):
+    if source == "owners":
+        from france_extra import product, RP
+        from france_owners import owners
+
+        return dict(owners(*product(RP)), rules=RULES)
+    if source in ("decile", "loyer", "evolution"):
+        import france_extra as extra
+
+        if source == "decile":
+            result = extra.decile(*extra.product(extra.FILO))
+        elif source == "loyer":
+            result = extra.rent_source()
+        else:
+            result = extra.evolution(
+                prev or json.loads((ROOT / "evolution.json").read_text()), CODES
+            )
+        return dict(extra.seal(result), rules=RULES)
+
     if source == "dvf":
         result = collect()
+        # The independent catalogue proof covers the bytes. A revision
+        # of an accepted edition must also advance its publication date.
+        if (prev and prev["year"] == result["year"] and prev["sha256"] != result["sha256"]
+                and result["published"] <= prev["published"]):
+            raise ValueError("Révision DVF sans nouvelle publication datée")
     elif source == "insee":
         result = population()
     elif source == "filosofi":

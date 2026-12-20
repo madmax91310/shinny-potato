@@ -1,3 +1,4 @@
+import { defaults } from '../src/pages/france-cartes/extra.js'
 import { choose } from './card-selection.mjs'
 import { chromium, webkit } from 'playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -63,7 +64,10 @@ for (const engine of [chromium, webkit]) {
         ])
         return readFile(await dl.path())
       }
-      await page.goto('http://127.0.0.1:4173/shinny-potato/france-en-cartes')
+      await page.goto(
+        (process.env.CARTES_ORIGIN || 'http://127.0.0.1:4173') +
+          '/shinny-potato/france-en-cartes',
+      )
       await select.first().waitFor()
       const suggestions = () => page.locator('.fc-idea').allTextContents()
       const initial = await suggestions()
@@ -100,6 +104,20 @@ for (const engine of [chromium, webkit]) {
       await page.locator('.fc input[type=number]').fill('200000')
       for (const id of Object.keys(topics)) {
         await choose(select.first(), id)
+        if (id === 'credit') {
+          const rate = page.locator('.fc-loan input').nth(4)
+          await rate.fill('0')
+          assert.equal(
+            await field.inputValue(),
+            generate(id, 200000, Date.now(), 'classement', '75', undefined, {
+              ...defaults,
+              rate: 0,
+            }).tweet,
+          )
+          await rate.fill('-1')
+          assert(await btn('Copier le tweet').isDisabled())
+          await btn('Réinitialiser la simulation').click()
+        }
         assert.equal(await btn('Copier les crédits').count(), 0)
         for (const palette of Object.keys(palettes)) {
           await btn(palette).click()
@@ -147,7 +165,10 @@ for (const engine of [chromium, webkit]) {
                     current.cuts.filter((c) => r.value >= c).length
                   ]
             assert.equal(label[0], r.code)
-            assert.equal(value[0], String(r.value))
+            assert.equal(
+              value[0],
+              (id === 'evolution' && r.value > 0 ? '+' : '') + String(r.value),
+            )
             assert.equal(value[1], labelColor(color))
             for (const [, , x, y, w, top, bottom] of [label, value]) {
               assert(x - w / 2 >= 0 && x + w / 2 <= 1080 && y > 0 && y < 1350)
@@ -248,7 +269,7 @@ for (const engine of [chromium, webkit]) {
         browser.version(),
         width,
         'px',
-        '27 PNG, 27 textes',
+        Object.keys(topics).length * 3 + ' PNG et autant de textes',
         'OK',
       )
       await page.close()

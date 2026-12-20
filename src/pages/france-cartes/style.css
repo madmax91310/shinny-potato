@@ -111,3 +111,11 @@
   color: var(--ui-muted);
   font-weight: 400;
 }
+.fc-loan {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+}

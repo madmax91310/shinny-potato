@@ -8,6 +8,11 @@ export const mapSource = {
     'https://raw.githubusercontent.com/madmax91310/shinny-potato/8fdcbc083302f3310599a3ea1030febfafaf4461/src/pages/france-cartes/geo.json',
 }
 export const producers = {
+  owners: 'Source : Insee, recensement de la population',
+  decile: 'Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi',
+  loyer:
+    'Ministère de la Transition écologique, Carte des loyers, appartement de 52 m²',
+  evolution: 'DGFiP, DVF',
   filosofi: 'Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi',
   insee: 'Source : Insee, populations de référence',
   dvf: 'DGFiP, DVF géolocalisées par la DINUM (data.gouv.fr)',
@@ -17,6 +22,34 @@ export const producers = {
 function matches(key, { year, url }) {
   const root = 'https://static.data.gouv.fr/resources/'
   switch (key) {
+    case 'decile':
+      return (
+        url ===
+        'https://api.insee.fr/melodi/file/DS_FILOSOFI_CC/DS_FILOSOFI_CC_' +
+          year +
+          '_CSV_FR'
+      )
+    case 'loyer':
+      return (
+        url.startsWith(
+          root +
+            'carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-' +
+            year +
+            '/',
+        ) && url.endsWith('/pred-app-mef-dhup.csv')
+      )
+    case 'owners':
+      return (
+        url ===
+        'https://api.insee.fr/melodi/file/DS_RP_TD_LOGEMENT_CARACT_PRINC/DS_RP_TD_LOGEMENT_CARACT_PRINC_' +
+          year +
+          '_CSV_FR'
+      )
+    case 'evolution':
+      return (
+        url.startsWith(root + 'demandes-de-valeurs-foncieres/') &&
+        url.endsWith('/valeursfoncieres-' + year + '.txt.zip')
+      )
     case 'dvf':
       return (
         url.startsWith(root + 'demandes-de-valeurs-foncieres-geolocalisees/') &&
@@ -53,7 +86,7 @@ function date(value) {
     ? value.split('-').reverse().join('/')
     : ''
 }
-export function attribution(key, source, reference) {
+export function attribution(key, source, reference, id) {
   const { published, year, url, fetched } = source
   if (
     !/^[a-f0-9]{64}$/.test(source.sha256) ||
@@ -64,6 +97,15 @@ export function attribution(key, source, reference) {
     Number(published.slice(0, 4)) < year ||
     typeof url !== 'string' ||
     !matches(key, source)
+  )
+    return ''
+  if (key === 'loyer' && source.surface !== 52) return ''
+  if (
+    key === 'evolution' &&
+    (source.method !== 'appartement-annexes-v2' ||
+      [year, year - 5].some(
+        (y) => source.series?.[y]?.method !== source.method,
+      ))
   )
     return ''
   const dates = new Set(['MAJ ' + date(published)])
@@ -77,9 +119,86 @@ export function attribution(key, source, reference) {
     if (reference.published !== published)
       dates.add('médiane nationale du ' + date(reference.published))
   }
+  const secondary = key === 'loyer' ? source.weight : source.series?.[year - 5]
+  if (
+    ['owners', 'loyer', 'decile', 'evolution'].includes(key) &&
+    !/^[a-f0-9]{64}$/.test(source.fileHash)
+  )
+    return ''
+  const entries = []
+  if (key === 'loyer' || key === 'evolution') {
+    if (
+      !secondary ||
+      !date(secondary.published) ||
+      secondary.published > fetched ||
+      !Number.isInteger(secondary.year) ||
+      !/^[a-f0-9]{64}$/.test(secondary.sha256)
+    )
+      return ''
+    if (key === 'loyer') {
+      if (
+        secondary.year < year - 4 ||
+        secondary.year > year ||
+        secondary.url !==
+          'https://api.insee.fr/melodi/file/DS_RP_TD_LOGEMENT_CARACT_PRINC/DS_RP_TD_LOGEMENT_CARACT_PRINC_' +
+            secondary.year +
+            '_CSV_FR'
+      )
+        return ''
+      entries.push(
+        'Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin',
+        'Source : Insee, recensement ' +
+          secondary.year +
+          ', MAJ ' +
+          date(secondary.published),
+      )
+    } else {
+      if (
+        typeof secondary.url !== 'string' ||
+        source.series[year]?.sha256 !== source.fileHash ||
+        source.series[year]?.url !== url ||
+        source.series[year]?.published !== published ||
+        secondary.year !== year - 5 ||
+        !(
+          matches('evolution', secondary) ||
+          secondary.url ===
+            'https://data.cquest.org/dgfip_dvf/202504/valeursfoncieres-' +
+              secondary.year +
+              '.txt.zip'
+        )
+      )
+        return ''
+      if (id === 'evolution')
+        entries.push(
+          'DVF ' +
+            secondary.year +
+            (secondary.url.includes('cquest')
+              ? ', archive CQuest du '
+              : ', MAJ ') +
+            date(secondary.published),
+        )
+    }
+  }
+  if (
+    [
+      'appartement',
+      'prix',
+      'owners',
+      'credit',
+      'decile',
+      'loyer',
+      'evolution',
+    ].includes(id)
+  )
+    entries.push(
+      id === 'credit'
+        ? 'Simulation Épargnant Libre, taux conventionnel'
+        : 'Calcul Épargnant Libre',
+    )
   const map = mapSource
   return [
     '📊 ' + producers[key] + ' ' + year + ', ' + [...dates].join(', '),
+    ...entries,
     'Fond issu des Contours administratifs ' +
       map.year +
       ' (DINUM/data.gouv.fr, IGN Admin Express) ' +

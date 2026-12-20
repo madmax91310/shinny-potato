@@ -1,3 +1,4 @@
+import { attribution } from './credits.js'
 import { sources } from './lib.js'
 import policy from '../../data/freshness-policy.json' with { type: 'json' }
 const rules = policy.franceCartes
@@ -13,10 +14,13 @@ export function late(key, checked, now) {
 export function validate(key, source, record, now) {
   const base = sources[key]
   if (
+    !attribution(key, source) ||
     source.rules !== base.rules ||
     source.year < base.year ||
     !Number.isInteger(source.year) ||
-    source.year >= new Date(now).getUTCFullYear() ||
+    source.year >=
+      new Date(now).getUTCFullYear() +
+        (key === 'loyer' && new Date(now).getUTCMonth() >= 9 ? 1 : 0) ||
     !/^[a-f0-9]{64}$/.test(source.sha256) ||
     record.sha256 !== source.sha256 ||
     !(
@@ -29,7 +33,23 @@ export function validate(key, source, record, now) {
     throw Error('Métadonnées invalides')
   for (const code of Object.keys(base.data)) {
     const r = source.data[code]
-    if (key === 'dvf') {
+    if (key === 'evolution') {
+      const first = source.series[source.year - 5].data[code],
+        last = source.series[source.year].data[code]
+      for (const [price, n, ref] of [
+        [r.before, r.n0, first],
+        [r.after, r.n1, last],
+      ]) {
+        if (
+          !Number.isInteger(n) ||
+          n < 0 ||
+          ref.n !== n ||
+          ref.median !== price ||
+          (n < 50 ? price !== null : !(price > 0 && Number.isFinite(price)))
+        )
+          throw Error('Périodes DVF incompatibles')
+      }
+    } else if (key === 'dvf') {
       for (const type of ['Appartement', 'Maison']) {
         const { n, median } = r[type]
         if (
@@ -44,6 +64,20 @@ export function validate(key, source, record, now) {
         if (!Number.isFinite(r[k]) || r[k] < 0)
           throw Error('Indicateur invalide')
       if (
+        (key === 'owners' &&
+          (!(r._T > r['100'] && r['100'] > 0) ||
+            Math.abs(
+              r['100'] + r['211'] + r['212_222'] + r['221'] + r['300'] - r._T,
+            ) > 0.01)) ||
+        (key === 'decile' &&
+          (!(r.median > 0) || r.annual < r.median || r.annual > 250000)) ||
+        (key === 'loyer' &&
+          (!(r.total > 0) ||
+            r.used < 0.9 * r.total ||
+            r.used > r.total + 0.001 ||
+            r.fragile > r.used + 0.001 ||
+            r.pooled > r.used + 0.001 ||
+            !(r.amount / r.used > 0 && r.amount / r.used < 250))) ||
         (key === 'insee' && (!r.total || r.small > r.total)) ||
         (key === 'ircom' &&
           (!r.homes || !r.employees || !r.retired || r.taxed > r.homes)) ||
@@ -52,6 +86,18 @@ export function validate(key, source, record, now) {
         throw Error('Périmètre invalide')
     }
   }
+  if (
+    key === 'evolution' &&
+    Object.values(source.data).filter((r) => r.before && r.after).length <
+      rules.minimumDepartments
+  )
+    throw Error('Couverture DVF')
+  if (
+    key === 'decile' &&
+    source.national != null &&
+    !(Number.isFinite(source.national) && source.national > 0)
+  )
+    throw Error('Référence D9')
   return {
     ...source,
     checked: record.checked,
@@ -72,7 +118,8 @@ async function get(name) {
 }
 export async function refresh(now) {
   const records = await get('status').catch(() => ({}))
-  return Object.fromEntries(
+  const local = {}
+  const result = Object.fromEntries(
     await Promise.all(
       Object.entries(sources).map(async ([key, base]) => {
         const storageKey = 'france-cartes:source:' + key
@@ -85,16 +132,19 @@ export async function refresh(now) {
           /* La version intégrée reste disponible. */
         }
         try {
+          local[key] = best
           const record = records[key]
           if (!record || record.checked < (best.checked ?? best.fetched))
             throw Error('Manquant')
           const source = best.sha256 === record.sha256 ? best : await get(key)
+          if (
+            source.year < best.year ||
+            source.published < best.published ||
+            source.weight?.year < best.weight?.year ||
+            source.weight?.published < best.weight?.published
+          )
+            throw Error('Régression de millésime')
           best = validate(key, source, record, now)
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(best))
-          } catch {
-            /* stockage facultatif */
-          }
         } catch {
           best = {
             ...best,
@@ -105,4 +155,27 @@ export async function refresh(now) {
       }),
     ),
   )
+
+  if (result.loyer.weight.sha256 !== result.owners.fileHash) {
+    const previous =
+      local.loyer.weight.sha256 === local.owners.fileHash ? local : sources
+    for (const key of ['loyer', 'owners'])
+      result[key] = {
+        ...previous[key],
+        warning:
+          'Révisions du recensement incompatibles. Version locale conservée.',
+      }
+  }
+  for (const [key, value] of Object.entries(result)) {
+    try {
+      if (value.checked)
+        localStorage.setItem(
+          'france-cartes:source:' + key,
+          JSON.stringify(value),
+        )
+    } catch {
+      /* stockage facultatif */
+    }
+  }
+  return result
 }
