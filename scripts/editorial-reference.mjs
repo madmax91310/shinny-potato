@@ -14,29 +14,30 @@ const routes = {
   'La France en cartes': '/france-en-cartes',
   'Idées de classements': '/idees-classements',
   'Présentation ETF': '/fiches-etf',
-  'Fiches pratiques': '/fiches-pratiques',
+  'Guides pratiques': '/banque-tweets?category=Guide%20ETF',
+  'Comparatif courtiers': '/comparatif-courtiers',
+  'La France en chiffres': '/france-100-menages',
   'Classement de performances': '/classements-performances',
-  'Présentations': '/presentations',
   'Le budget de…': '/le-budget-de',
   'Investisseur connu': '/portefeuilles-investisseurs',
   'Générateur de portefeuilles': '/generateur-portefeuilles'
 }
 
 export const times = ['Matin', '10 h 30', '12 h 30', '16 h 30', '19 h 30']
-const rows = `Lundi | Récap marchés | Performance depuis | Où te situes-tu ? | Et si tu avais investi ? | Coulisses des indices
+const rows = `Lundi | Récap marchés | Performance depuis | Où te situes-tu ? | Investisseur connu | Coulisses des indices
 Mardi | Récap marchés | Il y a X ans | Fiche lexique | Actus finance | Portefeuille & DCA
 Mercredi | Récap marchés | La France en cartes | Idées de classements | Actus finance | Présentation ETF
-Jeudi | Récap marchés | Fiches pratiques | Classement de performances | Présentations | Patrimoine des personnalités
-Vendredi | Récap marchés | La France d’hier à aujourd’hui | Présentation ETF | Actus finance | Tweet du vendredi soir
-Samedi | Récap marchés | Et si tu avais investi ? | Bilan de la semaine | Humour boursier | Le budget de…
-Dimanche | Question du dimanche | La France en cartes | Investisseur connu | Combien faut-il gagner ? | Fiches pratiques
-Lundi | Récap marchés | Classement de performances | Combien faut-il gagner ? | Il y a X ans | Générateur de portefeuilles
+Jeudi | Récap marchés | Guides pratiques | Classement de performances | Générateur de portefeuilles | Patrimoine des personnalités
+Vendredi | Récap marchés | La France d’hier à aujourd’hui | La France en chiffres | Actus finance | Tweet du vendredi soir
+Samedi | Récap marchés | Et si tu avais investi ? | Bilan de la semaine | Humour boursier | Patrimoine des personnalités
+Dimanche | Question du dimanche | Présentation ETF | Et si tu avais investi ? | Combien faut-il gagner ? | Comparatif courtiers
+Lundi | Récap marchés | Classement de performances | Combien faut-il gagner ? | Investisseur connu | Générateur de portefeuilles
 Mardi | Récap marchés | Et si tu avais investi ? | Fiche lexique | Actus finance | Le budget de…
 Mercredi | Récap marchés | La France en cartes | Idées de classements | Actus finance | Présentation ETF
-Jeudi | Récap marchés | Coulisses des indices | Performance depuis | Présentations | Patrimoine des personnalités
-Vendredi | Récap marchés | Fiches pratiques | Classement de performances | Actus finance | Tweet du vendredi soir
-Samedi | Récap marchés | La France d’hier à aujourd’hui | Bilan de la semaine | Humour boursier | Portefeuille & DCA
-Dimanche | Question du dimanche | La France en cartes | Investisseur connu | Où te situes-tu ? | Il y a X ans`.split('\n')
+Jeudi | Récap marchés | Guides pratiques | Performance depuis | Coulisses des indices | Patrimoine des personnalités
+Vendredi | Récap marchés | Et si tu avais investi ? | La France en chiffres | Actus finance | Tweet du vendredi soir
+Samedi | Récap marchés | La France d’hier à aujourd’hui | Bilan de la semaine | Humour boursier | La France en chiffres
+Dimanche | Question du dimanche | Patrimoine des personnalités | Il y a X ans | Où te situes-tu ? | Comparatif courtiers`.split('\n')
 
 export function reference(cycle) {
   const offset = cycle === 'A' ? 0 : 7
