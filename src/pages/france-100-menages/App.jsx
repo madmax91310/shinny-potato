@@ -1,3 +1,4 @@
+import Income from './revenu/Income.jsx'
 import extractUrls from 'twitter-text/dist/extractUrls.js'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -88,6 +89,7 @@ export default function HouseholdApp() {
     (HOUSEHOLD_DESIGNS.some((d) => d.id === params.get('design'))
       ? catalog[0]
       : catalog.find((x) => x.code === 'N01'))
+  const [income, setIncome] = useState(false)
   const [saved, setSaved] = useState(read)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('')
@@ -286,6 +288,12 @@ export default function HouseholdApp() {
       <Button variant="secondary" onClick={() => setPosition(true)}>
         Où te situes-tu ?
       </Button>
+      {code === 'P64' && (
+        <Button variant="secondary" onClick={() => setIncome(!income)}>
+          {income ? 'Revenir à la simulation classique' : 'Calculer par objectif'}
+        </Button>
+      )}
+      {code === 'P64' && income ? <Income /> : (
       <ToolWorkspace
         imageContent={
           image.url ? (
@@ -568,6 +576,7 @@ export default function HouseholdApp() {
           </section>
         </div>
       </ToolWorkspace>
+      )}
     </div>
   )
 }
