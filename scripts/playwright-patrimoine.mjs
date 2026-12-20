@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-import {catalog} from '../src/pages/patrimoine-personnalites/data.js'
+import {catalog,archives} from '../src/pages/patrimoine-personnalites/data.js'
 import {prepare,angles} from '../src/pages/patrimoine-personnalites/lib.js'
 import assert from 'node:assert/strict'
 import {mkdir, writeFile, readFile} from 'node:fs/promises'
@@ -10,11 +10,20 @@ try {
  const page=await browser.newPage({permissions:['clipboard-read','clipboard-write']})
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
- page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
- page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
+ const route=(process.env.BASE_URL||'http://localhost:5181/shinny-potato/')+'patrimoine-personnalites'
+ const fallback=url=>url===route&&new URL(url).hostname==='madmax91310.github.io'
+ page.on('console',msg=>{
+   if(msg.type()==='error'&&!(fallback(msg.location().url)&&msg.text().includes('404')))errors.push(msg.text())
+ })
+ page.on('response',r=>{if(r.status()===404&&fallback(r.url())&&r.request().isNavigationRequest())console.log("Passage par 404.html",r.url())
+   else if(r.status()>=400)errors.push([r.status(),r.url()])})
  page.on('requestfailed',r=>errors.push([r.failure(),r.url()]))
  page.setDefaultTimeout(30000)
  const base=process.env.BASE_URL||'http://localhost:5181/shinny-potato/'
+ const root=page.locator('.pp')
+ const button=name=>root.getByRole('button',{name})
+ for(const width of [320,360,390,1280]){
+ await page.setViewportSize({width,height:900})
  await page.goto(base)
  await page.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
  await page.locator('.library-cards a').filter({hasText:'Pédagogie'}).click()
@@ -26,15 +35,22 @@ try {
  await page.locator('.pp img').waitFor()
  assert.equal(page.url(),base+'patrimoine-personnalites')
  assert.equal(await page.locator('.pp [aria-label="Personnalité"] [data-option]').count(),catalog.length)
- const root=page.locator('.pp')
- const button=name=>root.getByRole('button',{name})
- for(const d of catalog.slice(0,5)){
-   await root.getByText(prepare(d,'Actionnariat').tweet,{exact:true}).waitFor()
+ await button('Voir les archives').click()
+ assert.equal(await button('Suggérer').count(),0)
+ await button('Retour au catalogue').click()
+ await button('Dirigeants français').click()
+ await root.getByText('Catalogue · 10 sur 35').waitFor()
+ await button('Toutes les catégories').click()
+ await button('Marquer comme publié').click()
+ await button('Retirer de l’historique').click()
+ for(const d of catalog.slice(0,3)){
+   await root.getByText(prepare(d,angles(d)[0]).tweet,{exact:true}).waitFor()
    await button('Suggérer').click()
+ }
  }
  await button('Déclaration').focus()
  await page.keyboard.press('Enter')
- await root.getByText(/Présidentielle brésilienne de/).waitFor()
+ await root.getByText('Catalogue · 15 sur 35').waitFor()
  await button('Toutes les sources').focus()
  await page.keyboard.press('Enter')
  assert.equal(await page.locator('select').count(),0)
@@ -43,7 +59,8 @@ try {
  let html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Patrimoine · Biens déclarés et participations</title><style>body{font:18px/1.5 system-ui;max-width:1080px;margin:auto;background:#faf9f5}img{max-width:100%;vertical-align:top}p{white-space:pre-line;overflow-wrap:anywhere}</style><h1>Épargnant Libre · Biens déclarés et participations</h1>'
  await page.setViewportSize({width:1280,height:960})
  assert.equal(await root.getByText(/Démonstration|cas fictif/).count(),0)
- for(const entry of catalog){
+ for(const entry of [...catalog,...archives]){
+   if(entry===archives[0])await button('Voir les archives').click()
    const {id}=entry
    const expected=prepare(entry,angles(entry)[0])
    const group=root.getByRole('group',{name:'Personnalité'})
@@ -57,7 +74,9 @@ try {
    assert.equal(tweet,expected.tweet)
    assert.equal(alt,expected.alt)
    assert((await root.locator('.pp-evidence').textContent()).includes(expected.value))
-   assert.equal(await root.locator('.pp-evidence a').count(),2)
+   const hrefs=await root.locator('.pp-evidence a').evaluateAll(nodes=>nodes.map(a=>a.href))
+   assert.equal(hrefs.length,entry.reports?.length===2?3:2)
+   if(catalog.includes(entry))for(const r of entry.reports||[entry])assert(hrefs.includes(r.url))
    assert.equal(await root.locator('img').evaluate(i=>i.naturalWidth),1080)
    await button('Copier le texte').click()
    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
@@ -68,13 +87,13 @@ try {
    assert.equal(png.readUInt32BE(16),1080)
    assert.equal(png.readUInt32BE(20),1350)
    assert.equal(await image.getAttribute('src'),'data:image/png;base64,'+png.toString('base64'))
-   if(id==='TSLA')await root.screenshot({path:out+'/desktop.png'})
+   if(id==='JO-MACRON')await root.screenshot({path:out+'/desktop.png'})
    await writeFile(out+'/'+id+'.txt',tweet+'\n\nTexte alternatif\n'+alt)
    html+='<h2>'+entry.name+'</h2><p>'+tweet+'</p><a href="'+id+'.png">PNG original</a><p>'+alt+'</p>'
    for(const width of [320,360,390]){
      await page.setViewportSize({width,height:844})
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-     if(['FR-NIEL','BR280001607829','TSLA'].includes(id)){
+     if(['JO-MACRON','DSP29150','SEC1443340','SEC1494730','FR-NIEL','BR280001607829','TSLA'].includes(id)){
        await button('Copier le texte').click()
        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
        const [mobile]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
@@ -91,11 +110,13 @@ try {
    await page.setViewportSize({width:1280,height:960})
  }
  await writeFile(out+'/index.html',html+'</html>')
- assert.equal(await page.evaluate(()=>localStorage.getItem('patrimoine-personnalites:v1')),null)
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('patrimoine-personnalites:v1')).length),0)
+ await button('Retour au catalogue').click()
  await button('Marquer comme publié').click()
  const old=await root.locator('.pp-tweet').textContent()
  await button('Suggérer').click()
  assert.notEqual(await root.locator('.pp-tweet').textContent(),old)
+ await button('Voir les archives').click()
  await button('15/08/2025').click()
  assert.equal(await root.getByRole('group',{name:'Personnalité'}).locator('button').count(),2)
  await button('Responsables politiques').click()
@@ -103,5 +124,5 @@ try {
  await page.reload()
  await root.getByText('Historique local (1)').waitFor()
  assert.deepEqual(errors,[])
- console.log('20 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
+ console.log('35 personnes et 20 archives, 55 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
 }finally {await browser.close()}
