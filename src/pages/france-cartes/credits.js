@@ -7,7 +7,10 @@ export const mapSource = {
   derived:
     'https://raw.githubusercontent.com/madmax91310/shinny-potato/8fdcbc083302f3310599a3ea1030febfafaf4461/src/pages/france-cartes/geo.json',
 }
+import { snapshots } from './indicateurs.js'
 export const producers = {
+  ...Object.fromEntries(Object.entries(snapshots).map(([id, s]) => [id, s.producer])),
+  chomage: 'Insee, taux de chômage localisés, CVS provisoires',
   owners: 'Source : Insee, recensement de la population',
   decile: 'Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi',
   loyer:
@@ -19,7 +22,10 @@ export const producers = {
   ircom:
     'Ministères économiques et financiers, DGFiP, IRCOM sur les revenus de',
 }
-function matches(key, { year, url }) {
+function matches(key, { year, url, quarter }) {
+  if (snapshots[key]) return url === snapshots[key].url && year === snapshots[key].year
+  if (key === 'chomage')
+    return [1,2,3,4].includes(quarter) && url === `https://www.insee.fr/fr/statistiques/fichier/2012804/sl_etc_${year}T${quarter}.xls`
   const root = 'https://static.data.gouv.fr/resources/'
   switch (key) {
     case 'decile':
@@ -197,7 +203,7 @@ export function attribution(key, source, reference, id) {
     )
   const map = mapSource
   return [
-    '📊 ' + producers[key] + ' ' + year + ', ' + [...dates].join(', '),
+    '📊 ' + producers[key] + ' ' + (key === 'chomage' ? 'T' + source.quarter + ' ' : '') + year + ', ' + [...dates].join(', '),
     ...entries,
     'Fond issu des Contours administratifs ' +
       map.year +

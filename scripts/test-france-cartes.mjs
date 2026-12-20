@@ -50,7 +50,7 @@ for (const id of Object.keys(topics)) {
       (r) =>
         r.path &&
         ((r.raw === null && r.value === 'ND') ||
-          (Number.isFinite(r.raw) && r.value === Math.round(r.raw))),
+          (Number.isFinite(r.raw) && r.value === (m.decimal ? r.raw : Math.round(r.raw)))),
     ),
   )
   assert(m.description.length <= 1000)

@@ -142,6 +142,13 @@ def sync(folder, today, force=False, fetch=fc.latest):
                 or date.fromisoformat(candidate["published"]) > today
             ):
                 raise ValueError("Attribution absente")
+            if source == "chomage":
+                # Laisser une marge après la fin du trimestre avant d'exiger la nouvelle édition.
+                end = date(candidate["year"] + (candidate["quarter"] == 4),
+                           candidate["quarter"] * 3 % 12 + 1, 1)
+                # Si le 18 précède la publication, réessayer la semaine suivante.
+                if (today - end).days > 160:
+                    raise ValueError("Trimestre suivant attendu")
             change = fc.check(prev, candidate)
             if (
                 candidate["rules"] != fc.RULES

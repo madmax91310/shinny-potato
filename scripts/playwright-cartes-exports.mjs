@@ -144,6 +144,11 @@ for (const engine of [chromium, webkit]) {
           assert.equal(trace[0][0], current.title)
           assert.equal(trace[0][2], 540)
           assert(trace[0][4] <= 1020)
+          if (current.caption) {
+            assert.equal(trace[1][0], current.caption)
+            assert(trace[1][5] > trace[0][6] && trace[1][6] < 145)
+            trace.splice(1,1)
+          }
           assert.equal(trace[1][0], 'Paris et couronne')
           assert.equal(trace.at(-9)[0], 'En ' + current.unit)
           assert.equal(trace.at(-2)[0], 'ND')
@@ -167,7 +172,7 @@ for (const engine of [chromium, webkit]) {
             assert.equal(label[0], r.code)
             assert.equal(
               value[0],
-              (id === 'evolution' && r.value > 0 ? '+' : '') + String(r.value),
+              (current.signed && r.value > 0 ? '+' : '') + String(r.value).replace('.', ','),
             )
             assert.equal(value[1], labelColor(color))
             for (const [, , x, y, w, top, bottom] of [label, value]) {

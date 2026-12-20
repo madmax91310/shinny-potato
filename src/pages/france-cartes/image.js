@@ -43,6 +43,7 @@ export function draw(model, palette) {
   }
   box(0, 0, 1080, 1350, paper)
   text(model.title, 540, 58, 66, ink, 800, 1020)
+  if (model.caption) text(model.caption, 540, 112, 31, ink, 600, 1010)
   box(20, 660, 235, 268, '#edf0e9', 22)
   text('Paris et couronne', 137, 685, 24)
   const cuts = model.cuts
@@ -116,7 +117,7 @@ export function draw(model, palette) {
     box(x - width / 2, y - size * 0.85, width, size * 1.67, bg, 9)
     text(r.code, x, y - size * 0.46, dom ? 25 : small ? 17 : 20, color, 600)
     text(
-      model.signed && r.value > 0 ? '+' + r.value : r.value,
+      (model.signed && r.value > 0 ? '+' : '') + String(r.value).replace('.', ','),
       x,
       y + size * 0.33,
       size,
@@ -131,7 +132,7 @@ export function draw(model, palette) {
     ...cuts
       .slice(1)
       .map((c, i) =>
-        c === cuts[i] + 1 ? String(c - 1) : cuts[i] + '–' + (c - 1),
+        model.decimal ? cuts[i] + ' à <' + c : c === cuts[i] + 1 ? String(c - 1) : cuts[i] + '–' + (c - 1),
       ),
     '≥ ' + cuts.at(-1),
     'ND',
