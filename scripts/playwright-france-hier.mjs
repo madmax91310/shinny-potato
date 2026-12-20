@@ -13,13 +13,19 @@ try {
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
   await p.goto((process.env.BASE_URL ?? 'http://127.0.0.1:4545/shinny-potato') + '/pouvoir-achat')
-  const subject = p.getByRole('combobox', { name: 'Sujet', exact: true })
+  const subject = p.locator('[data-picker="Sujet"]')
+  async function pick(id, field = subject) {
+    await field.locator('summary').press('Enter')
+    await field.locator('button[data-value="' + id + '"]').press('Enter')
+    assert.equal(await field.getAttribute('data-value'), id)
+    assert.equal(await p.locator('select').count(), 0)
+  }
   const button = (name) => p.getByRole('button', { name, exact: true })
   await subject.waitFor()
   await p.screenshot({ path: dir + '/desktop.png' })
   const cards = []
   for (const id of ['clock', 'auto', 'basket', 'summary', 'CP01', 'birth', 'bread', 'smic', 'mir']) {
-    await subject.selectOption(id)
+    await pick(id)
     const text = await p.locator('[data-tweet]').innerText()
     await button('Copier le texte').click()
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), text)
@@ -48,8 +54,8 @@ try {
     await p.evaluate(() => localStorage.getItem('epargnant-publication:v1:france-hier-history')),
     null,
   )
-  await subject.selectOption('clock')
-  await p.getByRole('combobox', { name: 'Départ', exact: true }).selectOption('2025')
+  await pick('clock')
+  await pick('2025', p.locator('[data-picker="Départ"]'))
   assert(await button('Copier le texte').isDisabled())
   await button('20 ans').click()
   await p.reload({ waitUntil: 'networkidle' })
@@ -67,7 +73,7 @@ try {
     await button('Réglages').click()
   }
   await button('Autre suggestion').press('Enter')
-  assert.notEqual(await subject.inputValue(), 'clock')
+  assert.notEqual(await subject.getAttribute('data-value'), 'clock')
   await button('Scénarios de pouvoir d’achat').click()
   await button('Autre suggestion').waitFor()
   await button('Comparer deux années').click()

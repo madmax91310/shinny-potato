@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import PageHeader from '../../design-system/PageHeader.jsx'
 import Card from '../../design-system/Card.jsx'
 import Button from '../../design-system/Button.jsx'
@@ -19,7 +19,42 @@ import {
 } from './model.js'
 import { draw } from './poster.js'
 
-const field = 'block w-full min-w-0 rounded-lg border border-slate-300 p-2 mt-1 text-base'
+import ChoicePicker from '../../design-system/ChoicePicker.jsx'
+
+function Picker({ name, value, choices, onChange }) {
+  const ref = useRef(null)
+  const [open, setOpen] = useState(false)
+  return (
+    <details
+      ref={ref}
+      data-picker={name}
+      data-value={value}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+      className="min-w-0 rounded-lg border border-slate-300 p-3"
+    >
+      <summary className="cursor-pointer">
+        {name} · <strong>{choices[value] ?? value + ' indisponible'}</strong>
+      </summary>
+      {open && (
+        <ChoicePicker
+          aria-label={name}
+          value={value}
+          onChange={(event) => {
+            ref.current.open = false
+            ref.current.querySelector('summary').focus()
+            onChange(event.target.value)
+          }}
+        >
+          {Object.entries(choices).map(([id, title]) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </ChoicePicker>
+      )}
+    </details>
+  )
+}
 const spans = [5, 10, 15, 20, 25, 30]
 const latest = yearsFor(groups.clock).at(-1)
 const initial = { mode: 'clock', a: latest - 20, b: latest, selection: groups.summary }
@@ -143,16 +178,7 @@ export default function France(props) {
       >
         <div className="tool-settings">
           <Card className="flex flex-col gap-4 p-5 text-sm">
-            <label>
-              Sujet
-              <select className={field} value={mode} onChange={(e) => update({ mode: e.target.value })}>
-                {Object.entries(topics).map(([id, title]) => (
-                  <option key={id} value={id}>
-                    {title}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <Picker name="Sujet" value={mode} choices={topics} onChange={(mode) => update({ mode })} />
             {mode === 'summary' && (
               <fieldset>
                 <legend>Choisissez 3 à 5 indices</legend>
@@ -175,27 +201,15 @@ export default function France(props) {
                 ))}
               </fieldset>
             )}
-            <div className="grid grid-cols-2 gap-3">
-              {['a', 'b'].map((k) => (
-                <label key={k}>
-                  {k === 'a' ? 'Départ' : 'Arrivée'}
-                  <select
-                    className={field}
-                    value={state[k]}
-                    onChange={(e) => update({ [k]: Number(e.target.value) })}
-                  >
-                    {!years.includes(state[k]) && (
-                      <option disabled value={state[k]}>
-                        {state[k]} · absent
-                      </option>
-                    )}
-                    {years.map((y) => (
-                      <option key={y}>{y}</option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-            </div>
+            {['a', 'b'].map((k) => (
+              <Picker
+                key={k}
+                name={k === 'a' ? 'Départ' : 'Arrivée'}
+                value={state[k]}
+                choices={Object.fromEntries(years.map((y) => [y, y]))}
+                onChange={(y) => update({ [k]: Number(y) })}
+              />
+            ))}
             {last && (
               <button type="button" className="text-left underline" onClick={() => update({ b: last })}>
                 Dernière année commune validée · {last}
