@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Button from '../../../design-system/Button.jsx'
 import { copyPublicationText } from '../../../design-system/publicationActions.js'
 import { calculate, examples, indicators, select } from './model.js'
@@ -23,12 +23,17 @@ export default function Position() {
   const [form, set] = useState({ id: 'salary', amount: '' })
   const [recent, remember] = useState(read)
   const [message, notify] = useState('')
+  const [fontReady, setFontReady] = useState(false)
+  useEffect(() => {
+    const ready = () => setFontReady(true)
+    document.fonts.load('800 48px PositionInter').then(ready, ready)
+  }, [])
   const series = select(form.id, form.period, form.group)
   const { id, group, options, period, periods, source } = series
   const result = useMemo(() => calculate(select(form.id, form.period, form.group), form), [form])
   const png = useMemo(() => {
-    return result && !result.source.warning ? poster(result) : null
-  }, [result])
+    return fontReady && result && !result.source.warning ? poster(result) : null
+  }, [result, fontReady])
   function change(next) {
     notify('')
     set({ amount: '', adults: '1', children: '0', ...next })
@@ -183,7 +188,7 @@ export default function Position() {
           <>
             <label>
               Tweet
-              <textarea readOnly rows="7" value={result.tweet} />
+              <textarea readOnly rows="13" value={result.tweet} />
             </label>
             <div className="pos-pair">
               <Button

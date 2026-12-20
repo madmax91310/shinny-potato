@@ -5,7 +5,18 @@ Dans La France en chiffres, ouvrir « Où te situes-tu ? ». Le seul raccord par
 ou registre modifié. Les exemples sont fictifs. L’historique séparé conserve seulement les choix
 d’exemples prédéfinis et leur période. Une saisie libre reste en mémoire de la page.
 
-## Couverture de la version 1
+## Exports V2
+
+Le montant, le texte long, la grille et son alternative partagent la même comparaison.
+Chaque colonne contient cinq symboles. Au-dessus de la médiane, le seuil inférieur
+garantit le minimum qui possède ou gagne moins. Sous la médiane, le complément du
+seuil supérieur garantit le minimum qui possède ou gagne plus. Le bleu grisé ne
+mesure pas la proportion inverse. À proximité d’un seuil arrondi, les 50 symboles
+dorés illustrent uniquement la médiane publiée. Les codes des seuils restent dans
+l’interface. La galerie montre les quatre indicateurs avec les PNG téléchargés et
+les vues à 1 366, 360 et 390 px.
+
+## Couverture statistique
 
 Chaque groupe de position/data.json hérite des métadonnées de sa publication. SHA-256 sur les
 lignes normalisées, en JSON UTF-8 Python sans échappement ASCII, dans l’ordre du tableau.

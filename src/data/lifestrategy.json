@@ -5,13 +5,13 @@
     "name": "Vanguard LifeStrategy 20% Equity UCITS ETF (EUR) Accumulating",
     "currency": "EUR",
     "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9490/lifestrategy-20-equity-ucits-etf-eur-accumulating",
-    "checkedAt": "2026-12-19",
-    "pageSha256": "d44955d837a333e7b6cdb132a4c6a8089e196e1a23bd29772c9908dd310636dd",
+    "checkedAt": "2026-12-20",
+    "pageSha256": "cea4d056c4f6791617b2de1527195e657d9bdc0c886cff4fd889059683bf11f4",
     "documentSha256": "54e3d7367ca8a899535f6d6bee4422a8cf410dc5e26a88c8fd4006bcbd293875",
     "terPct": 0.25,
     "characteristics": {
       "terPct": 0.25,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_20_Equity_UCITS_ETF_EUR_Accumulating_9490_FR_INT_FR.pdf",
       "listings": [
         {
@@ -21,7 +21,7 @@
           "currency": "EUR",
           "symbol": "V20A.DE",
           "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_20_Equity_UCITS_ETF_EUR_Accumulating_9490_FR_INT_FR.pdf",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "evidenceId": "IE00BMVB5K07-XETR-V20A-EUR",
           "excerpt": "IE00BMVB5K07 | Deutsche Börse | EUR | V20A | V20A.DE"
         }
@@ -36,13 +36,13 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_20_Equity_UCITS_ETF_EUR_Accumulating_9490_FR_INT_FR.pdf",
       "precisionNote": "Encours de la part arrondi au million dans la fiche Vanguard"
     },
     "holdings": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_20_Equity_UCITS_ETF_EUR_Accumulating_9490_FR_INT_FR.pdf",
       "basis": "fund",
       "rows": [
@@ -87,7 +87,7 @@
     },
     "assetAllocation": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9490/lifestrategy-20-equity-ucits-etf-eur-accumulating",
       "basis": "fund",
       "rows": [
@@ -114,14 +114,14 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "0bfd8d3c354b875b063021efbdd4548ca730700a631bacf542ac9e93a4bc4612",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "fieldQualification": {
       "countries": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9490/lifestrategy-20-equity-ucits-etf-eur-accumulating",
-        "sha256": "d44955d837a333e7b6cdb132a4c6a8089e196e1a23bd29772c9908dd310636dd",
+        "sha256": "cea4d056c4f6791617b2de1527195e657d9bdc0c886cff4fd889059683bf11f4",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -134,9 +134,9 @@
       },
       "sectors": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9490/lifestrategy-20-equity-ucits-etf-eur-accumulating",
-        "sha256": "d44955d837a333e7b6cdb132a4c6a8089e196e1a23bd29772c9908dd310636dd",
+        "sha256": "cea4d056c4f6791617b2de1527195e657d9bdc0c886cff4fd889059683bf11f4",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -155,8 +155,8 @@
     "underlyingHoldingsQualification": {
       "status": "failed",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
-      "attemptedAt": "2026-12-19T10:58:23.981142+00:00",
-      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-19, age=80 days, limit=75 days)"
+      "attemptedAt": "2026-12-20T11:08:16.797368+00:00",
+      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-20, age=81 days, limit=75 days)"
     },
     "underlyingHoldingsAllocation": {
       "holdingsSha256": "0088874038d818dbc548b6bf9d9c49f8e6500d2f9d68af4af59163bde3b339cb",
@@ -450,13 +450,13 @@
     "name": "Vanguard LifeStrategy 40% Equity UCITS ETF (EUR) Accumulating",
     "currency": "EUR",
     "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9492/lifestrategy-40-equity-ucits-etf-eur-accumulating",
-    "checkedAt": "2026-12-19",
-    "pageSha256": "8c7ea7a29b074d61266ade2553729c2b85a1462793b54fe405e227b94b863ca3",
+    "checkedAt": "2026-12-20",
+    "pageSha256": "2ee23024ec6e454a5ae25a2d81b5c6360316b90113e6ec8f550dba1770367748",
     "documentSha256": "d8457bedeb4aec36401992039060e4f1fe1823247b0ab1c1f28e57e217e4978f",
     "terPct": 0.25,
     "characteristics": {
       "terPct": 0.25,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_40_Equity_UCITS_ETF_EUR_Accumulating_9492_FR_INT_FR.pdf",
       "listings": [
         {
@@ -466,7 +466,7 @@
           "currency": "EUR",
           "symbol": "V40A.DE",
           "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_40_Equity_UCITS_ETF_EUR_Accumulating_9492_FR_INT_FR.pdf",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "evidenceId": "IE00BMVB5M21-XETR-V40A-EUR",
           "excerpt": "IE00BMVB5M21 | Deutsche Börse | EUR | V40A | V40A.DE"
         }
@@ -481,13 +481,13 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_40_Equity_UCITS_ETF_EUR_Accumulating_9492_FR_INT_FR.pdf",
       "precisionNote": "Encours de la part arrondi au million dans la fiche Vanguard"
     },
     "holdings": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_40_Equity_UCITS_ETF_EUR_Accumulating_9492_FR_INT_FR.pdf",
       "basis": "fund",
       "rows": [
@@ -532,7 +532,7 @@
     },
     "assetAllocation": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9492/lifestrategy-40-equity-ucits-etf-eur-accumulating",
       "basis": "fund",
       "rows": [
@@ -563,14 +563,14 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "b7ce49e05bce2626f500ee2a69ef52620a85c4736062d7836b74e963886a865a",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "fieldQualification": {
       "countries": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9492/lifestrategy-40-equity-ucits-etf-eur-accumulating",
-        "sha256": "8c7ea7a29b074d61266ade2553729c2b85a1462793b54fe405e227b94b863ca3",
+        "sha256": "2ee23024ec6e454a5ae25a2d81b5c6360316b90113e6ec8f550dba1770367748",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -583,9 +583,9 @@
       },
       "sectors": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9492/lifestrategy-40-equity-ucits-etf-eur-accumulating",
-        "sha256": "8c7ea7a29b074d61266ade2553729c2b85a1462793b54fe405e227b94b863ca3",
+        "sha256": "2ee23024ec6e454a5ae25a2d81b5c6360316b90113e6ec8f550dba1770367748",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -604,8 +604,8 @@
     "underlyingHoldingsQualification": {
       "status": "failed",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
-      "attemptedAt": "2026-12-19T10:58:23.981142+00:00",
-      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-19, age=80 days, limit=75 days)"
+      "attemptedAt": "2026-12-20T11:08:16.797368+00:00",
+      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-20, age=81 days, limit=75 days)"
     },
     "underlyingHoldingsAllocation": {
       "holdingsSha256": "379d64209e7dff81a07353c633393076c34f8899a9fe86b93527a256f9b12f93",
@@ -899,13 +899,13 @@
     "name": "Vanguard LifeStrategy 60% Equity UCITS ETF (EUR) Accumulating",
     "currency": "EUR",
     "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9494/lifestrategy-60-equity-ucits-etf-eur-accumulating",
-    "checkedAt": "2026-12-19",
-    "pageSha256": "90c759e01ebfdaa142a4902f7d4a40903ce06a670e16b8810f935809bd2212f5",
+    "checkedAt": "2026-12-20",
+    "pageSha256": "1edde1b2328a94a1cc5f67c03605591317794bbe5be60cb58f9367a4eb555960",
     "documentSha256": "f1bfac06b02e8a0466b736c6d9447dacae8cf1addaf40fb8f6b775bf8f30b722",
     "terPct": 0.25,
     "characteristics": {
       "terPct": 0.25,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_60_Equity_UCITS_ETF_EUR_Accumulating_9494_FR_INT_FR.pdf",
       "listings": [
         {
@@ -915,7 +915,7 @@
           "currency": "EUR",
           "symbol": "V60A.DE",
           "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_60_Equity_UCITS_ETF_EUR_Accumulating_9494_FR_INT_FR.pdf",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "evidenceId": "IE00BMVB5P51-XETR-V60A-EUR",
           "excerpt": "IE00BMVB5P51 | Deutsche Börse | EUR | V60A | V60A.DE"
         }
@@ -930,13 +930,13 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_60_Equity_UCITS_ETF_EUR_Accumulating_9494_FR_INT_FR.pdf",
       "precisionNote": "Encours de la part arrondi au million dans la fiche Vanguard"
     },
     "holdings": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_60_Equity_UCITS_ETF_EUR_Accumulating_9494_FR_INT_FR.pdf",
       "basis": "fund",
       "rows": [
@@ -997,7 +997,7 @@
     },
     "assetAllocation": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9494/lifestrategy-60-equity-ucits-etf-eur-accumulating",
       "basis": "fund",
       "rows": [
@@ -1028,14 +1028,14 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "c2690a4e5cb47027269fa7ba6beb0aae4e79e0c7b06ed546d0f6bab819962e8a",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "fieldQualification": {
       "countries": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9494/lifestrategy-60-equity-ucits-etf-eur-accumulating",
-        "sha256": "90c759e01ebfdaa142a4902f7d4a40903ce06a670e16b8810f935809bd2212f5",
+        "sha256": "1edde1b2328a94a1cc5f67c03605591317794bbe5be60cb58f9367a4eb555960",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -1048,9 +1048,9 @@
       },
       "sectors": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9494/lifestrategy-60-equity-ucits-etf-eur-accumulating",
-        "sha256": "90c759e01ebfdaa142a4902f7d4a40903ce06a670e16b8810f935809bd2212f5",
+        "sha256": "1edde1b2328a94a1cc5f67c03605591317794bbe5be60cb58f9367a4eb555960",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -1069,8 +1069,8 @@
     "underlyingHoldingsQualification": {
       "status": "failed",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
-      "attemptedAt": "2026-12-19T10:58:23.981142+00:00",
-      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-19, age=80 days, limit=75 days)"
+      "attemptedAt": "2026-12-20T11:08:16.797368+00:00",
+      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-20, age=81 days, limit=75 days)"
     },
     "underlyingHoldingsAllocation": {
       "holdingsSha256": "b5cb96187e7789b3b9112cb2ee489588ecdb21ca279e081a99369574a0b9ade3",
@@ -1488,13 +1488,13 @@
     "name": "Vanguard LifeStrategy 80% Equity UCITS ETF (EUR) Accumulating",
     "currency": "EUR",
     "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9496/lifestrategy-80-equity-ucits-etf-eur-accumulating",
-    "checkedAt": "2026-12-19",
-    "pageSha256": "84d1bfbb4450832dfca46481e145bb6538dea3d755dea31584439caf48a36d71",
+    "checkedAt": "2026-12-20",
+    "pageSha256": "8c57967c27a544338754bcb1b6bd7618498c3a22ec4ce335f1638385dec0500e",
     "documentSha256": "097970251d7dd91e27b5ee77ff1958a96a8bbd37fed9bf697d17026278ddfb1f",
     "terPct": 0.25,
     "characteristics": {
       "terPct": 0.25,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_80_Equity_UCITS_ETF_EUR_Accumulating_9496_FR_INT_FR.pdf",
       "listings": [
         {
@@ -1504,7 +1504,7 @@
           "currency": "EUR",
           "symbol": "V80A.DE",
           "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_80_Equity_UCITS_ETF_EUR_Accumulating_9496_FR_INT_FR.pdf",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "evidenceId": "IE00BMVB5R75-XETR-V80A-EUR",
           "excerpt": "IE00BMVB5R75 | Deutsche Börse | EUR | V80A | V80A.DE"
         }
@@ -1519,13 +1519,13 @@
       "currency": "EUR",
       "scope": "share-class",
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_80_Equity_UCITS_ETF_EUR_Accumulating_9496_FR_INT_FR.pdf",
       "precisionNote": "Encours de la part arrondi au million dans la fiche Vanguard"
     },
     "holdings": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://fund-docs.vanguard.com/LifeStrategy_80_Equity_UCITS_ETF_EUR_Accumulating_9496_FR_INT_FR.pdf",
       "basis": "fund",
       "rows": [
@@ -1590,7 +1590,7 @@
     },
     "assetAllocation": {
       "asOf": "2026-11-30",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9496/lifestrategy-80-equity-ucits-etf-eur-accumulating",
       "basis": "fund",
       "rows": [
@@ -1621,14 +1621,14 @@
       },
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
       "sha256": "cd44369a7a2da09537d38fa6078301da482691c9959867545871dbb1ede9a072",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "fieldQualification": {
       "countries": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9496/lifestrategy-80-equity-ucits-etf-eur-accumulating",
-        "sha256": "84d1bfbb4450832dfca46481e145bb6538dea3d755dea31584439caf48a36d71",
+        "sha256": "8c57967c27a544338754bcb1b6bd7618498c3a22ec4ce335f1638385dec0500e",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -1641,9 +1641,9 @@
       },
       "sectors": {
         "status": "not-published",
-        "checkedAt": "2026-12-19",
+        "checkedAt": "2026-12-20",
         "sourceUrl": "https://www.fr.vanguard/professionnel/produits/etf/lifestrategy/9496/lifestrategy-80-equity-ucits-etf-eur-accumulating",
-        "sha256": "84d1bfbb4450832dfca46481e145bb6538dea3d755dea31584439caf48a36d71",
+        "sha256": "8c57967c27a544338754bcb1b6bd7618498c3a22ec4ce335f1638385dec0500e",
         "reason": "Aucune répartition économique complète du fonds dans la page et les données qualifiées ; les fonds sous-jacents et la poche actions ne constituent pas une allocation pays/secteurs du fonds entier.",
         "evidence": {
           "headings": [],
@@ -1662,8 +1662,8 @@
     "underlyingHoldingsQualification": {
       "status": "failed",
       "sourceUrl": "https://www.vanguard.co.uk/gpx/graphql",
-      "attemptedAt": "2026-12-19T10:58:23.981142+00:00",
-      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-19, age=80 days, limit=75 days)"
+      "attemptedAt": "2026-12-20T11:08:16.797368+00:00",
+      "error": "Official document date is missing, future or stale (stale: asOf=2026-09-30, control=2026-12-20, age=81 days, limit=75 days)"
     },
     "underlyingHoldingsAllocation": {
       "holdingsSha256": "0e61fbe9b1d1503614ad8f9d49f1484573ebd496a6d0f2013c236725721c8211",

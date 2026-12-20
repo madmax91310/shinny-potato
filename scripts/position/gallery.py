@@ -16,11 +16,11 @@ article,section{display:flex;flex-wrap:wrap;gap:24px;padding:24px 0;border-top:1
 article>img{max-width:min(100%,440px)}div{flex:1;min-width:min(300px,100%)}p{white-space:pre-wrap;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;align-self:start}summary{cursor:pointer;font-weight:bold}</style>
 <h1>Où te situes-tu ?</h1><p>Épargnant Libre • Cas fictifs et repères publics de l’Insee</p>"""
-for name,title in [('salaire','Salaire net'),('couple','Patrimoine net'),('age','Patrimoine brut par âge')]:
+for name,title in [('salaire','Salaire net'),('couple','Patrimoine net'),('age','Patrimoine brut par âge'),('niveau','Niveau de vie')]:
     tweet = (folder/(name+'.txt')).read_text()
     alt = (folder/(name+'-alt.txt')).read_text()
     page += f'<article>{image(name,alt)}<div><h2>{title}</h2><p>{html.escape(tweet)}</p>'
     page += f'<details><summary>Texte alternatif</summary><p>{html.escape(alt)}</p></details></div></article>'
-    page += '<details><summary>Interface à 360 et 390 px</summary><section>'
-    page += ''.join(image(name+'-'+w,w+' px') for w in ['360','390'])+'</section></details>'
+    page += '<details><summary>Interface sur ordinateur, à 360 et 390 px</summary><section>'
+    page += ''.join(image(name+'-'+w,w+' px') for w in ['1366','360','390'])+'</section></details>'
 (folder/'index.html').write_text(page+'</html>')
