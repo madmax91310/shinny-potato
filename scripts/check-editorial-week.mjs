@@ -82,7 +82,7 @@ export async function checkEditorialWeek(browser, base) {
   await expect(heading).toContainText('28 décembre')
   // Local history and drafts must survive navigation without changing either week.
   const budget = page.locator('.home-period a[href$="/le-budget-de"]')
-  await expect(budget).toHaveCount(1)
+  await expect(budget).toHaveCount(0)
   const raw = await page.evaluate(() => {
     const data = JSON.stringify({
       version: 5, drafts: [{ id: 'draft' }], activeId: 'draft', used: [], queued: [], scheduledDates: {},
@@ -93,11 +93,13 @@ export async function checkEditorialWeek(browser, base) {
     return data
   })
   await page.reload()
-  for (const index of [5, 1]) {
-    if (index === 1) await button('Semaine précédente').click()
-    await expect(budget).toHaveCount(1)
-    await expect(page.locator(`[data-day="${index}"] [data-period="evening"] a`)).toHaveAttribute('href', /le-budget-de$/)
-    await expect(page.locator('.home-period a[href$="/le-dca-de"]')).toHaveCount(1)
+  for (const cycle of ['A', 'B']) {
+    if (cycle === 'B') await button('Semaine précédente').click()
+    await expect(heading).toContainText('Semaine ' + cycle)
+    await expect(budget).toHaveCount(cycle === 'B' ? 1 : 0)
+    await expect(page.locator('.home-period a[href$="/le-dca-de"]')).toHaveCount(cycle === 'A' ? 1 : 0)
+    await expect(page.locator('[data-day="1"] [data-period="evening"] a')).toHaveAttribute('href',
+      cycle === 'A' ? /le-dca-de$/ : /le-budget-de$/)
   }
   assert.equal(await page.evaluate(() => localStorage.getItem('el-budget-workspace-v2')), raw)
   for (const i of [0, 6, 0]) {

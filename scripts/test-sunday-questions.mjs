@@ -10,7 +10,7 @@ assert.equal(SUNDAY_QUESTIONS.length,36)
 for (const sunday of EDITORIAL_WEEK.filter(day => day.day === 'Dimanche')) {
   assert.deepEqual(sunday.morning, { title: 'Question du dimanche' })
 }
-assert.equal(publicationLabel('/banque-tweets'), '')
+assert.equal(publicationLabel('/banque-tweets'), 'Guides pratiques · Jeudi à 10 h 30')
 assert.equal(new Set(TWEETS.map(t=>String(t.id))).size,TWEETS.length)
 assert.equal(new Set(SUNDAY_QUESTIONS.map(t=>normalizeText(t.text))).size,36)
 for (const question of SUNDAY_QUESTIONS) {

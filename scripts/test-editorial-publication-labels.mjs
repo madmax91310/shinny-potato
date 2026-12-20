@@ -9,7 +9,10 @@ for(const day of EDITORIAL_WEEK)for(const [period,time] of periods){
   const slot = day[period]
   if (!slot?.path) continue
   const path = toolPath(slot.path)
-  if (slot.path !== path) assert(labels[path].includes(slot.title + " · " + day.day + " à " + time + " · Semaine " + day.cycle))
+  if (slot.path !== path) {
+    const suffix = path === '/banque-tweets' ? '' : ' · Semaine ' + day.cycle
+    assert(labels[path].split(' / ').includes(slot.title + ' · ' + day.day + ' à ' + time + suffix))
+  }
   assert.equal(TOOLS.find(tool => tool.to === path).publicationDay, publicationLabel(path))
   seen.add(path)
   assert(Object.hasOwn(labels,path))

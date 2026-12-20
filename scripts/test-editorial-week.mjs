@@ -10,7 +10,38 @@ import { reference, times } from './editorial-reference.mjs'
 const civil = iso => parisDay(new Date(iso))
 const start = civil('2026-12-14')
 assert.equal(EDITORIAL_WEEK.length, 14)
+const frequencies = {
+  'Récap marchés': [6, 6],
+  'Performance depuis': [1, 1],
+  'Où te situes-tu ?': [1, 1],
+  'Investisseur connu': [1, 1],
+  'Coulisses des indices': [1, 1],
+  'Il y a X ans': [1, 1],
+  'Fiche lexique': [1, 1],
+  'Actus finance': [3, 3],
+  'Portefeuille & DCA': [1, 0],
+  'La France en cartes': [1, 1],
+  'Idées de classements': [1, 1],
+  'Présentation ETF': [2, 1],
+  'Guides pratiques': [1, 1],
+  'Classement de performances': [1, 1],
+  'Générateur de portefeuilles': [1, 1],
+  'Patrimoine des personnalités': [2, 2],
+  'La France d’hier à aujourd’hui': [1, 1],
+  'La France en chiffres': [1, 2],
+  'Tweet du vendredi soir': [1, 1],
+  'Et si tu avais investi ?': [2, 2],
+  'Bilan de la semaine': [1, 1],
+  'Humour boursier': [1, 1],
+  'Question du dimanche': [1, 1],
+  'Combien faut-il gagner ?': [1, 1],
+  'Comparatif courtiers': [1, 1],
+  'Le budget de…': [0, 1],
+}
+const exclusive = new Set(['Performance depuis', 'Il y a X ans', 'Et si tu avais investi ?', 'Classement de performances'])
+const titles = new Set()
 const paths = new Set()
+assert.deepEqual(periods.map(([key]) => key), ['morning', 'midmorning', 'midday', 'afternoon', 'evening'])
 assert.deepEqual(periods.map(([, time]) => time), times)
 for (let n = -3; n <= 6; n++) {
   const monday = start + 7 * n
@@ -25,30 +56,38 @@ for (let n = -3; n <= 6; n++) {
     })), expected)
     assert.equal(parisDay(week.days[i].date), monday + i)
   }
-  const slots = editorialWeek(monday).days.flatMap(day => periods.map(([key]) => day[key]))
+  const { days } = editorialWeek(monday)
+  for (const day of days) {
+    assert(periods.filter(([key]) => exclusive.has(day[key].title)).length <= 1, cycle + ' ' + day.day)
+  }
+  const slots = days.flatMap(day => periods.map(([key]) => day[key]))
   const tools = slots.filter(slot => slot?.path)
   assert.equal(slots.length, 35)
   assert.equal(tools.length, 23)
   assert.equal(slots.filter(slot => slot && !slot.path).length, 12)
   assert.equal(slots.filter(slot => slot === null).length, 0)
-  for (const [title, count] of Object.entries({
-    'Récap marchés': 6, 'Actus finance': 3, 'La France en cartes': 2,
-    'Où te situes-tu ?': 1, 'Combien faut-il gagner ?': 1, 'La France d’hier à aujourd’hui': 1,
-    'Humour boursier': 1, 'Patrimoine des personnalités': 1, 'Question du dimanche': 1,
-    'Tweet du vendredi soir': 1, 'Bilan de la semaine': 1, 'Idées de classements': 1,
-  })) assert.equal(slots.filter(slot => slot.title === title).length, count, title)
+  for (const slot of slots) titles.add(slot.title)
+  for (const [title, counts] of Object.entries(frequencies)) {
+    assert.equal(slots.filter(slot => slot.title === title).length, counts[cycle === 'A' ? 0 : 1], title)
+  }
+  assert.equal(days[1].evening.path, cycle === 'A' ? '/le-dca-de' : '/le-budget-de')
+  assert.equal(days[2].midmorning.path, '/france-en-cartes')
+  assert.equal(days[3].midmorning.path, '/banque-tweets?category=Guide%20ETF')
+  assert.equal(days[6].evening.path, '/comparatif-courtiers')
+  if (cycle === 'A') {
+    assert.equal(days[5].midmorning.title, 'Et si tu avais investi ?')
+    assert.equal(days[6].midday.title, 'Et si tu avais investi ?')
+  }
   for (const slot of tools) {
     const path = toolPath(slot.path)
     assert(HOME_TOOLS.some(tool => tool.to === path), path)
     paths.add(path)
   }
-  for (const path of ['/le-budget-de', '/le-dca-de']) {
-    assert.equal(tools.filter(slot => slot.path === path).length, 1)
-  }
 }
+assert.equal(titles.size, 26)
 assert.equal(paths.size, 19)
-for (const path of ['/banque-tweets',
-  '/radar-editorial', '/comparatif-courtiers']) {
+assert(!paths.has('/dilemme'))
+for (const path of ['/presentations', '/fiches-pratiques', '/flux-etf', '/radar-editorial']) {
   assert(!paths.has(path))
   assert(HOME_TOOLS.some(tool => tool.to === path), path)
 }
