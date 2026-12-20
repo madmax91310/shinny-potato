@@ -2,23 +2,55 @@ import registry from './companyLogoRegistry.json' with { type: 'json' }
 import extra from './additionalLogos.json' with { type: 'json' }
 const images = new Map()
 const failedLoads = new Map()
-// Source names are explicitly reviewed and scoped to an index. Top 10 uses ISINs;
-// neither fuzzy names nor ambiguous ticker symbols participate in resolution.
-export function companyLogoIdentity(sheet, name, securities) {
-  if (securities?.length) {
-    const bySecurity = { ...extra.bySecurity, ...registry.bySecurity }
-    const ids = [...new Set(securities.map(isin => bySecurity[isin]).filter(Boolean))]
-    if (ids.length !== 1 || securities.some(isin => bySecurity[isin] !== ids[0])) return null
-    return {id:ids[0], ...(registry.companies[ids[0]] ?? extra.companies[ids[0]])}
+const own = (map, key) => map && Object.hasOwn(map, key) ? map[key] : undefined
+
+export function normalizeIsin(value) {
+  if (typeof value !== 'string' || /[^a-zA-Z0-9 -]/.test(value)) return null
+  const code = value.replace(/[ -]/g, '').toUpperCase()
+  if (!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(code)) return null
+  const digits = code.replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55))
+  let sum = 0
+  for (const [i, digit] of [...digits].reverse().entries()) {
+    const n = Number(digit) * (1 + i % 2)
+    sum += n > 9 ? n - 9 : n
   }
-  const id = registry.bySheet[sheet.id]?.[name] ?? extra.bySheet[sheet.id]?.[name]
-  // Horizontal marks are specific to the mint panel. The ISIN lookup above
-  // keeps the original assets for the composition chart.
-  if (['amazon', 'nvidia', 'alphabet', 'toyota'].includes(id)) return { id, file: `coulisses/${id}.svg`, support: 'light' }
-  return id ? {id, ...(registry.companies[id] ?? extra.companies[id])} : null
+  return sum % 10 === 0 ? code : null
 }
-export async function companyLogo(sheet, name, securities) {
-  const identity = companyLogoIdentity(sheet, name, securities)
+
+export function validateLogoRegistries(a, b) {
+  function check(left, right, path) {
+    for (const [key, value] of Object.entries(right)) {
+      if (own(left, key) !== undefined && JSON.stringify(left[key]) !== JSON.stringify(value))
+        throw new Error('Conflit logo ' + path + ' ' + key)
+    }
+  }
+  check(a.bySecurity, b.bySecurity, 'ISIN')
+  check(a.companies, b.companies, 'émetteur')
+  for (const [sheet, aliases] of Object.entries(b.bySheet)) check(a.bySheet[sheet], aliases, sheet)
+}
+validateLogoRegistries(registry, extra)
+
+// Only reviewed bindings count. Never discard an unresolved member of a group.
+export function companyLogoIdentity(sheet, name, securities, panel = securities == null ? 'mint' : 'chart') {
+  const alias = own(own(registry.bySheet, sheet.id), name) ?? own(own(extra.bySheet, sheet.id), name)
+  let id = alias
+  if (securities !== undefined) {
+    if (!Array.isArray(securities) || !securities.length) return null
+    for (const raw of securities) {
+      const code = normalizeIsin(raw)
+      const issuer = code && (own(registry.bySecurity, code) ?? own(extra.bySecurity, code))
+      if (!issuer || (id && issuer !== id)) return null
+      id = issuer
+    }
+  }
+  const company = own(registry.companies, id) ?? own(extra.companies, id)
+  if (!company) return null
+  if (panel === 'mint' && ['amazon', 'nvidia', 'alphabet', 'toyota'].includes(id))
+    return { id, file: `coulisses/${id}.svg`, support: 'light' }
+  return { ...company, id }
+}
+export async function companyLogo(sheet, name, securities, panel) {
+  const identity = companyLogoIdentity(sheet, name, securities, panel)
   if (!identity?.file) return null
   if (!images.has(identity.file)) {
     const pending = new Promise(resolve => {

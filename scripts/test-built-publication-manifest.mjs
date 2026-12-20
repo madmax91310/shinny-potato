@@ -50,6 +50,6 @@ const historicalOnly = !performances[annualId] &&
 const annual = {isin, historicalOnly, path, digest:hash('dist/'+path), registry:hash('src/data/automated-etf.json')}
 writeFileSync('dist/anniversary-clock.json',JSON.stringify({version:1,files,annual,levels:hash('src/data/anniversary-levels.json')}))
 
-const { SHEETS } = await import('../src/data/index-factsheets.js')
+const { SHEETS } = await import('../src/pages/factsheet-tweets/data.js')
 const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
 console.log(checkFactsheetLogos(SHEETS, 'dist'), 'logos de positions vérifiés dans le build')

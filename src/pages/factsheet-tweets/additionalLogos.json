@@ -28,7 +28,8 @@
       "PRAXIS PRECISION MEDICINES I": "praxis",
       "PRAXIS PRECISION MEDICINES INC": "praxis",
       "Praxis Precision Medicines Inc.": "praxis",
-      "PRAXIS PRECISION MEDICINES ORD": "praxis"
+      "PRAXIS PRECISION MEDICINES ORD": "praxis",
+      "ALKERMES PLC": "alkermes"
     },
     "topix": {
       "MITSUBISHI UFJ FINANCIAL GROUP": "mitsubishi-ufj",
@@ -170,10 +171,33 @@
       "release": "https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html",
       "usage": "Logo fourni par Praxis Precision Medicines, Inc. avec son communiqué GlobeNewswire du 15 décembre 2026. Identification éditoriale uniquement, sans modification ni parrainage. Marque et droits réservés à l’émetteur. Aucune licence générale de redistribution.",
       "sha256": "b49ef5ca744a1dbb530a25c5f6f6a921c051d8f7bcec502c7eed7fa7b0c63f41"
+    },
+    "alkermes": {
+      "file": "coulisses/alkermes.png",
+      "support": "light",
+      "source": "https://www.alkermes.com/getmedia/c4e3698f-87a2-4ea8-8fb5-205129b58de2/Alkermes-Logos.zip",
+      "page": "https://www.alkermes.com/news#media-resources",
+      "archiveSha256": "e873b9e9a8e74a51c8f97efc76a0a6799db62f9d98605027280ee7037cf13a32",
+      "member": "ALKS logo color PNG.png",
+      "sha256": "f353e8e7aef94c85c67cf52056315c7737ddfbb1f55993077199dd69a30e8e54",
+      "retrieved": "2026-12-18",
+      "identity": "Amundi LU1681038672 INDEX_TOP10 2026-12-16, IE00B56GVS15, 0.419832 %",
+      "usage": "Kit presse Alkermes, Company Logos. Identification éditoriale uniquement, original intact, droits réservés à Alkermes. https://www.alkermes.com/terms-of-use"
     }
   },
+  "mintSha256": {
+    "coulisses/amazon.svg": "60a60cfd55864e76a5fec5c851ca9898363bac5027e081b9ce6c4a4325fd197a",
+    "coulisses/alphabet.svg": "1cb6d9192014b44168996592e75588aebb92b9f6d4e3ed6c99615f55b07d0de3",
+    "coulisses/nvidia.svg": "690b6a357f750d2ecfa37b07a6f28ec41999ed457dde0cceae401d73900163fe",
+    "coulisses/toyota.svg": "c49054bb303d2af5df7cd6f1d3eaabbb7ca15a7d2e0f852b0b21c9812f9df5f1"
+  },
   "bySecurity": {
+    "US03831W1080": "applovin",
+    "US09062X1037": "biogen",
     "DE0005810055": "deutsche-boerse",
-    "US74006W2070": "praxis"
+    "US5011471027": "krystal-bio",
+    "US88322Q1085": "tg-therapeutics",
+    "US74006W2070": "praxis",
+    "IE00B56GVS15": "alkermes"
   }
 }
