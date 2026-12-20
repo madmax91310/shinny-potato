@@ -57,13 +57,13 @@ function declaration(d) {
   if (!Number.isSafeInteger(cents) || cents<=0) return null
   const value=(cents/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' R$'
   const scope='Brésil'
-  const title='Total brut des biens déclarés'
+  const title='Biens bruts déclarés'
   const limit='Les dettes ne sont pas déduites.'
   const credit='TSE · CC BY'
   const cards=[['Présidentielle du '+day(date),value,lineCount+' lignes déclarées','Montants en réaux brésiliens']]
-  const tweet=`Pour la présidentielle brésilienne de ${date.slice(0,4)}, ${name} a déclaré ${value} de biens.
+  const tweet=`Pour la présidentielle brésilienne de ${date.slice(0,4)}, ${name} a déclaré des biens pour ${value}.
 
-Ce total brut additionne ${lineCount} lignes en réaux brésiliens. ${limit}
+Biens bruts déclarés · ${lineCount} lignes en réaux brésiliens. ${limit}
 
 Source · ${credit} ${url}`
   const alt=[name,title,scope,...cards.flat(),limit,credit].join(' · ')
@@ -71,7 +71,42 @@ Source · ${credit} ${url}`
     key:[d.id,d.version,'Biens déclarés',date,scope].join('|')}
 }
 
+function ownership(d) {
+  const {name,company,holder,quantity,totalShares,date,bps,url}=d
+  if(!name || !company || !holder || !Number.isSafeInteger(quantity) || !positive(quantity) ||
+    !Number.isSafeInteger(totalShares) || totalShares<quantity || !positive(bps) ||
+    Math.round(10000*quantity/totalShares)!==bps || date!==d.periods[0].date ||
+    date>d.published || d.published>d.collected || !url?.startsWith('https://www.sec.gov/Archives/edgar/')) return null
+  const value=(bps/100).toLocaleString('fr-FR',{minimumFractionDigits:2})+' %'
+  const count=quantity.toLocaleString('fr-FR')
+  const total=totalShares.toLocaleString('fr-FR')
+  const title='Actions ordinaires de '+company
+  const stamp=(d.id==='FR-BETTENCOURT'?'Selon l’offre du ':'Au ')+day(date)
+  const limit='Ce chiffre ne mesure pas une fortune personnelle.'
+  const scope='France'
+  const credit='SEC · EDGAR'
+  const cards=[[stamp,value,holder,count+' actions sur '+total]]
+  const subject={
+    'FR-NIEL':'Atlas Investissement, contrôlé par la famille Niel, détenait',
+    'FR-DASSAULT':'Le GIMD, détenu par la famille Dassault, possédait',
+    'FR-PEUGEOT':'Établissements Peugeot Frères détenait via Peugeot 1810',
+    'FR-BETTENCOURT':'la famille Bettencourt, Téthys comprise, détenait',
+    'FR-ARNAULT':'le groupe Arnault détenait directement et indirectement'
+  }[d.id]
+  if(!subject) return null
+  const tweet=`${company} · ${name}
+
+${stamp}, ${subject} ${value} des actions ordinaires (${count} sur ${total}).
+${limit}
+
+Source · ${credit} ${url}`
+  const alt=[name,title,...cards.flat(),limit,credit].join(' · ')
+  return {name,title,scope,credit,cards,limit,value,count,total,tweet,alt,banner:'ACTIONNARIAT',
+    key:[d.id,d.version,'Actionnariat',date,company].join('|')}
+}
+
 export function angles(d) {
+  if (!d.demo && d.id.startsWith('FR-')) return ['Actionnariat']
   if (!d.demo && d.quality===qualities[0]) return ['Biens déclarés']
   if (d.quality!==qualities[0]) return [d.quality===qualities[1]?'Participation':'Estimation']
   return [...(d.periods.length===2?['Évolution']:[]),'Portrait','Ventilation']
@@ -80,6 +115,7 @@ export function angles(d) {
 export function prepare(d,angle,index=0) {
   if (!d || d.restricted || d.withdrawn || !angles(d).includes(angle)) return null
   if (d.conflicts?.length) return {warning:'Pièces à examiner — '+d.conflicts.join(' / ')}
+  if (!d.demo && angle==='Actionnariat') return index===0 ? ownership(d) : null
   if (!d.demo && angle==='Biens déclarés') return index===0 ? declaration(d) : null
   if (!d.demo) return angle==='Participation' && index===0 ? position(d) : null
   const p=d.periods[index]

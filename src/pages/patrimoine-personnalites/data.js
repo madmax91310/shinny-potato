@@ -1,7 +1,8 @@
+import france from './france.json' with {type:'json'}
 import positions from './positions.json' with {type:'json'}
 import declarations from './declarations.json' with {type:'json'}
 
-export const categories = ['Responsables politiques','Entrepreneurs','Célébrités et familles']
+export const categories = ['Responsables politiques','Entrepreneurs','Familles et holdings']
 export const qualities = ['Déclaration','Information financière','Estimation']
 export const types = ['Immobilier','Placements','Liquidités','Titres','Parts de sociétés','Autres biens','Dettes']
 
@@ -19,4 +20,9 @@ export const securities = positions.map(x=>({
   version:x.form.sha256.slice(0,8)+'-'+x.quote.sha256.slice(0,8),
   periods:[{date:x.date,scope:x.form.note?'Bloc déclaré':'En direct'}]
 }))
-export const catalog=[...presidential,...securities]
+
+export const families=france.map(x=>({
+  ...x, category:categories[2], quality:qualities[1], version:x.sha256.slice(0,12),
+  periods:[{date:x.date,scope:'Actions ordinaires'}]
+}))
+export const catalog=[...families,...securities,...presidential]

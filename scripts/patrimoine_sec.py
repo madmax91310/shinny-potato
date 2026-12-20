@@ -21,7 +21,7 @@ def request(url):
         raise ValueError()
     time.sleep(0.6)
     result = subprocess.run([
-        'curl', '-s', '--max-time', '18', '--max-filesize', '2000000',
+        'curl', '-s', '--max-time', '18', '--max-filesize', '20000000',
         '-A', 'EpargnantLibre editorial research github.com/madmax91310/shinny-potato',
         '-w', '\n%{http_code} %{content_type}', url
     ], capture_output=True, check=True, timeout=20)
@@ -129,6 +129,15 @@ def run(directory):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         entries = json.loads(SOURCE.read_text())
         issues = review(entries)
+        families = json.loads(SOURCE.with_name('france.json').read_text())
+        for entry in families:
+            try:
+                mime, raw = request(entry['url'])
+                if mime != b'text/html' or hashlib.sha256(raw).hexdigest() != entry['sha256']:
+                    raise ValueError()
+            except (OSError, ValueError, subprocess.SubprocessError):
+                issues[entry['id']] = 'rapport indisponible ou modifié, vérifier avant réutilisation'
+
         try:
             previous = json.loads(target.read_text()).get('derniers_depots', {})
         except (OSError, ValueError, AttributeError):
@@ -143,7 +152,7 @@ def run(directory):
                 issues[key+'/index'] = 'index indisponible, dernière vérification conservée'
         if filings != previous:
             print('Dépôts à relire par déclarant, émetteur à confirmer dans revue-sec.json')
-        payload = json.dumps({'derniers_depots':filings, 'consultation_initiale': {e['id']:e['collected'] for e in entries},
+        payload = json.dumps({'derniers_depots':filings, 'consultation_initiale': {e['id']:e['collected'] for e in entries + families},
                               'a_verifier': issues}, ensure_ascii=False, indent=2)+'\n'
         if not target.exists() or target.read_text() != payload:
             with TemporaryDirectory(dir=directory) as tmp:
@@ -151,7 +160,7 @@ def run(directory):
                 candidate.write_text(payload)
                 json.loads(candidate.read_text())
                 candidate.replace(target)
-        print(f'{len(entries)} fiches, {len(issues)} pièces à examiner', ', '.join(issues))
+        print(f'{len(entries)+len(families)} fiches, {len(issues)} pièces à examiner', ', '.join(issues))
         return bool(issues)
 
 

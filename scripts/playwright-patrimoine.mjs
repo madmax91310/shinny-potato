@@ -8,14 +8,33 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
 try {
  const page=await browser.newPage({permissions:['clipboard-read','clipboard-write']})
- page.on('pageerror',err=>console.error(err.message))
- page.setDefaultTimeout(12000)
- await page.goto((process.env.BASE_URL||'http://localhost:5181/shinny-potato/')+'patrimoine-personnalites')
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
+ page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
+ page.on('requestfailed',r=>errors.push([r.failure(),r.url()]))
+ page.setDefaultTimeout(30000)
+ const base=process.env.BASE_URL||'http://localhost:5181/shinny-potato/'
+ await page.goto(base)
+ await page.locator('.library-nav a:visible').filter({hasText:'Outils'}).click()
+ await page.locator('.library-cards a').filter({hasText:'Pédagogie'}).click()
+ await page.locator('.library-list a[href$="/patrimoine-personnalites"]').click()
+ await page.locator('.pp img').waitFor()
+ assert.equal(page.url(),base+'patrimoine-personnalites')
+ const reload=await page.reload({waitUntil:'domcontentloaded'})
+ console.log('Rechargement',reload.status(),reload.url())
+ await page.locator('.pp img').waitFor()
+ assert.equal(page.url(),base+'patrimoine-personnalites')
+ assert.equal(await page.locator('.pp [aria-label="Personnalité"] [data-option]').count(),catalog.length)
  const root=page.locator('.pp')
  const button=name=>root.getByRole('button',{name})
- await button('Estimation').focus()
+ for(const d of catalog.slice(0,5)){
+   await root.getByText(prepare(d,'Actionnariat').tweet,{exact:true}).waitFor()
+   await button('Suggérer').click()
+ }
+ await button('Déclaration').focus()
  await page.keyboard.press('Enter')
- assert.equal(await root.locator('img').count(),0)
+ await root.getByText(/Présidentielle brésilienne de/).waitFor()
  await button('Toutes les sources').focus()
  await page.keyboard.press('Enter')
  assert.equal(await page.locator('select').count(),0)
@@ -55,7 +74,7 @@ try {
    for(const width of [320,360,390]){
      await page.setViewportSize({width,height:844})
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-     if(['BR280001607829','TSLA'].includes(id)){
+     if(['FR-NIEL','BR280001607829','TSLA'].includes(id)){
        await button('Copier le texte').click()
        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),tweet)
        const [mobile]=await Promise.all([page.waitForEvent('download'),button('Télécharger').click()])
@@ -83,5 +102,6 @@ try {
  await root.getByText('Aucune fiche pour ces filtres').waitFor()
  await page.reload()
  await root.getByText('Historique local (1)').waitFor()
- console.log('15 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
+ assert.deepEqual(errors,[])
+ console.log('20 PNG, presse-papiers, clavier, filtres, historique et largeurs 320/360/390 validés')
 }finally {await browser.close()}

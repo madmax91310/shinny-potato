@@ -61,7 +61,8 @@ export default function App(){
   const model=useMemo(()=>prepare(d,angle),[d,angle])
   const used=past.includes(model?.key)
   function suggest(){
-    for(const entry of list){
+    const start=list.indexOf(d)+1
+    for(const entry of [...list.slice(start),...list.slice(0,start)]){
       const next=prepare(entry,angles(entry)[0])
       if(next?.key && !past.includes(next.key) && next.key!==model?.key){
         choose({id:entry.id})
@@ -82,15 +83,24 @@ export default function App(){
     <div className="pp-grid">
       <section>
         <h2>Catalogue · {list.length} sur {catalog.length}</h2>
-        <p className="pp-note">Les montants portent sur des biens déclarés au Brésil ou sur un bloc d’actions aux États-Unis.</p>
+        <p className="pp-note">France · Parts des familles et holdings dans les sociétés cotées. Retrouvez aussi les blocs d’actions américains et les biens bruts déclarés au Brésil.</p>
         <Select label="Catégorie" values={categories} value={cat} onChange={category} all="Toutes les catégories"/>
-        <Select label="Qualité documentaire" values={qualities} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
-        <Select label="Date du scrutin ou du cours" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
+        <Select label="Qualité documentaire" values={qualities.filter(q=>catalog.some(x=>x.quality===q))} value={quality} onChange={qualityFilter} all="Toutes les sources"/>
+        <Select label="Date de référence" values={[...new Set(catalog.flatMap(x=>x.periods.map(p=>day(p.date))))]} value={date} onChange={filterDate} all="Toutes les dates"/>
         {d && <>
-          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.ballot?x.date.slice(0,4):x.id}</option>)}</ChoicePicker></div>
+          <div className="pp-field">Personnalité<ChoicePicker aria-label="Personnalité" value={d.id} onChange={e=>choose({id:e.target.value})}>{list.map(x=><option key={x.id} value={x.id}>{x.name} · {x.ballot?x.date.slice(0,4):x.company}</option>)}</ChoicePicker></div>
           <Button variant="secondary" onClick={suggest}>Suggérer un autre sujet</Button>
           {model?.key && <div className="pp-evidence">
-            {d.ballot?<><h2>Présidentielle brésilienne de {d.date.slice(0,4)}</h2>
+            {angle==='Actionnariat'?<>
+            <h2>{d.name} · {d.company}</h2>
+            <strong>{model.value} des actions ordinaires</strong>
+            <p>{model.cards[0][0]} · {model.count} actions sur {model.total}. Pourcentage arrondi au centième.</p>
+            <p>{d.detail}</p>
+            <p>Aucune valorisation en euros ni déduction de dettes. {model.limit}</p>
+            <h3>Pièce consultée le {day(d.collected)}</h3>
+            <p><a href={d.url}>{d.section}</a> · Dépôt du {day(d.published)}.</p>
+            <a href={policy}>Réutilisation des dépôts SEC</a>
+            </>:d.ballot?<><h2>Présidentielle brésilienne de {d.date.slice(0,4)}</h2>
             <p>{model.title} · {d.lineCount} lignes en réaux brésiliens</p>
             <strong>{model.value}</strong>
             <p>{model.limit} Le {day(d.date)} correspond au premier tour. La date de valorisation de chaque bien est inconnue.</p>

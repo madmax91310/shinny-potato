@@ -90,4 +90,22 @@ for(const d of presidential){
   assert(m.tweet.includes(d.url) && m.tweet.includes('dettes ne sont pas déduites'))
   assert(m.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=280)
 }
-console.log('10 déclarations de biens vérifiées. 15/20, estimations manquantes.')
+console.log('10 déclarations de biens vérifiées.')
+
+import {families} from '../src/pages/patrimoine-personnalites/data.js'
+assert.deepEqual(catalog,[...families,...securities,...presidential])
+assert.deepEqual(families.map(x=>x.bps),[4170,772,4781,2746,4410])
+assert.equal(new Set(families.map(x=>x.company)).size,5)
+for(const d of families){
+  const m=prepare(d,'Actionnariat')
+  assert.equal((BigInt(d.quantity)*20000n+BigInt(d.totalShares))/(2n*BigInt(d.totalShares)),BigInt(d.bps))
+  for(const text of [m.alt,m.tweet,[m.name,m.title,...m.cards.flat()].join(' ')]){
+    for(const field of [d.name,d.company,m.value,m.count,m.total,d.date.split('-').reverse().join('/')])assert(text.includes(field))
+    assert(!/[€$]/.test(text))
+  }
+  assert(m.tweet.includes(d.url) && m.tweet.replace(/https:\S+/g,'x'.repeat(23)).length<=280)
+  for(const patch of [{date:'2020-01-01'},{quantity:0},{totalShares:null},{bps:d.bps+1},{holder:null}]){
+    assert.equal(prepare({...d,...patch},'Actionnariat'),null)
+  }
+}
+console.log('5 participations françaises vérifiées, 20 fiches uniques.')
