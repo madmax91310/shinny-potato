@@ -23,8 +23,8 @@ function text(ctx,value,x,y,size=56,align='left',serif=false,color=IVORY){
 function imageRows(rows,allocation){
  const rounded=allocation?null:integerPercentages(rows)
  return rows.map((row,i)=>{
-  const neutral=['Non ventilé ici','Sans objet','Autres expositions'].includes(row.name)
-  return {...row,color:allocation||neutral?row.color:individualColor(i),percentage:allocation?holdingPercentage(row.weight):exposurePercentage(row.weight,rounded[i])}
+  const neutral=row.components||['Non ventilé ici','Sans objet','Autres expositions'].includes(row.name)
+  return {...row,externalPercent:!allocation&&row.weight<1,color:allocation||neutral?row.color:individualColor(i),percentage:allocation?holdingPercentage(row.weight):exposurePercentage(row.weight,rounded[i])}
  }).filter(row=>row.weight>0)
 }
 export function renderIndividualDonut(title,rows,{allocation=false,scope=''}={}){
@@ -48,6 +48,7 @@ export function renderIndividualDonut(title,rows,{allocation=false,scope=''}={})
  // labels use an internal callout so their text never covers neighbouring values.
  const placed=polygonIndex(intersects),radius=(plan.outer+plan.inner)/2
  for(const label of [...plan.labels].sort((a,b)=>b.weight-a.weight)){
+  if(label.externalPercent)continue
   const size=label.weight<5?32:40,rotation=label.weight<5?label.angle+(Math.cos(label.angle)<0?Math.PI:0):0
   ctx.font=`700 ${size}px Arial`
   const width=ctx.measureText(label.percentage).width+12,height=size+10

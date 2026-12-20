@@ -1,12 +1,13 @@
 import { shortDonutName, holdingColor, holdingPercentage } from './donut-layout.js'
 import { fitImageCanvas } from './image-canvas.js'
 import { exposureRecords } from './records.js'
-import { exposureView, MIN_VISIBLE_MISSING_EXPOSURE } from './exposure.js'
+import { publicationIssue } from './exposure.js'
+import { donutData } from './breakdown.js'
+export { donutData }
 import { profilePositionLimit, analyzeProfile, prepareProfile, euro, pct, references } from './engine.js'
 import { publicLabel, incomeLabel, sortHoldings, sortContributions } from './lib.js'
 import { portfolioAnalytics, analyzedLines, analysisView, selectConcentrationGroup } from './analytics.js'
 const C={navy:'#071d36',ivory:'#fff4df',yellow:'#ffd342',muted:'#9eb7d2',panel:'#0d263e'}
-const colors=['#ffd342','#3899ff','#63dfbd','#bd9eff','#ff9b70','#b7ce6e','#ec99cd','#aec8df']
 export function allocationRows(lines){
  return sortHoldings(lines).map((l,i)=>({name:shortDonutName(publicLabel(l)),weight:l.weight,color:holdingColor(i)}))
 }
@@ -15,32 +16,20 @@ function text(ctx,value,x,y,width,size,color=C.ivory,weight=700,family='Arial'){
  while(ctx.measureText(value).width>width && size>10)ctx.font=`${weight} ${--size}px ${family}`
  ctx.fillStyle=color;ctx.fillText(value,x,y)
 }
-export const exposurePercentage = (weight,rounded) => weight>0&&weight<1?'< 1 %':`${rounded} %`
+export const exposurePercentage = (weight,rounded) => weight>0&&weight<1?'< 1 %':rounded===100&&weight<100-1e-9?'> 99 %':`${rounded} %`
 function rule(ctx,x,y,width){ctx.strokeStyle='#304d70';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
 // Largest-remainder display rounding: true geometry is untouched, labels sum to 100.
 export function integerPercentages(rows){
+ // A partial table is never a 100-point apportionment. Allow only the
+ // accumulated arithmetic error of summing a partition in binary64.
+ const total=rows.reduce((n,r)=>n+r.weight,0)
+ if(rows.some(r=>!Number.isFinite(r.weight)||r.weight<0))throw Error('Pondération invalide')
+ if(Math.abs(total-100)>1e-9)return rows.map(r=>Math.round(r.weight))
  const values=rows.map(r=>Math.floor(r.weight))
  const order=rows.map((r,i)=>({i,fraction:r.weight-values[i]})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i)
  const remaining=100-values.reduce((s,v)=>s+v,0)
- for(let i=0;i<remaining;i++)values[order[i%order.length].i]++
+ for(let i=0;i<remaining;i++)values[order[i].i]++
  return values
-}
-// Most-covered compatible synthesis, preserving the actual source date range.
-// Keep meaningful missing coverage in grey. Close sub-precision gaps in the chart only.
-export function donutData(analysis,field='countries',limit=4){
- const view=exposureView(analysis[field]),{group}=view
- if(!view.eligible)return {...view,group:null,rows:[{name:'Sans objet',weight:100,color:'#57718e'}]}
- const count=[3,4,6].includes(Number(limit))?Number(limit):4
- const known=view.rows.filter(r=>r.weight>0)
- const named=known.filter(r=>!/^autres?$|^other$/i.test(r.name))
- const rows=named.slice(0,count).map((r,i)=>({...r,color:colors[i]}))
- const rest=known.reduce((s,r)=>s+r.weight,0)-rows.reduce((s,r)=>s+r.weight,0)
- if(rest>1e-9)rows.push({name:'Autres expositions',weight:rest,color:'#aec8df'})
- const total=rows.reduce((s,r)=>s+r.weight,0)
- const missing=Math.max(0,100-total)
- if(missing>=MIN_VISIBLE_MISSING_EXPOSURE)rows.push({name:'Non ventilé ici',weight:missing,color:'#57718e'})
- else if(missing>0)return {...view,group,rows:rows.map(row=>({...row,weight:100*row.weight/total}))}
- return {...view,group,rows}
 }
 // When most of the scope is unavailable, foreground that limitation.
 function centerRow(rows){
@@ -230,6 +219,8 @@ export async function renderDcaImage(input,field='countries',maxPositions=profil
  await Promise.all([...new Set(p.lines.map(line=>line.asset))].map(id=>exposureRecords.load(id)))
  const a=analyzeProfile(p,maxPositions)
  if(a.errors.length)throw Error(a.errors.join(' '))
+ const issue=imageIssue(a,field)
+ if(issue)throw Error(issue)
  const dense=field==='all'?denseAllocationPlan(document.createElement('canvas').getContext('2d'),p):null
  const flowCount=sortContributions(p.lines).length
  const flowHeight=!p.imageOnly&&['countries','sectors'].includes(field)&&flowCount>8?560+flowCount*112:1067
@@ -286,4 +277,20 @@ export async function renderDcaImage(input,field='countries',maxPositions=profil
 
  if(!includeCompanies)centered(ctx,'Épargnant Libre',800,baseHeight-32,1472,36)
  return finish()
+}
+
+export function imageIssue(analysis,id){
+ const axes=['both','all','complete'].includes(id)?['countries','sectors']:[id]
+ return axes.filter(axis=>['countries','sectors'].includes(axis)).map(axis=>publicationIssue(analysis[axis])).find(Boolean)
+}
+
+export async function renderCompanies(profile){
+ const canvas=document.createElement('canvas')
+ canvas.width=1600
+ canvas.height=300
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle=C.navy
+ ctx.fillRect(0,0,1600,300)
+ await companiesPanel(ctx,profile,0)
+ return canvas
 }

@@ -1,0 +1,864 @@
+{
+  "reference": {
+    "equalweight": {
+      "isin": "IE00BLNMYC90",
+      "kind": "etf",
+      "provider": "DWS",
+      "synthetic": false,
+      "countries": {
+        "signedProof": {
+          "asOf": "2026-12-14",
+          "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+          "sha256": "cb6fbc0e6a5fe6bd4b38c061196ed040fca3b1cf4f501a643a84c916a1c996d6",
+          "rows": [
+            [
+              "United States",
+              96.26972
+            ],
+            [
+              "Ireland",
+              1.656162
+            ],
+            [
+              "United Kingdom",
+              0.67418
+            ],
+            [
+              "Switzerland",
+              0.62093
+            ],
+            [
+              "Bermuda",
+              0.430038
+            ],
+            [
+              "Netherlands",
+              0.22106
+            ],
+            [
+              "Canada",
+              0.19133
+            ],
+            [
+              "Cash and/or Derivatives",
+              -0.063422
+            ]
+          ],
+          "negativeCash": [
+            -6.041e-05,
+            -0.06843266
+          ]
+        },
+        "asOf": "2026-12-14",
+        "basis": "fund",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
+        "classificationLabel": "Pays d’enregistrement · DWS",
+        "compatibility": "dws-registration-net:fund",
+        "rows": [
+          {
+            "name": "United States",
+            "weightPct": 96.26972
+          },
+          {
+            "name": "Ireland",
+            "weightPct": 1.656162
+          },
+          {
+            "name": "United Kingdom",
+            "weightPct": 0.67418
+          },
+          {
+            "name": "Switzerland",
+            "weightPct": 0.62093
+          },
+          {
+            "name": "Bermuda",
+            "weightPct": 0.430038
+          },
+          {
+            "name": "Netherlands",
+            "weightPct": 0.22106
+          },
+          {
+            "name": "Canada",
+            "weightPct": 0.19133
+          },
+          {
+            "name": "Cash and/or Derivatives",
+            "weightPct": -0.063422
+          }
+        ]
+      },
+      "sectors": {
+        "signedProof": {
+          "asOf": "2026-12-14",
+          "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+          "sha256": "cb6fbc0e6a5fe6bd4b38c061196ed040fca3b1cf4f501a643a84c916a1c996d6",
+          "rows": [
+            [
+              "Industrials",
+              16.681309
+            ],
+            [
+              "Financials",
+              14.661484
+            ],
+            [
+              "Information Technology",
+              14.045184
+            ],
+            [
+              "Health Care",
+              13.048533
+            ],
+            [
+              "Consumer Discretionary",
+              10.051313
+            ],
+            [
+              "Consumer Staples",
+              7.095168
+            ],
+            [
+              "Immobilier",
+              6.097992
+            ],
+            [
+              "Utilities",
+              6.069801
+            ],
+            [
+              "Materials",
+              4.868461
+            ],
+            [
+              "Energy",
+              3.704256
+            ],
+            [
+              "Communication",
+              3.701523
+            ],
+            [
+              "Non classé",
+              0.038396
+            ],
+            [
+              "Cash and/or Derivatives",
+              -0.063422
+            ]
+          ],
+          "negativeCash": [
+            -6.041e-05,
+            -0.06843266
+          ]
+        },
+        "asOf": "2026-12-14",
+        "basis": "fund",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
+        "compatibility": "sectors-support-IE00BLNMYC90:fund",
+        "rows": [
+          {
+            "name": "Industrials",
+            "weightPct": 16.681309
+          },
+          {
+            "name": "Financials",
+            "weightPct": 14.661484
+          },
+          {
+            "name": "Information Technology",
+            "weightPct": 14.045184
+          },
+          {
+            "name": "Health Care",
+            "weightPct": 13.048533
+          },
+          {
+            "name": "Consumer Discretionary",
+            "weightPct": 10.051313
+          },
+          {
+            "name": "Consumer Staples",
+            "weightPct": 7.095168
+          },
+          {
+            "name": "Immobilier",
+            "weightPct": 6.097992
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 6.069801
+          },
+          {
+            "name": "Materials",
+            "weightPct": 4.868461
+          },
+          {
+            "name": "Energy",
+            "weightPct": 3.704256
+          },
+          {
+            "name": "Communication",
+            "weightPct": 3.701523
+          },
+          {
+            "name": "Non classé",
+            "weightPct": 0.038396
+          },
+          {
+            "name": "Cash and/or Derivatives",
+            "weightPct": -0.063422
+          }
+        ]
+      }
+    },
+    "DE0002635307": {
+      "isin": "DE0002635307",
+      "kind": "etf",
+      "provider": "iShares",
+      "synthetic": false,
+      "countries": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&includeConfig=true&excludeContent=true",
+        "compatibility": "equity-holdings-countries",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "United Kingdom",
+            "weightPct": 23.60496406962664
+          },
+          {
+            "name": "France",
+            "weightPct": 15.213358909088303
+          },
+          {
+            "name": "Switzerland",
+            "weightPct": 14.515221956926933
+          },
+          {
+            "name": "Germany",
+            "weightPct": 12.843520193238422
+          },
+          {
+            "name": "Netherlands",
+            "weightPct": 7.117943410377663
+          },
+          {
+            "name": "Spain",
+            "weightPct": 5.82926526220991
+          },
+          {
+            "name": "Italy",
+            "weightPct": 5.150815360278537
+          },
+          {
+            "name": "Sweden",
+            "weightPct": 4.831664169458088
+          },
+          {
+            "name": "Denmark",
+            "weightPct": 2.7873849801668014
+          },
+          {
+            "name": "Belgium",
+            "weightPct": 2.070685952074285
+          },
+          {
+            "name": "Finland",
+            "weightPct": 1.804810329835431
+          },
+          {
+            "name": "Norway",
+            "weightPct": 1.2274072265335623
+          },
+          {
+            "name": "Poland",
+            "weightPct": 0.9196162672488936
+          },
+          {
+            "name": "Ireland",
+            "weightPct": 0.7155539649668934
+          },
+          {
+            "name": "Austria",
+            "weightPct": 0.5715070326462515
+          },
+          {
+            "name": "Greece",
+            "weightPct": 0.48975555212482985
+          },
+          {
+            "name": "Portugal",
+            "weightPct": 0.3065253631984543
+          }
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&includeConfig=true&excludeContent=true",
+        "compatibility": "equity-holdings-sectors",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "Financials",
+            "weightPct": 24.601138855678105
+          },
+          {
+            "name": "Industrials",
+            "weightPct": 18.643676745465417
+          },
+          {
+            "name": "Health Care",
+            "weightPct": 14.0097167646181
+          },
+          {
+            "name": "Consumer Staples",
+            "weightPct": 8.739965505475555
+          },
+          {
+            "name": "Information Technology",
+            "weightPct": 7.533360259057469
+          },
+          {
+            "name": "Consumer Discretionary",
+            "weightPct": 6.477501568686252
+          },
+          {
+            "name": "Energy",
+            "weightPct": 5.544506142811664
+          },
+          {
+            "name": "Materials",
+            "weightPct": 5.444634540547937
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 5.098704943649329
+          },
+          {
+            "name": "Communication Services",
+            "weightPct": 2.8456024001326647
+          },
+          {
+            "name": "Real Estate",
+            "weightPct": 1.0611922738774027
+          }
+        ]
+      },
+      "equitySleeve": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?portfolioId=251931&productId=251931&portfolioType=ISHARES_FUND_DATA&currencyCode=EUR&shareClass=+&aladdinFundTicker=IDJST6TTL&ticker=EXSA&appSubType=ISHARES&locale=de_DE&targetSite=de-ishares-v2&userType=individual&slice=emea&appType=PRODUCT_PAGE&component=keyFundFacts%2Choldings.all&includeConfig=true&excludeContent=true",
+        "weightPct": 99.5578300000001,
+        "method": "Sum of the same dated physical equity positions; cash and derivatives excluded"
+      }
+    },
+    "small": {
+      "isin": "IE00BF4RFH31",
+      "kind": "etf",
+      "provider": "iShares",
+      "synthetic": false,
+      "countries": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "compatibility": "equity-holdings-countries",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "United States",
+            "weightPct": 62.30787592737117
+          },
+          {
+            "name": "Japan",
+            "weightPct": 12.417695571483808
+          },
+          {
+            "name": "United Kingdom",
+            "weightPct": 4.276397947835553
+          },
+          {
+            "name": "Canada",
+            "weightPct": 3.956693279407655
+          },
+          {
+            "name": "Australia",
+            "weightPct": 3.6712416057297443
+          },
+          {
+            "name": "Sweden",
+            "weightPct": 1.805207198958343
+          },
+          {
+            "name": "Switzerland",
+            "weightPct": 1.4803866929929632
+          },
+          {
+            "name": "Israel",
+            "weightPct": 1.4452592820037624
+          },
+          {
+            "name": "France",
+            "weightPct": 1.2702956280695679
+          },
+          {
+            "name": "Germany",
+            "weightPct": 1.243148521608386
+          },
+          {
+            "name": "Italy",
+            "weightPct": 0.8558223306811066
+          },
+          {
+            "name": "Norway",
+            "weightPct": 0.8430578637408246
+          },
+          {
+            "name": "Singapore",
+            "weightPct": 0.7534151230791123
+          },
+          {
+            "name": "Denmark",
+            "weightPct": 0.6967489304733567
+          },
+          {
+            "name": "Hong Kong",
+            "weightPct": 0.5221169516643821
+          },
+          {
+            "name": "Netherlands",
+            "weightPct": 0.5181267994003725
+          },
+          {
+            "name": "Belgium",
+            "weightPct": 0.49430649495275986
+          },
+          {
+            "name": "Spain",
+            "weightPct": 0.48330091125228053
+          },
+          {
+            "name": "Finland",
+            "weightPct": 0.3564100489522339
+          },
+          {
+            "name": "Austria",
+            "weightPct": 0.2802051762426138
+          },
+          {
+            "name": "New Zealand",
+            "weightPct": 0.11815675066925528
+          },
+          {
+            "name": "Ireland",
+            "weightPct": 0.08367258840775352
+          },
+          {
+            "name": "Portugal",
+            "weightPct": 0.07840598944971594
+          },
+          {
+            "name": "Greece",
+            "weightPct": 0.04205238557333822
+          }
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "compatibility": "equity-holdings-sectors",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "Industrials",
+            "weightPct": 19.691099900045195
+          },
+          {
+            "name": "Financials",
+            "weightPct": 13.985212314795897
+          },
+          {
+            "name": "Information Technology",
+            "weightPct": 12.207282882196553
+          },
+          {
+            "name": "Health Care",
+            "weightPct": 11.667426336713584
+          },
+          {
+            "name": "Consumer Discretionary",
+            "weightPct": 10.670712433143613
+          },
+          {
+            "name": "Real Estate",
+            "weightPct": 8.971038228573422
+          },
+          {
+            "name": "Materials",
+            "weightPct": 7.722251229836301
+          },
+          {
+            "name": "Energy",
+            "weightPct": 4.5083393679779835
+          },
+          {
+            "name": "Consumer Staples",
+            "weightPct": 4.498660484778379
+          },
+          {
+            "name": "Communication",
+            "weightPct": 3.4768196777826477
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 2.601157144156568
+          }
+        ]
+      },
+      "equitySleeve": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=296576&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "weightPct": 99.49494999999982,
+        "method": "Sum of the same dated physical equity positions; cash and derivatives excluded"
+      }
+    },
+    "IE000M7V94E1": {
+      "isin": "IE000M7V94E1",
+      "kind": "etf",
+      "provider": "VanEck",
+      "synthetic": false,
+      "countries": {
+        "asOf": "2026-11-30",
+        "basis": "fund",
+        "sourceUrl": "https://www.vaneck.com/fr/fr/library/fact-sheets/nucl-fact-sheet.pdf",
+        "compatibility": "countries-support-IE000M7V94E1:fund",
+        "rows": [
+          {
+            "name": "Canada",
+            "weightPct": 40.46
+          },
+          {
+            "name": "Japan",
+            "weightPct": 28.74
+          },
+          {
+            "name": "United States",
+            "weightPct": 16.18
+          },
+          {
+            "name": "South Korea",
+            "weightPct": 6.67
+          },
+          {
+            "name": "Australia",
+            "weightPct": 3.5
+          },
+          {
+            "name": "United Kingdom",
+            "weightPct": 2.14
+          },
+          {
+            "name": "Other/Cash",
+            "weightPct": 2.32
+          }
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-11-30",
+        "basis": "fund",
+        "sourceUrl": "https://www.vaneck.com/Main/HoldingsWeightingsChartBlock/GetContent/?blockid=194841&pageid=233161&ticker=UCTNUCL&reactlang=en&reactctr=uk",
+        "method": "Published Sector weights, percent of net assets, no renormalisation",
+        "classificationLabel": "Secteurs · VanEck",
+        "compatibility": "vaneck-sector:fund",
+        "rows": [
+          {
+            "name": "Industrials",
+            "weightPct": 48.6
+          },
+          {
+            "name": "Energy",
+            "weightPct": 46.7
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 4.5
+          },
+          {
+            "name": "Other/Cash",
+            "weightPct": 0.1
+          }
+        ]
+      }
+    },
+    "IE00BZCQB185": {
+      "isin": "IE00BZCQB185",
+      "kind": "etf",
+      "provider": "iShares",
+      "synthetic": false,
+      "countries": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "compatibility": "equity-holdings-countries",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "India",
+            "weightPct": 100
+          }
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-11",
+        "basis": "fund",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "compatibility": "equity-holdings-sectors",
+        "method": "Same dated physical equity holdings only; cash and derivatives excluded; percentage of equity sleeve",
+        "rows": [
+          {
+            "name": "Financials",
+            "weightPct": 31.857593485507795
+          },
+          {
+            "name": "Consumer Discretionary",
+            "weightPct": 13.073921399607565
+          },
+          {
+            "name": "Industrials",
+            "weightPct": 9.92383735672392
+          },
+          {
+            "name": "Information Technology",
+            "weightPct": 7.827655379230059
+          },
+          {
+            "name": "Materials",
+            "weightPct": 7.585632295691602
+          },
+          {
+            "name": "Energy",
+            "weightPct": 7.31532964020476
+          },
+          {
+            "name": "Health Care",
+            "weightPct": 7.213122762472715
+          },
+          {
+            "name": "Communication",
+            "weightPct": 5.01717646142571
+          },
+          {
+            "name": "Consumer Staples",
+            "weightPct": 4.996144468270469
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 3.743554635081904
+          },
+          {
+            "name": "Real Estate",
+            "weightPct": 1.4460321157834741
+          }
+        ]
+      },
+      "equitySleeve": {
+        "asOf": "2026-12-11",
+        "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=297617&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "weightPct": 99.89543000000003,
+        "method": "Sum of the same dated physical equity positions; cash and derivatives excluded"
+      }
+    }
+  },
+  "revision": {
+    "countries": {
+      "signedProof": {
+        "asOf": "2026-12-14",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "1c6b20bb3bf1b63b11de9633cf680ec05876527669b8e6a7c3ca77b16384ec7f",
+        "rows": [
+          [
+            "United States",
+            98.620418
+          ],
+          [
+            "Ireland",
+            1.014573
+          ],
+          [
+            "Netherlands",
+            0.22106
+          ],
+          [
+            "Hong Kong",
+            0.207369
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.063422
+          ]
+        ],
+        "negativeCash": [
+          -6.041e-05,
+          -0.06843266
+        ]
+      },
+      "asOf": "2026-12-14",
+      "basis": "fund",
+      "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+      "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
+      "classificationLabel": "Pays d’enregistrement · DWS",
+      "compatibility": "dws-registration-net:fund",
+      "rows": [
+        {
+          "name": "United States",
+          "weightPct": 98.620418
+        },
+        {
+          "name": "Ireland",
+          "weightPct": 1.014573
+        },
+        {
+          "name": "Netherlands",
+          "weightPct": 0.22106
+        },
+        {
+          "name": "Hong Kong",
+          "weightPct": 0.207369
+        },
+        {
+          "name": "Cash and/or Derivatives",
+          "weightPct": -0.063422
+        }
+      ]
+    },
+    "sectors": {
+      "signedProof": {
+        "asOf": "2026-12-14",
+        "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+        "sha256": "1c6b20bb3bf1b63b11de9633cf680ec05876527669b8e6a7c3ca77b16384ec7f",
+        "rows": [
+          [
+            "Industrials",
+            16.923889
+          ],
+          [
+            "Financials",
+            14.661484
+          ],
+          [
+            "Information Technology",
+            13.755334
+          ],
+          [
+            "Health Care",
+            13.048533
+          ],
+          [
+            "Consumer Discretionary",
+            10.051313
+          ],
+          [
+            "Consumer Staples",
+            7.095168
+          ],
+          [
+            "Immobilier",
+            6.097992
+          ],
+          [
+            "Utilities",
+            6.069801
+          ],
+          [
+            "Materials",
+            4.625882
+          ],
+          [
+            "Communication",
+            3.991373
+          ],
+          [
+            "Energy",
+            3.704256
+          ],
+          [
+            "Non classé",
+            0.038396
+          ],
+          [
+            "Cash and/or Derivatives",
+            -0.063422
+          ]
+        ],
+        "negativeCash": [
+          -6.041e-05,
+          -0.06843266
+        ]
+      },
+      "asOf": "2026-12-14",
+      "basis": "fund",
+      "sourceUrl": "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings",
+      "method": "Full physical securities portfolio; registration country and industry; net cash/derivatives retained",
+      "compatibility": "sectors-support-IE00BLNMYC90:fund",
+      "rows": [
+        {
+          "name": "Industrials",
+          "weightPct": 16.923889
+        },
+        {
+          "name": "Financials",
+          "weightPct": 14.661484
+        },
+        {
+          "name": "Information Technology",
+          "weightPct": 13.755334
+        },
+        {
+          "name": "Health Care",
+          "weightPct": 13.048533
+        },
+        {
+          "name": "Consumer Discretionary",
+          "weightPct": 10.051313
+        },
+        {
+          "name": "Consumer Staples",
+          "weightPct": 7.095168
+        },
+        {
+          "name": "Immobilier",
+          "weightPct": 6.097992
+        },
+        {
+          "name": "Utilities",
+          "weightPct": 6.069801
+        },
+        {
+          "name": "Materials",
+          "weightPct": 4.625882
+        },
+        {
+          "name": "Communication",
+          "weightPct": 3.991373
+        },
+        {
+          "name": "Energy",
+          "weightPct": 3.704256
+        },
+        {
+          "name": "Non classé",
+          "weightPct": 0.038396
+        },
+        {
+          "name": "Cash and/or Derivatives",
+          "weightPct": -0.063422
+        }
+      ]
+    }
+  }
+}

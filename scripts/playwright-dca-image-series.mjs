@@ -3,7 +3,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5189'],{stdio:'ignore'})
-for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:5189/shinny-potato/')).ok)break}catch{}await new Promise(resolve=>setTimeout(resolve,100))}
+for(let i=0;i<600;i++){try{if((await fetch('http://127.0.0.1:5189/shinny-potato/')).ok)break}catch{}await new Promise(resolve=>setTimeout(resolve,100))}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']})
 try{
  const page=await browser.newPage({viewport:{width:390,height:900}})
@@ -25,7 +25,7 @@ try{
   CanvasRenderingContext2D.prototype.fillText=original
   const many={...profile,lines:Array.from({length:50},(_,i)=>newManualLine({label:`Placement ${i} · Épargne à très long libellé `+'personnalisé '.repeat(15),category:'Fonds en euros',weight:2,amount:0}))}
   const large=await renderImageSeries(many,'all')
-  if(large[1].canvas.height<=pages[1].canvas.height||!large[1].canvas.toDataURL().startsWith('data:image/png'))throw Error('Large allocation PNG invalid')
+  if(large.length!==1||large[0].id!=='allocation'||large[0].canvas.height<=pages[1].canvas.height||!large[0].canvas.toDataURL().startsWith('data:image/png'))throw Error('Large allocation PNG invalid')
   window.seriesProfile=profile
   return {pages:pages.map(p=>({id:p.id,width:p.canvas.width,height:p.canvas.height})),drawn,png:pages[1].canvas.toDataURL()}
  })
@@ -36,7 +36,7 @@ try{
  assert.ok(!result.drawn.some(t=>t.text==='100 %'||t.text==='du patrimoine'||t.text==='du portefeuille'))
  assert.ok(!result.drawn.some(t=>t.text==='0 € / mois'))
  assert.equal(result.pages.length,4)
- assert.ok(result.drawn.some(t=>t.text.includes('Périmètre pays/secteurs')))
+ assert.ok(result.drawn.some(t=>t.text.includes('Actifs concernés')))
  await mkdir('test-artifacts',{recursive:true})
  const {writeFile}=await import('node:fs/promises')
  await writeFile('test-artifacts/dca-series-allocation.png',Buffer.from(result.png.split(',')[1],'base64'))

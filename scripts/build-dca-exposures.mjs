@@ -1,3 +1,4 @@
+import {reconcileDca} from './lib/dca-refresh.mjs'
 import {isSyntheticReplication,projectDcaHoldings} from './lib/dca-holdings-projection.mjs'
 import { deriveExposureSleeves } from './derive-exposure-sleeves.mjs'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -51,7 +52,11 @@ const records = Object.fromEntries(Object.entries(allMapping).map(([asset,isin])
   // Use the shared qualified contract; issuer identity alone never proves GICS
   // or country-of-risk equivalence. Fund/index scopes remain separate.
   const compatibility=observation.compatibility||`${observation.classificationMetadata?.id || `${field}-support-${isin}`}:${observation.basis}`
-  record[field]={asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:observation.rows.map(r=>({name:r.label||r.name,weightPct:r.weightPct}))}
+  const evidence=source?.signedProof?.[field]
+  // A later unsigned table or a revised same-day sleeve must not inherit stale evidence.
+  const proof=evidence?.asOf===observation.asOf&&Array.isArray(observation.rows)&&observation.rows.some(row=>row?.weightPct<0)&&
+    JSON.stringify(evidence?.rows)===JSON.stringify(observation.rows.map(row=>[row?.label||row?.name,row?.weightPct]))?evidence:null
+  record[field]={...(proof?{signedProof:proof}:{}),asOf:observation.asOf,basis:observation.basis,sourceUrl:observation.sourceUrl,sourceUrls:observation.sourceUrls,method:observation.method||observation.classificationMetadata?.method,classificationLabel:observation.classificationMetadata?.label,compatibility,...(observation.dependencies?{dependencies:observation.dependencies,parentPortfolioEvidence:observation.parentPortfolioEvidence,scope:observation.scope}:{}),rows:Array.isArray(observation.rows)?observation.rows.map(r=>({name:r?.label||r?.name,weightPct:r?.weightPct})):[]}
  }
  const equityCharts=!synthetic&&equityChartObservations(complete)
  if(equityCharts&&!record.outsideClassification)Object.assign(record,equityCharts)
@@ -69,6 +74,12 @@ for(const [asset,equity] of Object.entries(equityUniverse())){
 }
 
 if(!/nasdaq/i.test(records.nasdaq.name))throw Error('DCA Nasdaq identity mismatch')
+const previous={}
+for(const suffix of ['','-extra-0','-extra-1','-extra-2']){
+ const url=new URL(`../src/pages/dca-profiles/exposures${suffix}.json`,import.meta.url)
+ if(existsSync(url))Object.assign(previous,JSON.parse(readFileSync(url,'utf8')))
+}
+reconcileDca(records,previous)
 const legacy=Object.fromEntries(Object.entries(records).filter(([key])=>!Object.hasOwn(exposureFunds,key)&&records[key].kind!=='equity'))
 writeFileSync(new URL('../src/pages/dca-profiles/exposures.json',import.meta.url),JSON.stringify(legacy))
 const extra=Object.entries(records).filter(([key])=>Object.hasOwn(exposureFunds,key)||records[key].kind==='equity')
