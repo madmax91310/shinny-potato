@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { ASSETS, LIVRET_A } from '../src/data/calculator-history.js'
 import FX from '../src/data/monthly-fx.json' with { type: 'json' }
 import { INFLATION_MONTHLY } from '../src/data/inflation-monthly.js'
-import { derive, buildTweetText, fmtEUR } from '../src/pages/investment-calculator/lib.js'
+import { derive, investmentBalance, buildTweetText, fmtEUR } from '../src/pages/investment-calculator/lib.js'
 import { compareCrisis, buildCrisisTweet } from '../src/pages/investment-calculator/crisis.js'
 import { getComparativeAssetIssue } from '../src/pages/investment-calculator/videoExport.js'
 
@@ -118,9 +118,9 @@ assert.match(story(110, 106), /4\s€ de plus .*Livret A/)
 assert.match(story(100.2, 100.1), /à l’unité près/)
 assert.match(story(100.51, 100.49), /moins de 1\s€ de plus/)
 assert.match(story(105.4, 101.6), /environ 4\s€ de plus/)
-assert.match(story(100.1, null, 'lump'), /moins de 1\s€ de gain/)
-assert.match(story(99.9, null, 'lump'), /moins de 1\s€ de perte/)
-assert.match(story(100, null), /à l’équilibre/)
+assert.match(story(100.1, null, 'lump'), /Gain inférieur à 1\s€/)
+assert.match(story(99.9, null, 'lump'), /Perte inférieure à 1\s€/)
+assert.match(story(100, null), /Ni gain ni perte/)
 assert.match(story(95, 110), /5\s€ de perte/)
 assert.match(story(101, null, 'lump'), /1\s€ de gain/)
 assert.doesNotMatch(story(50, null), /Livret A|Il vous restait/)
@@ -154,4 +154,17 @@ for (const isin of ['IE00BK5BR626', 'IE00B8GKDB10']) {
 for (const [assetId, name] of [['cac40','le CAC 40'],['sp500','le S&P 500'],['soxx','l’ETF'],['silver','l’argent'],['sp-global','S&P Global']]) {
   const state = {...base, assetId, startYear:2026, startMonth:4, mode:'lump',currency:'native'}
   assert(buildTweetText(state,derive(state)).includes('sur '+name))
+}
+
+for (const delta of [-2, -1, -.99, -.49, -.001, -0, 0, .001, .49, .99, 1, 2]) {
+  const expected = delta === 0 ? 'Ni gain ni perte'
+    : Math.abs(delta) < 1 ? (delta < 0 ? 'Perte inférieure à ' : 'Gain inférieur à ') + fmtEUR(1, 'EUR')
+    : (delta < 0 ? 'Perte de ' : 'Gain de ') + fmtEUR(Math.abs(delta), 'EUR')
+  const result = { totalInvested: 10, finalValue: 10 + delta }
+  assert.equal(investmentBalance(result, 'EUR').label, expected)
+  if (Math.abs(delta) < 1) assert.ok(story(100 + delta, null, 'lump').includes(expected))
+}
+assert.equal(investmentBalance({ finalValue: -0, totalInvested: 0 }, 'EUR').sign, 0)
+for (const finalValue of [null, undefined, NaN, Infinity]) {
+  assert.equal(investmentBalance({ totalInvested: 1, finalValue }, 'EUR').sign, null)
 }

@@ -84,9 +84,9 @@ for (const [a,b,leader] of [[900,800,'A'],[800,900,'B']]) {
   assert.equal(losses.match(/📉 Perte/g).length,2)
   assert.doesNotMatch(losses,/📈 Gain/)
 }
-assert.match(balances(999.99,1000),/même montant arrondi[\s\S]*moins de 1\s€ de perte[\s\S]*à l’équilibre/)
+assert.match(balances(999.99,1000),/même montant arrondi[\s\S]*Perte inférieure à 1\s€[\s\S]*Ni gain ni perte/)
 assert.match(balances(1000.51,1000.49),/moins de 1\s€ de plus/)
-assert.match(balances(1000.5,1000),/Gain de 1\s€ \(\+0,1 %\)/)
+assert.match(balances(1000.5,1000),/Gain inférieur à 1\s€ \(\+0,1 %\)/)
 const tiny = computeComparison({...inputs, amount:1,currency:'USD'},'bitcoin','bitcoin','lump','dca')
 assert.match(buildComparisonTweet(tiny),/72 versements mensuels de moins de 1\s\$/)
 const gold = computeComparison({...inputs,currency:'USD'},'or','bitcoin','dca','dca')

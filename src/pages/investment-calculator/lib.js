@@ -122,11 +122,29 @@ export function difference(a, b, currency) {
   return (approximate ? 'environ ' : '') + fmtEUR(Math.abs(raw), currency)
 }
 
-export function balanceText(result, currency) {
-  const { finalValue, totalInvested } = result
+// Keep the existing tolerance for floating-point noise before formatting money.
+export function investmentBalance(result, currency) {
+  const { finalValue, totalInvested } = result ?? {}
+  if (![finalValue, totalInvested].every(Number.isFinite)) {
+    return { sign: null, label: 'Bilan indisponible' }
+  }
   const gap = finalValue - totalInvested
-  if (Math.abs(gap) <= Number.EPSILON * Math.max(finalValue, totalInvested) * 4) return 'à l’équilibre'
-  return difference(finalValue, totalInvested, currency) + (gap > 0 ? ' de gain' : ' de perte')
+  const magnitude = Math.abs(gap)
+  if (magnitude <= Number.EPSILON * Math.max(finalValue, totalInvested) * 4) {
+    return { sign: 0, label: 'Ni gain ni perte' }
+  }
+  const sign = Math.sign(gap)
+  const small = magnitude < 1
+  const prefix = small
+    ? sign < 0 ? 'Perte inférieure à ' : 'Gain inférieur à '
+    : sign < 0 ? 'Perte de ' : 'Gain de '
+  return { sign, small, label: prefix + fmtEUR(small ? 1 : magnitude, currency) }
+}
+
+export function balanceText(result, currency) {
+  const { sign, small, label } = investmentBalance(result, currency)
+  if (!sign || small) return label
+  return difference(result.finalValue, result.totalInvested, currency) + (sign > 0 ? ' de gain' : ' de perte')
 }
 
 export function buildTweetText(state, d) {
@@ -160,7 +178,8 @@ export function buildTweetText(state, d) {
     ? `Avec ${amount} par mois, cela fait 1 versement${average ? ' au cours moyen du mois' : ' en fin de mois'} en ${start}.`
     : !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
     : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} pour un total de ${total}.`
-  const loss = gain < 0 && final !== total
+  const { sign, small } = investmentBalance(r, currency)
+  const loss = sign < 0 && !small
   const balance = balanceText(r, currency)
   const gap = difference(r.finalValue, r.totalInvested, currency)
   const endLabel = (average ? 'En ' : 'Fin ') + end
@@ -182,7 +201,7 @@ export function buildTweetText(state, d) {
       lines.push(`${endLabel}, vous auriez eu ${final} sur ${name}${final === total ? ', soit votre mise à l’unité près' : ''}.`, payments)
     }
     if (livretA) {
-      const trend = balance === 'à l’équilibre' ? '⚖️' : gain < 0 ? '📉' : '📈'
+      const trend = sign === 0 ? '⚖️' : gain < 0 ? '📉' : '📈'
       lines.push(`${trend} ${label} → ${final}\n🏦 Livret A → ${savings}`)
       if (early >= 0 && final !== savings) {
         const winner = r.finalValue > livretA.finalValue ? name : 'le Livret A'
@@ -208,15 +227,15 @@ export function buildTweetText(state, d) {
     }
   }
   if (monthly || state.overridePriceRaw || !loss) {
-    if (balance === 'à l’équilibre') {
-      if (monthly || state.overridePriceRaw) lines.push('Vous seriez à l’équilibre.')
+    if (!sign || small) {
+      lines.push(balance + '.')
     } else {
       const prefix = state.overridePriceRaw ? 'Bilan au prix saisi ·' : monthly ? 'Une fois les versements déduits, vous auriez eu' : 'Cela représente'
       const position = lines.at(-1)?.endsWith('?') ? lines.length - 1 : lines.length
       lines.splice(position, 0, prefix + ' ' + balance + '.')
     }
   }
-  if (loss && (monthly || state.overridePriceRaw)) {
+  if (sign < 0 && (monthly || state.overridePriceRaw)) {
     const rate = Math.abs(pct(r.finalValue, r.totalInvested))
     const percent = rate < 0.05 ? 'moins de 0,1 %' : fmtPct(rate).slice(1)
     lines.push(`La perte représente ${percent} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)

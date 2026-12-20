@@ -1,6 +1,6 @@
 import { investmentHistory } from './currency.js'
 import { ASSETS, MONTHS_FULL } from '../../data/calculator-history.js'
-import { fmtEUR, fmtPct, pct, monthsBetween, difference, publicationLabel, balanceText } from './lib.js'
+import { fmtEUR, fmtPct, pct, monthsBetween, difference, publicationLabel, investmentBalance } from './lib.js'
 import { computeComparativeSeries } from './videoExport.js'
 import { monthlyHistoryMethod } from '../../lib/performance-conventions.js'
 
@@ -57,7 +57,7 @@ export function buildComparisonTweet(comparison) {
     const money = n => fmtEUR(n, asset.currency)
     const n = result.months.length
     const rounded = money(Math.round(amount) * n) !== money(result.totalInvested)
-    const balance = balanceText(result, asset.currency)
+    const { sign, small, label: balance } = investmentBalance(result, asset.currency)
     const rate = pct(result.finalValue, result.totalInvested)
     const percent = Math.abs(rate) < 0.05 ? 'moins de 0,1 %' : fmtPct(rate)
     lines.push(
@@ -66,9 +66,8 @@ export function buildComparisonTweet(comparison) {
         ? `${n} versements mensuels de moins de ${money(1)} · total de ${money(result.totalInvested)}`
         : monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} · ${rounded ? 'environ ' : ''}${money(amount)} par mois · total de ${money(result.totalInvested)}` : `Un seul versement de ${money(amount)} au départ`,
       `💰 Capital final : ${money(result.finalValue)}`,
-      balance === 'à l’équilibre' ? 'Vous seriez à l’équilibre.'
-        : money(result.finalValue) === money(result.totalInvested) ? `À l’arrondi près, vous auriez retrouvé votre mise (${balance}).`
-        : `${gain < 0 ? '📉 Perte' : '📈 Gain'} de ${difference(result.finalValue, result.totalInvested, asset.currency)} (${percent}${monthly ? ' des sommes versées' : ''})`,
+      !sign ? balance + '.'
+        : `${gain < 0 ? '📉' : '📈'} ${small ? balance : (gain < 0 ? 'Perte de ' : 'Gain de ') + difference(result.finalValue, result.totalInvested, asset.currency)} (${percent}${monthly ? ' des sommes versées' : ''})`,
     )
     if (override) lines.push('Valorisation au prix final saisi manuellement.')
     lines.push('')
