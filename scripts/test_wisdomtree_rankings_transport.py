@@ -135,3 +135,12 @@ class RateLimit(unittest.TestCase):
    with self.assertRaises(ValueError):c.collect(self.share(),NOW)
    book.assert_called_once()
    page.assert_called_once()
+
+ def test_rejected_ranking_preserves_native_status_without_retry(self):
+  from wisdomtree_api_holdings import IssuerApiUnavailable
+  def unavailable(*args):
+   raise IssuerApiUnavailable('sensitive transport details') from denied()
+  with patch('wisdomtree_api_holdings.collect',side_effect=unavailable),patch.object(c,'collect_public_rankings',side_effect=ValueError('duplicate SEDOL')),patch.object(c,'collect_rankings') as retry:
+   with self.assertRaisesRegex(ValueError,'^Native book unavailable HTTP 403; ranking rejected: duplicate SEDOL$'):
+    c.collect(self.share(),NOW)
+   retry.assert_not_called()

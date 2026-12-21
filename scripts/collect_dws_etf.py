@@ -76,7 +76,23 @@ def parse_product(body, share, now):
     tables = [t['table'] for t in tabs if t['header'] == 'Calendar year']
     if len(tables) > 1:
         reject('DWS calendar-year table missing or ambiguous')
-    index = next((p['value'] for p in items(sections['indexKeyFacts']) if p['key'] == 'Index name'), None)
+    indices = [p['value'] for p in items(sections.get('indexKeyFacts')) if p['key'] == 'Index name']
+    if share['isin'] == 'LU0274209237':
+        # The English DWS page can publish the benchmark only in the product header.
+        header = body['pdpResult'].get('pageFrame', {}).get('productHeader', {})
+        area = header.get('texts', {}).get('descriptionArea', {})
+        description = re.match(r'^The (.+? Index) aims to reflect the performance of the following market:',
+                               area.get('text', '')) if area.get('title') == 'Index key features' else None
+        if 'indexKeyFacts' not in sections:
+            if (not description or [i['value'] for i in header.get('identifier', [])
+                                    if i['key'] == 'ISIN'] != [share['isin']]):
+                reject('Unconfirmed DWS Europe benchmark in product header')
+            indices = [description[1]]
+        if indices != ['MSCI Total Return Net Europe Index'] or (description and indices != [description[1]]):
+            reject('Missing or conflicting DWS Europe benchmark')
+    elif 'indexKeyFacts' not in sections:
+        reject('Missing DWS indexKeyFacts')
+    index = indices[0] if indices else None
     result = {**share, 'productId': share['isin'], 'terPct': ter, 'index': index,
               'distribution': facts['Income treatment'],
               'replication': facts.get('Investment methodology'),

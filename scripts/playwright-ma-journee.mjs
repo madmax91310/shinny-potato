@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
+import { expect } from 'playwright/test'
 import { editorialWeek, periods } from '../src/data/editorial-calendar.js'
 import { generators } from '../src/pages/daily/generate.js'
 
@@ -23,10 +24,14 @@ try {
   for (let n = 0; n < 14; n++) {
     await field.fill(iso(n))
     await page.waitForURL('**/ma-journee?date=' + iso(n))
-    await cards.nth(4).waitFor()
+    // The URL changes before React has restored the new day's IndexedDB cards.
+    await expect(page.locator('.daily h2').first()).toHaveText(
+      new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(iso(n))),
+    )
     const { cycle, days, monday } = editorialWeek(first + n)
-    assert.equal(await page.locator('.daily strong').first().textContent(), 'Semaine ' + cycle)
+    await expect(page.locator('.daily strong').first()).toHaveText('Semaine ' + cycle)
     const day = days[first + n - monday]
+    await expect(cards.locator('h2')).toHaveText(periods.map(([period]) => day[period].title))
     for (const [i, [period, time]] of periods.entries()) {
       const card = cards.nth(i)
       const { title, path } = day[period]

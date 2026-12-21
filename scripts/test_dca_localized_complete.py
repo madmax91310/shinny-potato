@@ -67,6 +67,19 @@ class LocalizedComplete(CompleteRealEstate):
             self.assertTrue(record['complete'])
             self.assertNotIn('compositionFacts', record)
 
+    def test_net_nav_cannot_qualify_excess_equity_weight(self):
+        from holdings_reconciliation import HoldingsPerimeterError
+        for equity, offset in [(100.62592, 'Cash'), (103.13315, 'Cash'), (100.76605, 'Forwards')]:
+            body = self.body()
+            points = body['componentsByNameMap']['holdings']['containersByNameMap']['all']['dataPointsByNameMap']
+            for name, value in {'isin': None, 'issueName': offset, 'holdingPercent': 100-equity,
+                                'assetClass': offset, 'countryOfRisk': '-', 'sectorName': '-',
+                                'ticker': '-', 'marketCurrencyCode': 'USD', 'exchange': '-'}.items():
+                points[name]['value'].append(value)
+            points['holdingPercent']['value'][0] = equity - 40
+            with self.subTest(equity=equity), self.assertRaisesRegex(HoldingsPerimeterError, '100.5%'):
+                self.parse(body)
+
     def test_issuer_other_sector_keeps_the_original_unclassified_weight(self):
         body = self.body()
         facts = body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']

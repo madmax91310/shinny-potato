@@ -20,6 +20,32 @@ EXTRA = json.loads((ROOT/'scripts/additional-etf-sources.json').read_text())['in
 
 
 class FourIssuerRecovery(unittest.TestCase):
+    def test_dws_europe_explicit_header_when_index_section_absent(self):
+        from collect_dws_etf import parse_product
+        share = {'isin': 'LU0274209237', 'currency': 'USD'}
+        benchmark = 'MSCI Total Return Net Europe Index'
+        identity = {'key': 'ISIN', 'value': share['isin']}
+        header = {'identifier': [identity.copy()], 'texts': {'descriptionArea': {
+            'title': 'Index key features',
+            'text': f'The {benchmark} aims to reflect the performance of the following market:<ul>'}}}
+        sections = {'keyFacts': [identity, {'key': 'Share class currency', 'value': 'USD'},
+                                 {'key': 'Fund all-in fee (TER)', 'value': '0.12%'},
+                                 {'key': 'Income treatment', 'value': 'Capitalizing'}]}
+        product = {'pdpResult': {'pageFrame': {'productHeader': header}, 'pageSections': sections}}
+        self.assertEqual(parse_product(product, share, NOW)['characteristics']['index'], benchmark)
+        for defect in ('identity', 'label', 'description', 'empty', 'duplicate', 'conflict'):
+            bad = copy.deepcopy(product)
+            h = bad['pdpResult']['pageFrame']['productHeader']
+            s = bad['pdpResult']['pageSections']
+            if defect == 'identity': h['identifier'][0]['value'] = 'LU0000000000'
+            if defect == 'label': h['texts']['descriptionArea']['title'] = 'Fund name'
+            if defect == 'description': h['texts']['descriptionArea']['text'] = 'The MSCI Europe Index'
+            if defect == 'empty': s['indexKeyFacts'] = {}
+            if defect == 'duplicate': h['identifier'].append(identity)
+            if defect == 'conflict': s['indexKeyFacts'] = [{'key': 'Index name', 'value': 'Other Index'}]
+            with self.subTest(defect=defect), self.assertRaises(ValueError):
+                parse_product(bad, share, NOW)
+
     def test_dws_live_portfolio_fund_share_is_not_inferred_equity_or_cash(self):
         from collect_dws_etf import parse_holdings
         body=json.loads((FIX/'dws-industrials.json').read_text())

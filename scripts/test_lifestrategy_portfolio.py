@@ -20,6 +20,12 @@ class ExactLifeStrategyPortfolio(unittest.TestCase):
         self.records=load('parent-records')
     def parse(self, config=CONFIG[2], body=None):
         return parse_portfolio(body or load(config[1]),config,self.records[config[2]],NOW)
+    def test_recent_download_does_not_renew_the_expired_exact_quarter(self):
+        for config in CONFIG:
+            with self.subTest(isin=config[2]), self.assertRaisesRegex(ValueError, 'stale.*2026-09-30'):
+                parse_portfolio(load(config[1]), config, self.records[config[2]],
+                                dt.datetime(2026, 12, 21, tzinfo=UTC))
+
     def test_four_actual_portfolios_and_cash_are_not_rescaled(self):
         for config in CONFIG:
             with self.subTest(isin=config[2]):

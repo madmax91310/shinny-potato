@@ -275,6 +275,16 @@ class UbsMonthlyPublication(unittest.TestCase):
             qualify_subject('IE00BD4TXV59', now, fetch)
         self.assertEqual(fetch.call_count, 1)
 
+    def test_monthly_404_and_direct_403_never_qualify_the_subject(self):
+        from urllib.error import HTTPError
+        attempts = []
+        def denied(url, **kwargs):
+            raise HTTPError(url, 403 if 'www.ubs.com' in url else 404, 'Unavailable', {}, None)
+        with self.assertRaisesRegex(ConnectionError, '404.*403'):
+            qualify_subject('IE00BD4TXV59', dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc), denied, attempts=attempts)
+        self.assertEqual(len(attempts), 7)
+        self.assertTrue(all(a['status'] == 'failed' for a in attempts))
+
     def test_missing_all_candidates_remains_a_bounded_failure(self):
         attempts = []
         def missing(url, **kwargs):
