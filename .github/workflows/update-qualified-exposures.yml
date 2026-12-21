@@ -319,9 +319,9 @@ jobs:
       - run: npm ci
       - run: python -m unittest discover -s scripts -p 'test_qualified_aum_retention.py'
       - run: node scripts/test-qualified-aum-retention.mjs
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: bash scripts/ensure-ci-runtime.sh poppler
       - name: Install browser for public issuer API fallback
-        run: npx playwright install --with-deps chromium
+        run: bash scripts/ensure-ci-runtime.sh chromium
       - name: Validate independent physical allocation and primary incidents
         run: python -m unittest discover -s scripts -p 'test_qualified_physical_allocation.py'
       - name: "Collect observations: collect"

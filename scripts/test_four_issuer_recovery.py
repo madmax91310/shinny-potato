@@ -46,6 +46,39 @@ class FourIssuerRecovery(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaises(ValueError):
                 parse_product(bad, share, NOW)
 
+    def test_dws_blank_industries_cannot_replace_sector_breakdown(self):
+        from collect_dws_etf import parse_holdings
+        body = json.loads((FIX/'dws-industrials.json').read_text())
+        for row in body['tables'][0]['values']:
+            row['column_4']['value'] = 'Unknown'
+        with self.assertRaisesRegex(ValueError, 'No classified DWS equity industry'):
+            parse_holdings(body, {'isin': 'LU0274209237'}, NOW, 'https://etf.dws.com/')
+
+    def test_dws_unknown_code_is_not_a_sector_even_among_known_industries(self):
+        from collect_dws_etf import parse_holdings
+        body = json.loads((FIX/'dws-industrials.json').read_text())
+        row = next(r for r in body['tables'][0]['values'] if r['column_5']['value'] == 'Equities')
+        for code in ('99999999', 99999999, None, '  '):
+            row['column_4']['value'] = code
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'unsupported DWS industry code'):
+                parse_holdings(body, {'isin': 'LU0274209237'}, NOW, 'https://etf.dws.com/')
+
+    def test_dws_other_specialty_retail_keeps_issuer_weight(self):
+        from collect_dws_etf import parse_holdings
+        from apply_etf_collection import issuer_sector_names
+        body = json.loads((FIX/'dws-industrials.json').read_text())
+        share = next(s for s in EXTRA if s['isin'] == 'IE00BM67HV82')
+        row = next(r for r in body['tables'][0]['values'] if r['column_5']['value'] == 'Equities')
+        row['column_4']['value'] = 'Other Specialty Retail'
+        def weights():
+            data = parse_holdings(body, share, NOW, share['sourceUrl'])
+            return {r['name']: r['weightPct'] for r in data['sectors']['rows']}
+        self.assertAlmostEqual(weights()['Consumer Discretionary'], row['column_1']['sortValue'], places=5)
+        self.assertAlmostEqual(sum(weights().values()), 100, delta=.001)
+        row['column_4']['value'] = 'Other Specialty Retail ?'
+        self.assertIn('Other Specialty Retail ?', weights())
+        self.assertNotIn('Other Specialty Retail ?', issuer_sector_names(share))
+
     def test_dws_live_portfolio_fund_share_is_not_inferred_equity_or_cash(self):
         from collect_dws_etf import parse_holdings
         body=json.loads((FIX/'dws-industrials.json').read_text())

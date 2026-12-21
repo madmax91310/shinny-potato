@@ -22,6 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Explicit GICS industry-to-sector relationships for the two sector funds.
 # Unknown classifications remain unknown; do not infer a sector from a company name.
 INDUSTRY_SECTORS = {
+    # MSCI GICS 25504040, from the issuer's Industry column (not the fund name).
+    'Other Specialty Retail': 'Consumer Discretionary',
     **{name:'Utilities' for name in ['Electric Utilities','Gas Utilities','Multi-Utilities','Water Utilities','Independent Power Producers & Energy Traders','Renewable Electricity']},
     **{name: 'Industrials' for name in ['Aerospace & Defense', 'Electrical Components & Equipment',
        'Industrial Machinery & Supplies & Components', 'Construction Machinery & Heavy Transportation Equipment',
@@ -180,7 +182,10 @@ def parse_holdings(body, share, now, url, *, complete=False, non_equity_funds=No
         if asset in ('Equities', 'Depository Receipts', 'Preferred Stock', 'Right', 'Real Estate Investment Trust'):
             if value < 0:
                 reject('Unqualified DWS equity exposure')
-            sector = INDUSTRY_SECTORS.get(p['column_4']['value'], p['column_4']['value'])
+            industry = p['column_4']['value']
+            if not isinstance(industry, str) or not industry.strip() or industry.strip().isdigit():
+                reject('Missing or unsupported DWS industry code')
+            sector = INDUSTRY_SECTORS.get(industry, industry)
             country = p['column_3']['value']
             if country in (None, '', '--', 'Unknown'):
                 country = 'Non classé'
@@ -207,6 +212,9 @@ def parse_holdings(body, share, now, url, *, complete=False, non_equity_funds=No
         countries[country] = countries.get(country, 0) + value
     if not 99 <= total <= 101 or len(holdings) < 10:
         reject('Truncated DWS securities portfolio')
+    if not any(weight > 0 and label not in ('Unassigned', 'Cash and/or Derivatives')
+               for label, weight in sectors.items()):
+        reject('No classified DWS equity industry in securities portfolio')
     digest = hashlib.sha256(json.dumps(body, sort_keys=True, allow_nan=False).encode()).hexdigest()
     result = {}
     for field, groups in [('sectors', sectors), ('countries', countries)]:
