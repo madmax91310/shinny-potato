@@ -7,6 +7,7 @@ Généré depuis les routes, le catalogue et les observations actives. Régéné
 | Outil | Route |
 |---|---|
 | Où va l’argent des ETF ? | /flux-etf |
+| Graphiques | /graphiques |
 | Le patrimoine des personnalités | /patrimoine-personnalites |
 | Idées de publications | /idees-classements |
 | Qui a vraiment gagné ? | /classements-performances |

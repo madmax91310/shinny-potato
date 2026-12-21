@@ -7,6 +7,7 @@ import { TOOLS } from './tools'
 const EtfFlows = lazy(() => import('./pages/etf-flows/App'))
 
 const Home = lazy(() => import('./pages/Home'))
+const Graphiques = lazy(() => import('./pages/graphiques/App'))
 
 // Each tool and its data are fetched only when its route is opened.
 const RankingIdeas = lazy(() => import('./pages/ranking-ideas/App'))
@@ -42,6 +43,7 @@ const FORMAT_COMPONENTS = {
 // Individual publication routes load their own engine and sources.
 // The old /tweet-midi URL remains available for saved links.
 const TOOL_ELEMENTS = {
+  '/graphiques': <Graphiques />,
   '/flux-etf': <EtfFlows />,
   '/idees-classements': <RankingIdeas />,
   '/classements-performances': <PerformanceRankings />,
