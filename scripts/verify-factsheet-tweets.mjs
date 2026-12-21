@@ -122,6 +122,17 @@ assert.equal(companyLogoIdentity(russell, '', ['IE00B56GVS15'])?.id, 'alkermes')
 assert.equal(companyLogoIdentity(russell, alkermes, ['IE00B56GVS15', 'US74006W2070']), null)
 assert.equal(companyLogoIdentity(russell, 'ALKERMES PLC RIGHTS'), null)
 assert.equal(companyLogoIdentity(euro, alkermes), null)
+// Amundi LU1681038672, INDEX_TOP10 on 2026-12-17.
+const protagonist = 'PROTAGONIST THERAPEUTICS INC'
+assert.equal(checkFactsheetLogos([{ ...russell, holdings: [
+  [alkermes, 0.416863], ['TG THERAPEUTICS INC', 0.343738],
+  [protagonist, 0.339004], ['KRYSTAL BIOTECH INC', 0.336311],
+] }]), 4)
+assert.equal(companyLogoIdentity(russell, protagonist)?.id, 'protagonist')
+assert.equal(companyLogoIdentity(russell, '', ['US74366E1029'])?.id, 'protagonist')
+assert.equal(companyLogoIdentity(russell, protagonist, ['US74366E1029', 'IE00B56GVS15']), null)
+assert.equal(companyLogoIdentity(russell, protagonist + ' RIGHTS'), null)
+assert.equal(companyLogoIdentity(euro, protagonist), null)
 const praxis = 'PRAXIS PRECISION MEDICINES I'
 for (const name of [praxis, 'PRAXIS PRECISION MEDICINES INC', 'Praxis Precision Medicines Inc.', 'PRAXIS PRECISION MEDICINES ORD'])
   assert.equal(companyLogoIdentity(russell, name)?.id, 'praxis', name)
