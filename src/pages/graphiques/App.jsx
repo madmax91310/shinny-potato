@@ -197,11 +197,12 @@ export default function Graphiques() {
   const { state } = useLocation()
   const navigate = useNavigate()
   const [query, search] = useState('')
+  const catalog = useRef(null)
   const [group, filter] = useState('')
   const results = cards.filter(
     (c) =>
       (!group || c.category === group) &&
-      matches(query, [c.question, c.x, c.y, ...c.rows].join(' ')),
+      matches(query, [c.id, c.question, c.x, c.y, ...c.rows].join(' ')),
   )
   const index = Math.max(
     0,
@@ -236,30 +237,38 @@ export default function Graphiques() {
           value={query}
           onChange={(e) => search(e.target.value)}
         />
-        <select
-          aria-label="Catégorie"
-          value={group}
-          onChange={(e) => filter(e.target.value)}
-        >
-          <option value="">Toutes ({cards.length})</option>
-          {categories.map((c) => (
-            <option key={c}>{c}</option>
+        <div role="group" aria-label="Catégorie">
+          {['', ...categories].map((c) => (
+            <button
+              key={c}
+              aria-pressed={group === c}
+              onClick={() => filter(c)}
+            >
+              {c || `Toutes (${cards.length})`}
+            </button>
           ))}
-        </select>
+        </div>
       </div>
       {card ? (
         <>
-          <select
-            aria-label="Choisir une fiche"
-            value={card.id}
-            onChange={(e) => go(e.target.value)}
-          >
-            {results.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.id} · {c.question}
-              </option>
-            ))}
-          </select>
+          <details ref={catalog} className="chart-catalog">
+            <summary>Choisir une fiche · {card.id}</summary>
+            <div>
+              {results.map((c) => (
+                <button
+                  key={c.id}
+                  aria-current={c.id === card.id}
+                  onClick={() => {
+                    go(c.id)
+                    catalog.current.open = false
+                    catalog.current.querySelector('summary').focus()
+                  }}
+                >
+                  {c.id} · {c.question}
+                </button>
+              ))}
+            </div>
+          </details>
           <div className="chart-nav">
             <button
               disabled={results.length < 2}

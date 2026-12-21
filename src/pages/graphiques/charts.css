@@ -29,7 +29,7 @@
   color: #1c48b8;
   text-decoration: underline;
 }
-.charts :is(input, select, button, .chart-actions a) {
+.charts :is(input, button, .chart-actions a) {
   min-width: 0;
   max-width: 100%;
   border: 1px solid #d5dce7;
@@ -39,8 +39,7 @@
   min-height: 44px;
   cursor: pointer;
 }
-.charts input,
-.charts select {
+.charts input {
   width: 100%;
   text-overflow: ellipsis;
 }
@@ -49,7 +48,6 @@
   background: none;
   padding: 0;
 }
-.chart-filters,
 .chart-actions,
 .chart-nav,
 .chart-status {
@@ -58,9 +56,6 @@
   gap: 8px;
   margin: 9px 0;
   justify-content: space-between;
-}
-.chart-filters select {
-  width: 45%;
 }
 .chart-nav button:last-child {
   margin-left: auto;
@@ -166,10 +161,26 @@
   top: 0;
   background: #eff4fa;
 }
-.charts .chart-filters {
-  display: grid;
-  grid-template-columns: 1fr minmax(124px, 40%);
+.chart-filters div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
 }
-.charts .chart-filters select {
+.chart-filters button {
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.chart-catalog div {
+  max-height: 45vh;
+  overflow: auto;
+}
+.chart-catalog button {
   width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.charts button:is([aria-pressed='true'], [aria-current='true']) {
+  background: #172e50;
+  color: white;
 }

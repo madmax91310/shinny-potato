@@ -79,7 +79,7 @@ export function layout(rows, measure, size) {
   for (const p of points) {
     const name = p.row[4] || p.row[0]
     const lines = ['']
-    for (const word of name.split(/ +/)) {
+    for (const word of name.split(/ +(?!(?:\d{3}\b|€))/)) {
       const phrase = (lines.at(-1) + ' ' + word).trim()
       if (lines.at(-1) && measure(phrase) > size * 8) lines.push(word)
       else lines[lines.length - 1] = phrase
