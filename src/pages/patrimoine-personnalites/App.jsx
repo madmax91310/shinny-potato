@@ -10,15 +10,7 @@ import {ecb} from './stories.js'
 import {render} from './image'
 import './style.css'
 
-const storage='patrimoine-personnalites:v1'
-function read(){
-  try {
-    const saved=JSON.parse(localStorage.getItem(storage))
-    if(Array.isArray(saved)) return saved.filter(k=>typeof k==='string')
-  }catch { /* Navigation privée */ }
-  return []
-}
-
+import { storage, read } from './rotation.js'
 function Select({label,values,value,onChange,all}){
   return <div className="pp-field">{label}<ChoicePicker aria-label={label} value={value} onChange={e=>onChange(e.target.value)}>
     {all && <option value="">{all}</option>}

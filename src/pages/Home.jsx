@@ -70,6 +70,7 @@ function Calendar({ saved, remember }) {
 
   return <div className="home-calendar">
     <div className="home-week">
+      <Link className="home-daily" to={"/ma-journee?date=" + days[dayIndex].date.toISOString().slice(0,10)}>Ma journée →</Link>
       <h2 aria-live="polite"><strong>Semaine {cycle}</strong> {range.formatRange(days[0].date, days[6].date).replace(/\s*–\s*/, ' au ')}</h2>
       <div>
         <button type="button" aria-label="Semaine précédente" onClick={() => choose(selected - 7)}>←</button>

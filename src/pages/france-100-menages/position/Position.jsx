@@ -5,20 +5,7 @@ import { calculate, examples, indicators, select } from './model.js'
 import { poster } from './poster.js'
 import './position.css'
 
-const historyKey = 'el.position.examples.v1'
-function read() {
-  try {
-    const list = JSON.parse(localStorage.getItem(historyKey))
-    if (Array.isArray(list)) return list.filter((x) => typeof x === 'string')
-  } catch {
-    /* Navigation privée */
-  }
-  return []
-}
-function key(name) {
-  const x = examples[name]
-  return [name, x.id, x.group, x.amount, select(x.id).period].join('|')
-}
+import { historyKey, read, key, orderedExamples } from './rotation.js'
 export default function Position() {
   const [form, set] = useState({ id: 'salary', amount: '' })
   const [recent, remember] = useState(read)
@@ -53,7 +40,7 @@ export default function Position() {
     }
     change({ ...examples[name], example: name })
   }
-  const next = available.sort((a, b) => recent.indexOf(key(a)) - recent.indexOf(key(b)))[0]
+  const next = orderedExamples(recent)[0]
   function field(name, title) {
     return (
       <label>

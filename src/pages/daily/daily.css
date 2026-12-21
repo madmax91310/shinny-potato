@@ -1,0 +1,133 @@
+.daily {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  color: #172e50;
+  font: 16px/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+.daily h1 {
+  font:
+    bold 42px/1.15 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 20px 0;
+}
+.daily h2 {
+  font:
+    bold 24px/1.25 Georgia,
+    serif;
+  flex: 1 1 235px;
+  margin: 0;
+}
+.daily article {
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid #dcded8;
+  border-radius: 18px;
+  background: #fffefa;
+  margin: 18px 0;
+}
+.daily p {
+  margin: 12px 0;
+}
+.daily small {
+  color: #465d74;
+}
+.daily-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.daily-row strong,
+.daily a {
+  color: #204dc3;
+  font-weight: 650;
+}
+.daily-row span {
+  border-radius: 8px;
+  background: #e6eefb;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.daily :is(button, input, textarea, select) {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid #c0cbd9;
+  background: white;
+  color: #172e50;
+}
+.daily :is(button, a) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+.daily a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.daily :is(.primary, button[aria-pressed='true']) {
+  background: #204dc3;
+  border-color: #204dc3;
+  color: white;
+}
+.daily button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.daily textarea {
+  width: 100%;
+  resize: vertical;
+  margin-top: 12px;
+}
+.daily label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.daily-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.daily figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 14px 0 0;
+}
+.daily img {
+  width: auto;
+  max-height: 420px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.daily [role='alert'] {
+  color: #962510;
+}
+.daily :focus-visible {
+  outline: 3px solid #2086cb;
+  outline-offset: 2px;
+}
+@media (max-width: 500px) {
+  .daily h2 {
+    flex-basis: 100%;
+  }
+  .daily article h2 {
+    order: 1;
+  }
+  .daily article strong {
+    margin-right: auto;
+  }
+  .daily button {
+    padding: 9px;
+    font-size: 14px;
+  }
+}

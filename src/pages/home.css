@@ -108,3 +108,5 @@
 @media(min-width:1200px){
   .home-days button {flex-wrap:wrap}
 }
+.library-screen .home-daily {display:inline-flex;align-items:center;padding:0 18px;font-weight:700;border-radius:12px;background:#204dc3;color:white}
+.library-screen .home-daily:hover {background:#143ea8;color:white}
