@@ -79,27 +79,40 @@ export function derive(state) {
 
 const month = ym => MONTHS_FULL[Number(ym.slice(5)) - 1] + ' ' + ym.slice(0, 4)
 
+export const silverFuturesNote = 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
+
 export function publicationNote(asset, id, withLivret = false) {
   const native = ASSETS[id] ?? asset
   const credit = native.sourceCredit
   const method = asset.historyConvention === 'index-gross' ? 'Indice avec dividendes bruts réinvestis, hors frais et fiscalité.'
     : asset.historyConvention === 'index-net' || native.methodNote?.includes('dividendes nets réinvestis') ? 'Indice avec dividendes nets réinvestis, hors frais et fiscalité.'
     : id === 'bitcoin' ? 'Bitcoin au comptant, clôtures mensuelles UTC, hors frais et fiscalité.'
-    : id === 'silver' ? 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
+    : id === 'silver' ? silverFuturesNote
     : monthlyHistoryMethod(native) || (native.methodNote && asset.methodNote?.split(' · conversion')[0]) || native.returnNote || 'Hors frais et fiscalité.'
   return [
     `Simulation en ${currencyWord(asset.currency)}.`,
     asset.historyConvention === 'monthly-average' && 'Calcul sur les moyennes mensuelles de prix.',
     method,
-    asset.fxConverted && 'Change BCE, sans couverture.',
+    asset.fxConverted && (native.currency === 'TWD' ? 'Change H.10 et BCE, sans couverture.' : 'Change BCE, sans couverture.'),
     'Capital non garanti.',
     withLivret && 'Livret A indicatif, intérêts courus inclus.',
     credit && credit !== 'BCE' && (credit.startsWith('Source') ? credit : 'Source : ' + credit),
   ].filter(Boolean).join(' ')
 }
 
+// Les métadonnées sont disponibles avant le chargement des historiques.
+export function publicationLabel(asset) {
+  const ambiguous = asset.isin && Object.values(ASSETS).some(other =>
+    other.label === asset.label && other.isin && other.isin !== asset.isin)
+  return ambiguous ? `${asset.label} (${asset.isin})` : asset.label
+}
+
 export function subject(asset) {
-  return asset.label.replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
+  return publicationLabel(asset)
+    .replace(/^(?=CAC 40$|S&P 500$|MSCI |FTSE All-World |Russell 2000$|Nasdaq-100$)/, 'le ')
+    .replace(/^Indice /, 'le ').replace(/^Bitcoin$/, 'le bitcoin')
+    .replace(/^ETF /, 'l’ETF ').replace(/^Monétaire euro /, 'le fonds monétaire en euros ')
+    .replace(/^Argent \(/, 'l’argent (')
     .replace(/^Or \(once, moyenne mensuelle\)$/, 'l’or')
 }
 
@@ -111,6 +124,38 @@ export function difference(a, b, currency) {
   return (approximate ? 'environ ' : '') + fmtEUR(Math.abs(raw), currency)
 }
 
+// Keep the existing tolerance for floating-point noise before formatting money.
+export function investmentBalance(result, currency) {
+  const { finalValue, totalInvested } = result ?? {}
+  if (![finalValue, totalInvested].every(Number.isFinite)) {
+    return { sign: null, label: 'Bilan indisponible' }
+  }
+  const gap = finalValue - totalInvested
+  const magnitude = Math.abs(gap)
+  if (magnitude <= Number.EPSILON * Math.max(finalValue, totalInvested) * 4) {
+    return { sign: 0, label: 'Ni gain ni perte' }
+  }
+  const sign = Math.sign(gap)
+  const small = magnitude < 1
+  const prefix = small
+    ? sign < 0 ? 'Perte inférieure à ' : 'Gain inférieur à '
+    : sign < 0 ? 'Perte de ' : 'Gain de '
+  return { sign, small, label: prefix + fmtEUR(small ? 1 : magnitude, currency) }
+}
+
+export function investmentVariation(rate, sign = Math.sign(rate)) {
+  if (sign === null || !Number.isFinite(rate)) return 'Variation indisponible'
+  if (!sign) return '0,0 %'
+  if (Math.abs(rate) < 0.05) return (sign < 0 ? 'Baisse' : 'Hausse') + ' < 0,1 %'
+  return fmtPct(rate)
+}
+
+export function balanceText(result, currency) {
+  const { sign, small, label } = investmentBalance(result, currency)
+  if (!sign || small) return label
+  return difference(result.finalValue, result.totalInvested, currency) + (sign > 0 ? ' de gain' : ' de perte')
+}
+
 export function buildTweetText(state, d) {
   const { result: r, startYm, endYm, livretA, isCustom } = d
   const asset = isCustom ? null : d.asset ?? ASSETS[state.assetId]
@@ -119,7 +164,7 @@ export function buildTweetText(state, d) {
   const amount = money(d.amount), total = money(r.totalInvested), final = money(r.finalValue)
   const start = month(startYm), end = month(endYm)
   const since = (/^[ao]/.test(start) ? 'd’' : 'de ') + start
-  if (isCustom) return `Avec les deux prix saisis, vos ${total} seraient devenus ${final}.\n\n${state.customLabel || 'Placement personnalisé'} · ${start} → ${end}\n\nSimulation sans historique de marché, hors frais et fiscalité.`
+  if (isCustom) return `Avec les deux prix saisis, un versement unique de ${total} en ${start} aurait valu ${final} en ${end}.\n\n${state.customLabel || 'Placement personnalisé'} · ${balanceText(r, currency)}\n\nSimulation en euros, sans historique de marché, hors frais et fiscalité. Capital non garanti.`
 
   const gain = r.finalValue - r.totalInvested
   const monthly = d.effectiveMode === 'dca'
@@ -138,22 +183,26 @@ export function buildTweetText(state, d) {
       v < r.invested[i] * 0.95 && money(v) !== money(r.invested[i]) &&
       (low < 0 || v / r.invested[i] < series[low] / r.invested[low]) ? i : low, -1) : -1
   const deposit = `Un seul versement de ${amount} ${average ? 'au cours moyen' : 'à la clôture'} ${since}.`
-  const payments = !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
+  const payments = count === 1 && startYm === endYm
+    ? `Avec ${amount} par mois, cela fait 1 versement${average ? ' au cours moyen du mois' : ' en fin de mois'} en ${start}.`
+    : !count && !average ? `Versements mensuels en fin de mois, ${since} à ${end}, soit ${total}.`
     : `${amount} par mois ${since} à ${end}, soit ${count} versement${count > 1 ? 's' : ''}${average ? '' : ' en fin de mois'} pour un total de ${total}.`
-  const loss = gain < 0 && final !== total
+  const { sign, small } = investmentBalance(r, currency)
+  const loss = sign < 0 && !small
+  const balance = balanceText(r, currency)
   const gap = difference(r.finalValue, r.totalInvested, currency)
   const endLabel = (average ? 'En ' : 'Fin ') + end
   const when = (average ? 'en ' : 'fin ') + end
   const bitcoin = state.assetId === 'bitcoin'
   if (state.overridePriceRaw) {
-    lines.push(`Au prix final saisi, votre capital sur ${name} serait de ${final} en ${end}.`, monthly ? payments : deposit)
+    lines.push(`Au prix final saisi pour ${name}, votre placement vaudrait ${final}.`, monthly ? payments : deposit + ' Valorisation en ' + end + '.')
   } else if (monthly) {
     const savings = livretA && money(livretA.finalValue)
     if (early >= 0) {
       const next = month(r.months[early + 1])
-      lines.push(`${state.assetId === 'msciWorld' ? '🌍 ' : ''}Fin ${month(r.months[early])}, vous aviez versé ${money(r.invested[early])} sur ${name}. Il vous restait ${money(series[early])}.`,
+      lines.push(`${state.assetId === 'msciWorld' ? '🌍 ' : ''}Fin ${month(r.months[early])}, après ${money(r.invested[early])} de versements sur ${name}, votre placement aurait valu ${money(series[early])}.`,
         `En ${next}, vous auriez remis ${amount} ?`,
-        `En continuant à verser ${amount} par mois jusqu’à fin ${end}, vous auriez placé ${total} au total depuis ${start}.`)
+        `Avec ${amount} par mois ${since} à ${end}, vous auriez versé ${total}.`)
     } else if (savings && final !== savings) {
       const ahead = r.finalValue > livretA.finalValue
       lines.push(`${endLabel}, vous auriez eu ${difference(r.finalValue, livretA.finalValue, currency)} de ${ahead ? 'plus' : 'moins'} sur ${name} que sur le Livret A.`, payments)
@@ -161,33 +210,41 @@ export function buildTweetText(state, d) {
       lines.push(`${endLabel}, vous auriez eu ${final} sur ${name}${final === total ? ', soit votre mise à l’unité près' : ''}.`, payments)
     }
     if (livretA) {
-      lines.push(`${loss ? '📉' : '📈'} ${label} → ${final}\n🏦 Livret A → ${savings}`)
+      const trend = sign === 0 ? '⚖️' : gain < 0 ? '📉' : '📈'
+      lines.push(`${trend} ${label} → ${final}\n🏦 Livret A → ${savings}`)
       if (early >= 0 && final !== savings) {
         const winner = r.finalValue > livretA.finalValue ? name : 'le Livret A'
         lines.push(`Soit ${difference(r.finalValue, livretA.finalValue, currency)} de plus sur ${winner} pour les mêmes versements.`)
       } else if (final === savings) lines.push('Les deux montants se rejoignent à l’unité près.')
     } else if (early >= 0) lines.push(`${endLabel}, votre capital aurait atteint ${final}.`)
-    else if (!loss && final !== total) lines.push(`Une fois vos versements déduits, il reste ${gap} de gain.`)
   } else {
     const placement = bitcoin ? 'en bitcoin' : 'sur ' + name
     const purchase = average ? 'au cours moyen ' + since : 'fin ' + start
     if (loss) {
       const duration = ymIndex(endYm) - ymIndex(startYm)
-      lines.push(`Sur votre mise de ${amount} ${placement} ${purchase}, il vous serait resté ${final} ${when}.`,
-        `En ${duration} mois, vous auriez perdu ${gap}.`)
-      if (bitcoin && duration > 0) lines.push('Avec une mise dix fois plus élevée, auriez-vous réagi de la même façon ?')
+      lines.push(`Si vous aviez placé ${amount} ${placement} ${purchase}, il vous serait resté ${final} ${when}.`,
+        `Sur ${duration} mois, vous auriez perdu ${gap}.`)
     } else if (final === total) {
-      lines.push(`${endLabel}, vous auriez retrouvé votre mise de ${total} sur ${name}, à l’unité près.${count === 1 ? ' L’achat et la valorisation tombent le même mois.' : ''}`)
+      lines.push(`${endLabel}, vous auriez eu l’équivalent de votre mise de ${total} sur ${name}, à l’unité près.${count === 1 ? ' L’achat et la valorisation tombent le même mois.' : ''}`)
     } else {
       lines.push(bitcoin ? `₿ Si vous aviez acheté pour ${amount} de bitcoin ${purchase}, vous auriez eu ${final} ${when}.`
         : `Votre placement de ${amount} sur ${name} ${purchase} aurait valu ${final} ${when}.`)
       if (peak > 0 && series[peak] > r.finalValue * 1.1 && money(series[peak]) !== final) {
-        lines.push(`En ${month(r.months[peak])}, votre placement valait ${money(series[peak])}. C’est ${difference(series[peak], r.finalValue, currency)} de plus qu’à la fin de la simulation.`)
+        lines.push(`En ${month(r.months[peak])}, votre placement aurait valu ${money(series[peak])}. C’est ${difference(series[peak], r.finalValue, currency)} de plus qu’à la fin de la simulation.`)
         if (bitcoin) lines.push('À quel moment auriez-vous envisagé de vendre une partie de vos bitcoins ?')
-      } else lines.push(`Soit ${gap} de gain sur votre mise.`)
+      }
     }
   }
-  if (loss && (monthly || state.overridePriceRaw)) {
+  if (monthly || state.overridePriceRaw || !loss) {
+    if (!sign || small) {
+      lines.push(balance + '.')
+    } else {
+      const prefix = state.overridePriceRaw ? 'Bilan au prix saisi ·' : monthly ? 'Une fois les versements déduits, vous auriez eu' : 'Cela représente'
+      const position = lines.at(-1)?.endsWith('?') ? lines.length - 1 : lines.length
+      lines.splice(position, 0, prefix + ' ' + balance + '.')
+    }
+  }
+  if (sign < 0 && (monthly || state.overridePriceRaw)) {
     const rate = Math.abs(pct(r.finalValue, r.totalInvested))
     const percent = rate < 0.05 ? 'moins de 0,1 %' : fmtPct(rate).slice(1)
     lines.push(`La perte représente ${percent} ${monthly ? 'des versements cumulés' : 'de votre mise'}.`)

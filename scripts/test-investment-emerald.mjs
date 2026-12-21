@@ -80,10 +80,20 @@ try {
       const currency = d.currency ?? (d.isCustom ? 'EUR' : ASSETS[state.assetId].currency)
       if (canvas.width !== 1080 || canvas.height !== 1350) throw new Error('Export must follow the approved portrait poster')
       if (JSON.stringify(d) !== before) throw new Error('Changed calculation')
-      if (!labels.includes(fmtEUR(d.result.finalValue, currency)) || !labels.some(l => l.includes(d.livretA && d.effectiveMode === 'dca' ? fmtEUR(d.livretA.finalValue, currency) : fmtPct(pct(d.result.finalValue, d.result.totalInvested))))) throw new Error('Wrong capital or return')
+      const { finalValue, totalInvested } = d.result
+      const delta = finalValue - totalInvested
+      const zero = Math.abs(delta) <= 4 * Number.EPSILON * Math.max(finalValue, totalInvested)
+      const rate = pct(finalValue, totalInvested)
+      const variation = zero ? '0,0 %' : Math.abs(rate) >= 0.05 ? fmtPct(rate)
+        : delta < 0 ? 'Baisse < 0,1 %' : 'Hausse < 0,1 %'
+      const stat = d.livretA && d.effectiveMode === 'dca' ? 'Livret A ' + fmtEUR(d.livretA.finalValue, currency) : variation
+      if (!labels.includes(fmtEUR(finalValue, currency)) || !labels.includes('Versé ' + fmtEUR(totalInvested, currency) + '    ·    ' + stat)) throw new Error('Wrong capital or return')
       if (labels.filter(label => label === 'Épargnant Libre').length !== 1) throw new Error('Signature must appear once')
       if (!labels.some(l => l.includes('Versé ' + fmtEUR(d.result.totalInvested, currency)))) throw new Error('Lost investment amount')
-      if (!labels.some(l => l.includes((d.result.finalValue < d.result.totalInvested - .005 ? 'Perte de ' : 'Gain de ') + fmtEUR(Math.abs(d.result.finalValue - d.result.totalInvested), currency)))) throw new Error('Lost result labels')
+      const outcome = zero ? 'Ni gain ni perte'
+        : Math.abs(delta) < 1 ? (delta < 0 ? 'Perte inférieure à ' : 'Gain inférieur à ') + fmtEUR(1, currency)
+        : (delta < 0 ? 'Perte de ' : 'Gain de ') + fmtEUR(Math.abs(delta), currency)
+      if (!labels.some(l => l.endsWith(' ·   ' + outcome))) throw new Error('Lost result labels')
       if (labels.some(label => /moyenne mensuelle|TOTAL VERSÉ|MENSUEL|Pas un conseil financier|Source\s*:|https?:|@Epargnantlibre/.test(label))) throw new Error('Technical footer or annotation reintroduced')
       const pixel = canvas.getContext('2d').getImageData(0, 1000, 1, 1).data
       if (pixel[0] > 50 || pixel[1] > 50 || pixel[2] > 50) throw new Error('Expected the selected obsidian background')
@@ -91,6 +101,10 @@ try {
       return d
     }
     try {
+      for (const price of [999, 1000, 1001]) {
+        await check('custom-' + price, { assetId: 'custom', mode: 'lump', amountRaw: '1', startYear: 2022,
+          startMonth: 1, customStart: '1000', customEnd: String(price), currency: 'EUR' }, true)
+      }
       // Exact scenario of the approved reference, with actual calculator values.
       const goldReference = { ...stateFor('or', 'dca'), amountRaw: '500', startYear: 2018, startMonth: 1 }
       await check('gold-reference-2018', goldReference, true)

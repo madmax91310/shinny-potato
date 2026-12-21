@@ -30,7 +30,7 @@ for(const etf of ETFS) {
     assert(copy.hook.includes(publishedFee), etf.id)
   }
   const annual = getAnnualPerformance(copy)
-  const section = annual && formatTweetPerformance(annual, { annualOnly: true })
+  const section = annual && formatTweetPerformance(annual, { annualOnly: true, noIncome: copy.distribution === 'Aucun revenu distribué' })
   if (section) assert(text.includes(section), etf.id)
   else assert.doesNotMatch(text, /Performances annuelles|^[🟢🔴] \d{4}\s*:/mu, etf.id)
   assert.doesNotMatch(text, /^Indice suivi :|Le fonds utilise un swap : il échange|Capitalisation et\/ou distribution/m, etf.id)

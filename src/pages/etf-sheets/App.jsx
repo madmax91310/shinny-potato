@@ -270,7 +270,7 @@ function EtfWorkspace({ search }) {
         subtitle={`Bibliothèque de ${ETFS.length} supports`}
       />
 
-      <ToolWorkspace key={day} validUntil={Date.parse(day)+86400000-1} renderImage={render} imageDisabled={blocked} imageFilename={currentId+'-fiche-etf.png'} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
+      <ToolWorkspace className="es-layout" key={day} validUntil={Date.parse(day)+86400000-1} renderImage={render} imageDisabled={blocked} imageFilename={currentId+'-fiche-etf.png'} imageAlt={`Fiche ETF ${currentEtf.name}`} actions={<>
         <PublicationChecks checks={sheetChecks(currentEtf, listing, model, new Date(day))} />
         <Button type="button" variant="secondary" disabled={blocked} onClick={copyCurrent}>{copied ? '✅ Copié !' : '📋 Copier le texte'}</Button>
         <Button type="button" onClick={() => generateSummaryImage(true)} disabled={blocked || imageBusy}>{imageBusy ? 'Création de l’image…' : 'Télécharger l’image'}</Button>

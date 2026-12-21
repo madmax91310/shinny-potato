@@ -23,7 +23,7 @@ import {
   getAssetMinDate, SPARSE_MONTHLY_DATA_IDS, INCONSISTENT_MONTHLY_DATA_IDS,
   REDUCED_CONFIDENCE_LAST_POINT, LATEST_YM,
 } from '../../data/calculator-history.js'
-import { derive, fmtEUR, fmtPct, pct, buildTweetText, ymIndex, sparseAssetSeries, applyPriceOverride, currencySymbol } from './lib'
+import { derive, investmentBalance, fmtEUR, investmentVariation, pct, buildTweetText, ymIndex, sparseAssetSeries, applyPriceOverride, currencySymbol } from './lib'
 import Sparkline from './Sparkline'
 import VideoExport from './VideoExport.jsx'
 const renderInvestmentImage = async (...args) => (await import('./imageExport.js')).renderInvestmentImage(...args)
@@ -55,12 +55,12 @@ function validSavedSettings(value) {
     && ['crisisId', 'amountRaw', 'customLabel', 'customStart', 'customEnd', 'overridePriceRaw'].every(key => typeof value[key] === 'string' && value[key].length <= 100)
 }
 
-function CompareItem({ label, value, deltaVal, currency, highlight }) {
+function CompareItem({ label, value, deltaVal, currency, highlight, sign }) {
   return (
     <div className={`ic-compare-item${highlight ? ' highlight' : ''}`}>
       <p className="ic-compare-label">{label}</p>
       <p className="ic-compare-value">{fmtEUR(value, currency)}</p>
-      <p className={`ic-compare-delta ${deltaVal >= 0 ? 'pos' : 'neg'}`}>{fmtPct(deltaVal)}</p>
+      <p className={`ic-compare-delta ${deltaVal >= 0 ? 'pos' : 'neg'}`}>{investmentVariation(deltaVal, sign)}</p>
     </div>
   )
 }
@@ -94,7 +94,7 @@ function ResultCard({ state, d, copied, onCopy }) {
   // utilisateur du 22/09/2026, plutôt qu'une conversion EUR/USD historique — cf. commentaire sur
   // ic-compare-note plus bas pour Livret A/Inflation, qui restent des produits en euros).
   const currency = d.isCustom ? 'EUR' : asset.currency
-  const gainAbs = d.result.finalValue - d.result.totalInvested
+  const balance = investmentBalance(d.result, currency)
   const gainPct = pct(d.result.finalValue, d.result.totalInvested)
   const livretPct = d.livretA ? pct(d.livretA.finalValue, d.livretA.totalInvested) : null
   const inflPct = d.inflation ? pct(d.inflation.finalValue, d.inflation.totalInvested) : null
@@ -150,10 +150,9 @@ function ResultCard({ state, d, copied, onCopy }) {
         </p>
         <p className="ic-hero-number">{fmtEUR(d.result.finalValue, currency)}</p>
         <div className="ic-hero-sub">
-          <span className={`ic-delta-pill ${gainPct >= 0 ? 'pos' : 'neg'}`}>{fmtPct(gainPct)} sur les versements</span>
+          <span className={`ic-delta-pill ${gainPct >= 0 ? 'pos' : 'neg'}`}>{investmentVariation(gainPct, balance.sign)} sur les versements</span>
           <span className="ic-gain-abs">
-            {gainAbs < 0 ? 'Perte : ' : 'Gain : '}
-            {fmtEUR(Math.abs(gainAbs), currency)} · {fmtEUR(d.result.totalInvested, currency)} investis
+            {balance.label} · {fmtEUR(d.result.totalInvested, currency)} {d.result.totalInvested > 1 ? 'investis' : 'investi'}
           </span>
         </div>
       </div>
@@ -174,7 +173,7 @@ function ResultCard({ state, d, copied, onCopy }) {
       </div>}
 
       <div className="ic-compare">
-        <CompareItem label={assetLabel} value={d.result.finalValue} deltaVal={gainPct} currency={currency} highlight />
+        <CompareItem label={assetLabel} value={d.result.finalValue} deltaVal={gainPct} sign={balance.sign} currency={currency} highlight />
         {currency === 'EUR' ? (
           <>
             {d.livretA && <CompareItem label="Livret A (indicatif)" value={d.livretA.finalValue} deltaVal={livretPct} currency="EUR" />}
@@ -374,7 +373,7 @@ function InvestmentEditor({state,setState}){
         subtitle={`Simulateur d'éducation financière — données arrêtées au plus tard en ${MONTHS_FULL[Number(LATEST_YM.split('-')[1]) - 1]} ${LATEST_YM.split('-')[0]}.`}
       />
 
-      <ToolWorkspace className="ic-layout" renderImage={() => crisisMode ? renderCrisisImage(crisisComparison) : renderInvestmentImage(state, d)} imageDisabled={resultBlocked || (crisisMode && !crisisComparison.available)} imageAlt="Graphique du placement">
+      <ToolWorkspace className="ic-layout" renderImage={() => crisisMode ? renderCrisisImage(crisisComparison) : renderInvestmentImage(state, d)} imageDisabled={resultBlocked || (crisisMode && !crisisComparison.available)} imageAlt={crisisMode || resultBlocked ? 'Graphique du placement' : 'Graphique du placement · ' + investmentBalance(d.result, d.currency).label}>
         <div className="ic-panel tool-settings"><Button variant="secondary" onClick={() => setState(INITIAL_STATE)}>Réinitialiser les réglages</Button>
           <div>
             <p className="ic-eyebrow">Scénario</p>

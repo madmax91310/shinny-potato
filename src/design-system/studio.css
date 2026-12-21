@@ -100,3 +100,14 @@
   overflow: auto;
   line-height: 1.45;
 }
+
+/* Sur petit écran, laisser défiler tout le visuel avant les actions. */
+@media (max-width: 900px) {
+  .workspace.workspace--tool .workspace-tool-view[data-view="preview"] > :is(.es-layout, .ic-layout) + .workspace-actions {
+    position: static;
+    margin-top: 12px;
+    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    overflow: visible;
+  }
+}

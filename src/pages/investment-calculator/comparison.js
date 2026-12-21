@@ -1,6 +1,6 @@
 import { investmentHistory } from './currency.js'
 import { ASSETS, MONTHS_FULL } from '../../data/calculator-history.js'
-import { fmtEUR, fmtPct, pct, monthsBetween, difference } from './lib.js'
+import { fmtEUR, fmtPct, pct, monthsBetween, difference, publicationLabel, investmentBalance, silverFuturesNote } from './lib.js'
 import { computeComparativeSeries } from './videoExport.js'
 import { monthlyHistoryMethod } from '../../lib/performance-conventions.js'
 
@@ -28,19 +28,28 @@ const dateLabel = ym => `${MONTHS_FULL[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4
 export function buildComparisonTweet(comparison) {
   const { sides, startYm, endYm } = comparison
   const [a, b] = sides
+  const sameName = a.asset.label === b.asset.label
+  const sameSupport = sameName && a.asset.isin === b.asset.isin &&
+    (a.asset.originalCurrency ?? a.asset.currency) === (b.asset.originalCurrency ?? b.asset.currency)
+  const label = asset => sameName && !sameSupport && asset.isin
+    ? `${asset.label} (${asset.isin})`
+    : publicationLabel(asset)
   const currency = a.asset.currency
   const aligned = currency === b.asset.currency
   const total = fmtEUR(a.result.totalInvested, currency)
   const same = fmtEUR(a.result.finalValue, currency) === fmtEUR(b.result.finalValue, currency)
   const delta = a.result.finalValue - b.result.finalValue
   const winner = delta > 0 ? a : b
-  const winnerName = a.asset.label === b.asset.label
+  const winnerName = sameSupport
     ? (winner.mode === 'dca' ? 'mensuel' : 'en une fois')
-    : winner.asset.label
-  const intro = !aligned ? `${a.asset.label} en ${currency} et ${b.asset.label} en ${b.asset.currency}. Attention aux devises avant de comparer vos deux soldes.`
-    : same ? `Pour ${total} versés, les deux placements terminent au même montant arrondi.`
-    : `${difference(a.result.finalValue, b.result.finalValue, currency)} de plus pour le placement ${delta > 0 ? 'A' : 'B'} (${winnerName}), avec le même budget de ${total}.`
-  const lines = [intro, '', `📅 ${dateLabel(startYm)} → ${dateLabel(endYm)}`, '']
+    : label(winner.asset)
+  const intro = !aligned ? `${a.asset.label} en ${currency} et ${b.asset.label} en ${b.asset.currency}. Que représentent ces deux montants dans une même devise ?`
+    : same ? `Avec ${total} versés de chaque côté, vous auriez obtenu le même montant arrondi.`
+    : `Avec le même budget de ${total}, vous auriez eu ${difference(a.result.finalValue, b.result.finalValue, currency)} de plus pour le placement ${delta > 0 ? 'A' : 'B'} · ${winnerName}.`
+  const question = sameSupport && a.mode !== b.mode
+    ? `${publicationLabel(a.asset)} · À budget égal, quel écart entre un versement unique et des achats mensuels ?`
+    : ''
+  const lines = [...(question ? [question, ''] : []), intro, '', `📅 ${dateLabel(startYm)} → ${dateLabel(endYm)}`, '']
   const notes = new Set()
   sides.forEach(({ asset, mode, amount, result, override }, i) => {
     const gain = result.finalValue - result.totalInvested
@@ -48,27 +57,36 @@ export function buildComparisonTweet(comparison) {
     const money = n => fmtEUR(n, asset.currency)
     const n = result.months.length
     const rounded = money(Math.round(amount) * n) !== money(result.totalInvested)
+    const { sign, small, label: balance } = investmentBalance(result, asset.currency)
+    const gap = difference(result.finalValue, result.totalInvested, asset.currency)
+    const outcome = small ? balance
+      : (gain < 0 ? 'Perte' : 'Gain') + (gap.startsWith('environ ') ? ' d’' : ' de ') + gap
     const rate = pct(result.finalValue, result.totalInvested)
     const percent = Math.abs(rate) < 0.05 ? 'moins de 0,1 %' : fmtPct(rate)
     lines.push(
-      `${i === 0 ? '🅰️' : '🅱️'} ${asset.label}`,
-      monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} · ${rounded ? 'environ ' : ''}${money(amount)} par mois · total de ${money(result.totalInvested)}` : `Mise de ${money(amount)} au départ, sans versement supplémentaire`,
+      `${i === 0 ? '🅰️' : '🅱️'} ${label(asset)}`,
+      monthly && money(amount) === money(0)
+        ? `${n} versements mensuels de moins de ${money(1)} · total de ${money(result.totalInvested)}`
+        : monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} · ${rounded ? 'environ ' : ''}${money(amount)} par mois · total de ${money(result.totalInvested)}` : `Un seul versement de ${money(amount)} au départ`,
       `💰 Capital final : ${money(result.finalValue)}`,
-      money(result.finalValue) === money(result.totalInvested) ? 'Vous retrouvez votre mise à l’unité près.'
-        : `${gain < 0 ? '📉 Perte' : '📈 Gain'} de ${difference(result.finalValue, result.totalInvested, asset.currency)} (${percent}${monthly ? ' des sommes versées' : ''})`,
+      !sign ? balance + '.'
+        : `${gain < 0 ? '📉' : '📈'} ${outcome} (${percent}${monthly ? ' des sommes versées' : ''})`,
     )
     if (override) lines.push('Valorisation au prix final saisi manuellement.')
     lines.push('')
-    const method = [asset.methodNote, monthlyHistoryMethod(asset), asset.returnNote].filter(Boolean)
+    const redundant = asset.returnNote === 'Indice de prix : dividendes non réinvestis.' &&
+      asset.methodNote?.includes('dividendes non réinvestis')
+    const method = [asset.methodNote, monthlyHistoryMethod(asset), !redundant && asset.returnNote].filter(Boolean)
       .map(note => note.replace(/^conversion /, 'Conversion ').replace(/\. · conversion /, '. Conversion '))
-    if (asset.historyConvention === 'spot-close') method.unshift('Au comptant, clôtures mensuelles UTC.')
-    if (asset.historyConvention === 'monthly-average') method.unshift('Prix moyens mensuels.')
-    const detail = method.join(' ')
+    if (asset.historyConvention === 'futures-price') method.unshift(silverFuturesNote)
+    if (asset.historyConvention === 'spot-close') method.unshift('Au comptant, clôtures mensuelles UTC. Hors frais et fiscalité.')
+    if (asset.historyConvention === 'monthly-average') method.unshift('Prix moyens mensuels. Hors frais et fiscalité.')
+    const detail = method.map(note => /[.!?]$/.test(note) ? note : note + '.').join(' ')
     if (detail) notes.add(detail.startsWith(asset.label) ? detail : `${asset.label} · ${detail}`)
   })
   if (!aligned) lines.push('Sans conversion de change, ces montants ne sont pas directement comparables.', '')
   lines.push(...notes)
-  for (const credit of new Set(sides.map(side => side.asset.sourceCredit).filter(Boolean))) lines.push('', 'Source : ' + credit)
+  for (const credit of new Set(sides.map(side => side.asset.sourceCredit).filter(Boolean))) lines.push('', credit.startsWith('Source') ? credit : 'Source : ' + credit)
   lines.push('', 'Simulation historique, capital non garanti.')
   return lines.join('\n')
 }

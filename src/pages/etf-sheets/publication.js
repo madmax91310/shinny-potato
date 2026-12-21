@@ -38,29 +38,29 @@ export function ranking(h, structure, now, sourced) {
 function story(item,rank,d,now,years,currency) {
   if (item.lens==='allocation' && currency==='EUR') {
     const loss=years.reduce((worst,x)=>!worst || x.value<worst.value ? x : worst,null)
-    if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, tu aurais terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nComment cette part a-t-elle pu perdre ${pct(-loss.value)} alors que Vanguard vise environ 80 % d’obligations ?`
+    if (loss?.value<0) return `📉 Avec 10 000 € investis début ${loss.label}, vous auriez terminé l’année avec environ ${number(Math.round(10000*(1+loss.value/100)))} €, sans autre versement ni retrait.\n\nCette année-là, la part a perdu ${pct(-loss.value)} malgré une allocation cible de 80 % en obligations.`
   }
   if (item.lens==='income' && rank?.basis==='fund') {
     const xylem=rank.rows.find(x=>/^XYLEM (INC|CORP)/i.test(x.name))
     const veolia=rank.rows.find(x=>/^VEOLIA\b/i.test(x.name))
-    if (xylem && veolia) return `💧 Un ETF sur l’eau, ça te fait penser à Veolia ?\n\nQuand ta commune rénove son réseau, elle a aussi besoin de pompes et de compteurs. Xylem en fabrique. Au ${date(rank.asOf)}, Xylem pesait ${pct(xylem.weightPct)} dans le fonds et Veolia ${pct(veolia.weightPct)}.`
+    if (xylem && veolia) return `💧 Un ETF sur l’eau, vous pensez à Veolia ?\n\nQuand une commune rénove son réseau, elle a aussi besoin de pompes et de compteurs. Xylem en fabrique. Au ${date(rank.asOf)}, Xylem pesait ${pct(xylem.weightPct)} dans le fonds et Veolia ${pct(veolia.weightPct)}.`
   }
   if (item.lens==='stress' && rank?.basis==='index') {
     const first=rank.rows[0]
-    return `Sur 1 000 € investis dans cet ETF Asie émergente, environ ${number(Math.round(first.weightPct*10))} € d’exposition à ${first.label}.\n\nVoici les trois premières lignes de l’indice au ${date(rank.asOf)}.\n\n${rank.rows.slice(0,3).map(r=>r.label.replace(/^Sk Hynix Inc$/,'SK Hynix')+' → '+pct(r.weightPct)).join('\n')}\n\nSi ${first.label} perdait 10 %, cela représenterait environ ${number(first.weightPct)} € de baisse sur ces 1 000 €, hors frais, si les autres titres et les taux de change restaient stables.`
+    return `Sur 1 000 € investis dans cet ETF consacré à l’Asie émergente, environ ${number(Math.round(first.weightPct*10))} € correspondent à une seule entreprise, ${first.label}.\n\nVoici les trois premières lignes de l’indice au ${date(rank.asOf)}.\n\n${rank.rows.slice(0,3).map(r=>r.label.replace(/^Sk Hynix Inc$/,'SK Hynix')+' → '+pct(r.weightPct)).join('\n')}\n\nSi ${first.label} perdait 10 %, cela représenterait environ ${number(first.weightPct)} € de baisse sur ces 1 000 €, hors frais, si les autres titres et les taux de change restaient stables.`
   }
   if (item.lens==='overlap' && rank?.basis==='index' && d.peer?.asOf===rank.asOf && d.peer.basis==='index') {
     const matches=rank.rows.slice(0,3).filter(r=>r.isin && Array.isArray(d.peer.rows) && d.peer.rows.some(x=>x.isin===r.isin))
     if (matches.length===3 && d.peer.rows.every(x=>Number.isFinite(x.weightPct) && x.weightPct>0)) return [
-      '🌍 Un MSCI World et un Nasdaq-100 dans ton PEA, ça fait deux lignes. En ouvrant les deux listes, tu vas croiser des visages familiers. 😅',
+      '🌍 Un MSCI World et un Nasdaq-100 dans votre PEA, ça fait deux lignes. Les trois premières entreprises du MSCI World figurent-elles aussi dans le Nasdaq-100 ?',
       `Au ${date(rank.asOf)}, sur 100 € d’exposition au MSCI World, environ ${number(matches.reduce((sum,r)=>sum+r.weightPct,0))} € correspondaient à ces trois entreprises.`,
       matches.map(r=>(r.isin.startsWith('US')?'🇺🇸 ':'')+r.label+' → '+pct(r.weightPct)).join('\n'),
-      'Tu retrouves les trois dans le Nasdaq-100. Chaque nouvel achat sur cette ligne renforce donc aussi ces positions.',
+      'Vous retrouvez les trois dans le Nasdaq-100. Chaque nouvel achat sur cette ligne renforce donc aussi ces positions.',
     ].join('\n\n')
   }
   if (item.lens==='sectors' && d.sectors?.basis==='fund' && recent(d.sectors.asOf,now,62)) {
     const [a,b]=d.sectors.rows || []
-    if ([a,b].every(x=>x?.name && Number.isFinite(x.weightPct) && x.weightPct>=0 && x.weightPct<=100)) return `Que recouvre l’autonomie européenne ? Au ${date(d.sectors.asOf)}, le fonds consacre ${pct(a.weightPct)} au secteur « ${frenchCharacteristic(a.name)} » et ${pct(b.weightPct)} au secteur « ${frenchCharacteristic(b.name)} ». Une commande publique ne garantit pas une marge.`
+    if ([a,b].every(x=>x?.name && Number.isFinite(x.weightPct) && x.weightPct>=0 && x.weightPct<=100)) return `Que recouvre l’autonomie européenne ? Au ${date(d.sectors.asOf)}, le fonds consacre ${pct(a.weightPct)} au secteur « ${frenchCharacteristic(a.name)} » et ${pct(b.weightPct)} au secteur « ${frenchCharacteristic(b.name)} ».`
   }
   return item.angle
 }
@@ -137,7 +137,7 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     .replace(/^Cie Financiere Richemo-A Reg$/i,'Richemont').replace(/ Usd *[0-9.]+$/i,'').replace(/\b(Ucits|Eur|Usd|Sk|Ftse)\b/g,x=>x.toUpperCase())+' ('+pct(r.weightPct)+')')
   const intro=story(item,rank,d,now,years,currency)
   const example=rank && e.category!=='Obligataires' && !intro.includes('→') && !intro.includes('Xylem') && e.isin!=='IE00B3XXRP09' && item.lens!=='allocation' && 'Au '+date(rank.asOf)+', '+(rank.basis==='index'?'l’indice comprend':'le fonds détient')+
-    ' notamment '+examples.slice(0,-1).join(', ')+' et '+examples.at(-1)+'.'
+    ' notamment 👇\n'+examples.join('\n')+'\n\nCes trois lignes représentent ensemble environ '+pct(rank.weight)+' '+scope+'.'
   const adjusted=period.method.includes('cours ajustés')
   const listingSource=adjusted && period.method.split(' · ')[1].replace('cours ajustés ','')
   const sourceCurrency=period.method.split('conversion BCE depuis ')[1] || currency
@@ -147,10 +147,10 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     const text=value.replaceAll('{ticker}',place.ticker)
     return pea==='PEA éligible' ? text : text
       .replaceAll('Le PEA donne ici accès','Ce fonds donne accès').replaceAll('ligne PEA','ligne')
-      .replaceAll('dans ton PEA','dans ton portefeuille').replaceAll('Dans ton PEA','Dans ton portefeuille')
+      .replaceAll('dans votre PEA','dans votre portefeuille').replaceAll('Dans votre PEA','Dans votre portefeuille')
       .replaceAll('dans le PEA','en Bourse').replaceAll('en PEA','en portefeuille')
       .replaceAll('dans un PEA','dans un portefeuille').replaceAll('Dans un PEA','Dans un portefeuille')
-      .replaceAll('de ton PEA','de ton portefeuille').replaceAll('émergent PEA','émergent').replaceAll('ton PEA','ton portefeuille').replaceAll('ce PEA','ce portefeuille')
+      .replaceAll('de votre PEA','de votre portefeuille').replaceAll('émergent PEA','émergent').replaceAll('votre PEA','votre portefeuille').replaceAll('ce PEA','ce portefeuille')
   }
   const review=!e.swapFee && item.swapReview
   const swapDetail=review && review.source.startsWith('https://') && review.sha256 &&
@@ -170,15 +170,15 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
   ].filter(Boolean)
   let question=item.question
   if (intro.includes('→') && item.lens==='overlap')
-    question='Si tu as les deux, tu cherchais à renforcer ces entreprises ou à diversifier ton portefeuille ?'
+    question='Quel poids souhaitez-vous donner à ces trois entreprises dans votre portefeuille ?'
   if (intro.includes('→') && item.lens==='stress')
-    question='Tu imaginais que '+rank.rows[0].label+' pouvait peser autant dans un indice régional ?'
+    question='Vous imaginiez que '+rank.rows[0].label+' pouvait peser autant dans un indice régional ?'
   if (intro.startsWith('📉') && item.lens==='allocation')
-    question='Tu t’attendais à une telle baisse avec seulement 20 % d’actions en cible ?'
+    question='Pour la partie obligataire de votre portefeuille, quelle importance accordez-vous à la sensibilité aux taux ?'
   // L’accroche reste seule au-dessus de l’identité. Les exemples datés
   // suivent l’explication, y compris les scénarios calculés sur la sélection.
   const [hook,...scenario]=adapt(intro).split('\n\n')
-  const description=[adapt(item.what),...scenario,example,dividend].filter(Boolean).join('\n')
+  const description=[adapt(item.what),...scenario,example,dividend].filter(Boolean).join('\n\n')
   const annual=years.length ? {
     ...series,
     calendarYears:years.map(row=>Number(row.label)),
@@ -186,12 +186,12 @@ export function publication(e,listing=e.listing,now=new Date(),d=ETF_PUBLICATION
     observations:[],
   } : null
   const long=formatSheetText({
-    ...e,listing:place,currencyHedge:hedge,
+    ...e,listing:place,currencyHedge:hedge,distribution,
     pea:pea==='PEA à vérifier' ? null : pea==='PEA éligible',
     swapFee:e.swapFee || (swapDetail ? pct(review.annualPct)+' par an' : null),
     hook,postWhatIs:description,whyInteresting:adapt(item.why),
     whatToKnow:adapt(item.risk),closing:adapt(item.closing),question:adapt(question),
-  },annual,freshBasket ? commodityAllocationLines(e.isin,{includeDate:false}) : [],now)
+  },annual,freshBasket ? commodityAllocationLines(e.isin,{includeDate:false}) : [],now,true)
   return {period,note,reservations,swapSource:review?.source,dividend,basket,factsDate:date(d.checkedAt),
     peaUrl:pea!=='PEA à vérifier' && d.pea.source,peaEvidence:pea!=='PEA à vérifier' && issuer+' · '+d.pea.reason+' · contrôle du '+date(d.pea.checkedAt),issuer,title:item.title,family:item.family,distribution,angle:item.angle,domicile,e,place,rank,scope,type,benchmark,pea,fee,method,structure,entries,heading,history,assets,long,insight,composition,launch,blocked}
 }

@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict'
 import './test-sheet-text.mjs'
 import twitter from 'twitter-text'
+import { holdingName } from '../src/pages/etf-sheets/presentationDetails.js'
 import { ETFS, ETF_PUBLICATION_DATA } from '../src/pages/etf-sheets/records.js'
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
 import { publication,ranking,recent } from '../src/pages/etf-sheets/publication.js'
 import { annualPerformanceCurrencies } from '../src/data/annual-performance-currency.js'
+
+assert.equal(holdingName('TG THERAPEUTICS INC'), 'TG Therapeutics Inc')
+assert.equal(holdingName('CareTrust REIT Inc.'), 'CareTrust REIT Inc.')
+assert.equal(holdingName('TG OTHER INC'), 'Tg Other Inc')
 
 const now=new Date('2026-12-13T23:59Z')
 const rows=[5.979033,3.756546,3.536549,2,1,.6,.4,.3].map((weightPct,i)=>({name:'Ligne '+i,weightPct,isin:'test'+i}))
@@ -45,7 +50,7 @@ for (const source of ETFS) {
       assert(m.note.includes(m.period.asOf.split('-').reverse().join('/')))
       assert(twitter.parseTweet(m.long).weightedLength > 280 && m.long.includes("💬"),m.long)
       assert(m.long.includes(source.isin)&&m.place.exchange===l.exchange&&m.long.includes('('+l.ticker+')'))
-      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(vous|votre|vos)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
+      assert.doesNotMatch(m.long,/(?<![\p{L}0-9])(tu|ton|ta|tes|toi|te)(?![\p{L}0-9])|ci-dessous|undefined|\bNaN\b/iu)
       if(performanceCurrency!=='native' && m.entries.length)assert(m.heading.includes(performanceCurrency))
       if (performanceCurrency==='native' && l===d.listings[0]) { intros.add(m.long.split('\n')[0]); ends.add(m.long.split('💬 ')[1]) }
       variants++

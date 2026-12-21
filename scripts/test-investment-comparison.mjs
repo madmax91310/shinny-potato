@@ -15,6 +15,22 @@ assert.equal(modes.sides[0].result.totalInvested, 7200)
 assert.equal(modes.sides[1].result.totalInvested, 7200)
 assert.ok(buildComparisonTweet(modes).includes('de plus pour'))
 
+// An approximate balance needs an elision, including when both capitals round alike.
+for (const [finalValue, phrase] of [[937.8, 'Perte d’environ'], [1063.6, 'Gain d’environ']]) {
+  const sides = modes.sides.map(side => ({
+    ...side, result: { ...side.result, totalInvested: 1000.4, finalValue },
+  }))
+  assert.ok(buildComparisonTweet({ ...modes, sides }).includes(phrase))
+}
+
+for (const currency of ['EUR', 'USD']) {
+  const post = buildComparisonTweet(computeComparison({ ...inputs, currency }, 'cac40', 'silver', 'lump', 'dca'))
+  assert.equal(post.match(/dividendes non réinvestis/g)?.length, 1)
+  assert.ok(post.includes('ce n’est pas la performance d’un ETF'))
+  assert.ok(post.includes('Futures COMEX continus, hors frais et renouvellement des contrats'))
+  assert.ok(post.includes('Ce calcul ne représente pas un placement réel en argent.'))
+}
+
 const overridden = computeComparison({ ...inputs, overrideAssetId: 'apple', overridePriceRaw: '1' }, 'apple', 'microsoft', 'lump', 'lump')
 assert.ok(overridden.sides[0].result.finalValue < 1000)
 assert.ok(buildComparisonTweet(overridden).includes('📉 Perte'))
@@ -70,3 +86,24 @@ assert.equal(post.match(/Capital final/g).length, 2)
 const equal = computeComparison({...inputs, currency:'USD'}, 'bitcoin','bitcoin','lump','lump')
 assert.match(buildComparisonTweet(equal), /même montant arrondi/)
 assert.doesNotMatch(buildComparisonTweet(equal), /de plus pour/)
+
+// Les deux montants finaux sont comparés séparément du bilan de chaque placement.
+const balances = (a,b) => buildComparisonTweet({
+  ...worldBitcoin,
+  sides: worldBitcoin.sides.map((side,i)=>({
+    ...side, result:{...side.result, totalInvested:1000, finalValue:i ? b : a},
+  })),
+})
+for (const [a,b,leader] of [[900,800,'A'],[800,900,'B']]) {
+  const losses = balances(a,b)
+  assert(losses.includes('de plus pour le placement '+leader))
+  assert.equal(losses.match(/📉 Perte/g).length,2)
+  assert.doesNotMatch(losses,/📈 Gain/)
+}
+assert.match(balances(999.99,1000),/même montant arrondi[\s\S]*Perte inférieure à 1\s€[\s\S]*Ni gain ni perte/)
+assert.match(balances(1000.51,1000.49),/moins de 1\s€ de plus/)
+assert.match(balances(1000.5,1000),/Gain inférieur à 1\s€ \(\+0,1 %\)/)
+const tiny = computeComparison({...inputs, amount:1,currency:'USD'},'bitcoin','bitcoin','lump','dca')
+assert.match(buildComparisonTweet(tiny),/72 versements mensuels de moins de 1\s\$/)
+const gold = computeComparison({...inputs,currency:'USD'},'or','bitcoin','dca','dca')
+assert.doesNotMatch(buildComparisonTweet(gold), /Source : Source/)

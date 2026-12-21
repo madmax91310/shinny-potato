@@ -36,7 +36,7 @@ export function annualInvestmentCapital(state, d) {
   }
   return [...selected.values()].sort((a, b) => a.date.localeCompare(b.date))
 }
-import { fmtPct, pct, ymIndex } from './lib.js'
+import { investmentVariation, pct, ymIndex, investmentBalance } from './lib.js'
 import { date, gold, grey, red, mint, serif, sans, white, poster } from './poster.js'
 
 export async function renderInvestmentImage(state, d) {
@@ -46,14 +46,14 @@ export async function renderInvestmentImage(state, d) {
   const { ctx, canvas, text, line, dot, money } = await poster(state.assetId, label, d.currency)
   const monthly = effectiveMode === 'dca'
   const { finalValue, totalInvested, series, months, invested } = result
-  const gain = finalValue - totalInvested
-  const tone = gain < -.005 ? red : gold
+  const balance = investmentBalance(result, d.currency)
+  const tone = balance.sign < 0 ? red : gold
   const unit = ['EUR','USD'].includes(d.currency) || money(d.amount).includes(d.currency) ? '' : ' · ' + d.currency
   text(money(d.amount) + (monthly ? ' par mois' : ' en une fois') + unit, 60, 205, 47, white, sans, 675)
   text(date(startYm) + '  →  ' + date(endYm), 60, 278, 36, grey, sans, 675)
   text(money(finalValue), 50, 418, 157, tone, serif)
   const caption = state.overridePriceRaw ? 'Au prix saisi' : 'Capital final'
-  text(caption + '   ·   ' + (gain < -.005 ? 'Perte de ' : 'Gain de ') + money(Math.abs(gain)), 60, 555, 39, gain < -.005 ? red : white)
+  text(caption + '   ·   ' + balance.label, 60, 555, 39, balance.sign < 0 ? red : white, sans, 960)
 
   const kind = investmentChartKind(state, d)
   const savings = monthly && kind === 'monthly' && livretA
@@ -123,7 +123,8 @@ export async function renderInvestmentImage(state, d) {
       text(rows.every(p => p.date.endsWith('-12')) ? 'Capital en fin d’année' : 'Capital aux dates observées', 60, 1118, 34)
     }
   }
-  const stat = savings ? 'Livret A ' + money(savings.finalValue) : fmtPct(pct(finalValue, totalInvested))
+  const variation = investmentVariation(pct(finalValue, totalInvested), balance.sign)
+  const stat = savings ? 'Livret A ' + money(savings.finalValue) : variation
   text('Versé ' + money(totalInvested) + '    ·    ' + stat, 58, 1201, 39)
   return canvas
 }
