@@ -101,13 +101,12 @@
   line-height: 1.45;
 }
 
-/* Sur petit écran, laisser défiler tout le visuel avant les actions. */
+/* Le défilement s’arrête au-dessus des actions, même si les boutons passent sur deux lignes. */
 @media (max-width: 900px) {
-  .workspace.workspace--tool .workspace-tool-view[data-view="preview"] > :is(.es-layout, .ic-layout) + .workspace-actions {
-    position: static;
-    margin-top: 12px;
-    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    max-height: none;
-    overflow: visible;
+  .workspace.workspace--tool:has(.workspace-tool-view[data-reserve-actions]) {
+    min-height: 0;
+    height: calc(var(--visible-height, 100dvh) - var(--reserved-actions, 100px) - max(8px, env(safe-area-inset-bottom)) - 12px);
+    overflow-y: auto;
   }
+  .workspace .workspace-tool-view[data-reserve-actions] { padding-bottom: 0; }
 }

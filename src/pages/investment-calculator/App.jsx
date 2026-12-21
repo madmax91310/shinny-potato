@@ -373,7 +373,7 @@ function InvestmentEditor({state,setState}){
         subtitle={`Simulateur d'éducation financière — données arrêtées au plus tard en ${MONTHS_FULL[Number(LATEST_YM.split('-')[1]) - 1]} ${LATEST_YM.split('-')[0]}.`}
       />
 
-      <ToolWorkspace className="ic-layout" renderImage={() => crisisMode ? renderCrisisImage(crisisComparison) : renderInvestmentImage(state, d)} imageDisabled={resultBlocked || (crisisMode && !crisisComparison.available)} imageAlt={crisisMode || resultBlocked ? 'Graphique du placement' : 'Graphique du placement · ' + investmentBalance(d.result, d.currency).label}>
+      <ToolWorkspace reserveActionSpace className="ic-layout" renderImage={() => crisisMode ? renderCrisisImage(crisisComparison) : renderInvestmentImage(state, d)} imageDisabled={resultBlocked || (crisisMode && !crisisComparison.available)} imageAlt={crisisMode || resultBlocked ? 'Graphique du placement' : 'Graphique du placement · ' + investmentBalance(d.result, d.currency).label}>
         <div className="ic-panel tool-settings"><Button variant="secondary" onClick={() => setState(INITIAL_STATE)}>Réinitialiser les réglages</Button>
           <div>
             <p className="ic-eyebrow">Scénario</p>
