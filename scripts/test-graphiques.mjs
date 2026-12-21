@@ -37,6 +37,7 @@ for (const card of cards.slice(90, 95)) {
   assert(card.sources.length >= 3)
 }
 assert.equal(new Set(cards.map((c) => c.question)).size, 100)
+assert.equal(new Set(cards.map((c) => c.heading)).size, 100)
 assert.equal(rank([[1], [2], [2], [4]], 0, 2), 0.5)
 assert.equal(cards[40].rows.length, 50)
 const parts = new Set()
@@ -88,6 +89,15 @@ try {
       const ctx = document.createElement('canvas').getContext('2d')
       return cards.map(({ rows }, index) => {
         const size = sizes[index]
+        ctx.font = '44px Quadrants'
+        const card = cards[index]
+        if (
+          !card.heading ||
+          [card.x, card.y].some(
+            ([name]) => ctx.measureText(name + ' +').width > 1200,
+          )
+        )
+          throw new Error(card.id)
         ctx.font = size + 'px Quadrants'
         const widths = {}
         for (const row of rows) {

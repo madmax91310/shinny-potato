@@ -1,6 +1,6 @@
 export function labelSize(count) {
-  if (count <= 10) return 32
-  if (count <= 28) return 26
+  if (count <= 10) return 36
+  if (count <= 28) return 30
   if (count <= 42) return 22
   if (count <= 75) return 19
   return 16
