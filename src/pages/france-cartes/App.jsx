@@ -24,31 +24,7 @@ import {
 import { draw, palettes } from './image'
 import './style.css'
 
-const key = 'france-cartes:historique:v1'
-function read() {
-  try {
-    const h = JSON.parse(localStorage.getItem(key) ?? '{}')
-    if (
-      h &&
-      typeof h === 'object' &&
-      !Array.isArray(h) &&
-      Object.entries(h).every(
-        ([k, v]) => Object.hasOwn(topics, k) && Number.isFinite(v),
-      )
-    )
-      return h
-  } catch {
-    /* stockage indisponible */
-  }
-  return null
-}
-function preference(name) {
-  try {
-    return JSON.parse(localStorage.getItem(key + name)) ?? {}
-  } catch {
-    return {}
-  }
-}
+import { key, read, preference } from './rotation.js'
 export default function App() {
   const [datasets, setDatasets] = useState(sources)
   const [angle, setAngle] = useState('classement')
