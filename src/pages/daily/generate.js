@@ -18,7 +18,6 @@ export const generators = {
   '/patrimoine-personnalites': () => import('../patrimoine-personnalites/daily.js'),
   '/portefeuilles-investisseurs': () => import('../investor-portfolio/daily.js'),
   '/banque-tweets': () => import('../tweet-bank/daily.js'),
-  '/idees-classements': () => import('../ranking-ideas/daily.js'),
   '/humour-boursier': () => import('../humour/daily.js'),
 }
 

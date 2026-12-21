@@ -44,6 +44,9 @@ try {
           await card.locator('a').first().getAttribute('href'),
           new URL(href.slice(1), base).pathname + new URL(href.slice(1), base).search,
         )
+      } else {
+        await expect(card.locator('textarea')).toBeEditable()
+        await expect(card.locator('a')).toHaveCount(0)
       }
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -114,7 +117,7 @@ try {
   await broker.locator('img').waitFor()
   assert.equal(await other.inputValue(), original)
   console.log(
-    '14 dates, 70 créneaux, 19 routes, changement rapide, copie manuelle, retouche, restauration, PNG et ZIP vérifiés.',
+    '14 dates, 70 créneaux, 18 routes, changement rapide, copie manuelle, retouche, restauration, PNG et ZIP vérifiés.',
   )
 } finally {
   await browser.close()
