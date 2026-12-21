@@ -142,6 +142,18 @@ class DirectoryAum(unittest.TestCase):
   with patch('wisdomtree_directory_aum.subprocess.run')as run:
    with self.assertRaises(ValueError):module.public_browser_directory('https://example.test/other')
    run.assert_not_called()
+ def test_browser_failure_reports_stage_without_disclosing_response_or_retrying(self):
+  url=module.ROUTES['wisdomtree']['fundDirectory']
+  for trace,expected in [(b'Error: Public directory browser access failed: 503 https://private.invalid','HTTP 503'),
+                         (b'Error: Public directory response is not JSON','not JSON'),
+                         (b'TimeoutError: page.goto:','navigation timeout'),
+                         (b'SyntaxError: bad input at JSON.parse','invalid JSON'),
+                         (b'unknown','unknown browser failure')]:
+   failure=module.subprocess.CalledProcessError(1,['node'],stderr=trace+b' private')
+   with self.subTest(trace=trace),patch.object(module.subprocess,'run',side_effect=failure) as run:
+    with self.assertRaisesRegex(ValueError,expected) as exc:module.public_browser_directory(url)
+    self.assertNotIn('private',str(exc.exception))
+    run.assert_called_once()
  def test_browser_body_still_requires_the_exact_native_financial_contract(self):
   wrong=copy.deepcopy(self.payload);self.native(wrong)['AUM']=None
   def primary(*a,**k):raise OSError('isolated primary403')

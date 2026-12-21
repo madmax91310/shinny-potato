@@ -30,8 +30,24 @@ def public_browser_directory(url):
     """One ordinary Chromium request to the same public endpoint; no cache."""
     if url!=ROUTES['wisdomtree']['fundDirectory']:
         raise ValueError('Unqualified browser directory URL')
-    output=subprocess.run(['node',str(Path(__file__).with_name('download-wisdomtree-directory.mjs'))],
-                          capture_output=True,check=True,timeout=55)
+    try:
+        output=subprocess.run(['node',str(Path(__file__).with_name('download-wisdomtree-directory.mjs'))],
+                              capture_output=True,check=True,timeout=55)
+    except subprocess.CalledProcessError as error:
+        # Keep the stage/status in the qualification artifact, never raw browser
+        # logs, response contents, redirect URLs or local paths.
+        trace=(error.stderr or b'').decode('utf-8',errors='replace')
+        status=re.search(r'^Error: Public directory browser access failed: (\d{3}) ',trace,re.M)
+        reasons=('Public directory response is not JSON','Public directory body outside bound',
+                 'Empty or modified public directory','Unqualified directory endpoint')
+        reason=next((msg for msg in reasons if 'Error: '+msg in trace),'unknown browser failure')
+        if status:
+            reason='HTTP '+status.group(1)+' or unexpected final URL'
+        elif 'TimeoutError: page.goto:' in trace:
+            reason='navigation timeout'
+        elif 'SyntaxError:' in trace and 'JSON.parse' in trace:
+            reason='invalid JSON'
+        raise ValueError(f'WisdomTree browser exit {error.returncode}: {reason}') from error
     if len(output.stdout)>11_000_000:
         raise ValueError('Browser directory envelope exceeds bound')
     result=json.loads(output.stdout)
