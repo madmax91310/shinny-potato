@@ -614,7 +614,7 @@
     "why": "Regardez la part de revenus récurrents chez les premières lignes. Un abonnement et un gros contrat ponctuel ne donnent pas la même visibilité.",
     "risk": "La demande ne suffit pas à protéger les marges : les fournisseurs doivent renouveler leurs outils et conserver leurs clients. Une concurrence accrue ou une déception de croissance peut faire baisser plusieurs valeurs ensemble.",
     "question": "Quelles sociétés de cybersécurité détenez-vous déjà via vos ETF généralistes ?",
-    "closing": "Une faille de sécurité peut coûter au fournisseur des contrats bien au-delà des clients directement touchés."
+    "closing": "Après une faille, regardez combien de clients renouvellent leur abonnement à l’échéance du contrat."
   },
   "IE00BK5BQX27": {
     "angle": "Une action suisse garde le même prix à Zurich. Si le franc suisse baisse face à l’euro, elle vaut moins pour vous. C’est aussi possible dans cet ETF Europe.",
@@ -647,7 +647,7 @@
     "closing": "Pour repérer un doublon entre deux fonds, vous pouvez commencer par comparer leurs listes de pays avant de passer aux entreprises."
   },
   "IE00BMC38736": {
-    "angle": "Construire une usine de puces prend des années. Quand elle ouvre, la demande peut déjà avoir ralenti et les prix reculer.",
+    "angle": "Construire une usine de puces prend des années. Entre le début du chantier et l’ouverture, la demande peut ralentir et les prix baisser.",
     "title": "Semi-conducteurs",
     "family": "chip",
     "what": "L’indice MarketVector US Listed Semiconductor 10% Capped Screened regroupe des spécialistes des puces cotés aux États-Unis. Le plafond s’applique lors du rééquilibrage. Entre deux rééquilibrages, les cours bougent et les poids peuvent dépasser ce seuil.",
@@ -833,7 +833,7 @@
     "closing": "Une forte hausse de la Bourse taïwanaise peut suffire à augmenter le poids de Taïwan, même sans nouvel achat de votre part."
   },
   "IE00B02KXK85": {
-    "angle": "Une entreprise cotée uniquement à Shanghai peut être immense et rester absente de cet ETF Chine. Pour entrer dans le FTSE China 50, il faut être coté à Hong Kong.",
+    "angle": "Une entreprise cotée uniquement à Shanghai peut être immense et rester absente de cet ETF Chine. Pour entrer dans le FTSE China 50, une entreprise doit être cotée à Hong Kong.",
     "title": "Chine",
     "family": "asia",
     "what": "Le FTSE China 50 sélectionne de grandes entreprises chinoises cotées à Hong Kong. Il pondère selon les règles de capitalisation et de plafonnement de l’indice. Les actions domestiques de Shanghai et Shenzhen ne constituent pas le même univers.",
@@ -893,7 +893,7 @@
     "closing": "Les besoins en câbles électriques peuvent soutenir la demande de cuivre alors que le bâtiment ralentit."
   },
   "FR0007056841": {
-    "angle": "Dans le Dow Jones, une action à 300 $ pèse trois fois autant qu’une action à 100 $. Même si la deuxième entreprise vaut davantage en Bourse.",
+    "angle": "Dans le Dow Jones, une action à 300 $ pèse trois fois autant qu’une action à 100 $, même si la deuxième entreprise vaut davantage en Bourse.",
     "launch": "2001-04-04",
     "source": "https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0007056841/FRA/FRA/RETAIL/ETF",
     "digest": "19739afced1da39b88cf50d4d2fb9d97a7012fe31a9abc301f1f0ee79ff07794",
@@ -1015,7 +1015,7 @@
     "family": "basket",
     "what": "Cet ETC est un titre de dette qui suit un indice de contrats à terme sur le café.",
     "why": "Météo et récoltes comptent pour les contrats sur le café. Les ventes et les marges des marques de boissons suivent d’autres facteurs.",
-    "risk": "Les prix réagissent notamment aux récoltes, aux maladies des cultures et à la météo. Le renouvellement des contrats peut aussi coûter : un contrat suivant plus cher réduit le résultat. Les frais de swap s’ajoutent aux frais de gestion ; la performance diffère donc de la simple variation du prix au comptant.",
+    "risk": "Les prix réagissent notamment aux récoltes, aux maladies des cultures et à la météo. Quand le contrat suivant est plus cher, le renouvellement peut réduire le rendement. Les frais de swap s’ajoutent aux frais de gestion ; la performance diffère donc de la simple variation du prix au comptant.",
     "question": "Pour investir dans le café, préféreriez-vous la matière première ou les entreprises qui le transforment et le vendent ?",
     "closing": "Après un gel, les caféiers peuvent mettre plusieurs récoltes à retrouver leur production habituelle."
   },
@@ -1035,7 +1035,7 @@
     "family": "basket",
     "what": "Cet ETC est un titre de dette qui suit un indice de contrats à terme sur le blé.",
     "why": "Cette ligne vous expose au prix des céréales sur un marché précis. Une entreprise de meunerie, elle, doit aussi réussir à répercuter ses coûts sur le prix de la farine.",
-    "risk": "Les prix réagissent notamment aux récoltes, aux restrictions d’exportation et aux perturbations du commerce. Le renouvellement des contrats peut aussi coûter : un contrat suivant plus cher réduit le résultat. Les frais de swap s’ajoutent aux frais de gestion ; la performance diffère donc de la simple variation du prix au comptant.",
+    "risk": "Les prix réagissent notamment aux récoltes, aux restrictions d’exportation et aux perturbations du commerce. Quand le contrat suivant est plus cher, le renouvellement peut réduire le rendement. Les frais de swap s’ajoutent aux frais de gestion ; la performance diffère donc de la simple variation du prix au comptant.",
     "question": "Pour comparer deux cours du blé, pensez-vous à regarder le mois de livraison ?",
     "closing": "Une récolte abondante peut coïncider avec une hausse du blé livrable si les routes d’exportation sont bloquées."
   },
@@ -1174,7 +1174,7 @@
     "title": "Multifacteur",
     "family": "neutral",
     "what": "Vous détenez une sélection d’actions de pays développés selon le STOXX Developed World Equity Factor Screened. Le fonds combine plusieurs critères plutôt que la seule capitalisation boursière.",
-    "why": "Vous combinez plusieurs critères dans un panier. Pour savoir ce que ça change, comparez les entreprises surpondérées avec celles de votre World.",
+    "why": "Quelles entreprises pèsent plus lourd dans cette sélection que dans votre World ? Leurs comptes peuvent vous aider à comprendre pourquoi.",
     "risk": "Les facteurs peuvent sous-performer pendant longtemps. Le fonds a changé d’indice au cours de son histoire : ses performances passées ne décrivent pas uniquement la stratégie actuelle.",
     "question": "Vous réuniriez plusieurs facteurs dans un fonds ou vous choisiriez chacun séparément ?",
     "closing": "Une valeur séduisante sur plusieurs critères peut rester dans la sélection même si elle perd du terrain sur un seul."
@@ -1844,7 +1844,7 @@
     "closing": "Deux pays qui empruntent en dollars pour la même durée peuvent offrir des taux très différents selon leur solvabilité."
   },
   "IE00B1FZS913": {
-    "angle": "Entre toucher 1 % pendant encore six mois et toucher 1 % pendant encore vingt ans, la différence saute aux yeux le jour où les nouveaux emprunts comparables offrent 3 %.",
+    "angle": "Deux obligations versent 1 % par an. L’une arrive à échéance dans six mois, l’autre dans vingt ans. Si les nouveaux emprunts comparables offrent 3 % par an, laquelle risque de perdre le plus de valeur ?",
     "title": "Dette euro 15–30 ans",
     "family": "bonds",
     "what": "Ce fonds suit des emprunts d’État de longue durée en euros, émis par la France, l’Allemagne, l’Italie, les Pays-Bas et l’Espagne. La part distribue les revenus deux fois par an et renouvelle son panier au fil du temps.",
@@ -2074,7 +2074,7 @@
     "family": "health",
     "what": "Son indice rassemble des entreprises de biotechnologie et de pharmacie cotées au Nasdaq. Vous retrouvez des laboratoires déjà établis et des entreprises dont les perspectives dépendent davantage de nouveaux traitements. Leurs résultats peuvent être très sensibles aux essais cliniques et aux autorisations.",
     "why": "Avec plusieurs labos, la réussite d’un seul essai compte moins. Une nouvelle réglementation peut quand même toucher une bonne partie du panier.",
-    "risk": "Une décision du régulateur et le cours peut changer très vite. Si vous cherchez un comportement proche d’un grand indice santé, regardez bien comment ce portefeuille a réagi pendant les baisses.",
+    "risk": "Une décision du régulateur peut faire chuter le cours en quelques minutes. Si vous cherchez un comportement proche d’un grand indice santé, regardez bien comment ce portefeuille a réagi pendant les baisses.",
     "question": "Dans un ETF biotech, vous regarderiez quelle part revient aux labos qui vendent déjà des traitements ?",
     "closing": "Les liquidités disponibles déterminent combien d’essais un laboratoire peut encore financer avant de solliciter ses actionnaires."
   },
@@ -2277,7 +2277,7 @@
     "closing": "Deux actions peu corrélées peuvent stabiliser le panier même si chacune connaît des variations sensibles."
   },
   "IE00BP3QZB59": {
-    "angle": "Une action à 100 € peut être moins chère qu’une action à 10 €. Si la première gagne 20 € par titre et la seconde 1 €, vous payez respectivement cinq et dix fois le bénéfice.",
+    "angle": "Une action à 100 € peut être moins chère qu’une action à 10 €. Avec des bénéfices par action de 20 € pour la première entreprise et de 1 € pour la seconde, vous payez respectivement cinq et dix fois le bénéfice.",
     "title": "World Value",
     "family": "world",
     "what": "Le MSCI World Enhanced Value sélectionne des entreprises des marchés développés selon des mesures de prix rapporté aux bénéfices attendus, à l’actif comptable et aux flux de trésorerie. Les comparaisons se font au sein des secteurs pour rechercher des valorisations relativement faibles.",
@@ -2483,7 +2483,7 @@
     "family": "health",
     "what": "Le panier peut réunir des laboratoires, des fabricants de matériel médical et des prestataires de soins.",
     "why": "Avec plusieurs métiers de la santé en portefeuille, le succès d’un médicament pèse moins que si vous achetiez l’action d’un seul laboratoire.",
-    "risk": "La fin d’un brevet, un essai clinique décevant ou une baisse des prix autorisés peuvent réduire les bénéfices. Les entreprises partagent aussi les décisions des autorités de santé. Une demande de soins régulière ne stabilise pas les cours.",
+    "risk": "La fin d’un brevet, un essai clinique décevant ou une baisse des prix autorisés peuvent réduire les bénéfices. Une même décision des autorités de santé peut toucher plusieurs entreprises du fonds. Une demande de soins régulière ne stabilise pas les cours.",
     "question": "Vous additionnez la santé présente dans le S&P 500 et votre ligne spécialisée ?",
     "closing": "Un changement des règles de prise en charge aux États-Unis peut avantager un assureur et réduire les recettes d’un prestataire de soins."
   },
@@ -2695,7 +2695,7 @@
     "closing": "Deux obligations de la même entreprise peuvent réagir différemment à une hausse des taux si leurs échéances sont éloignées."
   },
   "IE00B4L5Y983": {
-    "angle": "Imaginons que vous ayez 1 000 € sur ce World et que vous ajoutiez 1 000 € de S&P 500. Le poids du Japon dans votre portefeuille vient de diminuer de moitié sans que vous ayez vendu une seule action japonaise.",
+    "angle": "Imaginons que votre portefeuille se limite à 1 000 € sur ce World et que vous ajoutiez 1 000 € de S&P 500. Le poids du Japon dans votre portefeuille vient de diminuer de moitié sans que vous ayez vendu une seule action japonaise.",
     "title": "MSCI World",
     "family": "world",
     "what": "Le MSCI World couvre les grandes et moyennes entreprises des marchés développés, notamment les États-Unis, le Japon et les marchés européens. Les marchés émergents et les petites capitalisations restent en dehors.",

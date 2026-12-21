@@ -95,6 +95,10 @@ for(const source of ETFS){
       const m=publication(e,l,now)
       assert(!m.blocked,e.isin+' '+m.blocked)
       check(m.long,e,l,d,m)
+      if (['JE00BN7KB557', 'JE00BN7KB664'].includes(e.isin)) {
+        assert.match(m.long, /le renouvellement peut réduire le rendement/)
+        assert.doesNotMatch(m.long, /un contrat suivant plus cher réduit le résultat/)
+      }
       if(!total++){
         const parts=m.long.split('\n\n')
         const moved=parts.slice()
