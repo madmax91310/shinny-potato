@@ -29,9 +29,11 @@
       "responseSha256": "0546d1feaf56a4ad6d7e40857893558399b8ce4128e2a2a38f1864710cfcbfbd"
     },
     "nasdaq100": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 403: Forbidden"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2016-08",
+      "responseSha256": "09af48ae8acafec7754cec781f1d33a5c4256f503caeae7429e8f97bf2ac6dc6"
     },
     "soxx": {
       "status": "validated",
@@ -426,9 +428,11 @@
       "responseSha256": "99e025fd48805d55e798e66d2804815ff3ff0d4109b7a037e3468eb11c387d5f"
     },
     "etf_world_energy": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2019-11",
+      "responseSha256": "d8b8898b99b2f1f1de2bc933afe901c348741e04166fc02008031474449876c0"
     },
     "etf_world_communication": {
       "status": "validated",
@@ -641,9 +645,11 @@
       "responseSha256": "9d06175171a9b4b94d328fb0952f443379ee49e3b80c3d12915acc1964f70bec"
     },
     "etfAiBigData": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2021-05",
+      "responseSha256": "7b8f8d393d8f76bc66dfacb86f1c06b70d4b04c54528c080b7e3f58ab055bfc4"
     },
     "etfWorldExUs": {
       "status": "validated",
@@ -730,9 +736,11 @@
       "responseSha256": "0250d868b2997797e4e6f95cbcf8c58dcbfdce44944e690745ba1d67032e8f75"
     },
     "servicenow": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "b342e21e714641e51bd6a992cb02227b1abc81f0c0102d5760c3bcd1fd0a8811"
     },
     "intuit": {
       "status": "validated",
@@ -959,9 +967,11 @@
       "responseSha256": "f53f1d49addfb8781f9184785512aa9a22380ee418a1a365f20b2faf8874adab"
     },
     "infineon": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "0606eea704b36dd92b4606428866426b9ce84f02c0a4321e28570fdc5aac4883"
     },
     "adidas": {
       "status": "validated",
@@ -1181,9 +1191,11 @@
       "responseSha256": "dfca9d8634dfc67cab1d0e0cd8a2daf2d5547c3aa923799c272f708d172b6eff"
     },
     "unp": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "5f3b6948906d5bceb7722722cb06f4813de4201897b2bfbfd37d4fff215604d7"
     },
     "lmt": {
       "status": "validated",
@@ -1844,9 +1856,11 @@
       "responseSha256": "89ca60258b7ac6a1d1c0f1180c744337d4b1c0f86ea3d7b1366e07153ee59f35"
     },
     "etfIE00B1FZS913": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "75b39f133869bc59df2f77bab54e4aa764c1561014dfb8eb13a059f6ffa3ee58"
     },
     "etfIE00B44Z5B48": {
       "status": "validated",
@@ -1940,9 +1954,11 @@
       "responseSha256": "64825d6de2309f5d0ba3a5479d25b8db918c8db3035a8bd6c1071ad5dcc3960d"
     },
     "bbva": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "0cdfbf3cce4a755b83d20aef2285c82cd5dbb71575bfaf58f560564749ff6099"
     },
     "unilever": {
       "status": "validated",
@@ -2254,8 +2270,8 @@
     },
     "etfDE000A27Z304": {
       "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "Incomplete/stale Yahoo history"
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "reason": "'timestamp'"
     },
     "etfGB00BLD4ZL17": {
       "status": "validated",
@@ -2629,9 +2645,11 @@
       "responseSha256": "3b142864ba3f55500f121aa6a5011afaebc86c4772b15a7b17261fdfc13ebb1d"
     },
     "stockUS3032501047": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "bbfa2ae3e33dc5053de78e08f34447cd07b84a3635d98a5aea7d93545f89af50"
     },
     "stockUS3156161024": {
       "status": "validated",
@@ -2872,9 +2890,11 @@
       "responseSha256": "d9d054bff9d4053583b3bfeaa3142a2ae17edeaccec49521935917c30e74644e"
     },
     "stockUS68902V1070": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2020-04",
+      "responseSha256": "e09d5c8855b4bf8c039a70905bf19038be2eb153751a4bfeecd256d3e73ec884"
     },
     "stockUS6935061076": {
       "status": "validated",
@@ -3066,9 +3086,11 @@
       "responseSha256": "66d12e72a34d07a386e4d359f1a4353acabda66d582bd9f049db2400473c7f2d"
     },
     "stockUS92343E1029": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "fa0b0ab59777b2369e7b795da5dd99de4f3b8a9db3825e3490e9e98066f61750"
     },
     "stockUS92343V1044": {
       "status": "validated",
@@ -3295,9 +3317,11 @@
       "responseSha256": "994bbfc4f6aa37d33df8001b9254d65b6a26f8930a256f802ad951381c2c5ac5"
     },
     "orsted": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2016-07",
+      "responseSha256": "a751293706f16a4984593e669da9f4c5dba42f6b7ca9db153ad87c2614d1e933"
     },
     "novonesis": {
       "status": "validated",
@@ -3524,9 +3548,11 @@
       "responseSha256": "169ac6146a7bd997b3b4ce1517a1f67941ea03def0c207ab9ab7cb94e407d82a"
     },
     "itochu": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "c8b7f74bde9b91d44573d256a7ed04c0e1acd829f41920423312c1c7f8ca56ad"
     },
     "shin-etsu": {
       "status": "validated",
@@ -4110,9 +4136,11 @@
       "responseSha256": "f0ecade55320baeabc8080886650cc2578ff5acab60508f3a6bb787e64f81f23"
     },
     "macquarie": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "e52a694db9c09704f7320e0130454861eba5372caf752309cb2b746667f1bc02"
     },
     "etfFR0007054358": {
       "status": "validated",
@@ -4122,9 +4150,11 @@
       "responseSha256": "af3f42a1ad9e2ae0156ed1cab8cbc00702ab56b5c34c2d56ca6f4e337199a879"
     },
     "etfFR0007056841": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "010aea9fbc756dcf72ec8f31bf5765c941a1ba47a1ec3c055c30df65e42d4327"
     },
     "etfFR0011869304": {
       "status": "validated",
@@ -4155,9 +4185,11 @@
       "responseSha256": "cd59a2bfc5ca69e8536bce3397c2bd095c9e28f86d115043d67773fba1e95561"
     },
     "etfGB00B15KXQ89": {
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
+      "periodEnd": "2026-11",
+      "periodStart": "2015-01",
+      "responseSha256": "f26f0a2f558af449b7432bc5297e3536baa6b928952d36fcb085d32531c3075f"
     },
     "etfIE0002Y8CX98": {
       "status": "validated",
@@ -4987,7 +5019,7 @@
     },
     "etfIE00B4K6B022Nav": {
       "status": "failed",
-      "checkedAt": "2026-12-20T23:38:55.824903+00:00",
+      "checkedAt": "2026-12-21T16:16:43.121345+00:00",
       "reason": "Ordinary HSBC public source failed: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for getByText('Dividends', { exact: true })\n    - locator resolved to <h2>Dividends</h2>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"true\" id=\"terms-and-conditions-modal\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" class=\"modal modal--closed modal--full-height\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  47 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"terms-and-conditions-modal__body\">…</div> from <div role=\"document\" aria-hidden=\"false\" id=\"terms-and-conditions-modal\" class=\"modal modal--full-height\" data-arm-module=\"app/widget/Modal\" aria-describedby=\"modal__description-tandc\" aria-labelledby=\"terms-and-conditions-modal__heading\">…</div> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n"
     },
     "etfDE000A27Z304Paris": {

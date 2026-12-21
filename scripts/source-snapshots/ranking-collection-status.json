@@ -1,32 +1,7 @@
 {
-  "checkedAt": "2026-12-20T23:35:51.406411+00:00",
+  "checkedAt": "2026-12-21T16:16:37.991457+00:00",
   "attemptedIds": [
-    "long-msciWorld",
-    "long-msciEmerging",
-    "long-msciWorldSmallCap",
-    "long-msciAcwi",
-    "long-msciWorldExUsa",
-    "long-sp500",
-    "long-apple",
-    "long-microsoft",
-    "long-nvidia",
-    "long-amazon",
-    "long-google",
-    "long-meta",
-    "long-euroGov13",
-    "long-euroCorporateBond",
-    "long-euroHighYieldBond",
-    "long-globalBondEur",
-    "gold-invesco-usd",
-    "long-msciEurope",
-    "long-msciUsa",
-    "world-net",
-    "emerging-net",
-    "japan-net",
-    "acwi-gross",
-    "aerospace-paris-eur",
-    "fx:TWD",
-    "fx:ECB"
+    "long-nvidia"
   ],
   "fxFailed": false,
   "crossFxFailed": false,
@@ -166,9 +141,8 @@
     },
     {
       "id": "long-nvidia",
-      "status": "failed",
-      "checkedAt": "2026-12-20T23:35:51.406411+00:00",
-      "reason": "HTTP Error 401: Unauthorized"
+      "status": "validated",
+      "checkedAt": "2026-12-21T16:16:37.991457+00:00"
     },
     {
       "id": "long-sp500",
