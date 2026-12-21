@@ -14,6 +14,8 @@ for (const field of ['id', 'question', 'heading'])
   )
 for (const [i, c] of cards.entries()) {
   assert.equal(c.id, 'AQ' + String(i + 1).padStart(2, '0'))
+  assert.equal(c.heading, c.question)
+  assert.equal(new Set(c.rows.map((r) => r[4] || r[0])).size, c.rows.length)
   assert.equal(c.question.split('?').length, 2)
   assert.equal(new Set(c.corners).size, 4)
   assert.equal(c.ends.length, 4)

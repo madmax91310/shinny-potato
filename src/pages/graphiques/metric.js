@@ -3,7 +3,7 @@ import { X, Y } from './lib.js'
 
 const format = (v, unit) =>
   v.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) +
-  (unit ? ' ' + unit : '')
+  (unit.startsWith('/') ? unit : unit ? ' ' + unit : '')
 
 // Signed areas identify segments passing on opposite sides of both lines.
 function crosses(x, y, ex, ey, q) {
@@ -56,23 +56,42 @@ export function metricLayout(card, measure) {
     const placed = []
     for (const p of sorted) {
       const { row, x, y } = p
-      const lines = [row[4] || row[0]],
-        detail = card.units
-          .map((unit, i) => format(row[i + 1], unit))
-          .join(' · ')
-      const size = points.length > 10 ? 20 : 23,
-        sub = points.length > 10 ? 17 : 19,
-        icon = points.length > 10 ? 32 : 40,
-        h = points.length > 10 ? 90 : 102
+      const dense = points.length >= 10
+      const size = dense ? 31 : 34,
+        sub = 26,
+        icon = dense ? 44 : 48
+      const name = row[4] || row[0]
+      const lines = [name]
+      if (measure(name, size) > 265 && name.includes(' ')) {
+        const words = name.split(' ')
+        const split = words
+          .slice(1)
+          .map((_, i) => [
+            words.slice(0, i + 1).join(' '),
+            words.slice(i + 1).join(' '),
+          ])
+        const width = (pair) => Math.max(...pair.map((t) => measure(t, size)))
+        lines.splice(0, 1, ...split.sort((a, b) => width(a) - width(b))[0])
+      }
+      const detail = dense
+        ? ''
+        : card.units.map((unit, i) => format(row[i + 1], unit)).join(' · ')
+      const h = Math.ceil(
+        10 + icon + size * 1.16 * lines.length + (detail ? sub * 1.25 : 0),
+      )
       const w =
         Math.ceil(
-          Math.max(measure(lines[0], size), measure(detail, sub), icon),
+          Math.max(
+            ...lines.map((t) => measure(t, size)),
+            measure(detail, sub),
+            icon,
+          ),
         ) + 14
       const right = x >= X,
         top = y <= Y
       const left = (right ? X + 10 : 56) + w / 2,
         end = (right ? 1484 : X - 10) - w / 2
-      const low = (top ? 268 : Y + 20) + h / 2,
+      const low = (top ? 265 : Y + 20) + h / 2,
         high = (top ? 758 : 1400) - h / 2
       let best
       for (let cy = low; cy <= high; cy += 10)
@@ -81,7 +100,7 @@ export function metricLayout(card, measure) {
             ey = Math.max(cy - h / 2, Math.min(cy + h / 2, y))
           const distance =
             Math.hypot(ex - x, ey - y) + 0.2 * Math.hypot(cx - x, cy - y)
-          if (distance > 310 || (best && distance >= best.distance)) continue
+          if (distance > 380 || (best && distance >= best.distance)) continue
           if (
             points.some(
               (q) =>
@@ -94,7 +113,7 @@ export function metricLayout(card, measure) {
             placed.some(
               (q) =>
                 Math.abs(cx - q.cx) < (w + q.w) / 2 + 5 &&
-                Math.abs(cy - q.cy) < h + 5,
+                Math.abs(cy - q.cy) < (h + q.h) / 2 + 5,
             )
           )
             continue
@@ -109,7 +128,7 @@ export function metricLayout(card, measure) {
                   ex - q.cx,
                   ey - q.cy,
                   q.w / 2 + 2,
-                  h / 2 + 2,
+                  q.h / 2 + 2,
                 ) ||
                 blocked(
                   q.x - cx,
@@ -162,11 +181,14 @@ export function markers(ctx, boxes) {
     ctx.beginPath()
     ctx.moveTo(x, y)
     ctx.lineTo(ex, ey)
-    ctx.strokeStyle = '#85858b'
-    ctx.lineWidth = 1.5
+    ctx.strokeStyle = '#68686d'
+    ctx.lineWidth = 2
     ctx.stroke()
     ctx.beginPath()
-    ctx.arc(x, y, 5.5, 0, Math.PI * 2)
+    ctx.arc(x, y, 7, 0, Math.PI * 2)
+    ctx.lineWidth = 5
+    ctx.strokeStyle = '#fff'
+    ctx.stroke()
     ctx.fillStyle = '#111'
     ctx.fill()
   }
