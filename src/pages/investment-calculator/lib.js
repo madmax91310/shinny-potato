@@ -79,13 +79,15 @@ export function derive(state) {
 
 const month = ym => MONTHS_FULL[Number(ym.slice(5)) - 1] + ' ' + ym.slice(0, 4)
 
+export const silverFuturesNote = 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
+
 export function publicationNote(asset, id, withLivret = false) {
   const native = ASSETS[id] ?? asset
   const credit = native.sourceCredit
   const method = asset.historyConvention === 'index-gross' ? 'Indice avec dividendes bruts réinvestis, hors frais et fiscalité.'
     : asset.historyConvention === 'index-net' || native.methodNote?.includes('dividendes nets réinvestis') ? 'Indice avec dividendes nets réinvestis, hors frais et fiscalité.'
     : id === 'bitcoin' ? 'Bitcoin au comptant, clôtures mensuelles UTC, hors frais et fiscalité.'
-    : id === 'silver' ? 'Futures COMEX continus, hors frais et renouvellement des contrats. Ce calcul ne représente pas un placement réel en argent.'
+    : id === 'silver' ? silverFuturesNote
     : monthlyHistoryMethod(native) || (native.methodNote && asset.methodNote?.split(' · conversion')[0]) || native.returnNote || 'Hors frais et fiscalité.'
   return [
     `Simulation en ${currencyWord(asset.currency)}.`,

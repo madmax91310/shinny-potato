@@ -1,6 +1,6 @@
 import { investmentHistory } from './currency.js'
 import { ASSETS, MONTHS_FULL } from '../../data/calculator-history.js'
-import { fmtEUR, fmtPct, pct, monthsBetween, difference, publicationLabel, investmentBalance } from './lib.js'
+import { fmtEUR, fmtPct, pct, monthsBetween, difference, publicationLabel, investmentBalance, silverFuturesNote } from './lib.js'
 import { computeComparativeSeries } from './videoExport.js'
 import { monthlyHistoryMethod } from '../../lib/performance-conventions.js'
 
@@ -74,8 +74,11 @@ export function buildComparisonTweet(comparison) {
     )
     if (override) lines.push('Valorisation au prix final saisi manuellement.')
     lines.push('')
-    const method = [asset.methodNote, monthlyHistoryMethod(asset), asset.returnNote].filter(Boolean)
+    const redundant = asset.returnNote === 'Indice de prix : dividendes non réinvestis.' &&
+      asset.methodNote?.includes('dividendes non réinvestis')
+    const method = [asset.methodNote, monthlyHistoryMethod(asset), !redundant && asset.returnNote].filter(Boolean)
       .map(note => note.replace(/^conversion /, 'Conversion ').replace(/\. · conversion /, '. Conversion '))
+    if (asset.historyConvention === 'futures-price') method.unshift(silverFuturesNote)
     if (asset.historyConvention === 'spot-close') method.unshift('Au comptant, clôtures mensuelles UTC. Hors frais et fiscalité.')
     if (asset.historyConvention === 'monthly-average') method.unshift('Prix moyens mensuels. Hors frais et fiscalité.')
     const detail = method.map(note => /[.!?]$/.test(note) ? note : note + '.').join(' ')

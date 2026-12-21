@@ -23,6 +23,14 @@ for (const [finalValue, phrase] of [[937.8, 'Perte d’environ'], [1063.6, 'Gain
   assert.ok(buildComparisonTweet({ ...modes, sides }).includes(phrase))
 }
 
+for (const currency of ['EUR', 'USD']) {
+  const post = buildComparisonTweet(computeComparison({ ...inputs, currency }, 'cac40', 'silver', 'lump', 'dca'))
+  assert.equal(post.match(/dividendes non réinvestis/g)?.length, 1)
+  assert.ok(post.includes('ce n’est pas la performance d’un ETF'))
+  assert.ok(post.includes('Futures COMEX continus, hors frais et renouvellement des contrats'))
+  assert.ok(post.includes('Ce calcul ne représente pas un placement réel en argent.'))
+}
+
 const overridden = computeComparison({ ...inputs, overrideAssetId: 'apple', overridePriceRaw: '1' }, 'apple', 'microsoft', 'lump', 'lump')
 assert.ok(overridden.sides[0].result.finalValue < 1000)
 assert.ok(buildComparisonTweet(overridden).includes('📉 Perte'))
