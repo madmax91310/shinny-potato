@@ -1,0 +1,4005 @@
+[
+  {
+    "id": "AQ01",
+    "category": "Bourse",
+    "heading": "Quel poids pour la première action de votre indice ?",
+    "question": "Quel poids pour la première action de votre indice ?",
+    "subtitle": "Poids des États-Unis et du premier titre · MSCI, novembre 2026",
+    "x": [
+      "USA (%)",
+      "USA en %"
+    ],
+    "y": [
+      "Premier titre (%)",
+      "Premier titre en %"
+    ],
+    "rows": [
+      [
+        "MSCI World · APPLE",
+        72.85,
+        5.99,
+        "",
+        "World"
+      ],
+      [
+        "MSCI ACWI IMI · APPLE",
+        63.59,
+        4.76,
+        "",
+        "ACWI IMI"
+      ],
+      [
+        "MSCI World Small Cap · MODERNA",
+        62.64,
+        0.82,
+        "",
+        "Petites valeurs"
+      ],
+      [
+        "MSCI World Momentum · MICRON TECHNOLOGY",
+        58.86,
+        4.29,
+        "",
+        "Momentum"
+      ],
+      [
+        "MSCI World Enhanced Value · MICRON TECHNOLOGY",
+        46.22,
+        11.21,
+        "",
+        "Value"
+      ],
+      [
+        "MSCI World Health Care · LILLY (ELI) & COMPANY",
+        73.59,
+        12.33,
+        "",
+        "Santé"
+      ],
+      [
+        "MSCI World Energy · EXXONMOBIL HOLDINGS",
+        63.48,
+        18.4,
+        "",
+        "Énergie"
+      ],
+      [
+        "MSCI World Financials · JPMORGAN CHASE & CO",
+        54.78,
+        5.99,
+        "",
+        "Finance"
+      ],
+      [
+        "MSCI USA · APPLE",
+        100.0,
+        8.23,
+        "",
+        "USA"
+      ],
+      [
+        "MSCI World Minimum Volatility (USD) · MOTOROLA SOLUTIONS",
+        67.96,
+        1.51,
+        "",
+        "Min Vol"
+      ]
+    ],
+    "period": "2026",
+    "kind": "Données observées",
+    "method": "Poids économiques de l’indice, indépendants du panier détenu par un fonds synthétique. Le tableau identifie le premier titre. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "MSCI World",
+        "https://www.msci.com/documents/10199/255599/msci-world-index.pdf"
+      ],
+      [
+        "MSCI ACWI IMI",
+        "https://www.msci.com/documents/10199/255599/msci-acwi-imi-net.pdf"
+      ],
+      [
+        "MSCI World Small Cap",
+        "https://www.msci.com/documents/10199/255599/msci-world-small-cap-index.pdf"
+      ],
+      [
+        "MSCI World Momentum",
+        "https://www.msci.com/documents/10199/255599/msci-world-momentum-index-usd-net.pdf"
+      ],
+      [
+        "MSCI World Enhanced Value",
+        "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf"
+      ],
+      [
+        "MSCI World Health Care",
+        "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf"
+      ],
+      [
+        "MSCI World Energy",
+        "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf"
+      ],
+      [
+        "MSCI World Financials",
+        "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf"
+      ],
+      [
+        "MSCI USA",
+        "https://www.msci.com/documents/10199/255599/msci-usa-index-gross.pdf"
+      ],
+      [
+        "MSCI World Minimum Volatility (USD)",
+        "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index.pdf"
+      ],
+      [
+        "automated-indices · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-indices.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "USA < 65 %",
+      "USA ≥ 65 %",
+      "Premier titre ≥ 7 %",
+      "Premier titre < 7 %"
+    ],
+    "corners": [
+      "Un titre pèse lourd",
+      "Double exposition",
+      "Deux poids limités",
+      "Amérique dominante"
+    ],
+    "credit": "MSCI · 30 novembre 2026",
+    "threshold": [
+      65,
+      7
+    ],
+    "counts": [
+      4,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f30d",
+      "1f30e",
+      "1f331",
+      "1f680",
+      "1f50d",
+      "1f489",
+      "26a1",
+      "1f3e6",
+      "1f1fa-1f1f8",
+      "1f6e1"
+    ]
+  },
+  {
+    "id": "AQ02",
+    "category": "Bourse",
+    "heading": "Votre indice est-il vraiment diversifié ?",
+    "question": "Votre indice est-il vraiment diversifié ?",
+    "subtitle": "Pays et secteurs de poids équivalent · 12 indices au 30 novembre 2026",
+    "x": [
+      "Pays (pays)",
+      "Pays en pays"
+    ],
+    "y": [
+      "Secteurs (sect.)",
+      "Secteurs en sect."
+    ],
+    "rows": [
+      [
+        "MSCI USA",
+        1.0,
+        5.61,
+        "",
+        "MSCI USA"
+      ],
+      [
+        "MSCI China A",
+        1.0,
+        6.03,
+        "",
+        "Chine A"
+      ],
+      [
+        "MSCI Japan IMI",
+        1.0,
+        6.54,
+        "",
+        "Japon IMI"
+      ],
+      [
+        "MSCI India",
+        1.0,
+        6.39,
+        "",
+        "Inde"
+      ],
+      [
+        "FTSE All-World",
+        2.48,
+        5.9,
+        "",
+        "FTSE All-World"
+      ],
+      [
+        "FTSE EM",
+        4.77,
+        5.22,
+        "",
+        "FTSE émergents"
+      ],
+      [
+        "FTSE Global Core Infrastructure",
+        2.31,
+        2.67,
+        "",
+        "Infrastructures"
+      ],
+      [
+        "FTSE All-World High Dividend Yield",
+        5.28,
+        6.92,
+        "",
+        "Hauts dividendes"
+      ],
+      [
+        "MSCI Emerging Markets Latin America",
+        2.32,
+        5.09,
+        "",
+        "Amérique latine"
+      ],
+      [
+        "S&P Euro High Yield Dividend Aristocrats",
+        6.69,
+        5.51,
+        "",
+        "Dividendes euro"
+      ],
+      [
+        "S&P Global Dividend Aristocrats Quality Income",
+        3.14,
+        7.1,
+        "",
+        "Dividendes monde"
+      ],
+      [
+        "FTSE China 50",
+        1.0,
+        4.22,
+        "",
+        "Chine 50"
+      ]
+    ],
+    "period": "2026",
+    "kind": "Données observées",
+    "method": "Chaque poids est divisé par la somme publiée pour neutraliser les arrondis. L’inverse de la somme des carrés de ces fractions donne le nombre de pays ou secteurs de même poids qui concentreraient autant le portefeuille. Sans rubrique géographique résiduelle. Les nomenclatures des fournisseurs diffèrent. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "MSCI USA",
+        "https://www.msci.com/documents/10199/255599/msci-usa-index-gross.pdf"
+      ],
+      [
+        "MSCI China A",
+        "https://www.msci.com/documents/10199/255599/msci-china-a-index-usd-net.pdf"
+      ],
+      [
+        "MSCI Japan IMI",
+        "https://www.msci.com/documents/10199/255599/msci-japan-imi-jpy-gross.pdf"
+      ],
+      [
+        "MSCI India",
+        "https://www.msci.com/documents/10199/255599/msci-india-index-net.pdf"
+      ],
+      [
+        "FTSE All-World",
+        "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?isManual=False&issueName=AWORLDS&openfile=open"
+      ],
+      [
+        "FTSE EM",
+        "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?isManual=False&issueName=AWALLE&openfile=open"
+      ],
+      [
+        "FTSE Global Core Infrastructure",
+        "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?isManual=False&issueName=FGCII"
+      ],
+      [
+        "FTSE All-World High Dividend Yield",
+        "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=AWHDY&openfile=open"
+      ],
+      [
+        "MSCI Emerging Markets Latin America",
+        "https://www.msci.com/documents/10199/255599/msci-emerging-markets-latin-america-index-net.pdf"
+      ],
+      [
+        "FTSE China 50",
+        "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?IsManual=False&issueName=XIN0&openfile=open"
+      ],
+      [
+        "Douze relevés archivés, dont S&P Euro et S&P Global Dividend Aristocrats",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-indices.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Pays < 2,6",
+      "Pays ≥ 2,6",
+      "Secteurs ≥ 6",
+      "Secteurs < 6"
+    ],
+    "corners": [
+      "Secteurs variés",
+      "Double diversification",
+      "Double concentration",
+      "Pays variés"
+    ],
+    "credit": "MSCI, FTSE et S&P · Novembre 2026",
+    "threshold": [
+      2.6,
+      6
+    ],
+    "counts": [
+      5,
+      3,
+      2,
+      2
+    ],
+    "units": [
+      "pays",
+      "sect."
+    ],
+    "art": [
+      "1f1fa-1f1f8",
+      "1f1e8-1f1f3",
+      "1f1ef-1f1f5",
+      "1f30f",
+      "1f30d",
+      "1f331",
+      "1f3d7",
+      "1f4b0",
+      "1f30e",
+      "1f4b6",
+      "1f310",
+      "1f3ed"
+    ]
+  },
+  {
+    "id": "AQ03",
+    "category": "Bourse",
+    "heading": "Quels ETF acheter avec 100 € sur un PEA ?",
+    "question": "Quels ETF acheter avec 100 € sur un PEA ?",
+    "subtitle": "Une part entière fin novembre 2026, hors courtage · Frais annuels",
+    "x": [
+      "Part (€)",
+      "Part en €"
+    ],
+    "y": [
+      "Frais (%)",
+      "Frais en %"
+    ],
+    "rows": [
+      [
+        "Amundi PEA Japon (TOPIX) UCITS ETF EUR Hedged Acc · FR0013411998 · PTPXH.PA",
+        55.96,
+        0.48,
+        "",
+        "Japon couvert"
+      ],
+      [
+        "Amundi PEA Asie Emergente (MSCI Emerging Asia) Screened UCITS ETF · FR0013412012 · PAASI.PA",
+        36.75,
+        0.3,
+        "",
+        "Asie émergente"
+      ],
+      [
+        "Amundi PEA Monde (MSCI World) UCITS ETF · FR001400U5Q4 · DCAM.PA",
+        6.24,
+        0.2,
+        "",
+        "Monde"
+      ],
+      [
+        "Amundi PEA MSCI Europe UCITS ETF (Acc) · FR0013412038 · PCEU.PA",
+        39.91,
+        0.15,
+        "",
+        "Europe"
+      ],
+      [
+        "iShares S&P 500 Swap PEA UCITS ETF · IE000DQLYVB9 · SPEA.PA",
+        6.55,
+        0.1,
+        "",
+        "S&P 500"
+      ],
+      [
+        "Amundi STOXX Europe 600 Basic Resources UCITS ETF · LU1834983550 · BRES.PA",
+        118.46,
+        0.3,
+        "",
+        "Ressources"
+      ],
+      [
+        "Amundi STOXX Europe 600 Healthcare UCITS ETF · LU1834986900 · HLT.PA",
+        171.48,
+        0.3,
+        "",
+        "Santé Europe"
+      ],
+      [
+        "Amundi Core EURO STOXX 50 UCITS ETF · LU1681047236 · C50.PA",
+        164.5,
+        0.09,
+        "",
+        "Euro Stoxx 50"
+      ],
+      [
+        "iShares Core MSCI EMU UCITS ETF · IE00B53QG562 · CSEMU.SW",
+        238.9,
+        0.12,
+        "",
+        "Zone euro"
+      ],
+      [
+        "Amundi STOXX Europe 600 Basic Materials UCITS ETF · LU1834983634 · CHM.PA",
+        196.96,
+        0.3,
+        "",
+        "Matériaux"
+      ]
+    ],
+    "period": "2026",
+    "kind": "Données observées",
+    "method": "Dernière clôture mensuelle ajustée en euros de chaque série à fin novembre. Frais sur encours et éligibilité relevés en décembre. Le prix unitaire ne mesure pas la valorisation. Frais bas sous 0,25 %. Une part à 100 € pile reste achetable, aucune dans la sélection. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "automated-etf-monthly · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-etf-monthly.json"
+      ],
+      [
+        "automated-etf · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-etf.json"
+      ],
+      [
+        "etf-sheet-pea · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/etf-sheet-pea.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Part < 100 €",
+      "Part ≥ 100 €",
+      "Frais ≥ 0,25 %",
+      "Frais < 0,25 %"
+    ],
+    "corners": [
+      "Accessible, frais élevés",
+      "Hors budget, frais élevés",
+      "Accessible, frais bas",
+      "Hors budget, frais bas"
+    ],
+    "credit": "Cours, émetteurs et PEA · Décembre 2026",
+    "threshold": [
+      100,
+      0.25
+    ],
+    "counts": [
+      3,
+      2,
+      2,
+      3
+    ],
+    "units": [
+      "€",
+      "%"
+    ],
+    "art": [
+      "1f1ef-1f1f5",
+      "1f30f",
+      "1f30d",
+      "1f1ea-1f1fa",
+      "1f1fa-1f1f8",
+      "26cf",
+      "1f489",
+      "1f4b6",
+      "1f3e6",
+      "1f3ed"
+    ]
+  },
+  {
+    "id": "AQ04",
+    "category": "Bourse",
+    "heading": "Quel gain et quelle baisse pour 100 € par mois ?",
+    "question": "Quel gain et quelle baisse pour 100 € par mois ?",
+    "subtitle": "Simulation 2016–2025 · 12 000 € versés, baisse maximale, hors courtage et impôts",
+    "x": [
+      "Baisse (%)",
+      "Baisse en %"
+    ],
+    "y": [
+      "Gain (€)",
+      "Gain en €"
+    ],
+    "rows": [
+      [
+        "iShares Core MSCI World UCITS ETF (Acc) · IE00B4L5Y983",
+        18.61,
+        10852.81,
+        "",
+        "World"
+      ],
+      [
+        "SPDR S&P US Dividend Aristocrats UCITS ETF · IE00B6YX5D40",
+        22.63,
+        5253.8,
+        "",
+        "Dividendes USA"
+      ],
+      [
+        "iShares MSCI Taiwan UCITS ETF · IE00B0M63623",
+        29.76,
+        15847.02,
+        "",
+        "Taïwan"
+      ],
+      [
+        "iShares Core MSCI Pacific ex-Japan UCITS ETF USD (Acc) · IE00B52MJY50",
+        24.25,
+        4470.34,
+        "",
+        "Pacifique"
+      ],
+      [
+        "BNP Paribas Easy STOXX Europe 600 UCITS ETF · FR0011550193",
+        20.75,
+        7840.79,
+        "",
+        "Europe 600"
+      ],
+      [
+        "L&G Cyber Security UCITS ETF · IE00BYPLS672",
+        30.79,
+        9536.75,
+        "",
+        "Cybersécurité"
+      ],
+      [
+        "iShares MSCI EMU Small Cap UCITS ETF · IE00B3VWMM18",
+        27.47,
+        6460.2,
+        "",
+        "Petites valeurs €"
+      ],
+      [
+        "Amundi MSCI Emerging Markets UCITS ETF · LU1681045370",
+        22.98,
+        5227.75,
+        "",
+        "Émergents"
+      ],
+      [
+        "iShares Core MSCI Japan IMI UCITS ETF (Acc) · IE00B4L5YX21",
+        15.61,
+        5801.42,
+        "",
+        "Japon"
+      ],
+      [
+        "iShares Core MSCI Europe UCITS ETF · IE00B4K48X80",
+        22.41,
+        7809.9,
+        "",
+        "MSCI Europe"
+      ],
+      [
+        "iShares MSCI ACWI UCITS ETF USD (Acc) · IE00B6R52259",
+        19.23,
+        10061.91,
+        "",
+        "ACWI"
+      ],
+      [
+        "SPDR S&P Global Dividend Aristocrats UCITS ETF · IE00B9CQXS71",
+        30.32,
+        4511.98,
+        "",
+        "Dividendes"
+      ]
+    ],
+    "period": "2016–2025",
+    "kind": "Simulation",
+    "method": "ETF indiciels, frais internes inclus. 120 achats fractionnés en fin de mois. Gain égal à la somme des parts acquises valorisées fin 2025 moins les versements. Baisse maximale des clôtures mensuelles ajustées depuis le plus haut précédent, de décembre 2015 à décembre 2025, hors flux. Aucun rendement futur garanti. Seuils aux médianes de cette sélection.",
+    "sources": [
+      [
+        "automated-etf-monthly · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-etf-monthly.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Baisse < 22,805 %",
+      "Baisse ≥ 22,805 %",
+      "Gain ≥ 7 135,05 €",
+      "Gain < 7 135,05 €"
+    ],
+    "corners": [
+      "Petit recul, gros gain",
+      "Fort recul, gros gain",
+      "Petit recul, gain modeste",
+      "Fort recul, gain modeste"
+    ],
+    "credit": "Simulation · Cours ajustés en euros",
+    "threshold": [
+      22.805,
+      7135.05
+    ],
+    "counts": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "units": [
+      "%",
+      "€"
+    ],
+    "art": [
+      "1f30d",
+      "1f4b5",
+      "1f1f9-1f1fc",
+      "1f30f",
+      "1f1ea-1f1fa",
+      "1f510",
+      "1f331",
+      "1f33e",
+      "1f1ef-1f1f5",
+      "1f4b6",
+      "1f310",
+      "1f4b0"
+    ]
+  },
+  {
+    "id": "AQ05",
+    "category": "Bourse",
+    "heading": "Quelles actions ont gagné deux ans de suite ?",
+    "question": "Quelles actions ont gagné deux ans de suite ?",
+    "subtitle": "Bourse de Paris · Rendements en euros, dividendes réinvestis, hors frais et impôts",
+    "x": [
+      "En 2024 (%)",
+      "En 2024 en %"
+    ],
+    "y": [
+      "En 2025 (%)",
+      "En 2025 en %"
+    ],
+    "rows": [
+      [
+        "Schneider Electric",
+        34.5,
+        -0.74
+      ],
+      [
+        "Hermès",
+        22.38,
+        -7.65
+      ],
+      [
+        "L’Oréal",
+        -22.98,
+        9.18
+      ],
+      [
+        "LVMH",
+        -11.73,
+        3.93
+      ],
+      [
+        "Safran",
+        34.36,
+        41.8
+      ],
+      [
+        "Dassault Systèmes",
+        -23.82,
+        -28.28
+      ],
+      [
+        "AXA",
+        23.53,
+        25.73
+      ],
+      [
+        "Danone",
+        15.04,
+        21.29
+      ],
+      [
+        "Thales",
+        5.76,
+        68.36
+      ],
+      [
+        "Michelin",
+        1.6,
+        -7.35
+      ],
+      [
+        "Pernod Ricard",
+        -28.9,
+        -29.2
+      ],
+      [
+        "Capgemini",
+        -14.83,
+        -7.98
+      ]
+    ],
+    "period": "2024–2025",
+    "kind": "Données observées",
+    "method": "Variation de décembre à décembre de la clôture ajustée des dividendes et divisions. Aucun dividende ajouté séparément. Échantillon de titres cotés à Paris. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "automated-monthly · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-monthly.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "En 2024 < 0 %",
+      "En 2024 ≥ 0 %",
+      "En 2025 ≥ 0 %",
+      "En 2025 < 0 %"
+    ],
+    "corners": [
+      "Rebond en 2025",
+      "Deux années positives",
+      "Deux reculs",
+      "Retour en arrière"
+    ],
+    "credit": "Paris · Clôtures ajustées 2023–2025",
+    "threshold": [
+      0,
+      0
+    ],
+    "counts": [
+      3,
+      2,
+      3,
+      4
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "26a1",
+      "1f45c",
+      "1f9f4",
+      "1f48e",
+      "2708",
+      "1f5a5",
+      "1f6e1",
+      "1f371",
+      "1f4e3",
+      "1f697",
+      "1f377",
+      "1f4bb"
+    ]
+  },
+  {
+    "id": "AQ06",
+    "category": "Bourse",
+    "heading": "Quelles actions montaient quand le bitcoin baissait ?",
+    "question": "Quelles actions montaient quand le bitcoin baissait ?",
+    "subtitle": "2021–2025 · Volatilité annuelle et gain moyen en dollars sur ces 27 mois, hors frais",
+    "x": [
+      "Volatilité (%)",
+      "Volatilité en %"
+    ],
+    "y": [
+      "Gain moyen (%)",
+      "Gain moyen en %"
+    ],
+    "rows": [
+      [
+        "Microsoft",
+        22.32,
+        -1.72
+      ],
+      [
+        "Visa",
+        20.37,
+        -0.29
+      ],
+      [
+        "Costco",
+        23.54,
+        -0.79
+      ],
+      [
+        "McDonald’s",
+        16.47,
+        0.22
+      ],
+      [
+        "Coca-Cola",
+        16.84,
+        0.98
+      ],
+      [
+        "Broadcom",
+        37.74,
+        2.84
+      ],
+      [
+        "Nvidia",
+        50.76,
+        0.47
+      ],
+      [
+        "Micron Technology",
+        45.99,
+        0.55
+      ],
+      [
+        "Qualcomm",
+        33.77,
+        -0.94
+      ],
+      [
+        "Meta",
+        41.07,
+        -0.75
+      ],
+      [
+        "Netflix",
+        43.15,
+        -3.04
+      ],
+      [
+        "Oracle",
+        38.06,
+        -3.19
+      ]
+    ],
+    "period": "2021–2025",
+    "kind": "Données observées",
+    "method": "Écart-type échantillonnal des 60 rendements mensuels ajustés, multiplié par √12. Moyenne arithmétique sur les 27 mois de recul du BTC en dollars. Dividendes réinvestis. Ce constat passé ne garantit aucune protection. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "automated-monthly · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/automated-monthly.json"
+      ],
+      [
+        "bitcoin-yahoo-monthly · relevé archivé et sources",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/data/bitcoin-yahoo-monthly.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Volatilité < 30 %",
+      "Volatilité ≥ 30 %",
+      "Gain moyen ≥ 0 %",
+      "Gain moyen < 0 %"
+    ],
+    "corners": [
+      "Calme et en hausse",
+      "Agitée mais en hausse",
+      "Calme mais en recul",
+      "Agitée et en recul"
+    ],
+    "credit": "Yahoo Finance · USD · 2021–2025",
+    "threshold": [
+      30,
+      0
+    ],
+    "counts": [
+      3,
+      2,
+      4,
+      3
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f4bb",
+      "1f4b3",
+      "1f6d2",
+      "1f371",
+      "1f964",
+      "1f50c",
+      "1f5a5",
+      "1f5c2",
+      "1f4f1",
+      "1f310",
+      "1f3ac",
+      "1f4c2"
+    ]
+  },
+  {
+    "id": "AQ07",
+    "category": "Budget",
+    "heading": "Qui épargne la plus grande part de son salaire ?",
+    "question": "Qui épargne la plus grande part de son salaire ?",
+    "subtitle": "Profils fictifs · Salaire net mensuel après impôt et part épargnée",
+    "x": [
+      "Salaire (€)",
+      "Salaire en €"
+    ],
+    "y": [
+      "Épargne (%)",
+      "Épargne en %"
+    ],
+    "rows": [
+      [
+        "Léa",
+        1500.0,
+        6.0
+      ],
+      [
+        "Noé",
+        2100.0,
+        11.0
+      ],
+      [
+        "Ida",
+        1800.0,
+        25.0
+      ],
+      [
+        "Tom",
+        2350.0,
+        19.0
+      ],
+      [
+        "Ana",
+        3100.0,
+        4.0
+      ],
+      [
+        "Lou",
+        3850.0,
+        12.0
+      ],
+      [
+        "Paul",
+        2900.0,
+        28.0
+      ],
+      [
+        "Sara",
+        3600.0,
+        21.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Un salaire par personne. Épargne = salaire × taux, dépenses = solde exact. Exemple pour Léa, 90 € épargnés et 1 410 € dépensés. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Salaire < 2 500 €",
+      "Salaire ≥ 2 500 €",
+      "Épargne ≥ 15 %",
+      "Épargne < 15 %"
+    ],
+    "corners": [
+      "Petit salaire, belle marge",
+      "Gros salaire, belle marge",
+      "Petit salaire, peu de marge",
+      "Gros salaire, peu de marge"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      2500,
+      15
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "%"
+    ],
+    "art": [
+      "1f331",
+      "1f3e0",
+      "1f45b",
+      "1f6a6",
+      "1f697",
+      "1f3e1",
+      "1f4b0",
+      "1f3e6"
+    ]
+  },
+  {
+    "id": "AQ08",
+    "category": "Budget",
+    "heading": "Grosses charges, petite réserve ?",
+    "question": "Grosses charges, petite réserve ?",
+    "subtitle": "Profils fictifs · Charges fixes par mois et épargne disponible immédiatement",
+    "x": [
+      "Charges (€)",
+      "Charges en €"
+    ],
+    "y": [
+      "Réserve (€)",
+      "Réserve en €"
+    ],
+    "rows": [
+      [
+        "Studio",
+        680.0,
+        900.0
+      ],
+      [
+        "Colocation",
+        880.0,
+        2700.0
+      ],
+      [
+        "Logé",
+        430.0,
+        8100.0
+      ],
+      [
+        "Locataire",
+        1120.0,
+        6300.0
+      ],
+      [
+        "Maison",
+        1850.0,
+        1300.0
+      ],
+      [
+        "Crèche",
+        2170.0,
+        3100.0
+      ],
+      [
+        "Deux autos",
+        1590.0,
+        8800.0
+      ],
+      [
+        "Emprunt",
+        2010.0,
+        6800.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Même revenu mensuel disponible de 3 000 €. Charges contractuelles hors courses. Le solde couvre les autres dépenses, sans versement ce mois-ci. Réserve liquide déjà constituée. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Charges < 1 300 €",
+      "Charges ≥ 1 300 €",
+      "Réserve ≥ 4 500 €",
+      "Réserve < 4 500 €"
+    ],
+    "corners": [
+      "Peu de charges, bon coussin",
+      "Charges lourdes, bon coussin",
+      "Peu de charges, peu de marge",
+      "Charges lourdes, peu de marge"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      1300,
+      4500
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "€"
+    ],
+    "art": [
+      "1f3e2",
+      "1f91d",
+      "1f3e0",
+      "1f510",
+      "1f3e1",
+      "1f37c",
+      "1f697",
+      "1f3e6"
+    ]
+  },
+  {
+    "id": "AQ09",
+    "category": "Budget",
+    "heading": "Loyer et trajets pèsent-ils lourd dans le budget ?",
+    "question": "Loyer et trajets pèsent-ils lourd dans le budget ?",
+    "subtitle": "Profils fictifs · Part de chaque poste sur 2 500 € nets par mois",
+    "x": [
+      "Logement (%)",
+      "Logement en %"
+    ],
+    "y": [
+      "Transport (%)",
+      "Transport en %"
+    ],
+    "rows": [
+      [
+        "Vélo",
+        18.0,
+        2.0
+      ],
+      [
+        "Bus",
+        26.0,
+        6.0
+      ],
+      [
+        "Deux voitures",
+        20.0,
+        22.0
+      ],
+      [
+        "Long trajet",
+        27.0,
+        16.0
+      ],
+      [
+        "Centre",
+        43.0,
+        4.0
+      ],
+      [
+        "Tram",
+        36.0,
+        8.0
+      ],
+      [
+        "Autoroute",
+        39.0,
+        20.0
+      ],
+      [
+        "Double trajet",
+        47.0,
+        14.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Chaque point de pourcentage représente 25 €. Loyer avec charges et déplacements tous modes. Le reste des 2 500 € est consacré aux autres postes, sans découvert. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Logement < 30 %",
+      "Logement ≥ 30 %",
+      "Transport ≥ 10 %",
+      "Transport < 10 %"
+    ],
+    "corners": [
+      "Transport lourd",
+      "Double pression",
+      "Deux postes légers",
+      "Logement lourd"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      30,
+      10
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f6b2",
+      "1f690",
+      "1f697",
+      "1f686",
+      "1f3e2",
+      "1f686",
+      "1f6a6",
+      "1f697"
+    ]
+  },
+  {
+    "id": "AQ10",
+    "category": "Budget",
+    "heading": "Quel prêt pour acheter à 300 000 € ?",
+    "question": "Quel prêt pour acheter à 300 000 € ?",
+    "subtitle": "Simulation · Apport et durée à 3,5 % fixes, assurance 0,3 % du capital initial, frais 1 000 €",
+    "x": [
+      "Par mois (€)",
+      "Par mois en €"
+    ],
+    "y": [
+      "Crédit (€)",
+      "Crédit en €"
+    ],
+    "rows": [
+      [
+        "Apport de 0 € sur 12 ans",
+        2629.36,
+        79628.01,
+        "",
+        "0 k€ · 12 ans"
+      ],
+      [
+        "Apport de 0 € sur 16 ans",
+        2117.84,
+        107625.38,
+        "",
+        "0 k€ · 16 ans"
+      ],
+      [
+        "Apport de 0 € sur 20 ans",
+        1814.88,
+        136571.0,
+        "",
+        "0 k€ · 20 ans"
+      ],
+      [
+        "Apport de 0 € sur 25 ans",
+        1576.87,
+        174061.21,
+        "",
+        "0 k€ · 25 ans"
+      ],
+      [
+        "Apport de 50 000 € sur 12 ans",
+        2191.13,
+        66523.34,
+        "",
+        "50 k€ · 12 ans"
+      ],
+      [
+        "Apport de 50 000 € sur 16 ans",
+        1764.87,
+        89854.48,
+        "",
+        "50 k€ · 16 ans"
+      ],
+      [
+        "Apport de 50 000 € sur 20 ans",
+        1512.4,
+        113975.83,
+        "",
+        "50 k€ · 20 ans"
+      ],
+      [
+        "Apport de 50 000 € sur 25 ans",
+        1314.06,
+        145217.68,
+        "",
+        "50 k€ · 25 ans"
+      ],
+      [
+        "Apport de 100 000 € sur 12 ans",
+        1752.91,
+        53418.68,
+        "",
+        "100 k€ · 12 ans"
+      ],
+      [
+        "Apport de 100 000 € sur 16 ans",
+        1411.89,
+        72083.59,
+        "",
+        "100 k€ · 16 ans"
+      ],
+      [
+        "Apport de 100 000 € sur 20 ans",
+        1209.92,
+        91380.66,
+        "",
+        "100 k€ · 20 ans"
+      ],
+      [
+        "Apport de 100 000 € sur 25 ans",
+        1051.25,
+        116374.14,
+        "",
+        "100 k€ · 25 ans"
+      ]
+    ],
+    "period": "Taux fixes",
+    "kind": "Simulation",
+    "method": "Capital = 300 000 € moins apport. Taux mensuel t = 3,5 % / 12 sur n mois. Échéance = capital × [t / (1 − (1 + t)⁻ⁿ) + 0,003 / 12]. Coût hors capital = n échéances non arrondies moins capital plus frais initiaux. Hors acquisition et garantie. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Par mois < 1 650 €",
+      "Par mois ≥ 1 650 €",
+      "Coût du prêt ≥ 95 000 €",
+      "Coût du prêt < 95 000 €"
+    ],
+    "corners": [
+      "Mensualité basse, crédit cher",
+      "Deux coûts hauts",
+      "Deux coûts bas",
+      "Mensualité haute, crédit réduit"
+    ],
+    "credit": "Simulation · Assurance comprise",
+    "threshold": [
+      1650,
+      95000
+    ],
+    "counts": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "units": [
+      "€",
+      "€"
+    ],
+    "art": [
+      "1f3e0",
+      "1f3e0",
+      "1f3e0",
+      "1f3e0",
+      "1f3e1",
+      "1f3e1",
+      "1f3e1",
+      "1f3e1",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2"
+    ]
+  },
+  {
+    "id": "AQ11",
+    "category": "Budget",
+    "heading": "Où économiser sans trop se priver ?",
+    "question": "Où économiser sans trop se priver ?",
+    "subtitle": "Avis Épargnant Libre · Économie par mois et effort ressenti de 1 à 10",
+    "x": [
+      "Gain (€)",
+      "Gain en €"
+    ],
+    "y": [
+      "Effort (/10)",
+      "Effort en /10"
+    ],
+    "rows": [
+      [
+        "Doublon vidéo",
+        12.0,
+        1.0
+      ],
+      [
+        "Forfait",
+        18.0,
+        3.0
+      ],
+      [
+        "Chocolat",
+        9.0,
+        7.0
+      ],
+      [
+        "Café du matin",
+        24.0,
+        9.0
+      ],
+      [
+        "Assurance",
+        46.0,
+        2.0
+      ],
+      [
+        "Frais bancaires",
+        37.0,
+        4.0
+      ],
+      [
+        "Restaurant",
+        60.0,
+        8.0
+      ],
+      [
+        "Taxi",
+        50.0,
+        6.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Avis Épargnant Libre",
+    "method": "Un foyer fictif de 3 000 € de dépenses pour 3 000 € de revenus. Chaque ligne représente séparément une réduction de facture ou un achat supprimé, versé en épargne. Effort de 1, indolore, à 10, pénible. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Gain < 30 €",
+      "Gain ≥ 30 €",
+      "Effort ≥ 5/10",
+      "Effort < 5/10"
+    ],
+    "corners": [
+      "Beaucoup pour peu",
+      "Gros arbitrage",
+      "Petit geste",
+      "Gain facile"
+    ],
+    "credit": "Avis Épargnant Libre · Cas illustratifs",
+    "threshold": [
+      30,
+      5
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "/10"
+    ],
+    "art": [
+      "1f4fa",
+      "1f4f1",
+      "1f36b",
+      "2615",
+      "1f6e1",
+      "1f3e6",
+      "1f371",
+      "1f697"
+    ]
+  },
+  {
+    "id": "AQ12",
+    "category": "Budget",
+    "heading": "Qui gagne le plus et qui paie le plus ?",
+    "question": "Qui gagne le plus et qui paie le plus ?",
+    "subtitle": "Couples fictifs · Part de la personne citée sur 4 000 € de revenus et 1 600 € de frais communs",
+    "x": [
+      "Revenus (%)",
+      "Revenus en %"
+    ],
+    "y": [
+      "Dépenses (%)",
+      "Dépenses en %"
+    ],
+    "rows": [
+      [
+        "Aline",
+        30.0,
+        25.0
+      ],
+      [
+        "Ben",
+        42.0,
+        39.0
+      ],
+      [
+        "Cléo",
+        34.0,
+        65.0
+      ],
+      [
+        "David",
+        45.0,
+        78.0
+      ],
+      [
+        "Emma",
+        58.0,
+        20.0
+      ],
+      [
+        "Félix",
+        72.0,
+        43.0
+      ],
+      [
+        "Gaël",
+        61.0,
+        69.0
+      ],
+      [
+        "Hélène",
+        70.0,
+        55.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Le prénom désigne A. Chaque point vaut 40 € de revenu ou 16 € de contribution. B apporte et paie le complément. Les soldes couvrent les dépenses personnelles et l’épargne. Aucun partage exactement à moitié dans ces exemples. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Revenus < 50 %",
+      "Revenus ≥ 50 %",
+      "Dépenses ≥ 50 %",
+      "Dépenses < 50 %"
+    ],
+    "corners": [
+      "Gagne moins, paie plus",
+      "Gagne et paie plus",
+      "Gagne et paie moins",
+      "Gagne plus, paie moins"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      50,
+      50
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f3e0",
+      "1f91d",
+      "1f45b",
+      "1f4b3",
+      "1f4b6",
+      "1f4bc",
+      "1f3e1",
+      "1f4b0"
+    ]
+  },
+  {
+    "id": "AQ13",
+    "category": "Travail",
+    "heading": "Quels métiers cumulent effort et pression ?",
+    "question": "Quels métiers cumulent effort et pression ?",
+    "subtitle": "France, 2019 · Parts distinctes des salariés sous pression et avec au moins 3 contraintes physiques",
+    "x": [
+      "Effort (%)",
+      "Effort en %"
+    ],
+    "y": [
+      "Pression (%)",
+      "Pression en %"
+    ],
+    "rows": [
+      [
+        "A0Z : Agriculteurs, éleveurs, sylviculteurs, bûcherons",
+        66.9,
+        23.0,
+        "",
+        "Agriculteurs"
+      ],
+      [
+        "B2Z : Ouvriers qualifiés du gros œuvre du bâtiment",
+        86.5,
+        18.2,
+        "",
+        "Gros œuvre"
+      ],
+      [
+        "J3Z : Conducteurs de véhicules",
+        37.4,
+        33.0,
+        "",
+        "Conducteurs"
+      ],
+      [
+        "L1Z : Employés de la comptabilité",
+        1.0,
+        36.7,
+        "",
+        "Comptabilité"
+      ],
+      [
+        "Q0Z : Employés de la banque et des assurances",
+        3.6,
+        60.6,
+        "",
+        "Banque"
+      ],
+      [
+        "R0Z : Caissiers, employés de libre service",
+        51.7,
+        28.5,
+        "",
+        "Caisses"
+      ],
+      [
+        "S1Z : Cuisiniers",
+        63.0,
+        43.7,
+        "",
+        "Cuisiniers"
+      ],
+      [
+        "T0Z : Coiffeurs, esthéticiens",
+        27.5,
+        20.3,
+        "",
+        "Coiffure"
+      ],
+      [
+        "T4Z : Agents d'entretien",
+        59.8,
+        20.5,
+        "",
+        "Entretien"
+      ],
+      [
+        "V0Z : Aides-soignants",
+        63.2,
+        36.0,
+        "",
+        "Aides-soignants"
+      ],
+      [
+        "W0Z : Enseignants",
+        17.9,
+        41.9,
+        "",
+        "Enseignants"
+      ],
+      [
+        "W1Z : Formateurs",
+        13.3,
+        17.4,
+        "",
+        "Formateurs"
+      ]
+    ],
+    "period": "2019",
+    "kind": "Données observées",
+    "method": "Enquête Conditions de travail, dimension 3. Pression déclarée au travail. Parts de salariés par famille professionnelle en France. Gros œuvre désigne les ouvriers qualifiés. Les deux parts ne désignent pas nécessairement les mêmes individus. Seuils aux médianes de cette sélection.",
+    "sources": [
+      [
+        "France Stratégie • Indicateurs et scores",
+        "https://www.strategie-plan.gouv.fr/files/files/Publications/Excel/20231208_indicateurs_et_scores.xlsx"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Effort < 44,55 %",
+      "Effort ≥ 44,55 %",
+      "Pression ≥ 30,75 %",
+      "Pression < 30,75 %"
+    ],
+    "corners": [
+      "Pression surtout",
+      "Double contrainte",
+      "Deux contraintes rares",
+      "Effort surtout"
+    ],
+    "credit": "France Stratégie · 2019",
+    "threshold": [
+      44.55,
+      30.75
+    ],
+    "counts": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f69c",
+      "1f3d7",
+      "1f69b",
+      "1f9ee",
+      "1f3e6",
+      "1f9fe",
+      "1f373",
+      "2702",
+      "1f9f9",
+      "1fa79",
+      "1f4da",
+      "1f393"
+    ]
+  },
+  {
+    "id": "AQ14",
+    "category": "Travail",
+    "heading": "Quels métiers cumulent dimanches et imprévus ?",
+    "question": "Quels métiers cumulent dimanches et imprévus ?",
+    "subtitle": "France, 2019 · Parts distinctes, plus de 10 dimanches travaillés et planning inconnu à un mois",
+    "x": [
+      "Dimanches (%)",
+      "Dimanches en %"
+    ],
+    "y": [
+      "Incertitude (%)",
+      "Incertitude en %"
+    ],
+    "rows": [
+      [
+        "A0Z : Agriculteurs, éleveurs, sylviculteurs, bûcherons",
+        41.9,
+        43.7,
+        "",
+        "Agriculteurs"
+      ],
+      [
+        "B2Z : Ouvriers qualifiés du gros œuvre du bâtiment",
+        3.4,
+        22.0,
+        "",
+        "Gros œuvre"
+      ],
+      [
+        "L6Z : Dirigeants d'entreprises",
+        12.5,
+        32.6,
+        "",
+        "Dirigeants"
+      ],
+      [
+        "J3Z : Conducteurs de véhicules",
+        23.4,
+        55.0,
+        "",
+        "Conducteurs"
+      ],
+      [
+        "L1Z : Employés de la comptabilité",
+        0.7,
+        4.4,
+        "",
+        "Comptabilité"
+      ],
+      [
+        "Q0Z : Employés de la banque et des assurances",
+        0,
+        8.4,
+        "",
+        "Banque"
+      ],
+      [
+        "R0Z : Caissiers, employés de libre service",
+        24.5,
+        35.4,
+        "",
+        "Caisses"
+      ],
+      [
+        "S1Z : Cuisiniers",
+        37.9,
+        28.0,
+        "",
+        "Cuisiniers"
+      ],
+      [
+        "T4Z : Agents d'entretien",
+        16.9,
+        13.4,
+        "",
+        "Entretien"
+      ],
+      [
+        "V0Z : Aides-soignants",
+        54.6,
+        19.5,
+        "",
+        "Aides-soignants"
+      ],
+      [
+        "V1Z : Infirmiers, sages-femmes",
+        52.4,
+        13.1,
+        "",
+        "Infirmiers, sages-femmes"
+      ],
+      [
+        "W0Z : Enseignants",
+        10.3,
+        7.0,
+        "",
+        "Enseignants"
+      ]
+    ],
+    "period": "2019",
+    "kind": "Données observées",
+    "method": "Enquête Conditions de travail, dimension 4. Travail dominical sur le lieu de travail. Comparaison de fréquences relatives, sans prédire les horaires individuels. Parts de salariés par famille professionnelle en France. Gros œuvre désigne les ouvriers qualifiés. Les deux parts ne désignent pas nécessairement les mêmes individus. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "France Stratégie • Indicateurs et scores",
+        "https://www.strategie-plan.gouv.fr/files/files/Publications/Excel/20231208_indicateurs_et_scores.xlsx"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Dimanches < 15 %",
+      "Dimanches ≥ 15 %",
+      "Horaires imprévus ≥ 16 %",
+      "Horaires imprévus < 16 %"
+    ],
+    "corners": [
+      "Peu de dimanches, horaires flous",
+      "Dimanches et imprévus",
+      "Peu de dimanches, horaires connus",
+      "Dimanches, horaires connus"
+    ],
+    "credit": "France Stratégie · 2019",
+    "threshold": [
+      15,
+      16
+    ],
+    "counts": [
+      3,
+      2,
+      2,
+      5
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f69c",
+      "1f3d7",
+      "1f3e2",
+      "1f69b",
+      "1f9ee",
+      "1f3e6",
+      "1f9fe",
+      "1f373",
+      "1f9f9",
+      "1fa79",
+      "1f489",
+      "1f4da"
+    ]
+  },
+  {
+    "id": "AQ15",
+    "category": "Travail",
+    "heading": "Où les salariés craignent-ils pour leur emploi ?",
+    "question": "Où les salariés craignent-ils pour leur emploi ?",
+    "subtitle": "France, 2019 · Part des CDD et part des salariés inquiets pour les douze prochains mois",
+    "x": [
+      "CDD (%)",
+      "CDD en %"
+    ],
+    "y": [
+      "Inquiétude (%)",
+      "Inquiétude en %"
+    ],
+    "rows": [
+      [
+        "A0Z : Agriculteurs, éleveurs, sylviculteurs, bûcherons",
+        18.8,
+        12.5,
+        "",
+        "Agriculteurs"
+      ],
+      [
+        "B2Z : Ouvriers qualifiés du gros œuvre du bâtiment",
+        7.1,
+        9.8,
+        "",
+        "Gros œuvre"
+      ],
+      [
+        "J3Z : Conducteurs de véhicules",
+        5.9,
+        19.5,
+        "",
+        "Conducteurs"
+      ],
+      [
+        "M2Z : Ingénieurs de l'informatique",
+        1.6,
+        8.6,
+        "",
+        "Ingénieurs IT"
+      ],
+      [
+        "Q0Z : Employés de la banque et des assurances",
+        9.2,
+        20.3,
+        "",
+        "Banque"
+      ],
+      [
+        "R0Z : Caissiers, employés de libre service",
+        10.9,
+        35.5,
+        "",
+        "Caisses"
+      ],
+      [
+        "S1Z : Cuisiniers",
+        14.5,
+        15.7,
+        "",
+        "Cuisiniers"
+      ],
+      [
+        "T2A : Aides à domicile et aides ménagères",
+        12.3,
+        29.8,
+        "",
+        "Aide à domicile"
+      ],
+      [
+        "T4Z : Agents d'entretien",
+        20.6,
+        22.9,
+        "",
+        "Entretien"
+      ],
+      [
+        "V0Z : Aides-soignants",
+        24.5,
+        25.0,
+        "",
+        "Aides-soignants"
+      ],
+      [
+        "V1Z : Infirmiers, sages-femmes",
+        10.9,
+        18.4,
+        "",
+        "Infirmiers, sages-femmes"
+      ],
+      [
+        "W0Z : Enseignants",
+        5.9,
+        10.9,
+        "",
+        "Enseignants"
+      ]
+    ],
+    "period": "2019",
+    "kind": "Données observées",
+    "method": "Enquête Emploi et Conditions de travail, dimension 2. Croisement de proportions, sans identifier le contrat des répondants inquiets. Parts de salariés par famille professionnelle en France. Gros œuvre désigne les ouvriers qualifiés. Les deux parts ne désignent pas nécessairement les mêmes individus. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "France Stratégie • Indicateurs et scores",
+        "https://www.strategie-plan.gouv.fr/files/files/Publications/Excel/20231208_indicateurs_et_scores.xlsx"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "CDD < 10 %",
+      "CDD ≥ 10 %",
+      "Inquiétude ≥ 19 %",
+      "Inquiétude < 19 %"
+    ],
+    "corners": [
+      "Peu de CDD, forte crainte",
+      "CDD et inquiétude fréquents",
+      "Peu de CDD et de craintes",
+      "CDD fréquents, crainte limitée"
+    ],
+    "credit": "France Stratégie · 2019",
+    "threshold": [
+      10,
+      19
+    ],
+    "counts": [
+      3,
+      2,
+      3,
+      4
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f69c",
+      "1f3d7",
+      "1f69b",
+      "1f4bb",
+      "1f3e6",
+      "1f9fe",
+      "1f373",
+      "1faf6",
+      "1f9f9",
+      "1fa79",
+      "1f489",
+      "1f4da"
+    ]
+  },
+  {
+    "id": "AQ16",
+    "category": "Travail",
+    "heading": "Que reste-t-il du brut en Europe ?",
+    "question": "Que reste-t-il du brut en Europe ?",
+    "subtitle": "Salaire moyen en 2023 · Net annuel corrigé du coût de la vie, célibataire sans enfant",
+    "x": [
+      "Net du brut (%)",
+      "Net du brut en %"
+    ],
+    "y": [
+      "Pouvoir d’achat (SPA)",
+      "Pouvoir d’achat en SPA"
+    ],
+    "rows": [
+      [
+        "France",
+        72.42,
+        28135.37,
+        "fr"
+      ],
+      [
+        "Allemagne",
+        62.73,
+        34937.34,
+        "de"
+      ],
+      [
+        "Italie",
+        71.75,
+        25143.94,
+        "it"
+      ],
+      [
+        "Espagne",
+        78.01,
+        25914.37,
+        "es"
+      ],
+      [
+        "Pays-Bas",
+        72.7,
+        38607.41,
+        "nl"
+      ],
+      [
+        "Belgique",
+        60.15,
+        30193.73,
+        "be"
+      ],
+      [
+        "Finlande",
+        68.55,
+        29156.35,
+        "fi"
+      ],
+      [
+        "Lituanie",
+        62.1,
+        18006.06,
+        "lt"
+      ],
+      [
+        "Portugal",
+        72.86,
+        17639.02,
+        "pt"
+      ],
+      [
+        "Chypre",
+        85.43,
+        25253.73,
+        "cy"
+      ],
+      [
+        "Croatie",
+        69.4,
+        16862.15,
+        "hr"
+      ],
+      [
+        "Suède",
+        76.02,
+        29929.42,
+        "se"
+      ],
+      [
+        "Pologne",
+        76.42,
+        21477.55,
+        "pl"
+      ],
+      [
+        "Hongrie",
+        66.5,
+        17207.3,
+        "hu"
+      ]
+    ],
+    "period": "2023",
+    "kind": "Données observées",
+    "method": "Profil P1_NCH_AW100 au salaire moyen. Net en euros divisé par brut en euros. Net en SPA pour tenir compte des niveaux de prix nationaux. Seuils aux médianes de cette sélection. SPA signifie standard de pouvoir d’achat.",
+    "sources": [
+      [
+        "earn_nt_net · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=fr"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Net/brut < 72,085 %",
+      "Net/brut ≥ 72,085 %",
+      "Pouvoir d’achat ≥ 25 584,05 SPA",
+      "Pouvoir d’achat < 25 584,05 SPA"
+    ],
+    "corners": [
+      "Peu gardé, pouvoir élevé",
+      "Part et pouvoir élevés",
+      "Peu gardé, pouvoir limité",
+      "Part élevée, pouvoir limité"
+    ],
+    "credit": "Eurostat · Salaire moyen 2023",
+    "threshold": [
+      72.085,
+      25584.05
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      4
+    ],
+    "units": [
+      "%",
+      "SPA"
+    ]
+  },
+  {
+    "id": "AQ17",
+    "category": "Travail",
+    "heading": "Où le salaire réel et l’emploi ont-ils progressé ?",
+    "question": "Où le salaire réel et l’emploi ont-ils progressé ?",
+    "subtitle": "Zone euro, 2022–2023 · Net moyen après inflation et taux d’emploi des 20–64 ans",
+    "x": [
+      "Salaire réel (%)",
+      "Salaire réel en %"
+    ],
+    "y": [
+      "Emploi (pt)",
+      "Emploi en pt"
+    ],
+    "rows": [
+      [
+        "Autriche",
+        -1.23,
+        -0.1,
+        "at"
+      ],
+      [
+        "Belgique",
+        5.33,
+        0.2,
+        "be"
+      ],
+      [
+        "Finlande",
+        -0.66,
+        -0.2,
+        "fi"
+      ],
+      [
+        "France",
+        -1.23,
+        0.3,
+        "fr"
+      ],
+      [
+        "Italie",
+        -2.59,
+        1.5,
+        "it"
+      ],
+      [
+        "Lituanie",
+        2.28,
+        -0.5,
+        "lt"
+      ],
+      [
+        "Slovénie",
+        1.89,
+        -0.4,
+        "si"
+      ],
+      [
+        "Espagne",
+        1.08,
+        1.2,
+        "es"
+      ],
+      [
+        "Portugal",
+        2.23,
+        0.9,
+        "pt"
+      ],
+      [
+        "Estonie",
+        0.95,
+        0.2,
+        "ee"
+      ],
+      [
+        "Grèce",
+        2.83,
+        1.1,
+        "gr"
+      ],
+      [
+        "Slovaquie",
+        -0.93,
+        0.8,
+        "sk"
+      ]
+    ],
+    "period": "2022–2023",
+    "kind": "Données observées",
+    "method": "Sélection de pays de la zone euro. Variation du net en euros d’un célibataire sans enfant au salaire moyen, corrigée de l’IPCH annuel moyen tous postes par division des facteurs de croissance. Variation du taux d’emploi en points, deux sexes. Ces deux indicateurs ne portent pas sur les mêmes personnes. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "earn_nt_net · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=fr"
+      ],
+      [
+        "prc_hicp_aind · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=fr"
+      ],
+      [
+        "lfsi_emp_a · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table?lang=fr"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Salaire réel < 0 %",
+      "Salaire réel ≥ 0 %",
+      "Emploi ≥ 0 pt",
+      "Emploi < 0 pt"
+    ],
+    "corners": [
+      "Emploi seul en hausse",
+      "Double hausse",
+      "Double recul",
+      "Salaire seul en hausse"
+    ],
+    "credit": "Eurostat · 2022–2023",
+    "threshold": [
+      0,
+      0
+    ],
+    "counts": [
+      2,
+      3,
+      2,
+      5
+    ],
+    "units": [
+      "%",
+      "pt"
+    ]
+  },
+  {
+    "id": "AQ18",
+    "category": "Travail",
+    "heading": "Où gagne-t-on bien avec peu de chômage ?",
+    "question": "Où gagne-t-on bien avec peu de chômage ?",
+    "subtitle": "France, 2024 · Net mensuel privé en équivalent temps plein et chômage moyen",
+    "x": [
+      "Net privé (€)",
+      "Net privé en €"
+    ],
+    "y": [
+      "Chômage (%)",
+      "Chômage en %"
+    ],
+    "rows": [
+      [
+        "06 Alpes-Maritimes",
+        2683,
+        6.75,
+        "",
+        "Alpes-Maritimes",
+        "06"
+      ],
+      [
+        "13 Bouches-du-Rhône",
+        2690,
+        8.45,
+        "",
+        "Bouches-du-Rhône",
+        "13"
+      ],
+      [
+        "29 Finistère",
+        2371,
+        6.15,
+        "",
+        "Finistère",
+        "29"
+      ],
+      [
+        "31 Haute-Garonne",
+        2787,
+        7.58,
+        "",
+        "Haute-Garonne",
+        "31"
+      ],
+      [
+        "33 Gironde",
+        2584,
+        6.72,
+        "",
+        "Gironde",
+        "33"
+      ],
+      [
+        "34 Hérault",
+        2425,
+        10.1,
+        "",
+        "Hérault",
+        "34"
+      ],
+      [
+        "44 Loire-Atlantique",
+        2586,
+        5.53,
+        "",
+        "Loire-Atlantique",
+        "44"
+      ],
+      [
+        "59 Nord",
+        2538,
+        9.57,
+        "",
+        "Nord",
+        "59"
+      ],
+      [
+        "62 Pas-de-Calais",
+        2303,
+        8.53,
+        "",
+        "Pas-de-Calais",
+        "62"
+      ],
+      [
+        "69 Rhône",
+        2867,
+        6.47,
+        "",
+        "Rhône",
+        "69"
+      ],
+      [
+        "75 Paris",
+        3836,
+        5.78,
+        "",
+        "Paris",
+        "75"
+      ],
+      [
+        "78 Yvelines",
+        3238,
+        6.65,
+        "",
+        "Yvelines",
+        "78"
+      ],
+      [
+        "85 Vendée",
+        2283,
+        5.3,
+        "",
+        "Vendée",
+        "85"
+      ],
+      [
+        "93 Seine-Saint-Denis",
+        3035,
+        10.45,
+        "",
+        "Seine-Saint-Denis",
+        "93"
+      ]
+    ],
+    "period": "2024",
+    "kind": "Données observées",
+    "method": "Net moyen privé en équivalent temps plein au lieu de travail, hors agriculture et particuliers employeurs. Moyenne simple des quatre taux trimestriels CVS 2024 au lieu de résidence, parmi les actifs. Les navetteurs peuvent changer de département. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "Insee · Tous salariés, SAL G1",
+        "https://www.insee.fr/fr/statistiques/2011101?geo=DEP-75"
+      ],
+      [
+        "Insee · Chômage par trimestre",
+        "https://www.insee.fr/fr/statistiques/fichier/2012804/sl_etc_2026T3.xls"
+      ],
+      [
+        "Salaires par département",
+        "https://github.com/madmax91310/shinny-potato/blob/2a1ca7be08ece1cf2d53d507f101d147e6cefef2/src/pages/france-cartes/annuel.json"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Net privé < 2 600 €",
+      "Net privé ≥ 2 600 €",
+      "Chômage ≥ 7 %",
+      "Chômage < 7 %"
+    ],
+    "corners": [
+      "Paie basse, chômage haut",
+      "Paie haute, chômage haut",
+      "Paie basse, chômage bas",
+      "Paie haute, chômage bas"
+    ],
+    "credit": "Insee · Année 2024",
+    "threshold": [
+      2600,
+      7
+    ],
+    "counts": [
+      4,
+      3,
+      4,
+      3
+    ],
+    "units": [
+      "€",
+      "%"
+    ]
+  },
+  {
+    "id": "AQ19",
+    "category": "Villes et voyages",
+    "heading": "Votre ville est-elle chère à louer comme à acheter ?",
+    "question": "Votre ville est-elle chère à louer comme à acheter ?",
+    "subtitle": "Appartements en 2025 · Prix de vente et loyer mensuel annoncé, charges comprises",
+    "x": [
+      "Achat (€/m²)",
+      "Achat en €/m²"
+    ],
+    "y": [
+      "Loyer (€/m²)",
+      "Loyer en €/m²"
+    ],
+    "rows": [
+      [
+        "Brest · 29019",
+        2279.97,
+        12.18,
+        "",
+        "Brest"
+      ],
+      [
+        "Tours · 37261",
+        2853.97,
+        13.51,
+        "",
+        "Tours"
+      ],
+      [
+        "Grenoble · 38185",
+        2543.71,
+        13.41,
+        "",
+        "Grenoble"
+      ],
+      [
+        "Grasse · 06069",
+        3072.63,
+        16.19,
+        "",
+        "Grasse"
+      ],
+      [
+        "Montpellier · 34172",
+        3377.24,
+        15.49,
+        "",
+        "Montpellier"
+      ],
+      [
+        "Évry-Courcouronnes · 91228",
+        2409.05,
+        17.76,
+        "",
+        "Évry-Courcouronnes"
+      ],
+      [
+        "Agde · 34003",
+        4181.78,
+        13.12,
+        "",
+        "Agde"
+      ],
+      [
+        "Saint-Malo · 35288",
+        4648.0,
+        13.62,
+        "",
+        "Saint-Malo"
+      ],
+      [
+        "Vannes · 56260",
+        3975.52,
+        14.05,
+        "",
+        "Vannes"
+      ],
+      [
+        "Antibes · 06004",
+        5575.59,
+        20.25,
+        "",
+        "Antibes"
+      ],
+      [
+        "Bordeaux · 33063",
+        4258.32,
+        15.99,
+        "",
+        "Bordeaux"
+      ],
+      [
+        "Lille · 59350",
+        3782.21,
+        15.76,
+        "",
+        "Lille"
+      ]
+    ],
+    "period": "2025",
+    "kind": "Données observées",
+    "method": "Repères budgétaires de 175 000 € et 750 € pour 50 m². Appartements uniquement. Prix moyen au m² des ventes par commune, moyennes mensuelles pondérées par le nombre de ventes. Sélection avec au moins 25 ventes chaque mois en 2024 et 2025 et estimation communale du loyer d’annonce charges comprises pour un appartement type. Les biens vendus et loués diffèrent. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "Carte des loyers · appartements 2025",
+        "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145010/pred-app-mef-dhup.csv"
+      ],
+      [
+        "DVF · statistiques mensuelles",
+        "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_dvf.csv"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Achat < 3 500 €/m²",
+      "Achat ≥ 3 500 €/m²",
+      "Loyer ≥ 15 €/m²",
+      "Loyer < 15 €/m²"
+    ],
+    "corners": [
+      "Location chère",
+      "Les deux chers",
+      "Les deux abordables",
+      "Achat cher"
+    ],
+    "credit": "DVF et Carte des loyers · 2025",
+    "threshold": [
+      3500,
+      15
+    ],
+    "counts": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "units": [
+      "€/m²",
+      "€/m²"
+    ],
+    "art": [
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1"
+    ]
+  },
+  {
+    "id": "AQ20",
+    "category": "Villes et voyages",
+    "heading": "Quelle surface louer pour 900 € près de Paris ?",
+    "question": "Quelle surface louer pour 900 € près de Paris ?",
+    "subtitle": "Simulation 2025 · Distance à vol d’oiseau entre centres, loyer mensuel charges comprises",
+    "x": [
+      "Distance (km)",
+      "Distance en km"
+    ],
+    "y": [
+      "Surface (m²)",
+      "Surface en m²"
+    ],
+    "rows": [
+      [
+        "Poissy",
+        24.63,
+        47.1
+      ],
+      [
+        "Saint-Germain-en-Laye",
+        19.41,
+        38.24
+      ],
+      [
+        "Versailles",
+        17.77,
+        37.03
+      ],
+      [
+        "Orsay",
+        21.36,
+        45.97
+      ],
+      [
+        "Montrouge",
+        5.28,
+        33.94
+      ],
+      [
+        "Neuilly-sur-Seine",
+        6.72,
+        26.4
+      ],
+      [
+        "Aubervilliers",
+        6.72,
+        45.53
+      ],
+      [
+        "Bobigny",
+        8.86,
+        45.55
+      ],
+      [
+        "Créteil",
+        11.31,
+        42.8
+      ],
+      [
+        "Vincennes",
+        6.81,
+        30.6
+      ],
+      [
+        "Cergy",
+        29.64,
+        48.69
+      ],
+      [
+        "Sarcelles",
+        15.12,
+        49.88
+      ]
+    ],
+    "period": "2025",
+    "kind": "Simulation",
+    "method": "Centres communaux de l’API Géo, distance orthodromique à Paris sur une sphère de rayon 6 371 km. Aucun temps de trajet déduit. Budget de 900 € divisé par le loyer au m² charges comprises d’un appartement type. Extrapolation à prix constant, pas une offre disponible. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "Carte des loyers · appartements 2025",
+        "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145010/pred-app-mef-dhup.csv"
+      ],
+      [
+        "API Géo · Île-de-France",
+        "https://geo.api.gouv.fr/communes?codeRegion=11&fields=nom,code,centre,population"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Distance < 14 km",
+      "Distance ≥ 14 km",
+      "Surface ≥ 41 m²",
+      "Surface < 41 m²"
+    ],
+    "corners": [
+      "Grand et proche",
+      "Grand et loin",
+      "Petit et proche",
+      "Petit et loin"
+    ],
+    "credit": "Simulation · Carte des loyers 2025",
+    "threshold": [
+      14,
+      41
+    ],
+    "counts": [
+      3,
+      3,
+      2,
+      4
+    ],
+    "units": [
+      "km",
+      "m²"
+    ],
+    "art": [
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2",
+      "1f3e2"
+    ]
+  },
+  {
+    "id": "AQ21",
+    "category": "Villes et voyages",
+    "heading": "Où les loyers pèsent-ils lourd face aux prix ?",
+    "question": "Où les loyers pèsent-ils lourd face aux prix ?",
+    "subtitle": "Appartements en 2025 · Loyer annuel charges comprises sur prix d’achat et nombre de ventes",
+    "x": [
+      "Ratio (%)",
+      "Ratio en %"
+    ],
+    "y": [
+      "Ventes (ventes)",
+      "Ventes en ventes"
+    ],
+    "rows": [
+      [
+        "Antibes · 06004",
+        4.36,
+        1898,
+        "",
+        "Antibes"
+      ],
+      [
+        "Agde · 34003",
+        3.76,
+        1550,
+        "",
+        "Agde"
+      ],
+      [
+        "Saint-Malo · 35288",
+        3.52,
+        542,
+        "",
+        "Saint-Malo"
+      ],
+      [
+        "Bordeaux · 33063",
+        4.51,
+        3477,
+        "",
+        "Bordeaux"
+      ],
+      [
+        "Toulouse · 31555",
+        4.88,
+        6942,
+        "",
+        "Toulouse"
+      ],
+      [
+        "Nantes · 44109",
+        5.06,
+        4015,
+        "",
+        "Nantes"
+      ],
+      [
+        "Valence · 26362",
+        6.72,
+        871,
+        "",
+        "Valence"
+      ],
+      [
+        "Béziers · 34032",
+        7.45,
+        938,
+        "",
+        "Béziers"
+      ],
+      [
+        "Limoges · 87085",
+        7.99,
+        1362,
+        "",
+        "Limoges"
+      ],
+      [
+        "Saint-Étienne · 42218",
+        9.21,
+        2506,
+        "",
+        "Saint-Étienne"
+      ],
+      [
+        "Grenoble · 38185",
+        6.33,
+        2603,
+        "",
+        "Grenoble"
+      ],
+      [
+        "Brest · 29019",
+        6.41,
+        1995,
+        "",
+        "Brest"
+      ]
+    ],
+    "period": "2025",
+    "kind": "Données observées",
+    "method": "Ratio indicatif de loyer sur prix = 1 200 × loyer mensuel au m² / prix au m². Ni rendement net ni vacance locative. Le volume annuel dépend de la taille de la ville. Appartements uniquement. Prix moyen au m² des ventes par commune, moyennes mensuelles pondérées par le nombre de ventes. Sélection avec au moins 25 ventes chaque mois en 2024 et 2025 et estimation communale du loyer d’annonce charges comprises pour un appartement type. Les biens vendus et loués diffèrent. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "Carte des loyers · appartements 2025",
+        "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145010/pred-app-mef-dhup.csv"
+      ],
+      [
+        "DVF · statistiques mensuelles",
+        "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_dvf.csv"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Ratio < 5,7 %",
+      "Ratio ≥ 5,7 %",
+      "Ventes ≥ 1 900",
+      "Ventes < 1 900"
+    ],
+    "corners": [
+      "Ratio bas, ventes nombreuses",
+      "Ratio haut, ventes nombreuses",
+      "Ratio bas, peu de ventes",
+      "Ratio haut, peu de ventes"
+    ],
+    "credit": "DVF et Carte des loyers · 2025",
+    "threshold": [
+      5.7,
+      1900
+    ],
+    "counts": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "units": [
+      "%",
+      "ventes"
+    ],
+    "art": [
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1"
+    ]
+  },
+  {
+    "id": "AQ22",
+    "category": "Villes et voyages",
+    "heading": "Où les loyers montent-ils quand l’achat baisse ?",
+    "question": "Où les loyers montent-ils quand l’achat baisse ?",
+    "subtitle": "Appartements · Évolution du prix de vente et du loyer annoncé au m² de 2024 à 2025",
+    "x": [
+      "Achat (%)",
+      "Achat en %"
+    ],
+    "y": [
+      "Loyer (%)",
+      "Loyer en %"
+    ],
+    "rows": [
+      [
+        "Bayonne · 64102",
+        -1.87,
+        -2.89,
+        "",
+        "Bayonne"
+      ],
+      [
+        "Limoges · 87085",
+        -1.82,
+        -1.33,
+        "",
+        "Limoges"
+      ],
+      [
+        "Rouen · 76540",
+        -0.21,
+        -3.61,
+        "",
+        "Rouen"
+      ],
+      [
+        "Valence · 26362",
+        -7.1,
+        2.95,
+        "",
+        "Valence"
+      ],
+      [
+        "Bordeaux · 33063",
+        -1.93,
+        2.16,
+        "",
+        "Bordeaux"
+      ],
+      [
+        "Chambéry · 73065",
+        -3.95,
+        4.56,
+        "",
+        "Chambéry"
+      ],
+      [
+        "Vichy · 03310",
+        6.38,
+        -1.29,
+        "",
+        "Vichy"
+      ],
+      [
+        "Narbonne · 11262",
+        6.2,
+        -2.6,
+        "",
+        "Narbonne"
+      ],
+      [
+        "Ajaccio · 2A004",
+        0.48,
+        -2.89,
+        "",
+        "Ajaccio"
+      ],
+      [
+        "Grasse · 06069",
+        3.5,
+        2.6,
+        "",
+        "Grasse"
+      ],
+      [
+        "Besançon · 25056",
+        1.96,
+        3.53,
+        "",
+        "Besançon"
+      ],
+      [
+        "Rennes · 35238",
+        1.99,
+        4.27,
+        "",
+        "Rennes"
+      ]
+    ],
+    "period": "2024–2025",
+    "kind": "Données observées",
+    "method": "Variation en euros courants de chaque indicateur = 100 × (2025 / 2024 − 1). Millésimes modélisés séparément, changements de composition possibles. Ces écarts ne mesurent pas la révision des baux en cours. Appartements uniquement. Prix moyen au m² des ventes par commune, moyennes mensuelles pondérées par le nombre de ventes. Sélection avec au moins 25 ventes chaque mois en 2024 et 2025 et estimation communale du loyer d’annonce charges comprises pour un appartement type. Les biens vendus et loués diffèrent. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "Carte des loyers · appartements 2025",
+        "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145010/pred-app-mef-dhup.csv"
+      ],
+      [
+        "DVF · statistiques mensuelles",
+        "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_dvf.csv"
+      ],
+      [
+        "Carte des loyers · appartements 2024",
+        "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2024/20241205-153050/pred-app-mef-dhup.csv"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Achat < 0 %",
+      "Achat ≥ 0 %",
+      "Loyer ≥ 0 %",
+      "Loyer < 0 %"
+    ],
+    "corners": [
+      "Seul le loyer monte",
+      "Tout monte",
+      "Tout baisse",
+      "Seul l’achat monte"
+    ],
+    "credit": "DVF et Carte des loyers · 2024–2025",
+    "threshold": [
+      0,
+      0
+    ],
+    "counts": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "units": [
+      "%",
+      "%"
+    ],
+    "art": [
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1",
+      "1f3e2",
+      "1f3e0",
+      "1f3d9",
+      "1f3e1"
+    ]
+  },
+  {
+    "id": "AQ23",
+    "category": "Villes et voyages",
+    "heading": "Où partir de Paris à petit prix ?",
+    "question": "Où partir de Paris à petit prix ?",
+    "subtitle": "Simulation, juin 2025 · Aller-retour à 0,08 €/km et panier journalier aux prix nationaux",
+    "x": [
+      "Trajet (€)",
+      "Trajet en €"
+    ],
+    "y": [
+      "Jour sur place (€)",
+      "Jour sur place en €"
+    ],
+    "rows": [
+      [
+        "Rome",
+        177.11,
+        112.2,
+        "it"
+      ],
+      [
+        "Berlin",
+        140.54,
+        108.6,
+        "de"
+      ],
+      [
+        "Bruxelles",
+        42.29,
+        118.4,
+        "be"
+      ],
+      [
+        "Madrid",
+        168.39,
+        86.0,
+        "es"
+      ],
+      [
+        "Copenhague",
+        164.32,
+        141.6,
+        "dk"
+      ],
+      [
+        "Varsovie",
+        218.7,
+        83.2,
+        "pl"
+      ],
+      [
+        "Prague",
+        141.13,
+        70.0,
+        "cz"
+      ],
+      [
+        "Lisbonne",
+        232.44,
+        74.0,
+        "pt"
+      ],
+      [
+        "Helsinki",
+        305.4,
+        119.5,
+        "fi"
+      ],
+      [
+        "Stockholm",
+        247.04,
+        120.1,
+        "se"
+      ],
+      [
+        "Sofia",
+        281.21,
+        53.9,
+        "bg"
+      ],
+      [
+        "Budapest",
+        199.08,
+        80.9,
+        "hu"
+      ],
+      [
+        "Dublin",
+        124.68,
+        117.9,
+        "ie"
+      ],
+      [
+        "Ljubljana",
+        154.31,
+        92.5,
+        "si"
+      ]
+    ],
+    "period": "Juin 2025",
+    "kind": "Simulation",
+    "method": "Voyageur seul, sept nuits et sept forfaits repas et hébergement du 18 au 25 juin 2025. Aller-retour théorique depuis Paris à 0,08 €/km par sens à vol d’oiseau, sans frais fixes. Panier de 100 € par jour dans l’UE multiplié par l’indice national A0111 (restaurants et hébergement) / 100. Ni tarif réel de la capitale ni devis. Hors activités et transports locaux. Seuils aux médianes de cette sélection.",
+    "sources": [
+      [
+        "prc_ppp_ind_1 · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=fr"
+      ],
+      [
+        "GeoNames · coordonnées des capitales",
+        "https://www.geonames.org/"
+      ],
+      [
+        "Relevé de coordonnées · geonamescache",
+        "https://pypi.org/project/geonamescache/"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Trajet < 172,75 €",
+      "Trajet ≥ 172,75 €",
+      "Sur place par jour ≥ 100,55 €",
+      "Sur place par jour < 100,55 €"
+    ],
+    "corners": [
+      "Cher sur place",
+      "Cher sur les deux postes",
+      "Deux petits budgets",
+      "Trajet coûteux"
+    ],
+    "credit": "Simulation · Eurostat et GeoNames",
+    "threshold": [
+      172.75,
+      100.55
+    ],
+    "counts": [
+      3,
+      4,
+      4,
+      3
+    ],
+    "units": [
+      "€",
+      "€"
+    ]
+  },
+  {
+    "id": "AQ24",
+    "category": "Villes et voyages",
+    "heading": "Où profiter de longues journées à petit prix ?",
+    "question": "Où profiter de longues journées à petit prix ?",
+    "subtitle": "Simulation · 7 nuits depuis Paris, trajet et repas inclus · Durée du jour le 21 juin 2025",
+    "x": [
+      "Séjour (€)",
+      "Séjour en €"
+    ],
+    "y": [
+      "Jour (h)",
+      "Jour en h"
+    ],
+    "rows": [
+      [
+        "Rome",
+        962.51,
+        15.05,
+        "it"
+      ],
+      [
+        "Berlin",
+        900.74,
+        16.59,
+        "de"
+      ],
+      [
+        "Bruxelles",
+        871.09,
+        16.29,
+        "be"
+      ],
+      [
+        "Madrid",
+        770.39,
+        14.89,
+        "es"
+      ],
+      [
+        "Amsterdam",
+        910.28,
+        16.56,
+        "nl"
+      ],
+      [
+        "Varsovie",
+        801.1,
+        16.54,
+        "pl"
+      ],
+      [
+        "Prague",
+        631.13,
+        16.16,
+        "cz"
+      ],
+      [
+        "Lisbonne",
+        750.44,
+        14.71,
+        "pt"
+      ],
+      [
+        "Helsinki",
+        1141.9,
+        18.55,
+        "fi"
+      ],
+      [
+        "Stockholm",
+        1087.74,
+        18.26,
+        "se"
+      ],
+      [
+        "Zagreb",
+        820.92,
+        15.53,
+        "hr"
+      ],
+      [
+        "Athènes",
+        936.65,
+        14.64,
+        "gr"
+      ],
+      [
+        "Riga",
+        916.52,
+        17.57,
+        "lv"
+      ],
+      [
+        "Vilnius",
+        864.31,
+        17.03,
+        "lt"
+      ]
+    ],
+    "period": "Juin 2025",
+    "kind": "Simulation",
+    "method": "Voyageur seul, sept nuits et sept forfaits repas et hébergement du 18 au 25 juin 2025. Aller-retour théorique depuis Paris à 0,08 €/km par sens à vol d’oiseau, sans frais fixes. Panier de 100 € par jour dans l’UE multiplié par l’indice national A0111 (restaurants et hébergement) / 100. Ni tarif réel de la capitale ni devis. Hors activités et transports locaux. Durée géométrique entre lever et coucher, en heures décimales, sans relief ni réfraction. Calcul en radians, 24/π × arccos(−tan(latitude) × tan(23,44°)). Ce ne sont pas des heures de soleil garanti. Seuils aux médianes de cette sélection.",
+    "sources": [
+      [
+        "prc_ppp_ind_1 · Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=fr"
+      ],
+      [
+        "GeoNames · coordonnées des capitales",
+        "https://www.geonames.org/"
+      ],
+      [
+        "Relevé de coordonnées · geonamescache",
+        "https://pypi.org/project/geonamescache/"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Séjour < 885,915 €",
+      "Séjour ≥ 885,915 €",
+      "Durée du jour ≥ 16,415 h",
+      "Durée du jour < 16,415 h"
+    ],
+    "corners": [
+      "Abordable, longues journées",
+      "Cher, longues journées",
+      "Abordable, jours plus courts",
+      "Cher, jours plus courts"
+    ],
+    "credit": "Simulation · Eurostat et GeoNames",
+    "threshold": [
+      885.915,
+      16.415
+    ],
+    "counts": [
+      5,
+      2,
+      2,
+      5
+    ],
+    "units": [
+      "€",
+      "h"
+    ]
+  },
+  {
+    "id": "AQ25",
+    "category": "Quotidien",
+    "heading": "Quelle voiture fait chic à petit prix ?",
+    "question": "Quelle voiture fait chic à petit prix ?",
+    "subtitle": "Avis Épargnant Libre · Occasions fictives en France, année 2020, 80 000 km",
+    "x": [
+      "Prix (€)",
+      "Prix en €"
+    ],
+    "y": [
+      "Prestige (/10)",
+      "Prestige en /10"
+    ],
+    "rows": [
+      [
+        "Citadine",
+        9000.0,
+        2.0
+      ],
+      [
+        "Ludospace",
+        13500.0,
+        3.0
+      ],
+      [
+        "Coupé rétro",
+        15500.0,
+        8.0
+      ],
+      [
+        "Cabriolet",
+        17500.0,
+        7.0
+      ],
+      [
+        "Grand monospace",
+        24500.0,
+        4.0
+      ],
+      [
+        "Fourgon aménagé",
+        29000.0,
+        3.0
+      ],
+      [
+        "Berline luxe",
+        28000.0,
+        9.0
+      ],
+      [
+        "Roadster",
+        22000.0,
+        8.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Avis Épargnant Libre",
+    "method": "Prix de scénario et impression personnelle de 1 à 10. Même état supposé. Aucune cote ni enquête. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Prix < 19 000 €",
+      "Prix ≥ 19 000 €",
+      "Prestige ≥ 6/10",
+      "Prestige < 6/10"
+    ],
+    "corners": [
+      "Grand effet, petit prix",
+      "Luxe affiché",
+      "Simple et abordable",
+      "Discrète et chère"
+    ],
+    "credit": "Avis Épargnant Libre · Cas illustratifs",
+    "threshold": [
+      19000,
+      6
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "/10"
+    ],
+    "art": [
+      "1f697",
+      "1f690",
+      "1f697",
+      "1f697",
+      "1f690",
+      "1f69a",
+      "1f697",
+      "1f697"
+    ]
+  },
+  {
+    "id": "AQ26",
+    "category": "Quotidien",
+    "heading": "Quels modèles roulent beaucoup avec peu de pannes ?",
+    "question": "Quels modèles roulent beaucoup avec peu de pannes ?",
+    "subtitle": "Allemagne, 2022 · Km annuels par gamme, dépannages pour 1 000 voitures de 2020",
+    "x": [
+      "Kilométrage (km)",
+      "Kilométrage en km"
+    ],
+    "y": [
+      "Pannes (‰)",
+      "Pannes en ‰"
+    ],
+    "rows": [
+      [
+        "Audi A3",
+        12000,
+        2.7
+      ],
+      [
+        "BMW X1",
+        14000,
+        0.4
+      ],
+      [
+        "BMW X2",
+        12000,
+        0.6
+      ],
+      [
+        "Citroën Berlingo",
+        13000,
+        6.4
+      ],
+      [
+        "Dacia Duster",
+        15000,
+        3.7
+      ],
+      [
+        "Fiat Tipo",
+        13000,
+        5.2
+      ],
+      [
+        "Ford Focus",
+        12000,
+        3.5
+      ],
+      [
+        "Mazda CX-5",
+        16000,
+        1.8
+      ],
+      [
+        "Opel Astra",
+        11000,
+        7.2
+      ],
+      [
+        "Peugeot 3008",
+        14000,
+        4.9
+      ],
+      [
+        "VW Golf",
+        11000,
+        2.1
+      ],
+      [
+        "Renault Kadjar",
+        14000,
+        2.5
+      ]
+    ],
+    "period": "2022",
+    "kind": "Données observées",
+    "method": "Table Untere Mittelklasse. Kilométrage annuel moyen de la gamme, tous millésimes du tableau, converti en km. Interventions ADAC en 2022 pour 1 000 immatriculations de 2020. Ce ne sont ni des pannes par km ni une mesure exhaustive de fiabilité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [
+      [
+        "ADAC · Tableau des dépannages",
+        "https://assets.adac.de/image/upload/v1706796628/ADAC-eV/KOR/Text/PDF/adac-pannenstatistik-2023-2402_wbpbjs.pdf"
+      ]
+    ],
+    "checked": "2026-12-21",
+    "ends": [
+      "Kilométrage < 13 500 km",
+      "Kilométrage ≥ 13 500 km",
+      "Dépannages ≥ 3 ‰",
+      "Dépannages < 3 ‰"
+    ],
+    "corners": [
+      "Peu de km, pannes fréquentes",
+      "Beaucoup de km et de pannes",
+      "Peu de km, peu de pannes",
+      "Beaucoup de km, peu de pannes"
+    ],
+    "credit": "ADAC · Pannenstatistik 2023",
+    "threshold": [
+      13500,
+      3
+    ],
+    "counts": [
+      3,
+      4,
+      3,
+      2
+    ],
+    "units": [
+      "km",
+      "‰"
+    ],
+    "art": [
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697"
+    ]
+  },
+  {
+    "id": "AQ27",
+    "category": "Quotidien",
+    "heading": "Votre voiture coûte-t-elle cher au garage et à la pompe ?",
+    "question": "Votre voiture coûte-t-elle cher au garage et à la pompe ?",
+    "subtitle": "Simulation · 12 000 km par an, essence à 1,80 €/L et entretien de huit voitures fictives",
+    "x": [
+      "Essence (€)",
+      "Essence en €"
+    ],
+    "y": [
+      "Entretien (€)",
+      "Entretien en €"
+    ],
+    "rows": [
+      [
+        "Mini · 4,5 L/100 km",
+        972.0,
+        260,
+        "",
+        "Mini"
+      ],
+      [
+        "Citadine · 5,3 L/100 km",
+        1144.8,
+        390,
+        "",
+        "Citadine"
+      ],
+      [
+        "Compacte · 5,8 L/100 km",
+        1252.8,
+        710,
+        "",
+        "Compacte"
+      ],
+      [
+        "Break · 5 L/100 km",
+        1080.0,
+        890,
+        "",
+        "Break"
+      ],
+      [
+        "Familiale · 7,4 L/100 km",
+        1598.4,
+        330,
+        "",
+        "Familiale"
+      ],
+      [
+        "Utilitaire · 8,4 L/100 km",
+        1814.4,
+        430,
+        "",
+        "Utilitaire"
+      ],
+      [
+        "SUV · 7,9 L/100 km",
+        1706.4,
+        850,
+        "",
+        "SUV"
+      ],
+      [
+        "Sportive · 9 L/100 km",
+        1944.0,
+        660,
+        "",
+        "Sportive"
+      ]
+    ],
+    "period": "Une année",
+    "kind": "Simulation",
+    "method": "Occasions fictives de 2020 à 80 000 km. Carburant = 120 × litres aux 100 km × 1,80 €. Entretien annuel supposé, pièces et main-d’œuvre comprises. Hors assurance, décote et réparation accidentelle. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Essence < 1 400 €",
+      "Essence ≥ 1 400 €",
+      "Entretien ≥ 550 €",
+      "Entretien < 550 €"
+    ],
+    "corners": [
+      "Garage coûteux",
+      "Double facture",
+      "Deux postes légers",
+      "Carburant coûteux"
+    ],
+    "credit": "Simulation · France, 12 000 km par an",
+    "threshold": [
+      1400,
+      550
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "€"
+    ],
+    "art": [
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f697",
+      "1f690",
+      "1f69a",
+      "1f697",
+      "1f697"
+    ]
+  },
+  {
+    "id": "AQ28",
+    "category": "Quotidien",
+    "heading": "Quel achat à moins de 100 € fait gagner du temps ?",
+    "question": "Quel achat à moins de 100 € fait gagner du temps ?",
+    "subtitle": "Profil fictif · Utilisations en 30 jours et minutes gagnées à chaque usage",
+    "x": [
+      "Usages (fois)",
+      "Usages en fois"
+    ],
+    "y": [
+      "Gain (min)",
+      "Gain en min"
+    ],
+    "rows": [
+      [
+        "Entonnoir 4 €",
+        3.0,
+        1.0
+      ],
+      [
+        "Décapsuleur 6 €",
+        8.0,
+        2.0
+      ],
+      [
+        "Robot 85 €",
+        6.0,
+        16.0
+      ],
+      [
+        "Perceuse 79 €",
+        2.0,
+        12.0
+      ],
+      [
+        "Bouilloire 25 €",
+        28.0,
+        4.0
+      ],
+      [
+        "Multiprise 12 €",
+        21.0,
+        1.0
+      ],
+      [
+        "Autocuiseur 89 €",
+        18.0,
+        18.0
+      ],
+      [
+        "Coupe-légumes 22 €",
+        25.0,
+        10.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Objets d’un foyer fictif. Prix d’achat hypothétiques, temps économisé par rapport au même geste manuel, bouilloire comparée à une casserole. Aucune mesure chronométrée. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Usages < 15 fois",
+      "Usages ≥ 15 fois",
+      "Gain ≥ 7 min",
+      "Gain < 7 min"
+    ],
+    "corners": [
+      "Rare mais efficace",
+      "Fréquent et efficace",
+      "Rare, petit gain",
+      "Fréquent, petit gain"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      15,
+      7
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "fois",
+      "min"
+    ],
+    "art": [
+      "1f372",
+      "1f377",
+      "1f916",
+      "1f9f0",
+      "2615",
+      "1f50c",
+      "1f372",
+      "1f33e"
+    ]
+  },
+  {
+    "id": "AQ29",
+    "category": "Quotidien",
+    "heading": "Quel abonnement payez-vous pour rien ou presque ?",
+    "question": "Quel abonnement payez-vous pour rien ou presque ?",
+    "subtitle": "Profil fictif · Prix mensuel et jours d’utilisation sur 30 jours",
+    "x": [
+      "Par mois (€)",
+      "Par mois en €"
+    ],
+    "y": [
+      "Usage (j)",
+      "Usage en j"
+    ],
+    "rows": [
+      [
+        "Jeux",
+        8.0,
+        3.0
+      ],
+      [
+        "Presse",
+        12.0,
+        8.0
+      ],
+      [
+        "Musique",
+        11.0,
+        27.0
+      ],
+      [
+        "Stockage",
+        4.0,
+        22.0
+      ],
+      [
+        "Sport",
+        35.0,
+        4.0
+      ],
+      [
+        "Cinéma",
+        22.0,
+        6.0
+      ],
+      [
+        "Transport",
+        39.0,
+        24.0
+      ],
+      [
+        "Cours",
+        25.0,
+        18.0
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Prix mensuels et journal d’usage simulés, chaque service compté une fois par jour au maximum, sans engagement ni promotion. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Par mois < 16 €",
+      "Par mois ≥ 16 €",
+      "Usage ≥ 12 j",
+      "Usage < 12 j"
+    ],
+    "corners": [
+      "Petit prix, souvent utilisé",
+      "Cher mais utilisé",
+      "Petit prix, peu utilisé",
+      "Cher et oublié"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      16,
+      12
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "j"
+    ],
+    "art": [
+      "1f3ae",
+      "1f4f0",
+      "1f3b5",
+      "2601",
+      "1f3cb",
+      "1f3ac",
+      "1f686",
+      "1f4da"
+    ]
+  },
+  {
+    "id": "AQ30",
+    "category": "Quotidien",
+    "heading": "Quels achats coûtent cher et prennent de la place ?",
+    "question": "Quels achats coûtent cher et prennent de la place ?",
+    "subtitle": "Profil fictif · Prix neuf supposé et surface au sol hors dégagement",
+    "x": [
+      "Prix (€)",
+      "Prix en €"
+    ],
+    "y": [
+      "Surface (m²)",
+      "Surface en m²"
+    ],
+    "rows": [
+      [
+        "Tabouret",
+        40.0,
+        0.16
+      ],
+      [
+        "Commode",
+        190.0,
+        0.6
+      ],
+      [
+        "Lit",
+        220.0,
+        2.8
+      ],
+      [
+        "Table",
+        300.0,
+        1.6
+      ],
+      [
+        "Frigo",
+        750.0,
+        0.48
+      ],
+      [
+        "Fauteuil",
+        530.0,
+        0.81
+      ],
+      [
+        "Canapé",
+        890.0,
+        2.1
+      ],
+      [
+        "Grand bureau",
+        610.0,
+        1.44
+      ]
+    ],
+    "period": "Cas illustratifs",
+    "kind": "Profil fictif",
+    "method": "Empreinte rectangulaire largeur × profondeur en mètres, dans l’ordre du tableau. 0,4 × 0,4, puis 1,2 × 0,5, 1,4 × 2, 2 × 0,8, 0,6 × 0,8, 0,9 × 0,9, 2,1 × 1 et 1,8 × 0,8. Les objets sont au sol, sans superposition. Hypothèses pédagogiques, sans enquête ni représentativité. Seuils de lecture choisis pour cette comparaison.",
+    "sources": [],
+    "checked": "2026-12-21",
+    "ends": [
+      "Prix < 400 €",
+      "Prix ≥ 400 €",
+      "Surface ≥ 1 m²",
+      "Surface < 1 m²"
+    ],
+    "corners": [
+      "Peu cher mais encombrant",
+      "Cher et encombrant",
+      "Petit prix, compact",
+      "Cher mais compact"
+    ],
+    "credit": "Profil fictif · Cas illustratifs",
+    "threshold": [
+      400,
+      1
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "units": [
+      "€",
+      "m²"
+    ],
+    "art": [
+      "1fa91",
+      "1f5c4",
+      "1f6cc",
+      "1fa91",
+      "frigo",
+      "1fa91",
+      "1f6cb",
+      "1f5a5"
+    ]
+  }
+]
