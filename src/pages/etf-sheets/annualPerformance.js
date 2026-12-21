@@ -45,6 +45,6 @@ export function formatTweetPerformance(series, { includeIcon = true, annualOnly 
     : /NAV/i.test(series.method ?? '') ? !noIncome && /income|revenus/i.test(series.method ?? '')
       ? annualOnly ? 'Revenus réinvestis, frais inclus.' : 'Valeur liquidative, revenus réinvestis, frais du fonds inclus.'
       : annualOnly ? 'Frais inclus.' : 'Valeur liquidative, frais inclus.'
-    : /share total return/i.test(series.method ?? '') ? 'Performance de la part, revenus réinvestis, frais du fonds inclus.' : ''
+    : /share total return/i.test(series.method ?? '') ? noIncome ? 'Frais inclus.' : 'Performance de la part, revenus réinvestis, frais du fonds inclus.' : ''
   return `${includeIcon ? '📈 ' : ''}${heading} (${series.currency})\n${lines.length ? lines.join('\n') : series.note}${method ? '\n'+method : ''}`
 }

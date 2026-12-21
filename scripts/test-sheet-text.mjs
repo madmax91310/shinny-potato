@@ -20,6 +20,10 @@ const renderNav = distribution => formatSheetText({ ...example, distribution }, 
 assert.match(renderNav('Aucun revenu distribué'), /2025 : \+5 %\nFrais inclus\./)
 assert.match(renderNav('Capitalisant'), /2025 : \+5 %\nRevenus réinvestis, frais inclus\./)
 
+const metal = formatSheetText({ ...example, distribution: 'Aucun revenu distribué' }, { ...nav, method: 'share total return' }, [], new Date('2026-12-14'))
+assert.match(metal, /2025 : \+5 %\nFrais inclus\./)
+assert.doesNotMatch(metal, /revenus réinvestis/i)
+
 const icons={'Multi-actifs':'⚖️','Matières premières':'🛢️','Cœur de portefeuille':'🔵',
   'Sectoriels classiques':'🟢','Thématiques émergentes':'🟠',Spatial:'🚀',Stratégiques:'🟣',
   'Matières premières & Crypto':'🟡',Obligataires:'⚪'}
@@ -63,7 +67,7 @@ function check(text,e,l,d,m) {
     const lines=[title+' ('+m.period.currency+')']
     for(const {label,value} of rows) lines.push((value<0?'🔴':'🟢')+' '+label+' : '+(value>0?'+':'')+percent(value))
     if(!adjusted && /NAV/i.test(series.method)) lines.push(!noIncome && /income|revenus/i.test(series.method)?'Revenus réinvestis, frais inclus.':'Frais inclus.')
-    else if(!adjusted && /share total return/i.test(series.method)) lines.push('Performance de la part, revenus réinvestis, frais du fonds inclus.')
+    else if(!adjusted && /share total return/i.test(series.method)) lines.push(noIncome?'Frais inclus.':'Performance de la part, revenus réinvestis, frais du fonds inclus.')
     assert.equal(blocks.shift(),lines.join('\n'))
   }
   const [why,risk,closing,question,notice]=blocks
