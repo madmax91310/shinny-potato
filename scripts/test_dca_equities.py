@@ -61,6 +61,34 @@ class DcaEquities(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 class CompleteHoldings(unittest.TestCase):
+    def test_em_ex_china_preserves_explicit_other_only_on_matching_book(self):
+        from collect_dca_complete_holdings import parse_complete
+        body = DcaEquities().body()
+        body['productId'] = '315592'
+        isin = 'IE00BMG6Z448'
+        facts = body['componentsByNameMap']['keyFundFacts']['containersByNameMap']['default']['dataPointsByNameMap']
+        facts.update(isin={'value': isin}, productStructure={'value': 'Physical'}, assetClass={'value': 'Equity'})
+        points = body['componentsByNameMap']['holdings']['containersByNameMap']['all']['dataPointsByNameMap']
+        for key in ('ticker', 'marketCurrencyCode', 'exchange'):
+            points[key] = {'value': ['A', 'B']}
+        points['sectorName']['value'][0] = 'Other'
+        points['holdingPercent']['value'] = [0.00004, 99.7]
+        url = 'https://www.blackrock.com/product-data/api/v2/get-product-data?portfolioId=315592'
+        def book():
+            return parse_complete(body, isin, url, dt.datetime(2026, 10, 15, tzinfo=dt.timezone.utc))[0]
+        record = book()
+        allocations = record['compositionFacts']
+        for field in ('countries', 'sectors'):
+            self.assertEqual(allocations[field]['asOf'], record['asOf'])
+            self.assertAlmostEqual(sum(r['weightPct'] for r in allocations[field]['rows']), 99.70004)
+        self.assertIn({'name': 'Non classé', 'weightPct': 0.00004}, allocations['sectors']['rows'])
+        for label in ('Unknown', '-', ''):
+            points['sectorName']['value'][0] = label
+            self.assertNotIn('compositionFacts', book())
+        points['sectorName']['value'][0] = 'Other'
+        points['countryOfRisk']['value'][0] = 'Other'
+        self.assertNotIn('compositionFacts', book())
+
     def test_identity_and_partial_security_list(self):
         from collect_dca_complete_holdings import parse_complete
         b=DcaEquities().body()

@@ -15,13 +15,15 @@ import config from './index-company-sources.json' with { type: 'json' }
 import identities from '../src/data/index-company-identities.json' with { type: 'json' }
 import { calculateConcentration, retainQualifiedComposition, qualifyPhysicalProxyIdentity } from '../src/data/index-concentration-core.js'
 import {nativeIndexCompanyView,retainIndexCompanyView} from './lib/native-index-company-view.mjs'
-import { emImiCompanyConcentration } from './lib/em-imi-company-concentration.mjs'
+import { emImiCompanyConcentration, latestExChinaView, checkExChinaDates } from './lib/em-imi-company-concentration.mjs'
 
 const expectedIndexIds = [...new Set([...SHEETS.map(d=>d.id),...config.additionalIndices.map(d=>d.id),...Object.keys(config.physicalProxies),...Object.keys(config.nativeReferences??{})])]
 const contractReportAt=process.argv.indexOf('--report')
 const individualContract=contractReportAt>=0?producerContract('index-company-qualification','index-company-qualification-observations',expectedIndexIds.map(id=>({id:'qualification:'+id,instrument:id,fields:['company-composition'],selected:true}))):null
 if(individualContract)individualContract.start(process.argv[contractReportAt+1])
 const output = {}
+const exChina = 'msci-em-ex-china'
+let exChinaDates
 const labelRows = rows => rows.map(row => [row.label ?? row.name, row.weightPct])
 const missing = reason => ({ available: false, reason })
 const officialSpCompositions = new Set(['sp-global-dividend-aristocrats', 'sp-euro-dividend-aristocrats'])
@@ -87,6 +89,11 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
       (embedded?.method === 'same-date-state-street-published-allocations' && sameProof(full.identitySourceUrl, full.identitySha256))
     const embeddedMethod = boundToBook && embedded.asOf === full.asOf && embedded.basis === 'fund' && embeddedAllocationMethods.get(embedded.method)
     const allocations = embeddedMethod ? embedded : fund
+    if (id === exChina) {
+      exChinaDates = [full.asOf, allocations?.countries?.asOf, allocations?.sectors?.asOf]
+      checkExChinaDates(full, allocations, holdingsStatus[proxy.isin])
+      if (full.asOf < qualified[id]?.companies?.asOf) throw Error('Date de composition en recul')
+    }
     if (!allocationFields.every(key => allocations?.[key]?.asOf === full.asOf && allocations[key].rows?.length)) {
       const date = block => block?.asOf ?? 'absente'
       throw new Error(`Dates des positions, pays et secteurs incompatibles (positions ${full.asOf}, pays ${date(allocations?.countries)}, secteurs ${date(allocations?.sectors)}) ; aucun mélange de photographies`)
@@ -118,11 +125,20 @@ for (const definition of [...SHEETS, ...config.additionalIndices.map(c => ({ ...
 }
 const failures = []
 for (const [id, candidate] of Object.entries(output)) {
-  const saved = qualified[id]?.companies
+  const saved = id === exChina ? latestExChinaView(qualified[id]) : qualified[id]?.companies
   const previous = officialSpCompositions.has(id) && saved?.approximation ? undefined : saved
   output[id] = candidate.sourceBasis==='qualified-native-index'||previous?.sourceBasis==='qualified-native-index'
     ? retainIndexCompanyView(candidate,previous) : retainQualifiedComposition(candidate, previous)
-  if (!candidate.available && previous?.available) failures.push({ id, field: 'company-composition', error: candidate.reason })
+  if (id === exChina) {
+    const view = output[id]
+    const [positions, countries, sectors] = exChinaDates ?? []
+    const reason = candidate.reason ?? view.refresh?.error
+    console.log(`MSCI EM ex China — positions ${positions ?? 'absentes'}, pays ${countries ?? 'absents'}, secteurs ${sectors ?? 'absents'} — ` +
+      (view.retained || !view.available
+        ? `qualification bloquée, date conservée ${view.asOf ?? 'aucune'} : ${reason}. Prochaine qualification quotidienne à 06:40 UTC.`
+        : `composition qualifiée au ${view.asOf}, contrôle source ${view.checkedAt}`))
+  }
+  if (!candidate.available && (previous?.available || id === exChina)) failures.push({ id, field: 'company-composition', error: candidate.reason })
   if(candidate.available&&output[id].retained&&output[id].refresh?.status==='failed')
     failures.push({id,field:'company-composition',error:output[id].refresh.error})
   if (process.argv.includes('--apply') && candidate.available && !output[id].retained &&

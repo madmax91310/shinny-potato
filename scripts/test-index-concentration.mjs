@@ -7,7 +7,7 @@ import records from '../src/data/index-company-compositions.json' with { type: '
 import observations from '../src/data/index-company-observations.json' with { type: 'json' }
 import full from '../src/data/dca-complete-holdings.json' with { type: 'json' }
 import { SHEETS } from '../src/data/index-factsheets.js'
-import { emImiCompanyConcentration } from './lib/em-imi-company-concentration.mjs'
+import { emImiCompanyConcentration, latestExChinaView, checkExChinaDates } from './lib/em-imi-company-concentration.mjs'
 const grouped = aggregateCompanies([
   {isin:'US02079K3059',name:'Alphabet A',weightPct:3.14159}, {isin:'US02079K1079',name:'Different class label',weightPct:2.71828},
   {isin:'KR7005930003',name:'Samsung Electronics',weightPct:4}, {isin:'KR7005931001',name:'Preferred',weightPct:1},
@@ -319,3 +319,48 @@ const bayer = name => aggregateCompanies([{name, weightPct:3.220145,
   isin:companySources.reviewedSecurityLabels[name]}],identities)
 assert.deepEqual(bayer('BAYER AG-REG')[0].securities,['DE000BAY0017'])
 assert.throws(()=>bayer('BAYER AG-REG UNREVIEWED'), /Identifiant/)
+
+// Simulated independent publication clocks. A delayed or failed collection
+// must not renew the saved source clock, even when the previous view is fresh.
+{
+  const date = '2026-12-18', prior = '2026-12-15', now = Date.parse('2026-12-21')
+  const book = { asOf: date, checkedAt: '2026-12-20', rows: [{weightPct: 99}] }
+  const status = { status: 'validated', asOf: date, lastSuccessAt: book.checkedAt }
+  const band = asOf => ({ asOf, rows: [{ name: 'Test', weightPct: 99 }] })
+  const lag = { countries: band(prior), sectors: band(prior) }
+  const view = asOf => {
+    const top = Array.from({length: 10}, (_, i) => ({name: 'Company ' + i, weightPct: 9}))
+    return { available: true, sourceIsin: 'IE00BMG6Z448', asOf, checkedAt: asOf, top,
+      refresh: {status:'validated', lastSuccessAt: asOf},
+      visualFacts: { asOf, countries: [['A',99]], sectors: [['B',99]], holdings: top.map(r => [r.name,r.weightPct]) } }
+  }
+  const history = { companiesHistory: { [prior]: view(prior), '2026-12-14': view('2026-12-14') } }
+  const original = structuredClone(history)
+  assert.throws(() => checkExChinaDates(book, lag, status, now), /décalées/)
+  const missing = { available:false, reason:'Décalage' }
+  assert.equal(retainQualifiedComposition(missing, latestExChinaView({})).available, false)
+  const kept = retainQualifiedComposition(missing, latestExChinaView(history))
+  assert.equal(kept.asOf, prior)
+  assert.equal(kept.refresh.lastSuccessAt, prior)
+  assert.equal(kept.refresh.status, 'failed')
+  assert.deepEqual(kept.visualFacts, original.companiesHistory[prior].visualFacts)
+  assert.deepEqual(history, original)
+  const aligned = { countries: band(date), sectors: band(date) }
+  assert.throws(() => checkExChinaDates(book, aligned, undefined, now), /indisponible/)
+  assert.throws(() => checkExChinaDates(book, aligned, {...status,status:'failed'}, now), /indisponible/)
+  assert.throws(() => checkExChinaDates(book, {...aligned,sectors:{asOf:date,rows:[]}}, status, now), /invalide/)
+  assert.throws(() => checkExChinaDates(kept, lag, {...status,asOf:prior,lastSuccessAt:prior}, Date.parse('2027-01-01')), /expirée/)
+  const corrupt = structuredClone(aligned)
+  corrupt.countries.rows[0].weightPct = 98
+  assert.throws(() => checkExChinaDates({...book, compositionFacts:corrupt}, corrupt, status, now), /Poids/)
+  checkExChinaDates(book, aligned, status, now)
+  const next = view(date)
+  for (let pass = 0; pass < 2; pass++) {
+    const chosen = retainQualifiedComposition(next, latestExChinaView(history))
+    assert.equal(chosen, next)
+    history.companiesHistory[chosen.asOf] ??= chosen
+  }
+  assert.equal(Object.keys(history.companiesHistory).length, 3)
+  assert.deepEqual(latestExChinaView(history), next)
+  assert.equal(retainQualifiedComposition(view(prior), next).asOf, date)
+}
