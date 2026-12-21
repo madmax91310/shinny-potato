@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Link,
   useLocation,
@@ -193,8 +193,8 @@ function Sheet({ card }) {
 }
 
 export default function Graphiques() {
-  const [params, set] = useSearchParams()
-  const { state } = useLocation()
+  const [params] = useSearchParams()
+  const { state, hash } = useLocation()
   const navigate = useNavigate()
   const [query, search] = useState('')
   const catalog = useRef(null)
@@ -209,13 +209,18 @@ export default function Graphiques() {
     results.findIndex((c) => c.id === params.get('id')),
   )
   const card = results[index]
+  const go = useCallback(
+    (id) => {
+      const next = new URLSearchParams(params)
+      next.set('id', id)
+      navigate({ search: next.toString(), hash }, { replace: true, state })
+    },
+    [params, navigate, hash, state],
+  )
   useEffect(() => {
-    if (card && params.get('id') !== card.id)
-      set({ id: card.id }, { replace: true, state })
-  }, [card, params, set, state])
-  function go(id) {
-    set({ id }, { replace: true, state })
-  }
+    // Preserve the original Pages URL until a selection is made.
+    if (card && (query || group) && params.get('id') !== card.id) go(card.id)
+  }, [card, query, group, params, go])
   function step(n) {
     go(results[(index + n + results.length) % results.length].id)
   }
