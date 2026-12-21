@@ -1,4 +1,5 @@
 const PATHS = {
+  '/graphiques': 'M3 3v18h18M7 16v-6m5 6V4m5 12V8',
   '/humour-boursier': 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 6 8 0M8 9h.2M16 9h.2',
   '/flux-etf': 'M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4',
   '/le-budget-de': 'M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h3m4 0h1M8 16h3m4 0h1',

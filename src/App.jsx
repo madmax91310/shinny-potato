@@ -24,6 +24,7 @@ const Humour = lazy(() => import('./pages/humour/App'))
 const TweetBank = lazy(() => import('./pages/tweet-bank/App'))
 const FactsheetTweets = lazy(() => import('./pages/factsheet-tweets/App'))
 const DataSearch = lazy(() => import('./pages/data-search/App'))
+const Graphiques = lazy(() => import('./pages/graphiques/App'))
 const FranceCartes = lazy(() => import('./pages/france-cartes/App'))
 const HouseholdApp = lazy(() => import('./pages/france-100-menages/App'))
 const DataReview = lazy(() => import('./pages/data-review/App'))
@@ -42,6 +43,7 @@ const FORMAT_COMPONENTS = {
 // Individual publication routes load their own engine and sources.
 // The old /tweet-midi URL remains available for saved links.
 const TOOL_ELEMENTS = {
+  '/graphiques': <Graphiques />,
   '/flux-etf': <EtfFlows />,
   '/idees-classements': <RankingIdeas />,
   '/classements-performances': <PerformanceRankings />,

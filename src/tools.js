@@ -8,6 +8,7 @@ import { INVESTORS } from './data/investor-roster.js'
 // Les couleurs historiques servent aux contenus exportés ; l’accueil emploie des icônes sobres.
 export const TOOLS = [
   ETF_FLOW_TOOL,
+  { to: '/graphiques', title: 'Graphiques', icon: '📊', accent: '#2458d3', description: '100 questions et graphiques à quatre quadrants à télécharger.', status: 'disponible' },
   { to: '/patrimoine-personnalites', title: 'Le patrimoine des personnalités', icon: '🏛️', accent: '#65d5b0',
     publicationDay: 'Publication ponctuelle', description: 'Comparer des déclarations et distinguer participation et patrimoine personnel.', status: 'disponible' },
   { to: '/idees-classements', title: 'Idées de publications',
@@ -143,7 +144,7 @@ export const TOOLS = [
 export const TOOL_GROUPS = [
   { id: 'compare', title: 'Comparer et simuler', description: 'Mettre les placements et leurs résultats en perspective.', paths: ['/classements-performances', '/comparatif-courtiers', '/calculateur-investissement'] },
   { id: 'portfolio', title: 'Construire un portefeuille', description: 'Explorer des allocations et les choix des investisseurs.', paths: ['/le-dca-de', '/le-budget-de', '/generateur-portefeuilles', '/portefeuilles-investisseurs'] },
-  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/flux-etf', '/idees-classements', '/fiches-pratiques', '/radar-editorial', '/presentations', '/patrimoine-personnalites', '/fiche-lexique', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/france-en-cartes', '/france-100-menages', '/humour-boursier', '/banque-tweets'] },
+  { id: 'publish', title: 'Préparer une publication', description: 'Choisir un sujet, préparer son texte et ses visuels.', paths: ['/graphiques', '/flux-etf', '/idees-classements', '/fiches-pratiques', '/radar-editorial', '/presentations', '/patrimoine-personnalites', '/fiche-lexique', '/il-y-a-x-ans', '/performance-depuis', '/pouvoir-achat', '/fiches-etf', '/tweets-factsheets', '/france-en-cartes', '/france-100-menages', '/humour-boursier', '/banque-tweets'] },
   { id: 'data', title: 'Gérer les données', description: 'Retrouver les sources et les prochaines mises à jour.', paths: ['/bibliotheque-donnees', '/donnees-a-revoir'] },
 ].map(group => ({ ...group, tools: group.paths.map(path => ({ ...TOOLS.find(tool => tool.to === path), summary: TOOL_SUMMARIES[path] })).filter(tool => !tool.hidden) }))
 
@@ -153,7 +154,7 @@ export const WEEKLY_ORDER = [
   '/idees-classements',
   '/radar-editorial', '/fiches-pratiques',
   '/fiche-lexique', '/tweets-factsheets',
-  '/france-en-cartes', '/france-100-menages', '/generateur-portefeuilles',
+  '/graphiques', '/france-en-cartes', '/france-100-menages', '/generateur-portefeuilles',
   '/performance-depuis', '/calculateur-investissement',
   '/classements-performances',
   '/fiches-etf',
@@ -170,7 +171,7 @@ export const HOME_TOOLS = TOOL_GROUPS.flatMap(group => group.tools.map(tool => (
 export const LIBRARY = [
   ['news', 'Actualité', ['/radar-editorial', '/flux-etf', '/idees-classements']],
   ['learn', 'Pédagogie', ['/fiches-etf', '/presentations', '/patrimoine-personnalites', '/fiche-lexique', '/fiches-pratiques', '/tweets-factsheets']],
-  ['chart', 'Comparaisons', ['/comparatif-courtiers', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
+  ['chart', 'Comparaisons', ['/graphiques', '/comparatif-courtiers', '/classements-performances', '/performance-depuis', '/il-y-a-x-ans', '/calculateur-investissement']],
   ['case', 'Portefeuilles', ['/le-dca-de', '/generateur-portefeuilles', '/portefeuilles-investisseurs']],
   ['budget', 'Budget et économie', ['/le-budget-de', '/pouvoir-achat', '/france-en-cartes', '/france-100-menages']],
   ['library', 'Bibliothèque et gestion', ['/humour-boursier', '/banque-tweets', '/bibliotheque-donnees', '/donnees-a-revoir']],

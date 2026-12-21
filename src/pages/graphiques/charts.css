@@ -1,0 +1,186 @@
+.charts {
+  max-width: 760px;
+  margin: auto;
+  padding: 14px 12px 60px;
+  color: #172e50;
+  font: 16px/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+.charts h1,
+.charts h2 {
+  font:
+    bold 36px/1.14 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 10px 0 16px;
+}
+.charts h2 {
+  font-size: clamp(23px, 4vw, 32px);
+}
+.charts h3 {
+  font-weight: bold;
+  margin-top: 18px;
+}
+.charts p {
+  margin: 12px 0;
+}
+.charts a,
+.charts .charts-back {
+  color: #1c48b8;
+  text-decoration: underline;
+}
+.charts :is(input, button, .chart-actions a) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #d5dce7;
+  border-radius: 12px;
+  background: white;
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.charts input {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.charts .charts-back {
+  border: none;
+  background: none;
+  padding: 0;
+}
+.chart-actions,
+.chart-nav,
+.chart-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  justify-content: space-between;
+}
+.chart-nav button:last-child {
+  margin-left: auto;
+}
+.chart-nav button {
+  color: #1943ad;
+  font-weight: 650;
+  min-width: 44px;
+}
+.charts article {
+  margin-top: 22px;
+}
+.charts small {
+  color: #006957;
+  font-weight: 700;
+}
+.chart-actions {
+  align-items: stretch;
+}
+.chart-actions :is(a, button) {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.charts .chart-actions a {
+  background: #1c48b8;
+  color: white;
+  text-decoration: none;
+}
+.charts :disabled,
+.charts [aria-disabled='true'] {
+  opacity: 0.55;
+}
+.chart-status {
+  font-size: 14px;
+  min-height: 24px;
+}
+.charts .chart-image {
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.charts img {
+  width: 100%;
+  display: block;
+}
+.charts dialog {
+  margin: auto;
+  max-width: 96vw;
+  max-height: 94dvh;
+  overflow: auto;
+  background: white;
+}
+.charts dialog::backdrop {
+  background: #112c46b0;
+}
+.charts dialog button {
+  position: sticky;
+  top: 6px;
+  left: 6px;
+}
+.charts dialog img {
+  width: 1650px;
+  max-width: none;
+}
+.charts details {
+  margin-top: 14px;
+  border-top: 1px solid #cdd7de;
+  padding: 12px 0;
+}
+.charts summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.chart-table {
+  max-height: 50vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.charts table {
+  width: 100%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.charts th,
+.charts td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #d5dce7;
+  text-align: right;
+}
+.charts tr > :first-child {
+  text-align: left;
+  width: 48%;
+}
+.charts th {
+  position: sticky;
+  top: 0;
+  background: #eff4fa;
+}
+.chart-filters div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.chart-filters button {
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.chart-catalog div {
+  max-height: 45vh;
+  overflow: auto;
+}
+.chart-catalog button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.charts button:is([aria-pressed='true'], [aria-current='true']) {
+  background: #172e50;
+  color: white;
+}

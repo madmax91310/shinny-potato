@@ -1,0 +1,311 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router-dom'
+import cards from './data.json'
+import { alternative, normalize } from './lib.js'
+import { render } from './image.js'
+import './charts.css'
+
+const categories = [...new Set(cards.map((c) => c.category))]
+const matches = (query, value) =>
+  normalize(value).includes(normalize(query.trim()))
+const number = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 5 })
+
+function Method({ card, alt }) {
+  const [query, search] = useState('')
+  const rows = card.rows.filter((r) => matches(query, r.join(' ')))
+  return (
+    <details>
+      <summary>Données et méthode</summary>
+      <p>
+        {card.period} · Consultation du{' '}
+        {card.checked.split('-').reverse().join('/')}
+      </p>
+      <p>
+        → {card.x[1]}
+        <br />↑ {card.y[1]}
+      </p>
+      <p>{card.method}</p>
+      <p>
+        Les points montrent les rangs de la sélection, du plus faible au plus
+        élevé. Le centre correspond au milieu des rangs. Les signes − et +
+        indiquent le sens de lecture, sans seuil absolu. Les ex æquo partagent
+        le rang moyen. Les distances ne mesurent pas les écarts de valeur.
+      </p>
+      <input
+        type="search"
+        aria-label="Rechercher dans les données"
+        placeholder="Rechercher dans le tableau"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+      <div className="chart-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Élément</th>
+              <th>→ {card.x[0]}</th>
+              <th>↑ {card.y[0]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, x, y, , short]) => (
+              <tr key={name}>
+                <td>
+                  {short && (
+                    <b>
+                      {short}
+                      <br />
+                    </b>
+                  )}
+                  {name}
+                </td>
+                <td>{number(x)}</td>
+                <td>{number(y)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!rows.length && 'Aucun résultat'}
+      </div>
+      {card.checks && (
+        <details>
+          <summary>Écarts annuels avec les performances publiées</summary>
+          <p>
+            En points, série mensuelle moins référence annuelle en euros, de
+            2021 à 2025.
+          </p>
+          {card.checks.map(([isin, ...values]) => (
+            <p key={isin}>
+              {isin} • {values.map(number).join(' / ')}
+            </p>
+          ))}
+        </details>
+      )}
+      <h3>Texte alternatif</h3>
+      <p>{alt}</p>
+      {!!card.sources.length && <h3>Sources</h3>}
+      {card.sources.map(([label, url], i) => (
+        <a key={i} href={url} target="_blank" rel="noreferrer">
+          {label}
+          <br />
+        </a>
+      ))}
+      {card.rows.some((row) => row[3]) && (
+        <p>
+          Drapeaux •{' '}
+          <a href="https://github.com/lipis/flag-icons">flag-icons</a> ©
+          Panayiotis Lipiridis, MIT.
+        </p>
+      )}
+    </details>
+  )
+}
+
+function Sheet({ card }) {
+  const [url, setUrl] = useState('')
+  const [message, setMessage] = useState('')
+  const zoom = useRef(null)
+  const alt = alternative(card)
+  useEffect(() => {
+    const controller = new AbortController()
+    let src
+    render(card, controller.signal)
+      .then((blob) => {
+        if (controller.signal.aborted) return
+        src = URL.createObjectURL(blob)
+        setUrl(src)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setMessage('Impossible de créer le PNG. Rechargez la page.')
+      })
+    return () => {
+      controller.abort()
+      if (src) URL.revokeObjectURL(src)
+    }
+  }, [card])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(card.question)
+      setMessage('Question copiée')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(document.getElementById('chart-question'))
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      setMessage(
+        document.execCommand('copy')
+          ? 'Question copiée'
+          : 'Copiez le texte sélectionné.',
+      )
+    }
+  }
+  return (
+    <article>
+      <small>
+        {card.category} · N° {card.id} · {card.period}
+        {card.kind && ' · ' + card.kind}
+      </small>
+      <h2 id="chart-question">{card.question}</h2>
+      <div className="chart-actions">
+        <button onClick={copy}>Copier la question</button>
+        <a
+          aria-disabled={!url}
+          href={url || undefined}
+          download={'el-' + card.id + '.png'}
+        >
+          Télécharger le PNG
+        </a>
+      </div>
+      <div className="chart-status">
+        <span role="status">{message}</span>
+        {url && (
+          <a href={url} target="_blank" rel="noreferrer">
+            Ouvrir le PNG seul
+          </a>
+        )}
+      </div>
+      {url ? (
+        <button
+          className="chart-image"
+          aria-label="Agrandir le graphique"
+          onClick={() => zoom.current.showModal()}
+        >
+          <img src={url} alt={alt} />
+          <span>Agrandir le graphique</span>
+        </button>
+      ) : (
+        <p aria-busy="true">Préparation du graphique…</p>
+      )}
+      <dialog ref={zoom}>
+        <button onClick={() => zoom.current.close()}>Fermer</button>
+        {url && <img src={url} alt={alt} />}
+      </dialog>
+      <Method card={card} alt={alt} />
+    </article>
+  )
+}
+
+export default function Graphiques() {
+  const [params] = useSearchParams()
+  const { state, hash } = useLocation()
+  const navigate = useNavigate()
+  const [query, search] = useState('')
+  const catalog = useRef(null)
+  const [group, filter] = useState('')
+  const results = cards.filter(
+    (c) =>
+      (!group || c.category === group) &&
+      matches(query, [c.id, c.question, c.x, c.y, ...c.rows].join(' ')),
+  )
+  const index = Math.max(
+    0,
+    results.findIndex((c) => c.id === params.get('id')),
+  )
+  const card = results[index]
+  const go = useCallback(
+    (id) => {
+      const next = new URLSearchParams(params)
+      next.set('id', id)
+      navigate({ search: next.toString(), hash }, { replace: true, state })
+    },
+    [params, navigate, hash, state],
+  )
+  useEffect(() => {
+    // Preserve the original Pages URL until a selection is made.
+    if (card && (query || group) && params.get('id') !== card.id) go(card.id)
+  }, [card, query, group, params, go])
+  function step(n) {
+    go(results[(index + n + results.length) % results.length].id)
+  }
+  return (
+    <div className="charts">
+      {state?.fromLibrary ? (
+        <button className="charts-back" onClick={() => navigate(-1)}>
+          ← Retour
+        </button>
+      ) : (
+        <Link to="/">← Planning</Link>
+      )}
+      <h1>Graphiques</h1>
+      <div className="chart-filters">
+        <input
+          type="search"
+          placeholder="Sujet ou élément"
+          aria-label="Sujet ou élément"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        <div role="group" aria-label="Catégorie">
+          {['', ...categories].map((c) => (
+            <button
+              key={c}
+              aria-pressed={group === c}
+              onClick={() => filter(c)}
+            >
+              {c || `Toutes (${cards.length})`}
+            </button>
+          ))}
+        </div>
+      </div>
+      {card ? (
+        <>
+          <details ref={catalog} className="chart-catalog">
+            <summary>Choisir une fiche · {card.id}</summary>
+            <div>
+              {results.map((c) => (
+                <button
+                  key={c.id}
+                  aria-current={c.id === card.id}
+                  onClick={() => {
+                    go(c.id)
+                    catalog.current.open = false
+                    catalog.current.querySelector('summary').focus()
+                  }}
+                >
+                  {c.id} · {c.question}
+                </button>
+              ))}
+            </div>
+          </details>
+          <div className="chart-nav">
+            <button
+              disabled={results.length < 2}
+              onClick={() => step(-1)}
+              aria-label="Précédente"
+            >
+              ←
+            </button>
+            <span>
+              {index + 1} / {results.length}
+            </span>
+            <button
+              disabled={results.length < 2}
+              onClick={() => step(1)}
+              aria-label="Suivante"
+            >
+              →
+            </button>
+            <button
+              disabled={results.length < 2}
+              onClick={() =>
+                step(1 + Math.floor(Math.random() * (results.length - 1)))
+              }
+            >
+              Au hasard
+            </button>
+          </div>
+          <Sheet key={card.id} card={card} />
+        </>
+      ) : (
+        <p>Aucune fiche trouvée.</p>
+      )}
+    </div>
+  )
+}
