@@ -13,6 +13,13 @@ for (const {etf,annual,commodities,expected} of frozen) {
   assert.equal(formatSheetText(etf,annual,commodities,new Date('2026-12-14')),expected)
 }
 
+// Un métal physique ne produit pas les revenus évoqués par la méthode NAV générique.
+const nav = { values: [5], calendarYears: [2025], currency: 'USD', method: 'NAV, income reinvested' }
+const example = frozen[0].etf
+const renderNav = distribution => formatSheetText({ ...example, distribution }, nav, [], new Date('2026-12-14'))
+assert.match(renderNav('Aucun revenu distribué'), /2025 : \+5 %\nFrais inclus\./)
+assert.match(renderNav('Capitalisant'), /2025 : \+5 %\nRevenus réinvestis, frais inclus\./)
+
 const icons={'Multi-actifs':'⚖️','Matières premières':'🛢️','Cœur de portefeuille':'🔵',
   'Sectoriels classiques':'🟢','Thématiques émergentes':'🟠',Spatial:'🚀',Stratégiques:'🟣',
   'Matières premières & Crypto':'🟡',Obligataires:'⚪'}
@@ -55,7 +62,7 @@ function check(text,e,l,d,m) {
     const title='📈 Performances annuelles'+(adjusted?' · cours ajustés, distributions réinvesties':'')
     const lines=[title+' ('+m.period.currency+')']
     for(const {label,value} of rows) lines.push((value<0?'🔴':'🟢')+' '+label+' : '+(value>0?'+':'')+percent(value))
-    if(!adjusted && /NAV/i.test(series.method)) lines.push(/income|revenus/i.test(series.method)?'Revenus réinvestis, frais inclus.':'Frais inclus.')
+    if(!adjusted && /NAV/i.test(series.method)) lines.push(!noIncome && /income|revenus/i.test(series.method)?'Revenus réinvestis, frais inclus.':'Frais inclus.')
     else if(!adjusted && /share total return/i.test(series.method)) lines.push('Performance de la part, revenus réinvestis, frais du fonds inclus.')
     assert.equal(blocks.shift(),lines.join('\n'))
   }

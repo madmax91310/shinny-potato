@@ -42,7 +42,7 @@ export function formatSheetText(etf, annual, commodities, now = new Date(), conv
     facts,
     commodities.join('\n'),
     conversational ? etf.postWhatIs : `🔍 Ce que tu achètes\n${etf.postWhatIs}`,
-    annual && formatTweetPerformance(annual, { annualOnly: true, now }),
+    annual && formatTweetPerformance(annual, { annualOnly: true, noIncome: etf.distribution === 'Aucun revenu distribué', now }),
     conversational ? etf.whyInteresting : `✅ Pourquoi s’y intéresser ?\n${etf.whyInteresting}`,
     conversational ? `⚠️ ${etf.whatToKnow}` : `⚠️ Le point de vigilance\n${etf.whatToKnow}`,
     etf.closing,
