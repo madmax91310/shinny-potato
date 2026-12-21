@@ -59,7 +59,8 @@ export async function checkCobaltHome(page) {
       assert.deepEqual(await slot.locator('.workspace-tool-card').evaluateAll(cards => cards.map(card => new URL(card.href).pathname.split('/').at(-1) + new URL(card.href).search)), links.map(entry => entry.path.slice(1)), `${day.day}: exact ${period} destinations`)
       assert.deepEqual(await slot.locator('.workspace-tool-card h2').allTextContents(), links.map(entry => entry.title))
       assert.deepEqual(await slot.locator('a .workspace-publication-day').allTextContents(), links.map(() => '✓ Prévu'))
-      assert.deepEqual(await slot.locator('.home-reminder').allTextContents(), entry && !entry.path ? [entry.title + '✓ Prévu · Rappel'] : [])
+      const note = entry?.title === 'Duel bancaire' ? 'Comparer deux banques connues' : ''
+      assert.deepEqual(await slot.locator('.home-reminder').allTextContents(), entry && !entry.path ? [entry.title + note + '✓ Prévu · Rappel'] : [])
       assert.deepEqual(await slot.locator('.home-free').allTextContents(), entry ? [] : ['Libre'])
       snapshot.push([index, period, entry ? [entry.path ?? entry.title] : []])
     }
