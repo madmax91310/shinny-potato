@@ -135,6 +135,21 @@ class FourIssuerRecovery(unittest.TestCase):
 
 if __name__=='__main__':unittest.main()
 
+class DWSIndustry(unittest.TestCase):
+    def test_specialty_retail_only_from_exact_industry(self):
+        from collect_dws_etf import parse_holdings
+        body = json.loads((FIX / 'dws-industrials.json').read_text())
+        equity = next(r for r in body['tables'][0]['values'] if r['column_5']['value'] == 'Equities')
+        equity['column_0']['value'] = 'Other Specialty Retail'
+        for industry, expected in [('Other Specialty Retail ?', False), ('Other Specialty Retail', True)]:
+            equity['column_4']['value'] = industry
+            record = parse_holdings(body, {'isin': 'IE00BM67HV82'}, NOW, 'https://etf.dws.com/source')
+            sectors = {r['name']: r['weightPct'] for r in record['sectors']['rows']}
+            self.assertEqual('Consumer Discretionary' in sectors, expected)
+            self.assertAlmostEqual(sectors['Consumer Discretionary' if expected else industry],
+                                   equity['column_1']['sortValue'], places=5)
+
+
 class DWSSignedSettlement(unittest.TestCase):
     def test_negative_cash_is_preserved_without_renormalising_equities(self):
         from collect_dws_etf import parse_holdings

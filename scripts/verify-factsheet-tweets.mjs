@@ -118,6 +118,13 @@ assert.equal(companyLogoIdentity(russell, praxis, ['US74006W2070', 'DE0008404005
 assert.equal(companyLogoIdentity(russell, 'PRAXIS PRECISION MEDICINES II'), null)
 assert.equal(companyLogoIdentity(euro, 'ALLIANZ SE-REG RIGHTS'), null)
 assert.equal(companyLogoIdentity(euro, praxis), null)
+for (const [name, isin, id] of [['ALKERMES PLC', 'IE00B56GVS15', 'alkermes'],
+                                ['PROTAGONIST THERAPEUTICS INC', 'US74366E1029', 'protagonist']]) {
+  assert.equal(companyLogoIdentity(russell, name)?.id, id)
+  assert.equal(companyLogoIdentity(russell, '', [isin])?.id, id)
+  assert.equal(companyLogoIdentity(russell, name, [isin, 'DE0008404005']), null)
+  assert.equal(companyLogoIdentity(russell, name + ' RIGHTS'), null)
+}
 assert.throws(() => checkFactsheetLogos([{ ...russell, holdings: [[praxis, 2], ['PRAXIS OTHER', 1]] }], 'absent-fixture'),
   /russell-2000 · rang 1 · PRAXIS PRECISION MEDICINES I · ENOENT .*praxis.jpg\nrussell-2000 · rang 2 · PRAXIS OTHER · identité inconnue/)
 for (const sheet of SHEETS) {

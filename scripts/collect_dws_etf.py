@@ -22,6 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Explicit GICS industry-to-sector relationships for the two sector funds.
 # Unknown classifications remain unknown; do not infer a sector from a company name.
 INDUSTRY_SECTORS = {
+    # MSCI GICS 25504040, from the issuer's Industry column (not the fund name).
+    'Other Specialty Retail': 'Consumer Discretionary',
     **{name:'Utilities' for name in ['Electric Utilities','Gas Utilities','Multi-Utilities','Water Utilities','Independent Power Producers & Energy Traders','Renewable Electricity']},
     **{name: 'Industrials' for name in ['Aerospace & Defense', 'Electrical Components & Equipment',
        'Industrial Machinery & Supplies & Components', 'Construction Machinery & Heavy Transportation Equipment',

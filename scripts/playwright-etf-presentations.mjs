@@ -4,6 +4,20 @@ import { chromium } from 'playwright'
 import { ETFS } from '../src/data/etf-cards.js'
 import {publication} from '../src/pages/etf-sheets/publication.js'
 import { getPresentationCopy } from '../src/pages/etf-sheets/editorial.js'
+function checkPerformanceDate(drawn, asOf) {
+ assert.match(asOf, /^\d{4}-\d{2}-\d{2}$/)
+ assert.equal(new Date(asOf).toISOString().slice(0,10), asOf)
+ const expected = 'Au ' + asOf.split('-').reverse().join('/')
+ assert.match(drawn, /Performances en /)
+ assert.doesNotMatch(drawn, /Encours/i)
+ assert.deepEqual(drawn.split('\n').filter(line => /\b(?:\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}-\d{2}-\d{2})\b/.test(line)), [expected])
+}
+
+for (const text of ['', 'Au 01/11/2026', 'Au 30/11/2026\nAu 30/11/2026',
+                    'Au 30/11/2026\n2026-12-01', 'Encours\nAu 30/11/2026']) {
+ assert.throws(() => checkPerformanceDate('Performances en EUR\n' + text, '2026-11-30'))
+}
+
 const base=process.env.ETF_REVIEW_URL ?? 'http://localhost:4173/shinny-potato'
 const artifacts=process.env.ETF_REVIEW_ARTIFACTS ?? '/tmp/etf-presentation-browser'
 await mkdir(artifacts,{recursive:true})
@@ -50,7 +64,7 @@ try {
    await download.saveAs(artifacts+'/'+download.suggestedFilename())
    const drawn=await page.evaluate(()=>window.__canvasText.join('\n'))
    assert(drawn.includes(etf.isin),etf.id+': identité PNG')
-   assert(!/Encours|[0-9]{2}\/[0-9]{2}\/[0-9]{4}/.test(drawn) && drawn.includes("Performances en "))
+   checkPerformanceDate(drawn, model.period.asOf)
    exports.push({id:etf.id,png:true})
    if(etf.id==='blockchain') await card.screenshot({path:artifacts+'/blockchain-desktop.png'})
   }
