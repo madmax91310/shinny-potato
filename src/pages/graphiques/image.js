@@ -168,7 +168,7 @@ export async function render(card, signal) {
     card.threshold ? 25 : 16,
     'left',
     grey,
-    480,
+    card.threshold ? 480 : 450,
   )
   text(
     card.threshold
