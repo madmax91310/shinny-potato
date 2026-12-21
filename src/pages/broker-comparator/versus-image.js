@@ -25,6 +25,7 @@ function logoImage(brokerId) {
     })
     img.src = `${import.meta.env.BASE_URL}broker-logos/${BROKER_LOGOS[brokerId].file}`
     imageCache.set(brokerId, promise)
+    promise.catch(() => imageCache.delete(brokerId))
   }
   return imageCache.get(brokerId)
 }

@@ -31,20 +31,7 @@ import PageHeader from '../../design-system/PageHeader'
 import Button from '../../design-system/Button'
 import './investment-calculator.css'
 
-const INITIAL_STATE = {
-  currency: 'EUR',
-  scenario: 'standard',
-  crisisId: 'covid',
-  assetId: 'bitcoin',
-  startYear: 2020,
-  startMonth: 1,
-  amountRaw: '1000',
-  mode: 'lump',
-  customLabel: '',
-  customStart: '',
-  customEnd: '',
-  overridePriceRaw: '',
-}
+import { INITIAL_STATE } from './defaults.js'
 
 function validSavedSettings(value) {
   return value && typeof value === 'object' && ['standard', 'crisis'].includes(value.scenario)

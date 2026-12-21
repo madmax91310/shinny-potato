@@ -6,15 +6,7 @@ import { referencesDue, topics, labels, prepare, euro } from './model.js'
 import { render } from './image.js'
 import './income.css'
 
-const storage = 'el-p64-suggestions-v1'
-function read() {
-  try {
-    const list = JSON.parse(localStorage.getItem(storage) || '[]')
-    return Array.isArray(list) ? list : []
-  } catch {
-    return []
-  }
-}
+import { storage, read, candidatesFor } from './rotation.js'
 function Results({ m, onVariant }) {
   const { a, p, id, refs, variants } = m
   return (
@@ -150,19 +142,8 @@ export default function Income() {
   }
   function suggest() {
     const history = read()
-    const month = new Date().toISOString().slice(0, 7)
-    const candidates = []
-    for (const [key, [, defaults, angle]] of Object.entries(topics)) {
-      try {
-        const item = prepare(key, drafts[key] ?? defaults)
-        if (!parseTweet(item.tweet).valid || (key === 'home' && referencesDue(item.refs))) continue
-        const stamp = JSON.stringify([key, month, angle, item.p])
-        candidates.push({ key, stamp, last: history.indexOf(stamp) })
-      } catch {
-        continue
-      }
-    }
-    const pick = candidates.filter((x) => x.key !== id).sort((a, b) => a.last - b.last)[0]
+    const candidates = candidatesFor(history, drafts)
+    const pick = candidates.find((x) => x.key !== id)
     if (!pick) return say('Aucune autre fiche valide.')
     choose(pick.key)
     try {
