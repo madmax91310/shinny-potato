@@ -31,11 +31,32 @@ function Method({ card, alt }) {
       </p>
       <p>{card.method}</p>
       <p>
-        Les points montrent les rangs de la sélection, du plus faible au plus
-        élevé. Le centre correspond au milieu des rangs. Les signes − et +
-        indiquent le sens de lecture, sans seuil absolu. Les ex æquo partagent
-        le rang moyen. Les distances ne mesurent pas les écarts de valeur.
+        {card.id === '016'
+          ? 'Les seuils de lecture de 38 heures et 20 000 € ne sont pas des moyennes officielles. À égalité, le pays est à droite ou en haut.'
+          : 'Chaque axe sépare la sélection en deux selon le rang. Les ex æquo partagent le rang moyen. Au milieu, ils vont à droite ou en haut.'}{' '}
+        Les illustrations sont espacées pour faciliter la lecture dans chaque
+        zone. Les distances ne mesurent pas les écarts. Le tableau donne les
+        valeurs précises.
       </p>
+      {card.category === 'Banques' && (
+        <p>
+          Logos des établissements utilisés à titre d’identification, sans
+          partenariat. Les montants indiquent les frais du premier scénario puis
+          du second.
+        </p>
+      )}
+      {card.art && card.category !== 'Banques' && (
+        <p>
+          Illustrations <a href="https://github.com/jdecked/twemoji">Twemoji</a>{' '}
+          © Twitter et contributeurs,{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.{' '}
+          <a
+            href={import.meta.env.BASE_URL + 'asset-art/graphiques/credits.txt'}
+          >
+            Crédits
+          </a>
+        </p>
+      )}
       <input
         type="search"
         aria-label="Rechercher dans les données"
@@ -202,7 +223,12 @@ export default function Graphiques() {
   const results = cards.filter(
     (c) =>
       (!group || c.category === group) &&
-      matches(query, [c.id, c.question, c.x, c.y, ...c.rows].join(' ')),
+      matches(
+        query,
+        [c.id, c.heading, c.subtitle, c.question, c.x, c.y, ...c.rows].join(
+          ' ',
+        ),
+      ),
   )
   const index = Math.max(
     0,

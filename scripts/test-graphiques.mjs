@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import cards from '../src/pages/graphiques/data.json' with { type: 'json' }
 import monthly from '../src/data/automated-etf-monthly.json' with { type: 'json' }
-import { rank, layout, labelSize } from '../src/pages/graphiques/lib.js'
+import { rank, side, X, Y } from '../src/pages/graphiques/lib.js'
 
 assert.equal(cards.length, 100)
 assert.deepEqual(
@@ -78,8 +78,10 @@ try {
     'public/asset-art/investment-b/manrope-latin-800-normal.woff2',
     'base64',
   )
-  const widths = await page.evaluate(
-    async ({ cards, font, sizes }) => {
+  const source = await readFile('src/pages/graphiques/lib.js', 'base64')
+  const layouts = await page.evaluate(
+    async ({ cards, font, source }) => {
+      const { layout } = await import('data:text/javascript;base64,' + source)
       document.fonts.add(
         await new FontFace(
           'Quadrants',
@@ -87,31 +89,26 @@ try {
         ).load(),
       )
       const ctx = document.createElement('canvas').getContext('2d')
-      return cards.map(({ rows }, index) => {
-        const size = sizes[index]
-        ctx.font = '44px Quadrants'
-        const card = cards[index]
+      return cards.map((card) => {
         if (
           !card.heading ||
-          [card.x, card.y].some(
-            ([name]) => ctx.measureText(name + ' +').width > 1200,
-          )
+          card.ends.length !== 4 ||
+          card.corners.length !== 4 ||
+          !card.subtitle ||
+          !card.credit ||
+          [card.x, card.y].some(([name]) => ctx.measureText(name).width > 1200)
         )
           throw new Error(card.id)
-        ctx.font = size + 'px Quadrants'
-        const widths = {}
-        for (const row of rows) {
-          const words = (row[4] || row[0]).split(/ +/)
-          for (let i = 0; i < words.length; i++)
-            for (let j = i + 1; j <= words.length; j++) {
-              const phrase = words.slice(i, j).join(' ')
-              widths[phrase] = ctx.measureText(phrase).width
-            }
-        }
-        return { size, widths }
+        return layout(card, (s, size) => {
+          ctx.font = size + 'px Quadrants'
+          return ctx.measureText(s).width
+        })
       })
     },
-    { cards, font, sizes: cards.map((c) => labelSize(c.rows.length)) },
+    { cards, font, source },
+  )
+  assert(
+    side(cards[15], ['', 38, 20000], 1) && side(cards[15], ['', 38, 20000], 2),
   )
   let count = 0
   for (const [
@@ -123,7 +120,7 @@ try {
     assert.equal(new Set(rows.map((r) => r[4] || r[0])).size, rows.length)
     assert(rows.every((r) => Number.isFinite(r[1]) && Number.isFinite(r[2])))
     if (category === 'Métiers') assert.equal(rows.length, 87)
-    if (category === 'Pays') {
+    if (category === 'Pays' || category === 'Consommation') {
       assert(rows.some((r) => r[3] === 'fr'))
       for (const r of rows)
         assert(
@@ -136,28 +133,47 @@ try {
         )
     }
     for (const [, url] of sources) assert.equal(new URL(url).protocol, 'https:')
-    const { size, widths: metrics } = widths[index]
-    const boxes = layout(rows, (s) => metrics[s], size)
+    const card = cards[index]
+    const boxes = layouts[index]
+    assert.equal(boxes.length, rows.length)
     for (const [i, b] of boxes.entries()) {
+      const message = id + ' ' + b.row[0]
+      if (!b.row[3] && !b.row[5]) {
+        const key = card.art[i]
+        const path =
+          category === 'Banques'
+            ? 'broker-logos/' + key
+            : key === 'bitcoin'
+              ? 'asset-art/bitcoin'
+              : 'asset-art/graphiques/' + key
+        assert(
+          (await readFile('public/' + path + '.svg', 'utf8')).includes('<svg'),
+          message,
+        )
+      }
+      const right = side(card, b.row, 1),
+        top = side(card, b.row, 2)
       assert(
-        b.cx - b.w / 2 >= 62 &&
-          b.cx + b.w / 2 <= 1338 &&
-          b.cy - b.h / 2 >= 76 &&
-          b.cy + b.h / 2 <= 1274,
-        id,
+        b.cx - b.w / 2 >= (right ? X + 14 : 60) &&
+          b.cx + b.w / 2 <= (right ? 1478 : X - 14) &&
+          b.cy - b.h / 2 >= (top ? 260 : Y + 19) &&
+          b.cy + b.h / 2 <= (top ? Y - 54 : 1408),
+        message,
       )
-      assert(
-        (b.cx - 700) * (b.x - 700) >= 0 && (b.cy - 675) * (b.y - 675) >= 0,
-        id + ' ' + b.row[0],
-      )
+      assert.equal(b.cx > X, right)
+      assert.equal(b.cy < Y, top)
       for (const other of boxes.slice(0, i)) {
         assert(
-          2 * Math.abs(other.cx - b.cx) >= other.w + b.w ||
-            2 * Math.abs(other.cy - b.cy) >= other.h + b.h,
-          id,
+          2 * Math.abs(other.cx - b.cx) + 1e-6 >= other.w + b.w ||
+            2 * Math.abs(other.cy - b.cy) + 1e-6 >= other.h + b.h,
+          message,
         )
         if (other.row[1] === b.row[1]) assert.equal(other.x, b.x)
         if (other.row[2] === b.row[2]) assert.equal(other.y, b.y)
+        if (other.top === top && other.right === right) {
+          assert((b.row[1] - other.row[1]) * (b.cx - other.cx) >= 0, message)
+          assert((b.row[2] - other.row[2]) * (b.cy - other.cy) <= 0, message)
+        }
       }
       count++
     }
