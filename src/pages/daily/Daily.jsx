@@ -1,3 +1,4 @@
+import GraphiquesLink from '../GraphiquesLink'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { editorialWeek, parisDay, periods } from '../../data/editorial-calendar.js'
@@ -49,6 +50,7 @@ export default function Daily() {
           onChange={(event) => event.target.value && setParams({ date: event.target.value })}
         />
       </div>
+      <GraphiquesLink />
       <Day key={date} slots={slots} date={date} />
     </div>
   )

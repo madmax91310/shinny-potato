@@ -1,8 +1,8 @@
 [
  {
-  "heading": "Niveau de vie et prix en Europe",
+  "heading": "Où la vie est-elle chère en Europe ?",
   "category": "Pays",
-  "question": "Où le niveau de vie médian suit-il le prix des biens et services en Europe ?",
+  "question": "Dans quel pays les prix vous semblent-ils élevés par rapport aux revenus ?",
   "x": [
    "Revenus",
    "Niveau de vie médian annuel (€)"
@@ -189,12 +189,30 @@
   ],
   "kind": "",
   "id": "001",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Niveau de vie médian annuel et prix de la consommation, services publics compris · 2023",
+  "ends": [
+   "Revenus modestes",
+   "Revenus élevés",
+   "Prix élevés",
+   "Prix bas"
+  ],
+  "corners": [
+   "Revenus modestes · prix élevés",
+   "Revenus élevés · prix élevés",
+   "Revenus modestes · prix bas",
+   "Revenus élevés · prix bas"
+  ],
+  "units": [
+   "€",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Pouvoir d’achat et épargne",
+  "heading": "Qui met le plus d’argent de côté ?",
   "category": "Pays",
-  "question": "Quels Européens épargnent beaucoup avec un pouvoir d’achat modeste ?",
+  "question": "Les Européens qui ont le plus de pouvoir d’achat épargnent-ils davantage ?",
   "x": [
    "Pouvoir d’achat",
    "Niveau de vie médian annuel (standard de pouvoir d’achat)"
@@ -375,12 +393,30 @@
   ],
   "kind": "",
   "id": "002",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Niveau de vie médian en standards de pouvoir d’achat et taux d’épargne des ménages · 2023",
+  "ends": [
+   "Pouvoir d’achat bas",
+   "Pouvoir d’achat élevé",
+   "Forte épargne",
+   "Faible épargne"
+  ],
+  "corners": [
+   "Pouvoir d’achat bas · forte épargne",
+   "Pouvoir d’achat élevé · forte épargne",
+   "Pouvoir d’achat bas · faible épargne",
+   "Pouvoir d’achat élevé · faible épargne"
+  ],
+  "units": [
+   "SPA",
+   "%"
+  ],
+  "credit": "Eurostat · 2023 · SPA = standard de pouvoir d’achat"
  },
  {
-  "heading": "Niveaux de vie en Europe",
+  "heading": "La moyenne raconte-t-elle votre vie ?",
   "category": "Pays",
-  "question": "Le classement européen des niveaux de vie change-t-il quand on remplace la moyenne par la médiane ?",
+  "question": "Dans quel pays la moyenne dépasse-t-elle le plus la médiane en euros ?",
   "x": [
    "Médiane",
    "Niveau de vie médian annuel (€)"
@@ -567,12 +603,30 @@
   ],
   "kind": "",
   "id": "003",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Niveau de vie annuel en Europe, au milieu de la population puis en moyenne · 2023",
+  "ends": [
+   "Médiane basse",
+   "Médiane haute",
+   "Moyenne haute",
+   "Moyenne basse"
+  ],
+  "corners": [
+   "Médiane basse · moyenne haute",
+   "Médiane haute · moyenne haute",
+   "Médiane basse · moyenne basse",
+   "Médiane haute · moyenne basse"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Pouvoir d’achat et pauvreté",
+  "heading": "Pays riches, pauvreté bien réelle",
   "category": "Pays",
-  "question": "Quels pays européens cumulent pouvoir d’achat élevé et pauvreté relative fréquente ?",
+  "question": "Quel pays européen vous surprend le plus par son taux de pauvreté ?",
   "x": [
    "Pauvreté",
    "Population sous 60 % du niveau de vie médian national (%)"
@@ -759,12 +813,30 @@
   ],
   "kind": "",
   "id": "004",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Pauvreté sous 60 % de la médiane nationale et niveau de vie médian en pouvoir d’achat · 2023",
+  "ends": [
+   "Pauvreté moins fréquente",
+   "Pauvreté plus fréquente",
+   "Fort pouvoir d’achat",
+   "Faible pouvoir d’achat"
+  ],
+  "corners": [
+   "Pauvreté moins fréquente · fort pouvoir d’achat",
+   "Pauvreté plus fréquente · fort pouvoir d’achat",
+   "Pauvreté moins fréquente · faible pouvoir d’achat",
+   "Pauvreté plus fréquente · faible pouvoir d’achat"
+  ],
+  "units": [
+   "%",
+   "SPA"
+  ],
+  "credit": "Eurostat · 2023 · SPA = standard de pouvoir d’achat"
  },
  {
-  "heading": "PIB et coût de la vie",
+  "heading": "Ce que change le coût de la vie",
   "category": "Pays",
-  "question": "Quels pays gagnent le plus de places quand on corrige le PIB par habitant du coût de la vie ?",
+  "question": "Quel pays remonte dans le classement une fois les prix pris en compte ?",
   "x": [
    "PIB par tête",
    "PIB par habitant ($ courants)"
@@ -1029,12 +1101,30 @@
   ],
   "kind": "",
   "id": "005",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "PIB par habitant en dollars courants puis en dollars internationaux à pouvoir d’achat égal · 2023",
+  "ends": [
+   "PIB nominal faible",
+   "PIB nominal élevé",
+   "PIB corrigé élevé",
+   "PIB corrigé faible"
+  ],
+  "corners": [
+   "PIB nominal faible · PIB corrigé élevé",
+   "PIB nominal élevé · PIB corrigé élevé",
+   "PIB nominal faible · PIB corrigé faible",
+   "PIB nominal élevé · PIB corrigé faible"
+  ],
+  "units": [
+   "$",
+   "$ int."
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Richesse et épargne nationale",
+  "heading": "Les pays riches épargnent-ils plus ?",
   "category": "Pays",
-  "question": "Dans quels pays une forte richesse par habitant va-t-elle de pair avec une faible épargne nationale ?",
+  "question": "Quel pays met de côté une part étonnante de sa richesse ?",
   "x": [
    "PIB en PPA",
    "PIB par habitant en parité de pouvoir d’achat ($ internationaux courants)"
@@ -1293,12 +1383,30 @@
   ],
   "kind": "",
   "id": "006",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "PIB par habitant à pouvoir d’achat égal et épargne nationale brute en part du PIB · 2023",
+  "ends": [
+   "PIB par tête faible",
+   "PIB par tête élevé",
+   "Épargne forte",
+   "Épargne faible"
+  ],
+  "corners": [
+   "PIB par tête faible · épargne forte",
+   "PIB par tête élevé · épargne forte",
+   "PIB par tête faible · épargne faible",
+   "PIB par tête élevé · épargne faible"
+  ],
+  "units": [
+   "$ int.",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Épargne et pauvreté en Europe",
+  "heading": "L’épargne ne dit pas tout",
   "category": "Pays",
-  "question": "Une épargne abondante va-t-elle de pair avec une pauvreté rare en Europe ?",
+  "question": "Où voit-on à la fois beaucoup d’épargne et beaucoup de pauvreté ?",
   "x": [
    "Épargne",
    "Épargne brute des ménages et ISBLSM / revenu disponible ajusté pour les droits à pension (%)"
@@ -1479,12 +1587,30 @@
   ],
   "kind": "",
   "id": "007",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Épargne des ménages et part des habitants sous 60 % du niveau de vie médian national · 2023",
+  "ends": [
+   "Peu d’épargne",
+   "Beaucoup d’épargne",
+   "Pauvreté fréquente",
+   "Pauvreté plus rare"
+  ],
+  "corners": [
+   "Peu d’épargne · pauvreté fréquente",
+   "Beaucoup d’épargne · pauvreté fréquente",
+   "Peu d’épargne · pauvreté plus rare",
+   "Beaucoup d’épargne · pauvreté plus rare"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Épargner face à l’inflation",
+  "heading": "Quand les prix grimpent",
   "category": "Pays",
-  "question": "Quels pays épargnaient une large part de leur PIB malgré l’inflation en 2023 ?",
+  "question": "Quels pays ont beaucoup épargné malgré la hausse des prix ?",
   "x": [
    "Inflation",
    "Inflation des prix à la consommation (% annuel)"
@@ -1743,12 +1869,30 @@
   ],
   "kind": "",
   "id": "008",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Inflation annuelle et épargne nationale brute en part du PIB · 2023",
+  "ends": [
+   "Inflation faible",
+   "Inflation forte",
+   "Épargne élevée",
+   "Épargne faible"
+  ],
+  "corners": [
+   "Inflation faible · épargne élevée",
+   "Inflation forte · épargne élevée",
+   "Inflation faible · épargne faible",
+   "Inflation forte · épargne faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Propriétaires et locataires",
+  "heading": "Qui peut encore payer son loyer ?",
   "category": "Pays",
-  "question": "Où le logement pèse-t-il le plus sur les locataires dans les pays européens de propriétaires ?",
+  "question": "Où les locataires consacrent-ils souvent plus de 40 % de leurs revenus au logement ?",
   "x": [
    "Propriétaires",
    "Personnes dans des ménages propriétaires (%)"
@@ -1935,12 +2079,30 @@
   ],
   "kind": "",
   "id": "009",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Habitants propriétaires et locataires du marché au-dessus de 40 % de dépenses de logement · 2023",
+  "ends": [
+   "Peu de propriétaires",
+   "Beaucoup de propriétaires",
+   "Lourde charge fréquente",
+   "Lourde charge rare"
+  ],
+  "corners": [
+   "Peu de propriétaires · lourde charge fréquente",
+   "Beaucoup de propriétaires · lourde charge fréquente",
+   "Peu de propriétaires · lourde charge rare",
+   "Beaucoup de propriétaires · lourde charge rare"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Espace dans les logements",
+  "heading": "Combien de pièces pour chacun ?",
   "category": "Pays",
-  "question": "Dans quels pays européens vit-on surtout en appartement avec beaucoup de pièces par personne ?",
+  "question": "En Europe, vivre en appartement veut-il forcément dire avoir moins de place ?",
   "x": [
    "Appartements",
    "Population en appartement (%)"
@@ -2121,12 +2283,30 @@
   ],
   "kind": "",
   "id": "010",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Part des habitants en appartement et nombre moyen de pièces par personne · 2023",
+  "ends": [
+   "Peu en appartement",
+   "Beaucoup en appartement",
+   "Plus de pièces",
+   "Moins de pièces"
+  ],
+  "corners": [
+   "Peu en appartement · plus de pièces",
+   "Beaucoup en appartement · plus de pièces",
+   "Peu en appartement · moins de pièces",
+   "Beaucoup en appartement · moins de pièces"
+  ],
+  "units": [
+   "%",
+   "p."
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Jeunes et logement familial",
+  "heading": "À 30 ans, encore chez ses parents ?",
   "category": "Pays",
-  "question": "Où les jeunes adultes vivent-ils souvent chez leurs parents alors que les logements sont déjà surpeuplés ?",
+  "question": "Où les jeunes adultes vivent-ils le plus souvent chez leurs parents ?",
   "x": [
    "Surpeuplement",
    "Population en logement surpeuplé selon la norme de pièces Eurostat (%)"
@@ -2313,12 +2493,30 @@
   ],
   "kind": "",
   "id": "011",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Habitants en logement surpeuplé et part des 25 à 34 ans vivant chez leurs parents · 2023",
+  "ends": [
+   "Surpeuplement rare",
+   "Surpeuplement fréquent",
+   "Souvent chez les parents",
+   "Plus souvent partis"
+  ],
+  "corners": [
+   "Surpeuplement rare · souvent chez les parents",
+   "Surpeuplement fréquent · souvent chez les parents",
+   "Surpeuplement rare · plus souvent partis",
+   "Surpeuplement fréquent · plus souvent partis"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Crédit et prix du logement",
+  "heading": "Propriétaire avec un crédit en cours",
   "category": "Pays",
-  "question": "Les Européens ont-ils plus souvent un crédit immobilier là où le logement coûte cher ?",
+  "question": "Dans quel pays les propriétaires remboursent-ils encore souvent un prêt ?",
   "x": [
    "Crédits en cours",
    "Personnes dans des ménages propriétaires avec emprunt (%)"
@@ -2505,12 +2703,30 @@
   ],
   "kind": "",
   "id": "012",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Part des habitants propriétaires avec emprunt et prix du logement, eau et énergie comprises · 2023",
+  "ends": [
+   "Peu d’emprunteurs",
+   "Beaucoup d’emprunteurs",
+   "Logement cher",
+   "Logement abordable"
+  ],
+  "corners": [
+   "Peu d’emprunteurs · logement cher",
+   "Beaucoup d’emprunteurs · logement cher",
+   "Peu d’emprunteurs · logement abordable",
+   "Beaucoup d’emprunteurs · logement abordable"
+  ],
+  "units": [
+   "%",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Logement à tarif réduit",
+  "heading": "Un toit à prix réduit",
   "category": "Pays",
-  "question": "Quels pays européens logent souvent à tarif réduit ou gratuitement malgré un faible taux de pauvreté ?",
+  "question": "Où trouve-t-on le plus de logements gratuits ou à loyer réduit ?",
   "x": [
    "Loyers réduits",
    "Personnes dans des ménages locataires à tarif réduit ou logés gratuitement (%)"
@@ -2697,12 +2913,30 @@
   ],
   "kind": "",
   "id": "013",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Habitants logés gratuitement ou à tarif réduit et pauvreté relative au seuil national de 60 % · 2023",
+  "ends": [
+   "Tarif réduit rare",
+   "Tarif réduit fréquent",
+   "Pauvreté fréquente",
+   "Pauvreté plus rare"
+  ],
+  "corners": [
+   "Tarif réduit rare · pauvreté fréquente",
+   "Tarif réduit fréquent · pauvreté fréquente",
+   "Tarif réduit rare · pauvreté plus rare",
+   "Tarif réduit fréquent · pauvreté plus rare"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Les contraintes du logement",
+  "heading": "Payer cher pour vivre à l’étroit",
   "category": "Pays",
-  "question": "Où les locataires européens ont-ils de lourdes dépenses de logement dans un parc déjà surpeuplé ?",
+  "question": "Dans quel pays le logement pèse-t-il à la fois sur le budget et l’espace ?",
   "x": [
    "Loyers lourds",
    "Locataires au prix du marché consacrant plus de 40 % du revenu disponible au logement, aides déduites (%)"
@@ -2889,12 +3123,30 @@
   ],
   "kind": "",
   "id": "014",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Locataires du marché au-delà de 40 % de charges de logement et population à l’étroit · 2023",
+  "ends": [
+   "Charge lourde rare",
+   "Charge lourde fréquente",
+   "Souvent à l’étroit",
+   "Moins à l’étroit"
+  ],
+  "corners": [
+   "Charge lourde rare · souvent à l’étroit",
+   "Charge lourde fréquente · souvent à l’étroit",
+   "Charge lourde rare · moins à l’étroit",
+   "Charge lourde fréquente · moins à l’étroit"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Population et urbanisation",
+  "heading": "De grands espaces et des villes pleines",
   "category": "Pays",
-  "question": "Les pays les plus denses sont-ils aussi les plus urbains ?",
+  "question": "Quel pays peu peuplé au km² compte pourtant surtout des citadins ?",
   "x": [
    "Densité",
    "Densité (hab./km² de terres)"
@@ -3159,12 +3411,30 @@
   ],
   "kind": "",
   "id": "015",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Habitants par km² de terres et part de la population urbaine selon chaque pays · 2023",
+  "ends": [
+   "Peu dense",
+   "Très dense",
+   "Plus de citadins",
+   "Moins de citadins"
+  ],
+  "corners": [
+   "Peu dense · plus de citadins",
+   "Très dense · plus de citadins",
+   "Peu dense · moins de citadins",
+   "Très dense · moins de citadins"
+  ],
+  "units": [
+   "hab./km²",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Temps de travail et salaire",
+  "heading": "Travailler plus pour gagner plus en Europe ?",
   "category": "Pays",
-  "question": "Où les salariés européens à temps plein travaillent-ils longtemps pour un salaire net modeste ?",
+  "question": "En Europe, est-ce qu’on gagne plus quand on travaille plus longtemps ?",
   "x": [
    "Heures",
    "Durée hebdomadaire effective des salariés à temps plein de 15–64 ans, emploi principal (h)"
@@ -3351,12 +3621,30 @@
   ],
   "kind": "",
   "id": "016",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Heures effectives à temps plein et salaire net annuel d’un salarié au salaire moyen · 2023",
+  "ends": [
+   "Semaine de moins de 38 h",
+   "Semaine de 38 h ou plus",
+   "Salaire de 20 000 € ou plus",
+   "Salaire sous 20 000 €"
+  ],
+  "corners": [
+   "Semaine courte, bon salaire",
+   "Longues semaines bien payées",
+   "Moins d’heures, salaire modeste",
+   "Beaucoup d’heures, petit salaire"
+  ],
+  "units": [
+   "h",
+   "€"
+  ],
+  "credit": "Eurostat · 2023 · Célibataire sans enfant · Seuils choisis"
  },
  {
-  "heading": "Chômage des jeunes en Europe",
+  "heading": "La première embauche en Europe",
   "category": "Pays",
-  "question": "Dans quels pays européens le chômage touche-t-il particulièrement les jeunes malgré un taux global faible ?",
+  "question": "Où le chômage des jeunes dépasse-t-il le plus celui de tous les actifs ?",
   "x": [
    "Chômage",
    "Chômeurs parmi les actifs 15-74 ans (%)"
@@ -3543,12 +3831,30 @@
   ],
   "kind": "",
   "id": "017",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Taux de chômage des 15 à 74 ans et des 15 à 24 ans parmi les actifs · 2023",
+  "ends": [
+   "Chômage global faible",
+   "Chômage global élevé",
+   "Jeunes plus touchés",
+   "Jeunes moins touchés"
+  ],
+  "corners": [
+   "Chômage global faible · jeunes plus touchés",
+   "Chômage global élevé · jeunes plus touchés",
+   "Chômage global faible · jeunes moins touchés",
+   "Chômage global élevé · jeunes moins touchés"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Du brut au net en Europe",
+  "heading": "Du salaire brut au virement reçu",
   "category": "Pays",
-  "question": "Votre pays perd-il des places en Europe quand on passe du salaire brut au net ?",
+  "question": "Dans quel pays l’écart entre brut et net vous étonne-t-il le plus ?",
   "x": [
    "Salaire brut",
    "Salaire brut annuel, célibataire sans enfant au salaire moyen (€)"
@@ -3735,15 +4041,33 @@
   ],
   "kind": "",
   "id": "018",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Salaire annuel brut puis net pour une personne seule sans enfant au salaire moyen · 2023",
+  "ends": [
+   "Brut faible",
+   "Brut élevé",
+   "Net élevé",
+   "Net faible"
+  ],
+  "corners": [
+   "Brut faible · net élevé",
+   "Brut élevé · net élevé",
+   "Brut faible · net faible",
+   "Brut élevé · net faible"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Prélèvements sur le salaire",
+  "heading": "Ce qui part avant le salaire net",
   "category": "Pays",
-  "question": "Pour un salaire moyen en Europe, où paie-t-on beaucoup de cotisations et peu d’impôt sur le revenu ?",
+  "question": "Chez nos voisins, qu’est-ce qui pèse le plus, les cotisations ou l’impôt ?",
   "x": [
    "Cotisations",
-   "Cotisations salariales annuel, célibataire sans enfant au salaire moyen (€)"
+   "Cotisations salariales annuelles, célibataire sans enfant au salaire moyen (€)"
   ],
   "y": [
    "Impôt",
@@ -3927,12 +4251,30 @@
   ],
   "kind": "",
   "id": "019",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Cotisations salariales et impôt annuels pour un célibataire sans enfant au salaire moyen · 2023",
+  "ends": [
+   "Cotisations faibles",
+   "Cotisations élevées",
+   "Impôt élevé",
+   "Impôt faible"
+  ],
+  "corners": [
+   "Cotisations faibles · impôt élevé",
+   "Cotisations élevées · impôt élevé",
+   "Cotisations faibles · impôt faible",
+   "Cotisations élevées · impôt faible"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Revenu net au salaire moyen",
+  "heading": "Un seul salaire pour quatre",
   "category": "Pays",
-  "question": "Deux enfants et un conjoint sans revenu changent-ils le classement européen des revenus nets au salaire moyen ?",
+  "question": "Où le revenu net change-t-il le plus entre un célibataire et une famille ?",
   "x": [
    "Célibataire",
    "Salaire net annuel, célibataire sans enfant au salaire moyen (€)"
@@ -4119,12 +4461,30 @@
   ],
   "kind": "",
   "id": "020",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Revenu net annuel avec un salaire moyen, seul sans enfant ou en couple avec deux enfants · 2023",
+  "ends": [
+   "Net individuel bas",
+   "Net individuel élevé",
+   "Net familial élevé",
+   "Net familial bas"
+  ],
+  "corners": [
+   "Net individuel bas · net familial élevé",
+   "Net individuel élevé · net familial élevé",
+   "Net individuel bas · net familial bas",
+   "Net individuel élevé · net familial bas"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Les femmes et l’emploi",
+  "heading": "Les femmes dans la vie active",
   "category": "Pays",
-  "question": "Dans quels pays l’activité des femmes reste-t-elle élevée malgré un fort chômage général ?",
+  "question": "Où les femmes sont-elles très présentes sur le marché du travail malgré le chômage ?",
   "x": [
    "Activité féminine",
    "Activité féminine modélisée OIT (% des femmes de 15 ans et plus)"
@@ -4389,12 +4749,30 @@
   ],
   "kind": "",
   "id": "021",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Taux d’activité des femmes dès 15 ans et chômage de l’ensemble des actifs, estimations OIT · 2023",
+  "ends": [
+   "Moins de femmes actives",
+   "Plus de femmes actives",
+   "Chômage élevé",
+   "Chômage faible"
+  ],
+  "corners": [
+   "Moins de femmes actives · chômage élevé",
+   "Plus de femmes actives · chômage élevé",
+   "Moins de femmes actives · chômage faible",
+   "Plus de femmes actives · chômage faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Travail et emploi des jeunes",
+  "heading": "Longues semaines, débuts difficiles ?",
   "category": "Pays",
-  "question": "Où les jeunes peinent-ils à trouver un emploi alors que les salariés à temps plein font de longues semaines ?",
+  "question": "Le chômage des jeunes est-il plus faible là où les semaines sont longues ?",
   "x": [
    "Heures",
    "Durée hebdomadaire effective des salariés à temps plein de 15–64 ans, emploi principal (h)"
@@ -4581,12 +4959,30 @@
   ],
   "kind": "",
   "id": "022",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Heures effectives par semaine à temps plein et chômage des actifs de 15 à 24 ans · 2023",
+  "ends": [
+   "Semaines courtes",
+   "Semaines longues",
+   "Chômage des jeunes élevé",
+   "Chômage des jeunes faible"
+  ],
+  "corners": [
+   "Semaines courtes · chômage des jeunes élevé",
+   "Semaines longues · chômage des jeunes élevé",
+   "Semaines courtes · chômage des jeunes faible",
+   "Semaines longues · chômage des jeunes faible"
+  ],
+  "units": [
+   "h",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Âge et fécondité en Europe",
+  "heading": "L’âge de l’Europe",
   "category": "Pays",
-  "question": "Quels pays européens ont encore une population jeune malgré une faible fécondité ?",
+  "question": "Quel pays européen vous paraît le plus jeune au vu de ces chiffres ?",
   "x": [
    "Âge médian",
    "Âge médian au 1er janvier (ans)"
@@ -4773,12 +5169,30 @@
   ],
   "kind": "",
   "id": "023",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Âge médian au 1er janvier et nombre d’enfants par femme · 2023",
+  "ends": [
+   "Population plus jeune",
+   "Population plus âgée",
+   "Plus d’enfants par femme",
+   "Moins d’enfants par femme"
+  ],
+  "corners": [
+   "Population plus jeune · plus d’enfants par femme",
+   "Population plus âgée · plus d’enfants par femme",
+   "Population plus jeune · moins d’enfants par femme",
+   "Population plus âgée · moins d’enfants par femme"
+  ],
+  "units": [
+   "ans",
+   "enf."
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "L’âge à la première maternité",
+  "heading": "Le premier bébé attendra",
   "category": "Pays",
-  "question": "Dans quels pays européens les femmes ont-elles plus d’enfants malgré une première maternité tardive ?",
+  "question": "Là où le premier enfant arrive tard, les femmes ont-elles moins d’enfants ?",
   "x": [
    "Premier enfant",
    "Âge moyen au premier enfant (ans)"
@@ -4965,12 +5379,30 @@
   ],
   "kind": "",
   "id": "024",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Âge moyen des mères au premier enfant et fécondité en enfants par femme · 2023",
+  "ends": [
+   "Premier enfant plus tôt",
+   "Premier enfant plus tard",
+   "Fécondité élevée",
+   "Fécondité basse"
+  ],
+  "corners": [
+   "Premier enfant plus tôt · fécondité élevée",
+   "Premier enfant plus tard · fécondité élevée",
+   "Premier enfant plus tôt · fécondité basse",
+   "Premier enfant plus tard · fécondité basse"
+  ],
+  "units": [
+   "ans",
+   "enf."
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "La vie des femmes après 65 ans",
+  "heading": "Après 65 ans, combien de bonnes années ?",
   "category": "Pays",
-  "question": "À 65 ans, où les Européennes ont-elles le plus d’années devant elles sans limitation d’activité ?",
+  "question": "Dans quel pays les femmes vivent-elles le plus longtemps sans limitation après 65 ans ?",
   "x": [
    "Vie après 65 ans",
    "Femmes à 65 ans • espérance de vie (années)"
@@ -5151,12 +5583,30 @@
   ],
   "kind": "",
   "id": "025",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Années restant à vivre à 65 ans pour les femmes, au total puis sans limitation d’activité · 2023",
+  "ends": [
+   "Vie restante plus courte",
+   "Vie restante plus longue",
+   "Plus d’années sans limitation",
+   "Moins d’années sans limitation"
+  ],
+  "corners": [
+   "Vie restante plus courte · plus d’années sans limitation",
+   "Vie restante plus longue · plus d’années sans limitation",
+   "Vie restante plus courte · moins d’années sans limitation",
+   "Vie restante plus longue · moins d’années sans limitation"
+  ],
+  "units": [
+   "ans",
+   "ans"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Années sans limitation à 65 ans",
+  "heading": "À 65 ans, qui garde son autonomie ?",
   "category": "Pays",
-  "question": "Dans quels pays européens hommes et femmes peuvent-ils espérer vieillir longtemps sans limitation après 65 ans ?",
+  "question": "Où l’écart entre femmes et hommes est-il le plus grand après 65 ans ?",
   "x": [
    "Hommes",
    "Hommes à 65 ans • ans sans limitation d’activité (années)"
@@ -5337,12 +5787,30 @@
   ],
   "kind": "",
   "id": "026",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Années sans limitation d’activité à partir de 65 ans, hommes puis femmes · 2023",
+  "ends": [
+   "Moins pour les hommes",
+   "Plus pour les hommes",
+   "Plus pour les femmes",
+   "Moins pour les femmes"
+  ],
+  "corners": [
+   "Moins pour les hommes · plus pour les femmes",
+   "Plus pour les hommes · plus pour les femmes",
+   "Moins pour les hommes · moins pour les femmes",
+   "Plus pour les hommes · moins pour les femmes"
+  ],
+  "units": [
+   "ans",
+   "ans"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Population et dépenses de santé",
+  "heading": "Ce que les pays dépensent pour la santé",
   "category": "Pays",
-  "question": "Quels pays consacrent une grande part de leur PIB à la santé malgré une population jeune ?",
+  "question": "Les pays les plus âgés consacrent-ils plus d’argent à la santé ?",
   "x": [
    "Part des seniors",
    "65 ans et plus (% de la population)"
@@ -5607,12 +6075,30 @@
   ],
   "kind": "",
   "id": "027",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Part des 65 ans ou plus et dépenses courantes de santé en part du PIB · 2023",
+  "ends": [
+   "Moins de seniors",
+   "Plus de seniors",
+   "Part du PIB élevée",
+   "Part du PIB faible"
+  ],
+  "corners": [
+   "Moins de seniors · part du PIB élevée",
+   "Plus de seniors · part du PIB élevée",
+   "Moins de seniors · part du PIB faible",
+   "Plus de seniors · part du PIB faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Dépenses de santé et longévité",
+  "heading": "Dépenser plus pour vivre plus longtemps ?",
   "category": "Pays",
-  "question": "Où vit-on longtemps alors que la santé absorbe une faible part du PIB ?",
+  "question": "Quel pays vit longtemps avec une petite part de son PIB consacrée à la santé ?",
   "x": [
    "Santé dans le PIB",
    "Dépenses courantes de santé (% du PIB)"
@@ -5877,12 +6363,30 @@
   ],
   "kind": "",
   "id": "028",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dépenses courantes de santé en part du PIB et espérance de vie à la naissance · 2023",
+  "ends": [
+   "Petite part pour la santé",
+   "Grande part pour la santé",
+   "Vie plus longue",
+   "Vie plus courte"
+  ],
+  "corners": [
+   "Petite part pour la santé · vie plus longue",
+   "Grande part pour la santé · vie plus longue",
+   "Petite part pour la santé · vie plus courte",
+   "Grande part pour la santé · vie plus courte"
+  ],
+  "units": [
+   "%",
+   "ans"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Naissances et mortalité infantile",
+  "heading": "La première année de vie",
   "category": "Pays",
-  "question": "Quels pays associent forte fécondité et faible mortalité infantile ?",
+  "question": "Dans quel pays les bébés ont-ils les meilleures chances de fêter leur premier anniversaire ?",
   "x": [
    "Fécondité",
    "Fécondité (enfants par femme)"
@@ -6147,12 +6651,30 @@
   ],
   "kind": "",
   "id": "029",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Enfants par femme et décès avant un an pour mille naissances vivantes · 2023",
+  "ends": [
+   "Fécondité faible",
+   "Fécondité élevée",
+   "Plus de décès",
+   "Moins de décès"
+  ],
+  "corners": [
+   "Fécondité faible · plus de décès",
+   "Fécondité élevée · plus de décès",
+   "Fécondité faible · moins de décès",
+   "Fécondité élevée · moins de décès"
+  ],
+  "units": [
+   "enf.",
+   "‰"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Finances publiques en Europe",
+  "heading": "Dettes et déficits en Europe",
   "category": "Pays",
-  "question": "Quels pays européens affichaient un bon solde public malgré une dette élevée en 2023 ?",
+  "question": "Quels pays endettés réussissent quand même à finir l’année en excédent ?",
   "x": [
    "Dette",
    "Dette publique brute (% du PIB)"
@@ -6339,12 +6861,30 @@
   ],
   "kind": "",
   "id": "030",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dette publique et solde des administrations en part du PIB · Un solde négatif indique un déficit · 2023",
+  "ends": [
+   "Dette légère",
+   "Dette lourde",
+   "Solde plus haut",
+   "Solde plus bas"
+  ],
+  "corners": [
+   "Dette légère · solde plus haut",
+   "Dette lourde · solde plus haut",
+   "Dette légère · solde plus bas",
+   "Dette lourde · solde plus bas"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Le coût de la dette publique",
+  "heading": "Ce que coûte la dette publique",
   "category": "Pays",
-  "question": "La charge des intérêts suit-elle le classement des dettes publiques en Europe ?",
+  "question": "Quel pays paie beaucoup d’intérêts pour une dette plutôt modeste ?",
   "x": [
    "Dette",
    "Dette publique brute (% du PIB)"
@@ -6531,12 +7071,30 @@
   ],
   "kind": "",
   "id": "031",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dette publique brute et intérêts versés sur un an en part du PIB · 2023",
+  "ends": [
+   "Dette faible",
+   "Dette forte",
+   "Intérêts élevés",
+   "Intérêts faibles"
+  ],
+  "corners": [
+   "Dette faible · intérêts élevés",
+   "Dette forte · intérêts élevés",
+   "Dette faible · intérêts faibles",
+   "Dette forte · intérêts faibles"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Budgets publics en Europe",
+  "heading": "L’argent qui entre et qui sort",
   "category": "Pays",
-  "question": "Quels pays européens combinent dépenses publiques élevées et recettes modestes en part du PIB ?",
+  "question": "Où les recettes publiques couvrent-elles les dépenses en Europe ?",
   "x": [
    "Dépenses",
    "Dépenses publiques (% du PIB)"
@@ -6723,12 +7281,30 @@
   ],
   "kind": "",
   "id": "032",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dépenses et recettes des administrations publiques en part du PIB · 2023",
+  "ends": [
+   "Dépenses faibles",
+   "Dépenses élevées",
+   "Recettes élevées",
+   "Recettes faibles"
+  ],
+  "corners": [
+   "Dépenses faibles · recettes élevées",
+   "Dépenses élevées · recettes élevées",
+   "Dépenses faibles · recettes faibles",
+   "Dépenses élevées · recettes faibles"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Investissement public en Europe",
+  "heading": "Où va l’argent public ?",
   "category": "Pays",
-  "question": "Qui investit beaucoup sur fonds publics malgré des dépenses publiques modestes en Europe ?",
+  "question": "Les pays qui dépensent le plus sont-ils ceux qui investissent le plus ?",
   "x": [
    "Dépenses",
    "Dépenses publiques (% du PIB)"
@@ -6915,12 +7491,30 @@
   ],
   "kind": "",
   "id": "033",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dépenses publiques totales et investissement public fixe en part du PIB · 2023",
+  "ends": [
+   "Petites dépenses",
+   "Grandes dépenses",
+   "Investissement fort",
+   "Investissement faible"
+  ],
+  "corners": [
+   "Petites dépenses · investissement fort",
+   "Grandes dépenses · investissement fort",
+   "Petites dépenses · investissement faible",
+   "Grandes dépenses · investissement faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Eurostat · 2023"
  },
  {
-  "heading": "Croissance et hausse des prix",
+  "heading": "La croissance face à la hausse des prix",
   "category": "Pays",
-  "question": "Quels pays ont connu à la fois une forte croissance et une forte inflation en 2023 ?",
+  "question": "Quel pays a connu une belle croissance avec peu d’inflation ?",
   "x": [
    "Croissance",
    "Croissance réelle du PIB (% annuel)"
@@ -7185,12 +7779,30 @@
   ],
   "kind": "",
   "id": "034",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Variation du PIB réel et hausse annuelle des prix à la consommation · 2023",
+  "ends": [
+   "Croissance faible",
+   "Croissance forte",
+   "Inflation forte",
+   "Inflation faible"
+  ],
+  "corners": [
+   "Croissance faible · inflation forte",
+   "Croissance forte · inflation forte",
+   "Croissance faible · inflation faible",
+   "Croissance forte · inflation faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Croissance et emploi",
+  "heading": "La croissance suffit-elle pour l’emploi ?",
   "category": "Pays",
-  "question": "Quels pays combinaient croissance rapide et faible chômage en 2023 ?",
+  "question": "Où le chômage reste-t-il élevé alors que l’économie avance vite ?",
   "x": [
    "Croissance",
    "Croissance réelle du PIB (% annuel)"
@@ -7455,12 +8067,30 @@
   ],
   "kind": "",
   "id": "035",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Croissance annuelle du PIB réel et taux de chômage des actifs selon l’OIT · 2023",
+  "ends": [
+   "Croissance faible",
+   "Croissance forte",
+   "Chômage élevé",
+   "Chômage faible"
+  ],
+  "corners": [
+   "Croissance faible · chômage élevé",
+   "Croissance forte · chômage élevé",
+   "Croissance faible · chômage faible",
+   "Croissance forte · chômage faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Banque mondiale · 2023"
  },
  {
-  "heading": "Prix de l’alimentation en Europe",
+  "heading": "Faire ses courses ou sortir dîner ?",
   "category": "Pays",
-  "question": "Dans quels pays européens les courses sont-elles abordables et les restaurants et hôtels chers ?",
+  "question": "Où les restaurants semblent-ils chers par rapport aux courses du quotidien ?",
   "x": [
    "Courses",
    "Prix • Alimentation et boissons sans alcool (UE = 100)"
@@ -7647,12 +8277,30 @@
   ],
   "kind": "",
   "id": "036",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Alimentation et boissons sans alcool, puis restaurants et hôtels · 2023",
+  "ends": [
+   "Courses abordables",
+   "Courses chères",
+   "Sorties chères",
+   "Sorties abordables"
+  ],
+  "corners": [
+   "Courses abordables · sorties chères",
+   "Courses chères · sorties chères",
+   "Courses abordables · sorties abordables",
+   "Courses chères · sorties abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Se loger et se déplacer",
+  "heading": "Le toit et les trajets",
   "category": "Pays",
-  "question": "Où les Européens paient-ils peu pour se loger mais cher pour se déplacer ?",
+  "question": "Dans quel pays le logement paraît-il abordable mais les transports chers ?",
   "x": [
    "Logement",
    "Prix • Logement, eau et énergie (UE = 100)"
@@ -7839,12 +8487,30 @@
   ],
   "kind": "",
   "id": "037",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Logement, eau et énergie comparés aux transports · 2023",
+  "ends": [
+   "Logement abordable",
+   "Logement cher",
+   "Transports chers",
+   "Transports abordables"
+  ],
+  "corners": [
+   "Logement abordable · transports chers",
+   "Logement cher · transports chers",
+   "Logement abordable · transports abordables",
+   "Logement cher · transports abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "S’habiller et équiper sa maison",
+  "heading": "Un manteau ou un canapé ?",
   "category": "Pays",
-  "question": "Dans quels pays européens peut-on s’habiller et équiper sa maison à moindre coût ?",
+  "question": "Où dépenseriez-vous moins pour vous habiller et meubler votre salon ?",
   "x": [
    "Habillement",
    "Prix • Habillement et chaussures (UE = 100)"
@@ -8031,12 +8697,30 @@
   ],
   "kind": "",
   "id": "038",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Vêtements et chaussures comparés au mobilier et à l’entretien du logement · 2023",
+  "ends": [
+   "S’habiller coûte peu",
+   "S’habiller coûte cher",
+   "Maison chère à équiper",
+   "Maison abordable à équiper"
+  ],
+  "corners": [
+   "S’habiller coûte peu · maison chère à équiper",
+   "S’habiller coûte cher · maison chère à équiper",
+   "S’habiller coûte peu · maison abordable à équiper",
+   "S’habiller coûte cher · maison abordable à équiper"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Communications et loisirs",
+  "heading": "Rester connecté ou sortir ?",
   "category": "Pays",
-  "question": "Où les communications coûtent-elles peu et les loisirs cher en Europe ?",
+  "question": "Où les communications coûtent-elles peu alors que les loisirs sont chers ?",
   "x": [
    "Communications",
    "Prix • Communications (UE = 100)"
@@ -8223,12 +8907,30 @@
   ],
   "kind": "",
   "id": "039",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Communications comparées aux loisirs et à la culture · 2023",
+  "ends": [
+   "Communications abordables",
+   "Communications chères",
+   "Loisirs chers",
+   "Loisirs abordables"
+  ],
+  "corners": [
+   "Communications abordables · loisirs chers",
+   "Communications chères · loisirs chers",
+   "Communications abordables · loisirs abordables",
+   "Communications chères · loisirs abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix des paniers en Europe",
+  "heading": "Deux paniers, deux factures",
   "category": "Pays",
-  "question": "En Europe, où l’alcool et le tabac coûtent-ils cher malgré des courses abordables ?",
+  "question": "Quel pays vous surprend par l’écart entre alimentation et alcool-tabac ?",
   "x": [
    "Alcool et tabac",
    "Prix • Alcool et tabac (UE = 100)"
@@ -8415,12 +9117,30 @@
   ],
   "kind": "",
   "id": "040",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Alcool et tabac comparés à l’alimentation et aux boissons sans alcool · 2023",
+  "ends": [
+   "Alcool et tabac abordables",
+   "Alcool et tabac chers",
+   "Alimentation chère",
+   "Alimentation abordable"
+  ],
+  "corners": [
+   "Alcool et tabac abordables · alimentation chère",
+   "Alcool et tabac chers · alimentation chère",
+   "Alcool et tabac abordables · alimentation abordable",
+   "Alcool et tabac chers · alimentation abordable"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2023 · Indices de prix, UE = 100"
  },
  {
-  "heading": "50 placements en euros",
+  "heading": "50 placements passés au crible",
   "category": "Placements",
-  "question": "Votre argent est-il bien placé ?",
+  "question": "Quels placements ont le plus rapporté sans trop faire le yo-yo entre 2021 et 2025 ?",
   "x": [
    "Volatilité",
    "Écart-type échantillonnal des 60 rendements mensuels × √12 (%)"
@@ -8813,7 +9533,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -8837,7 +9557,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -9593,12 +10313,82 @@
    ]
   ],
   "id": "041",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Variations mensuelles annualisées et rendement annuel composé en euros · 2021–2025",
+  "ends": [
+   "Peu de secousses",
+   "Fortes secousses",
+   "Rendement élevé",
+   "Rendement faible"
+  ],
+  "corners": [
+   "Peu de secousses · rendement élevé",
+   "Fortes secousses · rendement élevé",
+   "Peu de secousses · rendement faible",
+   "Fortes secousses · rendement faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Durée et ampleur des baisses",
+  "heading": "Après la chute, combien de temps ?",
   "category": "Placements",
-  "question": "Quels placements sont restés longtemps sous leur record malgré une baisse limitée entre 2021 et 2025 ?",
+  "question": "Quel placement vous aurait demandé le plus de patience après une baisse ?",
   "x": [
    "Chute maximale",
    "Plus forte baisse depuis un sommet mensuel, en valeur absolue (%)"
@@ -9991,7 +10781,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -10015,7 +10805,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -10369,12 +11159,82 @@
   ],
   "kind": "",
   "id": "042",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Chute maximale en fin de mois et plus longue période sous un record, même inachevée · 2021–2025",
+  "ends": [
+   "Repli limité",
+   "Chute profonde",
+   "Longue attente",
+   "Courte attente"
+  ],
+  "corners": [
+   "Repli limité · longue attente",
+   "Chute profonde · longue attente",
+   "Repli limité · courte attente",
+   "Chute profonde · courte attente"
+  ],
+  "units": [
+   "%",
+   "mois"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Les mois extrêmes en Bourse",
+  "heading": "Le meilleur et le pire mois",
   "category": "Placements",
-  "question": "Quels placements ont connu les mois les plus extrêmes à la hausse comme à la baisse entre 2021 et 2025 ?",
+  "question": "Quel placement vous aurait fait vivre les montagnes russes en un mois ?",
   "x": [
    "Pire mois",
    "Plus faible rendement mensuel signé (%)"
@@ -10767,7 +11627,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -10791,7 +11651,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -11145,12 +12005,82 @@
   ],
   "kind": "",
   "id": "043",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Rendements mensuels extrêmes en euros, du pire mois au meilleur · 2021–2025",
+  "ends": [
+   "Pire mois brutal",
+   "Pire mois modéré",
+   "Meilleur mois fort",
+   "Meilleur mois modeste"
+  ],
+  "corners": [
+   "Pire mois brutal · meilleur mois fort",
+   "Pire mois modéré · meilleur mois fort",
+   "Pire mois brutal · meilleur mois modeste",
+   "Pire mois modéré · meilleur mois modeste"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Fréquence et ampleur des pertes",
+  "heading": "Souvent gagnant, parfois perdant",
   "category": "Placements",
-  "question": "Sur quels placements les pertes étaient-elles rares mais sévères entre 2021 et 2025 ?",
+  "question": "Quel placement gagne souvent mais fait mal quand il baisse ?",
   "x": [
    "Mois gagnants",
    "Nombre de mois strictement positifs sur 60"
@@ -11543,7 +12473,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -11567,7 +12497,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -11921,12 +12851,82 @@
   ],
   "kind": "",
   "id": "044",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Nombre de mois en hausse sur 60 et perte moyenne pendant les mois de baisse · 2021–2025",
+  "ends": [
+   "Peu de mois gagnants",
+   "Nombreux mois gagnants",
+   "Pertes lourdes",
+   "Pertes légères"
+  ],
+  "corners": [
+   "Peu de mois gagnants · pertes lourdes",
+   "Nombreux mois gagnants · pertes lourdes",
+   "Peu de mois gagnants · pertes légères",
+   "Nombreux mois gagnants · pertes légères"
+  ],
+  "units": [
+   "mois",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Les années extrêmes en Bourse",
+  "heading": "Cinq ans de hauts et de bas",
   "category": "Placements",
-  "question": "De 2021 à 2025, qui a limité les dégâts dans sa pire année tout en profitant d’une belle année ?",
+  "question": "Quelle mauvaise année auriez-vous eu le plus de mal à encaisser ?",
   "x": [
    "Pire année",
    "Plus faible performance civile signée (%)"
@@ -12319,7 +13319,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -12343,7 +13343,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -12697,12 +13697,82 @@
   ],
   "kind": "",
   "id": "045",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Rendements en euros de la pire et de la meilleure année civile · 2021–2025",
+  "ends": [
+   "Pire année plus basse",
+   "Pire année plus haute",
+   "Meilleure année forte",
+   "Meilleure année modeste"
+  ],
+  "corners": [
+   "Pire année plus basse · meilleure année forte",
+   "Pire année plus haute · meilleure année forte",
+   "Pire année plus basse · meilleure année modeste",
+   "Pire année plus haute · meilleure année modeste"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Face au fonds FTSE All-World",
+  "heading": "Quand la Bourse mondiale trébuche",
   "category": "Placements",
-  "question": "Quels placements accompagnaient les hausses du fonds Vanguard FTSE All-World et amortissaient ses baisses ?",
+  "question": "Quel placement a gagné en moyenne les mois où la Bourse mondiale reculait ?",
   "x": [
    "Marché en baisse",
    "Rendement moyen signé quand VWCE recule (% par mois)"
@@ -13095,7 +14165,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -13119,7 +14189,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -13473,12 +14543,82 @@
   ],
   "kind": "",
   "id": "046",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Gains mensuels moyens en euros quand le fonds mondial VWCE baisse puis quand il monte · 2021–2025",
+  "ends": [
+   "Moins bien en baisse",
+   "Mieux en baisse",
+   "Mieux en hausse",
+   "Moins bien en hausse"
+  ],
+  "corners": [
+   "Moins bien en baisse · mieux en hausse",
+   "Mieux en baisse · mieux en hausse",
+   "Moins bien en baisse · moins bien en hausse",
+   "Mieux en baisse · moins bien en hausse"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Écarts au fonds FTSE All-World",
+  "heading": "Qui suit vraiment la Bourse mondiale ?",
   "category": "Placements",
-  "question": "Quels placements évoluaient dans le même sens que le fonds Vanguard FTSE All-World avec de grands écarts de rendement ?",
+  "question": "Quel placement suit le plus fidèlement le fonds mondial All-World ?",
   "x": [
    "Corrélation",
    "Corrélation de Pearson avec VWCE sur les rendements mensuels"
@@ -13871,7 +15011,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -13895,7 +15035,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -14249,12 +15389,82 @@
   ],
   "kind": "",
   "id": "047",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Corrélation mensuelle avec VWCE et dispersion annualisée des écarts de rendement en points · 2021–2025",
+  "ends": [
+   "Mouvements peu liés",
+   "Mouvements très liés",
+   "Écarts variables",
+   "Écarts stables"
+  ],
+  "corners": [
+   "Mouvements peu liés · écarts variables",
+   "Mouvements très liés · écarts variables",
+   "Mouvements peu liés · écarts stables",
+   "Mouvements très liés · écarts stables"
+  ],
+  "units": [
+   "",
+   "pts"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Pertes sur douze mois glissants",
+  "heading": "Un an plus tard, encore en perte ?",
   "category": "Placements",
-  "question": "Sur quels placements perdait-on souvent sur douze mois sans jamais perdre beaucoup entre 2021 et 2025 ?",
+  "question": "Sur quel placement auriez-vous le plus souvent perdu après douze mois ?",
   "x": [
    "Années en perte",
    "Nombre de fenêtres négatives parmi 49 périodes glissantes de douze mois"
@@ -14647,7 +15857,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -14671,7 +15881,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -15025,12 +16235,82 @@
   ],
   "kind": "",
   "id": "048",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Périodes perdantes sur 49 fenêtres glissantes d’un an et pire rendement sur douze mois · 2021–2025",
+  "ends": [
+   "Peu de pertes sur un an",
+   "Pertes fréquentes sur un an",
+   "Pire bilan plus haut",
+   "Pire bilan plus bas"
+  ],
+  "corners": [
+   "Peu de pertes sur un an · pire bilan plus haut",
+   "Pertes fréquentes sur un an · pire bilan plus haut",
+   "Peu de pertes sur un an · pire bilan plus bas",
+   "Pertes fréquentes sur un an · pire bilan plus bas"
+  ],
+  "units": [
+   "",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Retard sur le dernier record",
+  "heading": "À quelle distance du dernier record ?",
   "category": "Placements",
-  "question": "Qui a fini 2025 près de son record après de nombreux mois en baisse d’au moins 10 % ?",
+  "question": "Quels placements restaient loin de leur sommet fin 2025 ?",
   "x": [
    "Mois en recul marqué",
    "Nombre de clôtures au moins 10 % sous le record"
@@ -15423,7 +16703,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -15447,7 +16727,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -15801,12 +17081,82 @@
   ],
   "kind": "",
   "id": "049",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Mois au moins 10 % sous le sommet et recul final depuis le meilleur cours mensuel · 2021–2025",
+  "ends": [
+   "Peu de mois en recul marqué",
+   "Souvent loin du sommet",
+   "Encore loin du record",
+   "Proche du record"
+  ],
+  "corners": [
+   "Peu de mois en recul marqué · encore loin du record",
+   "Souvent loin du sommet · encore loin du record",
+   "Peu de mois en recul marqué · proche du record",
+   "Souvent loin du sommet · proche du record"
+  ],
+  "units": [
+   "mois",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Les envolées mensuelles",
+  "heading": "Les mois où tout décolle",
   "category": "Placements",
-  "question": "Quels placements ont souvent bondi de 5 % en un mois malgré un rendement mensuel médian modeste ?",
+  "question": "Quel placement a le plus souvent gagné au moins 5 % en un mois ?",
   "x": [
    "Mois médian",
    "Rendement mensuel médian (%)"
@@ -16199,7 +17549,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -16223,7 +17573,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -16577,12 +17927,82 @@
   ],
   "kind": "",
   "id": "050",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Rendement mensuel médian et nombre de mois à +5 % ou davantage · 2021–2025",
+  "ends": [
+   "Médiane faible",
+   "Médiane élevée",
+   "Envolées fréquentes",
+   "Envolées rares"
+  ],
+  "corners": [
+   "Médiane faible · envolées fréquentes",
+   "Médiane élevée · envolées fréquentes",
+   "Médiane faible · envolées rares",
+   "Médiane élevée · envolées rares"
+  ],
+  "units": [
+   "%",
+   "mois"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Frais et rendement des ETF",
+  "heading": "Les frais et les gains des fonds cotés",
   "category": "Placements",
-  "question": "Les ETF les plus chers en frais fin 2026 ont-ils été les plus rentables de 2021 à 2025 ?",
+  "question": "Les fonds les moins chers ont-ils aussi bien rapporté que les autres ?",
   "x": [
    "Frais",
    "Frais courants annuels TER (%)"
@@ -16945,7 +18365,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • frais 2026-12-17",
+    "S&P 500 équipondéré • frais 2026-12-17",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -16957,7 +18377,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • frais 2026-12-17",
+    "Services collectifs • frais 2026-12-17",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium"
    ],
    [
@@ -17153,7 +18573,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -17177,7 +18597,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -17515,12 +18935,80 @@
   ],
   "kind": "",
   "id": "051",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Frais annuels de décembre 2026 et rendement annuel composé en euros de 2021 à 2025",
+  "ends": [
+   "Frais légers",
+   "Frais élevés",
+   "Rendement fort",
+   "Rendement faible"
+  ],
+  "corners": [
+   "Frais légers · rendement fort",
+   "Frais élevés · rendement fort",
+   "Frais légers · rendement faible",
+   "Frais élevés · rendement faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Exposition des ETF",
+  "heading": "Ce que vos fonds ont en commun",
   "category": "Placements",
-  "question": "Quels ETF sont très américains sans être particulièrement technologiques ?",
+  "question": "Quel fonds vous expose le plus à la fois aux États-Unis et à la technologie ?",
   "x": [
    "États-Unis",
    "Poids des États-Unis dans la ventilation publiée (%)"
@@ -17584,11 +19072,11 @@
   "method": "Sélection de parts cotées, données publiées par les émetteurs en décembre 2026. Pondérations sur le fonds entier, sans normaliser les lignes connues. Comparaisons limitées aux deux champs renseignés. Les compositions évoluent, les positions ne mesurent pas tous les risques. Pas un conseil financier. Ventilations du fonds uniquement. Les ventilations de l’indice et les poids américains négatifs sont exclus. Les nomenclatures des sociétés de gestion peuvent différer.",
   "sources": [
    [
-    "S&P 500 égal • pays 2026-12-15",
+    "S&P 500 équipondéré • pays 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings"
    ],
    [
-    "S&P 500 égal • secteurs 2026-12-15",
+    "S&P 500 équipondéré • secteurs 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings"
    ],
    [
@@ -17642,12 +19130,39 @@
   ],
   "kind": "",
   "id": "052",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Poids des États-Unis et du secteur des technologies de l’information dans chaque fonds · Décembre 2026",
+  "ends": [
+   "Peu d’actifs américains",
+   "Beaucoup d’actifs américains",
+   "Technologie très présente",
+   "Peu de technologie"
+  ],
+  "corners": [
+   "Peu d’actifs américains · technologie très présente",
+   "Beaucoup d’actifs américains · technologie très présente",
+   "Peu d’actifs américains · peu de technologie",
+   "Beaucoup d’actifs américains · peu de technologie"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Décembre 2026",
+  "art": [
+   "2696",
+   "1f331",
+   "1f4a7",
+   "1f30e",
+   "1f4b5",
+   "1f1f0-1f1f7",
+   "1f3d8"
+  ]
  },
  {
-  "heading": "Concentration des ETF",
+  "heading": "Dix titres peuvent peser très lourd",
   "category": "Placements",
-  "question": "Dans quels ETF la première position pèse-t-elle lourd malgré un poids limité des dix premières ?",
+  "question": "Dans quel fonds dix titres pèsent-ils le plus dans votre placement ?",
   "x": [
    "Première ligne",
    "Poids de la plus grosse ligne publiée (%)"
@@ -17925,7 +19440,7 @@
     "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx"
    ],
    [
-    "S&P 500 égal • positions 2026-12-15",
+    "S&P 500 équipondéré • positions 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings"
    ],
    [
@@ -17933,7 +19448,7 @@
     "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true"
    ],
    [
-    "Services publics • positions 2026-12-15",
+    "Services collectifs • positions 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings"
    ],
    [
@@ -18071,12 +19586,69 @@
   ],
   "kind": "",
   "id": "053",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Poids de la première position puis des dix premières réunies · Décembre 2026",
+  "ends": [
+   "Premier titre léger",
+   "Premier titre lourd",
+   "Top 10 dominant",
+   "Top 10 plus léger"
+  ],
+  "corners": [
+   "Premier titre léger · top 10 dominant",
+   "Premier titre lourd · top 10 dominant",
+   "Premier titre léger · top 10 plus léger",
+   "Premier titre lourd · top 10 plus léger"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Décembre 2026",
+  "art": [
+   "1f310",
+   "2696",
+   "1f331",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f3e5",
+   "1f1f0-1f1f7",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3"
+  ]
  },
  {
-  "heading": "Frais et concentration des ETF",
+  "heading": "Combien coûte la diversification ?",
   "category": "Placements",
-  "question": "Quels ETF cumulent frais élevés et forte concentration sur dix lignes ?",
+  "question": "Dans quel fonds peu coûteux les dix premières lignes pèsent-elles le moins ?",
   "x": [
    "Frais",
    "Frais courants annuels TER (%)"
@@ -18358,11 +19930,11 @@
     "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx"
    ],
    [
-    "S&P 500 égal • frais 2026-12-17",
+    "S&P 500 équipondéré • frais 2026-12-17",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
-    "S&P 500 égal • positions 2026-12-15",
+    "S&P 500 équipondéré • positions 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/holdings"
    ],
    [
@@ -18374,11 +19946,11 @@
     "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2CfundamentalsAndRisk%2Choldings.all%2Clistings%2CfundamentalsAndRisk&locale=en_GB&portfolioId=251911&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true"
    ],
    [
-    "Services publics • frais 2026-12-17",
+    "Services collectifs • frais 2026-12-17",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/pdpMetaTagsTealium"
    ],
    [
-    "Services publics • positions 2026-12-15",
+    "Services collectifs • positions 2026-12-15",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BM67HQ30/holdings"
    ],
    [
@@ -18648,12 +20220,69 @@
   ],
   "kind": "",
   "id": "054",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Frais courants annuels et poids cumulé des dix premières positions · Décembre 2026",
+  "ends": [
+   "Frais faibles",
+   "Frais élevés",
+   "Dix titres très lourds",
+   "Dix titres moins lourds"
+  ],
+  "corners": [
+   "Frais faibles · dix titres très lourds",
+   "Frais élevés · dix titres très lourds",
+   "Frais faibles · dix titres moins lourds",
+   "Frais élevés · dix titres moins lourds"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Émetteurs · Décembre 2026",
+  "art": [
+   "1f310",
+   "2696",
+   "1f331",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f3e5",
+   "1f1f0-1f1f7",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3"
+  ]
  },
  {
-  "heading": "Rendement et lien au marché",
+  "heading": "Gagner autrement qu’avec le marché",
   "category": "Placements",
-  "question": "Quels placements ont bien rapporté de 2021 à 2025 sans suivre de près le fonds Vanguard FTSE All-World ?",
+  "question": "Quel placement a bien rapporté sans suivre de près la Bourse mondiale ?",
   "x": [
    "Corrélation",
    "Corrélation de Pearson avec VWCE sur les rendements mensuels"
@@ -19046,7 +20675,7 @@
     "https://www.ssga.com/lu/de/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy"
    ],
    [
-    "S&P 500 égal • 2026-12-20",
+    "S&P 500 équipondéré • 2026-12-20",
     "https://etf.dws.com/api/pdp/en-gb/etf/IE00BLNMYC90/pdpMetaTagsTealium"
    ],
    [
@@ -19070,7 +20699,7 @@
     "https://www.vaneck.com/fr/fr/library/fact-sheets/gdx-fact-sheet.pdf"
    ],
    [
-    "Services publics • 2026-12-20",
+    "Services collectifs • 2026-12-20",
     "https://query2.finance.yahoo.com/v8/finance/chart/XDWU.DE?period1=1464739200&period2=1796083200&interval=1d&events=div%2Csplits"
    ],
    [
@@ -19424,12 +21053,82 @@
   ],
   "kind": "",
   "id": "055",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Corrélation mensuelle avec le fonds mondial VWCE et rendement annuel composé en euros · 2021–2025",
+  "ends": [
+   "Peu lié au marché",
+   "Très lié au marché",
+   "Rendement élevé",
+   "Rendement faible"
+  ],
+  "corners": [
+   "Peu lié au marché · rendement élevé",
+   "Très lié au marché · rendement élevé",
+   "Peu lié au marché · rendement faible",
+   "Très lié au marché · rendement faible"
+  ],
+  "units": [
+   "",
+   "%"
+  ],
+  "credit": "Émetteurs · Yahoo Finance · BCE · Gains passés non garantis",
+  "art": [
+   "1f30d",
+   "1f4b6",
+   "1f310",
+   "2696",
+   "1f331",
+   "26cf",
+   "1f50c",
+   "1f4a7",
+   "1f48e",
+   "23f1",
+   "1f30e",
+   "1f1ea-1f1fa",
+   "1f3e2",
+   "1fa7a",
+   "1f3db",
+   "1f3e6",
+   "1f4b6",
+   "1f1eb-1f1f7",
+   "1f4bb",
+   "1f1ea-1f1fa",
+   "1f9e9",
+   "1f4b5",
+   "1f4b0",
+   "1f3e5",
+   "1f3ae",
+   "1f331",
+   "1f1f0-1f1f7",
+   "1faa8",
+   "1f5a5",
+   "1f1fa-1f1f8",
+   "1f4dc",
+   "1f30f",
+   "1f33f",
+   "1f4b8",
+   "lingot",
+   "1f4b6",
+   "1f1f9-1f1fc",
+   "1f3ea",
+   "1f1ea-1f1fa",
+   "1f3c6",
+   "1f680",
+   "1f50d",
+   "1f1e8-1f1f3",
+   "bitcoin",
+   "1f3d8",
+   "1f1ef-1f1f5",
+   "1f6e1",
+   "1f4b5",
+   "23f3",
+   "1f30e"
+  ]
  },
  {
-  "heading": "Prix au m² par département",
+  "heading": "Maison ou appartement au même prix ?",
   "category": "France",
-  "question": "Dans quels départements le mètre carré est-il cher en appartement comme en maison ?",
+  "question": "Dans votre département, quel logement coûte le plus cher au mètre carré ?",
   "x": [
    "Appartements",
    "Appartement • prix médian au m² (€), ventes simples DVF • 2025"
@@ -19596,7 +21295,7 @@
     2848.837,
     2386.364,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -19604,7 +21303,7 @@
     2539.353,
     2096.292,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -20124,7 +21823,7 @@
     3412.235,
     3454.676,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -20174,12 +21873,30 @@
   ],
   "kind": "",
   "id": "056",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix médians au m² des appartements puis des maisons en 2025",
+  "ends": [
+   "Appartements abordables",
+   "Appartements chers",
+   "Maisons chères",
+   "Maisons abordables"
+  ],
+  "corners": [
+   "Appartements abordables · maisons chères",
+   "Appartements chers · maisons chères",
+   "Appartements abordables · maisons abordables",
+   "Appartements chers · maisons abordables"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "DVF · DGFiP · 2025"
  },
  {
-  "heading": "Revenus et prix au m²",
+  "heading": "Où acheter avec un revenu modeste ?",
   "category": "France",
-  "question": "Où les appartements sont-ils chers malgré un niveau de vie médian modeste ?",
+  "question": "Dans quel département les appartements vous semblent-ils chers au regard des revenus ?",
   "x": [
    "Niveau de vie",
    "Médiane annuelle par unité de consommation (€) • 2023"
@@ -20346,7 +22063,7 @@
     26560.0,
     2848.837,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -20354,7 +22071,7 @@
     25590.0,
     2539.353,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -20874,7 +22591,7 @@
     25890.0,
     3412.235,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -20900,12 +22617,30 @@
   ],
   "kind": "",
   "id": "057",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Niveau de vie médian annuel en 2023 et prix médian du m² en appartement en 2025",
+  "ends": [
+   "Revenus modestes",
+   "Revenus élevés",
+   "Mètre carré cher",
+   "Mètre carré abordable"
+  ],
+  "corners": [
+   "Revenus modestes · mètre carré cher",
+   "Revenus élevés · mètre carré cher",
+   "Revenus modestes · mètre carré abordable",
+   "Revenus élevés · mètre carré abordable"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Insee · DVF · 2023 / 2025"
  },
  {
-  "heading": "Immobilier et résidences secondaires",
+  "heading": "Résidences secondaires et flambée des prix",
   "category": "France",
-  "question": "Où le prix au mètre carré des appartements a-t-il le plus grimpé parmi les départements riches en résidences secondaires ?",
+  "question": "Où les prix ont-ils grimpé avec peu de résidences secondaires ?",
   "x": [
    "Hausse des prix",
    "Variation de la médiane au m² des appartements, annexes éventuelles incluses (%) de 2020 à 2025"
@@ -21072,7 +22807,7 @@
     16.753,
     5.8,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -21080,7 +22815,7 @@
     37.128,
     16.1,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -21656,7 +23391,7 @@
     3.426,
     1.6,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -21706,12 +23441,30 @@
   ],
   "kind": "",
   "id": "058",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Évolution du prix médian au m² des appartements de 2020 à 2025 et résidences secondaires ou occasionnelles en 2023",
+  "ends": [
+   "Hausse plus faible",
+   "Hausse plus forte",
+   "Nombreuses résidences secondaires",
+   "Peu de résidences secondaires"
+  ],
+  "corners": [
+   "Hausse plus faible · nombreuses résidences secondaires",
+   "Hausse plus forte · nombreuses résidences secondaires",
+   "Hausse plus faible · peu de résidences secondaires",
+   "Hausse plus forte · peu de résidences secondaires"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "DVF · Insee · 2025 / 2023"
  },
  {
-  "heading": "Propriété et logements vacants",
+  "heading": "Ces logements qui restent vides",
   "category": "France",
-  "question": "Quels départements comptent beaucoup de propriétaires et beaucoup de logements vacants ?",
+  "question": "Où voit-on beaucoup de propriétaires et beaucoup de logements vides ?",
   "x": [
    "Propriétaires",
    "Ménages propriétaires de leur résidence principale (%) • 2023"
@@ -21878,7 +23631,7 @@
     59.753,
     8.3,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -21886,7 +23639,7 @@
     71.352,
     7.9,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -22486,7 +24239,7 @@
     54.505,
     6.0,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -22536,12 +24289,30 @@
   ],
   "kind": "",
   "id": "059",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Part des ménages propriétaires de leur résidence principale et des logements vacants en 2023",
+  "ends": [
+   "Peu de propriétaires",
+   "Nombreux propriétaires",
+   "Vacance fréquente",
+   "Vacance rare"
+  ],
+  "corners": [
+   "Peu de propriétaires · vacance fréquente",
+   "Nombreux propriétaires · vacance fréquente",
+   "Peu de propriétaires · vacance rare",
+   "Nombreux propriétaires · vacance rare"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Insee · 2023"
  },
  {
-  "heading": "Pauvreté et chômage en France",
+  "heading": "Pauvreté et chômage près de chez vous",
   "category": "France",
-  "question": "Où la pauvreté était-elle forte en 2023 malgré un chômage faible au troisième trimestre 2026 ?",
+  "question": "Où la pauvreté est-elle fréquente même avec peu de chômage ?",
   "x": [
    "Pauvreté",
    "Sous 60 % du niveau de vie médian national (%) • 2023"
@@ -22708,7 +24479,7 @@
     13.0,
     6.4,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -22716,7 +24487,7 @@
     12.2,
     6.5,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -23316,7 +25087,7 @@
     19.4,
     9.4,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -23342,12 +25113,30 @@
   ],
   "kind": "",
   "id": "060",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Taux de pauvreté en 2023 et chômage local au troisième trimestre 2026, provisoire",
+  "ends": [
+   "Moins de pauvreté",
+   "Plus de pauvreté",
+   "Chômage élevé",
+   "Chômage faible"
+  ],
+  "corners": [
+   "Moins de pauvreté · chômage élevé",
+   "Plus de pauvreté · chômage élevé",
+   "Moins de pauvreté · chômage faible",
+   "Plus de pauvreté · chômage faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Insee · Seuil de pauvreté à 60 % de la médiane · 2023 / 2026"
  },
  {
-  "heading": "Deux voitures par ménage",
+  "heading": "Deux voitures à la maison",
   "category": "France",
-  "question": "Dans quels départements a-t-on souvent deux voitures même quand peu d’habitants vivent dans de petites communes ?",
+  "question": "Avoir deux voitures est-il plus courant dans les départements ruraux ?",
   "x": [
    "Petites communes",
    "Part des habitants en commune de moins de 2 000 habitants (%) • 2025"
@@ -23514,7 +25303,7 @@
     39.634,
     35.1,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -23522,7 +25311,7 @@
     34.293,
     42.3,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -24122,7 +25911,7 @@
     4.717,
     30.1,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -24172,12 +25961,30 @@
   ],
   "kind": "",
   "id": "061",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Habitants de communes de moins de 2 000 habitants en 2025 et ménages avec deux voitures ou plus en 2023",
+  "ends": [
+   "Peu en petite commune",
+   "Beaucoup en petite commune",
+   "Deux voitures fréquentes",
+   "Deux voitures plus rares"
+  ],
+  "corners": [
+   "Peu en petite commune · deux voitures fréquentes",
+   "Beaucoup en petite commune · deux voitures fréquentes",
+   "Peu en petite commune · deux voitures plus rares",
+   "Beaucoup en petite commune · deux voitures plus rares"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Insee · 2025 / 2023"
  },
  {
-  "heading": "Revenus et retraite en France",
+  "heading": "Les revenus au pays des retraités",
   "category": "France",
-  "question": "Les revenus du patrimoine et autres revenus pèsent-ils plus lourd dans les départements qui comptent le plus de retraités ?",
+  "question": "Où les revenus du patrimoine pèsent-ils lourd avec peu de retraités ?",
   "x": [
    "Retraités",
    "Retraités parmi les 15 ans et plus (%) • 2023"
@@ -24344,7 +26151,7 @@
     28.9,
     11.5,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -24352,7 +26159,7 @@
     37.0,
     11.8,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -24952,7 +26759,7 @@
     19.8,
     8.4,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -24978,12 +26785,30 @@
   ],
   "kind": "",
   "id": "062",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Retraités parmi les 15 ans ou plus et part du patrimoine et des autres revenus dans le revenu disponible en 2023",
+  "ends": [
+   "Peu de retraités",
+   "Beaucoup de retraités",
+   "Part patrimoniale et autres élevée",
+   "Part patrimoniale et autres faible"
+  ],
+  "corners": [
+   "Peu de retraités · part patrimoniale et autres élevée",
+   "Beaucoup de retraités · part patrimoniale et autres élevée",
+   "Peu de retraités · part patrimoniale et autres faible",
+   "Beaucoup de retraités · part patrimoniale et autres faible"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Insee · 2023"
  },
  {
-  "heading": "Épargne par département",
+  "heading": "Le Livret A de vos voisins",
   "category": "France",
-  "question": "Où le Livret A moyen est-il bien garni malgré un niveau de vie médian modeste ?",
+  "question": "Dans quel département le Livret A moyen vous paraît-il étonnamment garni ?",
   "x": [
    "Niveau de vie",
    "Médiane annuelle par unité de consommation (€) • 2023"
@@ -25150,7 +26975,7 @@
     26560.0,
     8252,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -25158,7 +26983,7 @@
     25590.0,
     8447,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -25758,7 +27583,7 @@
     25890.0,
     6072,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ]
   ],
@@ -25776,12 +27601,30 @@
   ],
   "kind": "",
   "id": "063",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Niveau de vie médian annuel en 2023 et montant moyen par détenteur en 2025",
+  "ends": [
+   "Revenus modestes",
+   "Revenus élevés",
+   "Livret bien rempli",
+   "Livret moins garni"
+  ],
+  "corners": [
+   "Revenus modestes · livret bien rempli",
+   "Revenus élevés · livret bien rempli",
+   "Revenus modestes · livret moins garni",
+   "Revenus élevés · livret moins garni"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Insee · Banque de France · 2023 / 2025"
  },
  {
   "heading": "Salaires des femmes et des hommes",
   "category": "France",
-  "question": "Dans quels départements les salaires du privé sont-ils élevés et l’écart entre femmes et hommes réduit ?",
+  "question": "Où les salaires des femmes et des hommes sont-ils les plus proches ?",
   "x": [
    "Salaire privé",
    "Net mensuel moyen en équivalent temps plein au lieu de travail, hors agriculture et particuliers employeurs (€) • 2024"
@@ -25948,7 +27791,7 @@
     2459,
     -12.0,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -25956,7 +27799,7 @@
     2273,
     -10.4,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -26556,7 +28399,7 @@
     2644,
     -8.9,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -26614,12 +28457,30 @@
   ],
   "kind": "",
   "id": "064",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Salaire net mensuel privé à temps plein et écart femmes moins hommes rapporté au salaire masculin en 2024",
+  "ends": [
+   "Salaire bas",
+   "Salaire élevé",
+   "Écart moins négatif",
+   "Écart plus négatif"
+  ],
+  "corners": [
+   "Salaire bas · écart moins négatif",
+   "Salaire élevé · écart moins négatif",
+   "Salaire bas · écart plus négatif",
+   "Salaire élevé · écart plus négatif"
+  ],
+  "units": [
+   "€",
+   "%"
+  ],
+  "credit": "Insee · Équivalent temps plein · 2024"
  },
  {
-  "heading": "Taxe foncière et prix au m²",
+  "heading": "Acheter une maison, puis payer la taxe",
   "category": "France",
-  "question": "Où la taxe foncière moyenne est-elle élevée malgré un prix au mètre carré modeste pour les maisons ?",
+  "question": "Où la taxe foncière vous paraît-elle lourde vu le prix des maisons ?",
   "x": [
    "Taxe foncière",
    "Bâti, moyenne par avis y compris locaux professionnels et ordures ménagères hors part incitative (€) • 2025"
@@ -26786,7 +28647,7 @@
     1763.23,
     2386.364,
     "",
-    "Côte-d'Or",
+    "Côte-d’Or",
     "21"
    ],
    [
@@ -26794,7 +28655,7 @@
     1216.26,
     2096.292,
     "",
-    "Côtes-d'Armor",
+    "Côtes-d’Armor",
     "22"
    ],
    [
@@ -27370,7 +29231,7 @@
     2763.27,
     3454.676,
     "",
-    "Val-d'Oise",
+    "Val-d’Oise",
     "95"
    ],
    [
@@ -27420,12 +29281,30 @@
   ],
   "kind": "",
   "id": "065",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Taxe moyenne par avis sur le bâti, locaux professionnels inclus, et prix médian du m² en maison en 2025",
+  "ends": [
+   "Taxe basse",
+   "Taxe élevée",
+   "Maisons chères",
+   "Maisons abordables"
+  ],
+  "corners": [
+   "Taxe basse · maisons chères",
+   "Taxe élevée · maisons chères",
+   "Taxe basse · maisons abordables",
+   "Taxe élevée · maisons abordables"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "DGFiP · DVF · 2025"
  },
  {
-  "heading": "Objectif 100 000 € à 60 ans",
+  "heading": "100 000 € à 60 ans, à quel prix ?",
   "category": "Argent",
-  "question": "Combien épargner chaque mois pour avoir 100 000 € à 60 ans selon votre âge de départ ?",
+  "question": "À votre âge, combien faudrait-il mettre de côté pour avoir 100 000 € à 60 ans ?",
   "x": [
    "Âge de départ",
    "Début des versements (ans)"
@@ -27541,12 +29420,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "066",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Départ à zéro, versements en fin de mois et rendement annuel de 4 % sans garantie",
+  "ends": [
+   "Départ plus jeune",
+   "Départ plus tardif",
+   "Gros effort mensuel",
+   "Petit effort mensuel"
+  ],
+  "corners": [
+   "Départ plus jeune · gros effort mensuel",
+   "Départ plus tardif · gros effort mensuel",
+   "Départ plus jeune · petit effort mensuel",
+   "Départ plus tardif · petit effort mensuel"
+  ],
+  "units": [
+   "ans",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f331",
+   "1f331",
+   "1f331",
+   "1f331",
+   "1f33f",
+   "1f33f",
+   "1f33f",
+   "1f33f",
+   "1fab4",
+   "1fab4",
+   "1fab4",
+   "1fab4",
+   "1f333",
+   "1f333",
+   "1f333",
+   "1f333",
+   "23f3",
+   "23f3",
+   "23f3",
+   "23f3"
+  ]
  },
  {
-  "heading": "Retarder un placement de 200 €/mois",
+  "heading": "Le prix d’une année de plus à attendre",
   "category": "Argent",
-  "question": "À 200 € par mois, combien de capital perdez-vous sur trente ans en retardant votre premier versement ?",
+  "question": "Combien vous coûterait un an de retard pour placer 200 € par mois ?",
   "x": [
    "Attente",
    "Délai avant de commencer (ans)"
@@ -27662,12 +29581,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "067",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Capital manquant au bout de 30 ans à 5 % par an, versements manqués compris",
+  "ends": [
+   "Peu de retard",
+   "Longue attente",
+   "Gros manque à gagner",
+   "Petit manque à gagner"
+  ],
+  "corners": [
+   "Peu de retard · gros manque à gagner",
+   "Longue attente · gros manque à gagner",
+   "Peu de retard · petit manque à gagner",
+   "Longue attente · petit manque à gagner"
+  ],
+  "units": [
+   "ans",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f4c6",
+   "1f4c6",
+   "1f4c6",
+   "1f4c6",
+   "1f570",
+   "1f570",
+   "1f570",
+   "1f570",
+   "23f3",
+   "23f3",
+   "23f3",
+   "23f3",
+   "231b",
+   "231b",
+   "231b",
+   "231b",
+   "23f0",
+   "23f0",
+   "23f0",
+   "23f0"
+  ]
  },
  {
-  "heading": "Acheter à 250 000 € sur 20 ans",
+  "heading": "Acheter à 250 000 € avec quel apport ?",
   "category": "Argent",
-  "question": "Pour acheter à 250 000 € sur vingt ans, quelle mensualité selon votre apport ?",
+  "question": "De combien baisserait votre mensualité avec 10 000 € d’apport en plus ?",
   "x": [
    "Apport",
    "Apport initial (€)"
@@ -27783,19 +29742,59 @@
   "sources": [],
   "kind": "Simulation",
   "id": "068",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Apport et mensualité sur 20 ans à 3,5 % hors assurance et frais",
+  "ends": [
+   "Petit apport",
+   "Gros apport",
+   "Mensualité élevée",
+   "Mensualité basse"
+  ],
+  "corners": [
+   "Petit apport · mensualité élevée",
+   "Gros apport · mensualité élevée",
+   "Petit apport · mensualité basse",
+   "Gros apport · mensualité basse"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f3e0",
+   "1f3e0",
+   "1f3e0",
+   "1f3e0",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1",
+   "1f3d8",
+   "1f3d8",
+   "1f3d8",
+   "1f3d8",
+   "1f3e2",
+   "1f3e2",
+   "1f3e2",
+   "1f3e2",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6"
+  ]
  },
  {
-  "heading": "Emprunter 200 000 €",
+  "heading": "200 000 € à rembourser, sur combien d’années ?",
   "category": "Argent",
-  "question": "Combien d’intérêts supplémentaires accepteriez-vous pour alléger la mensualité d’un prêt de 200 000 € ?",
+  "question": "Pour emprunter 200 000 €, quelle durée choisiriez-vous en voyant les intérêts ?",
   "x": [
    "Mensualité",
    "Échéance (€)"
   ],
   "y": [
    "Intérêts",
-   "Coût total (€)"
+   "Total des intérêts (€)"
   ],
   "rows": [
    [
@@ -27904,12 +29903,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "069",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Mensualité et total des intérêts à 3,5 % hors frais et assurance",
+  "ends": [
+   "Petite mensualité",
+   "Grosse mensualité",
+   "Intérêts lourds",
+   "Intérêts légers"
+  ],
+  "corners": [
+   "Petite mensualité · intérêts lourds",
+   "Grosse mensualité · intérêts lourds",
+   "Petite mensualité · intérêts légers",
+   "Grosse mensualité · intérêts légers"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f4c5",
+   "1f4c5",
+   "1f4c5",
+   "1f4c5",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f5d3",
+   "1f4c5",
+   "1f4c5",
+   "1f4c5",
+   "1f4c5",
+   "1f4c6",
+   "1f4c6",
+   "1f4c6",
+   "1f4c6"
+  ]
  },
  {
-  "heading": "Le poids des frais sur 20 ans",
+  "heading": "Ce que vos frais mangent en 20 ans",
   "category": "Argent",
-  "question": "Sur vingt ans, quelle part de vos gains les frais de gestion peuvent-ils absorber ?",
+  "question": "Quelle part de vos gains disparaît avec 1 % de frais par an ?",
   "x": [
    "Frais annuels",
    "Frais sur encours (%)"
@@ -28025,12 +30064,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "070",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "10 000 € placés à 5 % bruts par an, frais annuels et part des gains perdue avec les intérêts",
+  "ends": [
+   "Frais réduits",
+   "Frais élevés",
+   "Gains très entamés",
+   "Gains peu entamés"
+  ],
+  "corners": [
+   "Frais réduits · gains très entamés",
+   "Frais élevés · gains très entamés",
+   "Frais réduits · gains peu entamés",
+   "Frais élevés · gains peu entamés"
+  ],
+  "units": [
+   "%",
+   "%"
+  ],
+  "credit": "Simulation · Hors impôts et assurance",
+  "art": [
+   "1fa99",
+   "1fa99",
+   "1fa99",
+   "1fa99",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b8",
+   "1f4b8",
+   "1f4b8",
+   "1f4b8",
+   "2702",
+   "2702",
+   "2702",
+   "2702",
+   "1f9fe",
+   "1f9fe",
+   "1f9fe",
+   "1f9fe"
+  ]
  },
  {
-  "heading": "10 000 € après dix ans d’inflation",
+  "heading": "Que vaudront vos 10 000 € dans dix ans ?",
   "category": "Argent",
-  "question": "Après dix ans d’inflation, que vaudront les 10 000 € laissés sur votre compte courant ?",
+  "question": "Avec 3 % d’inflation par an, que pourrez-vous encore acheter avec 10 000 € ?",
   "x": [
    "Inflation",
    "Inflation annuelle (%)"
@@ -28146,12 +30225,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "071",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Inflation annuelle constante et pouvoir d’achat restant en euros d’aujourd’hui, sans intérêts",
+  "ends": [
+   "Inflation faible",
+   "Inflation forte",
+   "Pouvoir d’achat préservé",
+   "Pouvoir d’achat réduit"
+  ],
+  "corners": [
+   "Inflation faible · pouvoir d’achat préservé",
+   "Inflation forte · pouvoir d’achat préservé",
+   "Inflation faible · pouvoir d’achat réduit",
+   "Inflation forte · pouvoir d’achat réduit"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b5",
+   "1f4b5",
+   "1f4b5",
+   "1f4b5",
+   "1f4b8",
+   "1f4b8",
+   "1f4b8",
+   "1f4b8",
+   "1f6d2",
+   "1f6d2",
+   "1f6d2",
+   "1f6d2",
+   "1f9fa",
+   "1f9fa",
+   "1f9fa",
+   "1f9fa"
+  ]
  },
  {
-  "heading": "Partager un loyer de 1 200 €",
+  "heading": "Un loyer de 1 200 € à partager",
   "category": "Argent",
-  "question": "Pour un loyer de 1 200 €, quand le partage à parts égales pénalise-t-il le plus le petit salaire ?",
+  "question": "À deux salaires différents, combien coûte le partage à moitié au moins payé ?",
   "x": [
    "Écart salarial",
    "Écart de revenu mensuel (€)"
@@ -28162,102 +30281,102 @@
   ],
   "rows": [
    [
-    "1,2 + 2,2 · 176 €",
+    "1,2 et 2,2 k€ · 176 €",
     1000,
     176.47
    ],
    [
-    "1,2 + 2,7 · 231 €",
+    "1,2 et 2,7 k€ · 231 €",
     1500,
     230.77
    ],
    [
-    "1,2 + 3,2 · 273 €",
+    "1,2 et 3,2 k€ · 273 €",
     2000,
     272.73
    ],
    [
-    "1,2 + 3,7 · 306 €",
+    "1,2 et 3,7 k€ · 306 €",
     2500,
     306.12
    ],
    [
-    "1,4 + 2,2 · 133 €",
+    "1,4 et 2,2 k€ · 133 €",
     800,
     133.33
    ],
    [
-    "1,4 + 2,7 · 190 €",
+    "1,4 et 2,7 k€ · 190 €",
     1300,
     190.24
    ],
    [
-    "1,4 + 3,2 · 235 €",
+    "1,4 et 3,2 k€ · 235 €",
     1800,
     234.78
    ],
    [
-    "1,4 + 3,7 · 271 €",
+    "1,4 et 3,7 k€ · 271 €",
     2300,
     270.59
    ],
    [
-    "1,6 + 2,2 · 95 €",
+    "1,6 et 2,2 k€ · 95 €",
     600,
     94.74
    ],
    [
-    "1,6 + 2,7 · 153 €",
+    "1,6 et 2,7 k€ · 153 €",
     1100,
     153.49
    ],
    [
-    "1,6 + 3,2 · 200 €",
+    "1,6 et 3,2 k€ · 200 €",
     1600,
     200.0
    ],
    [
-    "1,6 + 3,7 · 238 €",
+    "1,6 et 3,7 k€ · 238 €",
     2100,
     237.74
    ],
    [
-    "1,8 + 2,2 · 60 €",
+    "1,8 et 2,2 k€ · 60 €",
     400,
     60.0
    ],
    [
-    "1,8 + 2,7 · 120 €",
+    "1,8 et 2,7 k€ · 120 €",
     900,
     120.0
    ],
    [
-    "1,8 + 3,2 · 168 €",
+    "1,8 et 3,2 k€ · 168 €",
     1400,
     168.0
    ],
    [
-    "1,8 + 3,7 · 207 €",
+    "1,8 et 3,7 k€ · 207 €",
     1900,
     207.27
    ],
    [
-    "2 + 2,2 · 29 €",
+    "2 et 2,2 k€ · 29 €",
     200,
     28.57
    ],
    [
-    "2 + 2,7 · 89 €",
+    "2 et 2,7 k€ · 89 €",
     700,
     89.36
    ],
    [
-    "2 + 3,2 · 138 €",
+    "2 et 3,2 k€ · 138 €",
     1200,
     138.46
    ],
    [
-    "2 + 3,7 · 179 €",
+    "2 et 3,7 k€ · 179 €",
     1700,
     178.95
    ]
@@ -28267,12 +30386,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "072",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Écart des salaires et supplément mensuel payé à 50/50 par rapport au partage proportionnel",
+  "ends": [
+   "Salaires proches",
+   "Salaires éloignés",
+   "Gros supplément",
+   "Petit supplément"
+  ],
+  "corners": [
+   "Salaires proches · gros supplément",
+   "Salaires éloignés · gros supplément",
+   "Salaires proches · petit supplément",
+   "Salaires éloignés · petit supplément"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f3e0",
+   "1f3e0",
+   "1f3e0",
+   "1f3e0",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1",
+   "1f3d8",
+   "1f3d8",
+   "1f3d8",
+   "1f3d8",
+   "1f3e2",
+   "1f3e2",
+   "1f3e2",
+   "1f3e2",
+   "1f3d9",
+   "1f3d9",
+   "1f3d9",
+   "1f3d9"
+  ]
  },
  {
-  "heading": "Vivre sur ses économies",
+  "heading": "Combien de mois sans salaire ?",
   "category": "Argent",
-  "question": "Si votre revenu s’arrêtait demain, combien de mois votre épargne couvrirait-elle ?",
+  "question": "Si votre salaire s’arrêtait demain, combien de temps tiendriez-vous avec vos économies ?",
   "x": [
    "Réserve",
    "Épargne liquide (€)"
@@ -28283,102 +30442,102 @@
   ],
   "rows": [
    [
-    "3 / 1 · 3 mois",
+    "3 k€ / 1 k€ par mois · 3 mois",
     3000,
     3.0
    ],
    [
-    "3 / 1,4 · 2,1 mois",
+    "3 k€ / 1,4 k€ par mois · 2,1 mois",
     3000,
     2.14
    ],
    [
-    "3 / 1,8 · 1,7 mois",
+    "3 k€ / 1,8 k€ par mois · 1,7 mois",
     3000,
     1.67
    ],
    [
-    "3 / 2,2 · 1,4 mois",
+    "3 k€ / 2,2 k€ par mois · 1,4 mois",
     3000,
     1.36
    ],
    [
-    "6 / 1 · 6 mois",
+    "6 k€ / 1 k€ par mois · 6 mois",
     6000,
     6.0
    ],
    [
-    "6 / 1,4 · 4,3 mois",
+    "6 k€ / 1,4 k€ par mois · 4,3 mois",
     6000,
     4.29
    ],
    [
-    "6 / 1,8 · 3,3 mois",
+    "6 k€ / 1,8 k€ par mois · 3,3 mois",
     6000,
     3.33
    ],
    [
-    "6 / 2,2 · 2,7 mois",
+    "6 k€ / 2,2 k€ par mois · 2,7 mois",
     6000,
     2.73
    ],
    [
-    "9 / 1 · 9 mois",
+    "9 k€ / 1 k€ par mois · 9 mois",
     9000,
     9.0
    ],
    [
-    "9 / 1,4 · 6,4 mois",
+    "9 k€ / 1,4 k€ par mois · 6,4 mois",
     9000,
     6.43
    ],
    [
-    "9 / 1,8 · 5 mois",
+    "9 k€ / 1,8 k€ par mois · 5 mois",
     9000,
     5.0
    ],
    [
-    "9 / 2,2 · 4,1 mois",
+    "9 k€ / 2,2 k€ par mois · 4,1 mois",
     9000,
     4.09
    ],
    [
-    "12 / 1 · 12 mois",
+    "12 k€ / 1 k€ par mois · 12 mois",
     12000,
     12.0
    ],
    [
-    "12 / 1,4 · 8,6 mois",
+    "12 k€ / 1,4 k€ par mois · 8,6 mois",
     12000,
     8.57
    ],
    [
-    "12 / 1,8 · 6,7 mois",
+    "12 k€ / 1,8 k€ par mois · 6,7 mois",
     12000,
     6.67
    ],
    [
-    "12 / 2,2 · 5,5 mois",
+    "12 k€ / 2,2 k€ par mois · 5,5 mois",
     12000,
     5.45
    ],
    [
-    "15 / 1 · 15 mois",
+    "15 k€ / 1 k€ par mois · 15 mois",
     15000,
     15.0
    ],
    [
-    "15 / 1,4 · 10,7 mois",
+    "15 k€ / 1,4 k€ par mois · 10,7 mois",
     15000,
     10.71
    ],
    [
-    "15 / 1,8 · 8,3 mois",
+    "15 k€ / 1,8 k€ par mois · 8,3 mois",
     15000,
     8.33
    ],
    [
-    "15 / 2,2 · 6,8 mois",
+    "15 k€ / 2,2 k€ par mois · 6,8 mois",
     15000,
     6.82
    ]
@@ -28388,12 +30547,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "073",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Épargne disponible et durée couverte selon vos dépenses mensuelles, sans aucune rentrée d’argent",
+  "ends": [
+   "Petite réserve",
+   "Grosse réserve",
+   "Plus de mois couverts",
+   "Moins de mois couverts"
+  ],
+  "corners": [
+   "Petite réserve · plus de mois couverts",
+   "Grosse réserve · plus de mois couverts",
+   "Petite réserve · moins de mois couverts",
+   "Grosse réserve · moins de mois couverts"
+  ],
+  "units": [
+   "€",
+   "mois"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f45b",
+   "1f45b",
+   "1f45b",
+   "1f45b",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b0",
+   "1f4b0",
+   "1f4b0",
+   "1f4b0",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6",
+   "1f5c4",
+   "1f5c4",
+   "1f5c4",
+   "1f5c4"
+  ]
  },
  {
-  "heading": "Petits achats ou vacances ?",
+  "heading": "Un petit plaisir par jour ou des vacances ?",
   "category": "Argent",
-  "question": "Que resterait-il de vos 2 000 € de vacances après un an de petits achats quotidiens ?",
+  "question": "Sur 2 000 € de vacances, que vous laissent 3 € dépensés chaque jour ?",
   "x": [
    "Achats par jour",
    "Dépense quotidienne (€)"
@@ -28509,12 +30708,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "074",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Dépense quotidienne et budget restant après 365 jours, sans intérêts",
+  "ends": [
+   "Petit achat",
+   "Achat plus cher",
+   "Belle somme restante",
+   "Peu d’argent restant"
+  ],
+  "corners": [
+   "Petit achat · belle somme restante",
+   "Achat plus cher · belle somme restante",
+   "Petit achat · peu d’argent restant",
+   "Achat plus cher · peu d’argent restant"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f36c",
+   "1f36c",
+   "1f36c",
+   "1f36c",
+   "2615",
+   "2615",
+   "2615",
+   "2615",
+   "1f950",
+   "1f950",
+   "1f950",
+   "1f950",
+   "1f36a",
+   "1f36a",
+   "1f36a",
+   "1f36a",
+   "1f366",
+   "1f366",
+   "1f366",
+   "1f366"
+  ]
  },
  {
-  "heading": "Objectif 30 000 € d’épargne",
+  "heading": "Combien de temps pour réunir 30 000 € ?",
   "category": "Argent",
-  "question": "Combien de mois vous faudrait-il pour épargner 30 000 € à votre rythme ?",
+  "question": "Avec votre salaire, en combien de mois pourriez-vous économiser 30 000 € ?",
   "x": [
    "Salaire",
    "Revenu net mensuel (€)"
@@ -28525,102 +30764,102 @@
   ],
   "rows": [
    [
-    "1500 · 10 % · 200 mois",
+    "1 500 € · 10 % · 200 mois",
     1500,
     200
    ],
    [
-    "1500 · 15 % · 134 mois",
+    "1 500 € · 15 % · 134 mois",
     1500,
     134
    ],
    [
-    "1500 · 20 % · 100 mois",
+    "1 500 € · 20 % · 100 mois",
     1500,
     100
    ],
    [
-    "1500 · 25 % · 80 mois",
+    "1 500 € · 25 % · 80 mois",
     1500,
     80
    ],
    [
-    "2000 · 10 % · 150 mois",
+    "2 000 € · 10 % · 150 mois",
     2000,
     150
    ],
    [
-    "2000 · 15 % · 100 mois",
+    "2 000 € · 15 % · 100 mois",
     2000,
     100
    ],
    [
-    "2000 · 20 % · 75 mois",
+    "2 000 € · 20 % · 75 mois",
     2000,
     75
    ],
    [
-    "2000 · 25 % · 60 mois",
+    "2 000 € · 25 % · 60 mois",
     2000,
     60
    ],
    [
-    "2500 · 10 % · 120 mois",
+    "2 500 € · 10 % · 120 mois",
     2500,
     120
    ],
    [
-    "2500 · 15 % · 80 mois",
+    "2 500 € · 15 % · 80 mois",
     2500,
     80
    ],
    [
-    "2500 · 20 % · 60 mois",
+    "2 500 € · 20 % · 60 mois",
     2500,
     60
    ],
    [
-    "2500 · 25 % · 48 mois",
+    "2 500 € · 25 % · 48 mois",
     2500,
     48
    ],
    [
-    "3000 · 10 % · 100 mois",
+    "3 000 € · 10 % · 100 mois",
     3000,
     100
    ],
    [
-    "3000 · 15 % · 67 mois",
+    "3 000 € · 15 % · 67 mois",
     3000,
     67
    ],
    [
-    "3000 · 20 % · 50 mois",
+    "3 000 € · 20 % · 50 mois",
     3000,
     50
    ],
    [
-    "3000 · 25 % · 40 mois",
+    "3 000 € · 25 % · 40 mois",
     3000,
     40
    ],
    [
-    "3500 · 10 % · 86 mois",
+    "3 500 € · 10 % · 86 mois",
     3500,
     86
    ],
    [
-    "3500 · 15 % · 58 mois",
+    "3 500 € · 15 % · 58 mois",
     3500,
     58
    ],
    [
-    "3500 · 20 % · 43 mois",
+    "3 500 € · 20 % · 43 mois",
     3500,
     43
    ],
    [
-    "3500 · 25 % · 35 mois",
+    "3 500 € · 25 % · 35 mois",
     3500,
     35
    ]
@@ -28630,12 +30869,52 @@
   "sources": [],
   "kind": "Simulation",
   "id": "075",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Salaire net mensuel et délai selon la part épargnée chaque mois, sans capital ni intérêts",
+  "ends": [
+   "Salaire modeste",
+   "Salaire élevé",
+   "Longue attente",
+   "Objectif rapide"
+  ],
+  "corners": [
+   "Salaire modeste · longue attente",
+   "Salaire élevé · longue attente",
+   "Salaire modeste · objectif rapide",
+   "Salaire élevé · objectif rapide"
+  ],
+  "units": [
+   "€",
+   "mois"
+  ],
+  "credit": "Simulation · Hors impôts, assurance et frais",
+  "art": [
+   "1f45b",
+   "1f45b",
+   "1f45b",
+   "1f45b",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b6",
+   "1f4b0",
+   "1f4b0",
+   "1f4b0",
+   "1f4b0",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6",
+   "1f3e6",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1",
+   "1f3e1"
+  ]
  },
  {
-  "heading": "Prix de la viande et du poisson",
+  "heading": "Viande ou poisson au menu ?",
   "category": "Consommation",
-  "question": "En Europe, où la viande est-elle chère et le poisson plutôt abordable ?",
+  "question": "Où le poisson est-il plutôt abordable alors que la viande coûte cher ?",
   "x": [
    "Viande",
    "Animaux vivants, viande et autres parties d'animaux terrestres abattus (UE = 100)"
@@ -28822,12 +31101,30 @@
   ],
   "kind": "",
   "id": "076",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix de la viande et des produits de la mer · 2025",
+  "ends": [
+   "Viande abordable",
+   "Viande chère",
+   "Poisson cher",
+   "Poisson abordable"
+  ],
+  "corners": [
+   "Viande abordable · poisson cher",
+   "Viande chère · poisson cher",
+   "Viande abordable · poisson abordable",
+   "Viande chère · poisson abordable"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix des fruits et des desserts",
+  "heading": "Un fruit ou un dessert ?",
   "category": "Consommation",
-  "question": "Dans quels pays européens les fruits coûtent-ils cher alors que les desserts sont bon marché ?",
+  "question": "Quel pays vous surprend par le prix des fruits face aux sucreries ?",
   "x": [
    "Fruits et noix",
    "Fruits et fruits à coque (UE = 100)"
@@ -29014,12 +31311,30 @@
   ],
   "kind": "",
   "id": "077",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix des fruits et noix comparés à ceux du sucre, des confiseries et desserts · 2025",
+  "ends": [
+   "Fruits abordables",
+   "Fruits chers",
+   "Douceurs chères",
+   "Douceurs abordables"
+  ],
+  "corners": [
+   "Fruits abordables · douceurs chères",
+   "Fruits chers · douceurs chères",
+   "Fruits abordables · douceurs abordables",
+   "Fruits chers · douceurs abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix du petit déjeuner",
+  "heading": "Le prix du petit déjeuner en Europe",
   "category": "Consommation",
-  "question": "Où les céréales et les laitages du petit déjeuner sont-ils tous deux bon marché en Europe ?",
+  "question": "Où les céréales et les laitages sont-ils tous les deux abordables ?",
   "x": [
    "Céréales",
    "Céréales et produits céréaliers (UE = 100)"
@@ -29206,12 +31521,30 @@
   ],
   "kind": "",
   "id": "078",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix des céréales et dérivés comparés aux laitages et aux œufs · 2025",
+  "ends": [
+   "Céréales abordables",
+   "Céréales chères",
+   "Laitages et œufs chers",
+   "Laitages et œufs abordables"
+  ],
+  "corners": [
+   "Céréales abordables · laitages et œufs chers",
+   "Céréales chères · laitages et œufs chers",
+   "Céréales abordables · laitages et œufs abordables",
+   "Céréales chères · laitages et œufs abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix des véhicules et du carburant",
+  "heading": "Acheter la voiture, puis faire le plein",
   "category": "Consommation",
-  "question": "Où en Europe l’achat d’un véhicule est-il abordable mais le plein coûteux ?",
+  "question": "Où les véhicules sont-ils abordables mais le carburant cher ?",
   "x": [
    "Achat du véhicule",
    "Achat de véhicules (UE = 100)"
@@ -29398,12 +31731,30 @@
   ],
   "kind": "",
   "id": "079",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix d’achat des véhicules et prix des carburants et lubrifiants · 2025",
+  "ends": [
+   "Véhicules abordables",
+   "Véhicules chers",
+   "Carburant cher",
+   "Carburant abordable"
+  ],
+  "corners": [
+   "Véhicules abordables · carburant cher",
+   "Véhicules chers · carburant cher",
+   "Véhicules abordables · carburant abordable",
+   "Véhicules chers · carburant abordable"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Se déplacer en Europe",
+  "heading": "Acheter une voiture ou prendre le train ?",
   "category": "Consommation",
-  "question": "Dans quels pays européens acheter son véhicule coûte-t-il cher alors que les transports de voyageurs sont abordables ?",
+  "question": "Où les transports de voyageurs paraissent-ils bon marché face à l’achat d’un véhicule ?",
   "x": [
    "Transport de voyageurs",
    "Services de transport de passagers (UE = 100)"
@@ -29590,12 +31941,30 @@
   ],
   "kind": "",
   "id": "080",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix des transports de passagers et prix d’achat des véhicules · 2025",
+  "ends": [
+   "Trajets abordables",
+   "Trajets chers",
+   "Véhicules chers",
+   "Véhicules abordables"
+  ],
+  "corners": [
+   "Trajets abordables · véhicules chers",
+   "Trajets chers · véhicules chers",
+   "Trajets abordables · véhicules abordables",
+   "Trajets chers · véhicules abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Équiper son logement",
+  "heading": "Combien coûte une maison bien équipée ?",
   "category": "Consommation",
-  "question": "Où en Europe le mobilier est-il abordable mais l’électroménager cher ?",
+  "question": "Où les meubles coûtent-ils peu alors que l’électroménager est cher ?",
   "x": [
    "Mobilier",
    "Meubles, articles d'ameublement et tapis (prix seulement) (UE = 100)"
@@ -29782,12 +32151,30 @@
   ],
   "kind": "",
   "id": "081",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix du mobilier et des tapis comparés aux appareils ménagers · 2025",
+  "ends": [
+   "Meubles abordables",
+   "Meubles chers",
+   "Appareils chers",
+   "Appareils abordables"
+  ],
+  "corners": [
+   "Meubles abordables · appareils chers",
+   "Meubles chers · appareils chers",
+   "Meubles abordables · appareils abordables",
+   "Meubles chers · appareils abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix du numérique et des loisirs",
+  "heading": "Un écran neuf ou une sortie ?",
   "category": "Consommation",
-  "question": "Où s’équiper en matériel numérique coûte-t-il peu malgré des loisirs chers en Europe ?",
+  "question": "Où le matériel numérique est-il abordable alors que les loisirs coûtent cher ?",
   "x": [
    "Matériel numérique",
    "Équipements numériques et de communication (UE = 100)"
@@ -29974,12 +32361,30 @@
   ],
   "kind": "",
   "id": "082",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix des équipements numériques et de communication puis des loisirs, du sport et de la culture · 2025",
+  "ends": [
+   "Numérique abordable",
+   "Numérique cher",
+   "Loisirs chers",
+   "Loisirs abordables"
+  ],
+  "corners": [
+   "Numérique abordable · loisirs chers",
+   "Numérique cher · loisirs chers",
+   "Numérique abordable · loisirs abordables",
+   "Numérique cher · loisirs abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Le prix d’une tenue",
+  "heading": "S’habiller de la tête aux pieds",
   "category": "Consommation",
-  "question": "Dans quels pays européens refaire sa garde-robe coûte-t-il peu jusqu’au moment de se chausser ?",
+  "question": "Dans quel pays les chaussures vous paraissent-elles chères par rapport aux vêtements ?",
   "x": [
    "Vêtements",
    "Articles d'habillement (UE = 100)"
@@ -30166,12 +32571,30 @@
   ],
   "kind": "",
   "id": "083",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix des vêtements et prix des chaussures · 2025",
+  "ends": [
+   "Vêtements abordables",
+   "Vêtements chers",
+   "Chaussures chères",
+   "Chaussures abordables"
+  ],
+  "corners": [
+   "Vêtements abordables · chaussures chères",
+   "Vêtements chers · chaussures chères",
+   "Vêtements abordables · chaussures abordables",
+   "Vêtements chers · chaussures abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Équipement et énergie",
+  "heading": "Le prix du frigo et de l’énergie",
   "category": "Consommation",
-  "question": "Dans quels pays européens les appareils ménagers sont-ils abordables mais l’énergie domestique chère ?",
+  "question": "Où paie-t-on cher à la fois l’électroménager et l’énergie du logement ?",
   "x": [
    "Énergie du logement",
    "Électricité, gaz et autres combustibles (UE = 100)"
@@ -30358,12 +32781,30 @@
   ],
   "kind": "",
   "id": "084",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix de l’énergie domestique et des appareils ménagers · 2025",
+  "ends": [
+   "Énergie abordable",
+   "Énergie chère",
+   "Appareils chers",
+   "Appareils abordables"
+  ],
+  "corners": [
+   "Énergie abordable · appareils chers",
+   "Énergie chère · appareils chers",
+   "Énergie abordable · appareils abordables",
+   "Énergie chère · appareils abordables"
+  ],
+  "units": [
+   "indice",
+   "indice"
+  ],
+  "credit": "Eurostat · 2025 · Indices de prix, UE = 100"
  },
  {
-  "heading": "Prix TTC du kWh en Europe",
+  "heading": "Électricité ou gaz, quel écart en Europe ?",
   "category": "Consommation",
-  "question": "Où les ménages européens paient-ils cher leur électricité mais peu leur gaz au kilowattheure ?",
+  "question": "Dans quel pays l’écart de prix entre gaz et électricité vous surprend-il le plus ?",
   "x": [
    "Électricité",
    "Électricité, 2 500 à moins de 5 000 kWh/an (€/kWh TTC)"
@@ -30526,12 +32967,30 @@
   ],
   "kind": "",
   "id": "085",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Prix TTC du kWh pour les ménages au premier semestre 2026, électricité puis gaz",
+  "ends": [
+   "Électricité abordable",
+   "Électricité chère",
+   "Gaz cher",
+   "Gaz abordable"
+  ],
+  "corners": [
+   "Électricité abordable · gaz cher",
+   "Électricité chère · gaz cher",
+   "Électricité abordable · gaz abordable",
+   "Électricité chère · gaz abordable"
+  ],
+  "units": [
+   "€/kWh",
+   "€/kWh"
+  ],
+  "credit": "Eurostat · 2 500 à < 5 000 kWh et 20 à < 200 GJ/an"
  },
  {
-  "heading": "Pénibilité et salaire par métier",
+  "heading": "Les métiers qui usent le corps",
   "category": "Métiers",
-  "question": "Quels métiers cumulaient contraintes physiques et petits salaires en 2019 ?",
+  "question": "Quel métier vous semble mal payé pour l’effort physique demandé ?",
   "x": [
    "Effort physique",
    "Au moins trois contraintes physiques, 2019 (% des salariés concernés)"
@@ -30693,21 +33152,21 @@
     59.9,
     1541.23,
     "",
-    "Process NQ"
+    "Procédés NQ"
    ],
    [
     "E1Z : Ouvriers qualifiés des industries de process",
     62.7,
     2018.42,
     "",
-    "Process Q"
+    "Procédés Q"
    ],
    [
     "E2Z : Techniciens et agents de maîtrise des industries de process",
     41.4,
     2638.61,
     "",
-    "Tech. process"
+    "Tech. procédés"
    ],
    [
     "F0Z : Ouvriers non qualifiés du textile et du cuir",
@@ -30882,21 +33341,21 @@
     1.2,
     1926.92,
     "",
-    "Opérateurs IT"
+    "Opérateurs info."
    ],
    [
     "M1Z : Techniciens de l'informatique",
     5.2,
     2240.1,
     "",
-    "Tech. IT"
+    "Tech. info."
    ],
    [
     "M2Z : Ingénieurs de l'informatique",
     0,
     3630.47,
     "",
-    "Ing. IT"
+    "Ing. info."
    ],
    [
     "N0Z : Personnels d'études et de recherche",
@@ -31036,7 +33495,7 @@
     42.5,
     1349.34,
     "",
-    "Maison"
+    "Employés de maison"
    ],
    [
     "T2A : Aides à domicile et aides ménagères",
@@ -31099,7 +33558,7 @@
     57.2,
     2376.82,
     "",
-    "Infirmiers et sages-f."
+    "Infirmiers et sages-femmes"
    ],
    [
     "V2Z : Médecins et assimilés",
@@ -31161,12 +33620,119 @@
   ],
   "kind": "",
   "id": "086",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Salariés exposés à au moins trois contraintes physiques et salaire net mensuel à temps plein · 2019",
+  "ends": [
+   "Peu de salariés exposés",
+   "Beaucoup de salariés exposés",
+   "Salaire élevé",
+   "Salaire modeste"
+  ],
+  "corners": [
+   "Peu de salariés exposés · salaire élevé",
+   "Beaucoup de salariés exposés · salaire élevé",
+   "Peu de salariés exposés · salaire modeste",
+   "Beaucoup de salariés exposés · salaire modeste"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "France Stratégie · 2019 · 87 familles de métiers",
+  "art": [
+   "1f69c",
+   "1f347",
+   "1f33e",
+   "2693",
+   "1f9f1",
+   "1f6a7",
+   "1f3d7",
+   "1fa9c",
+   "1f3a8",
+   "1f69c",
+   "1f4d0",
+   "1f3e2",
+   "1f50c",
+   "1f4a1",
+   "26a1",
+   "1f529",
+   "2699",
+   "1f528",
+   "1f527",
+   "1f6e0",
+   "1f9f0",
+   "1f3ed",
+   "1f3ed",
+   "1f9ea",
+   "1f9f5",
+   "1faa1",
+   "1fab5",
+   "1fa9a",
+   "1f5a8",
+   "1f52c",
+   "1f527",
+   "1f697",
+   "1f9f0",
+   "2699",
+   "1f4e6",
+   "1f69a",
+   "1f69b",
+   "1f6a6",
+   "2708",
+   "1f686",
+   "1f6e0",
+   "2328",
+   "1f9ee",
+   "1f4c2",
+   "1f4c5",
+   "1f4ca",
+   "1f4bc",
+   "1f3e2",
+   "1f5a5",
+   "1f5b1",
+   "1f4bb",
+   "1f52c",
+   "1f5c2",
+   "1f4cb",
+   "1f3db",
+   "2696",
+   "1fa96",
+   "1f3e6",
+   "1f4b3",
+   "1f4b9",
+   "1f9fe",
+   "1f6cd",
+   "1f91d",
+   "1f6d2",
+   "1f4c8",
+   "1f956",
+   "1f373",
+   "1f6ce",
+   "2615",
+   "2702",
+   "1f3e0",
+   "1faf6",
+   "1f37c",
+   "1f6e1",
+   "1f9f9",
+   "1f6e0",
+   "1f4e3",
+   "1f3ad",
+   "1fa79",
+   "1f489",
+   "1fa7a",
+   "1fa7c",
+   "1f91d",
+   "1f388",
+   "1f4da",
+   "1f393",
+   "1f5f3"
+  ]
  },
  {
-  "heading": "Longues semaines et salaire",
+  "heading": "Plus de 44 heures par semaine",
   "category": "Métiers",
-  "question": "Dans quels métiers les semaines de plus de 44 heures allaient-elles avec de bons salaires vers 2019 ?",
+  "question": "Dans quel métier les longues semaines vous semblent-elles mal récompensées ?",
   "x": [
    "Plus de 44 h",
    "Plus de 44 h habituelles par semaine parmi les temps pleins, 2017–2019 (% des salariés concernés)"
@@ -31328,21 +33894,21 @@
     3.1,
     1541.23,
     "",
-    "Process NQ"
+    "Procédés NQ"
    ],
    [
     "E1Z : Ouvriers qualifiés des industries de process",
     3.4,
     2018.42,
     "",
-    "Process Q"
+    "Procédés Q"
    ],
    [
     "E2Z : Techniciens et agents de maîtrise des industries de process",
     9.3,
     2638.61,
     "",
-    "Tech. process"
+    "Tech. procédés"
    ],
    [
     "F0Z : Ouvriers non qualifiés du textile et du cuir",
@@ -31517,21 +34083,21 @@
     5.6,
     1926.92,
     "",
-    "Opérateurs IT"
+    "Opérateurs info."
    ],
    [
     "M1Z : Techniciens de l'informatique",
     7.2,
     2240.1,
     "",
-    "Tech. IT"
+    "Tech. info."
    ],
    [
     "M2Z : Ingénieurs de l'informatique",
     27.8,
     3630.47,
     "",
-    "Ing. IT"
+    "Ing. info."
    ],
    [
     "N0Z : Personnels d'études et de recherche",
@@ -31671,7 +34237,7 @@
     9.6,
     1349.34,
     "",
-    "Maison"
+    "Employés de maison"
    ],
    [
     "T2A : Aides à domicile et aides ménagères",
@@ -31734,7 +34300,7 @@
     8.3,
     2376.82,
     "",
-    "Infirmiers et sages-f."
+    "Infirmiers et sages-femmes"
    ],
    [
     "V2Z : Médecins et assimilés",
@@ -31796,12 +34362,119 @@
   ],
   "kind": "",
   "id": "087",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Temps pleins au-delà de 44 h habituelles en 2017–2019 et salaire net mensuel à temps plein en 2019",
+  "ends": [
+   "Semaines longues rares",
+   "Semaines longues fréquentes",
+   "Salaire élevé",
+   "Salaire modeste"
+  ],
+  "corners": [
+   "Semaines longues rares · salaire élevé",
+   "Semaines longues fréquentes · salaire élevé",
+   "Semaines longues rares · salaire modeste",
+   "Semaines longues fréquentes · salaire modeste"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "France Stratégie · 2017–2019 · 87 familles de métiers",
+  "art": [
+   "1f69c",
+   "1f347",
+   "1f33e",
+   "2693",
+   "1f9f1",
+   "1f6a7",
+   "1f3d7",
+   "1fa9c",
+   "1f3a8",
+   "1f69c",
+   "1f4d0",
+   "1f3e2",
+   "1f50c",
+   "1f4a1",
+   "26a1",
+   "1f529",
+   "2699",
+   "1f528",
+   "1f527",
+   "1f6e0",
+   "1f9f0",
+   "1f3ed",
+   "1f3ed",
+   "1f9ea",
+   "1f9f5",
+   "1faa1",
+   "1fab5",
+   "1fa9a",
+   "1f5a8",
+   "1f52c",
+   "1f527",
+   "1f697",
+   "1f9f0",
+   "2699",
+   "1f4e6",
+   "1f69a",
+   "1f69b",
+   "1f6a6",
+   "2708",
+   "1f686",
+   "1f6e0",
+   "2328",
+   "1f9ee",
+   "1f4c2",
+   "1f4c5",
+   "1f4ca",
+   "1f4bc",
+   "1f3e2",
+   "1f5a5",
+   "1f5b1",
+   "1f4bb",
+   "1f52c",
+   "1f5c2",
+   "1f4cb",
+   "1f3db",
+   "2696",
+   "1fa96",
+   "1f3e6",
+   "1f4b3",
+   "1f4b9",
+   "1f9fe",
+   "1f6cd",
+   "1f91d",
+   "1f6d2",
+   "1f4c8",
+   "1f956",
+   "1f373",
+   "1f6ce",
+   "2615",
+   "2702",
+   "1f3e0",
+   "1faf6",
+   "1f37c",
+   "1f6e1",
+   "1f9f9",
+   "1f6e0",
+   "1f4e3",
+   "1f3ad",
+   "1fa79",
+   "1f489",
+   "1fa7a",
+   "1fa7c",
+   "1f91d",
+   "1f388",
+   "1f4da",
+   "1f393",
+   "1f5f3"
+  ]
  },
  {
-  "heading": "Travailler le dimanche",
+  "heading": "Le dimanche au travail",
   "category": "Métiers",
-  "question": "Dans quels métiers travaillait-on souvent le dimanche pour un salaire modeste en 2019 ?",
+  "question": "Dans quel métier travailler le dimanche est-il le plus courant ?",
   "x": [
    "Dimanches",
    "Plus de dix dimanches sur le lieu de travail, 2019 (% des salariés concernés)"
@@ -31963,21 +34636,21 @@
     13.2,
     1541.23,
     "",
-    "Process NQ"
+    "Procédés NQ"
    ],
    [
     "E1Z : Ouvriers qualifiés des industries de process",
     20.8,
     2018.42,
     "",
-    "Process Q"
+    "Procédés Q"
    ],
    [
     "E2Z : Techniciens et agents de maîtrise des industries de process",
     21.9,
     2638.61,
     "",
-    "Tech. process"
+    "Tech. procédés"
    ],
    [
     "F0Z : Ouvriers non qualifiés du textile et du cuir",
@@ -32152,21 +34825,21 @@
     1.5,
     1926.92,
     "",
-    "Opérateurs IT"
+    "Opérateurs info."
    ],
    [
     "M1Z : Techniciens de l'informatique",
     4.1,
     2240.1,
     "",
-    "Tech. IT"
+    "Tech. info."
    ],
    [
     "M2Z : Ingénieurs de l'informatique",
     1.0,
     3630.47,
     "",
-    "Ing. IT"
+    "Ing. info."
    ],
    [
     "N0Z : Personnels d'études et de recherche",
@@ -32306,7 +34979,7 @@
     6.0,
     1349.34,
     "",
-    "Maison"
+    "Employés de maison"
    ],
    [
     "T2A : Aides à domicile et aides ménagères",
@@ -32369,7 +35042,7 @@
     52.4,
     2376.82,
     "",
-    "Infirmiers et sages-f."
+    "Infirmiers et sages-femmes"
    ],
    [
     "V2Z : Médecins et assimilés",
@@ -32431,12 +35104,119 @@
   ],
   "kind": "",
   "id": "088",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Salariés présents plus de dix dimanches par an et salaire net mensuel à temps plein · 2019",
+  "ends": [
+   "Dimanches travaillés rares",
+   "Dimanches travaillés fréquents",
+   "Salaire élevé",
+   "Salaire modeste"
+  ],
+  "corners": [
+   "Dimanches travaillés rares · salaire élevé",
+   "Dimanches travaillés fréquents · salaire élevé",
+   "Dimanches travaillés rares · salaire modeste",
+   "Dimanches travaillés fréquents · salaire modeste"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "France Stratégie · 2019 · 87 familles de métiers",
+  "art": [
+   "1f69c",
+   "1f347",
+   "1f33e",
+   "2693",
+   "1f9f1",
+   "1f6a7",
+   "1f3d7",
+   "1fa9c",
+   "1f3a8",
+   "1f69c",
+   "1f4d0",
+   "1f3e2",
+   "1f50c",
+   "1f4a1",
+   "26a1",
+   "1f529",
+   "2699",
+   "1f528",
+   "1f527",
+   "1f6e0",
+   "1f9f0",
+   "1f3ed",
+   "1f3ed",
+   "1f9ea",
+   "1f9f5",
+   "1faa1",
+   "1fab5",
+   "1fa9a",
+   "1f5a8",
+   "1f52c",
+   "1f527",
+   "1f697",
+   "1f9f0",
+   "2699",
+   "1f4e6",
+   "1f69a",
+   "1f69b",
+   "1f6a6",
+   "2708",
+   "1f686",
+   "1f6e0",
+   "2328",
+   "1f9ee",
+   "1f4c2",
+   "1f4c5",
+   "1f4ca",
+   "1f4bc",
+   "1f3e2",
+   "1f5a5",
+   "1f5b1",
+   "1f4bb",
+   "1f52c",
+   "1f5c2",
+   "1f4cb",
+   "1f3db",
+   "2696",
+   "1fa96",
+   "1f3e6",
+   "1f4b3",
+   "1f4b9",
+   "1f9fe",
+   "1f6cd",
+   "1f91d",
+   "1f6d2",
+   "1f4c8",
+   "1f956",
+   "1f373",
+   "1f6ce",
+   "2615",
+   "2702",
+   "1f3e0",
+   "1faf6",
+   "1f37c",
+   "1f6e1",
+   "1f9f9",
+   "1f6e0",
+   "1f4e3",
+   "1f3ad",
+   "1fa79",
+   "1f489",
+   "1fa7a",
+   "1fa7c",
+   "1f91d",
+   "1f388",
+   "1f4da",
+   "1f393",
+   "1f5f3"
+  ]
  },
  {
-  "heading": "Se sentir mal payé",
+  "heading": "Qui se sent mal payé ?",
   "category": "Métiers",
-  "question": "Qui se sentait mal payé malgré un bon salaire moyen en 2019 ?",
+  "question": "Où les salariés se sentent-ils mal payés malgré un bon salaire ?",
   "x": [
    "Insatisfaction",
    "Sentiment d’être mal payé pour le travail réalisé, 2019 (% des salariés concernés)"
@@ -32598,21 +35378,21 @@
     36.2,
     1541.23,
     "",
-    "Process NQ"
+    "Procédés NQ"
    ],
    [
     "E1Z : Ouvriers qualifiés des industries de process",
     35.5,
     2018.42,
     "",
-    "Process Q"
+    "Procédés Q"
    ],
    [
     "E2Z : Techniciens et agents de maîtrise des industries de process",
     25.2,
     2638.61,
     "",
-    "Tech. process"
+    "Tech. procédés"
    ],
    [
     "F0Z : Ouvriers non qualifiés du textile et du cuir",
@@ -32787,21 +35567,21 @@
     31.5,
     1926.92,
     "",
-    "Opérateurs IT"
+    "Opérateurs info."
    ],
    [
     "M1Z : Techniciens de l'informatique",
     24.2,
     2240.1,
     "",
-    "Tech. IT"
+    "Tech. info."
    ],
    [
     "M2Z : Ingénieurs de l'informatique",
     13.7,
     3630.47,
     "",
-    "Ing. IT"
+    "Ing. info."
    ],
    [
     "N0Z : Personnels d'études et de recherche",
@@ -32941,7 +35721,7 @@
     42.7,
     1349.34,
     "",
-    "Maison"
+    "Employés de maison"
    ],
    [
     "T2A : Aides à domicile et aides ménagères",
@@ -33004,7 +35784,7 @@
     55.8,
     2376.82,
     "",
-    "Infirmiers et sages-f."
+    "Infirmiers et sages-femmes"
    ],
    [
     "V2Z : Médecins et assimilés",
@@ -33066,12 +35846,119 @@
   ],
   "kind": "",
   "id": "089",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Part des salariés qui se disent mal payés et salaire net mensuel moyen à temps plein · 2019",
+  "ends": [
+   "Peu de mécontents",
+   "Beaucoup de mécontents",
+   "Salaire élevé",
+   "Salaire modeste"
+  ],
+  "corners": [
+   "Peu de mécontents · salaire élevé",
+   "Beaucoup de mécontents · salaire élevé",
+   "Peu de mécontents · salaire modeste",
+   "Beaucoup de mécontents · salaire modeste"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "France Stratégie · 2019 · 87 familles de métiers",
+  "art": [
+   "1f69c",
+   "1f347",
+   "1f33e",
+   "2693",
+   "1f9f1",
+   "1f6a7",
+   "1f3d7",
+   "1fa9c",
+   "1f3a8",
+   "1f69c",
+   "1f4d0",
+   "1f3e2",
+   "1f50c",
+   "1f4a1",
+   "26a1",
+   "1f529",
+   "2699",
+   "1f528",
+   "1f527",
+   "1f6e0",
+   "1f9f0",
+   "1f3ed",
+   "1f3ed",
+   "1f9ea",
+   "1f9f5",
+   "1faa1",
+   "1fab5",
+   "1fa9a",
+   "1f5a8",
+   "1f52c",
+   "1f527",
+   "1f697",
+   "1f9f0",
+   "2699",
+   "1f4e6",
+   "1f69a",
+   "1f69b",
+   "1f6a6",
+   "2708",
+   "1f686",
+   "1f6e0",
+   "2328",
+   "1f9ee",
+   "1f4c2",
+   "1f4c5",
+   "1f4ca",
+   "1f4bc",
+   "1f3e2",
+   "1f5a5",
+   "1f5b1",
+   "1f4bb",
+   "1f52c",
+   "1f5c2",
+   "1f4cb",
+   "1f3db",
+   "2696",
+   "1fa96",
+   "1f3e6",
+   "1f4b3",
+   "1f4b9",
+   "1f9fe",
+   "1f6cd",
+   "1f91d",
+   "1f6d2",
+   "1f4c8",
+   "1f956",
+   "1f373",
+   "1f6ce",
+   "2615",
+   "2702",
+   "1f3e0",
+   "1faf6",
+   "1f37c",
+   "1f6e1",
+   "1f9f9",
+   "1f6e0",
+   "1f4e3",
+   "1f3ad",
+   "1fa79",
+   "1f489",
+   "1fa7a",
+   "1fa7c",
+   "1f91d",
+   "1f388",
+   "1f4da",
+   "1f393",
+   "1f5f3"
+  ]
  },
  {
-  "heading": "Promotion et salaire par métier",
+  "heading": "Dans quels métiers peut-on monter ?",
   "category": "Métiers",
-  "question": "Les métiers où les promotions étaient fréquentes en 2014–2015 payaient-ils bien en 2019 ?",
+  "question": "Dans quel métier peu rémunéré les salariés disent-ils souvent avoir eu une promotion ?",
   "x": [
    "Promotions",
    "Mobilité vécue comme une promotion dans les cinq dernières années, enquête 2014–2015 (% des salariés concernés)"
@@ -33233,21 +36120,21 @@
     8.1,
     1541.23,
     "",
-    "Process NQ"
+    "Procédés NQ"
    ],
    [
     "E1Z : Ouvriers qualifiés des industries de process",
     16.5,
     2018.42,
     "",
-    "Process Q"
+    "Procédés Q"
    ],
    [
     "E2Z : Techniciens et agents de maîtrise des industries de process",
     20.9,
     2638.61,
     "",
-    "Tech. process"
+    "Tech. procédés"
    ],
    [
     "F0Z : Ouvriers non qualifiés du textile et du cuir",
@@ -33422,21 +36309,21 @@
     0.8,
     1926.92,
     "",
-    "Opérateurs IT"
+    "Opérateurs info."
    ],
    [
     "M1Z : Techniciens de l'informatique",
     32.9,
     2240.1,
     "",
-    "Tech. IT"
+    "Tech. info."
    ],
    [
     "M2Z : Ingénieurs de l'informatique",
     25.6,
     3630.47,
     "",
-    "Ing. IT"
+    "Ing. info."
    ],
    [
     "N0Z : Personnels d'études et de recherche",
@@ -33576,7 +36463,7 @@
     0,
     1349.34,
     "",
-    "Maison"
+    "Employés de maison"
    ],
    [
     "T2A : Aides à domicile et aides ménagères",
@@ -33639,7 +36526,7 @@
     8.0,
     2376.82,
     "",
-    "Infirmiers et sages-f."
+    "Infirmiers et sages-femmes"
    ],
    [
     "V2Z : Médecins et assimilés",
@@ -33701,12 +36588,119 @@
   ],
   "kind": "",
   "id": "090",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Mobilité vécue comme une promotion sur cinq ans en 2014–2015 et salaire net mensuel à temps plein en 2019",
+  "ends": [
+   "Peu de promotions déclarées",
+   "Nombreuses promotions déclarées",
+   "Salaire élevé",
+   "Salaire modeste"
+  ],
+  "corners": [
+   "Peu de promotions déclarées · salaire élevé",
+   "Nombreuses promotions déclarées · salaire élevé",
+   "Peu de promotions déclarées · salaire modeste",
+   "Nombreuses promotions déclarées · salaire modeste"
+  ],
+  "units": [
+   "%",
+   "€"
+  ],
+  "credit": "France Stratégie · 2014–2015 et 2019 · 87 familles de métiers",
+  "art": [
+   "1f69c",
+   "1f347",
+   "1f33e",
+   "2693",
+   "1f9f1",
+   "1f6a7",
+   "1f3d7",
+   "1fa9c",
+   "1f3a8",
+   "1f69c",
+   "1f4d0",
+   "1f3e2",
+   "1f50c",
+   "1f4a1",
+   "26a1",
+   "1f529",
+   "2699",
+   "1f528",
+   "1f527",
+   "1f6e0",
+   "1f9f0",
+   "1f3ed",
+   "1f3ed",
+   "1f9ea",
+   "1f9f5",
+   "1faa1",
+   "1fab5",
+   "1fa9a",
+   "1f5a8",
+   "1f52c",
+   "1f527",
+   "1f697",
+   "1f9f0",
+   "2699",
+   "1f4e6",
+   "1f69a",
+   "1f69b",
+   "1f6a6",
+   "2708",
+   "1f686",
+   "1f6e0",
+   "2328",
+   "1f9ee",
+   "1f4c2",
+   "1f4c5",
+   "1f4ca",
+   "1f4bc",
+   "1f3e2",
+   "1f5a5",
+   "1f5b1",
+   "1f4bb",
+   "1f52c",
+   "1f5c2",
+   "1f4cb",
+   "1f3db",
+   "2696",
+   "1fa96",
+   "1f3e6",
+   "1f4b3",
+   "1f4b9",
+   "1f9fe",
+   "1f6cd",
+   "1f91d",
+   "1f6d2",
+   "1f4c8",
+   "1f956",
+   "1f373",
+   "1f6ce",
+   "2615",
+   "2702",
+   "1f3e0",
+   "1faf6",
+   "1f37c",
+   "1f6e1",
+   "1f9f9",
+   "1f6e0",
+   "1f4e3",
+   "1f3ad",
+   "1fa79",
+   "1f489",
+   "1fa7a",
+   "1fa7c",
+   "1f91d",
+   "1f388",
+   "1f4da",
+   "1f393",
+   "1f5f3"
+  ]
  },
  {
-  "heading": "PEA • Frais annuels en euros",
+  "heading": "Votre PEA vous coûte combien par an ?",
   "category": "Banques",
-  "question": "Sur un PEA, combien coûte un achat par mois selon que vous investissez 200 ou 600 € ?",
+  "question": "Sur un PEA, combien vous coûtent douze achats de 200 € ou de 600 € ?",
   "x": [
    "200 € par mois",
    "200 € par mois (€)"
@@ -33721,35 +36715,35 @@
     0,
     25.2,
     "",
-    "Fortuneo Starter · 0€ / 25,20€"
+    "Fortuneo Starter"
    ],
    [
     "Fortuneo Progress",
     12,
     36,
     "",
-    "Fortuneo Progress · 12€ / 36€"
+    "Fortuneo Progress"
    ],
    [
     "Saxo Classic",
     12,
     24,
     "",
-    "Saxo Classic · 12€ / 24€"
+    "Saxo Classic"
    ],
    [
     "BoursoBank Découverte",
     12,
     36,
     "",
-    "Bourso Découverte · 12€ / 36€"
+    "Bourso Découverte"
    ],
    [
     "XTB PEA",
     0,
     0,
     "",
-    "XTB PEA · 0€ / 0€"
+    "XTB PEA"
    ]
   ],
   "period": "France • barèmes consultés le 21 décembre 2026",
@@ -33774,12 +36768,37 @@
   ],
   "kind": "Simulation tarifaire",
   "id": "091",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Courtage annuel à Paris pour un seul ordre par mois de 200 € puis de 600 €, hors taxes",
+  "ends": [
+   "Peu de frais à 200 €",
+   "Plus de frais à 200 €",
+   "Plus de frais à 600 €",
+   "Peu de frais à 600 €"
+  ],
+  "corners": [
+   "Peu de frais à 200 € · plus de frais à 600 €",
+   "Plus de frais à 200 € · plus de frais à 600 €",
+   "Peu de frais à 200 € · peu de frais à 600 €",
+   "Plus de frais à 200 € · peu de frais à 600 €"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Barèmes au 21/12/2026 · Hors promotion",
+  "art": [
+   "fortuneo",
+   "fortuneo",
+   "saxo",
+   "bourso",
+   "xtb"
+  ]
  },
  {
-  "heading": "CTO • Frais pour 4 000 € investis",
+  "heading": "Investir 4 000 € en une ou quatre fois ?",
   "category": "Banques",
-  "question": "Pour investir 4 000 € par an sur un compte-titres, combien coûte un achat unique face à quatre achats trimestriels ?",
+  "question": "Sur votre compte-titres, combien coûte le choix de fractionner 4 000 € en quatre achats ?",
   "x": [
    "Un achat annuel",
    "Un achat annuel (€)"
@@ -33794,35 +36813,35 @@
     14,
     14,
     "",
-    "Fortuneo Starter · 14€ / 14€"
+    "Fortuneo Starter"
    ],
    [
     "Fortuneo Progress",
     6,
     19.6,
     "",
-    "Fortuneo Progress · 6€ / 19,60€"
+    "Fortuneo Progress"
    ],
    [
     "Saxo Classic",
     3.2,
     8,
     "",
-    "Saxo Classic · 3,20€ / 8€"
+    "Saxo Classic"
    ],
    [
     "BoursoBank Découverte",
     24,
     24,
     "",
-    "Bourso Découverte · 24€ / 24€"
+    "Bourso Découverte"
    ],
    [
     "BoursoBank Classic",
     84.65,
     69.6,
     "",
-    "Bourso Classic · 84,65€ / 69,60€"
+    "Bourso Classic"
    ]
   ],
   "period": "France • barèmes consultés le 21 décembre 2026",
@@ -33843,12 +36862,37 @@
   ],
   "kind": "Simulation tarifaire",
   "id": "092",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Frais annuels à Paris, abonnement inclus, pour un ordre de 4 000 € ou quatre de 1 000 €",
+  "ends": [
+   "Ordre unique moins cher",
+   "Ordre unique plus cher",
+   "Quatre achats plus chers",
+   "Quatre achats moins chers"
+  ],
+  "corners": [
+   "Ordre unique moins cher · quatre achats plus chers",
+   "Ordre unique plus cher · quatre achats plus chers",
+   "Ordre unique moins cher · quatre achats moins chers",
+   "Ordre unique plus cher · quatre achats moins chers"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Barèmes au 21/12/2026 · Hors promotion",
+  "art": [
+   "fortuneo",
+   "fortuneo",
+   "saxo",
+   "bourso",
+   "bourso"
+  ]
  },
  {
-  "heading": "CTO • Coût d’un achat de 1 000 $",
+  "heading": "Acheter au Nasdaq depuis la France",
   "category": "Banques",
-  "question": "Pour un achat de 1 000 $ à Wall Street, que payez-vous en courtage et en change sur un CTO en euros ?",
+  "question": "Sur 1 000 $ d’actions américaines, le change vous coûte-t-il plus que le courtage ?",
   "x": [
    "Courtage",
    "Courtage (€)"
@@ -33863,35 +36907,35 @@
     1,
     2.5,
     "",
-    "Saxo Classic · 1€ / 2,50€"
+    "Saxo Classic"
    ],
    [
     "XTB CTO",
     0,
     5,
     "",
-    "XTB CTO · 0€ / 5€"
+    "XTB CTO"
    ],
    [
     "Fortuneo Starter",
     50,
     1.2,
     "",
-    "Fortuneo Starter · 50€ / 1,20€"
+    "Fortuneo Starter"
    ],
    [
     "Fortuneo Trader Pro",
     9.5,
     1.2,
     "",
-    "Fortuneo Trader Pro · 9,50€ / 1,20€"
+    "Fortuneo Trader Pro"
    ],
    [
     "BoursoBank Découverte",
     6.95,
     2.5,
     "",
-    "Bourso Découverte · 6,95€ / 2,50€"
+    "Bourso Découverte"
    ]
   ],
   "period": "France • barèmes consultés le 21 décembre 2026",
@@ -33916,12 +36960,37 @@
   ],
   "kind": "Simulation tarifaire",
   "id": "093",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Compte-titres en euros, courtage et conversion sur 1 000 $ avec 1 $ = 1 €, hors abonnement",
+  "ends": [
+   "Courtage faible",
+   "Courtage élevé",
+   "Change cher",
+   "Change abordable"
+  ],
+  "corners": [
+   "Courtage faible · change cher",
+   "Courtage élevé · change cher",
+   "Courtage faible · change abordable",
+   "Courtage élevé · change abordable"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Barèmes au 21/12/2026 · Hors promotion",
+  "art": [
+   "saxo",
+   "xtb",
+   "fortuneo",
+   "fortuneo",
+   "bourso"
+  ]
  },
  {
-  "heading": "Compte et carte • Coût annuel",
+  "heading": "Une carte qui dort peut coûter cher",
   "category": "Banques",
-  "question": "Combien vous coûte votre compte sur un an si vous oubliez votre carte pendant six mois ?",
+  "question": "Que vous coûte votre carte si vous oubliez de l’utiliser pendant six mois ?",
   "x": [
    "Usage mensuel",
    "Usage mensuel (€)"
@@ -33936,49 +37005,49 @@
     0,
     0,
     "",
-    "Bourso Welcome · 0€ / 0€"
+    "Bourso Welcome"
    ],
    [
     "BoursoBank Ultim",
     0,
     54,
     "",
-    "Bourso Ultim · 0€ / 54€"
+    "Bourso Ultim"
    ],
    [
     "BoursoBank Metal",
     118.8,
     118.8,
     "",
-    "Bourso Metal · 118,80€ / 118,80€"
+    "Bourso Metal"
    ],
    [
     "Fortuneo Fosfo",
     0,
     18,
     "",
-    "Fortuneo Fosfo · 0€ / 18€"
+    "Fortuneo Fosfo"
    ],
    [
     "Fortuneo Gold",
     0,
     54,
     "",
-    "Fortuneo Gold · 0€ / 54€"
+    "Fortuneo Gold"
    ],
    [
     "Crédit Agricole Île-de-France Visa",
     65,
     65,
     "",
-    "CA IDF Visa · 65€ / 65€"
+    "CA IDF Visa"
    ],
    [
     "Crédit Agricole Île-de-France Visa Premier",
     162,
     162,
     "",
-    "CA IDF Visa Premier · 162€ / 162€"
+    "CA IDF Visa Premier"
    ]
   ],
   "period": "France • barèmes consultés le 21 décembre 2026",
@@ -33999,12 +37068,39 @@
   ],
   "kind": "Simulation tarifaire",
   "id": "094",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Coût annuel du compte et de la carte avec un achat par mois ou six mois sans achat",
+  "ends": [
+   "Usage régulier peu coûteux",
+   "Usage régulier plus cher",
+   "Inactivité plus chère",
+   "Inactivité peu coûteuse"
+  ],
+  "corners": [
+   "Usage régulier peu coûteux · inactivité plus chère",
+   "Usage régulier plus cher · inactivité plus chère",
+   "Usage régulier peu coûteux · inactivité peu coûteuse",
+   "Usage régulier plus cher · inactivité peu coûteuse"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Barèmes au 21/12/2026 · Hors promotion",
+  "art": [
+   "bourso",
+   "bourso",
+   "bourso",
+   "fortuneo",
+   "fortuneo",
+   "caidf",
+   "caidf"
+  ]
  },
  {
-  "heading": "Frais de carte aux États-Unis",
+  "heading": "Votre carte en voyage aux États-Unis",
   "category": "Banques",
-  "question": "En voyage aux États-Unis, quelle carte facture le plus les paiements ou les retraits en dollars ?",
+  "question": "Aux États-Unis, votre carte vous coûte-t-elle plus en paiements ou en retraits ?",
   "x": [
    "Dix paiements",
    "Dix paiements (€)"
@@ -34019,42 +37115,42 @@
     0,
     6.76,
     "",
-    "Bourso Welcome · 0€ / 6,76€"
+    "Bourso Welcome"
    ],
    [
     "BoursoBank Ultim",
     0,
     3.38,
     "",
-    "Bourso Ultim · 0€ / 3,38€"
+    "Bourso Ultim"
    ],
    [
     "BoursoBank Metal",
     0,
     0,
     "",
-    "Bourso Metal · 0€ / 0€"
+    "Bourso Metal"
    ],
    [
     "Fortuneo Fosfo",
     0,
     0,
     "",
-    "Fortuneo Fosfo · 0€ / 0€"
+    "Fortuneo Fosfo"
    ],
    [
     "Fortuneo Gold",
     0,
     0,
     "",
-    "Fortuneo Gold · 0€ / 0€"
+    "Fortuneo Gold"
    ],
    [
     "Crédit Agricole Île-de-France Visa",
     12.5,
     15,
     "",
-    "CA IDF Visa · 12,50€ / 15€"
+    "CA IDF Visa"
    ]
   ],
   "period": "France • barèmes consultés le 21 décembre 2026",
@@ -34075,12 +37171,38 @@
   ],
   "kind": "Simulation tarifaire",
   "id": "095",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Frais sur dix paiements de 50 € puis cinq retraits de 100 € en dollars sur un mois, hors frais locaux",
+  "ends": [
+   "Paiements moins chers",
+   "Paiements plus chers",
+   "Retraits plus chers",
+   "Retraits moins chers"
+  ],
+  "corners": [
+   "Paiements moins chers · retraits plus chers",
+   "Paiements plus chers · retraits plus chers",
+   "Paiements moins chers · retraits moins chers",
+   "Paiements plus chers · retraits moins chers"
+  ],
+  "units": [
+   "€",
+   "€"
+  ],
+  "credit": "Simulation · Barèmes au 21/12/2026 · Hors promotion",
+  "art": [
+   "bourso",
+   "bourso",
+   "bourso",
+   "fortuneo",
+   "fortuneo",
+   "caidf"
+  ]
  },
  {
-  "heading": "Les cadeaux de Noël à revendre",
+  "heading": "Les cadeaux de Noël à revendre dès demain",
   "category": "Humour",
-  "question": "Quel cadeau de Noël risque de passer du sourire forcé à la petite annonce avant le réveillon ?",
+  "question": "Quel cadeau de Noël risque de finir sur Leboncoin dès le lendemain ?",
   "x": [
    "Sourire forcé",
    "Sourire forcé (position imaginaire)"
@@ -34196,12 +37318,52 @@
   "sources": [],
   "kind": "Humour subjectif",
   "id": "096",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Le sourire devant la famille et l’envie de mettre une annonce",
+  "ends": [
+   "Sourire sincère",
+   "Sourire forcé",
+   "Déjà sur Leboncoin",
+   "Je le garde"
+  ],
+  "corners": [
+   "Sourire sincère · déjà sur leboncoin",
+   "Sourire forcé · déjà sur leboncoin",
+   "Sourire sincère · je le garde",
+   "Sourire forcé · je le garde"
+  ],
+  "units": [
+   "",
+   ""
+  ],
+  "credit": "Humour · Classement subjectif, sans sondage",
+  "art": [
+   "1f36b",
+   "1f9e3",
+   "1f4d6",
+   "1f3ae",
+   "1f9f4",
+   "231a",
+   "1f3a7",
+   "1f56f",
+   "grille-pain",
+   "1f98c",
+   "1f916",
+   "1f454",
+   "1f9e6",
+   "2615",
+   "1f4c5",
+   "1f97f",
+   "1f52e",
+   "robe",
+   "2696",
+   "flute"
+  ]
  },
  {
-  "heading": "Les abonnements fantômes",
+  "heading": "Ces abonnements qui survivent à tout",
   "category": "Humour",
-  "question": "Lequel de vos abonnements fantômes serait le plus difficile à exorciser ?",
+  "question": "Quel abonnement avez-vous le plus de mal à résilier ?",
   "x": [
    "Oubli probable",
    "Oubli probable (position imaginaire)"
@@ -34317,12 +37479,52 @@
   "sources": [],
   "kind": "Humour subjectif",
   "id": "097",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Le risque de l’oublier et le parcours pour s’en débarrasser",
+  "ends": [
+   "Toujours en tête",
+   "Complètement oublié",
+   "Résiliation infernale",
+   "Un clic suffit"
+  ],
+  "corners": [
+   "Toujours en tête · résiliation infernale",
+   "Complètement oublié · résiliation infernale",
+   "Toujours en tête · un clic suffit",
+   "Complètement oublié · un clic suffit"
+  ],
+  "units": [
+   "",
+   ""
+  ],
+  "credit": "Humour · Classement subjectif, sans sondage",
+  "art": [
+   "1f3ac",
+   "1f3b5",
+   "1f4fa",
+   "1f579",
+   "2601",
+   "1f4f7",
+   "1f4f0",
+   "1f375",
+   "1f3cb",
+   "1f377",
+   "1f498",
+   "1f5e3",
+   "1f9d8",
+   "1f372",
+   "1f510",
+   "1f933",
+   "1f52e",
+   "1f9d8",
+   "1f3a4",
+   "1f514"
+  ]
  },
  {
-  "heading": "L’art de passer inaperçu",
+  "heading": "Tout pour passer inaperçu",
   "category": "Humour",
-  "question": "Quel accessoire hurle le plus fort votre goût pour la discrétion ?",
+  "question": "Quel accessoire vous ferait rougir avant même de sortir de chez vous ?",
   "x": [
    "Effet tape-à-l’œil",
    "Effet tape-à-l’œil (position imaginaire)"
@@ -34438,12 +37640,52 @@
   "sources": [],
   "kind": "Humour subjectif",
   "id": "098",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Ce qui attire les regards et ce qu’on assume plus ou moins bien",
+  "ends": [
+   "Plutôt discret",
+   "Visible de très loin",
+   "Grosse gêne",
+   "Aucun regret"
+  ],
+  "corners": [
+   "Plutôt discret · grosse gêne",
+   "Visible de très loin · grosse gêne",
+   "Plutôt discret · aucun regret",
+   "Visible de très loin · aucun regret"
+  ],
+  "units": [
+   "",
+   ""
+  ],
+  "credit": "Humour · Classement subjectif, sans sondage",
+  "art": [
+   "1f48d",
+   "1f453",
+   "231a",
+   "1f45f",
+   "1f45c",
+   "ceinture",
+   "1f3a9",
+   "1f4ff",
+   "1fab6",
+   "1f9b8",
+   "1f9af",
+   "1f451",
+   "1f45e",
+   "1f9e5",
+   "1f454",
+   "1f48e",
+   "1f9e6",
+   "1f9d0",
+   "1fa84",
+   "1f451"
+  ]
  },
  {
-  "heading": "Les achats pour ne plus se lever",
+  "heading": "Les achats pour ne plus quitter le canapé",
   "category": "Humour",
-  "question": "Quel achat ferait de votre canapé votre nouvelle résidence principale ?",
+  "question": "Quel objet achèteriez-vous juste pour éviter de vous lever ?",
   "x": [
    "Paresse assumée",
    "Paresse assumée (position imaginaire)"
@@ -34559,12 +37801,52 @@
   "sources": [],
   "kind": "Humour subjectif",
   "id": "099",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "Le degré de paresse et le plaisir coupable d’avoir craqué",
+  "ends": [
+   "Petit confort",
+   "Paresse absolue",
+   "Pur bonheur coupable",
+   "Plaisir limité"
+  ],
+  "corners": [
+   "Petit confort · pur bonheur coupable",
+   "Paresse absolue · pur bonheur coupable",
+   "Petit confort · plaisir limité",
+   "Paresse absolue · plaisir limité"
+  ],
+  "units": [
+   "",
+   ""
+  ],
+  "credit": "Humour · Classement subjectif, sans sondage",
+  "art": [
+   "1f6cc",
+   "1f9b6",
+   "coussin",
+   "1f4f1",
+   "1f4fd",
+   "1f3ae",
+   "enceinte",
+   "frigo",
+   "1f378",
+   "1f486",
+   "robot-sol",
+   "1f4a1",
+   "1f97f",
+   "1fa9f",
+   "1f371",
+   "1f6cb",
+   "1f525",
+   "1f964",
+   "1f6ce",
+   "1f9be"
+  ]
  },
  {
-  "heading": "Vacances et jalousie sur Instagram",
+  "heading": "Jusqu’où aller pour la photo de vacances ?",
   "category": "Humour",
-  "question": "Quelle photo de vacances mérite vraiment tous les efforts pour rendre vos amis jaloux sur Instagram ?",
+  "question": "Pour quelle photo de vacances accepteriez-vous le plus de galères ?",
   "x": [
    "Galère du cliché",
    "Galère du cliché (position imaginaire)"
@@ -34680,6 +37962,46 @@
   "sources": [],
   "kind": "Humour subjectif",
   "id": "100",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "subtitle": "La difficulté de la prise de vue et la jalousie espérée des amis",
+  "ends": [
+   "Photo facile",
+   "Vraie expédition",
+   "Tout le monde est jaloux",
+   "Personne ne réagit"
+  ],
+  "corners": [
+   "Photo facile · tout le monde est jaloux",
+   "Vraie expédition · tout le monde est jaloux",
+   "Photo facile · personne ne réagit",
+   "Vraie expédition · personne ne réagit"
+  ],
+  "units": [
+   "",
+   ""
+  ],
+  "credit": "Humour · Classement subjectif, sans sondage",
+  "art": [
+   "26fa",
+   "1f3d6",
+   "1f6d6",
+   "1f6a2",
+   "1f690",
+   "1f3a1",
+   "1f3dd",
+   "1f981",
+   "1f6d5",
+   "1f3dc",
+   "1f3bf",
+   "ballon",
+   "sous-marin",
+   "1f30b",
+   "1f3d4",
+   "1f9ca",
+   "1f93f",
+   "1fa82",
+   "1f334",
+   "1f30c"
+  ]
  }
 ]

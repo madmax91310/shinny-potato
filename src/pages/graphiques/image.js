@@ -1,147 +1,183 @@
-import { labelSize, layout } from './lib.js'
+import { X, Y, layout } from './lib.js'
 const flags = import.meta.glob('./flags/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
 })
-let font
-async function resources(rows) {
-  font ??= new FontFace(
-    'Quadrants',
-    'url(' +
-      import.meta.env.BASE_URL +
-      'asset-art/investment-b/manrope-latin-800-normal.woff2)',
-  ).load()
-  document.fonts.add(await font)
+
+let fonts
+async function resources(card) {
+  fonts ??= Promise.all(
+    [600, 800].map(async (weight) => {
+      const family = 'Max' + weight
+      const url =
+        import.meta.env.BASE_URL +
+        'asset-art/investment-b/manrope-latin-' +
+        weight +
+        '-normal.woff2'
+      document.fonts.add(await new FontFace(family, 'url(' + url + ')').load())
+    }),
+  )
+  await fonts
   return Promise.all(
-    rows.map(async (row) => {
-      if (!row[3]) return null
+    card.rows.map(async (r, i) => {
+      if (r[5]) return null
       const img = new Image()
-      img.src = flags['./flags/' + row[3] + '.svg']
+      img.src =
+        card.art?.[i] === 'bitcoin'
+          ? import.meta.env.BASE_URL + 'asset-art/bitcoin.svg'
+          : card.category === 'Banques'
+            ? import.meta.env.BASE_URL + 'broker-logos/' + card.art[i] + '.svg'
+            : r[3]
+              ? flags['./flags/' + r[3] + '.svg']
+              : import.meta.env.BASE_URL +
+                'asset-art/graphiques/' +
+                card.art[i] +
+                '.svg'
       await img.decode()
       return img
     }),
   )
 }
 export async function render(card, signal) {
-  const images = await resources(card.rows)
+  const images = await resources(card)
   if (signal.aborted) return
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 4200
   const c = canvas.getContext('2d', { alpha: false })
-  c.scale(2.8, 2.8)
+  c.scale(4200 / 1536, 4200 / 1536)
   c.fillStyle = 'white'
-  c.fillRect(0, 0, 1500, 1500)
+  c.fillRect(0, 0, 1536, 1536)
   c.textBaseline = 'middle'
-  const ink = '#112c46',
-    green = '#006957',
-    blue = '#2255ae'
-  function text(str, x, y, size, color = ink, align = 'center') {
-    c.fillStyle = color
-    c.font = size + 'px Quadrants'
+  const black = '#0b0b0c',
+    grey = '#626267'
+  function measure(s, size, light = false) {
+    c.font = size + 'px Max' + (light ? 600 : 800)
+    return c.measureText(s).width
+  }
+  function text(
+    s,
+    x,
+    y,
+    size,
+    align = 'center',
+    color = black,
+    max = 1500,
+    heavy = false,
+  ) {
+    const width = measure(s, size, color !== black)
+    if (width > max) measure(s, (size * max) / width, color !== black)
     c.textAlign = align
-    c.fillText(str, x, y)
-  }
-  function line(x, y, a, b, width, color) {
-    c.strokeStyle = color
-    c.lineWidth = width
-    c.beginPath()
-    c.moveTo(x, y)
-    c.lineTo(a, b)
-    c.stroke()
-  }
-  // Leave the original rank coordinates and label clearances unchanged.
-  c.translate(50, 95)
-  c.font = '60px Quadrants'
-  const headingSize = Math.min(
-    60,
-    (60 * 1420) / c.measureText(card.heading).width,
-  )
-  text(card.heading, 700, -46, headingSize)
-  const context =
-    card.category === 'Argent' || card.category === 'Banques'
-      ? 'Simulation'
-      : card.category === 'Humour'
-        ? 'Humour'
-        : card.category === 'Métiers'
-          ? '87 métiers'
-          : card.category === 'France'
-            ? 'Départements'
-            : card.category === 'Placements' &&
-                card.period.includes('structure')
-              ? 'ETF'
-              : card.period
-  text(context, -8, 1370, 38, blue, 'left')
-  text('Par rang', 700, 1370, 38, ink)
-  text('Épargnant Libre', 1408, 1370, 38, ink, 'right')
-  for (const [x, y, color] of [
-    [50, 65, '#eaf7f2'],
-    [700, 65, '#e5f0ff'],
-    [50, 675, '#f4f6fa'],
-    [700, 675, '#fff3de'],
-  ]) {
     c.fillStyle = color
-    c.fillRect(x, y, 650, 610)
+    if (heavy) {
+      c.lineWidth = size * 0.032
+      c.strokeStyle = color
+      c.strokeText(s, x, y)
+    }
+    c.fillText(s, x, y)
   }
-  function arrow(angle, length, label, color) {
+  c.letterSpacing = '-2px'
+  text(card.heading, 61, 73, 65, 'left', black, 1412, true)
+  c.letterSpacing = '0px'
+  text(card.subtitle, 64, 134, 26, 'left', grey, 1408)
+  c.fillStyle = '#dedee0'
+  for (let i = X + 12; i < 1478; i += 10)
+    for (let j = 223; j < Y - 60; j += 10) {
+      c.beginPath()
+      c.arc(i, j, 1.12, 0, 2 * Math.PI)
+      c.fill()
+    }
+  c.fillStyle = black
+  c.fillRect(67, Y - 1.35, 1405, 2.7)
+  c.fillRect(X - 1.35, 200, 2.7, 1250)
+  for (const [x, y, a] of [
+    [60, Y, Math.PI],
+    [1480, Y, 0],
+    [X, 191, -Math.PI / 2],
+    [X, 1460, Math.PI / 2],
+  ]) {
     c.save()
-    c.translate(700, 675)
-    c.rotate(angle)
-    line(0, 0, length, 0, 4, ink)
-    for (const side of [-1, 1]) line(length - 21, side * 11, length, 0, 5, ink)
-    c.translate(length + 34, 0)
-    c.rotate(angle === 0 ? -Math.PI / 2 : Math.PI / 2)
-    if (angle === Math.PI / 2) c.rotate(Math.PI)
-    text(label, 0, 0, 44, color)
+    c.translate(x, y)
+    c.rotate(a)
+    c.beginPath()
+    c.moveTo(0, 0)
+    c.lineTo(-19, 8)
+    c.lineTo(-19, -8)
+    c.fill()
     c.restore()
   }
-  arrow(0, 640, card.x[0] + ' +', blue)
-  arrow(Math.PI, 640, card.x[0] + ' −', blue)
-  arrow(-Math.PI / 2, 610, card.y[0] + ' +', green)
-  arrow(Math.PI / 2, 610, card.y[0] + ' −', green)
-  const size = labelSize(card.rows.length)
-  c.font = size + 'px Quadrants'
-  const boxes = layout(card.rows, (s) => c.measureText(s).width, size)
-  for (const b of boxes) line(b.x, b.y, b.ex, b.ey, 2, '#43617b')
-  for (const { x, y } of boxes) {
-    c.fillStyle = green
-    c.beginPath()
-    c.arc(x, y, 6, 0, Math.PI * 2)
-    c.fill()
-  }
-  boxes.forEach(({ cx, cy, w, h, icon, lines, row }, i) => {
-    const left = cx - w / 2 + 5
-    c.fillStyle = row[3] === 'fr' ? '#ffdc7f' : 'white'
-    c.fillRect(left - 1, cy - h / 2 + 2, w - 8, h - 4)
-    if (images[i]) {
-      c.drawImage(images[i], left, cy - icon * 0.375, icon, icon * 0.75)
-      c.strokeStyle = '#b8c5cb'
-      c.lineWidth = 0.75
-      c.strokeRect(left, cy - icon * 0.375, icon, icon * 0.75)
-    } else if (icon) {
-      const mark = row[5] || lines[0].slice(0, 1).toUpperCase()
-      c.fillStyle = '#e2f3ee'
-      c.beginPath()
-      c.arc(left + icon / 2, cy, icon / 2, 0, Math.PI * 2)
-      c.fill()
-      text(
-        mark,
-        left + icon / 2,
-        cy,
-        mark.length > 2 ? size * 0.69 : size * 0.85,
-        green,
-      )
+  const [l, r, t, d] = card.ends
+  text(l, 64, 795, 25, 'left', black, 660, true)
+  text(r, 1476, 795, 25, 'right', black, 658, true)
+  text(t, X, 170, 25, 'center', black, 620, true)
+  text(d, X, 1484, 25, 'center', black, 520, true)
+  card.corners.forEach((s, i) =>
+    text(
+      s,
+      i % 2 ? 1474 : 64,
+      i < 2 ? 232 : 1430,
+      19,
+      i % 2 ? 'right' : 'left',
+      '#76767b',
+      632,
+    ),
+  )
+  text(card.credit, 62, 1488, 16, 'left', grey, 450)
+  text(
+    card.id === '016'
+      ? 'Rangs indicatifs · Seuil inclus à droite ou en haut'
+      : card.category === 'Humour'
+        ? 'Positions imaginaires'
+        : card.category === 'Argent'
+          ? 'Scénarios par rang · Placement indicatif'
+          : 'Quadrants par rang · Placement indicatif',
+    62,
+    1512,
+    16,
+    'left',
+    grey,
+    540,
+  )
+  if (card.art && card.category !== 'Banques')
+    text('Twemoji · CC BY 4.0', 1476, 1517, 14, 'right', grey)
+  text('Épargnant Libre', 1476, 1490, 27, 'right', black, 400, true)
+  const boxes = layout(card, measure)
+  boxes.forEach(({ cx, cy, h, icon, lines, row, detail, size, sub }, i) => {
+    let y = cy - h / 2 + 4
+    if (row[5]) text(row[5], cx, y + icon / 2, icon)
+    else {
+      const bank = card.category === 'Banques'
+      const ratio = bank
+        ? {
+            fortuneo: 283.5 / 80.9,
+            saxo: 660.06 / 286.33,
+            caidf: 150.3 / 179.4,
+            xtb: 2.5,
+            bourso: 500 / 120,
+          }[card.art[i]]
+        : row[3]
+          ? 4 / 3
+          : 1
+      const w = Math.min(icon * 3, icon * ratio),
+        height = w / ratio
+      const top = y + (icon - height) / 2
+      if (bank && card.art[i] === 'fortuneo') {
+        c.fillStyle = '#15344a'
+        c.fillRect(cx - w / 2 - 3, top - 2, w + 6, height + 4)
+      }
+      c.drawImage(images[i], cx - w / 2, top, w, height)
+      if (row[3]) {
+        c.strokeStyle = '#bbb'
+        c.lineWidth = 0.6
+        c.strokeRect(cx - w / 2, y, w, icon)
+      }
     }
-    lines.forEach((s, j) =>
-      text(
-        s,
-        left + icon + 7,
-        cy + (j - (lines.length - 1) / 2) * size * 1.2,
-        size,
-        ink,
-        'left',
-      ),
-    )
+    y += icon + 4
+    for (const s of lines) {
+      text(s, cx, y + size * 0.58, size)
+      y += size * 1.16
+    }
+    if (detail) text(detail, cx, y + sub * 0.68, sub, 'center', grey)
   })
   const blob = await new Promise((resolve) =>
     canvas.toBlob(resolve, 'image/png'),
