@@ -17,7 +17,11 @@ const validFavorites = value => Array.isArray(value) && value.every(path => type
 function Slot({ entry }) {
   if (!entry) return <p className="home-free">Libre</p>
   const { path, title } = entry
-  const content = <div><h2>{title}</h2><small className="workspace-publication-day">✓ Prévu{!path && ' · Rappel'}</small></div>
+  const content = <div>
+    <h2>{title}</h2>
+    {title === 'Duel bancaire' && <p>Comparer deux banques connues</p>}
+    <small className="workspace-publication-day">✓ Prévu{!path && ' · Rappel'}</small>
+  </div>
   return <div className="home-tool-entry home-planned">
     {path ? <Link state={{ fromLibrary: true }} className="agenda-row workspace-tool-card" to={path}>
       <ToolIcon to={toolPath(path)}/>{content}<b aria-hidden="true">›</b>
@@ -102,7 +106,11 @@ function Calendar({ saved, remember }) {
         data-selected={dayIndex === i} role={dayIndex === i ? 'tabpanel' : 'region'}
         id={`home-day-${i}`} aria-labelledby={`home-tab-${i}`}>
         <div className="home-day-band"><h2>{day.day} {day.date.getUTCDate()}</h2>{monday + i === today && <span>Aujourd’hui</span>}</div>
-        <GraphiquesLink onClick={() => remember({ day: monday + i })}/>
+        <div className="daily-prep">
+          <p>À préparer dans ChatGPT</p>
+          <GraphiquesLink onClick={() => remember({ day: monday + i })}/>
+          <span>Classement en thread</span>
+        </div>
         {periods.map(([period, label]) => <div className="home-period" data-period={period} key={period}>
           <h3>{label}</h3>
           <Slot entry={day[period]}/>

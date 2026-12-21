@@ -23,17 +23,20 @@ export async function checkEditorialWeek(browser, base) {
       await expect(page.locator('.home-today')).toHaveCount(b ? 0 : 1)
       await expect(page.locator('.home-day:visible')).toHaveCount(width <= 390 ? 1 : 7)
       await expect(page.locator('.home-free')).toHaveCount(0)
-      await expect(page.locator('.home-reminder')).toHaveCount(12)
-      await expect(page.locator('.home-period a')).toHaveCount(23)
+      await expect(page.locator('.home-reminder')).toHaveCount(14)
+      await expect(page.locator('.home-period a')).toHaveCount(21)
       for (const [i, { day, slots }] of reference(cycle).entries()) {
         await page.locator('#home-tab-' + i).click()
         const panel = page.getByRole('tabpanel')
         await expect(panel.locator('.home-day-band h2')).toContainText(day)
         await expect(panel.locator('h3')).toHaveText(times)
-        const charts = panel.locator('.home-day-band + a.day-charts')
+        const charts = panel.locator('.home-day-band + .daily-prep a.day-charts')
         await expect(charts).toBeVisible()
+        await expect(panel.locator('.daily-prep > *')).toHaveText([
+          'À préparer dans ChatGPT', 'Les 4 quadrants de Max', 'Classement en thread',
+        ])
         await expect(charts).toHaveAttribute('href', /\/graphiques$/)
-        await expect(panel.locator('.day-charts + .home-period')).toHaveAttribute('data-period', 'morning')
+        await expect(panel.locator('.daily-prep + .home-period')).toHaveAttribute('data-period', 'morning')
         const actual = await panel.locator('.home-period').evaluateAll(items => items.map(item => {
           const link = item.querySelector('a')
           const title = item.querySelector('h2')?.textContent
@@ -46,7 +49,7 @@ export async function checkEditorialWeek(browser, base) {
         await expect(panel.locator('.home-planned')).toHaveCount(planned)
         await expect(panel.locator('a small')).toHaveText(slots.filter(s => s?.path).map(() => '✓ Prévu'))
         await expect(panel.locator('.home-planned').first()).toHaveCSS('background-color', 'rgb(187, 247, 208)')
-        const clipped = await panel.locator('h2, h3, small, .home-free, .agenda-row').evaluateAll(nodes =>
+        const clipped = await panel.locator('h2, h3, small, .daily-prep > *, .home-free, .agenda-row').evaluateAll(nodes =>
           nodes.filter(node => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1 ||
             node.getBoundingClientRect().right > innerWidth).map(node => node.textContent))
         assert.deepEqual(clipped, [], day)

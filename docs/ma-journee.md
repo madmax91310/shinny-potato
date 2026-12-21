@@ -6,7 +6,7 @@ Sans date, elle utilise le jour de Paris. Les cinq cartes viennent de `editorial
 
 ## Inventaire de la grille
 
-Les comptes correspondent aux deux cycles de `editorial-week.json` sur la base `6a1eea47`.
+Les comptes correspondent aux deux cycles de `editorial-week.json`.
 Les modules `daily.js` des outils et les trois moteurs de Tweet Midi sont importés à la demande.
 Les choix initiaux s'entendent sur un navigateur sans historique. Les cartes utilisent les
 profils et les données livrés dans le site. Les réglages privés des éditeurs ne sont pas importés.
@@ -30,13 +30,14 @@ profils et les données livrés dans le site. Les réglages privés des éditeur
 | Classement de performances | 2 | Catégorie world, années communes, puis randomSuggestion | buildTweet et renderAnnualRankingImage |
 | Générateur de portefeuilles | 2 | Profil et risque automatiques, composition précédente pour le tirage suivant | renderTweetText et renderPortfolioImage |
 | Patrimoine des personnalités | 4 | Déclaration de la rotation et premier angle inédit | prepare et render |
-| Et si tu avais investi ? | 4 | Simulation standard, 1 000 € sur le bitcoin en janvier 2020, année variable | derive, buildTweetText et renderInvestmentImage |
+| Et si tu avais investi ? | 2 | Simulation standard, 1 000 € sur le bitcoin en janvier 2020, année variable | derive, buildTweetText et renderInvestmentImage |
 | Humour boursier | 2 | Scène passif puis autres scènes avec leurs entrées par défaut | compose et draw |
 | Comparatif courtiers | 2 | Trade Republic et BoursoBank puis duels non publiés, blocages tarifaires | brokerDuel et drawBrokerVersus |
-| Idées de classements | 2 | Sujet et angle à documenter, rédaction indispensable | ideaText, piste exclue du ZIP tant qu’elle reste inchangée |
 
-Les 24 autres cases demandent une rédaction personnelle. Elles comprennent 12 récaps marchés,
-6 actualités, 2 bilans, 2 questions du dimanche et 2 tweets du vendredi soir.
+Les 28 autres cases demandent une rédaction personnelle. Elles comprennent 12 récaps marchés,
+4 actualités, 2 bilans, 2 questions du dimanche, 2 tweets du vendredi soir, 2 « Les 4 quadrants de Max »,
+2 « Classement en thread » et 2 duels bancaires entre banques connues.
+Les deux rappels quotidiens du semainier restent hors des cinq cartes de Ma journée.
 Aucun texte ni visuel personnel n’est fourni par défaut.
 
 ## Brouillons et recette

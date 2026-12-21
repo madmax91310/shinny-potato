@@ -18,10 +18,12 @@ const frequencies = {
   'Coulisses des indices': [1, 1],
   'Il y a X ans': [1, 1],
   'Fiche lexique': [1, 1],
-  'Actus finance': [3, 3],
+  'Actus finance': [2, 2],
+  'Les 4 quadrants de Max': [1, 1],
   'Portefeuille & DCA': [1, 0],
   'La France en cartes': [1, 1],
-  'Idées de classements': [1, 1],
+  'Classement en thread': [1, 1],
+  'Duel bancaire': [1, 1],
   'Présentation ETF': [2, 1],
   'Guides pratiques': [1, 1],
   'Classement de performances': [1, 1],
@@ -30,7 +32,7 @@ const frequencies = {
   'La France d’hier à aujourd’hui': [1, 1],
   'La France en chiffres': [1, 2],
   'Tweet du vendredi soir': [1, 1],
-  'Et si tu avais investi ?': [2, 2],
+  'Et si tu avais investi ?': [1, 1],
   'Bilan de la semaine': [1, 1],
   'Humour boursier': [1, 1],
   'Question du dimanche': [1, 1],
@@ -63,8 +65,8 @@ for (let n = -3; n <= 6; n++) {
   const slots = days.flatMap(day => periods.map(([key]) => day[key]))
   const tools = slots.filter(slot => slot?.path)
   assert.equal(slots.length, 35)
-  assert.equal(tools.length, 23)
-  assert.equal(slots.filter(slot => slot && !slot.path).length, 12)
+  assert.equal(tools.length, 21)
+  assert.equal(slots.filter(slot => slot && !slot.path).length, 14)
   assert.equal(slots.filter(slot => slot === null).length, 0)
   for (const slot of slots) titles.add(slot.title)
   for (const [title, counts] of Object.entries(frequencies)) {
@@ -76,7 +78,7 @@ for (let n = -3; n <= 6; n++) {
   assert.equal(days[6].evening.path, '/comparatif-courtiers')
   if (cycle === 'A') {
     assert.equal(days[5].midmorning.title, 'Et si tu avais investi ?')
-    assert.equal(days[6].midday.title, 'Et si tu avais investi ?')
+    assert.equal(days[6].midday.title, 'Duel bancaire')
   }
   for (const slot of tools) {
     const path = toolPath(slot.path)
@@ -84,10 +86,10 @@ for (let n = -3; n <= 6; n++) {
     paths.add(path)
   }
 }
-assert.equal(titles.size, 26)
-assert.equal(paths.size, 19)
+assert.equal(titles.size, 28)
+assert.equal(paths.size, 18)
 assert(!paths.has('/dilemme'))
-for (const path of ['/presentations', '/fiches-pratiques', '/flux-etf', '/radar-editorial']) {
+for (const path of ['/idees-classements', '/presentations', '/fiches-pratiques', '/flux-etf', '/radar-editorial']) {
   assert(!paths.has(path))
   assert(HOME_TOOLS.some(tool => tool.to === path), path)
 }
@@ -108,4 +110,4 @@ for (const instant of ['2026-12-13T23:00Z', '2026-12-20T23:00Z', '2026-12-27T23:
 }
 assert.equal(civil('2027-03-28T22:00Z') - civil('2027-03-21T23:00Z'), 7)
 assert.equal(civil('2027-10-31T23:00Z') - civil('2027-10-24T22:00Z'), 7)
-console.log('Grille A/B, 70 cases, 19 outils, 10 semaines, minuit à Paris, nouvel an et changements d’heure vérifiés.')
+console.log('Grille A/B, 70 cases, 18 outils, 10 semaines, minuit à Paris, nouvel an et changements d’heure vérifiés.')
