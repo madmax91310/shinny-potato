@@ -154,6 +154,19 @@ def fund_siblings(share, config, fund_aum):
     return [aum for isin, aum in fund_aum if isin in related]
 
 
+def log_result(item, previous):
+    # Registry eligibility and per-view freshness are separate decisions.
+    failed = item['status'] == 'failed'
+    fallback = item.get('collectionErrors') or item.get('retainedFields')
+    source = 'failed' if failed or fallback else 'validated'
+    registry = 'unchanged' if failed else 'qualified-fallback' if fallback else 'candidate'
+    record = previous if failed else item['record']
+    dates = ' '.join(f"{key}={record[key]['asOf']}" for key in ('countries', 'sectors', 'holdings', 'aum')
+                     if (record.get(key) or {}).get('asOf'))
+    print(item['isin'], f'source={source} registry={registry} display=subject-to-view-checks',
+          dates, item.get('reason') or item.get('notice', ''), flush=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true')
@@ -185,6 +198,10 @@ def main():
             siblings = {isin: fund_siblings(share, config, fund_aum)}
             merged = merge_collection({'checkedAt': now.isoformat(), 'shares': [result]}, current, {}, siblings)
             errors = result.get('collectionErrors', [])
+            if retained and not errors:
+                # A partial PDF alone cannot certify retrieval of the complete table.
+                errors = [{'field': f['field'], 'phase': 'qualification', 'reason': f['reason']}
+                          for f in retained]
             row = {'isin': isin, 'retainedFields': retained, 'unavailable': result.get('unavailable', []),
                    'collectionErrors': errors, 'sourceAttempts': result.get('sourceAttempts', [])}
             candidate = {**row, 'record': merged[isin]}
@@ -204,7 +221,7 @@ def main():
     report=[]
     for item in (one(*row) for row in gathered):
         report.append(item)
-        print(item['isin'], item['status'], item.get('reason') or item.get('notice', ''), flush=True)
+        log_result(item, current.get(item['isin'], {}))
         for error in item.get('collectionErrors', []):
             print(f"  {error.get('field', 'Collection')} ({error.get('phase', 'unknown phase')}): "
                   f"{error.get('reason', 'Field failed qualification')}", flush=True)

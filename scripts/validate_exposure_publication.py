@@ -28,7 +28,8 @@ CUSTOM_COLLECTOR = 'scripts/collect_exposure_expansion.py'
 # routes. Precision reconciliation reads only the two in-memory records.
 # Amundi book recovery reads only the same share configuration and issuer API.
 # The independent paths above are still outside acquisition.
-CUSTOM_SHA256 = '774ae398546ceaf0f0fd5768b52b6079974df5f7208943aaaa44c807f08dc47a'
+# Retention diagnostics and partial-PDF checks also use only these in-memory records.
+CUSTOM_SHA256 = 'a2fdb3dbd09f37c8776d605334cff16930599e24eb08ad96963b957289b1fa47'
 
 
 def git_bytes(root, ref, path):

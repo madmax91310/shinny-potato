@@ -253,3 +253,65 @@ class InvescoHoldings(unittest.TestCase):
   self.assertEqual(result['rows'][5]['name'],'TAIWAN SEMICONDUCTOR MANUFAC TWD10')
   for changed in [text.replace('Weight','Value'),text.replace('5.02','-5.02'),text.replace('30 Sep 2026','30 Sep 2027'),text.replace(share['isin'],'OTHER')]:
    with self.assertRaises(ValueError):parse_top_holdings(changed,share,dt.datetime(2026,10,18,tzinfo=dt.timezone.utc))
+
+
+class RefreshLifecycle(unittest.TestCase):
+    def test_apply_and_recovery(self):
+        import collect_exposure_expansion as producer
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from publish_automation_status import _normalize_report
+
+        isin = 'IE00BKLF1R75'
+        share = {'isin': isin, 'parser': 'wisdomtree-html'}
+        now = dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)
+        today = now.date()
+        def observation(days, name):
+            return {'asOf': (today - dt.timedelta(days=days)).isoformat(), 'basis': 'fund',
+                    'sourceUrl': 'https://www.wisdomtree.com/gb/products', 'sha256': 'a' * 64,
+                    'rows': [{'name': name, 'weightPct': 100}]}
+
+        def book(days):
+            return {**share, 'currency': 'USD', 'productId': isin, 'exposureOnly': True,
+                    'sourceUrl': 'https://www.wisdomtree.com/gb/products',
+                    'countries': observation(days, 'France'), 'sectors': observation(days, 'Industrials')}
+
+        with TemporaryDirectory() as tmp:
+            config, output, report = (Path(tmp) / name for name in ('config', 'output', 'report'))
+            config.write_text(json.dumps({'instruments': [share]}))
+            def run(response, success):
+                log = StringIO()
+                with patch.multiple(producer, CONFIG=config, OUTPUT=output), redirect_stdout(log), patch.object(producer, 'dt', wraps=dt) as clock, \
+                     patch('sys.argv', ['collect', '--apply', '--report', str(report)]), \
+                     patch.object(producer, 'collect', side_effect=[response]):
+                    clock.datetime.now.return_value = now
+                    clock.date = dt.date
+                    if success:
+                        producer.main()
+                    else:
+                        with self.assertRaises(SystemExit) as failure:
+                            producer.main()
+                        self.assertEqual(failure.exception.code, 1)
+                native = json.loads(report.read_text())
+                result = _normalize_report(native)
+                self.assertEqual(len(result['successes']), int(success))
+                self.assertEqual(len(result['errors']), int(not success))
+                self.assertIn('source=validated' if success else 'source=failed', log.getvalue())
+                record = json.loads(output.read_text())[isin]
+                self.assertIn('countries=' + record['countries']['asOf'], log.getvalue())
+                return record
+
+            saved = run(book(1), True)
+            partial = {**book(0), 'unavailable': ['countries: PDF publishes only ten countries; retained']}
+            del partial['countries']
+            for rejected in (TimeoutError('HTTP 503'), {**book(0), 'countries': {}}, partial,
+                             {**book(0), 'currency': 'EUR'},
+                             {**book(0), 'collectionErrors': [{'field': 'aum', 'reason': 'Conflicting amounts'}]}):
+                self.assertEqual(run(rejected, False), saved)
+            expired = copy.deepcopy(saved)
+            expired['countries'].update(observation(91, 'France'))
+            output.write_text(json.dumps({isin: expired}))
+            self.assertEqual(run(partial, False), expired)
+            self.assertEqual(run(book(0), True)['countries']['asOf'], today.isoformat())

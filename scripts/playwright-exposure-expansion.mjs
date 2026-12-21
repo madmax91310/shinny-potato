@@ -6,7 +6,7 @@ const base='http://127.0.0.1:4377/shinny-potato/'
 const server=spawn('node',['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4377'],{stdio:'ignore'})
 let browser
 try{
- for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+ for(let i=0;i<900;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
@@ -35,13 +35,13 @@ try{
   }
   return result
  },config.instruments)
- assert.equal(results.length,35)
+ assert.equal(results.length,36)
  assert(results.every(([,w,h])=>w>1000&&h>500))
- await page.screenshot({path:'/tmp/exposure35-mobile.png',fullPage:true})
+ await page.screenshot({path:'/tmp/exposure36-mobile.png',fullPage:true})
  await page.goto(base+'bibliotheque-donnees?q=IE000716YHJ7')
  // The data-library route uses its own projected index and fetched record.
  await page.getByRole('heading',{name:'Bibliothèque de données',exact:true}).waitFor()
  await page.getByRole('searchbox').count().then(()=>{})
  assert.deepEqual(errors,[])
- console.log('35 PNG renders, desktop/mobile exact-ISIN selection, and data-library route verified.')
+ console.log('36 PNG renders, desktop/mobile exact-ISIN selection, and data-library route verified.')
 }finally{await browser?.close();server.kill()}
