@@ -1,3 +1,4 @@
+import { metricLayout, markers } from './metric.js'
 import { X, Y, layout } from './lib.js'
 const flags = import.meta.glob('./flags/*.svg', {
   eager: true,
@@ -80,13 +81,15 @@ export async function render(card, signal) {
   text(card.heading, 61, 73, 65, 'left', black, 1412, true)
   c.letterSpacing = '0px'
   text(card.subtitle, 64, 134, 26, 'left', grey, 1408)
-  c.fillStyle = '#dedee0'
-  for (let i = X + 12; i < 1478; i += 10)
-    for (let j = 223; j < Y - 60; j += 10) {
-      c.beginPath()
-      c.arc(i, j, 1.12, 0, 2 * Math.PI)
-      c.fill()
-    }
+  if (!card.threshold) {
+    c.fillStyle = '#dedee0'
+    for (let i = X + 12; i < 1478; i += 10)
+      for (let j = 223; j < Y - 60; j += 10) {
+        c.beginPath()
+        c.arc(i, j, 1.12, 0, 2 * Math.PI)
+        c.fill()
+      }
+  }
   c.fillStyle = black
   c.fillRect(67, Y - 1.35, 1405, 2.7)
   c.fillRect(X - 1.35, 200, 2.7, 1250)
@@ -116,21 +119,23 @@ export async function render(card, signal) {
       s,
       i % 2 ? 1474 : 64,
       i < 2 ? 232 : 1430,
-      19,
+      card.threshold ? 25 : 19,
       i % 2 ? 'right' : 'left',
-      '#76767b',
+      card.threshold ? '#505055' : '#76767b',
       632,
     ),
   )
   text(card.credit, 62, 1488, 16, 'left', grey, 450)
   text(
-    card.id === '016'
-      ? 'Rangs indicatifs · Seuil inclus à droite ou en haut'
-      : card.category === 'Humour'
-        ? 'Positions imaginaires'
-        : card.category === 'Argent'
-          ? 'Scénarios par rang · Placement indicatif'
-          : 'Quadrants par rang · Placement indicatif',
+    card.threshold
+      ? 'Échelles linéaires · Égalité à droite ou en haut'
+      : card.id === '016'
+        ? 'Rangs indicatifs · Seuil inclus à droite ou en haut'
+        : card.category === 'Humour'
+          ? 'Positions imaginaires'
+          : card.category === 'Argent'
+            ? 'Scénarios par rang · Placement indicatif'
+            : 'Quadrants par rang · Placement indicatif',
     62,
     1512,
     16,
@@ -141,7 +146,10 @@ export async function render(card, signal) {
   if (card.art && card.category !== 'Banques')
     text('Twemoji · CC BY 4.0', 1476, 1517, 14, 'right', grey)
   text('Épargnant Libre', 1476, 1490, 27, 'right', black, 400, true)
-  const boxes = layout(card, measure)
+  const boxes = card.threshold
+    ? metricLayout(card, measure)
+    : layout(card, measure)
+  if (card.threshold) markers(c, boxes)
   boxes.forEach(({ cx, cy, h, icon, lines, row, detail, size, sub }, i) => {
     let y = cy - h / 2 + 4
     if (row[5]) text(row[5], cx, y + icon / 2, icon)

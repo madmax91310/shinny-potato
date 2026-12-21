@@ -5,12 +5,12 @@ import {
   useNavigate,
   useSearchParams,
 } from 'react-router-dom'
-import cards from './data.json'
+import dailyCards from './argent.json'
+import historical from './data.json'
 import { alternative, normalize } from './lib.js'
 import { render } from './image.js'
 import './charts.css'
 
-const categories = [...new Set(cards.map((c) => c.category))]
 const matches = (query, value) =>
   normalize(value).includes(normalize(query.trim()))
 const number = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 5 })
@@ -30,14 +30,23 @@ function Method({ card, alt }) {
         <br />↑ {card.y[1]}
       </p>
       <p>{card.method}</p>
-      <p>
-        {card.id === '016'
-          ? 'Les seuils de lecture de 38 heures et 20 000 € ne sont pas des moyennes officielles. À égalité, le pays est à droite ou en haut.'
-          : 'Chaque axe sépare la sélection en deux selon le rang. Les ex æquo partagent le rang moyen. Au milieu, ils vont à droite ou en haut.'}{' '}
-        Les illustrations sont espacées pour faciliter la lecture dans chaque
-        zone. Les distances ne mesurent pas les écarts. Le tableau donne les
-        valeurs précises.
-      </p>
+      {card.threshold ? (
+        <p>
+          Les points indiquent les valeurs exactes sur deux échelles linéaires.
+          À égalité, lecture à droite ou en haut. De gauche à droite, en bas
+          puis en haut de chaque côté, les quatre groupes comptent{' '}
+          {card.counts.join(' / ')} éléments.
+        </p>
+      ) : (
+        <p>
+          {card.id === '016'
+            ? 'Les seuils de lecture de 38 heures et 20 000 € ne sont pas des moyennes officielles. À égalité, le pays est à droite ou en haut.'
+            : 'Chaque axe sépare la sélection en deux selon le rang. Les ex æquo partagent le rang moyen. Au milieu, ils vont à droite ou en haut.'}{' '}
+          Les illustrations sont espacées pour faciliter la lecture dans chaque
+          zone. Les distances ne mesurent pas les écarts. Le tableau donne les
+          valeurs précises.
+        </p>
+      )}
       {card.category === 'Banques' && (
         <p>
           Logos des établissements utilisés à titre d’identification, sans
@@ -131,7 +140,15 @@ function Sheet({ card }) {
   const [url, setUrl] = useState('')
   const [message, setMessage] = useState('')
   const zoom = useRef(null)
-  const alt = alternative(card)
+  const alt =
+    alternative(card) +
+    (card.threshold
+      ? ' De gauche à droite, en bas puis en haut de chaque côté, ' +
+        [2, 0, 3, 1]
+          .map((k, i) => card.corners[k] + ' (' + card.counts[i] + ')')
+          .join(', ') +
+        '.'
+      : '')
   useEffect(() => {
     const controller = new AbortController()
     let src
@@ -220,6 +237,10 @@ export default function Graphiques() {
   const [query, search] = useState('')
   const catalog = useRef(null)
   const [group, filter] = useState('')
+  const cards = dailyCards.some((c) => c.id === params.get('id'))
+    ? dailyCards
+    : historical
+  const categories = [...new Set(cards.map((c) => c.category))]
   const results = cards.filter(
     (c) =>
       (!group || c.category === group) &&
@@ -261,6 +282,23 @@ export default function Graphiques() {
       )}
       <h1>Graphiques</h1>
       <div className="chart-filters">
+        <div role="group" aria-label="Collection">
+          {[historical, dailyCards].map((list) => (
+            <button
+              key={list[0].id}
+              aria-pressed={cards === list}
+              onClick={() => {
+                search('')
+                filter('')
+                if (catalog.current) catalog.current.open = false
+                go(list[0].id)
+              }}
+            >
+              {list === historical ? 'Graphiques' : 'Argent & quotidien'} (
+              {list.length})
+            </button>
+          ))}
+        </div>
         <input
           type="search"
           placeholder="Sujet ou élément"
