@@ -15,6 +15,14 @@ assert.equal(modes.sides[0].result.totalInvested, 7200)
 assert.equal(modes.sides[1].result.totalInvested, 7200)
 assert.ok(buildComparisonTweet(modes).includes('de plus pour'))
 
+// An approximate balance needs an elision, including when both capitals round alike.
+for (const [finalValue, phrase] of [[937.8, 'Perte d’environ'], [1063.6, 'Gain d’environ']]) {
+  const sides = modes.sides.map(side => ({
+    ...side, result: { ...side.result, totalInvested: 1000.4, finalValue },
+  }))
+  assert.ok(buildComparisonTweet({ ...modes, sides }).includes(phrase))
+}
+
 const overridden = computeComparison({ ...inputs, overrideAssetId: 'apple', overridePriceRaw: '1' }, 'apple', 'microsoft', 'lump', 'lump')
 assert.ok(overridden.sides[0].result.finalValue < 1000)
 assert.ok(buildComparisonTweet(overridden).includes('📉 Perte'))

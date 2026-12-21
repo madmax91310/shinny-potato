@@ -58,6 +58,9 @@ export function buildComparisonTweet(comparison) {
     const n = result.months.length
     const rounded = money(Math.round(amount) * n) !== money(result.totalInvested)
     const { sign, small, label: balance } = investmentBalance(result, asset.currency)
+    const gap = difference(result.finalValue, result.totalInvested, asset.currency)
+    const outcome = small ? balance
+      : (gain < 0 ? 'Perte' : 'Gain') + (gap.startsWith('environ ') ? ' d’' : ' de ') + gap
     const rate = pct(result.finalValue, result.totalInvested)
     const percent = Math.abs(rate) < 0.05 ? 'moins de 0,1 %' : fmtPct(rate)
     lines.push(
@@ -67,7 +70,7 @@ export function buildComparisonTweet(comparison) {
         : monthly ? `${n} versement${n > 1 ? 's' : ''} mensuel${n > 1 ? 's' : ''} · ${rounded ? 'environ ' : ''}${money(amount)} par mois · total de ${money(result.totalInvested)}` : `Un seul versement de ${money(amount)} au départ`,
       `💰 Capital final : ${money(result.finalValue)}`,
       !sign ? balance + '.'
-        : `${gain < 0 ? '📉' : '📈'} ${small ? balance : (gain < 0 ? 'Perte de ' : 'Gain de ') + difference(result.finalValue, result.totalInvested, asset.currency)} (${percent}${monthly ? ' des sommes versées' : ''})`,
+        : `${gain < 0 ? '📉' : '📈'} ${outcome} (${percent}${monthly ? ' des sommes versées' : ''})`,
     )
     if (override) lines.push('Valorisation au prix final saisi manuellement.')
     lines.push('')
