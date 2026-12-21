@@ -1,4 +1,4 @@
-import { layout } from './lib.js'
+import { labelSize, layout } from './lib.js'
 const flags = import.meta.glob('./flags/*.svg', {
   eager: true,
   query: '?url',
@@ -67,14 +67,7 @@ export async function render(card, signal) {
   arrow(-Math.PI / 2, 610, card.y[0] + ' +', green)
   arrow(Math.PI / 2, 610, card.y[0] + ' −', green)
   text('Épargnant Libre', 700, 1367, 27, ink)
-  const size =
-    card.rows.length > 75
-      ? 15
-      : card.rows.length > 42
-        ? 18
-        : card.rows.length > 28
-          ? 20
-          : 22
+  const size = labelSize(card.rows.length)
   c.font = size + 'px Quadrants'
   const boxes = layout(card.rows, (s) => c.measureText(s).width, size)
   for (const b of boxes) line(b.x, b.y, b.ex, b.ey, 1.35, '#69869c')

@@ -1,3 +1,4 @@
+import GraphiquesLink from './GraphiquesLink'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import ToolIcon from '../design-system/ToolIcon'
@@ -100,9 +101,7 @@ function Calendar({ saved, remember }) {
         data-selected={dayIndex === i} role={dayIndex === i ? 'tabpanel' : 'region'}
         id={`home-day-${i}`} aria-labelledby={`home-tab-${i}`}>
         <div className="home-day-band"><h2>{day.day} {day.date.getUTCDate()}</h2>{monday + i === today && <span>Aujourd’hui</span>}</div>
-        <Link className="day-charts" state={{ fromLibrary: true }} to="/graphiques" onClick={() => remember({ day: monday + i })}>
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 2v16h16M6 14V9m5 5V3m5 11V6"/></svg>Graphiques
-        </Link>
+        <GraphiquesLink onClick={() => remember({ day: monday + i })}/>
         {periods.map(([period, label]) => <div className="home-period" data-period={period} key={period}>
           <h3>{label}</h3>
           <Slot entry={day[period]}/>

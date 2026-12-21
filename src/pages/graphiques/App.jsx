@@ -32,8 +32,9 @@ function Method({ card, alt }) {
       <p>{card.method}</p>
       <p>
         Les points montrent les rangs de la sélection, du plus faible au plus
-        élevé. Chaque axe coupe le classement en deux. Les ex æquo partagent le
-        rang moyen. Les distances ne mesurent pas les écarts de valeur.
+        élevé. Le centre correspond au milieu des rangs. Les signes − et +
+        indiquent le sens de lecture, sans seuil absolu. Les ex æquo partagent
+        le rang moyen. Les distances ne mesurent pas les écarts de valeur.
       </p>
       <input
         type="search"
@@ -94,7 +95,7 @@ function Method({ card, alt }) {
           <br />
         </a>
       ))}
-      {card.category === 'Pays' && (
+      {card.rows.some((row) => row[3]) && (
         <p>
           Drapeaux •{' '}
           <a href="https://github.com/lipis/flag-icons">flag-icons</a> ©
@@ -148,7 +149,7 @@ function Sheet({ card }) {
   return (
     <article>
       <small>
-        {card.category} · N° {card.id}
+        {card.category} · N° {card.id} · {card.period}
         {card.kind && ' · ' + card.kind}
       </small>
       <h2 id="chart-question">{card.question}</h2>
@@ -177,6 +178,7 @@ function Sheet({ card }) {
           onClick={() => zoom.current.showModal()}
         >
           <img src={url} alt={alt} />
+          <span>Agrandir le graphique</span>
         </button>
       ) : (
         <p aria-busy="true">Préparation du graphique…</p>

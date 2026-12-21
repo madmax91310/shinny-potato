@@ -30,6 +30,10 @@ export async function checkEditorialWeek(browser, base) {
         const panel = page.getByRole('tabpanel')
         await expect(panel.locator('.home-day-band h2')).toContainText(day)
         await expect(panel.locator('h3')).toHaveText(times)
+        const charts = panel.locator('.home-day-band + a.day-charts')
+        await expect(charts).toBeVisible()
+        await expect(charts).toHaveAttribute('href', /\/graphiques$/)
+        await expect(panel.locator('.day-charts + .home-period')).toHaveAttribute('data-period', 'morning')
         const actual = await panel.locator('.home-period').evaluateAll(items => items.map(item => {
           const link = item.querySelector('a')
           const title = item.querySelector('h2')?.textContent

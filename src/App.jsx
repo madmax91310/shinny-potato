@@ -7,7 +7,6 @@ import { TOOLS } from './tools'
 const EtfFlows = lazy(() => import('./pages/etf-flows/App'))
 
 const Home = lazy(() => import('./pages/Home'))
-const Graphiques = lazy(() => import('./pages/graphiques/App'))
 
 // Each tool and its data are fetched only when its route is opened.
 const RankingIdeas = lazy(() => import('./pages/ranking-ideas/App'))
@@ -25,6 +24,7 @@ const Humour = lazy(() => import('./pages/humour/App'))
 const TweetBank = lazy(() => import('./pages/tweet-bank/App'))
 const FactsheetTweets = lazy(() => import('./pages/factsheet-tweets/App'))
 const DataSearch = lazy(() => import('./pages/data-search/App'))
+const Graphiques = lazy(() => import('./pages/graphiques/App'))
 const FranceCartes = lazy(() => import('./pages/france-cartes/App'))
 const HouseholdApp = lazy(() => import('./pages/france-100-menages/App'))
 const DataReview = lazy(() => import('./pages/data-review/App'))

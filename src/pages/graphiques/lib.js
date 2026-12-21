@@ -1,3 +1,11 @@
+export function labelSize(count) {
+  if (count <= 10) return 32
+  if (count <= 28) return 26
+  if (count <= 42) return 22
+  if (count <= 75) return 19
+  return 16
+}
+
 export const normalize = (value) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -71,7 +79,7 @@ export function layout(rows, measure, size) {
   for (const p of points) {
     const name = p.row[4] || p.row[0]
     const lines = ['']
-    for (const word of name.split(' ')) {
+    for (const word of name.split(/ +/)) {
       const phrase = (lines.at(-1) + ' ' + word).trim()
       if (lines.at(-1) && measure(phrase) > size * 8) lines.push(word)
       else lines[lines.length - 1] = phrase

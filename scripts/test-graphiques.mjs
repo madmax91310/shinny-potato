@@ -3,9 +3,39 @@ import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import cards from '../src/pages/graphiques/data.json' with { type: 'json' }
 import monthly from '../src/data/automated-etf-monthly.json' with { type: 'json' }
-import { rank, layout } from '../src/pages/graphiques/lib.js'
+import { rank, layout, labelSize } from '../src/pages/graphiques/lib.js'
 
 assert.equal(cards.length, 100)
+assert.deepEqual(
+  Object.fromEntries(
+    Object.entries(Object.groupBy(cards, (c) => c.category)).map(([k, v]) => [
+      k,
+      v.length,
+    ]),
+  ),
+  {
+    Pays: 40,
+    Placements: 15,
+    France: 10,
+    Argent: 10,
+    Consommation: 10,
+    Métiers: 5,
+    Banques: 5,
+    Humour: 5,
+  },
+)
+for (const card of cards.slice(75, 85)) {
+  assert(card.rows.some((r) => r[3] === 'fr'))
+  assert(
+    card.sources.length === 2 &&
+      card.sources.every(([, url]) => url.includes('eurostat')),
+  )
+}
+for (const card of cards.slice(90, 95)) {
+  assert(card.kind.includes('Simulation'))
+  assert(card.rows.every(([, x, y]) => x >= 0 && y >= 0))
+  assert(card.sources.length >= 3)
+}
 assert.equal(new Set(cards.map((c) => c.question)).size, 100)
 assert.equal(rank([[1], [2], [2], [4]], 0, 2), 0.5)
 assert.equal(cards[40].rows.length, 50)
@@ -48,7 +78,7 @@ try {
     'base64',
   )
   const widths = await page.evaluate(
-    async ({ cards, font }) => {
+    async ({ cards, font, sizes }) => {
       document.fonts.add(
         await new FontFace(
           'Quadrants',
@@ -56,15 +86,8 @@ try {
         ).load(),
       )
       const ctx = document.createElement('canvas').getContext('2d')
-      return cards.map(({ rows }) => {
-        const size =
-          rows.length > 75
-            ? 15
-            : rows.length > 42
-              ? 18
-              : rows.length > 28
-                ? 20
-                : 22
+      return cards.map(({ rows }, index) => {
+        const size = sizes[index]
         ctx.font = size + 'px Quadrants'
         const widths = {}
         for (const row of rows) {
@@ -78,7 +101,7 @@ try {
         return { size, widths }
       })
     },
-    { cards, font },
+    { cards, font, sizes: cards.map((c) => labelSize(c.rows.length)) },
   )
   let count = 0
   for (const [
