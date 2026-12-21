@@ -540803,7 +540803,162 @@
     },
     "method": "Complete physical equity holdings from the exact BlackRock share; original NAV weights, non-equity positions excluded, no renormalisation",
     "sha256": "4b9cd5bced36dda1f3f862a0e87990651c95b154942a7c819a3c336d0fa944b7",
-    "checkedAt": "2026-12-20T13:54:37.473019+00:00"
+    "checkedAt": "2026-12-20T13:54:37.473019+00:00",
+    "compositionFacts": {
+      "asOf": "2026-12-18",
+      "basis": "fund",
+      "method": "same-snapshot-equity-country-of-risk-and-sector",
+      "countries": {
+        "asOf": "2026-12-18",
+        "rows": [
+          {
+            "name": "Taiwan",
+            "weightPct": 32.96677999999999
+          },
+          {
+            "name": "Korea (South)",
+            "weightPct": 23.069459999999996
+          },
+          {
+            "name": "India",
+            "weightPct": 18.181799999999996
+          },
+          {
+            "name": "Germany",
+            "weightPct": 4.85541
+          },
+          {
+            "name": "South Africa",
+            "weightPct": 3.8176100000000006
+          },
+          {
+            "name": "Saudi Arabia",
+            "weightPct": 3.19487
+          },
+          {
+            "name": "Mexico",
+            "weightPct": 2.2139100000000003
+          },
+          {
+            "name": "United Arab Emirates",
+            "weightPct": 2.05884
+          },
+          {
+            "name": "Poland",
+            "weightPct": 1.4687499999999998
+          },
+          {
+            "name": "Thailand",
+            "weightPct": 1.23181
+          },
+          {
+            "name": "Malaysia",
+            "weightPct": 1.1567000000000003
+          },
+          {
+            "name": "Kuwait",
+            "weightPct": 0.76435
+          },
+          {
+            "name": "Greece",
+            "weightPct": 0.7563499999999999
+          },
+          {
+            "name": "Qatar",
+            "weightPct": 0.6636799999999998
+          },
+          {
+            "name": "Indonesia",
+            "weightPct": 0.57723
+          },
+          {
+            "name": "Chile",
+            "weightPct": 0.55332
+          },
+          {
+            "name": "Peru",
+            "weightPct": 0.48479000000000005
+          },
+          {
+            "name": "Turkey",
+            "weightPct": 0.43497
+          },
+          {
+            "name": "Hungary",
+            "weightPct": 0.43152
+          },
+          {
+            "name": "Philippines",
+            "weightPct": 0.3178
+          },
+          {
+            "name": "Colombia",
+            "weightPct": 0.20606
+          },
+          {
+            "name": "Czech Republic",
+            "weightPct": 0.1507
+          },
+          {
+            "name": "Egypt",
+            "weightPct": 0.08615
+          }
+        ]
+      },
+      "sectors": {
+        "asOf": "2026-12-18",
+        "rows": [
+          {
+            "name": "Information Technology",
+            "weightPct": 45.937160000000006
+          },
+          {
+            "name": "Financials",
+            "weightPct": 24.14216999999999
+          },
+          {
+            "name": "Industrials",
+            "weightPct": 6.196250000000001
+          },
+          {
+            "name": "Materials",
+            "weightPct": 5.23419
+          },
+          {
+            "name": "Consumer Discretionary",
+            "weightPct": 4.31311
+          },
+          {
+            "name": "Communication",
+            "weightPct": 3.4877500000000006
+          },
+          {
+            "name": "Energy",
+            "weightPct": 2.8111000000000006
+          },
+          {
+            "name": "Consumer Staples",
+            "weightPct": 2.6984899999999996
+          },
+          {
+            "name": "Health Care",
+            "weightPct": 2.3626699999999996
+          },
+          {
+            "name": "Utilities",
+            "weightPct": 1.4507800000000004
+          },
+          {
+            "name": "Real Estate",
+            "weightPct": 1.0091500000000002
+          },
+          {
+            "name": "Non classé",
+            "weightPct": 4e-05
+          }
+        ]
+      }
+    }
   },
   "IE00BMH5Y871": {
     "rows": [

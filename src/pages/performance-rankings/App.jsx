@@ -18,7 +18,8 @@ import { convertAsset, buildPortfolio } from './series.js'
 import {selectionDates as defaultDates,qualifiedYearWindow} from './selection-windows.js'
 import PortfolioEditor from './PortfolioEditor.jsx'
 import { DEFAULT_PORTFOLIOS } from './portfolio-defaults.js'
-import { basisLabel, buildRanking, buildTweet, commonCoverage, monthIndex, rollingRegularity } from './engine.js'
+import { basisLabel, buildTweet, commonCoverage, rollingRegularity } from './engine.js'
+import { rankingForDates } from './publication.js'
 import { annualRankingColumns, contrastText } from './annualRanking.js'
 import { renderAnnualRankingImage } from './image.js'
 import { publicationDraft, selectionFilename, workingColors } from './workingSelection.js'
@@ -65,7 +66,7 @@ export default function App() {
     try {
       if (prepared.error) throw new Error(prepared.error)
       const coverage = commonCoverage(assets)
-      const result = buildRanking(assets, { ...dates, mode, annualized: monthIndex(dates.end) - monthIndex(dates.start) > 12 })
+      const result = rankingForDates(assets, dates, mode)
       const regularity = showRegularity ? rollingRegularity(assets, months) : null
       return { coverage, result, regularity }
     } catch (error) {

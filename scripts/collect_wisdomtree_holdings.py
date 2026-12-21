@@ -132,12 +132,17 @@ def collect(share,now):
         if isinstance(error.__cause__, urllib.error.HTTPError) and error.__cause__.code == 429:
             raise
         api_error = str(error)[:800]
+        native_code = getattr(error.__cause__, 'code', None)
     attempts = [{'sourceUrl':f'https://www.wisdomtree.com/api/fund-holdings/{CLASSES[share["isin"]][0]}',
                  'status':'unavailable', 'error':api_error}]
     # Each source gets just one bounded transport budget. Do not retry
     # a failed financial qualification through a different document.
     try:
         result = collect_public_rankings(share, now)
+    except ValueError as error:
+        # A failed ranking must not hide the earlier HTTP refusal or trigger another request.
+        status = f' HTTP {native_code}' if isinstance(native_code, int) else ''
+        raise ValueError(f'Native book unavailable{status}; ranking rejected: {error}') from error
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         if isinstance(error, urllib.error.HTTPError) and (error.code not in (403,408,500,502,503,504) or _RANKINGS_NEXT_AT==math.inf):
             raise
@@ -290,7 +295,10 @@ def parse_public_rankings(payload,share,now,mapping,listing_ticker=None,*,requir
     dates={document_date(r['dt'][:10],now)for r in selected}
     if len(dates)!=1:raise ValueError('Mixed public rankings dates')
     sedols=[r.get('additionalInfo2')for r in selected]
-    if any(not re.fullmatch(r'[A-Z0-9]{7}',s or '')for s in sedols)or len(set(sedols))!=len(sedols):raise ValueError('Missing/duplicate rankings security identifiers')
+    invalid = sum(not re.fullmatch(r'[A-Z0-9]{7}', s or '') for s in sedols)
+    duplicates = len(sedols) - len(set(sedols))
+    if invalid or duplicates:
+        raise ValueError(f'Missing/duplicate rankings security identifiers (invalid={invalid}, repeated={duplicates})')
     weights=[r['pct']for r in selected]
     if any(type(w)not in (float,int)or not math.isfinite(w)or not 0<=w<=1 for w in weights)or abs(sum(weights)-1)>.0002:
         raise ValueError('Incomplete public fund ranking weights')

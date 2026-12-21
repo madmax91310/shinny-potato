@@ -13,7 +13,7 @@ from holdings_reconciliation import reconcile_positions, HoldingsPerimeterError,
 from qualified_cash_rights import cash_right_for_company_perimeter as qualified_cash_right
 from qualified_corporate_identities import qualified_corporate_identity
 ROOT=Path(__file__).resolve().parents[1]
-EXPLICIT_OTHER_SECTOR_SHARES = {'IE00BF4RFH31', 'IE00BKM4GZ66'}
+EXPLICIT_OTHER_SECTOR_SHARES = {'IE00BF4RFH31', 'IE00BKM4GZ66', 'IE00BMG6Z448'}
 def ranking_nav_downgrade(isin, previous, candidate, now):
     """Preserve a dated native book; a newer ranking cannot prove its NAV basis.
 

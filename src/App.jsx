@@ -7,6 +7,7 @@ import { TOOLS } from './tools'
 const EtfFlows = lazy(() => import('./pages/etf-flows/App'))
 
 const Home = lazy(() => import('./pages/Home'))
+const Daily = lazy(() => import('./pages/daily/Daily'))
 
 // Each tool and its data are fetched only when its route is opened.
 const RankingIdeas = lazy(() => import('./pages/ranking-ideas/App'))
@@ -70,6 +71,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="ma-journee" element={<Daily />} />
         {TOOLS.map((tool) => (
           <Route
             key={tool.to}
