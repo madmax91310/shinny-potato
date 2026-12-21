@@ -118,11 +118,8 @@ export async function render(card, signal) {
       c.strokeStyle = '#b8c5cb'
       c.lineWidth = 0.75
       c.strokeRect(left, cy - icon * 0.375, icon, icon * 0.75)
-    } else {
-      const mark =
-        card.category === 'Argent'
-          ? '€'
-          : row[5] || lines[0].slice(0, 1).toUpperCase()
+    } else if (icon) {
+      const mark = row[5] || lines[0].slice(0, 1).toUpperCase()
       c.fillStyle = '#e2f3ee'
       c.beginPath()
       c.arc(left + icon / 2, cy, icon / 2, 0, Math.PI * 2)

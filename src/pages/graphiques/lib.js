@@ -84,11 +84,34 @@ export function layout(rows, measure, size) {
       if (lines.at(-1) && measure(phrase) > size * 8) lines.push(word)
       else lines[lines.length - 1] = phrase
     }
-    const icon = p.row[3] ? size * 2 : size * 1.65
+    const icon = p.row[3]
+      ? size * 2
+      : p.row[5] || rows.length <= 10
+        ? size * 1.65
+        : 0
     const w = Math.max(...lines.map(measure)) + icon + 18
     const h = Math.max(size * 1.6, lines.length * size * 1.2) + 8
     let best,
       score = Infinity
+    // Keep names in the same quadrant as their point whenever space allows.
+    function consider(cx, cy, ex, ey, penalty = 0) {
+      const length = Math.hypot(p.x - ex, p.y - ey)
+      if (length + penalty >= score) return
+      const box = { cx, cy, w, h }
+      if (occupied.some((b) => overlaps(b, box))) return
+      const segment = { x: p.x, y: p.y, ex, ey }
+      const cost =
+        length +
+        penalty +
+        180 * leaders.filter((l) => crosses(l, box)).length +
+        180 * boxes.filter((b) => crosses(segment, b)).length
+      if (cost < score) {
+        score = cost
+        best = { ...p, ...box, lines, icon, ex, ey, segment }
+      }
+    }
+    const across = (x, y) =>
+      (x - 700) * (p.x - 700) < 0 || (y - 675) * (p.y - 675) < 0
     // Try all four edges. Penalise lines passing through other names or anchors.
     for (let d = 9; d < 700 && d < score; d += 8) {
       for (const delta of [0, 0.32, -0.32, 0.62, -0.62, 1, -1, 1.5, -1.5]) {
@@ -105,26 +128,31 @@ export function layout(rows, measure, size) {
             cy + h / 2 > 1274
           )
             continue
-          const box = { cx, cy, w, h }
-          if (occupied.some((b) => overlaps(b, box))) continue
           const ex = vertical
             ? cx - Math.sign(delta) * Math.min(0.4, Math.abs(delta)) * w
             : cx - Math.sign(side) * (w / 2 - 4)
           const ey = vertical
             ? cy - Math.sign(side) * (h / 2 - 4)
             : cy - Math.sign(delta) * Math.min(0.4, Math.abs(delta)) * h
-          const segment = { x: p.x, y: p.y, ex, ey }
-          const length = Math.hypot(p.x - ex, p.y - ey)
-          if (length >= score) continue
-          const cost =
-            length +
-            Math.abs(delta) * 4 +
-            180 * leaders.filter((l) => crosses(l, box)).length +
-            180 * boxes.filter((b) => crosses(segment, b)).length
-          if (cost < score) {
-            score = cost
-            best = { ...p, ...box, lines, icon, ex, ey, segment }
-          }
+          consider(
+            cx,
+            cy,
+            ex,
+            ey,
+            Math.abs(delta) * 4 + (across(cx, cy) ? 1500 : 0),
+          )
+        }
+      }
+    }
+    // A dense cluster may need diagonal leaders to avoid crossing an axis.
+    if (!best || score > 160) {
+      for (let cx = 63 + w / 2; cx <= 1338 - w / 2; cx += 10) {
+        if (Math.abs(cx - p.x) > score + w / 2) continue
+        for (let cy = 77 + h / 2; cy <= 1274 - h / 2; cy += 9) {
+          if (across(cx, cy)) continue
+          const ex = cx + Math.max(-w / 2 + 4, Math.min(w / 2 - 4, p.x - cx))
+          const ey = cy + Math.max(-h / 2 + 4, Math.min(h / 2 - 4, p.y - cy))
+          consider(cx, cy, ex, ey)
         }
       }
     }

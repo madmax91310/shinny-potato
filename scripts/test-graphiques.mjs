@@ -146,6 +146,10 @@ try {
           b.cy + b.h / 2 <= 1274,
         id,
       )
+      assert(
+        (b.cx - 700) * (b.x - 700) >= 0 && (b.cy - 675) * (b.y - 675) >= 0,
+        id + ' ' + b.row[0],
+      )
       for (const other of boxes.slice(0, i)) {
         assert(
           2 * Math.abs(other.cx - b.cx) >= other.w + b.w ||
