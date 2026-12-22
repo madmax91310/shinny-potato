@@ -1,3 +1,4 @@
+import { toolPath } from '../routes.js'
 import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import PublicationFeedback from './PublicationFeedback'
 import usePublicationViewport from './usePublicationViewport'
@@ -42,7 +43,8 @@ function Sidebar({ pathname }) {
 export default function Layout() {
   const container = useRef(null)
   usePublicationViewport(container)
-  const { pathname, search } = useLocation()
+  const { pathname: path, search } = useLocation()
+  const pathname = toolPath(path)
   const navigate = useNavigate()
   const action = useNavigationType()
   const home = pathname === '/'

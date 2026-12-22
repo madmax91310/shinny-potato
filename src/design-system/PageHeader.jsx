@@ -1,3 +1,4 @@
+import { toolPath } from '../routes.js'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { TOOLS } from '../tools'
 
@@ -6,7 +7,7 @@ const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dima
 export default function PageHeader({ title, subtitle }) {
   const navigate = useNavigate()
   const { pathname, state } = useLocation()
-  const tool = TOOLS.find(item => item.to === pathname)
+  const tool = TOOLS.find(item => item.to === toolPath(pathname))
   const day = DAYS.findIndex(name => tool?.publicationDay?.startsWith(name))
   return <header className="workspace-page-header" data-publication-day={day >= 0 ? day : undefined}>
     <div className="workspace-page-title">

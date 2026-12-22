@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './design-system/Layout'
 import ComingSoon from './pages/ComingSoon'
+import { DAILY, REDIRECTS, TWEET_MIDI } from './routes'
 import { TOOLS } from './tools'
 
 const EtfFlows = lazy(() => import('./pages/etf-flows/App'))
@@ -73,7 +74,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="ma-journee" element={<Daily />} />
+        <Route path={DAILY} element={<Daily />} />
         {TOOLS.map((tool) => (
           <Route
             key={tool.to}
@@ -81,12 +82,10 @@ export default function App() {
             element={tool.format ? <FormatRoute tool={tool} /> : TOOL_ELEMENTS[tool.to] ?? <ComingSoon title={tool.title} description={tool.description} />}
           />
         ))}
-        <Route path="impact-frais/*" element={<Navigate to="/" replace />} />
-        <Route path="simulateur-patrimoine/*" element={<Navigate to="/" replace />} />
-        <Route path="portefeuilles-ia/*" element={<Navigate to="/" replace />} />
-        <Route path="presentation-assurance-vie" element={<Navigate to="/presentations?famille=insurance" replace />} />
-        <Route path="presentation-scpi" element={<Navigate to="/presentations?famille=scpi" replace />} />
-        <Route path="tweet-midi" element={<TweetMidi />} />
+        {Object.entries(REDIRECTS).map(([path, to]) => (
+          <Route key={path} path={path} element={<Navigate to={to} replace />} />
+        ))}
+        <Route path={TWEET_MIDI} element={<TweetMidi />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

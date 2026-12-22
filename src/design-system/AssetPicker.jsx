@@ -1,3 +1,4 @@
+import { toolPath } from '../routes.js'
 import { firstGrapheme } from '../lib/first-grapheme.js'
 import { useAssetPickerPreferences } from '../lib/useAssetPickerPreferences.js'
 import { assetPreferenceKey, filterAssetOptions } from '../lib/asset-picker-preferences.js'
@@ -5,7 +6,7 @@ import { useId, useMemo, useState } from 'react'
 import './asset-picker.css'
 
 export default function AssetPicker({ items, value, onChange, label, id, className = '', emptyOption, selectOnGroupChange = false, hideIdleResults = false, clearSearchOnSelect = false, searchPlaceholder = 'Nom, indice, ticker ou ISIN…', optionsClassName = '', disabled = false, compact = false, inputClassName = '', persistent = true }) {
-  const { favorites, recents, toggleFavorite, remember } = useAssetPickerPreferences(items, `favorites:${globalThis.location?.pathname ?? ''}:${id ?? label ?? 'assets'}`, persistent)
+  const { favorites, recents, toggleFavorite, remember } = useAssetPickerPreferences(items, `favorites:${toolPath(globalThis.location?.pathname ?? '')}:${id ?? label ?? 'assets'}`, persistent)
   const favoriteItems = items.filter(item => favorites.includes(assetPreferenceKey(item)))
   const recentItems = recents.flatMap(key => { const item = items.find(item => assetPreferenceKey(item) === key); return item ? [item] : [] })
   const [mode, setMode] = useState('search')
