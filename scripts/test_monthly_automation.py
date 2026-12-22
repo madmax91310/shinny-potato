@@ -31,6 +31,18 @@ def chart(interval='1d',close=12,adjusted=10):
         'timestamp':[int(date.timestamp())],'indicators':{'quote':[{'close':[close]}],'adjclose':[{'adjclose':[adjusted]}]}}]}}
 
 class Monthly(unittest.TestCase):
+    def test_exact_xetra_empty_window_and_timestamp_units(self):
+        meta = dict(symbol='BTCE.DE', currency='EUR', dataGranularity='1d',
+                    exchangeTimezoneName='Europe/Berlin', instrumentType='EQUITY')
+        t = int(dt.datetime(2026, 11, 30, 16, tzinfo=UTC).timestamp())
+        data = dict(meta=meta, indicators={'quote':[{'close':[1]}], 'adjclose':[{'adjclose':[1]}]})
+        for patch in ({}, {'timestamp':[]}, {'timestamp':[t*1000]}, {'timestamp':[t,t]},
+                      {'timestamp':[t], 'indicators':{'quote':[{}]}}):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                yahoo_chart({'chart':{'result':[{**data, **patch}]}}, BITWISE_XETRA, '1d')
+        rows, _ = yahoo_chart({'chart':{'result':[dict(data,timestamp=[t])]}}, BITWISE_XETRA, '1d')
+        self.assertEqual(rows[0][0], dt.date(2026,11,30))
+
     def test_bitwise_xetra_reports_exact_yahoo_gap_without_a_fallback_on_400(self):
         calls=[]
 

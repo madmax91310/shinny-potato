@@ -12,6 +12,16 @@ class MetadataTransportTests(unittest.TestCase):
 
     def fetch(self,url,**kwargs):self.calls.append((url,self.now));return b'response'
 
+    def test_exact_french_profile_has_a_bounded_transport_budget(self):
+        from unittest.mock import patch
+        from collect_instrument_metadata import fetch_document, TRANSPORT
+        isin = 'IE00BD1F4N50'
+        url = 'https://extraetf.com/fr/etf-profile/' + isin
+        with patch.object(TRANSPORT, 'read', return_value=(b'body', url)) as read:
+            self.assertEqual(fetch_document(url, isin=isin), (b'body', url))
+            self.assertEqual(read.call_args.kwargs['timeout'], 35)
+            self.assertEqual(read.call_args.kwargs['max_attempts'], 2)
+
     def test_one_host_has_a_request_cadence(self):
         self.transport.read('https://issuer.test/one',self.fetch)
         self.transport.read('https://issuer.test/two',self.fetch)

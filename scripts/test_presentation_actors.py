@@ -8,6 +8,22 @@ ROOT=pathlib.Path(__file__).parent
 TODAY=dt.date(2026,10,9)
 class ActorTermsTests(unittest.TestCase):
  def fixtures(self):return json.loads((ROOT/'fixtures/presentation-actors/public-terms.json').read_text())
+ def test_hectarea_separate_commissions(self):
+  faq=("Hectarea. Comment Hectarea se rémunère-t-elle ? commission de 8 % à 10 % au moment de l’investissement "
+       "payée par le projet et comprise dans le montant collecté. Sur certains projets, nous prenons une commission de 5 % à 12 % sur les fermages. "
+       "Les loyers annoncés en sont déjà nets. À la revente du terrain, notre commission est de 10 % de la plus-value, seulement s'il y en a une. "
+       "Aucun frais sur les montants sous gestion. Mis à jour le 15 décembre 2026")
+  docs=[faq,"Retrait à partir de 10€ (offert dès 50 €, 1.2 € TTC de frais en de-çà). Fermages versés systématiquement et mensuellement.",self.fixtures()['hectarea'][2]]
+  day=dt.date(2026,12,22)
+  record=parse('hectarea',docs,day)
+  fees=record['offers'][0]['fields']['fees']
+  self.assertIn('5 à 12 % sur les fermages',fees['value'])
+  self.assertIn('10 % de la plus-value',fees['value'])
+  self.assertIn('1,2 € TTC',fees['value'])
+  self.assertEqual(fees['effectiveAt'],'2026-12-15')
+  for bad in [faq+faq,faq.replace('5 %','15 %'),faq+' commission de 11 % sur la plus-value',faq.replace('10 % de la plus-value','10 %')]:
+   with self.assertRaises(ValueError):parse('hectarea',[bad,*docs[1:]],day)
+  with self.assertRaises(ValueError):parse('hectarea',docs,TODAY)
  def test_enerfip_effective_version(self):
   old=self.fixtures()['enerfip'][0]
   heading='Convention Investisseur Version en vigueur au 30/11/2026.'

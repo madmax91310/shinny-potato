@@ -193,6 +193,12 @@ PUBLICATION_CONSUMER_CHANGES = {
 }
 
 ALLOWED = {
+    # These are other producers' outputs or editorial consumers. No fund,
+    # price, methodology, dependency or validation code may drift here.
+    'lifestrategy': {'src/data/automated-presentation-actors.json',
+                     'src/data/automated-scpi.json', 'docs/ma-journee.md',
+                     'src/data/editorial-publication-labels.json',
+                     'src/data/editorial-week.json', 'src/pages/home.css'},
     # Actual recording refusal41370892678: these ten exposure outputs are
     # not read by collect_presentation_actors or its source helpers. They are
     # downstream inputs of the combined build, which must be revalidated.

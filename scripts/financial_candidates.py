@@ -261,10 +261,32 @@ def unique_object(pairs):
     return result
 
 
-def public_payload(data):
+# Only this locally generated, numeric warning can accompany an actor
+# snapshot. Keep the actual warning and its digest, never arbitrary messages.
+ACTOR_DURATION_WARNING = re.compile(
+    r'Pages officielles divergentes : présentation [0-9]{1,3} mois, schéma [0-9]{1,3} mois\. '
+    r'Confirmer la durée dans les conditions de l’offre choisie\.')
+
+
+def public_payload(data, *, actor_register=False):
     parsed = json.loads(data, object_pairs_hook=unique_object)
     if not isinstance(parsed, (list, dict)) or not parsed:
         raise ValueError('Empty or invalid data register')
+    if actor_register:
+        # Scan a copy with the allowlisted diagnostics removed. Never mutate
+        # or reserialize the bytes which will actually be archived.
+        def scan(obj):
+            if isinstance(obj, dict):
+                if (isinstance(obj.get('warnings'), list) and len(obj['warnings']) == 1
+                        and isinstance(obj['warnings'][0], str)
+                        and ACTOR_DURATION_WARNING.fullmatch(obj['warnings'][0])):
+                    del obj['warnings']
+                for value in obj.values():
+                    scan(value)
+            elif isinstance(obj, list):
+                for value in obj:
+                    scan(value)
+        scan(parsed)
     normalized = PUBLIC_WIDGET.sub(public_widget_match, encode(parsed).decode())
     # Diagnostics can embed an encoded URL or a serialized error object.
     # Inspect decoded copies only. Never log the input or alter the digest.
@@ -330,7 +352,8 @@ def main():
         # Whole source registries remain quarantined. No reconstruction from loose values.
         data = p.read_bytes()
         try:
-            if path.startswith('scripts/source-snapshots/') or not public_payload(data):
+            if path.startswith('scripts/source-snapshots/') or not public_payload(
+                    data, actor_register=family == 'presentation-actors' and path == 'src/data/automated-presentation-actors.json'):
                 withheld[path] = hashlib.sha256(data).hexdigest()
                 continue
         except (ValueError, RecursionError):

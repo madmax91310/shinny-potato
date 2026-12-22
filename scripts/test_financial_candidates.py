@@ -16,6 +16,15 @@ LEVELS = fc.load(ROOT/fc.LEVELS)
 
 
 class CandidateTest(unittest.TestCase):
+    def test_only_local_duration_warning_in_actor_snapshot(self):
+        warning = 'Pages officielles divergentes : présentation 24 mois, schéma 60 mois. Confirmer la durée dans les conditions de l’offre choisie.'
+        raw = fc.encode({'item':{'warnings':[warning]}})
+        self.assertFalse(fc.public_payload(raw))
+        self.assertTrue(fc.public_payload(raw,actor_register=True))
+        for bad in ([warning+' extra'], [warning,'extra'], ['failure']):
+            self.assertFalse(fc.public_payload(fc.encode({'warnings':bad}),actor_register=True))
+        self.assertFalse(fc.public_payload(fc.encode({'warnings':[warning],'response':'raw'}),actor_register=True))
+
     def test_embedded_provider_response_is_digest_only(self):
         self.assertFalse(fc.public_payload(b'{"share":{"underlyingHoldings":{"sourceResponse":{"data":[1]}}}}'))
         self.assertTrue(fc.public_payload(b'{"sourceResponseHash":"abc"}'))

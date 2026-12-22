@@ -98,6 +98,10 @@ def fetch_document(url,fetch=download,isin=None):
         if re.fullmatch(r'https://www\.quantalys\.com/(?:Fonds/[1-9]\d*|Recherche/RechercheRapide\?inputSearch=[A-Z]{2}[A-Z0-9]{9}\d)',url) and fetch is download:return TRANSPORT.read(url,fetch=fetch_quantalys_document)
         if re.fullmatch(r'https://live\.euronext\.com/en/product/etfs/[A-Z]{2}[A-Z0-9]{9}\d-[A-Z0-9]{4}',url) and fetch is download:return TRANSPORT.read(url,fetch=fetch_exchange_document)
         if url==AMUNDI_API and fetch is download:return fetch_amundi(isin),url
+        # Large French detail responses can exceed 25s. Bound total waits
+        # below the old 3 x 25s and keep the shared host cooldown on refusals.
+        if fetch is download and url == f'https://extraetf.com/fr/etf-profile/{isin}':
+            return TRANSPORT.read(url,fetch=download,return_source=True,timeout=35,max_attempts=2)
         if fetch is download and url.startswith('https://www.boursedirect.fr/'):
             # This broker intermittently leaves automated connections unanswered. A
             # source candidate must not consume three 25-second waits per instrument.

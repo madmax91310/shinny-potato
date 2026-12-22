@@ -6,14 +6,19 @@ if [[ -n "${VALIDATED_DATA_ORIGINAL_BASE:-}" && "$(git rev-parse HEAD^)" == "$VA
   exit 0
 fi
 case "${1:-}" in
-  actors|regulatory|holdings|non-bond|scpi|publication|insurance|indices) ;;
+  actors|lifestrategy|regulatory|holdings|non-bond|scpi|publication|insurance|indices) ;;
   *) echo 'Unknown producer revalidation contract' >&2; exit 2 ;;
 esac
-if [[ "$1" == actors || "$1" == scpi || "$1" == publication || "$1" == insurance || "$1" == indices ]]; then
+if [[ "$1" == lifestrategy || "$1" == actors || "$1" == scpi || "$1" == publication || "$1" == insurance || "$1" == indices ]]; then
   python3 scripts/observation_rebase_guard.py --kind "$1" --base "${VALIDATED_DATA_ORIGINAL_BASE:?Missing collection base}"
 fi
 npm ci --ignore-scripts
 case "$1" in
+  lifestrategy)
+    python3 -m unittest discover -s scripts -p 'test_lifestrategy*.py'
+    node scripts/test-lifestrategy.mjs
+    npm run audit:instrument-catalog
+    ;;
   actors)
     python3 -m unittest discover -s scripts -p 'test_presentation_actors.py'
     node scripts/test-presentations.mjs
@@ -79,6 +84,7 @@ npm run audit:data-catalog
 npm run audit:data-provenance
 if [[ "$1" == holdings ]]; then node scripts/test-dca-profiles.mjs; fi
 case "$1" in
+  lifestrategy) git diff --exit-code HEAD -- src/data/lifestrategy.json src/data/vanguard-equity-underliers.json src/data/dca-complete-holdings.json src/data/dca-holdings-status.json src/data/dca-security-classifications.json ;;
   actors) git diff --exit-code HEAD -- src/data/automated-presentation-actors.json ;;
   indices) git diff --exit-code HEAD -- src/data/automated-indices.json src/data/index-company-observations.json src/data/index-company-qualified.json ;;
   insurance) git diff --exit-code HEAD -- src/data/automated-insurance.json ;;

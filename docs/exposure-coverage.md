@@ -1,6 +1,6 @@
 # Couverture des expositions
 
-Contrôle automatique : 2026-12-21T17:29:10.651Z.
+Contrôle automatique : 2026-12-22T09:57:13.952Z.
 
 708 actifs distincts ; 639 avec au moins 99,5 % de pays et secteurs ; 64 hors classification ; 5 à compléter. Les alias d’un même ISIN sont comptés une fois.
 

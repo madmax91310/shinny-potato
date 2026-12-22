@@ -53,3 +53,5 @@ writeFileSync('dist/anniversary-clock.json',JSON.stringify({version:1,files,annu
 const { SHEETS } = await import('../src/data/index-factsheets.js')
 const { checkFactsheetLogos } = await import('./check-factsheet-logos.mjs')
 console.log(checkFactsheetLogos(SHEETS, 'dist'), 'logos de positions vérifiés dans le build')
+
+await import('./test-russell-logo-rotation.mjs')

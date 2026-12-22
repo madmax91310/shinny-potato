@@ -142,7 +142,15 @@ export function cycles(yaml,runs,now,activeSince=0,{count=4,complete=false,until
     const first=hits[0]
     const state=first?(Date.parse(first.created_at)<=limit?'ponctuel':'retard'):
       now<=limit?'en attente':!complete&&(!scheduled.length||Date.parse(scheduled[0].created_at)>t)?'inconnu':'absent'
+    // run_started_at can describe a later attempt. Neither it nor updated_at
+    // certifies a runner allocation or a Pages publication.
+    const created=Date.parse(first?.created_at)
+    const started=first?.run_attempt===1?Date.parse(first.run_started_at):NaN
+    const finished=first?.status==='completed'?Date.parse(first.updated_at):NaN
     return {slot:new Date(t).toISOString(),state,run:first?.id,attempt:first?.run_attempt,
+      createdAt:first?.created_at,triggerDelayMs:created>=t?created-t:null,
+      untilRunStartMs:started>=created?started-created:null,
+      runElapsedMs:finished>=started?finished-started:null,
       conclusion:first?.conclusion,updatedAt:first?.updated_at,extra:hits.slice(1).map(r=>r.id)}
   }).slice(0,count)
 }

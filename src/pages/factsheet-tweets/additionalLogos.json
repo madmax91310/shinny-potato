@@ -10,6 +10,7 @@
       "VISA A": "visa"
     },
     "sp500-equal-weight": {
+      "PALO ALTO NETWORKS INC": "palo-alto-networks",
       "PTC INC": "ptc",
       "IDEXX LABORATORIES INC": "idexx",
       "ACCENTURE PLC -A": "accenture",
@@ -17,6 +18,8 @@
       "APPLOVIN CORP-CLASS A": "applovin"
     },
     "russell-2000": {
+      "PROTAGONIST THERAPEUTICS INC": "protagonist",
+      "ALKERMES PLC": "alkermes",
       "BRIGHTSPRING HEALTH SERVICES": "brightspring",
       "GLAUKOS CORP": "glaukos",
       "KYMERA THERAPEUTICS INC": "kymera",
@@ -84,6 +87,24 @@
       "support": "light",
       "source": "https://www.idexx.com/static/favicon/idexxcom/apple-touch-icon.da9ef6b0be65.png",
       "sha256": "ae87d942aa885f1550aeb112cf3f0aac08d105f71b8e06574fc90773f10b10d1"
+    },
+    "alkermes": {
+      "file": "coulisses/alkermes.png",
+      "support": "light",
+      "source": "https://cdn.jsdelivr.net/npm/us-stock-logos@1.0.1/dist/png/ALKS.png",
+      "sha256": "352f25507b718e449932c1bd732639f5012b60711cb65668647e7fda89b4294a"
+    },
+    "protagonist": {
+      "file": "coulisses/protagonist.png",
+      "support": "light",
+      "source": "https://cdn.jsdelivr.net/npm/us-stock-logos@1.0.1/dist/png/PTGX.png",
+      "sha256": "42a54d817bf1dd594c76e1b13fadd86c9d4b7e63f8da802e0b9759f318bb781f"
+    },
+    "palo-alto-networks": {
+      "file": "official-logos/palo-alto-networks.svg",
+      "support": "light",
+      "source": "https://www.paloaltonetworks.com/etc/clientlibs/clean/imgs/pan-logo-dark.svg",
+      "sha256": "4fb8ebc838d79ca935ed00d2706d2b99c37d21efb2cf0698253f37f4ff12590f"
     },
     "kymera": {
       "file": "coulisses/kymera.png",

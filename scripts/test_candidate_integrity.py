@@ -9,6 +9,16 @@ import check_candidate_integrity as check
 
 
 class ColdRecovery(unittest.TestCase):
+    def test_delta_and_digest_are_never_full_recovery(self):
+        for lane in check.SCOPE:
+            files = dict.fromkeys(check.scope(lane), 'a'*64)
+            self.assertEqual(check.coverage(lane, files, 0, 0), ('octets conformes', []))
+            self.assertEqual(check.coverage(lane, files, 1, 0)[0], 'incomplète')
+            self.assertEqual(check.coverage(lane, files, 0, 1)[0], 'divergente')
+            name = next(iter(files))
+            del files[name]
+            self.assertEqual(check.coverage(lane, files, 0, 0), ('incomplète', [name]))
+
     def test_isolated_archive_only(self):
         oid = 'a'*40
         name = 'src/data/automated-economic.json'

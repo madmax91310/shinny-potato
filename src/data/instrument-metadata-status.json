@@ -25330,44 +25330,40 @@
     }
   },
   "IE00B3F81G20": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:37:30.998305+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
       "listings",
-      "pea"
-    ],
-    "pending": [
       "currencyHedge"
     ],
+    "pending": [
+      "pea"
+    ],
     "firstPendingAt": {
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
+      "pea": "2026-12-22T09:37:30.998305+00:00"
     },
     "errors": [
       {
-        "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
+        "sourceUrl": "https://www.quantalys.com/redirect_KA7T2Y723RBWF56ZUQIDT5IFZX2RBNB4RDQYM5TBGI5JSHR2PLQQ====/redirect_3DIRASBAAMVNMN6MLVOWRNVEYKSWYUAAAJBMYMGCRST2B7SCJGOA====/Fonds/53338",
+        "error": "No public exact-share fund reference found"
       },
       {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
+        "sourceUrl": "https://www.quantalys.com/redirect_KA7T2Y723RBWF56ZUQIDT5IFZX2RBNB4RDQYM5TBGI5JSHR2PLQQ====/redirect_3DIRASBAAMVNMN6MLVOWRNVEYKSWYUAAAJBMYMGCRST2B7SCJGOA====/Fonds/53338",
+        "error": "No explicit supported metadata fields"
       },
       {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -25382,8 +25378,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -25398,8 +25394,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -25412,26 +25408,10 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "observed",
-        "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
-        "sourceUrls": [
-          "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "https://www.ishares.com/uk/individual/en/products/251859/",
-          "https://www.quantalys.com/Fonds/53338",
-          "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
-          "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
-        ],
-        "cause": null,
-        "sourceErrors": []
-      },
-      "currencyHedge": {
         "status": "retained",
         "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-21",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -25443,28 +25423,40 @@
         "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
         "sourceErrors": [
           {
-            "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
+            "sourceUrl": "https://www.quantalys.com/redirect_KA7T2Y723RBWF56ZUQIDT5IFZX2RBNB4RDQYM5TBGI5JSHR2PLQQ====/redirect_3DIRASBAAMVNMN6MLVOWRNVEYKSWYUAAAJBMYMGCRST2B7SCJGOA====/Fonds/53338",
+            "error": "No public exact-share fund reference found"
           },
           {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
+            "sourceUrl": "https://www.quantalys.com/redirect_KA7T2Y723RBWF56ZUQIDT5IFZX2RBNB4RDQYM5TBGI5JSHR2PLQQ====/redirect_3DIRASBAAMVNMN6MLVOWRNVEYKSWYUAAAJBMYMGCRST2B7SCJGOA====/Fonds/53338",
+            "error": "No explicit supported metadata fields"
           },
           {
             "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+            "error": "HTTP Error 503: Service Unavailable"
           }
         ]
+      },
+      "currencyHedge": {
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-22",
+        "sourceUrls": [
+          "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+          "https://www.ishares.com/uk/individual/en/products/251859/",
+          "https://www.quantalys.com/Fonds/53338",
+          "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
+          "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-msci-em-sm-c-dl-d-IE00B3F81G20-EUNI-EUR-XETR/seance"
+        ],
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:37:30.998305+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://www.ishares.com/uk/individual/en/products/251859/",
@@ -25997,61 +25989,38 @@
     }
   },
   "JE00BN7KB557": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:44:36.584981+00:00",
     "observed": [
       "domicile",
       "currencyHedge",
-      "listings"
-    ],
-    "pending": [
+      "listings",
+      "pea",
       "distribution",
-      "replicationMethod",
-      "pea"
+      "replicationMethod"
     ],
-    "firstPendingAt": {
-      "distribution": "2026-12-20T17:35:24.641367+00:00",
-      "replicationMethod": "2026-12-20T17:35:24.641367+00:00",
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
-    "errors": [
-      {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      }
-    ],
+    "pending": [],
+    "firstPendingAt": {},
+    "errors": [],
     "fields": {
       "distribution": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
           "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
@@ -26062,56 +26031,38 @@
         "sourceErrors": []
       },
       "replicationMethod": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
           "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
           "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
@@ -26124,8 +26075,8 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
           "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
@@ -26138,42 +26089,29 @@
     }
   },
   "JE00B2QXZK10": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:39:38.451454+00:00",
     "observed": [
       "domicile",
       "currencyHedge",
-      "listings"
-    ],
-    "pending": [
+      "listings",
+      "pea",
       "distribution",
-      "replicationMethod",
-      "pea"
+      "replicationMethod"
     ],
-    "firstPendingAt": {
-      "distribution": "2026-12-20T17:35:24.641367+00:00",
-      "replicationMethod": "2026-12-20T17:35:24.641367+00:00",
-      "pea": "2026-12-12T18:43:43.441941+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "Metadata source cooldown after HTTP 503; no new field evidence"
       }
     ],
     "fields": {
       "distribution": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -26181,27 +26119,14 @@
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -26213,10 +26138,10 @@
         "sourceErrors": []
       },
       "replicationMethod": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -26224,27 +26149,14 @@
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -26252,27 +26164,14 @@
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/wisdomtree-commodity-securitie-JE00B2QXZK10-COCO-USD-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -26286,8 +26185,8 @@
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
           "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
@@ -29598,41 +29497,29 @@
     }
   },
   "IE00B27YCN58": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:39:38.451454+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-ii-plc-ishrs-msci-wrld-IE00B27YCN58-ISWD-GBX-XLON/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "Metadata source cooldown after HTTP 503; no new field evidence"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
@@ -29645,8 +29532,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
@@ -29659,8 +29546,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
@@ -29671,64 +29558,38 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-ii-plc-ishrs-msci-wrld-IE00B27YCN58-ISWD-GBX-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-ii-plc-ishrs-msci-wrld-IE00B27YCN58-ISWD-GBX-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-ii-plc-ishrs-msci-wrld-IE00B27YCN58-ISWD-GBX-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-ii-plc-ishrs-msci-wrld-IE00B27YCN58-ISWD-GBX-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
@@ -31830,41 +31691,29 @@
     }
   },
   "IE00BQN1K562": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:44:36.584981+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-eu-qu-fac-uci-IE00BQN1K562-IEQU-EUR-ETFP/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
@@ -31877,8 +31726,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
@@ -31891,8 +31740,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
@@ -31903,64 +31752,38 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
           "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-eu-qu-fac-uci-IE00BQN1K562-IEQU-EUR-ETFP/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-eu-qu-fac-uci-IE00BQN1K562-IEQU-EUR-ETFP/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
           "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-eu-qu-fac-uci-IE00BQN1K562-IEQU-EUR-ETFP/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/electronic-etf-etc-etn-and-open-end-funds-market/ishares-edg-msci-eu-qu-fac-uci-IE00BQN1K562-IEQU-EUR-ETFP/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
@@ -31973,37 +31796,24 @@
     }
   },
   "IE00BD1F4L37": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:44:36.584981+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
-    "errors": [
-      {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      }
-    ],
+    "pending": [],
+    "firstPendingAt": {},
+    "errors": [],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
@@ -32015,8 +31825,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
@@ -32028,8 +31838,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
@@ -32039,54 +31849,36 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:44:36.584981+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
@@ -32098,41 +31890,29 @@
     }
   },
   "IE00BD1F4M44": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:39:38.451454+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
@@ -32145,8 +31925,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
@@ -32159,8 +31939,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
@@ -32171,64 +31951,38 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
           "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
           "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/six-swiss-exchange/ish-edg-usa-val-usd-a-IE00BD1F4M44-IUVL-EUR-XETR-EUR-XSWX/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
@@ -32241,41 +31995,29 @@
     }
   },
   "IE00BD1F4N50": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:56:03.927962+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iv-plc-ishares-edge-ms-IE00BD1F4N50-IUMF-GBX-XLON/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
@@ -32288,8 +32030,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
@@ -32302,8 +32044,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
@@ -32314,64 +32056,38 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iv-plc-ishares-edge-ms-IE00BD1F4N50-IUMF-GBX-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iv-plc-ishares-edge-ms-IE00BD1F4N50-IUMF-GBX-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
           "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iv-plc-ishares-edge-ms-IE00BD1F4N50-IUMF-GBX-XLON/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/london-stock-exchange/ishares-iv-plc-ishares-edge-ms-IE00BD1F4N50-IUMF-GBX-XLON/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:56:03.927962+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00BD1F4N50",
@@ -32384,41 +32100,29 @@
     }
   },
   "IE00B2QWCY14": {
-    "checkedAt": "2026-12-21T21:28:49.452169+00:00",
+    "checkedAt": "2026-12-22T09:39:38.451454+00:00",
     "observed": [
       "distribution",
       "domicile",
       "replicationMethod",
-      "listings"
-    ],
-    "pending": [
+      "listings",
       "pea",
       "currencyHedge"
     ],
-    "firstPendingAt": {
-      "pea": "2026-12-12T18:43:43.441941+00:00",
-      "currencyHedge": "2026-12-20T17:35:24.641367+00:00"
-    },
+    "pending": [],
+    "firstPendingAt": {},
     "errors": [
       {
-        "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-      },
-      {
-        "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
-        "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-      },
-      {
         "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-s-p-sm-cap600-dld-IE00B2QWCY14-IUS3-EUR-XETR/seance",
-        "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
+        "error": "Metadata source cooldown after HTTP 503; no new field evidence"
       }
     ],
     "fields": {
       "distribution": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
@@ -32431,8 +32135,8 @@
       "domicile": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
@@ -32445,8 +32149,8 @@
       "replicationMethod": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
@@ -32457,64 +32161,38 @@
         "sourceErrors": []
       },
       "pea": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-08",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-s-p-sm-cap600-dld-IE00B2QWCY14-IUS3-EUR-XETR/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-s-p-sm-cap600-dld-IE00B2QWCY14-IUS3-EUR-XETR/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "currencyHedge": {
-        "status": "retained",
-        "category": "source-unavailable",
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-20",
+        "status": "observed",
+        "category": null,
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
           "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
           "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-s-p-sm-cap600-dld-IE00B2QWCY14-IUS3-EUR-XETR/seance"
         ],
-        "cause": "No exact field evidence extracted from the configured sources; an absent statement does not mean false.",
-        "sourceErrors": [
-          {
-            "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
-            "error": "Metadata source cooldown after HTTP 403; no new field evidence"
-          },
-          {
-            "sourceUrl": "https://www.boursedirect.fr/fr/marche/xetra/ishsiii-s-p-sm-cap600-dld-IE00B2QWCY14-IUS3-EUR-XETR/seance",
-            "error": "Metadata source cooldown after repeated transport timeouts or failures; no new field evidence"
-          }
-        ]
+        "cause": null,
+        "sourceErrors": []
       },
       "listings": {
         "status": "observed",
         "category": null,
-        "lastAttemptAt": "2026-12-21T21:28:49.452169+00:00",
-        "lastSuccessAt": "2026-12-21",
+        "lastAttemptAt": "2026-12-22T09:39:38.451454+00:00",
+        "lastSuccessAt": "2026-12-22",
         "sourceUrls": [
           "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
           "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",

@@ -688,6 +688,18 @@ else:
     def test_publication_inflation_receipt_is_independent(self):
         self.assert_inflation_receipt_independent('publication')
 
+    def test_lifestrategy_revalidates_independent_actor_write(self):
+        path = 'src/data/automated-presentation-actors.json'
+        self.f.advance_remote(path)
+        result = self.publish('lifestrategy', f'test "$(cat {path})" = "concurrent update"')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.f.git(self.f.remote, 'show', 'master:'+path), 'concurrent update')
+        self.assertEqual(self.f.git(self.f.remote, 'show', 'master:validated.json'), 'validated update')
+
+    def test_lifestrategy_rejects_changed_validation_or_failed_build(self):
+        self.assert_refused('src/data/automated-scpi.json', 'lifestrategy', validation='false')
+        self.assert_refused('scripts/collect_scpi.py', 'lifestrategy')
+
     def test_actor_inflation_receipt_is_independent(self):
         self.assert_inflation_receipt_independent('actors')
 

@@ -33,10 +33,14 @@ def months(start, end):
 
 
 def yahoo_chart(body, config, interval):
-    chart = body['chart']
-    if chart.get('error') or len(chart['result']) != 1:
+    chart = body.get('chart') if isinstance(body, dict) else None
+    results = chart.get('result') if isinstance(chart, dict) else None
+    if not isinstance(results, list) or len(results) != 1 or chart.get('error') or not isinstance(results[0], dict):
         reject('Yahoo failed or ambiguous response')
-    data = chart['result'][0]; meta = data['meta']
+    data = results[0]
+    meta = data.get('meta')
+    if not isinstance(meta, dict) or not all(meta.get(k) for k in ('symbol','currency','dataGranularity','exchangeTimezoneName')):
+        reject('Missing Yahoo listing metadata')
     if meta['symbol'] != config['symbol'] or meta['currency'] != config['currency'] or meta['dataGranularity'] != interval:
         reject('Wrong Yahoo identity/currency/interval')
     if config.get('yahooInstrumentType') and meta.get('instrumentType') != config['yahooInstrumentType']:
@@ -47,8 +51,21 @@ def yahoo_chart(body, config, interval):
     if config.get('consumerScope') == 'equity' and meta.get('instrumentType') != 'EQUITY':
         reject('Expected an equity, not an index, fund or derivative')
     tz = ZoneInfo(zone)
-    stamps = data['timestamp']; closes = data['indicators']['quote'][0]['close']
-    adjusted = data['indicators'].get('adjclose', [{}])[0].get('adjclose', [])
+    stamps = data.get('timestamp')
+    if not isinstance(stamps, list) or not stamps or any(type(t) is not int or not 0 < t < 10**11 for t in stamps):
+        reject(f"Missing or invalid Yahoo timestamp in seconds ({config['symbol']}, {interval}, {zone})")
+    indicators = data.get('indicators')
+    def column(key):
+        series = indicators.get(key) if isinstance(indicators, dict) else None
+        if key == 'adjclose' and series is None:
+            return []
+        field = 'close' if key == 'quote' else 'adjclose'
+        if not isinstance(series, list) or len(series) != 1 or not isinstance(series[0], dict) or not isinstance(series[0].get(field), list):
+            reject('Missing or ambiguous Yahoo ' + field)
+        return series[0][field]
+    closes, adjusted = column('quote'), column('adjclose')
+    if adjusted and len(adjusted) != len(stamps):
+        reject('Adjusted prices missing; raw close is not a substitute')
     if not stamps or stamps != sorted(set(stamps)) or len(stamps) != len(closes):
         reject('Missing/duplicate Yahoo observations')
     if config['field'] == 'adjclose' and interval == '1d' and len(adjusted) != len(stamps):

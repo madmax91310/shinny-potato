@@ -165,6 +165,16 @@ def plan_recovery(state, registry, now, active_runs):
         if not reason:
             entry.update(status='idle', nextAttemptAt=None)
             continue
+        # A metadata dispatch repeats the entire catalogue. One fresh collection
+        # per rolling day suffices. A new run id must not restart that budget.
+        if workflow == 'update-instrument-metadata.yml':
+            if reason == 'silent-collector' and row.get('dataFailures') and not list(transient_failures(row)):
+                entry.update(status='review-required', nextAttemptAt=None)
+                continue
+            if attempts:
+                eligible = stamp(attempts[-1]['at']) + dt.timedelta(seconds=WINDOW)
+                entry.update(status='budget-exhausted', nextAttemptAt=eligible.isoformat())
+                continue
         if len(attempts) >= len(DELAYS):
             eligible = stamp(attempts[0]['at']) + dt.timedelta(seconds=WINDOW)
             entry.update(status='budget-exhausted', nextAttemptAt=eligible.isoformat())
