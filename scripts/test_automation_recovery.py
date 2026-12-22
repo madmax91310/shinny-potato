@@ -13,6 +13,19 @@ REGISTRY = {'update-test.yml': {'maxAgeHours': 48}}
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_metadata_dispatch_does_not_restart_the_budget(self):
+        key = 'update-instrument-metadata.yml'
+        row = self.state()['workflows']['update-test.yml']
+        state = {'workflows':{key:row}}
+        reg = {key:{'maxAgeHours':48}}
+        ledger, plans = plan_recovery(state,reg,NOW,{})
+        self.assertEqual(plans,[key])
+        state['recovery'] = ledger
+        row['runId'] += 1
+        self.assertEqual(plan_recovery(state,reg,NOW+dt.timedelta(hours=6),{})[1],[])
+        row['dataFailures'] = {'pea':{'cause':'qualification mismatch'}}
+        self.assertEqual(plan_recovery(state,reg,NOW+dt.timedelta(days=3),{})[1],[])
+
     def state(self, **updates):
         row = {'completedAt': (NOW-dt.timedelta(hours=1)).isoformat(), 'runId': 7,
                'dataFailures': {'fx:TWD': {'cause': 'The read operation timed out'}},

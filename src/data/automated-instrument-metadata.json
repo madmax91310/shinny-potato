@@ -17140,21 +17140,21 @@
   "IE00B3F81G20": {
     "distribution": {
       "value": "Distributing",
-      "checkedAt": "2026-12-21",
-      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04aa6238ff294f305b08aefce0e9a24931faaac416373cb8a66948675f9dc6a3"
+      "checkedAt": "2026-12-22",
+      "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
+      "sha256": "9377c30c1215fbbbf278a7f81ba8cb57a9ed412adaf3d1d9f1209de410a5a076"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
-      "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04aa6238ff294f305b08aefce0e9a24931faaac416373cb8a66948675f9dc6a3"
+      "checkedAt": "2026-12-22",
+      "sourceUrl": "https://www.ishares.com/uk/individual/en/products/251859/",
+      "sha256": "9377c30c1215fbbbf278a7f81ba8cb57a9ed412adaf3d1d9f1209de410a5a076"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04aa6238ff294f305b08aefce0e9a24931faaac416373cb8a66948675f9dc6a3"
+      "sha256": "f2bb845229128fbac425e54dfa1434eeb5cf4bbac835da6ad3b546377a507055"
     },
     "listings": {
       "value": [
@@ -17167,7 +17167,7 @@
           "referenceDate": "2026-12-03",
           "excerpt": "IE00B3F81G20 | Xetra | EUNI | EUR | EUNI.DE | 2026-12-03",
           "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-22",
           "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XETR-EUNI-EUR"
         },
@@ -17177,10 +17177,11 @@
           "exchange": "London Stock Exchange",
           "currency": "USD",
           "symbol": "IEMS.L",
-          "excerpt": "IE00B3F81G20 | London Stock Exchange | IEMS | USD | IEMS.L",
-          "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-15",
-          "sha256": "fc1795ece6b90bbdccf674a60adfae9f01aeb2bdb3c8c90440c68e7cca04c49a",
+          "referenceDate": "2026-12-03",
+          "excerpt": "IE00B3F81G20 | London Stock Exchange | IEMS | USD | IEMS.L | 2026-12-03",
+          "sourceUrl": "https://www.ishares.com/gls-download/literature/fact-sheet/iems-ishares-msci-em-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
+          "checkedAt": "2026-12-22",
+          "sha256": "99d74d484bae032dce4c81715b77ef614836c1c693c761c172f2187fe1752e4a",
           "evidenceId": "IE00B3F81G20-XLON-IEMS-USD"
         },
         {
@@ -17191,20 +17192,20 @@
           "symbol": "IEMS.S",
           "excerpt": "IE00B3F81G20 | SIX Swiss Exchange | IEMS | USD | IEMS.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "04aa6238ff294f305b08aefce0e9a24931faaac416373cb8a66948675f9dc6a3",
+          "checkedAt": "2026-12-22",
+          "sha256": "f2bb845229128fbac425e54dfa1434eeb5cf4bbac835da6ad3b546377a507055",
           "evidenceId": "IE00B3F81G20-XSWX-IEMS-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251859&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "04aa6238ff294f305b08aefce0e9a24931faaac416373cb8a66948675f9dc6a3"
+      "sha256": "f2bb845229128fbac425e54dfa1434eeb5cf4bbac835da6ad3b546377a507055"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B3F81G20",
-      "sha256": "4afd279330c5b62c8905c194b02b12d2728032c79bd3d2391dd54c873b763d89"
+      "sha256": "c8ecdb8f0b4b1cf0085d5205fc392805590f45773447623d0ee2677e7c6b40ad"
     },
     "pea": {
       "value": false,
@@ -17526,13 +17527,13 @@
   "JE00BN7KB557": {
     "domicile": {
       "value": "Jersey",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
       "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
       "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89"
     },
@@ -17546,7 +17547,7 @@
           "symbol": "COFF.MI",
           "excerpt": "JE00BN7KB557 | Borsa Italiana EUR COFF COFF IM COFF.MI BR560Y5 JE00BN7KB557 A3G8J3 13/04/2007",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
           "evidenceId": "JE00BN7KB557-ETFP-COFF-EUR"
         },
@@ -17558,7 +17559,7 @@
           "symbol": "OD7B.DE",
           "excerpt": "JE00BN7KB557 | Xetra EUR OD7B OD7B GY OD7B.DE BR560X4 JE00BN7KB557 A3G8J3 03/11/2006",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
           "evidenceId": "JE00BN7KB557-XETR-OD7B-EUR"
         },
@@ -17570,44 +17571,44 @@
           "symbol": "COFF.L",
           "excerpt": "JE00BN7KB557 | LSE USD COFF COFF LN COFF.L BN7KB55 JE00BN7KB557 A3G8J3 27/09/2006",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
           "evidenceId": "JE00BN7KB557-XLON-COFF-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557/",
       "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89"
     },
     "distribution": {
       "value": "Capitalisation",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-      "sha256": "f19445778f6e418d7c499d4c5b8210a68020ecb195cf5087c2e44e80ec5c3864"
+      "sha256": "adb4e573d931df2ff6f4fef8d530c57e4628bf94120e739b78dc8c86c2200cac"
     },
     "replicationMethod": {
       "value": "Synthétique",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00BN7KB557",
-      "sha256": "f19445778f6e418d7c499d4c5b8210a68020ecb195cf5087c2e44e80ec5c3864"
+      "sha256": "adb4e573d931df2ff6f4fef8d530c57e4628bf94120e739b78dc8c86c2200cac"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00BN7KB557",
-      "sha256": "791e9c4119b93feeed2094b843d038d27b47cc1847c7bc5b68b7b43558f14f01"
+      "sha256": "56e49a26a815f78000380c267f6dbd10c18826722961cc055043e05856054eff"
     }
   },
   "JE00B2QXZK10": {
     "domicile": {
       "value": "Jersey",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
       "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
       "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78"
     },
@@ -17621,7 +17622,7 @@
           "symbol": "COCO.MI",
           "excerpt": "JE00B2QXZK10 | Borsa Italiana EUR COCO COCO IM COCO.MI B60NG80 JE00B2QXZK10 A1ELLY 01/04/2012",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78",
           "evidenceId": "JE00B2QXZK10-ETFP-COCO-EUR"
         },
@@ -17633,32 +17634,32 @@
           "symbol": "COCO.L",
           "excerpt": "JE00B2QXZK10 | LSE USD COCO COCO LN COCO.L B2QXZK1 JE00B2QXZK10 A1ELLY 12/11/2009",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78",
           "evidenceId": "JE00B2QXZK10-XLON-COCO-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10/",
       "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78"
     },
     "distribution": {
       "value": "Capitalisation",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-      "sha256": "1f772fe345006da808e08cff1af2b6c53558964c5dc1fc58ec09b3d32f4b6443"
+      "sha256": "15f88ef6a5ba463c0c15f3b4beeebfbce1c4defcaf8d01f9af1741ca978ea8bf"
     },
     "replicationMethod": {
       "value": "Synthétique",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=JE00B2QXZK10",
-      "sha256": "1f772fe345006da808e08cff1af2b6c53558964c5dc1fc58ec09b3d32f4b6443"
+      "sha256": "15f88ef6a5ba463c0c15f3b4beeebfbce1c4defcaf8d01f9af1741ca978ea8bf"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/JE00B2QXZK10",
-      "sha256": "22e57f7e5385797567856b46e36b21c294c3ef51b3944e18a3166c4a51220b6e"
+      "sha256": "f39f60730d7c47fdc92d8a4a5e52542634df6928d037c252083be7ff2791d70d"
     }
   },
   "JE00BN7KB664": {
@@ -19758,21 +19759,21 @@
   "IE00B27YCN58": {
     "distribution": {
       "value": "Distributing",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a"
+      "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a"
+      "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a"
+      "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e"
     },
     "listings": {
       "value": [
@@ -19784,8 +19785,8 @@
           "symbol": "IUSD.DE",
           "excerpt": "IE00B27YCN58 | Xetra | IUSD | EUR | IUSD.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a",
+          "checkedAt": "2026-12-22",
+          "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e",
           "evidenceId": "IE00B27YCN58-XETR-IUSD-EUR"
         },
         {
@@ -19796,8 +19797,8 @@
           "symbol": "ISDW.L",
           "excerpt": "IE00B27YCN58 | London Stock Exchange | ISDW | USD | ISDW.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a",
+          "checkedAt": "2026-12-22",
+          "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e",
           "evidenceId": "IE00B27YCN58-XLON-ISDW-USD"
         },
         {
@@ -19808,8 +19809,8 @@
           "symbol": "ISWD.L",
           "excerpt": "IE00B27YCN58 | London Stock Exchange | ISWD | GBP | ISWD.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a",
+          "checkedAt": "2026-12-22",
+          "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e",
           "evidenceId": "IE00B27YCN58-XLON-ISWD-GBP"
         },
         {
@@ -19820,26 +19821,26 @@
           "symbol": "ISWD.S",
           "excerpt": "IE00B27YCN58 | SIX Swiss Exchange | ISWD | USD | ISWD.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a",
+          "checkedAt": "2026-12-22",
+          "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e",
           "evidenceId": "IE00B27YCN58-XSWX-ISWD-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251394&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "a0cee4af2b038b3d852d51016b2931905549abd8bc793a324ebaa7062bdd261a"
+      "sha256": "0389a37606648a45bb19b552781172c6a0a39677bb55b050dd49b41dbfe3c39e"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B27YCN58",
-      "sha256": "60391b2702fd7983dc17ca0e4a28f54039476a8dc7b84b0957c7bc87514b5415"
+      "sha256": "8dab7c5eeb61dec62dc0a3e918318dd321ce250c5f8e7a5145fe2f57cb14cca3"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B27YCN58",
-      "sha256": "707b729f3aaf3ccbb50b08c0cc5a7b042868be4f298ff8f4d5d5ac05cf5320c0"
+      "sha256": "945f27c42c80a8e03d795313e2b2f305dec613bd5e3e55ac63cabd6d09836cd3"
     }
   },
   "DE000A0F5UJ7": {
@@ -20673,21 +20674,21 @@
   "IE00BQN1K562": {
     "distribution": {
       "value": "Accumulating",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b"
+      "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b"
+      "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b"
+      "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1"
     },
     "listings": {
       "value": [
@@ -20699,8 +20700,8 @@
           "symbol": "IEQU.MI",
           "excerpt": "IE00BQN1K562 | Borsa Italiana | IEQU | EUR | IEQU.MI",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b",
+          "checkedAt": "2026-12-22",
+          "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1",
           "evidenceId": "IE00BQN1K562-ETFP-IEQU-EUR"
         },
         {
@@ -20711,8 +20712,8 @@
           "symbol": "CEMQ.DE",
           "excerpt": "IE00BQN1K562 | Deutsche Boerse Xetra | CEMQ | EUR | CEMQ.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b",
+          "checkedAt": "2026-12-22",
+          "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1",
           "evidenceId": "IE00BQN1K562-XETR-CEMQ-EUR"
         },
         {
@@ -20723,8 +20724,8 @@
           "symbol": "IEFQ.L",
           "excerpt": "IE00BQN1K562 | London Stock Exchange | IEFQ | GBP | IEFQ.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b",
+          "checkedAt": "2026-12-22",
+          "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1",
           "evidenceId": "IE00BQN1K562-XLON-IEFQ-GBP"
         },
         {
@@ -20734,8 +20735,8 @@
           "currency": "MXN",
           "excerpt": "IE00BQN1K562 | Bolsa Mexicana De Valores | CEMQ | MXN | ",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b",
+          "checkedAt": "2026-12-22",
+          "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1",
           "evidenceId": "IE00BQN1K562-XMEX-CEMQ-MXN"
         },
         {
@@ -20746,46 +20747,46 @@
           "symbol": "IEQU.S",
           "excerpt": "IE00BQN1K562 | SIX Swiss Exchange | IEQU | EUR | IEQU.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b",
+          "checkedAt": "2026-12-22",
+          "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1",
           "evidenceId": "IE00BQN1K562-XSWX-IEQU-EUR"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=272024&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b01d9727531a4a3b8ff2f84f2e67e6d32f4e6ad39db2e5bfda4d7d4c425333b"
+      "sha256": "f99e7c2851051a66ffb6a5f399fbb9604fb68da07a90e73a49284fef765e54c1"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BQN1K562",
-      "sha256": "c097621567311f366fdf50086a3cf850c0aad44b991d1e45c2923477a6bf2e9a"
+      "sha256": "9b8974b59e49033c31c77841abf8142941ced9140a324c4ef59cb0c1d2d0c775"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BQN1K562",
-      "sha256": "1ee8ae6d20502a3d3950ef5ea10a7894e9033de6eb719c2f907968d9959f524b"
+      "sha256": "012408da1aee51c707dde25504deab72187693e35df5dde3428d63d45e8c6786"
     }
   },
   "IE00BD1F4L37": {
     "distribution": {
       "value": "Accumulating",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d"
+      "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d"
+      "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d"
+      "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f"
     },
     "listings": {
       "value": [
@@ -20797,8 +20798,8 @@
           "symbol": "QDVB.DE",
           "excerpt": "IE00BD1F4L37 | Xetra | QDVB | EUR | QDVB.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d",
+          "checkedAt": "2026-12-22",
+          "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f",
           "evidenceId": "IE00BD1F4L37-XETR-QDVB-EUR"
         },
         {
@@ -20809,8 +20810,8 @@
           "symbol": "IUQA.L",
           "excerpt": "IE00BD1F4L37 | London Stock Exchange | IUQA | USD | IUQA.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d",
+          "checkedAt": "2026-12-22",
+          "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f",
           "evidenceId": "IE00BD1F4L37-XLON-IUQA-USD"
         },
         {
@@ -20821,8 +20822,8 @@
           "symbol": "IUQF.L",
           "excerpt": "IE00BD1F4L37 | London Stock Exchange | IUQF | GBP | IUQF.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d",
+          "checkedAt": "2026-12-22",
+          "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f",
           "evidenceId": "IE00BD1F4L37-XLON-IUQF-GBP"
         },
         {
@@ -20832,8 +20833,8 @@
           "currency": "MXN",
           "excerpt": "IE00BD1F4L37 | Bolsa Mexicana De Valores | IUQA | MXN | ",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d",
+          "checkedAt": "2026-12-22",
+          "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f",
           "evidenceId": "IE00BD1F4L37-XMEX-IUQA-MXN"
         },
         {
@@ -20844,46 +20845,46 @@
           "symbol": "IUQA.S",
           "excerpt": "IE00BD1F4L37 | SIX Swiss Exchange | IUQA | USD | IUQA.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d",
+          "checkedAt": "2026-12-22",
+          "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f",
           "evidenceId": "IE00BD1F4L37-XSWX-IUQA-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285209&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "413f0b50807192b19e382c4c6d7d7c8db13915b009fea31d6e9f157fb1ebe25d"
+      "sha256": "21822901e9b977ab017def976539c429323af96103407186408b317b78c0f64f"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4L37",
-      "sha256": "d02b8516eb82b6dffdfe005fe329abe2f88c0e144c5586117119bbeea5b6931f"
+      "sha256": "e803e9ccbdf7ea69ad42fae4d6666c38a9e768fde1e11ec1bf4b3663ce1c5303"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4L37",
-      "sha256": "9791cf331ca92b4713b13678b7d810be90115e5e10c3c78ae3269d11504e02f0"
+      "sha256": "a9c7749a29f538e5e1ce63d666ac8368bcf4867a710e35b67b4fe2ac8d3d979d"
     }
   },
   "IE00BD1F4M44": {
     "distribution": {
       "value": "Accumulating",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf"
+      "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf"
+      "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf"
+      "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa"
     },
     "listings": {
       "value": [
@@ -20895,8 +20896,8 @@
           "symbol": "QDVI.DE",
           "excerpt": "IE00BD1F4M44 | Xetra | QDVI | EUR | QDVI.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf",
+          "checkedAt": "2026-12-22",
+          "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa",
           "evidenceId": "IE00BD1F4M44-XETR-QDVI-EUR"
         },
         {
@@ -20907,8 +20908,8 @@
           "symbol": "IUVF.L",
           "excerpt": "IE00BD1F4M44 | London Stock Exchange | IUVF | GBP | IUVF.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf",
+          "checkedAt": "2026-12-22",
+          "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa",
           "evidenceId": "IE00BD1F4M44-XLON-IUVF-GBP"
         },
         {
@@ -20919,8 +20920,8 @@
           "symbol": "IUVL.L",
           "excerpt": "IE00BD1F4M44 | London Stock Exchange | IUVL | USD | IUVL.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf",
+          "checkedAt": "2026-12-22",
+          "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa",
           "evidenceId": "IE00BD1F4M44-XLON-IUVL-USD"
         },
         {
@@ -20930,8 +20931,8 @@
           "currency": "MXN",
           "excerpt": "IE00BD1F4M44 | Bolsa Mexicana De Valores | IUVL | MXN | ",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf",
+          "checkedAt": "2026-12-22",
+          "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa",
           "evidenceId": "IE00BD1F4M44-XMEX-IUVL-MXN"
         },
         {
@@ -20942,46 +20943,46 @@
           "symbol": "IUVL.S",
           "excerpt": "IE00BD1F4M44 | SIX Swiss Exchange | IUVL | USD | IUVL.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf",
+          "checkedAt": "2026-12-22",
+          "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa",
           "evidenceId": "IE00BD1F4M44-XSWX-IUVL-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285207&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "498111179796b041cd4def06b8db71d26191ee1817b1b5983d950ec2b59d18cf"
+      "sha256": "e3f19d16b18cef6b6de447a9146ee5aa0374da481e507993a7e6a0834c3a65aa"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4M44",
-      "sha256": "76146d3575acccf7452c2908b050a2664225480b80f020f5661a57440f417037"
+      "sha256": "7ddf7f53575a54190ad6f451d0dd30eea833166166213c909e655dc31a97e5a2"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00BD1F4M44",
-      "sha256": "bd59263dad6e0f5713ea6fb1a8a5daf52ca1aa942c6b85c2e33a53083e0ee757"
+      "sha256": "813ef29e1e7330140ea9d6f8936d358ed981c813638360db250e6dba6b2bc05f"
     }
   },
   "IE00BD1F4N50": {
     "distribution": {
       "value": "Accumulating",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362"
+      "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362"
+      "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362"
+      "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b"
     },
     "listings": {
       "value": [
@@ -20993,8 +20994,8 @@
           "symbol": "QDVA.DE",
           "excerpt": "IE00BD1F4N50 | Xetra | QDVA | EUR | QDVA.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362",
+          "checkedAt": "2026-12-22",
+          "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b",
           "evidenceId": "IE00BD1F4N50-XETR-QDVA-EUR"
         },
         {
@@ -21005,8 +21006,8 @@
           "symbol": "IUMF.L",
           "excerpt": "IE00BD1F4N50 | London Stock Exchange | IUMF | GBP | IUMF.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362",
+          "checkedAt": "2026-12-22",
+          "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b",
           "evidenceId": "IE00BD1F4N50-XLON-IUMF-GBP"
         },
         {
@@ -21017,8 +21018,8 @@
           "symbol": "IUMO.L",
           "excerpt": "IE00BD1F4N50 | London Stock Exchange | IUMO | USD | IUMO.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362",
+          "checkedAt": "2026-12-22",
+          "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b",
           "evidenceId": "IE00BD1F4N50-XLON-IUMO-USD"
         },
         {
@@ -21028,8 +21029,8 @@
           "currency": "MXN",
           "excerpt": "IE00BD1F4N50 | Bolsa Mexicana De Valores | IUMO | MXN | ",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362",
+          "checkedAt": "2026-12-22",
+          "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b",
           "evidenceId": "IE00BD1F4N50-XMEX-IUMO-MXN"
         },
         {
@@ -21040,20 +21041,20 @@
           "symbol": "IUMO.S",
           "excerpt": "IE00BD1F4N50 | SIX Swiss Exchange | IUMO | USD | IUMO.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362",
+          "checkedAt": "2026-12-22",
+          "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b",
           "evidenceId": "IE00BD1F4N50-XSWX-IUMO-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=285208&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "890df627f7dff2614d1afee092f1a476303fa789fa29cdd6c329085ef0347362"
+      "sha256": "a364f903d8cfad9509cf08d8f5ef069fd8128b6c294530b548246a0b4045b15b"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00BD1F4N50",
-      "sha256": "c413c4bd326228f1d9f0f05da95b1921dacaa11a48a071177afaf811016abbd0"
+      "sha256": "3c836857dc9b7438339faf50c676d47a69d1cbb9cae4ec854f292dd00132b39a"
     },
     "pea": {
       "value": false,
@@ -21065,21 +21066,21 @@
   "IE00B2QWCY14": {
     "distribution": {
       "value": "Distributing",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38"
+      "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba"
     },
     "domicile": {
       "value": "Ireland",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38"
+      "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba"
     },
     "replicationMethod": {
       "value": "Physical",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38"
+      "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba"
     },
     "listings": {
       "value": [
@@ -21091,8 +21092,8 @@
           "symbol": "IUS3.DE",
           "excerpt": "IE00B2QWCY14 | Deutsche Boerse Xetra | IUS3 | EUR | IUS3.DE",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38",
+          "checkedAt": "2026-12-22",
+          "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba",
           "evidenceId": "IE00B2QWCY14-XETR-IUS3-EUR"
         },
         {
@@ -21103,8 +21104,8 @@
           "symbol": "IDP6.L",
           "excerpt": "IE00B2QWCY14 | London Stock Exchange | IDP6 | USD | IDP6.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38",
+          "checkedAt": "2026-12-22",
+          "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba",
           "evidenceId": "IE00B2QWCY14-XLON-IDP6-USD"
         },
         {
@@ -21115,8 +21116,8 @@
           "symbol": "ISP6.L",
           "excerpt": "IE00B2QWCY14 | London Stock Exchange | ISP6 | GBP | ISP6.L",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38",
+          "checkedAt": "2026-12-22",
+          "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba",
           "evidenceId": "IE00B2QWCY14-XLON-ISP6-GBP"
         },
         {
@@ -21127,8 +21128,8 @@
           "symbol": "IDP6N.MX",
           "excerpt": "IE00B2QWCY14 | Bolsa Mexicana De Valores | IDP6 | MXN | IDP6N.MX",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38",
+          "checkedAt": "2026-12-22",
+          "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba",
           "evidenceId": "IE00B2QWCY14-XMEX-IDP6-MXN"
         },
         {
@@ -21139,26 +21140,26 @@
           "symbol": "IDP6.S",
           "excerpt": "IE00B2QWCY14 | SIX Swiss Exchange | IDP6 | USD | IDP6.S",
           "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-          "checkedAt": "2026-12-21",
-          "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38",
+          "checkedAt": "2026-12-22",
+          "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba",
           "evidenceId": "IE00B2QWCY14-XSWX-IDP6-USD"
         }
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Clistings&locale=en_GB&portfolioId=251920&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "sha256": "3b7997ebf98e23bb9ee058b46c9c0628705da927988b921059bc755f4d80dc38"
+      "sha256": "3e34c6147c730301ad62a530376808b62f4846f9c4452250b02be34ed8bc21ba"
     },
     "currencyHedge": {
       "value": false,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://www.justetf.com/fr/etf-profile.html?isin=IE00B2QWCY14",
-      "sha256": "b63576e09cd21e532038f0c9e44b642cc63385369040ce7106b9199f5752f19a"
+      "sha256": "3b3cef99ef4d26ac8d1bb5d4635291a4f5c07812c843fff0410b30bfb2d94942"
     },
     "pea": {
       "value": false,
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-22",
       "sourceUrl": "https://extraetf.com/fr/etf-profile/IE00B2QWCY14",
-      "sha256": "84ad67d281e08b34b48961cacd956f68443ee30dcfe7fe2af74ba93124ae7051"
+      "sha256": "2ededea31967206df473f884dfe70964dbf535ce669e3be0396fb7461e0849ac"
     }
   },
   "IE00BYX2JD69": {

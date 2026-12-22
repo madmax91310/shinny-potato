@@ -1,4 +1,4 @@
-# Automatisation des données — état du 2026-12-17
+# Automatisation des données — état du 2026-12-22
 
 Inventaire courant par champ et motif : [détail des lacunes](automation-gaps.md), avec [version JSON](automation-gaps.json).
 
@@ -11,8 +11,8 @@ Rapport fondé sur les collecteurs configurés et les données actives, pas sur 
 | Historiques mensuels des simulateurs | 781/781 séries ; 452 collecteurs communs + Bitcoin et or | Marchés : 2, 4, 8 et 16 du mois ; Bitcoin : 2, 4 et 8 ; or : tentatives du 3 au 10 |
 | Parts ETF mensuelles raccordées | 312 parts exactes ; investissement et performance revenus réinvestis, anniversaire hors distributions | Même collecte mensuelle et reprise quotidienne des échecs |
 | ETF/ETC/ETP | 282/285 instruments, au moins un champ | Quotidienne |
-| Actions individuelles (secteur et pays) | 411/411 actions ; secteur GICS et pays de risque issus des compositions complètes iShares ; données du 2026-12-03 au 2026-12-15 | Quotidienne ; une action sortie des fonds sources garde sa dernière classification datée |
-| Comparatif ETF | 278/278 parts raccordées dans 156 blocs ; 260 calendriers actifs, 20 absences qualifiées | Quotidienne ; ajout de part contrôlé en CI |
+| Actions individuelles (secteur et pays) | 411/411 actions ; secteur GICS et pays de risque issus des compositions complètes iShares ; données du 2026-12-03 au 2026-12-18 | Quotidienne ; une action sortie des fonds sources garde sa dernière classification datée |
+| Contrôle des rendements ETF | 278/278 parts raccordées dans 156 blocs ; 260 calendriers actifs, 20 absences qualifiées | Quotidienne ; ajout de part contrôlé en CI |
 | Compositions d’indices | 52 indices | 3 et 16 du mois |
 | Rendements annuels d’indices | 58 indices | 3 et 16 du mois |
 | Pouvoir d’achat | Prix généraux, alimentation, énergie, IRL et SMIC INSEE ; périodes et qualité publiées | Vérification quotidienne |

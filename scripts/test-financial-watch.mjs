@@ -90,3 +90,16 @@ assert.equal(score([]).status,'non observé')
 assert.equal(score(null).status,'historique inaccessible')
 assert.equal(score(rollingCycles('x',daily,[],now,false)).unknown,30)
 assert.equal(score(rollingCycles('x',daily,[],now,true)).missing,30)
+
+// The morning warning must disappear on a late creation, not on a dispatch.
+const lateRun = {...run(85,'2026-12-21T17:08'),run_attempt:1,status:'completed',
+  run_started_at:'2026-12-21T17:15:00Z',updated_at:'2026-12-21T17:25:00Z'}
+const manualRun=run(84,'2026-12-21T08:00','workflow_dispatch')
+const evening=at('2026-12-21T20:00')
+assert.equal(cycles(daily,[manualRun],evening,0,{complete:true})[0].state,'absent')
+const lateSlot=cycles(daily,[manualRun,lateRun],evening)[0]
+assert.equal(lateSlot.state,'retard')
+assert.equal(lateSlot.triggerDelayMs,568*60000)
+assert.equal(lateSlot.untilRunStartMs,7*60000)
+assert.equal(lateSlot.runElapsedMs,10*60000)
+assert.equal(cycles(daily,[{...lateRun,run_attempt:2}],evening)[0].untilRunStartMs,null)
