@@ -6,7 +6,7 @@
         {
           "id": "FR0000120271",
           "name": "TOTALENERGIES SE PARIS",
-          "weightPct": 8.685183,
+          "weightPct": 8.769395,
           "securities": [
             "FR0000120271"
           ]
@@ -14,7 +14,7 @@
         {
           "id": "FR0000121972",
           "name": "SCHNEIDER ELECT SE",
-          "weightPct": 7.376422,
+          "weightPct": 7.338278,
           "securities": [
             "FR0000121972"
           ]
@@ -22,7 +22,7 @@
         {
           "id": "NL0000235190",
           "name": "AIRBUS SE PARIS",
-          "weightPct": 6.547399,
+          "weightPct": 6.746791,
           "securities": [
             "NL0000235190"
           ]
@@ -30,7 +30,7 @@
         {
           "id": "FR0000120073",
           "name": "Air Liquide",
-          "weightPct": 6.421844,
+          "weightPct": 6.372115,
           "securities": [
             "FR0000120073"
           ]
@@ -38,7 +38,7 @@
         {
           "id": "FR0000120578",
           "name": "SANOFI - PARIS",
-          "weightPct": 6.142568,
+          "weightPct": 6.136328,
           "securities": [
             "FR0000120578"
           ]
@@ -46,7 +46,7 @@
         {
           "id": "FR0000120321",
           "name": "L’Oréal",
-          "weightPct": 5.979761,
+          "weightPct": 5.919032,
           "securities": [
             "FR0000120321"
           ]
@@ -54,7 +54,7 @@
         {
           "id": "FR0000073272",
           "name": "SAFRAN SA",
-          "weightPct": 5.428061,
+          "weightPct": 5.524615,
           "securities": [
             "FR0000073272"
           ]
@@ -62,7 +62,7 @@
         {
           "id": "FR0000131104",
           "name": "BNP PARIBAS",
-          "weightPct": 5.334945,
+          "weightPct": 5.347495,
           "securities": [
             "FR0000131104"
           ]
@@ -70,7 +70,7 @@
         {
           "id": "FR0000121014",
           "name": "LVMH MOET HENNESSY LOUIS VUI",
-          "weightPct": 5.027635,
+          "weightPct": 5.010223,
           "securities": [
             "FR0000121014"
           ]
@@ -78,130 +78,130 @@
         {
           "id": "FR0000120628",
           "name": "AXA SA",
-          "weightPct": 4.614985,
+          "weightPct": 4.595738,
           "securities": [
             "FR0000120628"
           ]
         }
       ],
-      "topWeight": 61.55880299999999,
-      "otherWeight": 38.44119700000001,
-      "identifiedWeight": 61.55880299999999,
-      "asOf": "2026-12-18",
-      "checkedAt": "2026-12-22",
+      "topWeight": 61.760009999999994,
+      "otherWeight": 38.239990000000006,
+      "identifiedWeight": 61.760009999999994,
+      "asOf": "2026-12-21",
+      "checkedAt": "2026-12-23",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
       "refresh": {
-        "checkedAt": "2026-12-22T14:36:01.862785+00:00",
-        "lastSuccessAt": "2026-12-22T14:36:01.862785+00:00",
+        "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+        "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
         "status": "validated",
-        "asOf": "2026-12-18"
+        "asOf": "2026-12-21"
       },
       "visualFacts": {
         "index": "CAC 40",
-        "asOf": "2026-12-18",
+        "asOf": "2026-12-21",
         "constituents": 40,
         "countries": [
           [
             "France",
-            98.742717
+            98.689016
           ],
           [
             "Netherlands",
-            1.257283
+            1.310984
           ]
         ],
         "sectors": [
           [
             "Industrials",
-            29.523892
+            29.632868
           ],
           [
             "Financials",
-            13.959038
+            13.970865
           ],
           [
             "Consumer Discretionary",
-            9.934369
-          ],
-          [
-            "Consumer Staples",
-            9.577097
+            9.966068
           ],
           [
             "Health Care",
-            9.553114
+            9.500259
+          ],
+          [
+            "Consumer Staples",
+            9.481131
           ],
           [
             "Energy",
-            8.685183
+            8.769395
           ],
           [
             "Materials",
-            7.679127
+            7.683099
           ],
           [
             "Utilities",
-            3.90875
+            3.855559
           ],
           [
             "Others",
-            3.701451
+            3.685424
           ],
           [
             "Information Technology",
-            3.477981
+            3.455333
           ]
         ],
         "holdings": [
           [
             "TOTALENERGIES SE PARIS",
-            8.685183
+            8.769395
           ],
           [
             "SCHNEIDER ELECT SE",
-            7.376422
+            7.338278
           ],
           [
             "AIRBUS SE PARIS",
-            6.547399
+            6.746791
           ],
           [
             "AIR LIQUIDE SA",
-            6.421844
+            6.372115
           ],
           [
             "SANOFI - PARIS",
-            6.142568
+            6.136328
           ],
           [
             "L OREAL",
-            5.979761
+            5.919032
           ],
           [
             "SAFRAN SA",
-            5.428061
+            5.524615
           ],
           [
             "BNP PARIBAS",
-            5.334945
+            5.347495
           ],
           [
             "LVMH MOET HENNESSY LOUIS VUI",
-            5.027635
+            5.010223
           ],
           [
             "AXA SA",
-            4.614985
+            4.595738
           ]
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-22",
-          "sha256": "e1fbc75a8f1c62a789d3a4ea03ac4f3c40a7ed3b420ffceefb19bc01cdc7685c",
+          "checkedAt": "2026-12-23",
+          "sha256": "25c9f770ba00f8febf7d59aa3c7ff5c38e0744fa70d1767a89bc1c7f9d71745e",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0013380607",
           "controlledFields": [
@@ -2377,6 +2377,224 @@
           },
           "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
         }
+      },
+      "2026-12-21": {
+        "available": true,
+        "top": [
+          {
+            "id": "FR0000120271",
+            "name": "TOTALENERGIES SE PARIS",
+            "weightPct": 8.769395,
+            "securities": [
+              "FR0000120271"
+            ]
+          },
+          {
+            "id": "FR0000121972",
+            "name": "SCHNEIDER ELECT SE",
+            "weightPct": 7.338278,
+            "securities": [
+              "FR0000121972"
+            ]
+          },
+          {
+            "id": "NL0000235190",
+            "name": "AIRBUS SE PARIS",
+            "weightPct": 6.746791,
+            "securities": [
+              "NL0000235190"
+            ]
+          },
+          {
+            "id": "FR0000120073",
+            "name": "Air Liquide",
+            "weightPct": 6.372115,
+            "securities": [
+              "FR0000120073"
+            ]
+          },
+          {
+            "id": "FR0000120578",
+            "name": "SANOFI - PARIS",
+            "weightPct": 6.136328,
+            "securities": [
+              "FR0000120578"
+            ]
+          },
+          {
+            "id": "FR0000120321",
+            "name": "L’Oréal",
+            "weightPct": 5.919032,
+            "securities": [
+              "FR0000120321"
+            ]
+          },
+          {
+            "id": "FR0000073272",
+            "name": "SAFRAN SA",
+            "weightPct": 5.524615,
+            "securities": [
+              "FR0000073272"
+            ]
+          },
+          {
+            "id": "FR0000131104",
+            "name": "BNP PARIBAS",
+            "weightPct": 5.347495,
+            "securities": [
+              "FR0000131104"
+            ]
+          },
+          {
+            "id": "FR0000121014",
+            "name": "LVMH MOET HENNESSY LOUIS VUI",
+            "weightPct": 5.010223,
+            "securities": [
+              "FR0000121014"
+            ]
+          },
+          {
+            "id": "FR0000120628",
+            "name": "AXA SA",
+            "weightPct": 4.595738,
+            "securities": [
+              "FR0000120628"
+            ]
+          }
+        ],
+        "topWeight": 61.760009999999994,
+        "otherWeight": 38.239990000000006,
+        "identifiedWeight": 61.760009999999994,
+        "asOf": "2026-12-21",
+        "checkedAt": "2026-12-23",
+        "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+        "sourceLabel": "Composition de l’indice publiée par Amundi",
+        "approximation": false,
+        "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
+        "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
+        "refresh": {
+          "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+          "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
+          "status": "validated",
+          "asOf": "2026-12-21"
+        },
+        "visualFacts": {
+          "index": "CAC 40",
+          "asOf": "2026-12-21",
+          "constituents": 40,
+          "countries": [
+            [
+              "France",
+              98.689016
+            ],
+            [
+              "Netherlands",
+              1.310984
+            ]
+          ],
+          "sectors": [
+            [
+              "Industrials",
+              29.632868
+            ],
+            [
+              "Financials",
+              13.970865
+            ],
+            [
+              "Consumer Discretionary",
+              9.966068
+            ],
+            [
+              "Health Care",
+              9.500259
+            ],
+            [
+              "Consumer Staples",
+              9.481131
+            ],
+            [
+              "Energy",
+              8.769395
+            ],
+            [
+              "Materials",
+              7.683099
+            ],
+            [
+              "Utilities",
+              3.855559
+            ],
+            [
+              "Others",
+              3.685424
+            ],
+            [
+              "Information Technology",
+              3.455333
+            ]
+          ],
+          "holdings": [
+            [
+              "TOTALENERGIES SE PARIS",
+              8.769395
+            ],
+            [
+              "SCHNEIDER ELECT SE",
+              7.338278
+            ],
+            [
+              "AIRBUS SE PARIS",
+              6.746791
+            ],
+            [
+              "AIR LIQUIDE SA",
+              6.372115
+            ],
+            [
+              "SANOFI - PARIS",
+              6.136328
+            ],
+            [
+              "L OREAL",
+              5.919032
+            ],
+            [
+              "SAFRAN SA",
+              5.524615
+            ],
+            [
+              "BNP PARIBAS",
+              5.347495
+            ],
+            [
+              "LVMH MOET HENNESSY LOUIS VUI",
+              5.010223
+            ],
+            [
+              "AXA SA",
+              4.595738
+            ]
+          ],
+          "source": {
+            "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+            "checkedAt": "2026-12-23",
+            "sha256": "25c9f770ba00f8febf7d59aa3c7ff5c38e0744fa70d1767a89bc1c7f9d71745e",
+            "label": "Composition de l’indice publiée par Amundi",
+            "productId": "FR0013380607",
+            "controlledFields": [
+              "ISIN",
+              "BENCHMARK_NAME",
+              "FUND_REPLICATION_METHODOLOGY",
+              "INDEX_BREAKDOWNS_AS_OF_DATE",
+              "BENCHMARK_NUMBER_OF_COMPONENTS",
+              "INDEX_TOP10",
+              "INDEX_COUNTRIES",
+              "INDEX_SECTORS"
+            ]
+          },
+          "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+        }
       }
     }
   },
@@ -2387,7 +2605,7 @@
         {
           "id": "US38141G1040",
           "name": "GOLDMAN SACHS GROUP INC",
-          "weightPct": 9.866153,
+          "weightPct": 9.795041,
           "securities": [
             "US38141G1040"
           ]
@@ -2395,7 +2613,7 @@
         {
           "id": "US1491231015",
           "name": "CATERPILLAR INC",
-          "weightPct": 6.847152,
+          "weightPct": 6.939477,
           "securities": [
             "US1491231015"
           ]
@@ -2403,7 +2621,7 @@
         {
           "id": "US0311621009",
           "name": "AMGEN INC",
-          "weightPct": 5.701344,
+          "weightPct": 5.610993,
           "securities": [
             "US0311621009"
           ]
@@ -2411,7 +2629,7 @@
         {
           "id": "US5949181045",
           "name": "MICROSOFT CORP",
-          "weightPct": 5.420917,
+          "weightPct": 5.475293,
           "securities": [
             "US5949181045"
           ]
@@ -2419,7 +2637,7 @@
         {
           "id": "US92826C8394",
           "name": "VISA INC-CLASS A SHARES",
-          "weightPct": 5.133895,
+          "weightPct": 5.164267,
           "securities": [
             "US92826C8394"
           ]
@@ -2427,7 +2645,7 @@
         {
           "id": "US89417E1091",
           "name": "TRAVELERS COMPANIES INC",
-          "weightPct": 4.559133,
+          "weightPct": 4.524313,
           "securities": [
             "US89417E1091"
           ]
@@ -2435,55 +2653,55 @@
         {
           "id": "US91324P1021",
           "name": "UNITEDHEALTH GROUP INC",
-          "weightPct": 4.163609,
+          "weightPct": 4.162087,
           "securities": [
             "US91324P1021"
           ]
         },
         {
-          "id": "US8243481061",
-          "name": "SHERWIN-WILLIAMS CO/THE",
-          "weightPct": 4.08556,
-          "securities": [
-            "US8243481061"
-          ]
-        },
-        {
           "id": "US0378331005",
           "name": "APPLE INC",
-          "weightPct": 4.049472,
+          "weightPct": 4.081884,
           "securities": [
             "US0378331005"
           ]
         },
         {
+          "id": "US8243481061",
+          "name": "SHERWIN-WILLIAMS CO/THE",
+          "weightPct": 4.054075,
+          "securities": [
+            "US8243481061"
+          ]
+        },
+        {
           "id": "US4370761029",
           "name": "HOME DEPOT INC",
-          "weightPct": 3.982812,
+          "weightPct": 3.909423,
           "securities": [
             "US4370761029"
           ]
         }
       ],
-      "topWeight": 53.81004700000001,
-      "otherWeight": 46.18995299999999,
-      "identifiedWeight": 53.81004700000001,
-      "asOf": "2026-12-18",
-      "checkedAt": "2026-12-22",
+      "topWeight": 53.716853,
+      "otherWeight": 46.283147,
+      "identifiedWeight": 53.716853,
+      "asOf": "2026-12-21",
+      "checkedAt": "2026-12-23",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
       "refresh": {
-        "checkedAt": "2026-12-22T14:36:01.862785+00:00",
-        "lastSuccessAt": "2026-12-22T14:36:01.862785+00:00",
+        "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+        "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
         "status": "validated",
-        "asOf": "2026-12-18"
+        "asOf": "2026-12-21"
       },
       "visualFacts": {
         "index": "Dow Jones Industrial Average",
-        "asOf": "2026-12-18",
+        "asOf": "2026-12-21",
         "constituents": 30,
         "countries": [
           [
@@ -2494,87 +2712,87 @@
         "sectors": [
           [
             "Financials",
-            26.830032
+            26.709776
           ],
           [
             "Information Technology",
-            17.93992
+            18.027792
           ],
           [
             "Health Care",
-            14.5423
+            14.43381
           ],
           [
             "Industrials",
-            13.672244
+            13.814146
           ],
           [
             "Consumer Discretionary",
-            10.921322
+            10.874082
           ],
           [
             "Communication Services",
-            4.934875
+            5.023315
           ],
           [
             "Consumer Staples",
-            4.669074
+            4.624806
           ],
           [
             "Materials",
-            4.08556
+            4.054075
           ],
           [
             "Energy",
-            2.404674
+            2.438198
           ]
         ],
         "holdings": [
           [
             "GOLDMAN SACHS GROUP INC",
-            9.866153
+            9.795041
           ],
           [
             "CATERPILLAR INC",
-            6.847152
+            6.939477
           ],
           [
             "AMGEN INC",
-            5.701344
+            5.610993
           ],
           [
             "MICROSOFT CORP",
-            5.420917
+            5.475293
           ],
           [
             "VISA INC-CLASS A SHARES",
-            5.133895
+            5.164267
           ],
           [
             "TRAVELERS COMPANIES INC",
-            4.559133
+            4.524313
           ],
           [
             "UNITEDHEALTH GROUP INC",
-            4.163609
-          ],
-          [
-            "SHERWIN-WILLIAMS CO/THE",
-            4.08556
+            4.162087
           ],
           [
             "APPLE INC",
-            4.049472
+            4.081884
+          ],
+          [
+            "SHERWIN-WILLIAMS CO/THE",
+            4.054075
           ],
           [
             "HOME DEPOT INC",
-            3.982812
+            3.909423
           ]
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-22",
-          "sha256": "2946fbd41ede7677a6cac7875295e8c4e5c02dbbe29cbe5b498fa0744fa171b8",
+          "checkedAt": "2026-12-23",
+          "sha256": "b26c22f1f4c0898c1e70cfeb9b1657cd69dfb2dd02c7d41d274cd7ecdf4d63c1",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0007056841",
           "controlledFields": [
@@ -4658,6 +4876,216 @@
           },
           "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
         }
+      },
+      "2026-12-21": {
+        "available": true,
+        "top": [
+          {
+            "id": "US38141G1040",
+            "name": "GOLDMAN SACHS GROUP INC",
+            "weightPct": 9.795041,
+            "securities": [
+              "US38141G1040"
+            ]
+          },
+          {
+            "id": "US1491231015",
+            "name": "CATERPILLAR INC",
+            "weightPct": 6.939477,
+            "securities": [
+              "US1491231015"
+            ]
+          },
+          {
+            "id": "US0311621009",
+            "name": "AMGEN INC",
+            "weightPct": 5.610993,
+            "securities": [
+              "US0311621009"
+            ]
+          },
+          {
+            "id": "US5949181045",
+            "name": "MICROSOFT CORP",
+            "weightPct": 5.475293,
+            "securities": [
+              "US5949181045"
+            ]
+          },
+          {
+            "id": "US92826C8394",
+            "name": "VISA INC-CLASS A SHARES",
+            "weightPct": 5.164267,
+            "securities": [
+              "US92826C8394"
+            ]
+          },
+          {
+            "id": "US89417E1091",
+            "name": "TRAVELERS COMPANIES INC",
+            "weightPct": 4.524313,
+            "securities": [
+              "US89417E1091"
+            ]
+          },
+          {
+            "id": "US91324P1021",
+            "name": "UNITEDHEALTH GROUP INC",
+            "weightPct": 4.162087,
+            "securities": [
+              "US91324P1021"
+            ]
+          },
+          {
+            "id": "US0378331005",
+            "name": "APPLE INC",
+            "weightPct": 4.081884,
+            "securities": [
+              "US0378331005"
+            ]
+          },
+          {
+            "id": "US8243481061",
+            "name": "SHERWIN-WILLIAMS CO/THE",
+            "weightPct": 4.054075,
+            "securities": [
+              "US8243481061"
+            ]
+          },
+          {
+            "id": "US4370761029",
+            "name": "HOME DEPOT INC",
+            "weightPct": 3.909423,
+            "securities": [
+              "US4370761029"
+            ]
+          }
+        ],
+        "topWeight": 53.716853,
+        "otherWeight": 46.283147,
+        "identifiedWeight": 53.716853,
+        "asOf": "2026-12-21",
+        "checkedAt": "2026-12-23",
+        "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+        "sourceLabel": "Composition de l’indice publiée par Amundi",
+        "approximation": false,
+        "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
+        "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
+        "refresh": {
+          "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+          "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
+          "status": "validated",
+          "asOf": "2026-12-21"
+        },
+        "visualFacts": {
+          "index": "Dow Jones Industrial Average",
+          "asOf": "2026-12-21",
+          "constituents": 30,
+          "countries": [
+            [
+              "United States",
+              100
+            ]
+          ],
+          "sectors": [
+            [
+              "Financials",
+              26.709776
+            ],
+            [
+              "Information Technology",
+              18.027792
+            ],
+            [
+              "Health Care",
+              14.43381
+            ],
+            [
+              "Industrials",
+              13.814146
+            ],
+            [
+              "Consumer Discretionary",
+              10.874082
+            ],
+            [
+              "Communication Services",
+              5.023315
+            ],
+            [
+              "Consumer Staples",
+              4.624806
+            ],
+            [
+              "Materials",
+              4.054075
+            ],
+            [
+              "Energy",
+              2.438198
+            ]
+          ],
+          "holdings": [
+            [
+              "GOLDMAN SACHS GROUP INC",
+              9.795041
+            ],
+            [
+              "CATERPILLAR INC",
+              6.939477
+            ],
+            [
+              "AMGEN INC",
+              5.610993
+            ],
+            [
+              "MICROSOFT CORP",
+              5.475293
+            ],
+            [
+              "VISA INC-CLASS A SHARES",
+              5.164267
+            ],
+            [
+              "TRAVELERS COMPANIES INC",
+              4.524313
+            ],
+            [
+              "UNITEDHEALTH GROUP INC",
+              4.162087
+            ],
+            [
+              "APPLE INC",
+              4.081884
+            ],
+            [
+              "SHERWIN-WILLIAMS CO/THE",
+              4.054075
+            ],
+            [
+              "HOME DEPOT INC",
+              3.909423
+            ]
+          ],
+          "source": {
+            "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+            "checkedAt": "2026-12-23",
+            "sha256": "b26c22f1f4c0898c1e70cfeb9b1657cd69dfb2dd02c7d41d274cd7ecdf4d63c1",
+            "label": "Composition de l’indice publiée par Amundi",
+            "productId": "FR0007056841",
+            "controlledFields": [
+              "ISIN",
+              "BENCHMARK_NAME",
+              "FUND_REPLICATION_METHODOLOGY",
+              "INDEX_BREAKDOWNS_AS_OF_DATE",
+              "BENCHMARK_NUMBER_OF_COMPONENTS",
+              "INDEX_TOP10",
+              "INDEX_COUNTRIES",
+              "INDEX_SECTORS"
+            ]
+          },
+          "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+        }
       }
     }
   },
@@ -4668,7 +5096,7 @@
         {
           "id": "DE0007164600",
           "name": "SAP SE / XETRA",
-          "weightPct": 10.781469,
+          "weightPct": 11.4703,
           "securities": [
             "DE0007164600"
           ]
@@ -4676,7 +5104,7 @@
         {
           "id": "DE0007236101",
           "name": "SIEMENS AG-REG",
-          "weightPct": 10.755706,
+          "weightPct": 10.758155,
           "securities": [
             "DE0007236101"
           ]
@@ -4684,7 +5112,7 @@
         {
           "id": "DE0008404005",
           "name": "ALLIANZ SE-REG",
-          "weightPct": 10.094222,
+          "weightPct": 9.935296,
           "securities": [
             "DE0008404005"
           ]
@@ -4692,7 +5120,7 @@
         {
           "id": "NL0000235190",
           "name": "AIRBUS SE-BERLIN",
-          "weightPct": 6.727599,
+          "weightPct": 6.927856,
           "securities": [
             "NL0000235190"
           ]
@@ -4700,7 +5128,7 @@
         {
           "id": "DE000ENER6Y0",
           "name": "SIEMENS ENERGY AG",
-          "weightPct": 6.465408,
+          "weightPct": 6.143331,
           "securities": [
             "DE000ENER6Y0"
           ]
@@ -4708,7 +5136,7 @@
         {
           "id": "DE0005557508",
           "name": "DEUTSCHE TELEKOM NAMEN (XETRA)",
-          "weightPct": 5.546241,
+          "weightPct": 5.602518,
           "securities": [
             "DE0005557508"
           ]
@@ -4716,7 +5144,7 @@
         {
           "id": "DE0008430026",
           "name": "MUENCHENER RUECKVER AG-REG",
-          "weightPct": 4.206449,
+          "weightPct": 4.191723,
           "securities": [
             "DE0008430026"
           ]
@@ -4724,7 +5152,7 @@
         {
           "id": "DE0006231004",
           "name": "INFINEON TECHNOLOGIES AG",
-          "weightPct": 3.741303,
+          "weightPct": 3.695027,
           "securities": [
             "DE0006231004"
           ]
@@ -4732,39 +5160,39 @@
         {
           "id": "DE0005810055",
           "name": "DEUTSCHE BOERSE AG",
-          "weightPct": 3.334724,
+          "weightPct": 3.284411,
           "securities": [
             "DE0005810055"
           ]
         },
         {
-          "id": "DE0005140008",
-          "name": "DEUTSCHE BANK AG NAMEN",
-          "weightPct": 3.203683,
+          "id": "DE0005552004",
+          "name": "DHL GROUP (XETRA)",
+          "weightPct": 3.06536,
           "securities": [
-            "DE0005140008"
+            "DE0005552004"
           ]
         }
       ],
-      "topWeight": 64.85680400000001,
-      "otherWeight": 35.14319599999999,
-      "identifiedWeight": 64.85680400000001,
-      "asOf": "2026-12-18",
-      "checkedAt": "2026-12-22",
+      "topWeight": 65.073977,
+      "otherWeight": 34.926023,
+      "identifiedWeight": 65.073977,
+      "asOf": "2026-12-21",
+      "checkedAt": "2026-12-23",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
       "refresh": {
-        "checkedAt": "2026-12-22T14:36:01.862785+00:00",
-        "lastSuccessAt": "2026-12-22T14:36:01.862785+00:00",
+        "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+        "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
         "status": "validated",
-        "asOf": "2026-12-18"
+        "asOf": "2026-12-21"
       },
       "visualFacts": {
         "index": "DAX",
-        "asOf": "2026-12-18",
+        "asOf": "2026-12-21",
         "constituents": 40,
         "countries": [
           [
@@ -4775,91 +5203,91 @@
         "sectors": [
           [
             "Industrials",
-            32.678196
+            32.740388
           ],
           [
             "Financials",
-            22.573274
+            22.127001
           ],
           [
             "Information Technology",
-            14.522773
+            15.165327
           ],
           [
             "Health Care",
-            7.311671
+            7.305799
           ],
           [
             "Communication Services",
-            5.893208
+            5.962541
           ],
           [
             "Consumer Discretionary",
-            5.891513
+            5.672755
           ],
           [
             "Utilities",
-            4.800433
+            4.766495
           ],
           [
             "Materials",
-            4.451788
+            4.410235
           ],
           [
             "Consumer Staples",
-            1.132972
+            1.110566
           ],
           [
             "Others",
-            0.744173
+            0.738893
           ]
         ],
         "holdings": [
           [
             "SAP SE / XETRA",
-            10.781469
+            11.4703
           ],
           [
             "SIEMENS AG-REG",
-            10.755706
+            10.758155
           ],
           [
             "ALLIANZ SE-REG",
-            10.094222
+            9.935296
           ],
           [
             "AIRBUS SE-BERLIN",
-            6.727599
+            6.927856
           ],
           [
             "SIEMENS ENERGY AG",
-            6.465408
+            6.143331
           ],
           [
             "DEUTSCHE TELEKOM NAMEN (XETRA)",
-            5.546241
+            5.602518
           ],
           [
             "MUENCHENER RUECKVER AG-REG",
-            4.206449
+            4.191723
           ],
           [
             "INFINEON TECHNOLOGIES AG",
-            3.741303
+            3.695027
           ],
           [
             "DEUTSCHE BOERSE AG",
-            3.334724
+            3.284411
           ],
           [
-            "DEUTSCHE BANK AG NAMEN",
-            3.203683
+            "DHL GROUP (XETRA)",
+            3.06536
           ]
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2026-12-22",
-          "sha256": "926037d27ac3d49e1b627121af4b8b51ff2bd7721f97d53367caab03b96b4b94",
+          "checkedAt": "2026-12-23",
+          "sha256": "ed239931ee476a9afbd456755723076b53447abc72721520dc909564a660c647",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "LU0252633754",
           "controlledFields": [
@@ -6968,6 +7396,220 @@
             "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
             "checkedAt": "2026-12-22",
             "sha256": "926037d27ac3d49e1b627121af4b8b51ff2bd7721f97d53367caab03b96b4b94",
+            "label": "Composition de l’indice publiée par Amundi",
+            "productId": "LU0252633754",
+            "controlledFields": [
+              "ISIN",
+              "BENCHMARK_NAME",
+              "FUND_REPLICATION_METHODOLOGY",
+              "INDEX_BREAKDOWNS_AS_OF_DATE",
+              "BENCHMARK_NUMBER_OF_COMPONENTS",
+              "INDEX_TOP10",
+              "INDEX_COUNTRIES",
+              "INDEX_SECTORS"
+            ]
+          },
+          "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+        }
+      },
+      "2026-12-21": {
+        "available": true,
+        "top": [
+          {
+            "id": "DE0007164600",
+            "name": "SAP SE / XETRA",
+            "weightPct": 11.4703,
+            "securities": [
+              "DE0007164600"
+            ]
+          },
+          {
+            "id": "DE0007236101",
+            "name": "SIEMENS AG-REG",
+            "weightPct": 10.758155,
+            "securities": [
+              "DE0007236101"
+            ]
+          },
+          {
+            "id": "DE0008404005",
+            "name": "ALLIANZ SE-REG",
+            "weightPct": 9.935296,
+            "securities": [
+              "DE0008404005"
+            ]
+          },
+          {
+            "id": "NL0000235190",
+            "name": "AIRBUS SE-BERLIN",
+            "weightPct": 6.927856,
+            "securities": [
+              "NL0000235190"
+            ]
+          },
+          {
+            "id": "DE000ENER6Y0",
+            "name": "SIEMENS ENERGY AG",
+            "weightPct": 6.143331,
+            "securities": [
+              "DE000ENER6Y0"
+            ]
+          },
+          {
+            "id": "DE0005557508",
+            "name": "DEUTSCHE TELEKOM NAMEN (XETRA)",
+            "weightPct": 5.602518,
+            "securities": [
+              "DE0005557508"
+            ]
+          },
+          {
+            "id": "DE0008430026",
+            "name": "MUENCHENER RUECKVER AG-REG",
+            "weightPct": 4.191723,
+            "securities": [
+              "DE0008430026"
+            ]
+          },
+          {
+            "id": "DE0006231004",
+            "name": "INFINEON TECHNOLOGIES AG",
+            "weightPct": 3.695027,
+            "securities": [
+              "DE0006231004"
+            ]
+          },
+          {
+            "id": "DE0005810055",
+            "name": "DEUTSCHE BOERSE AG",
+            "weightPct": 3.284411,
+            "securities": [
+              "DE0005810055"
+            ]
+          },
+          {
+            "id": "DE0005552004",
+            "name": "DHL GROUP (XETRA)",
+            "weightPct": 3.06536,
+            "securities": [
+              "DE0005552004"
+            ]
+          }
+        ],
+        "topWeight": 65.073977,
+        "otherWeight": 34.926023,
+        "identifiedWeight": 65.073977,
+        "asOf": "2026-12-21",
+        "checkedAt": "2026-12-23",
+        "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+        "sourceLabel": "Composition de l’indice publiée par Amundi",
+        "approximation": false,
+        "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
+        "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
+        "refresh": {
+          "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+          "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
+          "status": "validated",
+          "asOf": "2026-12-21"
+        },
+        "visualFacts": {
+          "index": "DAX",
+          "asOf": "2026-12-21",
+          "constituents": 40,
+          "countries": [
+            [
+              "Germany",
+              100
+            ]
+          ],
+          "sectors": [
+            [
+              "Industrials",
+              32.740388
+            ],
+            [
+              "Financials",
+              22.127001
+            ],
+            [
+              "Information Technology",
+              15.165327
+            ],
+            [
+              "Health Care",
+              7.305799
+            ],
+            [
+              "Communication Services",
+              5.962541
+            ],
+            [
+              "Consumer Discretionary",
+              5.672755
+            ],
+            [
+              "Utilities",
+              4.766495
+            ],
+            [
+              "Materials",
+              4.410235
+            ],
+            [
+              "Consumer Staples",
+              1.110566
+            ],
+            [
+              "Others",
+              0.738893
+            ]
+          ],
+          "holdings": [
+            [
+              "SAP SE / XETRA",
+              11.4703
+            ],
+            [
+              "SIEMENS AG-REG",
+              10.758155
+            ],
+            [
+              "ALLIANZ SE-REG",
+              9.935296
+            ],
+            [
+              "AIRBUS SE-BERLIN",
+              6.927856
+            ],
+            [
+              "SIEMENS ENERGY AG",
+              6.143331
+            ],
+            [
+              "DEUTSCHE TELEKOM NAMEN (XETRA)",
+              5.602518
+            ],
+            [
+              "MUENCHENER RUECKVER AG-REG",
+              4.191723
+            ],
+            [
+              "INFINEON TECHNOLOGIES AG",
+              3.695027
+            ],
+            [
+              "DEUTSCHE BOERSE AG",
+              3.284411
+            ],
+            [
+              "DHL GROUP (XETRA)",
+              3.06536
+            ]
+          ],
+          "source": {
+            "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+            "checkedAt": "2026-12-23",
+            "sha256": "ed239931ee476a9afbd456755723076b53447abc72721520dc909564a660c647",
             "label": "Composition de l’indice publiée par Amundi",
             "productId": "LU0252633754",
             "controlledFields": [
@@ -204285,7 +204927,7 @@
         {
           "id": "KR7005930003",
           "name": "Samsung Electronics",
-          "weightPct": 37.370000000000005,
+          "weightPct": 37.12,
           "securities": [
             "KR7005930003",
             "KR7005931001"
@@ -204294,7 +204936,7 @@
         {
           "id": "KR7000660001",
           "name": "SK HYNIX",
-          "weightPct": 26.46,
+          "weightPct": 25.86,
           "securities": [
             "KR7000660001"
           ]
@@ -204302,7 +204944,7 @@
         {
           "id": "KR7402340004",
           "name": "SK SQUARE",
-          "weightPct": 2.53,
+          "weightPct": 2.45,
           "securities": [
             "KR7402340004"
           ]
@@ -204310,7 +204952,7 @@
         {
           "id": "KR7009150004",
           "name": "SAMSUNG ELECTRO MECHANICS",
-          "weightPct": 2.11,
+          "weightPct": 2.05,
           "securities": [
             "KR7009150004"
           ]
@@ -204318,7 +204960,7 @@
         {
           "id": "KR7005380001",
           "name": "Hyundai Motor",
-          "weightPct": 1.87,
+          "weightPct": 1.9500000000000002,
           "securities": [
             "KR7005380001",
             "KR7005382007",
@@ -204328,7 +204970,7 @@
         {
           "id": "KR7105560007",
           "name": "KB FINANCIAL GROUP",
-          "weightPct": 1.77,
+          "weightPct": 1.82,
           "securities": [
             "KR7105560007"
           ]
@@ -204336,7 +204978,7 @@
         {
           "id": "KR7055550008",
           "name": "SHINHAN FINANCIAL GROUP",
-          "weightPct": 1.29,
+          "weightPct": 1.33,
           "securities": [
             "KR7055550008"
           ]
@@ -204344,7 +204986,7 @@
         {
           "id": "KR7068270008",
           "name": "CELLTRION",
-          "weightPct": 1.17,
+          "weightPct": 1.25,
           "securities": [
             "KR7068270008"
           ]
@@ -204352,7 +204994,7 @@
         {
           "id": "KR7086790003",
           "name": "HANA FINANCIAL GROUP",
-          "weightPct": 1.1,
+          "weightPct": 1.13,
           "securities": [
             "KR7086790003"
           ]
@@ -204360,79 +205002,79 @@
         {
           "id": "KR7006400006",
           "name": "SAMSUNG SDI LTD",
-          "weightPct": 1.07,
+          "weightPct": 1.03,
           "securities": [
             "KR7006400006"
           ]
         }
       ],
-      "topWeight": 76.74,
-      "otherWeight": 23.260000000000005,
-      "identifiedWeight": 99.88,
-      "asOf": "2026-12-21",
-      "checkedAt": "2026-12-22T14:36:01.862785+00:00",
+      "topWeight": 75.98999999999998,
+      "otherWeight": 24.01000000000002,
+      "identifiedWeight": 99.9,
+      "asOf": "2026-12-22",
+      "checkedAt": "2026-12-23T14:17:47.330895+00:00",
       "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
       "sourceBasis": "physical-creation-basket",
-      "sha256": "8ac61f7090d50ee00fe585d7dda1e1e45ffa8c90a5fc6440872b6aacaa0df8b1",
+      "sha256": "06f90f980d136e27e889d49e1275b75bb17f28779ec970b9d5e5349c588162c4",
       "approximation": true,
       "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
       "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
-      "identityCheckedAt": "2026-12-22",
+      "identityCheckedAt": "2026-12-23",
       "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "classificationAsOf": "2026-12-21",
+      "classificationAsOf": "2026-12-22",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "refresh": {
-        "checkedAt": "2026-12-22T14:36:01.862785+00:00",
-        "lastSuccessAt": "2026-12-22T14:36:01.862785+00:00",
+        "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+        "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
         "status": "validated",
-        "asOf": "2026-12-21"
+        "asOf": "2026-12-22"
       },
       "visualFacts": {
-        "asOf": "2026-12-21",
+        "asOf": "2026-12-22",
         "countries": [
           [
             "Corée du Sud",
-            99.88
+            99.89999999999999
           ]
         ],
         "sectors": [
           [
             "💻 Technologie",
-            67.88000000000001
+            66.94000000000001
           ],
           [
             "🏭 Industrie",
-            12.340000000000003
+            12.590000000000003
           ],
           [
             "🏦 Finance",
-            7.779999999999999
+            8.010000000000002
           ],
           [
             "🛍️ Consommation cyclique",
-            4.590000000000001
+            4.799999999999999
           ],
           [
             "🏥 Santé",
-            2.27
+            2.4
           ],
           [
             "📡 Communication",
-            1.85
+            1.91
           ],
           [
             "🪨 Matériaux",
-            1.19
+            1.23
           ],
           [
             "🛒 Consommation de base",
-            1.1199999999999999
+            1.14
           ],
           [
             "⚡ Énergie",
-            0.6
+            0.62
           ],
           [
             "💡 Services publics",
@@ -204442,49 +205084,49 @@
         "holdings": [
           [
             "Samsung Electronics",
-            37.370000000000005
+            37.12
           ],
           [
             "SK HYNIX",
-            26.46
+            25.86
           ],
           [
             "SK SQUARE",
-            2.53
+            2.45
           ],
           [
             "SAMSUNG ELECTRO MECHANICS",
-            2.11
+            2.05
           ],
           [
             "Hyundai Motor",
-            1.87
+            1.9500000000000002
           ],
           [
             "KB FINANCIAL GROUP",
-            1.77
+            1.82
           ],
           [
             "SHINHAN FINANCIAL GROUP",
-            1.29
+            1.33
           ],
           [
             "CELLTRION",
-            1.17
+            1.25
           ],
           [
             "HANA FINANCIAL GROUP",
-            1.1
+            1.13
           ],
           [
             "SAMSUNG SDI LTD",
-            1.07
+            1.03
           ]
         ],
         "source": {
           "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
-          "checkedAt": "2026-12-22T14:36:01.862785+00:00",
-          "sha256": "8ac61f7090d50ee00fe585d7dda1e1e45ffa8c90a5fc6440872b6aacaa0df8b1"
+          "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+          "sha256": "06f90f980d136e27e889d49e1275b75bb17f28779ec970b9d5e5349c588162c4"
         },
         "constituents": null,
         "targetConstituents": null
@@ -212925,6 +213567,217 @@
             "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
             "checkedAt": "2026-12-22T14:36:01.862785+00:00",
             "sha256": "8ac61f7090d50ee00fe585d7dda1e1e45ffa8c90a5fc6440872b6aacaa0df8b1"
+          },
+          "constituents": null,
+          "targetConstituents": null
+        }
+      },
+      "2026-12-22": {
+        "available": true,
+        "top": [
+          {
+            "id": "KR7005930003",
+            "name": "Samsung Electronics",
+            "weightPct": 37.12,
+            "securities": [
+              "KR7005930003",
+              "KR7005931001"
+            ]
+          },
+          {
+            "id": "KR7000660001",
+            "name": "SK HYNIX",
+            "weightPct": 25.86,
+            "securities": [
+              "KR7000660001"
+            ]
+          },
+          {
+            "id": "KR7402340004",
+            "name": "SK SQUARE",
+            "weightPct": 2.45,
+            "securities": [
+              "KR7402340004"
+            ]
+          },
+          {
+            "id": "KR7009150004",
+            "name": "SAMSUNG ELECTRO MECHANICS",
+            "weightPct": 2.05,
+            "securities": [
+              "KR7009150004"
+            ]
+          },
+          {
+            "id": "KR7005380001",
+            "name": "Hyundai Motor",
+            "weightPct": 1.9500000000000002,
+            "securities": [
+              "KR7005380001",
+              "KR7005382007",
+              "KR7005381009"
+            ]
+          },
+          {
+            "id": "KR7105560007",
+            "name": "KB FINANCIAL GROUP",
+            "weightPct": 1.82,
+            "securities": [
+              "KR7105560007"
+            ]
+          },
+          {
+            "id": "KR7055550008",
+            "name": "SHINHAN FINANCIAL GROUP",
+            "weightPct": 1.33,
+            "securities": [
+              "KR7055550008"
+            ]
+          },
+          {
+            "id": "KR7068270008",
+            "name": "CELLTRION",
+            "weightPct": 1.25,
+            "securities": [
+              "KR7068270008"
+            ]
+          },
+          {
+            "id": "KR7086790003",
+            "name": "HANA FINANCIAL GROUP",
+            "weightPct": 1.13,
+            "securities": [
+              "KR7086790003"
+            ]
+          },
+          {
+            "id": "KR7006400006",
+            "name": "SAMSUNG SDI LTD",
+            "weightPct": 1.03,
+            "securities": [
+              "KR7006400006"
+            ]
+          }
+        ],
+        "topWeight": 75.98999999999998,
+        "otherWeight": 24.01000000000002,
+        "identifiedWeight": 99.9,
+        "asOf": "2026-12-22",
+        "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+        "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+        "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
+        "sourceProductCode": "KRX 332940",
+        "sourceBasis": "physical-creation-basket",
+        "sha256": "06f90f980d136e27e889d49e1275b75bb17f28779ec970b9d5e5349c588162c4",
+        "approximation": true,
+        "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
+        "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
+        "identityCheckedAt": "2026-12-23",
+        "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "classificationAsOf": "2026-12-22",
+        "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
+        "refresh": {
+          "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+          "lastSuccessAt": "2026-12-23T14:17:47.330895+00:00",
+          "status": "validated",
+          "asOf": "2026-12-22"
+        },
+        "visualFacts": {
+          "asOf": "2026-12-22",
+          "countries": [
+            [
+              "Corée du Sud",
+              99.89999999999999
+            ]
+          ],
+          "sectors": [
+            [
+              "💻 Technologie",
+              66.94000000000001
+            ],
+            [
+              "🏭 Industrie",
+              12.590000000000003
+            ],
+            [
+              "🏦 Finance",
+              8.010000000000002
+            ],
+            [
+              "🛍️ Consommation cyclique",
+              4.799999999999999
+            ],
+            [
+              "🏥 Santé",
+              2.4
+            ],
+            [
+              "📡 Communication",
+              1.91
+            ],
+            [
+              "🪨 Matériaux",
+              1.23
+            ],
+            [
+              "🛒 Consommation de base",
+              1.14
+            ],
+            [
+              "⚡ Énergie",
+              0.62
+            ],
+            [
+              "💡 Services publics",
+              0.26
+            ]
+          ],
+          "holdings": [
+            [
+              "Samsung Electronics",
+              37.12
+            ],
+            [
+              "SK HYNIX",
+              25.86
+            ],
+            [
+              "SK SQUARE",
+              2.45
+            ],
+            [
+              "SAMSUNG ELECTRO MECHANICS",
+              2.05
+            ],
+            [
+              "Hyundai Motor",
+              1.9500000000000002
+            ],
+            [
+              "KB FINANCIAL GROUP",
+              1.82
+            ],
+            [
+              "SHINHAN FINANCIAL GROUP",
+              1.33
+            ],
+            [
+              "CELLTRION",
+              1.25
+            ],
+            [
+              "HANA FINANCIAL GROUP",
+              1.13
+            ],
+            [
+              "SAMSUNG SDI LTD",
+              1.03
+            ]
+          ],
+          "source": {
+            "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+            "checkedAt": "2026-12-23T14:17:47.330895+00:00",
+            "sha256": "06f90f980d136e27e889d49e1275b75bb17f28779ec970b9d5e5349c588162c4"
           },
           "constituents": null,
           "targetConstituents": null
