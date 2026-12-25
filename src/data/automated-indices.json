@@ -4176,7 +4176,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363",
         "label": "Rendements calendaires officiels automatisés · MSCI World ex USA"
       },
@@ -4306,7 +4306,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World ex USA",
         "sha256": "6e14b357caa3cc2aa47088057a1ef56e57f44d7ec7bedcc575078e4ff19a2363"
       },
@@ -8898,7 +8898,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44",
         "label": "Rendements calendaires officiels automatisés · MSCI World Enhanced Value"
       },
@@ -9028,7 +9028,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-enhanced-value-index-net-usd.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Enhanced Value",
         "sha256": "3b1551227600dd18b9407baa8cae128ffa73c2ebdb0e8239d29f468464869a44"
       },
@@ -9584,7 +9584,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8",
         "label": "Rendements calendaires officiels automatisés · MSCI World Sector Neutral Quality"
       },
@@ -9714,7 +9714,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-sector-neutral-quality-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Sector Neutral Quality",
         "sha256": "879ac0af5fe40c4eb8aaa5d566e847aa4bfd01c02c67b8a1b60049e2f8a1eaf8"
       },
@@ -12940,7 +12940,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Minimum Volatility (USD)",
         "sha256": "075be42afc5b26c77308f6f57a50ef65898af9c23c632424f2ab8480e978a386"
       },
@@ -13360,7 +13360,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-minimum-volatility-index-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "c8576c6106ba56892b11f2261e0bdf88b9df69f57dc5152f3b87a63949508700",
         "label": "Rendements calendaires officiels automatisés · MSCI World Minimum Volatility (USD)"
       },
@@ -43811,8 +43811,8 @@
   "sp500-equal-weight": {
     "facts": {
       "index": "S&P 500 Equal Weight",
-      "asOf": "2026-12-22",
-      "constituents": 503,
+      "asOf": "2026-12-23",
+      "constituents": 502,
       "countries": [
         [
           "United States",
@@ -43822,91 +43822,91 @@
       "sectors": [
         [
           "Industrials",
-          16.520894
+          16.589061
         ],
         [
           "Information Technology",
-          15.793366
+          15.814119
         ],
         [
           "Financials",
-          15.076773
+          15.048326
         ],
         [
           "Health Care",
-          12.069401
+          12.063389
         ],
         [
           "Consumer Discretionary",
-          9.358837
+          9.342187
         ],
         [
           "Others",
-          8.409748
+          8.377385
         ],
         [
           "Consumer Staples",
-          6.47206
+          6.469833
         ],
         [
           "Utilities",
-          6.013835
+          6.001437
         ],
         [
           "Real Estate",
-          5.869185
+          5.874055
         ],
         [
           "Materials",
-          4.415901
+          4.420209
         ]
       ],
       "holdings": [
         [
           "SKYDANCE CORP",
-          0.271248
-        ],
-        [
-          "JABIL INC",
-          0.251687
+          0.26439
         ],
         [
           "BROADCOM INC",
-          0.248943
+          0.254035
+        ],
+        [
+          "JABIL INC",
+          0.253393
         ],
         [
           "EVERPURE INC-A",
-          0.244127
-        ],
-        [
-          "ORACLE CORP",
-          0.240629
+          0.247095
         ],
         [
           "REDDIT INC-CL A",
-          0.240222
+          0.241134
         ],
         [
           "FLEX LTD",
-          0.238862
+          0.239292
         ],
         [
           "ARISTA NETWORKS INC",
-          0.234997
+          0.23908
+        ],
+        [
+          "ORACLE CORP",
+          0.238484
         ],
         [
           "CONSTELLATION ENERGY",
-          0.233823
+          0.233746
         ],
         [
-          "APPLOVIN CORP-CLASS A",
-          0.230575
+          "WESTERN DIGITAL CORPORATION",
+          0.231411
         ]
       ],
       "source": {
         "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-        "checkedAt": "2026-12-24",
-        "sha256": "1f91d425630f25037129dae910d889c3e75a9e3abb9de225ef1bcec94677c08c",
+        "checkedAt": "2026-12-25",
+        "sha256": "f6a437bbab0ca0f4b2814d74196d7727f7d2b95e6846b41497e2a835c15fa9a7",
         "label": "Composition de l’indice publiée par Amundi",
         "productId": "LU2991918421",
         "controlledFields": [
@@ -45476,6 +45476,119 @@
           ]
         },
         "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
+      },
+      "2026-12-23": {
+        "index": "S&P 500 Equal Weight",
+        "asOf": "2026-12-23",
+        "constituents": 502,
+        "countries": [
+          [
+            "United States",
+            100.0
+          ]
+        ],
+        "sectors": [
+          [
+            "Industrials",
+            16.589061
+          ],
+          [
+            "Information Technology",
+            15.814119
+          ],
+          [
+            "Financials",
+            15.048326
+          ],
+          [
+            "Health Care",
+            12.063389
+          ],
+          [
+            "Consumer Discretionary",
+            9.342187
+          ],
+          [
+            "Others",
+            8.377385
+          ],
+          [
+            "Consumer Staples",
+            6.469833
+          ],
+          [
+            "Utilities",
+            6.001437
+          ],
+          [
+            "Real Estate",
+            5.874055
+          ],
+          [
+            "Materials",
+            4.420209
+          ]
+        ],
+        "holdings": [
+          [
+            "SKYDANCE CORP",
+            0.26439
+          ],
+          [
+            "BROADCOM INC",
+            0.254035
+          ],
+          [
+            "JABIL INC",
+            0.253393
+          ],
+          [
+            "EVERPURE INC-A",
+            0.247095
+          ],
+          [
+            "REDDIT INC-CL A",
+            0.241134
+          ],
+          [
+            "FLEX LTD",
+            0.239292
+          ],
+          [
+            "ARISTA NETWORKS INC",
+            0.23908
+          ],
+          [
+            "ORACLE CORP",
+            0.238484
+          ],
+          [
+            "CONSTELLATION ENERGY",
+            0.233746
+          ],
+          [
+            "WESTERN DIGITAL CORPORATION",
+            0.231411
+          ]
+        ],
+        "source": {
+          "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
+          "checkedAt": "2026-12-25",
+          "sha256": "f6a437bbab0ca0f4b2814d74196d7727f7d2b95e6846b41497e2a835c15fa9a7",
+          "label": "Composition de l’indice publiée par Amundi",
+          "productId": "LU2991918421",
+          "controlledFields": [
+            "ISIN",
+            "BENCHMARK_NAME",
+            "FUND_REPLICATION_METHODOLOGY",
+            "INDEX_BREAKDOWNS_AS_OF_DATE",
+            "BENCHMARK_NUMBER_OF_COMPONENTS",
+            "INDEX_TOP10",
+            "INDEX_COUNTRIES",
+            "INDEX_SECTORS"
+          ]
+        },
+        "provenance": "Champs INDEX explicites de l’émetteur, poids adjustedWeight publiés ; aucun portefeuille de fonds ni panier de substitution. Nombre de titres, pas entreprises consolidées."
       }
     },
     "returns": {
@@ -45512,7 +45625,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.invesco.com/content/dam/invesco/us/en/product-documents/etf/fact-sheet/rsp-invesco-s-p-500-equal-weight-etf-fact-sheet.pdf.coredownload.inline.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "65a76c60bbedad724b838b6fd42ea6d421b7c2f15d066416fba4e8cd88bb943c",
         "label": "Rendements calendaires officiels automatisés · S&P 500 Equal Weight"
       },
@@ -46746,7 +46859,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Materials",
         "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522"
       },
@@ -47046,7 +47159,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-materials-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "c52760cffaeb31ba6bf012cefe4ff7d0233895acf22ebcb4d3566ed44ce50522",
         "label": "Rendements calendaires officiels automatisés · MSCI World Materials"
       },
@@ -47272,7 +47385,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Utilities",
         "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36"
       },
@@ -47572,7 +47685,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-utilities-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "64af4792ebe68a870741d0a4dad80d9921297c9f52eaadf58135a47a5f7d5c36",
         "label": "Rendements calendaires officiels automatisés · MSCI World Utilities"
       },
@@ -48476,7 +48589,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Health Care",
         "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7"
       },
@@ -48776,7 +48889,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-health-care-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "c67646863e5c71545bd4e64af5b19595270248e7116dc77abf02acc5f0aa33c7",
         "label": "Rendements calendaires officiels automatisés · MSCI World Health Care"
       },
@@ -49002,7 +49115,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Financials",
         "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf"
       },
@@ -49302,7 +49415,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-financials-index-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "8f53c0fa97e103862fdf7833ec9c66f8806488ee1d28ad9084c487421fa589cf",
         "label": "Rendements calendaires officiels automatisés · MSCI World Financials"
       },
@@ -49528,7 +49641,7 @@
       ],
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "label": "Composition officielle automatisée · MSCI World Energy",
         "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03"
       },
@@ -49828,7 +49941,7 @@
       "periodEnd": "2025-12-31",
       "source": {
         "url": "https://www.msci.com/documents/10199/255599/msci-world-energy-index-usd-net.pdf",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "sha256": "17e5376b9d1ff5acf7dfa65f32e544d8762b86cef4665863f79c03e07490ae03",
         "label": "Rendements calendaires officiels automatisés · MSCI World Energy"
       },
