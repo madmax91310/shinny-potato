@@ -9,199 +9,204 @@
       "currency": "EUR",
       "scope": "fund",
       "asOf": "2026-12-23",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "sectors": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "rows": [
         {
           "name": "Industrials",
-          "weightPct": 26.052525,
+          "weightPct": 26.063912,
           "label": "Industrials"
         },
         {
           "name": "Financials",
-          "weightPct": 14.419179,
+          "weightPct": 14.426624,
           "label": "Financials"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 14.069366,
+          "weightPct": 14.034257,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Materials",
-          "weightPct": 10.147523,
+          "weightPct": 10.117901,
           "label": "Materials"
         },
         {
           "name": "Real Estate",
-          "weightPct": 8.878466,
+          "weightPct": 8.882335,
           "label": "Immobilier"
         },
         {
           "name": "Communication Services",
-          "weightPct": 6.031219,
+          "weightPct": 6.005629,
           "label": "Communication"
         },
         {
           "name": "Energy",
-          "weightPct": 5.517653,
+          "weightPct": 5.553823,
           "label": "Energy"
         },
         {
           "name": "Health Care",
-          "weightPct": 4.525382,
+          "weightPct": 4.523229,
           "label": "Health Care"
         },
         {
           "name": "Information Technology",
-          "weightPct": 4.106966,
+          "weightPct": 4.122827,
           "label": "Information Technology"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 3.361975,
+          "weightPct": 3.360455,
           "label": "Consumer Staples"
         },
         {
           "name": "Utilities",
-          "weightPct": 2.887368,
+          "weightPct": 2.889829,
           "label": "Utilities"
+        },
+        {
+          "name": "Unassigned",
+          "weightPct": 0.019178,
+          "label": "Non classé"
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "countries": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "rows": [
         {
           "name": "United Kingdom",
-          "weightPct": 29.133936
+          "weightPct": 29.090278
         },
         {
           "name": "France",
-          "weightPct": 12.343928
+          "weightPct": 12.293263
         },
         {
           "name": "Germany",
-          "weightPct": 11.012339
+          "weightPct": 10.998898
         },
         {
           "name": "Sweden",
-          "weightPct": 9.364631
+          "weightPct": 9.368391
         },
         {
           "name": "Switzerland",
-          "weightPct": 7.374838
+          "weightPct": 7.41478
         },
         {
           "name": "Italy",
-          "weightPct": 5.348262
+          "weightPct": 5.35764
         },
         {
           "name": "Norway",
-          "weightPct": 5.030622
+          "weightPct": 5.070097
         },
         {
           "name": "Denmark",
-          "weightPct": 3.963824
+          "weightPct": 3.995262
         },
         {
           "name": "Belgium",
-          "weightPct": 3.96211
+          "weightPct": 3.954763
         },
         {
           "name": "Netherlands",
-          "weightPct": 3.640548
+          "weightPct": 3.637496
         },
         {
           "name": "Spain",
-          "weightPct": 2.901188
+          "weightPct": 2.892124
         },
         {
           "name": "Austria",
-          "weightPct": 2.386825
+          "weightPct": 2.393251
         },
         {
           "name": "Finland",
-          "weightPct": 2.381663
+          "weightPct": 2.383738
         },
         {
           "name": "Portugal",
-          "weightPct": 0.61572
+          "weightPct": 0.611928
         },
         {
           "name": "Ireland",
-          "weightPct": 0.539566
+          "weightPct": 0.538091
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "holdings": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "basis": "fund",
-      "sha256": "7c81d0d7b266e98b42dbd043ae4654a18ca1d38d0636ba6ab807a898c9128b2a",
+      "sha256": "410ddc80fc155fe940647dd4f786b6f4612db26cce6f8bdb71d86c93b7828043",
       "rows": [
         {
           "name": "WPP Plc",
           "isin": "JE00B8KF9B49",
-          "weightPct": 1.000914
+          "weightPct": 0.999403
         },
         {
           "name": "thyssenkrupp AG",
           "isin": "DE0007500001",
-          "weightPct": 0.870408
+          "weightPct": 0.871241
         },
         {
           "name": "Adecco Group AG",
           "isin": "CH0012138605",
-          "weightPct": 0.843778
+          "weightPct": 0.855191
         },
         {
           "name": "Valeo SE",
           "isin": "FR0013176526",
-          "weightPct": 0.808312
+          "weightPct": 0.805745
         },
         {
           "name": "SCOR SE",
           "isin": "FR0010411983",
-          "weightPct": 0.774169
+          "weightPct": 0.775966
         },
         {
           "name": "TUI AG",
           "isin": "DE000TUAG505",
-          "weightPct": 0.740975
+          "weightPct": 0.729529
         },
         {
           "name": "DCC Energy Plc",
           "isin": "IE0002424939",
-          "weightPct": 0.689646
+          "weightPct": 0.688605
         },
         {
           "name": "Air France-KLM SA",
           "isin": "FR001400J770",
-          "weightPct": 0.670321
-        },
-        {
-          "name": "Forvia SE",
-          "isin": "FR0000121147",
-          "weightPct": 0.655959
+          "weightPct": 0.657062
         },
         {
           "name": "Umicore SA",
           "isin": "BE0974320526",
-          "weightPct": 0.65078
+          "weightPct": 0.652214
+        },
+        {
+          "name": "Forvia SE",
+          "isin": "FR0000121147",
+          "weightPct": 0.651273
         }
       ],
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-zprx-gy.xlsx",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristics": {
       "domicile": "Ireland",
@@ -215,17 +220,17 @@
           "ticker": "ZPRX",
           "symbol": "ZPRX.DE",
           "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "evidenceId": "IE00BSPLC298-XETR-ZPRX-EUR",
           "excerpt": "IE00BSPLC298 | Deutsche Börse (Primary) | EUR | 19 Feb 2015 | ZPRX | BSPLC63 | ZPRX GY | ZPRX.DE",
-          "sha256": "4d41a5340aacecc89894a19a26034bb382c222af4d86b241424a63037c445aee"
+          "sha256": "3db492d5768521985043dd422ace36db58bb378e92d64ee4041dfccbeb1d2cfa"
         }
       ],
       "terPct": 0.3,
       "index": "MSCI Europe Small Cap Value Weighted Index",
       "distribution": "Accumulation",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "performance": {
       "currency": "EUR",
@@ -243,42 +248,42 @@
         "2024": 5.19,
         "2025": 25.31
       },
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-10-13"
     },
     "characteristicChecks": {
       "domicile": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "listings": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-europe-small-cap-value-weighted-ucits-etf-zprx-gy",
         "asOf": null
       }
@@ -300,12 +305,12 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
       "identitySha256": "b05f94ca43af409756db47249229292d3c2d65cc57d5709bbd53fd3543955cb9",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -320,7 +325,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -414,7 +419,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
       "sha256": "b05f94ca43af409756db47249229292d3c2d65cc57d5709bbd53fd3543955cb9",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -426,7 +431,7 @@
           "currency": "USD",
           "symbol": "BRNT.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B78CGV99-XLON-BRNT-USD",
           "excerpt": "LSE                       USD                BRNT              BRNT LN              BRNT.L             B78CGV9    JE00B78CGV99       A1N49M           24/02/2012",
@@ -439,7 +444,7 @@
           "currency": "EUR",
           "symbol": "OOEA.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B78CGV99-XETR-OOEA-EUR",
           "excerpt": "Xetra                     EUR                OOEA              OOEA GY             OOEA.DE            BWTW549     JE00B78CGV99       A1N49M           12/02/2012",
@@ -452,7 +457,7 @@
           "currency": "EUR",
           "symbol": "BRNT.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B78CGV99-ETFP-BRNT-EUR",
           "excerpt": "Borsa Italiana            EUR                BRNT              BRNT IM             BRNT.MI             B814125    JE00B78CGV99       A1N49M           30/08/2012",
@@ -465,7 +470,7 @@
           "currency": "EUR",
           "symbol": "BRNT.PA",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B78CGV99-XPAR-BRNT-EUR",
           "excerpt": "Euronext(FR)              EUR                BRNT              BRNT FP             BRNT.PA            BMWDQX5     JE00B78CGV99       A1N49M           27/05/2020",
@@ -475,12 +480,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
       "sha256": "b05f94ca43af409756db47249229292d3c2d65cc57d5709bbd53fd3543955cb9",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
         "sourceAsOf": "2026-11-30",
@@ -493,7 +498,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B78CGV99",
         "sourceAsOf": "2026-11-30",
@@ -573,12 +578,12 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
       "identitySha256": "58d8dd675904d93d997aeb3bd01020cea34c27d307d601b9d2178d7c2e21c370",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -593,7 +598,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -674,7 +679,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
       "sha256": "58d8dd675904d93d997aeb3bd01020cea34c27d307d601b9d2178d7c2e21c370",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -686,7 +691,7 @@
           "currency": "USD",
           "symbol": "CRUD.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "GB00B15KXV33-XLON-CRUD-USD",
           "excerpt": "LSE                       USD                CRUD              CRUD LN              CRUD.L             B15KXV3    GB00B15KXV33       A0KRKU           27/09/2006",
@@ -699,7 +704,7 @@
           "currency": "EUR",
           "symbol": "OD7F.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "GB00B15KXV33-XETR-OD7F-EUR",
           "excerpt": "Xetra                     EUR                OD7F              OD7F GY             OD7F.DE             BD5V224    GB00B15KXV33       A0KRKU           03/11/2006",
@@ -712,7 +717,7 @@
           "currency": "EUR",
           "symbol": "CRUD.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "GB00B15KXV33-ETFP-CRUD-EUR",
           "excerpt": "Borsa Italiana            EUR                CRUD              CRUD IM             CRUD.MI             B1W6VL0    GB00B15KXV33       A0KRKU           13/04/2007",
@@ -722,12 +727,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
       "sha256": "58d8dd675904d93d997aeb3bd01020cea34c27d307d601b9d2178d7c2e21c370",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
         "sourceAsOf": "2026-11-30",
@@ -740,7 +745,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/GB00B15KXV33",
         "sourceAsOf": "2026-11-30",
@@ -820,12 +825,12 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
       "identitySha256": "920775a3d99a7c3d117ad5308a6d47df8a904989189a24856a50a2ae900107ab",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -840,7 +845,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -921,7 +926,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
       "sha256": "920775a3d99a7c3d117ad5308a6d47df8a904989189a24856a50a2ae900107ab",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -933,7 +938,7 @@
           "currency": "USD",
           "symbol": "NGAS.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB334-XLON-NGAS-USD",
           "excerpt": "LSE                       USD                NGAS              NGAS LN              NGAS.L             BN7KB33    JE00BN7KB334        A3G8J6          27/09/2006",
@@ -946,7 +951,7 @@
           "currency": "EUR",
           "symbol": "OD7L.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB334-XETR-OD7L-EUR",
           "excerpt": "Xetra                     EUR                OD7L              OD7L GY             OD7L.DE             BR560H8    JE00BN7KB334        A3G8J6          03/11/2006",
@@ -959,7 +964,7 @@
           "currency": "EUR",
           "symbol": "NGAS.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB334-ETFP-NGAS-EUR",
           "excerpt": "Borsa Italiana            EUR                NGAS              NGAS IM             NGAS.MI             BR560K1    JE00BN7KB334        A3G8J6          13/04/2007",
@@ -969,12 +974,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
       "sha256": "920775a3d99a7c3d117ad5308a6d47df8a904989189a24856a50a2ae900107ab",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
         "sourceAsOf": "2026-11-30",
@@ -987,7 +992,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB334",
         "sourceAsOf": "2026-11-30",
@@ -1067,12 +1072,12 @@
       ],
       "nonNativeListingsExcluded": 0,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
       "identitySha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -1087,7 +1092,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -1168,7 +1173,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
       "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -1180,7 +1185,7 @@
           "currency": "USD",
           "symbol": "COFF.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB557-XLON-COFF-USD",
           "excerpt": "LSE                       USD                COFF              COFF LN              COFF.L             BN7KB55    JE00BN7KB557        A3G8J3          27/09/2006",
@@ -1193,7 +1198,7 @@
           "currency": "EUR",
           "symbol": "OD7B.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB557-XETR-OD7B-EUR",
           "excerpt": "Xetra                     EUR                OD7B              OD7B GY             OD7B.DE             BR560X4    JE00BN7KB557        A3G8J3          03/11/2006",
@@ -1206,7 +1211,7 @@
           "currency": "EUR",
           "symbol": "COFF.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB557-ETFP-COFF-EUR",
           "excerpt": "Borsa Italiana            EUR                COFF               COFF IM            COFF.MI             BR560Y5    JE00BN7KB557        A3G8J3          13/04/2007",
@@ -1216,12 +1221,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
       "sha256": "a45d433088a04ac743321acbcb2a696b8599fa9a4baee441211aa8d0af688f89",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
         "sourceAsOf": "2026-11-30",
@@ -1234,7 +1239,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB557",
         "sourceAsOf": "2026-11-30",
@@ -1314,12 +1319,12 @@
       ],
       "nonNativeListingsExcluded": 0,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
       "identitySha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -1334,7 +1339,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -1402,7 +1407,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
       "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -1414,7 +1419,7 @@
           "currency": "USD",
           "symbol": "COCO.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B2QXZK10-XLON-COCO-USD",
           "excerpt": "LSE                       USD                COCO              COCO LN              COCO.L             B2QXZK1    JE00B2QXZK10        A1ELLY          12/11/2009",
@@ -1427,7 +1432,7 @@
           "currency": "EUR",
           "symbol": "COCO.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00B2QXZK10-ETFP-COCO-EUR",
           "excerpt": "Borsa Italiana            EUR                COCO              COCO IM             COCO.MI             B60NG80    JE00B2QXZK10        A1ELLY          01/04/2012",
@@ -1437,12 +1442,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
       "sha256": "dc3188159dab974db65cae86c97b4f2f356d12a069ec81721789c5a3ecd39e78",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
         "sourceAsOf": "2026-11-30",
@@ -1455,7 +1460,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00B2QXZK10",
         "sourceAsOf": "2026-11-30",
@@ -1535,12 +1540,12 @@
       ],
       "nonNativeListingsExcluded": 1,
       "sourceUrl": "https://dataspanapi.wisdomtree.com/fundlist/data/?divisionId=2&wtRegion=GB&isoCode=en-GB&isLeveraged=-1&isFP=0",
-      "sha256": "cf124d49412919256af03a2a8c1929ebf19eee72c6878940a2b33e82ae4d1c1b",
+      "sha256": "a563ee98e1b533b0543c980b506135b1d56ecd25ce3c7e4bddc279885b2e29ba",
       "identitySourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
       "identitySha256": "71c7a386a2af35de44c6d15203c1eda4b1e2244108f344b026107d7e819e11d3",
       "identityAsOf": "2026-11-30",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "commodityAllocation": {
       "basis": "fund",
@@ -1555,7 +1560,7 @@
           "weightPct": 100
         }
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "characteristics": {
@@ -1636,7 +1641,7 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
       "sha256": "71c7a386a2af35de44c6d15203c1eda4b1e2244108f344b026107d7e819e11d3",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-12-16"
     },
     "listingObservation": {
@@ -1648,7 +1653,7 @@
           "currency": "USD",
           "symbol": "WEAT.L",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB664-XLON-WEAT-USD",
           "excerpt": "LSE                       USD                WEAT              WEAT LN              WEAT.L             BN7KB66    JE00BN7KB664        A3G8J7          27/09/2006",
@@ -1661,7 +1666,7 @@
           "currency": "EUR",
           "symbol": "OD7S.DE",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB664-XETR-OD7S-EUR",
           "excerpt": "Xetra                     EUR                OD7S              OD7S GY             OD7S.DE             BR56120    JE00BN7KB664        A3G8J7          03/11/2006",
@@ -1674,7 +1679,7 @@
           "currency": "EUR",
           "symbol": "WEAT.MI",
           "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "sourceDocumentAsOf": "2026-11-30",
           "evidenceId": "JE00BN7KB664-ETFP-WEAT-EUR",
           "excerpt": "Borsa Italiana            EUR                WEAT              WEAT IM             WEAT.MI             BR56175    JE00BN7KB664        A3G8J7          13/04/2007",
@@ -1684,12 +1689,12 @@
       "asOf": "2026-11-30",
       "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
       "sha256": "71c7a386a2af35de44c6d15203c1eda4b1e2244108f344b026107d7e819e11d3",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristicChecks": {
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
         "sourceAsOf": "2026-11-30",
@@ -1702,7 +1707,7 @@
         }
       },
       "annualSwapRatePct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "asOf": "2026-11-30",
         "sourceUrl": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/CSL/EU/EN-GB/JE00BN7KB664",
         "sourceAsOf": "2026-11-30",
@@ -2046,79 +2051,79 @@
       "currency": "USD",
       "scope": "fund",
       "asOf": "2026-12-23",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "sectors": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "rows": [
         {
           "name": "Financials",
-          "weightPct": 20.932119,
+          "weightPct": 20.916724,
           "label": "Financials"
         },
         {
           "name": "Industrials",
-          "weightPct": 16.372493,
+          "weightPct": 16.368818,
           "label": "Industrials"
         },
         {
           "name": "Consumer Discretionary",
-          "weightPct": 14.186451,
+          "weightPct": 14.217439,
           "label": "Consumer Discretionary"
         },
         {
           "name": "Information Technology",
-          "weightPct": 7.823821,
+          "weightPct": 7.840649,
           "label": "Information Technology"
         },
         {
           "name": "Health Care",
-          "weightPct": 7.680459,
+          "weightPct": 7.638373,
           "label": "Health Care"
         },
         {
           "name": "Energy",
-          "weightPct": 7.337304,
+          "weightPct": 7.336081,
           "label": "Energy"
         },
         {
           "name": "Consumer Staples",
-          "weightPct": 6.635155,
+          "weightPct": 6.634104,
           "label": "Consumer Staples"
         },
         {
           "name": "Real Estate",
-          "weightPct": 6.398707,
+          "weightPct": 6.415206,
           "label": "Immobilier"
         },
         {
           "name": "Materials",
-          "weightPct": 5.781047,
+          "weightPct": 5.798648,
           "label": "Materials"
         },
         {
           "name": "Communication Services",
-          "weightPct": 4.420437,
+          "weightPct": 4.412565,
           "label": "Communication"
         },
         {
           "name": "Utilities",
-          "weightPct": 2.390905,
+          "weightPct": 2.380428,
           "label": "Utilities"
         },
         {
           "name": "Unassigned",
-          "weightPct": 0.041103,
+          "weightPct": 0.040966,
           "label": "Non classé"
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "countries": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "rows": [
         {
           "name": "United States",
@@ -2126,68 +2131,68 @@
         }
       ],
       "basis": "fund",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "holdings": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "basis": "fund",
-      "sha256": "21bf6da28799a1f5a035bfee0c302c72413000b049c149359c07a37d2e9a45f1",
+      "sha256": "306763c02a9bee696a7896fd58d07d0746006ba2ed0bcb5a71230bdfbcf51aa6",
       "rows": [
         {
           "name": "Charter Communications Inc. Class A",
           "isin": "US16119P1084",
-          "weightPct": 1.898595
+          "weightPct": 1.909031
         },
         {
           "name": "JBS N.V. Class A",
           "isin": "NL0015002J37",
-          "weightPct": 0.653055
+          "weightPct": 0.640697
         },
         {
           "name": "TD SYNNEX Corporation",
           "isin": "US87162W1009",
-          "weightPct": 0.605286
+          "weightPct": 0.612034
         },
         {
           "name": "Performance Food Group Co",
           "isin": "US71377A1034",
-          "weightPct": 0.598502
+          "weightPct": 0.603417
         },
         {
           "name": "RenaissanceRe Holdings Ltd.",
           "isin": "BMG7496G1033",
-          "weightPct": 0.498575
+          "weightPct": 0.500393
         },
         {
           "name": "Molina Healthcare Inc.",
           "isin": "US60855R1005",
-          "weightPct": 0.496198
+          "weightPct": 0.500268
         },
         {
           "name": "Aptiv PLC",
           "isin": "JE00BTDN8H13",
-          "weightPct": 0.489713
+          "weightPct": 0.491598
         },
         {
           "name": "Reinsurance Group of America Incorporated",
           "isin": "US7593516047",
-          "weightPct": 0.482976
+          "weightPct": 0.487171
         },
         {
           "name": "Mobility Global Inc",
           "isin": "US60744M1062",
-          "weightPct": 0.433187
+          "weightPct": 0.432787
         },
         {
           "name": "Ovintiv Inc",
           "isin": "US69047Q1022",
-          "weightPct": 0.42272
+          "weightPct": 0.423388
         }
       ],
       "sourceUrl": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-zprv-gy.xlsx",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "characteristics": {
       "domicile": "Ireland",
@@ -2201,10 +2206,10 @@
           "ticker": "ZPRV",
           "symbol": "ZPRV.DE",
           "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "evidenceId": "IE00BSPLC413-XETR-ZPRV-EUR",
           "excerpt": "IE00BSPLC413 | Deutsche Börse (Primary) | EUR | 19 Feb 2015 | ZPRV | BSPLC85 | ZPRV GY | ZPRV.DE",
-          "sha256": "8aaf545e8f4a43a833e0f5db9720901c578c71bcbcdb2e1188f584433ac179a0"
+          "sha256": "58e5a963a644650e8ee8052d8a06dd355013241e95bcd67bdb9afec491a214f3"
         },
         {
           "exchange": "London Stock Exchange",
@@ -2213,17 +2218,17 @@
           "ticker": "USSC",
           "symbol": "USSC.L",
           "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "evidenceId": "IE00BSPLC413-XLON-USSC-USD",
           "excerpt": "IE00BSPLC413 | London Stock Exchange | USD | 20 Feb 2015 | USSC | BSPLC41 | USSC LN | USSC.L",
-          "sha256": "8aaf545e8f4a43a833e0f5db9720901c578c71bcbcdb2e1188f584433ac179a0"
+          "sha256": "58e5a963a644650e8ee8052d8a06dd355013241e95bcd67bdb9afec491a214f3"
         }
       ],
       "terPct": 0.3,
       "index": "MSCI USA Small Cap Value Weighted Index",
       "distribution": "Accumulation",
-      "checkedAt": "2026-12-28",
-      "modifiedAt": "2026-12-28"
+      "checkedAt": "2026-12-29",
+      "modifiedAt": "2026-12-29"
     },
     "performance": {
       "currency": "USD",
@@ -2241,42 +2246,42 @@
         "2024": 9.67,
         "2025": 13.89
       },
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "modifiedAt": "2026-10-15"
     },
     "characteristicChecks": {
       "domicile": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "replicationMethod": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "inceptionDate": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "listings": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "terPct": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "index": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       },
       "distribution": {
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "sourceUrl": "https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-msci-usa-small-cap-value-weighted-ucits-etf-zprv-gy",
         "asOf": null
       }
