@@ -3,12 +3,12 @@
   "symbol": "BTC-USD",
   "currency": "USD",
   "method": "Yahoo monthly close verified against UTC final daily close; complete months only",
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2027-01-02",
   "periodStart": "2015-01",
-  "periodEnd": "2026-11",
+  "periodEnd": "2026-12",
   "sourceUrls": [
-    "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1mo",
-    "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1796083200&interval=1d"
+    "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1798761600&interval=1mo",
+    "https://query2.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1420070400&period2=1798761600&interval=1d"
   ],
   "points": [
     [
@@ -582,6 +582,10 @@
     [
       "2026-11",
       59535.66
+    ],
+    [
+      "2026-12",
+      49323.19
     ]
   ]
 }
