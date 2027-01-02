@@ -88,15 +88,15 @@
       "otherWeight": 38.107693000000005,
       "identifiedWeight": 61.892306999999995,
       "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://live.euronext.com/en/product/indices/FR0003500008-XPAR",
       "refresh": {
-        "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-        "lastSuccessAt": "2027-01-01T15:21:36.682304+00:00",
+        "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+        "lastSuccessAt": "2027-01-02T14:07:52.134419+00:00",
         "status": "validated",
         "asOf": "2026-12-30"
       },
@@ -200,7 +200,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2027-01-01",
+          "checkedAt": "2027-01-02",
           "sha256": "f2567475537224fbd8f1e61b9f3828afe7a60fedf18d540c219d566de9f61c56",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0013380607",
@@ -3777,15 +3777,15 @@
       "otherWeight": 46.561068,
       "identifiedWeight": 53.438932,
       "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Pondération par le prix des actions (price weighted), pas par capitalisation ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
       "refresh": {
-        "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-        "lastSuccessAt": "2027-01-01T15:21:36.682304+00:00",
+        "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+        "lastSuccessAt": "2027-01-02T14:07:52.134419+00:00",
         "status": "validated",
         "asOf": "2026-12-30"
       },
@@ -3881,7 +3881,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2027-01-01",
+          "checkedAt": "2027-01-02",
           "sha256": "81439dff68c7ddb0f3a5c4d202601bdffe149fdb5367d698acb2858519b09497",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "FR0007056841",
@@ -7318,15 +7318,15 @@
       "otherWeight": 35.000665,
       "identifiedWeight": 64.999335,
       "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "sourceUrl": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
       "sourceLabel": "Composition de l’indice publiée par Amundi",
       "approximation": false,
       "method": "Capitalisation flottante, avec plafonnement ; cumul calculé sur les poids publiés arrondis par la source",
       "methodologyUrl": "https://www.stoxx.com/index-details?symbol=DAX",
       "refresh": {
-        "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-        "lastSuccessAt": "2027-01-01T15:21:36.682304+00:00",
+        "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+        "lastSuccessAt": "2027-01-02T14:07:52.134419+00:00",
         "status": "validated",
         "asOf": "2026-12-30"
       },
@@ -7426,7 +7426,7 @@
         ],
         "source": {
           "url": "https://www.amundietf.fr/mapi/ProductAPI/getProductsData",
-          "checkedAt": "2027-01-01",
+          "checkedAt": "2027-01-02",
           "sha256": "4982c88b4e58f1d7174c89b525c3e18ba388afa13fac791f09f126c89a18606d",
           "label": "Composition de l’indice publiée par Amundi",
           "productId": "LU0252633754",
@@ -208221,28 +208221,28 @@
       "topWeight": 74.96000000000001,
       "otherWeight": 25.039999999999992,
       "identifiedWeight": 99.87000000000005,
-      "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-      "sourceUrl": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.30",
+      "asOf": "2026-12-31",
+      "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+      "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
       "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
       "sourceProductCode": "KRX 332940",
       "sourceBasis": "physical-creation-basket",
-      "sha256": "e0f1219ec1fe5035de06033eaff59dee5210ccd4800928dc5e53466fda3a7b41",
+      "sha256": "c0beaa6d7c8799d391c3e08877f4e9f97263d2ee0f0fddd240370347ad0a321e",
       "approximation": true,
       "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
       "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
-      "identityCheckedAt": "2027-01-01",
+      "identityCheckedAt": "2027-01-02",
       "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
-      "classificationAsOf": "2026-12-30",
+      "classificationAsOf": "2026-12-31",
       "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
       "refresh": {
-        "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-        "lastSuccessAt": "2027-01-01T15:21:36.682304+00:00",
+        "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+        "lastSuccessAt": "2027-01-02T14:07:52.134419+00:00",
         "status": "validated",
-        "asOf": "2026-12-30"
+        "asOf": "2026-12-31"
       },
       "visualFacts": {
-        "asOf": "2026-12-30",
+        "asOf": "2026-12-31",
         "countries": [
           [
             "Corée du Sud",
@@ -208334,9 +208334,9 @@
           ]
         ],
         "source": {
-          "url": "https://www.hanaroetf.com/fund/pdfExcelDownload/CEBA1E927AC1478B/2026.12.30",
-          "checkedAt": "2027-01-01T15:21:36.682304+00:00",
-          "sha256": "e0f1219ec1fe5035de06033eaff59dee5210ccd4800928dc5e53466fda3a7b41"
+          "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+          "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+          "sha256": "c0beaa6d7c8799d391c3e08877f4e9f97263d2ee0f0fddd240370347ad0a321e"
         },
         "constituents": null,
         "targetConstituents": null
@@ -218043,6 +218043,217 @@
             "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
             "checkedAt": "2026-12-31T14:53:30.458216+00:00",
             "sha256": "292ad102f88123b6c9911133b80c2f874f36cc1808f400f354c3b0db0e3b4466"
+          },
+          "constituents": null,
+          "targetConstituents": null
+        }
+      },
+      "2026-12-31": {
+        "available": true,
+        "top": [
+          {
+            "id": "KR7005930003",
+            "name": "Samsung Electronics",
+            "weightPct": 36.769999999999996,
+            "securities": [
+              "KR7005930003",
+              "KR7005931001"
+            ]
+          },
+          {
+            "id": "KR7000660001",
+            "name": "SK HYNIX",
+            "weightPct": 24.86,
+            "securities": [
+              "KR7000660001"
+            ]
+          },
+          {
+            "id": "KR7402340004",
+            "name": "SK SQUARE",
+            "weightPct": 2.47,
+            "securities": [
+              "KR7402340004"
+            ]
+          },
+          {
+            "id": "KR7005380001",
+            "name": "Hyundai Motor",
+            "weightPct": 1.9899999999999998,
+            "securities": [
+              "KR7005380001",
+              "KR7005382007",
+              "KR7005381009"
+            ]
+          },
+          {
+            "id": "KR7009150004",
+            "name": "SAMSUNG ELECTRO MECHANICS",
+            "weightPct": 1.95,
+            "securities": [
+              "KR7009150004"
+            ]
+          },
+          {
+            "id": "KR7105560007",
+            "name": "KB FINANCIAL GROUP",
+            "weightPct": 1.87,
+            "securities": [
+              "KR7105560007"
+            ]
+          },
+          {
+            "id": "KR7055550008",
+            "name": "SHINHAN FINANCIAL GROUP",
+            "weightPct": 1.39,
+            "securities": [
+              "KR7055550008"
+            ]
+          },
+          {
+            "id": "KR7068270008",
+            "name": "CELLTRION",
+            "weightPct": 1.37,
+            "securities": [
+              "KR7068270008"
+            ]
+          },
+          {
+            "id": "KR7086790003",
+            "name": "HANA FINANCIAL GROUP",
+            "weightPct": 1.17,
+            "securities": [
+              "KR7086790003"
+            ]
+          },
+          {
+            "id": "KR7006400006",
+            "name": "SAMSUNG SDI LTD",
+            "weightPct": 1.12,
+            "securities": [
+              "KR7006400006"
+            ]
+          }
+        ],
+        "topWeight": 74.96000000000001,
+        "otherWeight": 25.039999999999992,
+        "identifiedWeight": 99.87000000000005,
+        "asOf": "2026-12-31",
+        "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+        "sourceUrl": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+        "sourceLabel": "NH-Amundi HANARO MSCI Korea TR",
+        "sourceProductCode": "KRX 332940",
+        "sourceBasis": "physical-creation-basket",
+        "sha256": "c0beaa6d7c8799d391c3e08877f4e9f97263d2ee0f0fddd240370347ad0a321e",
+        "approximation": true,
+        "method": "Approximation par le panier physique de souscription publié par HANARO, ETF suivant le MSCI Korea Gross TR standard. Ce panier peut différer des positions comptables du fonds. Poids conservés sans renormalisation ; liquidités dans le reste. Noms, pays et secteurs raccordés par ISIN depuis le fichier iShares du même jour. Aucun poids du MSCI Korea 20/35 n’est utilisé.",
+        "identitySourceUrl": "https://www.hanaroetf.com/_upload/public/fund-new/CEBA1E927AC1478B/YAE75NANWDS6QR4.pdf",
+        "identityCheckedAt": "2027-01-02",
+        "classificationSourceUrl": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=keyFundFacts%2Cperformance%2CexposureBreakdowns%2Choldings.all&locale=en_GB&portfolioId=253733&targetSite=ishares-uk&userType=individual&excludeContent=true&includeConfig=true",
+        "classificationAsOf": "2026-12-31",
+        "indexIdentitySourceUrl": "https://www.msci.com/indexes/index/941000/msci-korea-index",
+        "refresh": {
+          "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+          "lastSuccessAt": "2027-01-02T14:07:52.134419+00:00",
+          "status": "validated",
+          "asOf": "2026-12-31"
+        },
+        "visualFacts": {
+          "asOf": "2026-12-31",
+          "countries": [
+            [
+              "Corée du Sud",
+              99.87000000000005
+            ]
+          ],
+          "sectors": [
+            [
+              "💻 Technologie",
+              65.61000000000001
+            ],
+            [
+              "🏭 Industrie",
+              12.94
+            ],
+            [
+              "🏦 Finance",
+              8.27
+            ],
+            [
+              "🛍️ Consommation cyclique",
+              4.92
+            ],
+            [
+              "🏥 Santé",
+              2.67
+            ],
+            [
+              "📡 Communication",
+              1.98
+            ],
+            [
+              "🪨 Matériaux",
+              1.3399999999999999
+            ],
+            [
+              "🛒 Consommation de base",
+              1.19
+            ],
+            [
+              "⚡ Énergie",
+              0.68
+            ],
+            [
+              "💡 Services publics",
+              0.27
+            ]
+          ],
+          "holdings": [
+            [
+              "Samsung Electronics",
+              36.769999999999996
+            ],
+            [
+              "SK HYNIX",
+              24.86
+            ],
+            [
+              "SK SQUARE",
+              2.47
+            ],
+            [
+              "Hyundai Motor",
+              1.9899999999999998
+            ],
+            [
+              "SAMSUNG ELECTRO MECHANICS",
+              1.95
+            ],
+            [
+              "KB FINANCIAL GROUP",
+              1.87
+            ],
+            [
+              "SHINHAN FINANCIAL GROUP",
+              1.39
+            ],
+            [
+              "CELLTRION",
+              1.37
+            ],
+            [
+              "HANA FINANCIAL GROUP",
+              1.17
+            ],
+            [
+              "SAMSUNG SDI LTD",
+              1.12
+            ]
+          ],
+          "source": {
+            "url": "https://www.hanaroetf.com/fund/CEBA1E927AC1478B",
+            "checkedAt": "2027-01-02T14:07:52.134419+00:00",
+            "sha256": "c0beaa6d7c8799d391c3e08877f4e9f97263d2ee0f0fddd240370347ad0a321e"
           },
           "constituents": null,
           "targetConstituents": null
